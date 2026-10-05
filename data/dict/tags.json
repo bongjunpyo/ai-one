@@ -1,0 +1,342 @@
+{
+  "status": "draft",
+  "version": "2026-10-05",
+  "tags": [
+    {
+      "id": "tag-web",
+      "name": "웹 개발",
+      "group": "정보통신",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-app",
+      "name": "모바일 앱 개발",
+      "group": "정보통신",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-game-dev",
+      "name": "게임 개발(프로그래밍)",
+      "group": "정보통신",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-sw-dev",
+      "name": "소프트웨어 개발",
+      "group": "정보통신",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-ai-data",
+      "name": "인공지능·데이터 분석",
+      "group": "정보통신",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-db",
+      "name": "데이터베이스",
+      "group": "정보통신",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-server",
+      "name": "서버·시스템 운영",
+      "group": "정보통신",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-network",
+      "name": "네트워크·통신",
+      "group": "정보통신",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-security",
+      "name": "정보보안",
+      "group": "정보통신",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-embedded",
+      "name": "임베디드·반도체",
+      "group": "정보통신",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-sw-plan",
+      "name": "IT 서비스 기획",
+      "group": "정보통신",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-it-edu",
+      "name": "컴퓨터·정보 교육",
+      "group": "교육·복지",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-game-design",
+      "name": "게임 기획·그래픽",
+      "group": "디자인·콘텐츠",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-3d-cg",
+      "name": "3D·컴퓨터 그래픽",
+      "group": "디자인·콘텐츠",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-video",
+      "name": "영상 제작·편집",
+      "group": "디자인·콘텐츠",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-sound",
+      "name": "사운드·음악 제작",
+      "group": "디자인·콘텐츠",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-graphic",
+      "name": "그래픽·브랜드 디자인",
+      "group": "디자인·콘텐츠",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-product-space",
+      "name": "제품·공간 디자인",
+      "group": "디자인·콘텐츠",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-fashion",
+      "name": "패션·텍스타일 디자인",
+      "group": "디자인·콘텐츠",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-living",
+      "name": "리빙·소품 디자인",
+      "group": "디자인·콘텐츠",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-online-shop",
+      "name": "온라인 마케팅·쇼핑몰",
+      "group": "디자인·콘텐츠",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-acting",
+      "name": "연기·공연",
+      "group": "예술·공연",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-music-perf",
+      "name": "실용음악·공연",
+      "group": "예술·공연",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-writing",
+      "name": "글쓰기·출판",
+      "group": "예술·공연",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-writing-edu",
+      "name": "글쓰기·독서 지도",
+      "group": "교육·복지",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-beauty",
+      "name": "헤어·메이크업·네일·피부",
+      "group": "뷰티",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-styling",
+      "name": "스타일링·비주얼머천다이징",
+      "group": "뷰티",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-childcare",
+      "name": "유아·어린이 교육",
+      "group": "교육·복지",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-welfare",
+      "name": "사회복지",
+      "group": "교육·복지",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-counsel",
+      "name": "청소년 상담·지도",
+      "group": "교육·복지",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-lifelong",
+      "name": "평생교육",
+      "group": "교육·복지",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-health-info",
+      "name": "의료정보·보건",
+      "group": "의료·보건",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-accounting",
+      "name": "회계·세무",
+      "group": "경영·사무",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-realestate",
+      "name": "부동산",
+      "group": "경영·사무",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-mgmt",
+      "name": "경영·관리",
+      "group": "경영·사무",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-logistics-qc",
+      "name": "물류·생산·품질 관리",
+      "group": "경영·사무",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-public",
+      "name": "공공행정·공무원",
+      "group": "경영·사무",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-sports-coach",
+      "name": "스포츠 지도",
+      "group": "체육·서비스",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-sports-biz",
+      "name": "스포츠 경영·피트니스",
+      "group": "체육·서비스",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-flight",
+      "name": "항공 서비스",
+      "group": "체육·서비스",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-lang-jp",
+      "name": "일본어 통번역·비즈니스",
+      "group": "어학·국제",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-lang-cn",
+      "name": "중국어 무역·관광",
+      "group": "어학·국제",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-power",
+      "name": "전기·전력 설비",
+      "group": "공학",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-control",
+      "name": "제어·자동화",
+      "group": "공학",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-mech",
+      "name": "기계 설계·설비",
+      "group": "공학",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-civil",
+      "name": "토목·스마트건설",
+      "group": "공학",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-survey",
+      "name": "측량·공간정보",
+      "group": "공학",
+      "aliases": [],
+      "ncs_links": []
+    },
+    {
+      "id": "tag-drone",
+      "name": "드론",
+      "group": "공학",
+      "aliases": [],
+      "ncs_links": []
+    }
+  ]
+}
