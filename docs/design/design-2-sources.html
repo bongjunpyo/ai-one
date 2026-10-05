@@ -283,9 +283,12 @@ talent_type, ncs(Y|N), field_based(Y|N)
   <li><code>oapi.saramin.co.kr</code> <code>GET /job-search</code>, 앱 등록 후 access-key, XML/JSON, 1회 최대 110건.</li>
   <li>요청: <code>keywords</code> · <code>job_mid_cd</code> · <code>job_cd</code> · <code>edu_lv</code>(0~9) · <code>job_type</code> · <code>loc_cd</code> · <code>published_min/max</code> · <code>count</code> · <code>start</code></li>
   <li>응답: <code>job-code</code>(복수) · <code>required-education-level</code>(코드+명) · <code>experience-level</code>(코드 0~3, min·max 연차) · <code>keyword</code> · <code>close-type</code> · <code>salary</code>. 공고 URL에 <code>utm_source=job-search-api</code>.</li>
-  <li>일일 요청 한도 있음(에러 코드 4). "Powered by 사람인" 표기 의무.</li>
+  <li>일일 요청 한도 <b>500회</b>(초과 시 에러 코드 4). "Powered by 취업 사람인"(사람인 링크) 표기 의무. — 10-05 공식 가이드 확인</li>
+  <li><b>응답에 공고 본문(상세 내용) 필드 없음</b>(10-05 명세 확인). 제공: id · url · active · 게시/수정/접수/마감 시각 · close-type(1 접수마감일 2 채용시 3 상시 4 수시) · 기업명 · 제목 · 지역 · 근무형태 · 업종 · job-mid-code · job-code · experience-level · required-education-level · keyword · salary(선택: 조회수·지원자수). 요청 <code>sr=directhire</code>로 헤드헌팅·파견 공고 제외 가능</li>
+  <li>이용신청: 이메일 인증 + 이름 · <b>회사명/학교명</b> · 부서/전공 · 전화 · 사용할 URL · 이용목적(50자 이상) → 사람인 심사 승인 → 로그인 → 앱 등록 → access-key. 학생도 학교명으로 신청 가능한 양식. 승인 소요 기간은 공개 안내 없음. 문의 <code>api@saramin.co.kr</code></li>
+  <li>이용자 제한사항(신청 시 동의): ① 일 500건 ② 소스 코드 복제·수정·파생 제품 금지 ③ 재판매·이용요금 발생 금지 ④⑤ 대가 청구·제공 금지 ⑥ <b>제공주체·제휴관계 오인 행위 금지</b> → 우리 서비스는 무료이므로 ③~⑤ 해당 없음. ⑥은 "사람인 공식 서비스 아님" 표기로 대응. <b>공고 저장(캐시)에 대한 명시 조항은 없음</b> → 저장 범위는 신청서 이용목적에 "수집일 표기 후 로드맵 화면에 표시, 마감 공고 자동 숨김"으로 밝히고 승인 메일·문의로 확인</li>
 </ul>
-<p><span class="badge todo">미확인</span> 앱 승인 조건·소요 기간 · 학생 계정 승인 여부 · 일일 한도 수치 · <b>공고 본문 포함 여부</b>. → §11.</p>
+<p><span class="badge todo">미확인</span> 승인 소요 기간 · 실제 승인 여부 · 공고 저장 허용 범위(명시 조항 없음). → §11. 일일 한도(500)·본문 미포함은 10-05 확인.</p>
 
 <h3>요청 기준 — A안 채택: 직무코드 중심, 검색어 보조</h3>
 <ol>
@@ -362,8 +365,8 @@ talent_type, ncs(Y|N), field_based(Y|N)
   <tr><td><s>배화 다른 학과 페이지가 컴퓨터공학과와 같은 구조인지</s> <span class="badge fact">확인됨</span></td><td>배화 어댑터 범용성</td><td>10-05 7개 학과 동일 구조(§4 표, 이슈 #2)</td><td>—</td></tr>
   <tr><td><s>배화 졸업요건·특수 규칙·교육과정 적용 연도</s> <span class="badge fact">확인됨</span></td><td>2.4 설정 파일</td><td>10-05 §5 채움(최소 재학 학기의 학칙 조항만 미확인)</td><td>—</td></tr>
   <tr><td>배화·숭의 학생 이메일 도메인 · 발급 절차</td><td>로그인(결정 9)</td><td>공개 페이지에 학생 메일 안내 없음(10-05). 단서: 배화 교수 <code>@baewha.ac.kr</code>(MX 메일플러그), <code>g.baewha.ac.kr</code>은 Google Workspace MX → 학생용 후보. 숭의 <code>sewu.ac.kr</code>·<code>sewc.ac.kr</code> 모두 자체 메일서버. <b>시연은 테스트 계정이라 불필요. 정식 서비스 전환(학교 협약) 때 학교에서 받음</b></td><td>정식 전환 시</td></tr>
-  <tr><td>사람인 앱 승인 조건·기간 · 학생 계정 승인 여부 · 일일 한도 수치</td><td>수집 계획, 상위 직무 개수</td><td><b>10-12 전에 앱 등록 신청</b>. 승인 전엔 수동 샘플</td><td>미정</td></tr>
-  <tr><td>사람인 응답에 공고 본문 포함 여부</td><td>사전 매칭 재현율</td><td>키 수령 후 샘플 1건 전체 필드 확인. 없으면 title·keyword·job-code만으로 설계 유지</td><td>미정</td></tr>
+  <tr><td>사람인 승인 소요 기간 · 실제 승인 여부 · 공고 저장 허용 범위 (한도 500/일은 확인)</td><td>수집 계획, 상위 직무 개수(500회 ÷ 학과·직무 수)</td><td><b>10-12 전에 이용신청</b>(팀원이 직접, 학교명 기재). 이용목적에 저장·표시 방식 명시. 승인 전엔 수동 샘플</td><td>미정</td></tr>
+  <tr><td><s>사람인 응답에 공고 본문 포함 여부</s> <span class="badge fact">확인됨</span></td><td>사전 매칭 재현율</td><td>10-05 명세 확인: <b>본문 없음</b> → title·keyword·job-code만으로 설계 유지(기존 설계 그대로)</td><td>—</td></tr>
   <tr><td>NCS 공공데이터 실제 컬럼</td><td>2.5 테이블 컬럼</td><td>공공데이터포털에서 파일 내려받아 헤더 확인</td><td>미정</td></tr>
   <tr><td>정본 저장소(bongjunpyo vs leedj-cmd)</td><td>모든 구현의 출발점</td><td>하나 지정 후 docs/DESIGN.md·README·테스트 차이 병합</td><td>미정</td></tr>
 </table>
