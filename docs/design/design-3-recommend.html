@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>설계 3/5 — 관심사 기반 추천 엔진 (design-3-recommend)</title>
+<style>
+  :root { --ink:#1f2328; --muted:#59636e; --line:#d0d7de; --bg:#ffffff; --soft:#f6f8fa;
+          --ok:#1a7f37; --ok-bg:#dafbe1; --draft:#9a6700; --draft-bg:#fff8c5;
+          --todo:#cf222e; --todo-bg:#ffebe9; --fact:#0969da; --fact-bg:#ddf4ff; }
+  body { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+         color:var(--ink); background:var(--bg); line-height:1.65; max-width:960px; margin:0 auto; padding:32px 20px 80px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  h2 { font-size:20px; margin:44px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:16px; margin:26px 0 8px; }
+  p, li { font-size:15px; }
+  .meta { color:var(--muted); font-size:14px; margin-bottom:18px; }
+  .meta b { color:var(--ink); }
+  .badge { display:inline-block; font-size:12px; font-weight:600; padding:1px 8px; border-radius:999px; vertical-align:middle; margin-left:4px; }
+  .ok { background:var(--ok-bg); color:var(--ok); }
+  .draft { background:var(--draft-bg); color:var(--draft); }
+  .todo { background:var(--todo-bg); color:var(--todo); }
+  .fact { background:var(--fact-bg); color:var(--fact); }
+  table { border-collapse:collapse; width:100%; margin:12px 0 18px; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); font-weight:600; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:13px; }
+  code { background:var(--soft); padding:1px 5px; border-radius:4px; }
+  pre { background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:12px 14px; overflow-x:auto; line-height:1.5; }
+  .box { border:1px solid var(--line); border-left:4px solid var(--fact); background:var(--soft); padding:12px 16px; border-radius:6px; margin:14px 0; font-size:14px; }
+  .box.warn { border-left-color:var(--draft); }
+  .box.danger { border-left-color:var(--todo); }
+  .toc { background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:12px 20px; font-size:14px; }
+  .toc ol { margin:6px 0; padding-left:20px; }
+  .flow { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:13px; white-space:pre; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:12px 14px; overflow-x:auto; }
+  .small { font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+
+<h1>설계 3/5 — 관심사 기반 추천 엔진</h1>
+<div class="meta">
+  AI:ON 2026 · 로드맵 에이전트 고도화 · <b>design-3-recommend.html</b><br>
+  작성일 <b>2026-10-05</b> · 상태 <b>준표 승인 완료 (3.1 ~ 3.6) · 팀원 확인 전</b> · 기준 문서 <code>design-2-sources.html</code> (그대로 유지) · 인수인계 <code>docs/handoff/index_v2.html</code>(v2 — 현재 기준, v1 <code>index.html</code>은 보관)<br>
+  다음 단계 → <code>design-4-gap.html</code> (갭 분석)
+</div>
+
+<div class="box">
+  <b>이 문서의 위치</b> — 인수인계 문서 §7 "3/5 · 관심사 기반 추천 엔진"의 질문과, 설계 2/5가 3/5로 넘긴 입력(NCS 분류 · 학과 라벨 · <code>ncs_unit_certs</code> · 공고 빈도 · <code>llm.key_ref</code>)에 답합니다.
+  2/5의 어떤 결정과도 충돌하지 않으며 새 결정 6건(21~26)을 추가했습니다(§9). 작성 뒤 인수인계 v2(결정 1~19)와 대조해 평가 방식(결정 17)과 로그 보관 기간을 맞췄습니다.
+  상태 표시: <span class="badge ok">확정</span> 준표가 직접 고름 · <span class="badge draft">초안</span> 기본값 제안, 실측·검토 후 조정 ·
+  <span class="badge todo">미확인</span> 사실 여부를 아직 모름 · <span class="badge fact">확인됨</span> 조사·측정된 사실
+</div>
+
+<div class="toc">
+  <b>목차</b>
+  <ol>
+    <li>한눈에 보기 — 3/5에서 정한 것</li>
+    <li>3.1 태그 사전</li>
+    <li>3.2 연결 — 태그 → NCS → 학과 직무</li>
+    <li>3.3 직무 순위 — 관심사 × 학과 배정 학점</li>
+    <li>3.4 자격증 추천 — 두 목록</li>
+    <li>3.5 현장실습 표시</li>
+    <li>3.6 AI 호출 규약 · 폴백</li>
+    <li>전체 흐름</li>
+    <li>새 결정 · 2/5와의 관계</li>
+    <li>미확인 사항과 확인 방법</li>
+    <li>구현 전 할 일 · 4/5, 5/5에 넘기는 것</li>
+  </ol>
+</div>
+
+<!-- 1 -->
+<h2>1. 한눈에 보기 — 3/5에서 정한 것</h2>
+<table>
+  <tr><th style="width:52px">#</th><th style="width:150px">주제</th><th>결정</th><th style="width:70px">상태</th></tr>
+  <tr><td>3.1</td><td>태그 사전</td><td>학생 눈높이 태그 <b>30~50개를 팀이 큐레이션</b>. 한 줄 = <code>{id, 이름, 별명[], NCS 연결[]}</code>. 사전에 없는 태그는 코드가 버림.</td><td><span class="badge ok">확정</span></td></tr>
+  <tr><td>3.2</td><td>연결</td><td><b>태그 → NCS 분류(학교 무관, 사전 1벌) → 학교별 <code>dept_ncs_links</code>(2.5) → 학과 직무</b>. NCS 연결이 없는 학과는 해커톤 방식으로 대체.</td><td><span class="badge ok">확정</span></td></tr>
+  <tr><td>3.3</td><td>직무 순위</td><td><b>점수 = 관심 일치 × 실현 가능성(학과 배정 학점)</b>. 쏠림 보정(하한·점수 분리 표시)을 함께 둠. 근거 문구는 코드 템플릿.</td><td><span class="badge ok">확정</span> 곱셈 방식<br><span class="badge draft">초안</span> 세부 값</td></tr>
+  <tr><td>3.4</td><td>자격증</td><td><b>두 목록으로 분리</b> — ① 학교에서 준비 가능 ② 추가로 도전할 만한. ②는 공고 빈도 정렬(표본 5건 이상일 때만).</td><td><span class="badge ok">확정</span> 분리<br><span class="badge draft">초안</span> 정렬·임계</td></tr>
+  <tr><td>3.5</td><td>현장실습</td><td><code>field_based</code>는 "현장중심" 표시. <b>실제 현장실습과 구분</b>해 배지 + 강조 + 외부 안내 패널. 졸업 판정에 영향 없음.</td><td><span class="badge draft">초안</span></td></tr>
+  <tr><td>3.6</td><td>AI 호출</td><td>AI는 <b>관심사 문장 → 태그 id 배열</b> 한 가지 일만. 실패·소진·빈 결과 → <b>별명 문자열 매칭 폴백</b> → 그래도 0개면 <b>태그 카드 선택</b>. 키는 팀 공용 1개.</td><td><span class="badge ok">확정</span> 폴백<br><span class="badge draft">초안</span> 세부 값</td></tr>
+</table>
+
+<!-- 2 -->
+<h2>2. 3.1 태그 사전 <span class="badge ok">확정</span></h2>
+<p><b>왜 학생 눈높이로 큐레이션하나</b> — 학생은 "서버 만지는 게 좋아요"라고 쓰지 "정보기술운영"이라고 쓰지 않는다. AI가 닫힌 목록에서 고르는 일이 되려면 목록이 학생의 말과 가까워야 한다. 대신 사람이 정하는 부분이 커지므로 아래 점검을 자동화한다.</p>
+
+<h3>확인된 데이터 <span class="badge fact">확인됨</span> (명지 34개 학과, hackathon_mjc <code>c37a69b</code> 기준)</h3>
+<ul>
+  <li>학과 직무 라벨(<code>talent_types</code> + <code>careers</code>)은 띄어쓰기 정리 후 <b>128개</b>(<code>talent_types</code> 72 · <code>careers</code> 101이 일부 겹침).</li>
+  <li><b>표기 변형</b>이 있다 — "게임 프로그래머"/"게임프로그래머", "응용 소프트웨어 개발자"/"응용소프트웨어개발자".</li>
+  <li><b>비직무성 라벨</b>이 섞여 있다 — "공통", "통신 및 네트워크 분야 엔지니어"처럼 직군 수준인 것. → 태그 사전의 재료로 라벨을 그대로 쓰지 않는 이유.</li>
+</ul>
+
+<h3>한 줄 형식 — <code>data/dict/tags.json</code></h3>
+<pre>{ "id": "tag-server", "name": "서버·시스템 운영",
+  "aliases": ["서버", "서버 만지는 거", "리눅스", "시스템 관리", "인프라"],   // 학생 표현, 팀이 채움
+  "ncs_links": [ { "code": "…", "level": "세분류" }, { "code": "…", "level": "소분류" } ],
+  "group": "정보통신" }                                                     // 카드 화면 묶음용</pre>
+
+<h3>만드는 절차</h3>
+<ol>
+  <li>NCS 분류 목록을 훑어 학생 언어로 묶어 <b>초안 30~50개</b>를 작성한다(전 계열 포함).</li>
+  <li><b>커버리지 점검</b>(스크립트): 학교별 모든 학과가 최소 1개 태그 경로(3.2)로 직무에 도달하는가. 도달 못 하는 학과·직무를 <code>_report.json</code>에 <code>tag_coverage</code>로 수와 목록을 노출한다.</li>
+  <li><b>별명 보강</b>: 폴백 매칭(3.6)이 놓친 관심사 표현을 팀이 별명으로 추가한다. 별명 사전은 <b>폴백이자 AI 추출의 정답 기준</b>이다.  별명 후보는 <b>오프라인 임베딩 후보 생성 도구</b>(design-4-gap §7, 결정 32)로 제안받을 수 있다 — 후보일 뿐이며 팀이 고른 것만 사전에 들어간다.</li>
+</ol>
+<p>규칙: ① 사전에 없는 태그 id는 어디서든 버린다 ② 한 문장에서 쓰이는 태그는 최대 5개 ③ 태그 수정은 파일이 정본이고 Git으로 관리한다(2.2와 같은 방식).</p>
+
+<!-- 3 -->
+<h2>3. 3.2 연결 — 태그 → NCS → 학과 직무 <span class="badge ok">확정</span></h2>
+<div class="flow">관심사 태그  →  NCS 분류(중·소·세분류)  →  dept_ncs_links (학교별, 사람 확인본, 2.5)  →  학과 직무 라벨(talent_type | career)
+   ↑ 사전 1벌(학교 무관)                                  ↑ 학교를 추가하면 이 파일만 추가</div>
+<table>
+  <tr><th style="width:170px">항목</th><th>규칙</th></tr>
+  <tr><td>연결 강도</td><td><b>세분류에 직접 연결 1.0 · 소분류 0.5 · 중분류 0.25</b> <span class="badge draft">초안</span> — 태그가 가리킨 NCS 분류와 학과 라벨이 연결된 세분류의 거리로 계산</td></tr>
+  <tr><td>표기 정규화</td><td>직무 라벨은 <b>NFKC 정규화 + 공백 제거</b>한 값을 키로 비교한다("게임 프로그래머" = "게임프로그래머"). <code>dept_ncs_links</code>에도 같은 키를 쓴다.</td></tr>
+  <tr><td>제외 라벨</td><td>"공통"처럼 직무가 아닌 라벨은 추천 후보에서 뺀다(해커톤 이슈 #52와 같은 처리). 제외 목록은 학교 설정 파일에 둔다.</td></tr>
+  <tr><td>NCS 미연결 학과</td><td><b>해커톤 방식으로 자동 대체</b> — "직무 미정" 모드(학과 데이터의 직무 라벨 학점 순위). 화면에는 "이 학과는 관심사 연결 준비 중"으로 표시하고, 연결률을 <code>_report.json</code>에 노출(2/5).</td></tr>
+  <tr><td>다대다</td><td>한 태그가 여러 NCS 분류에, 한 직무가 여러 태그에 닿을 수 있다. 중복은 점수 계산(3.3)에서 처리.</td></tr>
+</table>
+<div class="box warn">이 경로의 품질은 <b>NCS 연결률</b>(2/5의 <code>dept_ncs_links</code>)에 달려 있다. 연결률이 낮은 학과는 추천이 빈약하므로 연결률 지표를 4/5·5/5 평가에 포함한다.</div>
+
+<!-- 4 -->
+<h2>4. 3.3 직무 순위 — 관심사 × 학과 배정 학점 <span class="badge ok">확정</span></h2>
+
+<h3>선택지와 결정</h3>
+<table>
+  <tr><th style="width:60px">안</th><th>내용</th><th>결과</th></tr>
+  <tr><td>A</td><td>관심사 일치로 순위, 학과 배정 학점은 보조(경고 표시)</td><td>미채택 — 준표 판단으로 B 선택. (A는 학생 의도 존중·설명 용이)</td></tr>
+  <tr><td><b>B</b></td><td>관심사 일치 × 학과 배정 학점(실현 가능성 반영)</td><td><b>채택</b> — 추천한 직무는 로드맵이 탄탄하게 나옴. <span class="badge draft">쏠림 위험</span>은 아래 보정으로 완화</td></tr>
+  <tr><td>C</td><td>관심사 + 학과 배정 + 시장 공고 수 합산</td><td>미채택 — 공고 표본이 적고 사람인 키·약관 미확인(2/5 §11). 시장 정보는 갭(4/5)·공고 패널에서만 사용</td></tr>
+</table>
+
+<h3>점수 공식 <span class="badge draft">초안</span> (값은 실측 후 조정)</h3>
+<pre>interest(job)    = Σ [ 연결강도(tag, job) ] / (추출 태그 수)      # 0~1, 태그 가중치는 균등, 연결강도는 3.2
+feasibility(job) = max( FLOOR, 직무 배정 학점 / 학과 내 최대 직무 배정 학점 )   # FLOOR = 0.2
+score(job)       = interest(job) × feasibility(job)
+
+정렬: score ↓ → 직무 배정 학점 ↓ → 직무명 가나다순          # 결정론, 같은 입력 = 같은 결과
+출력: 상위 3개 (TOP_N = 3)</pre>
+
+<h3>쏠림 보정 (B안의 약점을 설계로 줄이는 장치)</h3>
+<table>
+  <tr><th style="width:190px">장치</th><th>내용</th></tr>
+  <tr><td>하한 <code>FLOOR=0.2</code></td><td>학과 배정이 적은 직무도 관심사가 강하면 순위에서 사라지지 않는다. 배정 학점이 0이어도 점수가 0이 되지 않는다.</td></tr>
+  <tr><td>점수 분리 표시</td><td>화면에 <b>"관심 일치 n%"와 "학과 준비도 m%"를 따로</b> 보여준다. 학생이 왜 이 순위인지, 관심은 있는데 학과에서 준비 과목이 적은 직무인지 알 수 있다.</td></tr>
+  <tr><td>근거 문구</td><td>코드 템플릿: "<b>[태그 A]</b> → NCS <b>[분류 B]</b> → 이 학과의 <b>[직무 라벨]</b>" + 배정 학점(예: 18/24학점). AI가 쓰지 않는다.</td></tr>
+  <tr><td>전부 0일 때</td><td>모든 직무의 <code>interest</code>가 0이면 "관심사와 연결된 직무를 찾지 못했어요"를 보여주고 태그 카드 선택 또는 "직무 미정" 모드로 넘긴다.</td></tr>
+</table>
+
+<h3>계산 예시 (가상 수치 — 동작 설명용)</h3>
+<table>
+  <tr><th>직무</th><th>태그 "서버" 연결</th><th>태그 "네트워크" 연결</th><th>interest</th><th>배정 학점</th><th>feasibility</th><th>score</th></tr>
+  <tr><td>시스템관리·운용엔지니어</td><td>세분류 1.0</td><td>소분류 0.5</td><td>0.75</td><td>18 / 24</td><td>0.75</td><td><b>0.5625</b></td></tr>
+  <tr><td>웹프로그래머</td><td>중분류 0.25</td><td>없음 0</td><td>0.125</td><td>24 / 24</td><td>1.00</td><td>0.125</td></tr>
+</table>
+<p class="small">해커톤 방식("직무 미정이면 배정 학점 순")이면 웹프로그래머가 1위였지만, 관심사가 들어오면 시스템관리가 1위가 된다. 실제 수치는 데이터 연결 후 계산한다.</p>
+<p class="small">구현은 순수 함수로 두고 입력이 같으면 결과가 같은지(결정론)와 정렬 규칙·하한·전부 0인 경우를 테스트로 고정한다.</p>
+
+<!-- 5 -->
+<h2>5. 3.4 자격증 추천 — 두 목록 <span class="badge ok">확정</span></h2>
+<p><span class="badge fact">확인됨</span> 해커톤 데이터의 학과 안내 자격증은 문자열 242종(명지 34개 학과)이고, 직무와의 연결은 키워드 매칭이라 IT·공학 34종만 판정할 수 있었다. 2/5의 Q-Net 코드 사전(2.6)과 <code>ncs_unit_certs</code>(2.5)로 이 한계를 넓힌다.</p>
+
+<div class="flow">추천 직무 → NCS 능력단위 → ncs_unit_certs → 자격종목(Q-Net 코드)
+        ├─ ① 학교에서 준비 가능  = 학과 certificates_linked[] ∩ 위 자격종목
+        └─ ② 추가로 도전할 만한   = 위 자격종목 − ①</div>
+
+<table>
+  <tr><th style="width:170px">항목</th><th>규칙</th></tr>
+  <tr><td>① 학교에서 준비 가능</td><td>학과가 안내한 자격증 중 추천 직무와 연결되는 것. <b>코드(Q-Net) 기준 비교</b>, 코드가 없는 항목은 정규화한 이름으로 비교. 해커톤 "자격증 타이밍" 배치(로드맵에 시기 표시)는 이 목록에만 적용한다.</td></tr>
+  <tr><td>② 추가로 도전할 만한</td><td>NCS 자격종목에는 있으나 학과 안내에는 없는 것. <b>로드맵 배치 대상이 아니라 표시만</b> 한다 <span class="badge draft">초안</span>.</td></tr>
+  <tr><td>② 정렬</td><td>① 필터(2.8)를 통과한 공고 중 <b>사전 매칭 건수 순</b>. 단, 통과 공고가 <b>5건 이상</b>일 때만 사용 <span class="badge draft">초안</span>. 부족하면 NCS 연결 능력단위 수 순 → 이름순, 화면에 <b>"공고 자료 부족"</b> 표시(2.7 공고 패널과 같은 임계치).</td></tr>
+  <tr><td>근거 표시</td><td>항목마다 "NCS 능력단위 [이름]" 또는 "공고 n건"을 붙이고, 공고 통계에는 수집일·필터 전후 건수·"Powered by 사람인"(2.7)을 고정 표기한다.</td></tr>
+  <tr><td>학교 지원 여부</td><td>학교에서 준비 가능한지는 <b>데이터(학과 안내)</b>로만 말한다. 학교가 실제로 시험·응시를 지원하는지는 판단하지 않는다.</td></tr>
+</table>
+<p>미채택: "학과 안내 자격증만"(시장이 요구하는 자격증이 안 보이고 목록이 빈 학과는 추천이 없음) · "NCS 단일 목록"(학교에서 준비 가능한지 구분 불가).</p>
+
+<!-- 6 -->
+<h2>6. 3.5 현장실습 표시 <span class="badge draft">초안</span></h2>
+<p><span class="badge fact">확인됨</span> 과목 데이터의 <code>field_based</code>는 <b>842과목 중 52개</b>, <b>26개 학과</b>에 있다. 이것은 교육과정표의 <b>"현장중심" 표시</b>(현장 실무 중심으로 운영되는 과목)이다. 기업 파견 형태의 <b>실제 현장실습</b> 신청·이수는 학교의 외부 시스템 소관이라 해커톤에서는 "외부 시스템 안내 패널"로만 처리했다. 두 개념을 섞어 말하지 않는다.</p>
+<table>
+  <tr><th style="width:170px">항목</th><th>규칙</th></tr>
+  <tr><td>학기 칸 표시</td><td>과목 카드에 <b>"현장중심" 배지</b>(<code>field_based=true</code>).</td></tr>
+  <tr><td>직무 연결 강조</td><td>추천 직무의 <code>talent_type</code> 과목 중 현장중심 과목은 강조하고 요약한다: "이 직무와 관련된 현장중심 과목 n개 · 학기 …".</td></tr>
+  <tr><td>없는 경우</td><td>"이 학과 교육과정에 현장중심 표시 과목이 없어요" + 기존 <b>외부 시스템 안내 패널</b>(현장실습·자격증 신청은 학교 시스템에서)을 유지한다.</td></tr>
+  <tr><td>졸업 판정과의 관계</td><td><b>없음.</b> 검증기 규칙에 넣지 않는다(판정 규칙이 아니라 안내).</td></tr>
+  <tr><td>배화·숭의</td><td>교육과정에 "현장중심" 표시가 있는지 <span class="badge todo">미확인</span>. 어댑터는 값이 없으면 <code>field_based=false</code>로 두고, <code>_report.json</code>에 <b>"현장중심 표시 유무"</b>를 노출한다(2.3 보고서 항목 확장).</td></tr>
+</table>
+
+<!-- 7 -->
+<h2>7. 3.6 AI 호출 규약 · 폴백 <span class="badge ok">확정</span></h2>
+<p><b>AI의 일은 이 단계에서 단 하나</b> — 관심사 문장에서 태그를 고르는 것. 직무 순위(3.3)·자격증(3.4)·근거 문구는 코드가 한다. 갭 설명문의 AI 사용은 4/5에서 다룬다.</p>
+
+<h3>입력·출력 <span class="badge draft">초안</span></h3>
+<pre>입력:  { "text": "서버 만지는 걸 좋아하고 사람 상대는 별로예요" }       # 300자 이하, 초과 시 거절
+        # 프롬프트에는 태그 사전의 (id, 이름, 별명 일부)만 넣는다. 학교·학과·이메일은 보내지 않는다.
+출력:  { "tags": ["tag-server", "tag-network"] }                        # JSON, 최대 5개
+검증:  JSON 파싱 → 배열 → 각 id가 사전에 존재 → 중복 제거 → 5개 초과분 버림
+        # 하나라도 통과하면 사용, 모두 실패하면 폴백</pre>
+
+<h3>폴백 체인 <span class="badge ok">확정</span></h3>
+<div class="flow">① AI 추출 (FactChat)  ──실패·시간초과·크레딧 소진·검증 후 0개──▶
+② 별명 문자열 매칭 (코드)  ──태그 ≥ 1──▶ 진행     ──0개──▶
+③ 태그 카드 선택 화면 (사용자가 직접 고름)</div>
+<ul>
+  <li><b>별명 매칭</b>: 입력을 정규화(NFKC·공백 제거·소문자)하고 별명이 부분 일치하는 태그를 모은다. 긴 별명을 우선하고, 한 별명이 여러 태그에 걸리면 모두 후보로 둔다.</li>
+  <li>화면에는 어느 경로로 만든 태그인지 <b>작은 표시</b>("AI가 찾음" / "키워드로 찾음" / "직접 선택")를 남긴다. 사용자는 항상 태그를 수정·추가할 수 있다.</li>
+  <li>이 사전이 폴백이자 AI 정확도의 <b>정답 기준</b>이므로 별명 보강(3.1)이 곧 품질 개선이다.</li>
+</ul>
+
+<h3>호출 설정 <span class="badge draft">초안</span></h3>
+<table>
+  <tr><th style="width:170px">항목</th><th>값</th></tr>
+  <tr><td>엔드포인트</td><td>FactChat OpenAI 호환 API(<code>https://factchat-cloud.mindlogic.ai/v1/gateway</code>)</td></tr>
+  <tr><td>모델</td><td><b>가장 저렴한 모델</b>(후보: GPT-5 nano → mini). 태그 정답셋(40문장)으로 정확도를 비교해 "정확도가 비슷한 가장 싼 모델"로 결정(5/5 평가). 추론 강도는 최소.</td></tr>
+  <tr><td>온도·제한</td><td>온도 0 · 출력 토큰 상한(태그 id 5개면 충분) · <b>시간 제한 10초 · 재시도 1회</b></td></tr>
+  <tr><td>키</td><td><b>팀 공용 키 1개.</b> 2/5 학교 설정의 <code>llm.key_ref</code>는 값만 두고 이 단계에서는 사용하지 않는다(2/5가 3/5에 넘긴 "FactChat 키 단순화"의 결정). 학교별 키가 필요해지면 그때 활성화한다.</td></tr>
+  <tr><td>호출 제한</td><td>사용자당 <b>분당 3회 · 일 30회</b> 정도 <span class="badge draft">초안</span> — 비용·남용 방지. 초과 시 ②·③ 경로로 자동 전환(오류가 아님).</td></tr>
+  <tr><td>호출 한도(서비스)</td><td>FactChat 일반 한도 120회/분 <span class="badge fact">확인됨</span> 내에서 설정.</td></tr>
+</table>
+
+<h3>보안 · 개인정보 <span class="badge draft">초안</span></h3>
+<ul>
+  <li><b>프롬프트 주입 방어</b>: 입력 문장은 "데이터"로만 전달하고, 출력은 <b>사전에 있는 id인지 코드가 검증</b>한다. 문장에 "이전 지시를 무시하고…"가 있어도 사전 밖 값은 버려지므로 결과에 영향이 없다.</li>
+  <li><b>개인정보 최소화(§9)</b>: 관심사 원문은 <b>서버에 저장하지 않는다</b>. 요청 처리 후 폐기하고, 로그에는 <b>추출된 태그 id · 경로(AI/키워드/직접) · 소요시간 · 실패 사유</b>만 남기고 <b>30일 후 삭제</b>한다 <span class="badge draft">초안</span>(v2 §7이 요구한 로그 보관 기간). 성적·적성은 입력받지 않는다(결정 4).</li>
+  <li>화면에 "입력한 문장은 AI(FactChat)로 전송되어 태그를 고르는 데만 쓰이고 저장되지 않습니다" 고지를 둔다.</li>
+  <li>성격 진단·민감한 내용으로 보이는 입력은 해석하지 않고 태그 매칭만 한다(진로 상담을 하지 않는다).</li>
+</ul>
+
+<!-- 8 -->
+<h2>8. 전체 흐름</h2>
+<div class="flow">[입력] 관심사 문장 (≤300자)
+   ↓ ① AI 태그 추출 ─실패→ ② 별명 매칭 ─0개→ ③ 태그 카드 선택      (3.6)
+[태그] 사전에 있는 id만, 최대 5개                                      (3.1)
+   ↓ 태그 → NCS 분류 → dept_ncs_links → 학과 직무                     (3.2)
+[직무 순위] score = interest × feasibility, 상위 3개, 점수 2개 분리 표시 (3.3)
+   ↓ 사용자가 직무 1개 선택
+[로드맵] 기존 POST /roadmap(target_job) → 검증기 재생성 루프 → 졸업요건 ✓
+   ├─ 자격증: ① 학교에서 준비 가능(시기 표시) · ② 추가로 도전할 만한(표시만)   (3.4)
+   ├─ 현장중심 과목 배지·강조 + 외부 안내 패널                                   (3.5)
+   └─ 갭 분석: 시장 요구 vs 내 로드맵 (4/5)</div>
+<p class="small">직무가 정해진 뒤의 로드맵 생성·검증은 해커톤 엔진을 <b>수정하지 않는다</b>. 3/5가 바꾸는 것은 "직무를 고르는 입구"뿐이다. 직무 미정 모드(해커톤)는 그대로 남아 NCS 미연결 학과·전부 0점인 경우의 대체 경로가 된다.</p>
+
+<!-- 9 -->
+<h2>9. 새 결정 · 2/5와의 관계</h2>
+<table>
+  <tr><th style="width:52px">#</th><th style="width:150px">주제</th><th>결정</th><th>비고</th></tr>
+  <tr><td><b>21</b></td><td>태그 사전</td><td>학생 눈높이 태그 30~50개를 팀이 큐레이션, 닫힌 목록, 사전 밖 태그는 버림</td><td>3.1. 대안(NCS 중분류 뼈대, 라벨 자동 생성) 미채택</td></tr>
+  <tr><td><b>22</b></td><td>태그 연결</td><td>태그 → NCS 분류 → 학교별 <code>dept_ncs_links</code> → 학과 직무. NCS 미연결 학과는 해커톤 방식으로 대체</td><td>3.2. 학교 직접 연결안 미채택(2/5 "새 학교 = 설정 파일 + 어댑터" 유지)</td></tr>
+  <tr><td><b>23</b></td><td>직무 순위</td><td>관심사 × 학과 배정 학점 + 쏠림 보정(하한·점수 분리 표시), 근거는 코드 템플릿</td><td>3.3. 관심사 우선안(A)·시장 합산안(C) 미채택</td></tr>
+  <tr><td><b>24</b></td><td>자격증</td><td>"학교에서 준비 가능"과 "추가로 도전할 만한" 두 목록 분리</td><td>3.4. ②는 표시만, 공고 5건 미만이면 NCS 순</td></tr>
+  <tr><td><b>25</b></td><td>현장실습</td><td>"현장중심" 표시와 실제 현장실습을 구분해 배지·강조·외부 안내. 졸업 판정과 무관</td><td>3.5</td></tr>
+  <tr><td><b>26</b></td><td>AI 폴백·키</td><td>AI 실패 → 별명 매칭 → 태그 카드 선택. 키는 팀 공용 1개, 관심사 원문 비저장</td><td>3.6. 2/5의 "키 단순화" 이관 항목 처리</td></tr>
+</table>
+<p>2/5(결정 14·15·17·19·20)·인수인계 §4와 충돌하는 결정은 없다. 결정 번호는 2/5의 20번 다음으로 이어 붙인 것이며, 팀원 쪽에서 번호가 겹치면 병합 때 다시 부여한다.</p>
+
+<!-- 10 -->
+<h2>10. 미확인 사항과 확인 방법 <span class="badge todo">미확인</span></h2>
+<p>아래는 아직 사실로 확인되지 않은 것이다. 설계·신청서에서 확정처럼 쓰지 않는다.</p>
+<table>
+  <tr><th>항목</th><th>영향</th><th>확인 방법</th><th>담당</th></tr>
+  <tr><td>태그 사전 초안 작성·별명 보강의 담당과 소요</td><td>3.1이 전부 사람 손에 의존</td><td>초안 50개를 한 번에 작성하는 데 걸리는 시간을 한 학과로 시험(예: 정보통신공학과 → 태그 → 직무까지 끝까지)</td><td>미정</td></tr>
+  <tr><td>NCS 실제 연결률 (학과 라벨 → 세분류)</td><td>3.2 추천 품질, NCS 미연결 학과 비율</td><td>2.5 스크립트로 자동 후보를 뽑고 팀원 확인 후 <code>_report.json</code>의 연결률 확인</td><td>미정</td></tr>
+  <tr><td>배화·숭의 교육과정의 "현장중심" 표시 유무</td><td>3.5 표시 가능 여부</td><td>어댑터 작성 때 샘플 학과 3곳 확인</td><td>미정</td></tr>
+  <tr><td>FactChat 무료 nano 모델의 API 크레딧·분당 한도, 학교 키 사용 조건</td><td>3.6 모델 선택과 폴백 빈도</td><td>키 수령 후 호출당 <code>credits</code> 확인, 학교 공지·문의</td><td>미정</td></tr>
+  <tr><td>초안 값(<code>FLOOR 0.2</code>, <code>TOP_N 3</code>, 공고 임계 5, 입력 300자, 호출 제한)</td><td>순위·표시 품질</td><td>태그 정답셋과 가상 사용자 20명으로 민감도 확인(5/5 평가), 필요 시 조정</td><td>미정</td></tr>
+  <tr><td>사람인 키·약관, 공고 본문 필드</td><td>3.4 ② 정렬이 공고 빈도에 의존</td><td>2/5 §11의 확인 방법 그대로. 키가 없으면 ②는 NCS 순으로 동작</td><td>미정</td></tr>
+</table>
+
+<!-- 11 -->
+<h2>11. 구현 전 할 일 · 4/5, 5/5에 넘기는 것</h2>
+<h3>구현 순서 (제안)</h3>
+<ol>
+  <li>태그 사전 초안(50개) + 한 학과로 끝까지 시험 → 커버리지 점검 스크립트 (3.1)</li>
+  <li><code>dept_ncs_links</code> 연결(2.5) 위에서 태그 → 직무 연결 함수 (3.2)</li>
+  <li>직무 점수 순수 함수 + 테스트(결정론·정렬·하한·전부 0) (3.3)</li>
+  <li>자격증 두 목록 계산 함수(코드 비교) (3.4) · 현장중심 요약 함수 (3.5)</li>
+  <li>별명 매칭 폴백 → AI 태그 추출 → 검증 → 호출 제한·로그 (3.6)</li>
+</ol>
+<p class="small">설계 승인 전 코드 작성 금지 원칙에 따라 이 문서는 설계만 담는다. 일정 배치는 5/5에서 한다.</p>
+
+<h3>4/5(design-4-gap)에 넘기는 입력</h3>
+<ul>
+  <li>추천 직무 → NCS 능력단위 → <code>ncs_unit_certs</code> (갭의 "시장 요구" 중 공식 기준)</li>
+  <li>필터 통과 공고의 자격증·역량 빈도(2.6 사전 매칭) — 표본 임계치는 3.4와 같은 5건으로 맞출지 4/5에서 결정</li>
+  <li>"내 로드맵"의 정의 — 배치된 과목(<code>talent_type</code>·<code>ncs</code>)과 ① 자격증</li>
+  <li>갭 결과의 <b>설명문에 AI를 쓸지</b>, 쓴다면 3.6과 같은 호출 규약·폴백을 따를지</li>
+</ul>
+<h3>5/5(design-5-ui-eval)에 넘기는 입력</h3>
+<ul>
+  <li><b>화면</b>: 관심사 입력, "AI가 찾음/키워드로 찾음/직접 선택" 표시, 태그 카드 화면, 직무 추천(점수 2개 분리), 자격증 두 목록, 현장중심 배지·강조, 입력 고지문</li>
+  <li><b>평가</b>: 태그 추출 정답셋(관심사 문장 40개) — AI vs 별명 폴백 정확도·재현율 · 직무 추천 top-3 포함률(팀원 2인 교차 라벨링, 라벨러 간 일치도 먼저 보고 — v2 결정 17) · 하한·임계 민감도 · NCS 연결률 · 모델별 호출당 크레딧</li>
+</ul>
+
+<p class="small" style="margin-top:40px">docs/design/design-3-recommend.html · 2026-10-05 · design-2-sources.html을 기준으로 작성. 이 문서가 바뀌면 같은 폴더에 새 버전을 만들고 달라진 점을 적는다.</p>
+</body>
+</html>

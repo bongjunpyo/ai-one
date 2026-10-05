@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>설계 5/5 — 화면 · 평가 · 일정 (design-5-ui-eval)</title>
+<style>
+  :root { --ink:#1f2328; --muted:#59636e; --line:#d0d7de; --bg:#ffffff; --soft:#f6f8fa;
+          --ok:#1a7f37; --ok-bg:#dafbe1; --draft:#9a6700; --draft-bg:#fff8c5;
+          --todo:#cf222e; --todo-bg:#ffebe9; --fact:#0969da; --fact-bg:#ddf4ff; }
+  body { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+         color:var(--ink); background:var(--bg); line-height:1.65; max-width:960px; margin:0 auto; padding:32px 20px 80px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  h2 { font-size:20px; margin:44px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:16px; margin:26px 0 8px; }
+  p, li { font-size:15px; }
+  .meta { color:var(--muted); font-size:14px; margin-bottom:18px; }
+  .meta b { color:var(--ink); }
+  .badge { display:inline-block; font-size:12px; font-weight:600; padding:1px 8px; border-radius:999px; vertical-align:middle; margin-left:4px; }
+  .ok { background:var(--ok-bg); color:var(--ok); }
+  .draft { background:var(--draft-bg); color:var(--draft); }
+  .todo { background:var(--todo-bg); color:var(--todo); }
+  .fact { background:var(--fact-bg); color:var(--fact); }
+  table { border-collapse:collapse; width:100%; margin:12px 0 18px; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); font-weight:600; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:13px; }
+  code { background:var(--soft); padding:1px 5px; border-radius:4px; }
+  pre { background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:12px 14px; overflow-x:auto; line-height:1.5; }
+  .box { border:1px solid var(--line); border-left:4px solid var(--fact); background:var(--soft); padding:12px 16px; border-radius:6px; margin:14px 0; font-size:14px; }
+  .box.warn { border-left-color:var(--draft); }
+  .box.danger { border-left-color:var(--todo); }
+  .toc { background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:12px 20px; font-size:14px; }
+  .toc ol { margin:6px 0; padding-left:20px; }
+  .flow { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:13px; white-space:pre; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:12px 14px; overflow-x:auto; }
+  .small { font-size:13px; color:var(--muted); }
+  .draftbox { border:1px dashed var(--line); border-radius:6px; padding:10px 14px; margin:10px 0; }
+  .draftbox .lab { font-size:12px; color:var(--muted); margin-bottom:4px; }
+</style>
+</head>
+<body>
+
+<h1>설계 5/5 — 화면 · 평가 · 일정</h1>
+<div class="meta">
+  AI:ON 2026 · 로드맵 에이전트 고도화 · <b>design-5-ui-eval.html</b><br>
+  작성일 <b>2026-10-05</b> · 상태 <b>준표 승인 완료 (5.1 ~ 5.5) · 팀원 확인 전</b> · 기준 문서 <code>design-2-sources.html</code>(그대로 유지) · <code>design-3-recommend.html</code> · <code>design-4-gap.html</code> · 인수인계 <code>index_v2.html</code>(v2 결정 1~19)<br>
+  다음 단계 → 설계 승인 후 구현 계획(구현 전 코드 작성 금지 원칙)
+</div>
+
+<div class="box">
+  <b>이 문서의 위치</b> — 인수인계 문서 §7 "5/5 · 화면·평가·일정"에 답하고, 2/5~4/5가 5/5로 넘긴 입력(화면 요구 · 평가 항목 · 일정 배치 · 신청서)을 받습니다.
+  작성 뒤 인수인계 v2의 결정 9·16(게스트 제거·소개 페이지)·17(평가 방식)·18(PDF 저장)과 대조해 반영했습니다. 이 서비스의 핵심은 준표가 정리한 <b>"학과 선택 → 학과의 직무 선택 → 로드맵(전공 과목) → 과목을 들은 뒤 자격증 응시 시점 → 자격증 공부용 과목(역방향) → 학교 생활 진행 관리"</b>입니다. 포트폴리오를 만드는 서비스가 아닙니다.
+  상태 표시: <span class="badge ok">확정</span> 준표가 직접 고름 · <span class="badge draft">초안</span> 기본값 제안, 검토 후 조정 ·
+  <span class="badge todo">미확인</span> 사실 여부를 아직 모름 · <span class="badge fact">확인됨</span> 코드·데이터로 확인한 사실
+</div>
+<div class="box warn">
+  <b>화면은 시각 디자인이 아닙니다.</b> 프론트엔드의 시각 디자인은 <b>나중에 Figma로 별도 진행</b>합니다. 이 문서는 Figma 작업의 입력으로 쓰이도록 <b>화면 목록 · 화면별 필요한 데이터(API) · 상태 표현 규칙</b>까지만 정합니다.
+</div>
+
+<div class="toc">
+  <b>목차</b>
+  <ol>
+    <li>한눈에 보기 — 5/5에서 정한 것</li>
+    <li>5.1 11-06 범위</li>
+    <li>5.2 화면 인벤토리 · 데이터 · 상태 표현</li>
+    <li>5.3 평가 지표</li>
+    <li>5.4 일정 · 의존성 · 위험</li>
+    <li>5.5 신청서 초안</li>
+    <li>새 결정</li>
+    <li>미확인 사항과 확인 방법</li>
+    <li>전체 설계 요약 (1/5 ~ 5/5)</li>
+  </ol>
+</div>
+
+<!-- 1 -->
+<h2>1. 한눈에 보기 — 5/5에서 정한 것</h2>
+<table>
+  <tr><th style="width:52px">#</th><th style="width:150px">주제</th><th>결정</th><th style="width:70px">상태</th></tr>
+  <tr><td>5.1</td><td>11-06 범위</td><td><b>명지 핵심 흐름 + 진행 관리 + 배화 어댑터.</b> 숭의 · 사람인 실데이터 · 전 계열 사전 · 임베딩 도구 · 공고 추천 패널은 최종(12-11)으로.</td><td><span class="badge ok">확정</span></td></tr>
+  <tr><td>5.2</td><td>화면</td><td>진행 관리는 <b>새 화면</b>. 유지·변경·신규 화면 목록과 화면별 데이터·상태 표현을 정의. 시각 디자인은 <b>Figma</b>에서. 프레임워크는 React 추천.</td><td><span class="badge ok">확정</span> 구조<br><span class="badge draft">초안</span> 세부</td></tr>
+  <tr><td>5.3</td><td>평가</td><td>해커톤 지표를 계승하고 신규 지표 추가. <b>목표값은 첫 측정 후 확정</b>(숫자를 미리 만들지 않음).</td><td><span class="badge draft">초안</span></td></tr>
+  <tr><td>5.4</td><td>일정</td><td>10-12 신청서 → 11-06 중간보고서 → 12-11 최종보고서 → 12-18 본선에 주 단위로 배치. 담당 미정.</td><td><span class="badge draft">초안</span></td></tr>
+  <tr><td>5.5</td><td>신청서</td><td>이 서비스 핵심 기준으로 새로 작성. 팀원·역할은 빈 자리 표시.</td><td><span class="badge draft">초안</span></td></tr>
+</table>
+
+<!-- 2 -->
+<h2>2. 5.1 11-06 범위 <span class="badge ok">확정</span></h2>
+<p>2/5 분석에서 지적된 "11-06(약 4주) 대비 범위 과다"를 줄이기 위한 컷이다. 11-06은 <b>중간보고서 제출 마감</b>(심사 11-09~11-12)이며, 심사 기준은 문제 정의 20 · AI 활용 25 · 구현 내용 25 · 멘토링·협업 15 · 발전 가능성 15.</p>
+<table>
+  <tr><th style="width:150px">구분</th><th>내용</th><th>근거 설계</th></tr>
+  <tr><td><b>11-06 포함</b></td>
+    <td>
+      <ul style="margin:0;padding-left:18px">
+        <li><b>공개 소개 페이지 + 학교 이메일 로그인 흐름</b>(v2 결정 9·16, 게스트 없음)</li>
+        <li>명지 학과 → 직무 → 로드맵 → <b>자격증 응시 시점·이유</b> → <b>자격증 → 과목(역방향)</b></li>
+        <li><b>진행 관리</b>: 이수 체크 · 자격증 상태 · 다음 학기 할 일 (학교 이메일 인증 사용자)</li>
+        <li>관심사 → 태그(<b>FactChat + 별명 폴백</b>) → 직무 순위(점수 2개 분리 표시)</li>
+        <li>키워드 사전 이관(core/support/exclude) + 우선순위 자격증 확장, 샘플 학과 수동 대조</li>
+        <li>학교 설정 파일 · ID 이관 · Alembic · <b>배화 어댑터</b>(샘플 학과 3곳으로 "새 학교 추가"를 증명)</li>
+        <li>NCS 적재 + 직무 라벨 연결(시험적으로 일부 학과) · 사람인 <b>수동 샘플</b>(학과별 10건)로 보조 근거</li>
+        <li>첫 지표 측정(5.3) 결과를 중간보고서에 수록</li>
+      </ul>
+    </td>
+    <td>2/5 · 3/5 · 4/5</td></tr>
+  <tr><td><b>이후(12-11)</b></td>
+    <td>
+      <ul style="margin:0;padding-left:18px">
+        <li><b>숭의</b> 어댑터(자료 확인 후) · 관리자 업로드 어댑터</li>
+        <li><b>사람인 실데이터</b>(승인 시) · 공고 추천 패널(결정 20) · 시험 회차 반영(후속)</li>
+        <li><b>전 계열</b> 키워드·Q-Net 사전 확장 · 임베딩 후보 생성 도구(4.7)</li>
+        <li>3D 걷기·트랙 B 리포트의 다학교 반영 · <b>로드맵 PDF 저장</b>(v2 결정 18, v2 일정과 동일하게 12-11)</li>
+      </ul>
+    </td>
+    <td>2/5 · 4/5</td></tr>
+</table>
+<div class="box">"3개교 모두 지원"은 <b>최종(12-11)까지의 목표</b>로 유지한다. 11-06에는 배화 어댑터로 "설정 파일과 어댑터 하나로 학교를 추가할 수 있다"는 것을 먼저 보여준다(2/5 결정 17 지표).</div>
+
+<h3>11-06 데모 시나리오 (완료 기준 초안) <span class="badge draft">초안</span></h3>
+<ol>
+  <li><b>명지 정보통신공학과</b> — 공개 소개 페이지 → 학교 이메일 로그인 → 관심사 입력 → 직무 추천(근거·점수 2개) → 로드맵 → 자격증 응시 시점·이유 → 자격증을 눌러 대응 과목 4상태 확인 → 이수 체크 → 다음 학기 할 일</li>
+  <li><b>명지 비IT 학과 1곳</b>(예: 사회복지과) — 사전 범위 밖 자격증이 <b>"판정 불가"로 정직하게 표시</b>되는지 확인</li>
+  <li><b>배화 샘플 학과</b> — 설정 파일 + 어댑터로 추가된 학교에서 같은 흐름이 동작(졸업요건은 "판정할 수 있는 항목만")</li>
+  <li><b>AI 실패 상황</b> — FactChat을 끊은 상태에서 별명 폴백 → 태그 카드 선택으로 이어지는 흐름</li>
+</ol>
+
+<!-- 3 -->
+<h2>3. 5.2 화면 인벤토리 · 데이터 · 상태 표현 <span class="badge ok">확정</span></h2>
+
+<h3>방침</h3>
+<ul>
+  <li><b>시각 디자인은 Figma</b>에서 나중에 진행한다. 이 문서는 화면 목록, 화면별로 있어야 하는 정보, 호출할 API, 상태 표현 규칙만 정한다.</li>
+  <li>구현은 React 또는 Vue 같은 프레임워크로 한다. <span class="badge draft">초안</span> <b>React 추천</b> — 해커톤 웹(<code>web/</code>: React + Vite + Tailwind)의 화면·<code>lib/</code> 코드(예: <code>jobmatch.js</code>)를 재사용할 수 있고 팀이 이미 경험이 있다. Vue로 갈 때는 재사용분이 줄어든다.</li>
+  <li>디자인이 나오면 Figma의 디자인 데이터를 읽어 구현에 연결할 수 있다(별도 안내).</li>
+  <li><b>게스트 모드는 없다</b>(v2 결정 9). 비로그인 사용자는 공개 소개 페이지만 보고, 로드맵·추천·자격증·진행 관리는 모두 학교 이메일 로그인 후 쓴다(결정 16과 한 쌍). 그래서 모든 API 경로에 세션이 있어 "학교 섞임 방지" 원칙과 충돌하지 않는다.</li>
+</ul>
+
+<h3>화면 목록</h3>
+<table>
+  <tr><th style="width:44px">#</th><th style="width:60px">구분</th><th style="width:170px">화면</th><th>이 화면이 하는 일</th><th style="width:70px">설계</th></tr>
+  <tr><td>S1</td><td>변경</td><td>공개 소개 페이지</td><td>서비스 설명 · 지원 학교 · <b>학교 이메일 안내</b> · 로그인 진입. 비로그인 사용자가 볼 수 있는 <b>유일한 화면</b>. 해커톤 랜딩을 대체하고 게스트 체험 흐름은 제거</td><td>v2 결정 9·16</td></tr>
+  <tr><td>S2</td><td>변경</td><td>로그인 · 가입</td><td><b>학교 이메일 인증번호</b>로 가입·로그인. 이메일 도메인으로 학교를 판별해 학교 표시. 약관 동의 · <code>preparing</code> 학교 안내</td><td>2/5, 인수인계 결정 9</td></tr>
+  <tr><td>S3</td><td>유지</td><td>학과 탐색 · 상세</td><td>학교별 학과 카드·커리큘럼·자격증·진로. "이 학과로 내 로드맵 그리기"</td><td>—</td></tr>
+  <tr><td>S4</td><td>신규</td><td>관심사 입력 · 태그 확인</td><td>관심사 문장(300자 이하) 입력 → 태그 표시("AI가 찾음/키워드로 찾음/직접 선택") → 수정·추가 → <b>태그 카드 선택 화면</b>(폴백)</td><td>3.6</td></tr>
+  <tr><td>S5</td><td>신규</td><td>직무 추천 결과</td><td>상위 3개 직무: <b>관심 일치 n% · 학과 준비도 m%</b> 분리 표시, 근거 문구(태그 → NCS → 직무), 배정 학점. 직무 선택 → 스튜디오. "직무 미정"으로 바로 가기</td><td>3.3</td></tr>
+  <tr><td>S6</td><td>변경</td><td>로드맵 스튜디오 (컨트롤 바)</td><td>학과 → <b>학과의 직무 목록</b> 선택(추천 순서 반영) · 학년/학기 · 이수 과목. 기존 2D 트랙·검증 배지 유지</td><td>3.2, 해커톤</td></tr>
+  <tr><td>S7</td><td>변경</td><td>로드맵 스튜디오 (자격증 영역)</td><td>자격증 카드: <b>응시 가능 시점 · 이유 · 준비도 · "키워드로 찾음(추정)"</b> · 현장중심 배지 · (12-11 이후) 공고 n건. 시점 미정 자격증은 별도 영역</td><td>4.2·4.6·3.5</td></tr>
+  <tr><td>S8</td><td>신규</td><td>자격증 상세 (역방향)</td><td>자격증을 누르면 <b>대응 과목 4상태</b>(이수/로드맵 배치/로드맵 밖/이미 지나감), 핵심·보조 구분, "추가 수강 후보"와 <b>학점 영향</b></td><td>4.3</td></tr>
+  <tr><td>S9</td><td>신규</td><td><b>내 진행</b></td><td>이수 과목 체크 · 자격증 상태(준비 중/응시 예정/취득) · <b>다음 학기 할 일</b>(편성 과목·응시 가능해지는 자격증·남은 졸업요건). 인증 사용자 전용</td><td>4.4</td></tr>
+  <tr><td>S10</td><td>유지</td><td>3D 걷기</td><td>스튜디오의 로드맵을 1인칭으로. 이번 범위에서는 변경 없음</td><td>—</td></tr>
+  <tr><td>S11</td><td>유지</td><td>학교용 진단 리포트</td><td>직무 커버리지·자격증 결손·라벨 품질. 12-11에 사전 커버리지·NCS 연결률 추가 검토</td><td>2/5 보고서</td></tr>
+  <tr><td>S12</td><td>공통</td><td>고지 · 고정 문구</td><td>입력 고지문(관심사 문장은 저장되지 않음) · <b>"공식 서비스 아님"</b> 고지 · <b>데이터 기준일</b>(교육과정 수집일 / 채용공고 n건·수집일) · "Powered by 사람인"</td><td>3.6, v2 §7 5/5</td></tr>
+  <tr><td>S13</td><td>신규</td><td>로드맵 PDF 저장</td><td>스튜디오의 버튼으로 <b>PDF 저장만</b>(내보내기는 이것뿐). 포함: 학기별 표 · 자격증 시점·이유·준비도 · 현장중심 표시 · 데이터 기준일 · 고지. 렌더 방식(서버 HTML→PDF / 브라우저 인쇄)과 한글 폰트는 <span class="badge todo">미확인</span>. <b>12-11</b></td><td>v2 결정 18</td></tr>
+</table>
+
+<h3>화면별 필요한 데이터 (API) <span class="badge draft">초안</span> — 이름은 구현 때 조정</h3>
+<table>
+  <tr><th style="width:60px">화면</th><th style="width:260px">API</th><th>비고</th></tr>
+  <tr><td>S2</td><td><code>POST /auth/email/code</code> · <code>/auth/email/verify</code> (기존 확장: 도메인 → 학교)</td><td>학교 판별은 <b>신규 구현</b>(현재 <code>auth.py</code>에 도메인 판별 없음 — 2/5 분석)</td></tr>
+  <tr><td>S3·S6</td><td><code>GET /depts?school=…</code> · <code>GET /depts/{dept_id}/jobs</code></td><td>학과의 직무 목록(<code>talent_types + careers</code> 정규화·비직무 라벨 제외)</td></tr>
+  <tr><td>S4</td><td><code>POST /interest/tags</code> {text} → {tags, source:"ai|keyword|none"}</td><td>3.6 폴백 체인. 관심사 원문은 저장하지 않음</td></tr>
+  <tr><td>S5</td><td><code>POST /jobs/rank</code> {dept_id, tags} → [{job, interest, feasibility, reason}]</td><td>3.3. 순수 함수, 결정론</td></tr>
+  <tr><td>S6·S7</td><td><code>POST /roadmap</code> (기존) → 응답에 <code>cert_plan</code> · <code>cert_unscheduled</code> 추가</td><td>기존 <code>semesters[].certificates</code> 유지(하위 호환)</td></tr>
+  <tr><td>S8</td><td><code>GET /certs/{key}/courses?dept_id=…&amp;completed=…</code></td><td>4상태 + 추가 수강 후보 + 학점 영향</td></tr>
+  <tr><td>S9</td><td><code>GET /me</code> (이수·자격증 상태 포함) · <code>PUT /me/courses</code> (기존) · <code>PUT /me/certs</code> · <code>GET /me/next</code></td><td>4.4. 인증 필요</td></tr>
+  <tr><td>S13</td><td>PDF 저장 — 서버 렌더 또는 클라이언트 렌더(방식 미정, 12-11)</td><td>v2 결정 18</td></tr>
+</table>
+
+<h3>상태 표현 규칙 — Figma가 받아야 하는 "빈/불확실/실패" 상태 <span class="badge ok">확정</span></h3>
+<p>이 서비스는 "판정할 수 있는 것만 판정한다"가 원칙이라, 화면이 <b>불확실함을 숨기지 않고 구분해서 보여주는 상태</b>가 핵심 디자인 요소다. 아래 상태마다 문구·표식이 필요하다.</p>
+<table>
+  <tr><th style="width:190px">상태</th><th>언제</th><th style="width:140px">나오는 곳</th></tr>
+  <tr><td><b>키워드로 찾음(추정)</b></td><td>과목↔자격증 대응이 키워드 사전으로 찾은 것임을 표시</td><td>S7·S8</td></tr>
+  <tr><td><b>판정 불가</b></td><td>사전에 없는 자격증 — 대응·시점·준비도를 계산하지 않음</td><td>S7·S8</td></tr>
+  <tr><td><b>시점 미정 / 미배치</b></td><td>핵심 과목이 없거나 로드맵에 없음</td><td>S7</td></tr>
+  <tr><td><b>재학 중 응시 어려움</b></td><td>응시 가능 시점이 졸업 학기를 넘음</td><td>S7</td></tr>
+  <tr><td><b>이미 지나감</b></td><td>편성 학기가 지나 이번 교육과정에서 못 듣는 과목</td><td>S8</td></tr>
+  <tr><td><b>AI가 찾음 / 키워드로 찾음 / 직접 선택</b></td><td>태그를 만든 경로</td><td>S4</td></tr>
+  <tr><td><b>관심사와 연결된 직무를 찾지 못했어요</b></td><td>모든 직무의 관심 일치가 0</td><td>S5</td></tr>
+  <tr><td><b>이 학과는 관심사 연결 준비 중</b></td><td>NCS 연결이 없는 학과(직무 미정 모드로 대체)</td><td>S5·S6</td></tr>
+  <tr><td><b>학교 자료 준비 중</b></td><td><code>preparing</code> 학교 사용자</td><td>S2·S3</td></tr>
+  <tr><td><b>공고 자료 부족</b></td><td>필터 통과 공고 5건 미만 (12-11 이후)</td><td>S7</td></tr>
+  <tr><td><b>로그인이 필요해요 · 세션 만료</b></td><td>비로그인 접근 또는 세션 만료 — 소개 페이지로 안내(게스트 모드 없음)</td><td>전 화면</td></tr>
+  <tr><td>로딩 · 네트워크 오류 · 서버 오류(인증 DB 장애는 코어와 분리)</td><td>일반 상태. 해커톤은 인증 DB가 죽어도 코어는 계속 동작</td><td>전 화면</td></tr>
+</table>
+<p class="small">표시 규칙: 불확실 상태는 색만으로 구분하지 않고 문구를 함께 둔다(접근성). 모바일 우선 여부·다크 모드는 Figma 단계에서 정한다 <span class="badge todo">미확인</span>.</p>
+
+<!-- 4 -->
+<h2>4. 5.3 평가 지표 <span class="badge draft">초안</span></h2>
+<p>해커톤의 핵심 주장이 "1차 생성 15.0% → 검증 루프 후 99.3%"(274 시나리오)였던 것처럼 이번에도 <b>측정한 수치</b>로 말한다. <b>목표값은 첫 측정 후 확정</b>한다(근거 없는 숫자를 미리 쓰지 않는다). 첫 측정은 11-06 중간보고서에 수록한다.</p>
+<table>
+  <tr><th style="width:44px">#</th><th style="width:190px">지표</th><th>측정 방법 · 표본</th><th style="width:120px">기준선 / 목표</th><th style="width:80px">시점</th></tr>
+  <tr><td>M1</td><td>졸업요건 충족률 (계승)</td><td>학과×학년·학기 시나리오로 재생성 루프 on/off 비교. 명지 274개 시나리오 재현, 배화 샘플 학과 시나리오 추가</td><td>기준선 <b>15.0% → 99.3%</b>(명지). 배화는 첫 측정</td><td>11-06</td></tr>
+  <tr><td>M2</td><td>태그 추출 정확도·재현율</td><td>관심사 문장 <b>40개</b>와 정답 태그. <b>AI(FactChat)</b> vs <b>별명 폴백</b> vs 둘 다 실패율. 후보 모델 <b>4종</b>(GPT-5 nano·mini, Gemini Flash, Claude Haiku 4.5) 비교(v2 결정 17 ④)</td><td>첫 측정 후 확정</td><td>11-06</td></tr>
+  <tr><td>M3</td><td>직무 추천 top-3 포함률</td><td>정답셋 <b>20 케이스</b>(학과·관심사 → 기대 직무)를 <b>팀원 2인이 교차 라벨링</b>하고 <b>라벨러 간 일치도를 먼저 보고</b>한 뒤 <b>일치한 항목만 정답</b>으로 쓴다(v2 결정 17 ①). 정답이 상위 3개에 들어오는 비율. <b>FLOOR·TOP_N 민감도</b> 확인</td><td>첫 측정 후 확정</td><td>11-06</td></tr>
+  <tr><td>M4</td><td>자격증 대응 정밀도·재현율</td><td>샘플 학과 <b>3곳 수동 대조</b>(정보통신·컴퓨터공학·사회복지). core/support 분리 전후 비교. <b>자격증 준비도 판정 일치율</b>도 함께 본다(v2 결정 17의 "갭 판정 일치율"을 4.6 준비도로 대체)</td><td>기준선: 현재 사전은 242종 중 34종 판정</td><td>11-06</td></tr>
+  <tr><td>M5</td><td>응시 시점 규칙 정확성</td><td>단위 테스트 케이스: 이수 반영 · 가장 늦은 학기 · 미배치 · 졸업 초과 · 판정 불가. 순수 함수 결정론 확인</td><td>전 케이스 통과</td><td>11-06</td></tr>
+  <tr><td>M6</td><td>NCS 연결률 · 태그 커버리지</td><td>학교별 학과 직무 라벨 중 NCS 세분류에 연결된 비율, 어떤 태그로도 도달 못 하는 학과·직무 수</td><td>첫 측정 후 확정</td><td>11-06</td></tr>
+  <tr><td>M7</td><td>새 학교 추가 비용</td><td>설정 파일만으로 추가 가능한가 · <b>어댑터 코드 줄 수</b>. 배화로 측정. <b>추가에 걸린 시간은 재현할 수 없어 측정하지 않는다</b>(v2 결정 17 ③)</td><td>첫 측정(배화)</td><td>11-06</td></tr>
+  <tr><td>M8</td><td>AI 호출 비용·지연·폴백 비율</td><td>호출당 <code>credits</code>(응답에 포함) · 응답 시간 · 폴백으로 넘어간 비율. 후보 모델을 같은 정답셋으로 비교해 "정확도가 비슷한 가장 싼 모델" 선택</td><td>첫 측정 후 확정</td><td>11-06</td></tr>
+  <tr><td>M9</td><td>자격증 판정 가능 범위</td><td>학교·학과별 안내 자격증 수 / 판정 가능 수 / 판정 불가 수</td><td>기준선 <b>34 / 242</b>(명지)</td><td>11-06, 12-11</td></tr>
+  <tr><td>M10</td><td>임베딩 후보 재현율@n</td><td>샘플 학과 정답 대비 후보 상위 n개에 정답이 들어오는 비율(도구 유용성만 판단)</td><td>첫 측정 후 확정</td><td>12-11</td></tr>
+  <tr><td>M11</td><td>end-to-end 시나리오 성공률</td><td>5.1의 데모 시나리오 4개를 손으로 / 자동 스크립트로 반복 실행</td><td>전 시나리오 성공</td><td>11-06, 12-11</td></tr>
+</table>
+<h3>측정 방식</h3>
+<ul>
+  <li><b>정답셋을 먼저 만든다</b>: 태그 문장 40 · 직무 추천 20 · 자격증 대응 3개 학과. 작성은 사람이 하고 파일(<code>eval/*.json</code>)로 버전 관리한다. 정답셋 작성이 첫 번째 작업량이다.</li>
+  <li>결과는 날짜별로 <code>eval/results/*.json</code>에 저장하고 보고서의 표를 거기서 만든다. 해커톤의 지표 측정 코드(<code>server/metrics.py</code>)를 확장하는 것으로 제안한다 <span class="badge todo">미확인</span> 코드 확인 후 확정.</li>
+  <li>측정에 쓰는 AI 호출 비용을 기록해 학교 FactChat 크레딧 소진 여부를 함께 본다.</li>
+</ul>
+
+<!-- 5 -->
+<h2>5. 5.4 일정 · 의존성 · 위험 <span class="badge draft">초안</span></h2>
+<p>기준: 오늘 10-05(일). 담당은 모두 미정이며 팀 구성(2~4인)이 정해지면 배정한다.</p>
+<table>
+  <tr><th style="width:120px">기간</th><th>목표</th><th style="width:240px">완료 기준</th></tr>
+  <tr><td><b>10-05 ~ 10-12</b></td><td>설계 확정(1/5~5/5 팀 승인) · <b>신청서 제출</b> · 사람인 앱 신청 · FactChat 키 · 정본 저장소 결정 · Figma 착수 · 숭의 사이트 확인</td><td>신청서 접수 확인, 정본 저장소 1개 지정</td></tr>
+  <tr><td><b>10-13 ~ 10-19</b></td><td>Alembic baseline · ID 이관(<code>mjc-</code>) · <code>schools/mjc.json</code> · 명지 어댑터 포장 · <b>학교 이메일 인증</b> · 키워드 사전 이관(core/support)</td><td>이관 검사 리포트(34/842 일치) · 명지 테스트 165 통과 유지</td></tr>
+  <tr><td><b>10-20 ~ 10-26</b></td><td>응시 시점·역방향 함수 + 테스트 · 직무 점수 함수 · FactChat 태그 추출 + 폴백 · NCS 적재 · 정답셋 작성</td><td>M5 전 케이스 통과, M2·M3 첫 측정 가능</td></tr>
+  <tr><td><b>10-27 ~ 11-02</b></td><td>진행 관리 API · 화면 S1(소개)·S2(로그인)·S4~S9 구현(Figma 반영) · 배화 어댑터(샘플 3학과) · 사람인 수동 샘플</td><td>데모 시나리오 1~3 동작</td></tr>
+  <tr><td><b>11-03 ~ 11-06</b></td><td>지표 첫 측정(M1~M9) · <b>중간보고서 작성·제출</b></td><td>중간보고서 접수</td></tr>
+  <tr><td><b>11-07 ~ 11-30</b></td><td>배화 완성 · 숭의(자료 확인 시) · 사람인 실데이터(승인 시) · 사전 확장 · 임베딩 도구 · 공고 패널 · 3D·리포트 반영 · <b>PDF 저장(S13)</b></td><td>배화 전 학과, 판정 가능 범위 확대 수치</td></tr>
+  <tr><td><b>12-01 ~ 12-11</b></td><td>안정화 · 최종 지표 · <b>최종보고서·발표 판넬</b></td><td>최종보고서 접수</td></tr>
+  <tr><td><b>12-18</b></td><td>본선 발표·시연</td><td>—</td></tr>
+</table>
+<h3>외부 의존성 — 일정을 막을 수 있는 것</h3>
+<table>
+  <tr><th>의존성</th><th>막히면</th><th>대응</th></tr>
+  <tr><td>FactChat API 키 (학교 키)</td><td>태그 추출 AI 불가</td><td><b>별명 폴백으로 동작</b>(AI 없이도 핵심 흐름은 돌아감). 키 발급을 10-12 전에 요청</td></tr>
+  <tr><td>사람인 앱 승인·약관</td><td>실제 공고 보조 근거 불가</td><td>수동 샘플로 시연. 보조 근거는 서비스 핵심이 아니라 영향 작음</td></tr>
+  <tr><td>숭의여대 자료 확보</td><td>3개교 완성 불가</td><td>11-06 범위 밖. 최종까지 확인되지 않으면 관리자 업로드 어댑터 또는 2개교 + "추가 가능" 증명</td></tr>
+  <tr><td>정본 저장소 · 인수인계 v2 정리</td><td>모든 구현의 출발점 지연</td><td>10-12 전에 결정(2/5 분석)</td></tr>
+  <tr><td>Figma 디자인 완성 시점</td><td>화면 구현 지연</td><td>S4~S9를 상태 표현 규칙(§3) 기준으로 먼저 구현하고 스타일은 나중에 입힘</td></tr>
+  <tr><td>정답셋 작성 인력</td><td>M2~M4 측정 지연</td><td>정답셋 작성을 10-20 주에 명시적으로 배정</td></tr>
+</table>
+<h3>위험</h3>
+<ul>
+  <li><b>키워드 사전 정밀도</b>가 낮으면 응시 시점 추천이 틀린다 → "추정" 라벨과 판정 불가 정직 표기, 샘플 대조(M4)로 사전 정비.</li>
+  <li><b>편성 학기 고정</b>이 배화·숭의에서도 성립하는지 미확인 → 어댑터 작성 때 개설 학기 표기 확인.</li>
+  <li><b>2~4인 작업량</b> → 11-06 범위를 5.1처럼 자르고, 12-11까지의 항목은 우선순위로 선별.</li>
+</ul>
+
+<!-- 6 -->
+<h2>6. 5.5 신청서 초안 <span class="badge draft">초안</span></h2>
+<p>신청 마감 <b>10-12(월) 23:59</b>, <code>mjc-aion.org/team/apply</code>. 챗봇 기준의 이전 초안은 폐기하고 이 서비스 핵심 기준으로 새로 썼다. <b>[대괄호]는 팀이 정해서 채울 자리</b>이며 글자 수는 공백 포함 실측치다. 1단계 배점: 문제인식·참신성 30 · AI 활용 계획 25 · 팀 구성·역할 20 · 의지 15 · 분야 적합성 10.</p>
+
+<div class="draftbox"><div class="lab">프로젝트명 (≤40자)</div>학과 맞춤 취업 로드맵 — 과목·자격증 시점 관리</div>
+<div class="draftbox"><div class="lab">한줄소개 (≤60자)</div>직무를 고르면 졸업이 보장되는 과목·자격증 로드맵을 만들고 학교 생활 진행까지 관리해 줍니다</div>
+
+<div class="draftbox"><div class="lab">문제 인식 및 아이디어 개요 (100~800자)</div>
+전문대 학생은 2~3년 안에 졸업요건, 자격증, 현장실습, 취업을 한꺼번에 끝내야 합니다. 그런데 수강 계획을 짤 때 손에 쥐는 것은 교육과정표 한 장이고, 자격증 정보는 학과 홈페이지에 따로 흩어져 있습니다. 그래서 "이 직무를 목표로 하면 어느 학기에 어떤 과목을 듣고, 그 과목을 들은 뒤 어떤 자격증을 언제 응시할 수 있는지"를 알려주는 곳이 없습니다. 자격증은 관련 과목을 들은 뒤에야 준비할 수 있고 과목은 정해진 학기에만 개설되기 때문에, 한 번 시점을 놓치면 졸업 전에 만회하기 어렵습니다. 저희는 해커톤에서 만든 졸업요건 검증 로드맵을 발전시켜, 학과와 직무를 고르면 졸업이 보장되는 학기별 과목 로드맵과 함께 자격증별 응시 가능 시점과 그 이유, 자격증을 공부하려면 어떤 과목을 들어야 하는지를 보여주고, 이수 과목과 자격증 진행 상황을 학기마다 관리하게 해 주는 서비스를 만들고자 합니다. 학교 이메일로 인증하면 명지전문대·배화여대·숭의여대 등 학교별 교육과정으로 이용할 수 있게 확장합니다.</div>
+
+<div class="draftbox"><div class="lab">활용 예정 AI 도구</div>Claude(설계·코드 작성·검증), FactChat(학교 제공 LLM API — 관심사 문장에서 태그 추출), BGE-M3(오픈소스 임베딩 — 사전·연결 후보 생성) <span class="small">※ 신청서의 선택지(7개)는 사이트에서 확인해 맞춰야 함 <span class="badge todo">미확인</span></span></div>
+
+<div class="draftbox"><div class="lab">AI 활용 계획 (100~800자)</div>
+AI는 "판단"이 아니라 "입력을 정리하고 후보를 제안하는 곳"에만 쓰고, 졸업 판정과 시점 계산은 코드가 합니다. ① 학생이 쓴 관심사 문장을 FactChat이 미리 정한 태그 목록에서 고르게 합니다. 목록에 없는 값은 버리고, AI가 실패하면 키워드 매칭과 태그 카드 선택으로 넘어가 AI 없이도 동작합니다. ② 오픈소스 임베딩 모델 BGE-M3로 직무와 국가직무능력표준(NCS) 연결, 과목과 자격증 연결 후보를 오프라인에서 제안받고, 사람이 확인한 것만 데이터에 반영합니다. ③ 졸업요건 검증기와 응시 시점 계산은 결정론 규칙 코드로, AI가 만든 결과를 그대로 믿지 않습니다. 해커톤에서 1차 생성 15.0%였던 졸업요건 충족률이 검증 루프 후 99.3%(274개 시나리오)가 된 방식을 이어갑니다. ④ 태그 추출·직무 추천·자격증 대응은 정답셋을 만들어 정확도를 측정하고, 정확도가 비슷하면 가장 저렴한 모델을 선택합니다. ⑤ 개발 과정에서는 Claude로 설계 검토와 테스트를 하며 기록을 남깁니다.</div>
+
+<div class="draftbox"><div class="lab">팀 역할 분담 계획 (50~500자)</div>
+봉준표(정보통신공학과 3학년, 팀장): 졸업요건 검증 로드맵 엔진과 자격증 응시 시점·과목 연결 계산, 평가 정답셋과 보고서를 맡습니다. [팀원 A 이름·학과]: 학교 이메일 인증, 서버·DB, 학교별 졸업요건 설정과 학교 어댑터를 맡습니다. [팀원 B 이름·학과]: Figma 화면 설계와 프론트엔드 구현을 맡습니다. 매주 1회 진행 점검을 하고 모든 작업은 GitHub 이슈와 PR로 관리합니다. [인원이 다르면 수정]</div>
+
+<div class="draftbox"><div class="lab">참여 동기 및 각오 (50~500자)</div>
+학교 생활에서 "어느 학기에 무엇을 해야 하는지"를 몰라 시점을 놓치는 불편을 직접 해결하고 싶어 참가합니다. 해커톤에서 졸업요건 검증 로드맵을 이미 만들어 보았고, 이번에는 자격증 응시 시점과 진행 관리를 더해 실제로 쓸 수 있는 서비스로 키우겠습니다. 중간보고서(11월 6일)까지 명지전문대 핵심 흐름과 배화여대 확장 사례를, 최종(12월 11일)까지 3개교와 채용 정보 연동을 완성한다는 주간 일정을 세웠고, 매주 측정한 지표로 진행을 확인해 일정을 지키겠습니다.</div>
+
+<div class="draftbox"><div class="lab">희망 멘토 분야</div>AI 기반 웹·앱 개발 (대안: 데이터 분석·시각화)</div>
+
+<div class="box warn">
+  <b>사실 확인이 필요한 문장</b> — 신청서에 쓴 수치는 모두 이 저장소·코드에서 확인한 것만 사용했다: 졸업요건 충족률 15.0% → 99.3%(274 시나리오), 명지 34개 학과. 숭의여대를 "명지·배화·숭의 등"에 넣은 것은 최종 목표이므로, 숭의 자료가 확인되지 않으면 문구를 <b>"배화여대 등"</b>으로 줄이는 것이 안전하다 <span class="badge todo">미확인</span>. 프로젝트명은 v2 §13 권고(학교명을 넣지 않는다)에 맞춰 학교명 없이 지었다.
+</div>
+
+<!-- 7 -->
+<h2>7. 새 결정</h2>
+<table>
+  <tr><th style="width:52px">#</th><th style="width:150px">주제</th><th>결정</th><th>비고</th></tr>
+  <tr><td><b>33</b></td><td>11-06 범위</td><td>명지 핵심 흐름 + 진행 관리 + 배화 어댑터. 숭의·사람인 실데이터·전 계열 사전·임베딩 도구·공고 패널은 12-11</td><td>5.1</td></tr>
+  <tr><td><b>34</b></td><td>화면</td><td>진행 관리는 신규 화면(S9). 시각 디자인은 Figma, 이 문서는 화면 목록·데이터·상태 표현까지. React 추천</td><td>5.2. 프레임워크 확정은 팀</td></tr>
+  <tr><td><b>35</b></td><td>평가</td><td>해커톤 지표 계승 + 신규 지표, 목표값은 첫 측정 후 확정, 정답셋 선작성</td><td>5.3</td></tr>
+  <tr><td><b>36</b></td><td>일정</td><td>주 단위 배치, 외부 의존성별 대응(키 없으면 폴백·수동 샘플)</td><td>5.4. 담당 미정</td></tr>
+  <tr><td><b>37</b></td><td>신청서</td><td>서비스 핵심 기준 새 초안, 팀·역할 빈 자리</td><td>5.5. 챗봇 초안 폐기</td></tr>
+  <tr><td><b>38</b></td><td>v2 정합</td><td>게스트 모드 제거·공개 소개 페이지(S1)·평가 방식(top-3 포함률·2인 교차 라벨링·코드 줄 수)·PDF 저장(S13)·데이터 기준일 고정 표기를 인수인계 v2 결정 9·16·17·18에 맞춰 반영</td><td>5.1~5.3. 작성 후 v2를 확인해 수정</td></tr>
+</table>
+<p>결정 번호는 4/5의 32번 다음으로 이어 붙였다. 팀원 쪽 번호와 겹치면 병합 때 다시 부여한다.</p>
+
+<!-- 8 -->
+<h2>8. 미확인 사항과 확인 방법 <span class="badge todo">미확인</span></h2>
+<table>
+  <tr><th>항목</th><th>영향</th><th>확인 방법</th><th>담당</th></tr>
+  <tr><td>팀 인원 · 역할(신청서 역할 칸)</td><td>1단계 심사 20점</td><td>10-12 전 확정</td><td>준표</td></tr>
+  <tr><td>신청서 AI 도구 선택지(7개)·실제 입력 화면</td><td>신청서 제출</td><td><code>mjc-aion.org/team/apply</code> 확인</td><td>미정</td></tr>
+  <tr><td>프론트 프레임워크(React/Vue) · Figma 일정 · 모바일 우선 여부</td><td>S4~S9 구현 일정</td><td>팀 결정, 디자인 담당 지정</td><td>미정</td></tr>
+  <tr><td><code>server/metrics.py</code>를 지표 측정에 확장할 수 있는지</td><td>M1·M9 측정 방식</td><td>코드 확인</td><td>미정</td></tr>
+  <tr><td>FactChat 키·무료 nano의 API 사용·학교 키로 타 학교 요청 가능 여부</td><td>M2·M8, 학교 확장</td><td>3/5 §10 · 키 수령 후 확인</td><td>미정</td></tr>
+  <tr><td>배화·숭의의 개설 학기 표기·현장중심 표시</td><td>시점 계산 전제(4.2), 현장중심 표시(3.5)</td><td>어댑터 작성 때 샘플 학과 3곳</td><td>미정</td></tr>
+  <tr><td>2/5 §11의 미확인(숭의 자료 · 정본 저장소 · 사람인 약관 · 이메일 도메인)</td><td>일정 전체</td><td>2/5의 확인 방법 그대로</td><td>미정</td></tr>
+  <tr><td>로드맵 PDF 렌더 방식(서버 HTML→PDF / 브라우저 인쇄) · 한글 폰트 · 포함 내용 확정</td><td>S13(12-11)</td><td>구현 전 두 방식을 샘플 1장으로 비교</td><td>미정</td></tr>
+</table>
+
+<!-- 9 -->
+<h2>9. 전체 설계 요약 (1/5 ~ 5/5)</h2>
+<table>
+  <tr><th style="width:150px">설계</th><th>핵심</th><th style="width:130px">문서</th></tr>
+  <tr><td>1/5 전체 구조</td><td>학교 어댑터 → 공통 스키마(school_id) → 직무 추천 → 로드맵+검증기 → 자격증 시점. AI는 최소.</td><td><code>handoff/index.html</code> §6</td></tr>
+  <tr><td>2/5 학교·시장 데이터</td><td>Alembic·ID 접두사, 학교 설정 파일, 어댑터 4개, 학교별 졸업요건(판정/안내), NCS 적재, 요구 항목 사전, 사람인 수집·필터</td><td><code>design-2-sources.html</code> (팀원 작성, 그대로)</td></tr>
+  <tr><td>3/5 추천 엔진</td><td>학생 눈높이 태그 → NCS → 학교별 직무, 관심사 × 학과 배정 학점, 자격증 두 목록, 현장중심 구분, AI 폴백</td><td><code>design-3-recommend.html</code></td></tr>
+  <tr><td>4/5 자격증·진행 관리</td><td>키워드 사전, 응시 시점(엔진 불변), 역방향 4상태, 진행 관리, 자격증 준비도, 오프라인 임베딩</td><td><code>design-4-gap.html</code></td></tr>
+  <tr><td>5/5 화면·평가·일정</td><td>11-06 범위, 화면 인벤토리·상태 표현, 지표, 일정, 신청서 초안</td><td>이 문서</td></tr>
+</table>
+<div class="box">설계 5개가 모두 초안 이상으로 정리되었다. <b>다음은 설계 전체에 대한 팀 승인</b>이며, 승인 뒤에 구현 계획(작업 단위·순서·테스트)을 작성한다. 설계 승인 전에는 코드를 작성하지 않는다.</div>
+
+<p class="small" style="margin-top:40px">docs/design/design-5-ui-eval.html · 2026-10-05 · design-2~4를 기준으로 작성. 이 문서가 바뀌면 같은 폴더에 새 버전을 만들고 달라진 점을 적는다.</p>
+</body>
+</html>

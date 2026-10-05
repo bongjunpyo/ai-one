@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI:ON 2026 문서 목차</title>
+<style>
+:root{--bg:#fff;--fg:#1c1f23;--mu:#667;--bd:#d9dde3;--ac:#1a56db}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e6e8eb;--mu:#9aa3ad;--bd:#2c3138;--ac:#7aa7ff}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 system-ui,"Malgun Gothic",sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px}
+h1{font-size:1.5rem}h2{font-size:1.1rem;margin-top:2rem;border-bottom:1px solid var(--bd);padding-bottom:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--bd);padding:6px 10px;text-align:left;vertical-align:top}
+a{color:var(--ac)}code{background:rgba(127,127,127,.15);padding:1px 5px;border-radius:4px}.mu{color:var(--mu)}
+</style></head><body><main>
+<h1>AI:ON 2026 — 문서 목차</h1>
+<p class="mu">주제: hackathon_mjc 로드맵 고도화(채용시장 연동 · 여러 학교 확장 · 개인화 심화). 서비스 핵심: 학과 → 직무 → 로드맵 → 자격증 응시 시점 → 자격증 공부용 과목 → 학교 생활 진행 관리.</p>
+
+<h2>읽는 순서 (현재 기준)</h2>
+<table>
+<tr><th>#</th><th>문서</th><th>내용</th></tr>
+<tr><td>1</td><td><a href="handoff/index_v2.html">handoff/index_v2.html</a></td><td><b>현재 기준선(v2)</b>. 설계 1/5 + 2차 검토 결정 12~19. 모든 설계의 상위 기준</td></tr>
+<tr><td>2</td><td><a href="design/design-2-sources.html">design/design-2-sources.html</a></td><td>설계 2/5 데이터 출처·수집 (팀원 작성, 원본 그대로)</td></tr>
+<tr><td>3</td><td><a href="design/design-3-recommend.html">design/design-3-recommend.html</a></td><td>설계 3/5 관심사 → 직무·자격증 추천 (결정 21~26)</td></tr>
+<tr><td>4</td><td><a href="design/design-4-gap.html">design/design-4-gap.html</a></td><td>설계 4/5 자격증 시점·역방향 과목·진행 관리 (결정 27~32)</td></tr>
+<tr><td>5</td><td><a href="design/design-5-ui-eval.html">design/design-5-ui-eval.html</a></td><td>설계 5/5 화면·평가·일정·신청서 초안 (결정 33~38)</td></tr>
+</table>
+
+<h2>보관 자료</h2>
+<table>
+<tr><td><a href="handoff/index.html">handoff/index.html</a></td><td>인수인계 v1 (v2의 이전 버전, 보관)</td></tr>
+<tr><td><a href="archive-chatbot-phase/analysis.html">archive-chatbot-phase/</a></td><td>챗봇 단계 분석·검토 (방향 전환 전, 참고용)</td></tr>
+<tr><td><a href="research/ibetter/">research/ibetter/</a></td><td>ask.ibetter.kr 관찰·분석 원자료</td></tr>
+</table>
+
+<h2>폴더 규칙</h2>
+<ul>
+<li>루트에는 <code>README.md</code>와 <code>docs/</code>만 둔다.</li>
+<li>설계 문서는 <code>docs/design/</code>, 인수인계는 <code>docs/handoff/</code>.</li>
+<li>충돌 시 우선순위: v2 결정(1~19) → 설계 문서의 새 결정. 어긋나면 문서에 명시한다.</li>
+<li>force push 금지. 수정은 새 커밋으로.</li>
+</ul>
+</main></body></html>

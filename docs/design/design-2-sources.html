@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>설계 2/5 — 학교 어댑터와 시장 데이터 수집 (design-2-sources)</title>
+<style>
+  :root { --ink:#1f2328; --muted:#59636e; --line:#d0d7de; --bg:#ffffff; --soft:#f6f8fa;
+          --ok:#1a7f37; --ok-bg:#dafbe1; --draft:#9a6700; --draft-bg:#fff8c5;
+          --todo:#cf222e; --todo-bg:#ffebe9; --fact:#0969da; --fact-bg:#ddf4ff; }
+  body { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+         color:var(--ink); background:var(--bg); line-height:1.65; max-width:960px; margin:0 auto; padding:32px 20px 80px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  h2 { font-size:20px; margin:44px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:16px; margin:26px 0 8px; }
+  p, li { font-size:15px; }
+  .meta { color:var(--muted); font-size:14px; margin-bottom:18px; }
+  .meta b { color:var(--ink); }
+  .badge { display:inline-block; font-size:12px; font-weight:600; padding:1px 8px; border-radius:999px; vertical-align:middle; margin-left:4px; }
+  .ok { background:var(--ok-bg); color:var(--ok); }
+  .draft { background:var(--draft-bg); color:var(--draft); }
+  .todo { background:var(--todo-bg); color:var(--todo); }
+  .fact { background:var(--fact-bg); color:var(--fact); }
+  table { border-collapse:collapse; width:100%; margin:12px 0 18px; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); font-weight:600; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:13px; }
+  code { background:var(--soft); padding:1px 5px; border-radius:4px; }
+  pre { background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:12px 14px; overflow-x:auto; line-height:1.5; }
+  .box { border:1px solid var(--line); border-left:4px solid var(--fact); background:var(--soft); padding:12px 16px; border-radius:6px; margin:14px 0; font-size:14px; }
+  .box.warn { border-left-color:var(--draft); }
+  .box.danger { border-left-color:var(--todo); }
+  .toc { background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:12px 20px; font-size:14px; }
+  .toc ol { margin:6px 0; padding-left:20px; }
+  .flow { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:13px; white-space:pre; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:12px 14px; overflow-x:auto; }
+  .small { font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+
+<h1>설계 2/5 — 학교 어댑터와 시장 데이터 수집</h1>
+<div class="meta">
+  AI:ON 2026 · 로드맵 에이전트 고도화 · <b>design-2-sources.html</b><br>
+  작성일 <b>2026-10-05</b> · 상태 <b>팀 승인 완료 (2.1 ~ 2.8)</b> · 기준 문서 <code>docs/handoff/index.html</code> v2 (읽기 전용)<br>
+  다음 단계 → <code>design-3-recommend.html</code> (관심사 기반 추천 엔진)
+</div>
+
+<div class="box">
+  <b>이 문서의 위치</b> — 인수인계 문서 §7 "2/5 · 학교 어댑터와 시장 데이터 수집"의 질문에 팀이 답한 결과입니다.
+  인수인계 문서 §4(결정 1~19)·§13과 충돌하는 내용은 없으며, <b>새 결정 1건(결정 20, 공고 추천 패널)</b>을 추가했습니다(§10).
+  상태 표시: <span class="badge ok">확정</span> 팀이 정함 · <span class="badge draft">초안</span> 세부는 구현 때 확인 ·
+  <span class="badge todo">미확인</span> 사실 여부를 아직 모름 · <span class="badge fact">확인됨</span> 조사된 사실
+</div>
+
+<div class="toc">
+  <b>목차</b>
+  <ol>
+    <li>한눈에 보기 — 2/5에서 정한 것</li>
+    <li>2.1 식별자 이관 · DB 마이그레이션</li>
+    <li>2.2 공통 스키마 — 학교 설정 파일</li>
+    <li>2.3 어댑터 인터페이스 (4개)</li>
+    <li>2.4 학교별 졸업요건 — 판정 규칙 / 안내 규칙</li>
+    <li>2.5 NCS 적재 · 학과 직무 라벨 연결</li>
+    <li>2.6 요구 항목 사전 (Q-Net + NCS 능력단위)</li>
+    <li>2.7 사람인 OpenAPI 수집 · 공고 추천 패널</li>
+    <li>2.8 학력·경력 필터</li>
+    <li>새 결정 · 인수인계 문서와 달라지는 점</li>
+    <li>미확인 사항과 확인 방법</li>
+    <li>구현 전 할 일 · 3/5에 넘기는 것</li>
+  </ol>
+</div>
+
+<!-- 1 -->
+<h2>1. 한눈에 보기 — 2/5에서 정한 것</h2>
+<table>
+  <tr><th style="width:52px">#</th><th style="width:170px">주제</th><th>결정</th><th style="width:70px">상태</th></tr>
+  <tr><td>2.1</td><td>DB 이관</td><td>해커톤 DB는 비우고 새 구조로 시작. Alembic 도입(첫 리비전 = 새 스키마 baseline). 기존 계정·저장 로드맵은 옮기지 않음. 학과 JSON은 스크립트로 <code>mjc-</code> 접두사 부여 + 자동 검사.</td><td><span class="badge ok">확정</span></td></tr>
+  <tr><td>2.2</td><td>공통 스키마</td><td>학교당 설정 파일 1개 <code>data/schools/{school_id}.json</code>. 학과 데이터는 <code>data/depts/{school_id}/</code> 아래. 서버 기동 시 읽어 <code>schools</code> 테이블에 적재.</td><td><span class="badge ok">확정</span></td></tr>
+  <tr><td>2.3</td><td>어댑터</td><td>입구는 학교마다 다르고 출구는 동일(학과 JSON + <code>_report.json</code>). 어댑터 4개: 명지(기존 pipeline 포장) · 배화(HTML 표) · 숭의(형태 미확인) · <b>관리자 업로드(CSV/XLSX)</b>.</td><td><span class="badge ok">확정</span></td></tr>
+  <tr><td>2.4</td><td>졸업요건</td><td>규칙을 <b>판정 규칙</b>(검증기가 ✓/✗)과 <b>안내 규칙</b>(판정 없이 안내만)으로 나눠 설정 파일에 기록. 규칙마다 출처 URL + 확인 날짜.</td><td><span class="badge ok">확정</span></td></tr>
+  <tr><td>2.5</td><td>NCS</td><td>표 3개(<code>ncs_units</code>·<code>ncs_unit_certs</code>·<code>dept_ncs_links</code>). 학과 직무 라벨 ↔ NCS 세분류 연결은 <b>이름 자동 매칭 후보 → 팀원 확인 → 파일 저장</b>. 미연결은 숫자로 노출.</td><td><span class="badge ok">확정</span></td></tr>
+  <tr><td>2.6</td><td>요구 항목 사전</td><td>Q-Net 국가자격 전체 + NCS 능력단위명. 사전 한 줄 = 정식 이름·코드·별명들[]. 별명은 팀원이 채우고 "미분류 상위 50개"를 보며 키움. AI 사용 없음.</td><td><span class="badge ok">확정</span></td></tr>
+  <tr><td>2.7</td><td>사람인 수집</td><td>사람인 직무코드(<code>job_cd</code>) 중심 요청, 검색어는 보조. 응답 전부 저장. 수동 샘플은 같은 칸에 <code>source=manual</code>, 학과별 10건. <b>공고 추천 패널 추가(결정 20)</b>.</td><td><span class="badge ok">확정</span></td></tr>
+  <tr><td>2.8</td><td>학력·경력 필터</td><td>§13 표 그대로. 신입/경력(3)에 최소 연차가 비어 있으면 <b>포함</b>. 요청 단계에서 거르지 않고 <b>전부 받아 저장 후 필터</b>(한도 부족 시 켤 수 있는 설정값만 둠).</td><td><span class="badge ok">확정</span></td></tr>
+</table>
+
+<!-- 2 -->
+<h2>2. 2.1 식별자 이관 · DB 마이그레이션 <span class="badge ok">확정</span></h2>
+<p><b>배경</b> — 결정 14로 <code>dept_id = "mjc-itc"</code>, <code>course_id = "mjc-itc-인터넷프로그래밍"</code>처럼 학교 접두사를 붙인다. 결정 9로 인증 방식이 학번·비밀번호에서 학교 이메일 인증으로 바뀌어 <code>users</code> 테이블 자체가 달라진다. 해커톤 저장소에는 마이그레이션 도구가 없고 스키마 변경 시 <code>docker compose down -v</code>로 DB를 지우는 방식이었다(인수인계 §5).</p>
+
+<h3>선택지와 결정</h3>
+<table>
+  <tr><th style="width:60px">안</th><th>내용</th><th>결과</th></tr>
+  <tr><td><b>A</b></td><td>Alembic 도입 + 해커톤 DB는 초기화(기존 계정 이관 없음)</td><td><b>채택</b></td></tr>
+  <tr><td>B</td><td>Alembic 도입 + 기존 users·completed_courses·saved_roadmaps의 course_id까지 데이터 마이그레이션</td><td>미채택 — 인증 모델이 바뀌어 재가입이 필요하고, 해커톤 DB에 보존할 실제 사용자 데이터가 없다고 판단</td></tr>
+  <tr><td>C</td><td>Alembic 없이 <code>down -v</code> 유지</td><td>미채택 — 2/5~4/5에서 테이블이 계속 늘어나(schools·NCS·채용공고·사전) 시연 직전 데이터 소실 위험</td></tr>
+</table>
+
+<h3>할 일</h3>
+<ul>
+  <li><b>JSON 이관 스크립트</b> <code>scripts/migrate_ids.py</code>: <code>data/depts/*.json</code> → <code>data/depts/mjc/*.json</code>. <code>dept_id</code>·<code>course_id</code>에 <code>mjc-</code> 접두사, 각 파일에 <code>school_id: "mjc"</code> 추가.</li>
+  <li><b>자동 검사</b>(스크립트가 리포트로 남김): 변환 전후 학과 수(34)·과목 수(842) 일치 · course_id 전역 유일성 · <code>talent_type</code>·<code>field_based</code>·<code>ncs</code> 값 보존 · 접두사 없는 ID 0건.</li>
+  <li><b>Alembic</b>: <code>server/alembic/</code> 생성, 첫 리비전을 새 스키마 전체의 baseline으로. 이후 모든 스키마 변경은 리비전으로만.</li>
+  <li><b>users 재설계 시 함께</b>: <code>DELETE /me</code>(탈퇴) 추가 — 실제 학교 이메일로 가입을 받으므로 개인정보 최소화 원칙(§9)상 필요. 해커톤 미해결 이슈 해소.</li>
+  <li>"이수 과목은 course_id 배열로만 전달(과목명 문자열 금지)" 규칙은 그대로 유지.</li>
+</ul>
+
+<!-- 3 -->
+<h2>3. 2.2 공통 스키마 — 학교 설정 파일 <span class="badge ok">확정</span></h2>
+<p><b>원칙</b> — "새 학교 = 설정 파일 1개 + 어댑터 1개"(결정 8). 설정은 Git으로 관리되는 파일이 정본이고, DB의 <code>schools</code> 테이블은 서버 기동 시 이 파일을 읽어 채우는 사본이다(화면 표시·이메일 도메인 판별용). 관리자 UI로 DB에서 직접 관리하는 B안은 지금 범위에서 과하다고 보아 미채택.</p>
+
+<h3>폴더 구조</h3>
+<pre>data/
+├─ schools/
+│  ├─ mjc.json          ← 명지전문대 설정 (아래 예시)
+│  ├─ baewha.json       ← 배화여대 (조사 후 채움)
+│  └─ soongeui.json     ← 숭의여대 (조사 후 채움)   ※ school_id 표기는 팀이 확정
+├─ depts/
+│  ├─ mjc/   itc.json, ... , _report.json
+│  ├─ baewha/ ...
+│  └─ soongeui/ ...
+├─ ncs/
+│  ├─ units.csv, unit_certs.csv            ← 공공데이터포털 원본 (2.5)
+│  └─ dept_links/mjc.json, baewha.json ... ← 학과 직무 라벨 ↔ NCS 연결 (팀원 확인본)
+├─ dict/
+│  ├─ certs.json        ← Q-Net 자격종목 사전 (2.6)
+│  └─ ncs_units.json    ← 능력단위명 사전 (2.6)
+└─ jobs/
+   ├─ saramin_jobcode_map.json   ← NCS 세분류 ↔ 사람인 직무코드 (2.7)
+   └─ manual/{school_id}/{dept_id}.json  ← 승인 전 수동 샘플 (2.7)</pre>
+
+<h3>학교 설정 파일 예시 — <code>data/schools/mjc.json</code></h3>
+<pre>{
+  "school_id": "mjc",
+  "name": "명지전문대학교",
+  "school_type": "junior_college",        // 전문대 — 결정 19 필터 선택용. "university"는 설정값만 존재
+  "email_domains": [],                      // 미확인 — 기존 auth.py의 값을 옮겨 적을 것
+  "status": "ready",                        // ready | preparing
+  "adapter": "mjc",                         // 2.3 어댑터 이름
+  "llm": { "provider": "factchat", "key_ref": null },   // null이면 팀 공용 키 (3/5에서 확정)
+  "grad_rules": { ... 2.4 참조 ... },
+  "sources": [
+    { "label": "교육과정 게시판", "url": "…", "checked_at": "2026-10-05" }
+  ]
+}</pre>
+
+<h3>학과 JSON — 기존 스키마에 더해지는 필드</h3>
+<table>
+  <tr><th>필드</th><th>변경</th><th>이유</th></tr>
+  <tr><td><code>school_id</code></td><td>신규 (필수)</td><td>학교 섞임 방지. 모든 조회는 세션의 school_id로만</td></tr>
+  <tr><td><code>dept_id</code>, <code>courses[].course_id</code></td><td><code>{school_id}-</code> 접두사</td><td>결정 14</td></tr>
+  <tr><td><code>certificates[]</code></td><td>문자열 유지 + <code>certificates_linked[]</code> 신규 ({name, qnet_code|null})</td><td>자격증을 Q-Net 코드와 연결 가능한 형태로(설계 1/5 "확장"). 코드 연결은 2.6 사전으로 수행, 못 찾으면 null</td></tr>
+  <tr><td><code>curriculum_year</code></td><td>신규</td><td>교육과정 적용 연도(미확인 사항 §11). 현재 명지 데이터는 2026</td></tr>
+  <tr><td><code>source_url</code>, <code>extraction_confidence</code></td><td>유지</td><td>기존</td></tr>
+</table>
+
+<!-- 4 -->
+<h2>4. 2.3 어댑터 인터페이스 <span class="badge ok">확정</span></h2>
+<p><b>원칙</b> — 입구(URL·HTML·PDF·업로드 파일)는 학교마다 달라도, 출구는 모두 똑같다. 그 뒤의 추천 엔진·검증기·갭 분석은 어느 학교 데이터인지 몰라도 동작한다.</p>
+<div class="flow">[학교 홈페이지 / 파일]  →  어댑터 (학교마다 다름)  →  ① data/depts/{school_id}/*.json   (공통 스키마, 접두사 포함)
+                                                    ② data/depts/{school_id}/_report.json (품질 보고서)</div>
+
+<h3>공통 규약</h3>
+<pre>class SchoolAdapter:
+    school_id: str
+    def collect(self, source) -> RawBundle        # 입구: URL·파일 등. 학교마다 다름
+    def transform(self, raw) -> list[DeptJSON]    # 출구 ①: 공통 스키마 (접두사 부여 포함)
+    def report(self, depts) -> ReportJSON         # 출구 ②: 품질 보고서
+# CLI:  python -m pipeline.run --school mjc [--source URL|FILE] --out data/depts/mjc/</pre>
+
+<h3>품질 보고서 <code>_report.json</code> — 해커톤 방식 유지 + 추가 항목</h3>
+<table>
+  <tr><th>항목</th><th>설명</th><th>출처</th></tr>
+  <tr><td>학과 수 · 과목 수 · 학과별 과목 수</td><td>기존</td><td>해커톤</td></tr>
+  <tr><td>파싱 실패 표/페이지 수, <code>extraction_confidence</code> 분포</td><td>기존</td><td>해커톤</td></tr>
+  <tr><td><code>field_based</code>·<code>ncs</code> 표시 과목 수</td><td>현장실습 표시의 재료</td><td>해커톤</td></tr>
+  <tr><td><b>자격증 코드 연결률</b></td><td>certificates 중 Q-Net 코드가 붙은 비율 — 비공학 계열 판정 가능 범위를 드러냄(결정 12)</td><td>신규 (2.6)</td></tr>
+  <tr><td><b>직무 라벨 NCS 연결률</b></td><td>talent_types·careers 중 NCS 세분류에 연결된 비율, 미연결 목록</td><td>신규 (2.5)</td></tr>
+  <tr><td><b>졸업요건 판정 가능 항목 수 / 안내 항목 수</b></td><td>2.4 규칙 종류별 집계</td><td>신규 (2.4)</td></tr>
+  <tr><td>수집일 · 소스 URL · 어댑터 이름 · 어댑터 코드 줄 수</td><td>결정 17 지표("설정 파일만으로 추가 가능 여부 + 어댑터 코드 줄 수")의 원자료</td><td>신규</td></tr>
+</table>
+
+<h3>어댑터 4개</h3>
+<table>
+  <tr><th style="width:110px">어댑터</th><th>입구</th><th>상태</th><th>비고</th></tr>
+  <tr><td><code>mjc</code></td><td>학교 게시판(menu_idx=2207) 순회 → 교육과정 PDF → 코드 파싱(LLM 폴백)</td><td><span class="badge fact">있음</span></td><td>기존 <code>pipeline/collect.py · extract_all.py · parse_table.py · collect_dept_info.py</code>를 위 규약으로 감싼다. 로직 수정 없음, 출력에 접두사·school_id만 추가</td></tr>
+  <tr><td><code>baewha</code></td><td>학과 페이지 HTML 본문 표(학년·학기·과목코드·이수구분·교과목명·학점·이론/실습) 파싱. 자격증은 별도 섹션 텍스트. 지난 교육과정 드롭다운 있음</td><td><span class="badge draft">작성 예정</span></td><td>컴퓨터공학과 페이지 1곳만 확인됨. <b>다른 학과도 같은 구조인지 미확인</b> → 3개 학과 샘플로 먼저 확인</td></tr>
+  <tr><td><code>soongeui</code></td><td><span class="badge todo">미확인</span> 공식 사이트·교육과정 공개 형태를 사람이 브라우저로 먼저 확인</td><td><span class="badge todo">미확인</span></td><td>전문대학포털(procollege.kr)에서 학과 목록만 확인됨. 형태 확인 후 배화처럼 코드 작성하거나, 아래 업로드 어댑터로 대체</td></tr>
+  <tr><td><code>upload</code></td><td>관리자가 <b>공통 양식 CSV/XLSX</b>를 업로드</td><td><span class="badge ok">신규 채택</span></td><td>§13 미채택 제안 → 채택. 용도 ① 숭의 보험 ② "새 학교 = 설정 파일 + 표 1개" 시연 ③ 결정 17 지표 증명. <b>관리자 전용 경로</b>로만 노출</td></tr>
+</table>
+
+<h3>업로드 어댑터 — 공통 양식 (CSV 열)</h3>
+<pre>dept_id, dept_name, years, course_name, year, semester, credits, category(전공|교양), required(Y|N),
+talent_type, ncs(Y|N), field_based(Y|N)
+# 별도 시트/파일: certificates (dept_id, name), careers (dept_id, name), talent_types (dept_id, name)
+# 접두사는 어댑터가 school_id로 자동 부여. 업로드 결과도 _report.json을 똑같이 생성.</pre>
+
+<!-- 5 -->
+<h2>5. 2.4 학교별 졸업요건 — 판정 규칙 / 안내 규칙 <span class="badge ok">확정</span></h2>
+<p><b>원칙</b> — "판정할 수 있는 것만 판정한다"(§9). 자료로 확인할 수 없는 요건(졸업인증제·총 졸업학점 등)은 ✓를 내지 않고 <b>안내</b>로만 보여준다. 명지의 "총 졸업학점(110/75) 미판정" 원칙을 전 학교로 확장한 것. 안내 규칙을 아예 숨기는 B안은 학생이 "졸업요건 충족 ✓"만 보고 다른 요건을 놓칠 수 있어 미채택.</p>
+
+<h3>설정 형식 — <code>grad_rules</code> (명지 값, 해커톤 DESIGN.md 기준)</h3>
+<pre>"grad_rules": {
+  "by_years": {
+    "3": { "major_credits": 66, "liberal_required_credits": 3, "min_semesters": 6 },
+    "2": { "major_credits": 45, "liberal_required_credits": 3, "min_semesters": 4 }
+  },
+  "injected_courses": [                          // 교육과정표에 없지만 교양필수를 채우는 과목 (결정 13)
+    { "name": "인성채플", "credits": 1, "category": "교양", "required": true },
+    { "name": "성경과삶", "credits": 2, "category": "교양", "required": true }
+  ],
+  "advisory_rules": [                            // 안내 규칙 — 판정하지 않고 로드맵 하단에 표시
+    { "label": "총 졸업학점", "note": "3년제 110 · 2년제 75. 교양선택·일반선택이 데이터에 없어 판정하지 않음",
+      "source_url": "…", "checked_at": "2026-10-05" }
+  ],
+  "sources": [ { "label": "학칙/교육과정 안내", "url": "…", "checked_at": "2026-10-05" } ]
+}</pre>
+<p class="small">검증기(<code>validator.py</code>)는 <code>by_years</code>·<code>injected_courses</code>만 읽는다. <code>advisory_rules</code>는 화면·PDF 렌더에서만 쓴다. 미달 항목 반환 형식 {rule, label, required, actual, fix}는 유지.</p>
+
+<h3>배화·숭의 조사 체크리스트 (담당자가 학칙·교육과정 페이지를 보고 채움)</h3>
+<table>
+  <tr><th>조사 항목</th><th>명지 값 (참고)</th><th>배화</th><th>숭의</th></tr>
+  <tr><td>2년제 / 3년제 전공 최소 학점</td><td>45 / 66</td><td><span class="badge todo">미확인</span></td><td><span class="badge todo">미확인</span></td></tr>
+  <tr><td>교양필수 학점 + 지정 과목명</td><td>3 (인성채플 1 + 성경과삶 2)</td><td><span class="badge todo">미확인</span></td><td><span class="badge todo">미확인</span></td></tr>
+  <tr><td>최소 재학 학기</td><td>4 / 6</td><td><span class="badge todo">미확인</span></td><td><span class="badge todo">미확인</span></td></tr>
+  <tr><td>채플·종교 과목 유무</td><td>있음</td><td><span class="badge todo">미확인</span></td><td><span class="badge todo">미확인</span></td></tr>
+  <tr><td>졸업인증제·비교과 요건 (→ 안내 규칙 후보)</td><td>미조사</td><td><span class="badge todo">미확인</span></td><td><span class="badge todo">미확인</span></td></tr>
+  <tr><td>교육과정 적용 연도 기준 (입학년도? 현재년도?)</td><td><span class="badge todo">미확인</span></td><td><span class="badge todo">미확인</span> (지난 교육과정 드롭다운 있어 유리)</td><td><span class="badge todo">미확인</span></td></tr>
+  <tr><td>출처 URL + 확인 날짜</td><td>—</td><td></td><td></td></tr>
+</table>
+<div class="box warn">배화 교육과정 표에 "총계 135학점"이 표기돼 있다고 인수인계 §8에 적혀 있으나, 이것이 졸업학점인지 개설학점 합계인지는 미확인입니다. 조사 때 구분해 주세요.</div>
+
+<!-- 6 -->
+<h2>6. 2.5 NCS 적재 · 학과 직무 라벨 연결 <span class="badge ok">확정</span></h2>
+<p><b>왜 필요한가</b> — NCS는 "이 직무에 필요한 능력단위와 관련 자격종목"을 정리한 공식 기준표다. 3/5 자격증 추천의 근거, 4/5 "시장 요구"의 공식 기준, 2.6 능력단위명 사전의 출처가 모두 여기서 나온다.</p>
+<p><span class="badge fact">확인됨</span> 공공데이터포털에 "NCS 능력단위별 자격종목", "국가직무능력표준 정보" 등 파일/OpenAPI가 이용 제한 없이 공개됨. <span class="badge todo">미확인</span> 실제 컬럼 구성, 우리 학과 직무와의 매칭 정도 — 아래 표 구조는 초안이며 컬럼 세부는 파일을 받은 뒤 채운다.</p>
+
+<h3>저장 테이블 3개</h3>
+<table>
+  <tr><th>테이블</th><th>내용</th><th>쓰임</th><th>상태</th></tr>
+  <tr><td><code>ncs_units</code></td><td>능력단위: 코드 · 이름 · 대분류 · 중분류 · 소분류 · 세분류 · 버전</td><td>요구 항목 사전(2.6), 직무 정의, 3/5 태그 사전의 대·중분류 출처</td><td><span class="badge draft">초안</span> 컬럼은 원본 확인 후</td></tr>
+  <tr><td><code>ncs_unit_certs</code></td><td>능력단위 코드 ↔ 자격종목(이름·Q-Net 코드)</td><td>직무 → 자격증 추천(3/5), 갭의 "요구 자격증"(4/5)</td><td><span class="badge draft">초안</span></td></tr>
+  <tr><td><code>dept_ncs_links</code></td><td><code>school_id</code> · <code>dept_id</code> · 라벨(talent_type|career) · 라벨 원문 · NCS 세분류 코드 · 확인자 · 확인일</td><td>학과 데이터와 NCS를 잇는 다리. 정본은 <code>data/ncs/dept_links/{school_id}.json</code></td><td><span class="badge ok">확정</span></td></tr>
+</table>
+
+<h3>연결 방법 — A안 채택</h3>
+<ol>
+  <li>스크립트가 각 학과의 <code>talent_types[]</code>·<code>careers[]</code> 이름을 NCS 세분류 이름과 비교해 후보를 뽑는다(문자열 유사도, AI 아님). 명지는 학과 소개 페이지에 학교가 적은 NCS 매핑 이름이 있어 그것을 1순위 후보로 쓴다.</li>
+  <li>팀원이 후보를 보고 맞다/아니다/직접 지정 → <code>data/ncs/dept_links/{school_id}.json</code>에 저장(확인자·확인일 포함).</li>
+  <li>연결 못 한 라벨은 "미연결"로 <code>_report.json</code>에 수와 목록을 노출한다.</li>
+</ol>
+<p>미채택: B안(자동 매칭만) — 오매칭 위에 추천·갭이 전부 올라가는 위험. C안(AI 연결) — "AI는 두 곳만" 원칙 위반.</p>
+<div class="box">함께 고칠 것 — 해커톤 이슈 #40: <code>UNKNOWN_JOB</code> 판정이 careers만 보고 talent_types는 보지 않아 학교가 붙인 직무 라벨로 요청하면 400이 난다. 3/5 추천이 talent_type을 쓰므로 <code>jobmap.py</code>가 두 목록을 모두 보도록 먼저 수정한다.</div>
+
+<!-- 7 -->
+<h2>7. 2.6 요구 항목 사전 (Q-Net + NCS 능력단위) <span class="badge ok">확정</span></h2>
+<p><b>원칙</b> — 채용공고에서 자격증·역량을 뽑는 것은 AI가 아니라 <b>사전 매칭</b>이다(결정 15). 사전에 없는 것은 못 찾으며, 못 찾은 공고는 "미분류"로 집계해 드러낸다. 전 계열(결정 12)이므로 IT 34개가 아니라 <b>Q-Net 국가자격 종목 전체</b>를 넣는다.</p>
+
+<table>
+  <tr><th>사전</th><th>출처</th><th>예시</th><th>파일</th></tr>
+  <tr><td>자격증</td><td>Q-Net 국가자격 종목 전체(공공데이터포털·Q-Net 공개 자료). 주요 민간자격 추가 여부는 3/5에서</td><td>정보처리산업기사 · 사회복지사 · 조리기능사 · 전산회계</td><td><code>data/dict/certs.json</code></td></tr>
+  <tr><td>역량(능력단위)</td><td><code>ncs_units</code>(2.5) 재사용</td><td>데이터베이스 구현 · 회계정보시스템 운용</td><td><code>data/dict/ncs_units.json</code></td></tr>
+</table>
+
+<h3>사전 한 줄의 형식 — A안 채택 (별명 칸 + 팀원이 채움)</h3>
+<pre>{ "id": "qnet-1320", "name": "정보처리기사", "kind": "cert",
+  "aliases": ["정처기", "정보처리 기사"],          // 팀원이 추가. 처음엔 비어 있어도 됨
+  "ncs_units": ["20010201_..."] }                   // 연결된 능력단위 (ncs_unit_certs에서)</pre>
+<ul>
+  <li><b>자동 정규화</b>(코드): 띄어쓰기·대소문자·중점(·) 무시. 별명은 사람이 추가.</li>
+  <li><b>매칭 대상 필드</b>: 공고 제목 · <code>keyword</code> · <code>job-code</code> · (있으면) 본문. 사람인 응답에 본문이 없을 수 있어(§11 미확인) keyword에서도 잘 걸리게 별명을 keyword 표기 중심으로 모은다.</li>
+  <li><b>사전 키우는 절차</b>: 수집한 공고에서 미분류로 떨어진 단어 상위 50개를 스크립트가 뽑음 → 팀원이 별명/신규 항목으로 추가 → 재실행. "미분류 비율 n% → m%"를 지표로 기록(5/5 평가 하네스 후보).</li>
+  <li>미채택: B안(정식 이름만) — 흔한 표기를 다 놓침. C안(AI가 별명 생성) — 결정 15 위반.</li>
+</ul>
+
+<!-- 8 -->
+<h2>8. 2.7 사람인 OpenAPI 수집 · 공고 추천 패널 <span class="badge ok">확정</span></h2>
+
+<h3>확인된 사실 (인수인계 §8) <span class="badge fact">확인됨</span></h3>
+<ul>
+  <li><code>oapi.saramin.co.kr</code> <code>GET /job-search</code>, 앱 등록 후 access-key, XML/JSON, 1회 최대 110건.</li>
+  <li>요청: <code>keywords</code> · <code>job_mid_cd</code> · <code>job_cd</code> · <code>edu_lv</code>(0~9) · <code>job_type</code> · <code>loc_cd</code> · <code>published_min/max</code> · <code>count</code> · <code>start</code></li>
+  <li>응답: <code>job-code</code>(복수) · <code>required-education-level</code>(코드+명) · <code>experience-level</code>(코드 0~3, min·max 연차) · <code>keyword</code> · <code>close-type</code> · <code>salary</code>. 공고 URL에 <code>utm_source=job-search-api</code>.</li>
+  <li>일일 요청 한도 있음(에러 코드 4). "Powered by 사람인" 표기 의무.</li>
+</ul>
+<p><span class="badge todo">미확인</span> 앱 승인 조건·소요 기간 · 학생 계정 승인 여부 · 일일 한도 수치 · <b>공고 본문 포함 여부</b>. → §11.</p>
+
+<h3>요청 기준 — A안 채택: 직무코드 중심, 검색어 보조</h3>
+<ol>
+  <li>팀원이 <b>NCS 세분류 ↔ 사람인 직무코드</b> 연결표를 사람인 코드표를 보고 수작업으로 만든다 → <code>data/jobs/saramin_jobcode_map.json</code>. (2.5의 dept_links와 같은 방식: 자동 후보 → 사람 확인 → 파일)</li>
+  <li>학과 → NCS 직무(2.5) → 사람인 코드 → <code>job_cd</code>로 요청. 한도 절약을 위해 <b>학과별 상위 직무 몇 개만</b>(개수는 한도 수치 확인 후 설정값으로).</li>
+  <li>코드로 잡히지 않는 직무(비공학 쪽에 있을 수 있음)는 <code>keywords</code>로 보조 요청. 어떤 조건으로 요청했는지 공고마다 함께 저장.</li>
+</ol>
+<p>미채택: B안(talent_type 이름으로 검색만) — "시스템응용SW개발엔지니어" 같은 학교식 라벨은 검색이 잘 되지 않을 가능성이 크고 결과가 들쭉날쭉해 지표로 쓰기 어려움.</p>
+
+<h3>저장 규칙</h3>
+<table>
+  <tr><th>항목</th><th>결정</th></tr>
+  <tr><td>저장 범위</td><td>응답을 <b>받은 그대로 전부</b> 저장(<code>raw</code> 컬럼) + 정규화 컬럼. 필터(2.8)는 저장된 것 위에서 돌린다. 필터 전/후 건수를 보여줘야 하기 때문.</td></tr>
+  <tr><td>정규화 컬럼</td><td><code>school_type_filter_pass</code>(2.8 결과) · <code>job_codes[]</code> · <code>edu_code/edu_name</code> · <code>exp_code/exp_min/exp_max</code> · <code>keyword</code> · <b><code>title</code> · <code>company</code> · <code>url</code> · <code>published_at</code> · <code>expires_at</code> · <code>close_type</code></b>(공고 추천 패널용) · <code>collected_at</code> · <code>request_params</code> · <code>source</code>(api|manual)</td></tr>
+  <tr><td>수동 샘플</td><td>같은 테이블·같은 컬럼에 <code>source=manual</code>. <b>학과별 10건</b>(3/5·4/5 화면이 돌아가는 최소치, 지표용으로는 부족함을 명시). 키가 오면 <code>source=api</code>가 그 자리를 채운다 — 코드 수정 없이 교체.</td></tr>
+  <tr><td>수집 실행</td><td>자동 갱신 없음(결정 4). <code>python -m pipeline.jobs --school mjc [--dept itc]</code>를 사람이 실행. 매 수집은 <code>collected_at</code>·요청 조건·건수를 로그로 남김.</td></tr>
+  <tr><td>표기</td><td>화면·PDF에 "채용공고 수집일 n월 n일 · 필터 전 n건 → 후 m건" + "Powered by 사람인" 고정 표기(§9 원칙).</td></tr>
+</table>
+
+<h3>공고 추천 패널 — 새 결정 20 <span class="badge ok">확정</span></h3>
+<p>팀 요청: "로드맵에 뜰 수 있도록 공고를 추천해 주는 것". 결정 6(갭 표시)을 <b>대체하지 않고 추가</b>한다(A안). 공고 패널은 "지금 시장이 실제로 이렇다"는 증거, 갭은 "그래서 뭘 보완할지"로 짝을 이룬다. B안(갭을 공고 추천으로 교체)은 결정 6·15·19와 4/5 전체를 다시 짜야 하고, 공고 목록만 보여주면 사람인 앱과 차별이 없어 미채택.</p>
+<table>
+  <tr><th>항목</th><th>규칙</th></tr>
+  <tr><td>위치</td><td>로드맵(스튜디오) 옆 "이 직무의 지원 가능 공고 n건" 패널. 상세 화면 설계는 5/5에서</td></tr>
+  <tr><td>대상</td><td>추천된 직무의 사람인 직무코드와 일치하는 공고 중 <b>결정 19 필터(2.8)를 통과한 것만</b></td></tr>
+  <tr><td>표시 항목</td><td>제목 · 회사 · 마감일 · 학력/경력 코드명 · 사람인 링크(utm 유지) · 사전 매칭된 자격증/역량 태그</td></tr>
+  <tr><td>정렬</td><td>결정론: 게시일 최신순 (사전 매칭 항목 수 등 다른 기준은 4/5에서 재검토)</td></tr>
+  <tr><td>마감 처리</td><td>자동 갱신이 없으므로 <code>expires_at</code>이 지난 공고는 코드 규칙으로 자동 숨김. <code>close-type</code>이 "채용시 마감"류면 수집일 기준 30일 후 숨김(초안, 5/5에서 확정)</td></tr>
+  <tr><td>표본 부족</td><td>필터 후 건수가 임계치(초안 5건) 미만이면 "자료 부족" 표시 + 필터 전 건수도 같이 보여줌</td></tr>
+  <tr><td>AI 사용</td><td>없음. 공고 선택·정렬·숨김은 모두 코드</td></tr>
+</table>
+
+<!-- 9 -->
+<h2>9. 2.8 학력·경력 필터 <span class="badge ok">확정</span></h2>
+<p>인수인계 §13 표를 그대로 구현한다. 사람인 코드표(required-education-level 0~9, experience-level 0~3) 기준.</p>
+<table>
+  <tr><th>school_type</th><th>학력 — 포함</th><th>학력 — 제외</th><th>경력 — 포함</th><th>경력 — 제외</th></tr>
+  <tr><td><b>junior_college</b> (명지·배화·숭의)</td><td>0 학력무관 · 1 고졸 · 6 고졸이상 · 2 대학졸업(2,3년) · 7 대학졸업(2,3년)이상</td><td>3 · 8 학사 계열 · 4/5/9 석·박사 계열</td><td>1 신입 · 3 신입/경력 · 0 경력무관</td><td>2 경력 · 3이라도 min ≥ 1</td></tr>
+  <tr><td>university (범위 밖, 설정값만)</td><td>0 · 1 · 6 · 2 · 7 · 3 · 8</td><td>4/5/9</td><td>1 · 3 · 0</td><td>2 · 3이라도 min ≥ 1</td></tr>
+</table>
+
+<h3>§13에 남아 있던 "정할 것" — 모두 추천안으로 확정</h3>
+<table>
+  <tr><th>#</th><th>질문</th><th>결정</th><th>이유</th></tr>
+  <tr><td>①</td><td>고졸(1)·고졸이상(6) 포함?</td><td>포함 (§13에서 이미 확정)</td><td>전문대생도 지원 가능</td></tr>
+  <tr><td>②</td><td>신입/경력(3)인데 min 연차가 비어 있으면?</td><td><b>포함</b></td><td>비어 있으면 "신입도 가능"으로 해석. 제외하면 표본이 과도하게 줄어듦</td></tr>
+  <tr><td>③</td><td>요청 단계에서 <code>edu_lv</code>로 걸러 한도를 아낄까, 전부 받아 저장 후 필터할까?</td><td><b>전부 받아 저장 후 필터</b></td><td>"필터 전 n건 → 후 m건"을 보여줘야 함(§9). 한도가 부족해지면 켤 수 있는 설정값 <code>collect.edu_lv_prefilter</code>만 열어둠(기본 off)</td></tr>
+</table>
+<pre>def passes_school_filter(posting, school_type) -> bool:   # 순수 함수, 테스트로 고정
+    rules = FILTERS[school_type]
+    if posting.edu_code not in rules.edu_include: return False
+    if posting.exp_code not in rules.exp_include: return False
+    if posting.exp_code == 3 and (posting.exp_min or 0) >= 1: return False
+    return True</pre>
+<p class="small">필터 결과는 수집 시 <code>school_type_filter_pass</code>에 저장하고, 4/5 갭 집계·자격증 빈도·공고 추천 패널은 이 값이 참인 공고만 쓴다. 필터 규칙이 바뀌면 재수집 없이 저장분에 대해 재계산한다.</p>
+
+<!-- 10 -->
+<h2>10. 새 결정 · 인수인계 문서와 달라지는 점</h2>
+<table>
+  <tr><th style="width:52px">#</th><th style="width:150px">주제</th><th>결정</th><th>비고</th></tr>
+  <tr><td><b>20</b></td><td>공고 추천 패널</td><td>갭 표시(결정 6)에 더해, 추천 직무의 <b>지원 가능 공고</b>(결정 19 필터 통과분)를 로드맵 옆에 보여준다. 마감 지난 공고 자동 숨김, 수집일·"Powered by 사람인" 고정 표기. AI 사용 없음.</td><td>2.7에서 팀 요청으로 추가. 결정 6은 그대로 유효</td></tr>
+  <tr><td>§13 채택</td><td>관리자 업로드 어댑터</td><td>미채택 제안 → <b>채택</b>. 4번째 어댑터. 관리자 전용</td><td>2.3</td></tr>
+  <tr><td>§13 확정</td><td>필터 "정할 것" ②③</td><td>② 포함 · ③ 전부 저장 후 필터</td><td>2.8</td></tr>
+  <tr><td>§5 해소</td><td>Alembic 도입 · DELETE /me</td><td>해커톤 미해결 이슈 2건 해소 방향 확정</td><td>2.1</td></tr>
+</table>
+<p>인수인계 문서 §4 결정 1~19와 충돌하는 결정은 없다. 인수인계 문서는 읽기 전용이므로 수정하지 않는다.</p>
+
+<!-- 11 -->
+<h2>11. 미확인 사항과 확인 방법 <span class="badge todo">미확인</span></h2>
+<p>아래는 아직 사실로 확인되지 않은 것이다. 설계·신청서에서 확정처럼 쓰지 않는다.</p>
+<table>
+  <tr><th>항목</th><th>영향</th><th>확인 방법</th><th>담당</th></tr>
+  <tr><td>숭의여대 공식 사이트 · 교육과정 공개 형태</td><td>어댑터 작성 가능 여부. 불가 시 업로드 어댑터</td><td>사람이 브라우저로 접속. 학과 페이지 2~3개 캡처</td><td>미정</td></tr>
+  <tr><td>배화 다른 학과 페이지가 컴퓨터공학과와 같은 구조인지</td><td>배화 어댑터 범용성</td><td>비공학 학과 3곳 페이지 확인</td><td>미정</td></tr>
+  <tr><td>배화·숭의 졸업요건·특수 규칙·교육과정 적용 연도</td><td>2.4 설정 파일</td><td>§5 체크리스트로 학칙·교육과정 페이지 조사</td><td>미정</td></tr>
+  <tr><td>배화·숭의 학생 이메일 도메인 · 발급 절차</td><td>로그인(결정 9)</td><td>각 학교 정보전산 안내 페이지 확인</td><td>미정</td></tr>
+  <tr><td>사람인 앱 승인 조건·기간 · 학생 계정 승인 여부 · 일일 한도 수치</td><td>수집 계획, 상위 직무 개수</td><td><b>10-12 전에 앱 등록 신청</b>. 승인 전엔 수동 샘플</td><td>미정</td></tr>
+  <tr><td>사람인 응답에 공고 본문 포함 여부</td><td>사전 매칭 재현율</td><td>키 수령 후 샘플 1건 전체 필드 확인. 없으면 title·keyword·job-code만으로 설계 유지</td><td>미정</td></tr>
+  <tr><td>NCS 공공데이터 실제 컬럼</td><td>2.5 테이블 컬럼</td><td>공공데이터포털에서 파일 내려받아 헤더 확인</td><td>미정</td></tr>
+  <tr><td>정본 저장소(bongjunpyo vs leedj-cmd)</td><td>모든 구현의 출발점</td><td>하나 지정 후 docs/DESIGN.md·README·테스트 차이 병합</td><td>미정</td></tr>
+</table>
+
+<!-- 12 -->
+<h2>12. 구현 전 할 일 · 3/5에 넘기는 것</h2>
+<h3>구현 순서 (제안, 중간보고서 11-06 기준)</h3>
+<ol>
+  <li>정본 저장소 지정 → Alembic baseline → <code>migrate_ids.py</code> + 검사 리포트 (2.1)</li>
+  <li><code>data/schools/mjc.json</code> 작성, 기존 pipeline을 <code>mjc</code> 어댑터로 포장, <code>_report.json</code> 항목 확장 (2.2·2.3)</li>
+  <li>validator가 grad_rules 설정을 읽도록 분리 + 명지 테스트 165개 통과 유지 (2.4)</li>
+  <li>NCS 파일 적재 → 자동 후보 → 팀원 확인 → <code>dept_links/mjc.json</code> (2.5) · 이슈 #40 수정</li>
+  <li>Q-Net 사전 + 능력단위 사전 + 매칭기 + 미분류 집계 (2.6)</li>
+  <li>사람인 수집기(수동 샘플 먼저) + 필터 함수 + 공고 테이블 (2.7·2.8)</li>
+  <li>업로드 어댑터 · 배화 어댑터 (2.3) — 배화는 중간보고서 범위, 숭의는 확인 후</li>
+</ol>
+<p class="small">설계 승인 전 코드 작성 금지 원칙에 따라 이 문서는 설계만 담는다. 위 순서는 3/5~5/5 설계가 끝난 뒤 5/5 일정표에서 다시 배치한다.</p>
+
+<h3>3/5(design-3-recommend)에 넘기는 입력</h3>
+<ul>
+  <li><code>ncs_units</code>의 대·중분류 + 3개교 학과의 careers·talent_types → <b>태그 사전</b>의 출처</li>
+  <li><code>dept_ncs_links</code> → 태그 → 직무 점수화의 연결 고리</li>
+  <li><code>ncs_unit_certs</code> + 필터 통과 공고의 자격증 빈도 → <b>자격증 추천</b>의 두 재료</li>
+  <li>학교 설정의 <code>llm.key_ref</code> → AI 호출 규약(FactChat 키 단순화·LLM 폴백 채택 여부는 3/5에서 결정)</li>
+  <li>미채택 제안 중 2/5 소관은 모두 처리함(업로드 어댑터 채택). 남은 것: LLM 폴백·FactChat 키 단순화(3/5), 학교 간 비교 리포트·갭 보완 경로(4/5), 평가 하네스(5/5)</li>
+</ul>
+
+<p class="small" style="margin-top:40px">docs/design/design-2-sources.html · 2026-10-05 · 인수인계 문서 v2를 기준으로 작성. 이 문서가 바뀌면 같은 폴더에 새 버전을 만들고 달라진 점을 적는다.</p>
+</body>
+</html>
