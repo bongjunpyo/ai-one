@@ -184,7 +184,7 @@
 <table>
   <tr><th style="width:110px">어댑터</th><th>입구</th><th>상태</th><th>비고</th></tr>
   <tr><td><code>mjc</code></td><td>학교 게시판(menu_idx=2207) 순회 → 교육과정 PDF → 코드 파싱(LLM 폴백)</td><td><span class="badge fact">있음</span></td><td>기존 <code>pipeline/collect.py · extract_all.py · parse_table.py · collect_dept_info.py</code>를 위 규약으로 감싼다. 로직 수정 없음, 출력에 접두사·school_id만 추가</td></tr>
-  <tr><td><code>baewha</code></td><td>학과 페이지 HTML 본문 표(학년·학기·과목코드·이수구분·교과목명·학점·이론/실습) 파싱. 자격증은 별도 섹션 텍스트. 지난 교육과정 드롭다운 있음</td><td><span class="badge draft">작성 예정</span></td><td>컴퓨터공학과 페이지 1곳만 확인됨. <b>다른 학과도 같은 구조인지 미확인</b> → 3개 학과 샘플로 먼저 확인</td></tr>
+  <tr><td><code>baewha</code></td><td>학과 페이지 HTML 본문 표(학년·학기·과목코드·이수구분·교과목명·학점·이론/실습) 파싱. 자격증은 별도 섹션 텍스트. 지난 교육과정 드롭다운 있음</td><td><span class="badge draft">작성 예정</span></td><td>10-05 7개 학과(컴퓨터공학·세무회계·아동심리·글로벌호텔관광·식품영양·패션산업·사회복지) 같은 표 구조 확인 <span class="badge fact">확인됨</span>. 표는 <b>전공만</b>(교양은 menuId=3331 별도 표, 학기 표기 없음). 이수구분: 학부공통전공·전공직업기초·일반전공·융복합전공(필수/선택 구분 없음). 학년·학기 칸은 rowspan. 지난 교육과정은 PDF. robots.txt는 학과 페이지 허용(AI 크롤러 별도 차단 없음)</td></tr>
   <tr><td><code>soongeui</code></td><td>공식 사이트 <code>www.sewu.ac.kr</code>(<code>sewc.ac.kr</code>은 포털·평생교육원). 학과별 <code>/{학과}/education/program.do</code> HTML 표(<code>table.sewc-table</code>, 열: 학년·학기·코드·교과목명·상세·학점) 파싱. 서버 렌더링이라 JS 불필요. 과목 설명은 각 행의 팝업 마크업에 포함</td><td><span class="badge todo">미작성 (업로드로 대체)</span></td><td>10-05 6개 학과(문헌정보·패션디자인·소프트웨어융합·유아교육·호텔관광·시각디자인) 같은 구조 확인 <span class="badge fact">확인됨</span>. 주의: ① 학년도 드롭다운에 2026년만 있음 → 지난 교육과정 수집 불가 ② 교양 일부 행은 코드 없음·학점 <code>-</code> ③ 과목 설명 채움률 학과마다 다름(호텔관광 0/57) ④ <b>robots.txt가 ClaudeBot·GPTBot 등 AI 크롤러를 전면 차단</b>(<code>*</code>는 허용) <br><b>10-05 결정: 자동 수집 어댑터를 만들지 않고 <code>upload</code> 어댑터로 대체.</b> 이유: robots.txt 취지 존중 + 2026년 이전 입학생 교육과정은 사이트에 없어 어차피 업로드 필요. 학교 동의를 받으면 위 구조로 어댑터 작성 가능(참고용으로 보존)<br><b>자료 확보는 예선 통과 후 진행</b>: 학과·교무처에 교육과정 파일(2026년 이전 입학생분 포함) 요청 → 공통 양식으로 변환·업로드. 사이트 표 수기 전사는 하지 않음</td></tr>
   <tr><td><code>upload</code></td><td>관리자(= <b>서비스 운영팀, 우리</b>. 학교 직원 아님)가 <b>공통 양식 CSV/XLSX</b>를 업로드</td><td><span class="badge ok">신규 채택</span></td><td>§13 미채택 제안 → 채택. 용도 ① <b>숭의 정식 수집 경로</b>(10-05 결정) ② "새 학교 = 설정 파일 + 표 1개" 시연 ③ 결정 17 지표 증명. <b>관리자 전용 경로</b>로만 노출</td></tr>
 </table>
@@ -220,15 +220,15 @@ talent_type, ncs(Y|N), field_based(Y|N)
 <h3>배화·숭의 조사 체크리스트 (담당자가 학칙·교육과정 페이지를 보고 채움)</h3>
 <table>
   <tr><th>조사 항목</th><th>명지 값 (참고)</th><th>배화</th><th>숭의</th></tr>
-  <tr><td>2년제 / 3년제 전공 최소 학점</td><td>45 / 66</td><td><span class="badge todo">미확인</span></td><td>입학년도별(학칙 제41조②): 2025~2026 입학 <b>57 / 87</b>, 2027~ 입학 <b>51 / 78</b>, 2024 이전 입학은 전공 최소 학점 규정 없음. 총 졸업학점은 75 / 110(2018 이전 80 / 120)</td></tr>
-  <tr><td>교양필수 학점 + 지정 과목명</td><td>3 (인성채플 1 + 성경과삶 2)</td><td><span class="badge todo">미확인</span></td><td>교양필수 2025~ 입학 <b>8</b>, 2019~2024 입학 2. 교양 최소 12 / 18(2025~). 교육과정표 "교양필수" 표기 예: 기독교와윤리 2 · 지속가능발전과ESG경영 2 (8학점 전체 목록은 어댑터로 집계)</td></tr>
-  <tr><td>최소 재학 학기</td><td>4 / 6</td><td><span class="badge todo">미확인</span></td><td>4 / 6 (학칙 제6조 수업연한 2·3년. 재학연한 제한 없음)</td></tr>
-  <tr><td>채플·종교 과목 유무</td><td>있음</td><td><span class="badge todo">미확인</span></td><td>있음. 대학예배(채플) <b>재학 전 학기 P</b>가 졸업자격 — 학점 과목 아님 → <code>injected_courses</code>가 아니라 안내 규칙. 종교 교양필수 "기독교와윤리"(2)는 교육과정표에 있음</td></tr>
-  <tr><td>졸업인증제·비교과 요건 (→ 안내 규칙 후보)</td><td>미조사</td><td><span class="badge todo">미확인</span></td><td>학칙에 졸업인증제 조항 없음(검색 확인). 안내 규칙 후보: 채플 전 학기 P, 총 졸업학점</td></tr>
-  <tr><td>교육과정 적용 연도 기준 (입학년도? 현재년도?)</td><td><span class="badge todo">미확인</span></td><td><span class="badge todo">미확인</span> (지난 교육과정 드롭다운 있어 유리)</td><td>졸업학점은 <b>입학년도</b> 기준(학칙 표가 입학년도별). 단 사이트 교육과정표는 2026년만 공개 → 이전 입학생 교육과정은 업로드로 보완</td></tr>
-  <tr><td>출처 URL + 확인 날짜</td><td>—</td><td></td><td><code>sewu.ac.kr/sewu/life/academic07.do</code>(졸업) · <code>/sewu/life/chapel01.do</code>(채플) · <code>/sewu/life/rules.do</code> "1-2. 학칙"(2026.9.1. 개정본) · 학과 <code>/{학과}/education/program.do</code> — 2026-10-05</td></tr>
+  <tr><td>2년제 / 3년제 전공 최소 학점</td><td>45 / 66</td><td>교육과정 적용 연도별: 2026~ <b>45 / 66</b>(소속학과 전공), 2022~2025 <b>63 / 93</b>(총 전공). 총 취득학점 75 / 110</td><td>입학년도별(학칙 제41조②): 2025~2026 입학 <b>57 / 87</b>, 2027~ 입학 <b>51 / 78</b>, 2024 이전 입학은 전공 최소 학점 규정 없음. 총 졸업학점은 75 / 110(2018 이전 80 / 120)</td></tr>
+  <tr><td>교양필수 학점 + 지정 과목명</td><td>3 (인성채플 1 + 성경과삶 2)</td><td>기초교양(필수) <b>4</b>(2022 적용자 5): 기독교와시민교양 2 + AI시대의글쓰기와말하기 2. 총 교양 12 / 17</td><td>교양필수 2025~ 입학 <b>8</b>, 2019~2024 입학 2. 교양 최소 12 / 18(2025~). 교육과정표 "교양필수" 표기 예: 기독교와윤리 2 · 지속가능발전과ESG경영 2 (8학점 전체 목록은 어댑터로 집계)</td></tr>
+  <tr><td>최소 재학 학기</td><td>4 / 6</td><td>4 / 6 (2·3년제 기준. 학칙 원문 조항은 미확인)</td><td>4 / 6 (학칙 제6조 수업연한 2·3년. 재학연한 제한 없음)</td></tr>
+  <tr><td>채플·종교 과목 유무</td><td>있음</td><td>있음. <b>채플 2회 이수</b>(2학년 편입·전공심화·계약학과 미적용) → 안내 규칙. 종교 기초교양 "기독교와시민교양"(2)</td><td>있음. 대학예배(채플) <b>재학 전 학기 P</b>가 졸업자격 — 학점 과목 아님 → <code>injected_courses</code>가 아니라 안내 규칙. 종교 교양필수 "기독교와윤리"(2)는 교육과정표에 있음</td></tr>
+  <tr><td>졸업인증제·비교과 요건 (→ 안내 규칙 후보)</td><td>미조사</td><td>졸업인증제 표기 없음. 2022 적용자만 "4차산업혁명신산업기술이해"(e-러닝 0학점) P 1회. "필수과목 미이수자는 졸업학점 충족돼도 졸업 불가" 명시</td><td>학칙에 졸업인증제 조항 없음(검색 확인). 안내 규칙 후보: 채플 전 학기 P, 총 졸업학점</td></tr>
+  <tr><td>교육과정 적용 연도 기준 (입학년도? 현재년도?)</td><td><span class="badge todo">미확인</span></td><td><b>입학 당시 교육과정</b>. 학적변동(휴·복학·유급·재입학) 시 변동 당해 학년 교육과정. 지난 교육과정(2022~2025)은 드롭다운의 <b>PDF</b> — HTML 표는 현재(2026)만</td><td>졸업학점은 <b>입학년도</b> 기준(학칙 표가 입학년도별). 단 사이트 교육과정표는 2026년만 공개 → 이전 입학생 교육과정은 업로드로 보완</td></tr>
+  <tr><td>출처 URL + 확인 날짜</td><td>—</td><td><code>baewha.ac.kr/contents/contents.do?ciIdx=1127&amp;menuId=3232</code>(졸업) · <code>ciIdx=1126&amp;menuId=2958</code>(교육과정·수강) · <code>submain.do?menuId=3331</code>(교양) — 2026-10-05</td><td><code>sewu.ac.kr/sewu/life/academic07.do</code>(졸업) · <code>/sewu/life/chapel01.do</code>(채플) · <code>/sewu/life/rules.do</code> "1-2. 학칙"(2026.9.1. 개정본) · 학과 <code>/{학과}/education/program.do</code> — 2026-10-05</td></tr>
 </table>
-<div class="box warn">배화 교육과정 표에 "총계 135학점"이 표기돼 있다고 인수인계 §8에 적혀 있으나, 이것이 졸업학점인지 개설학점 합계인지는 미확인입니다. 조사 때 구분해 주세요.</div>
+<div class="box warn">배화 교육과정 표의 "총 누계"(컴퓨터공학 135)는 <b>개설학점 합계</b>입니다(10-05 확인: 학과마다 75~135로 다르고, 졸업학점은 75 / 110 고정). 졸업 판정에 쓰지 않습니다.</div>
 
 <!-- 6 -->
 <h2>6. 2.5 NCS 적재 · 학과 직무 라벨 연결 <span class="badge ok">확정</span></h2>
@@ -357,9 +357,9 @@ talent_type, ncs(Y|N), field_based(Y|N)
 <table>
   <tr><th>항목</th><th>영향</th><th>확인 방법</th><th>담당</th></tr>
   <tr><td><s>숭의여대 공식 사이트 · 교육과정 공개 형태</s> <span class="badge fact">확인됨</span></td><td>HTML 표 확인. robots.txt AI 크롤러 차단 → <b>업로드 어댑터로 대체 결정</b>(§4 표)</td><td>10-05 브라우저 확인(이슈 #1)</td><td>—</td></tr>
-  <tr><td>배화 다른 학과 페이지가 컴퓨터공학과와 같은 구조인지</td><td>배화 어댑터 범용성</td><td>비공학 학과 3곳 페이지 확인</td><td>미정</td></tr>
-  <tr><td>배화 졸업요건·특수 규칙·교육과정 적용 연도 (숭의는 10-05 §5 채움)</td><td>2.4 설정 파일</td><td>§5 체크리스트로 학칙·교육과정 페이지 조사</td><td>미정</td></tr>
-  <tr><td>배화·숭의 학생 이메일 도메인 · 발급 절차</td><td>로그인(결정 9)</td><td>각 학교 정보전산 안내 페이지 확인</td><td>미정</td></tr>
+  <tr><td><s>배화 다른 학과 페이지가 컴퓨터공학과와 같은 구조인지</s> <span class="badge fact">확인됨</span></td><td>배화 어댑터 범용성</td><td>10-05 7개 학과 동일 구조(§4 표, 이슈 #2)</td><td>—</td></tr>
+  <tr><td><s>배화 졸업요건·특수 규칙·교육과정 적용 연도</s> <span class="badge fact">확인됨</span></td><td>2.4 설정 파일</td><td>10-05 §5 채움(최소 재학 학기의 학칙 조항만 미확인)</td><td>—</td></tr>
+  <tr><td>배화·숭의 학생 이메일 도메인 · 발급 절차</td><td>로그인(결정 9)</td><td>공개 페이지에 학생 메일 안내 없음(10-05). 단서: 배화 교수 <code>@baewha.ac.kr</code>(MX 메일플러그), <code>g.baewha.ac.kr</code>은 Google Workspace MX → 학생용 후보. 숭의 <code>sewu.ac.kr</code>·<code>sewc.ac.kr</code> 모두 자체 메일서버. <b>재학생 1명 또는 학교 전산팀에 확인 필요</b></td><td>미정</td></tr>
   <tr><td>사람인 앱 승인 조건·기간 · 학생 계정 승인 여부 · 일일 한도 수치</td><td>수집 계획, 상위 직무 개수</td><td><b>10-12 전에 앱 등록 신청</b>. 승인 전엔 수동 샘플</td><td>미정</td></tr>
   <tr><td>사람인 응답에 공고 본문 포함 여부</td><td>사전 매칭 재현율</td><td>키 수령 후 샘플 1건 전체 필드 확인. 없으면 title·keyword·job-code만으로 설계 유지</td><td>미정</td></tr>
   <tr><td>NCS 공공데이터 실제 컬럼</td><td>2.5 테이블 컬럼</td><td>공공데이터포털에서 파일 내려받아 헤더 확인</td><td>미정</td></tr>

@@ -184,7 +184,7 @@ score(job)       = interest(job) × feasibility(job)
   <tr><td>직무 연결 강조</td><td>추천 직무의 <code>talent_type</code> 과목 중 현장중심 과목은 강조하고 요약한다: "이 직무와 관련된 현장중심 과목 n개 · 학기 …".</td></tr>
   <tr><td>없는 경우</td><td>"이 학과 교육과정에 현장중심 표시 과목이 없어요" + 기존 <b>외부 시스템 안내 패널</b>(현장실습·자격증 신청은 학교 시스템에서)을 유지한다.</td></tr>
   <tr><td>졸업 판정과의 관계</td><td><b>없음.</b> 검증기 규칙에 넣지 않는다(판정 규칙이 아니라 안내).</td></tr>
-  <tr><td>배화·숭의</td><td>교육과정에 "현장중심" 표시가 있는지 <span class="badge todo">미확인</span>. 어댑터는 값이 없으면 <code>field_based=false</code>로 두고, <code>_report.json</code>에 <b>"현장중심 표시 유무"</b>를 노출한다(2.3 보고서 항목 확장).</td></tr>
+  <tr><td>배화·숭의</td><td>교육과정에 "현장중심" 표시 <b>없음</b> <span class="badge fact">10-05 확인</span>(배화 7개·숭의 21개 학과 표 전체. "현장실습" 과목명만 있음). 따라서 두 학교는 <code>field_based=false</code>. 어댑터는 값이 없으면 <code>field_based=false</code>로 두고, <code>_report.json</code>에 <b>"현장중심 표시 유무"</b>를 노출한다(2.3 보고서 항목 확장).</td></tr>
 </table>
 
 <!-- 7 -->
@@ -261,7 +261,7 @@ score(job)       = interest(job) × feasibility(job)
   <tr><th>항목</th><th>영향</th><th>확인 방법</th><th>담당</th></tr>
   <tr><td>태그 사전 초안 작성·별명 보강의 담당과 소요</td><td>3.1이 전부 사람 손에 의존</td><td>초안 50개를 한 번에 작성하는 데 걸리는 시간을 한 학과로 시험(예: 정보통신공학과 → 태그 → 직무까지 끝까지)</td><td>미정</td></tr>
   <tr><td>NCS 실제 연결률 (학과 라벨 → 세분류)</td><td>3.2 추천 품질, NCS 미연결 학과 비율</td><td>2.5 스크립트로 자동 후보를 뽑고 팀원 확인 후 <code>_report.json</code>의 연결률 확인</td><td>미정</td></tr>
-  <tr><td>배화·숭의 교육과정의 "현장중심" 표시 유무</td><td>3.5 표시 가능 여부</td><td>어댑터 작성 때 샘플 학과 3곳 확인</td><td>미정</td></tr>
+  <tr><td><s>배화·숭의 교육과정의 "현장중심" 표시 유무</s> <span class="badge fact">확인됨</span></td><td>3.5 표시 가능 여부 → 두 학교는 배지 대신 "현장중심 표시 과목이 없어요" 안내</td><td>10-05 전 학과 표 확인: 표시 없음(이슈 #2)</td><td>—</td></tr>
   <tr><td>FactChat 무료 nano 모델의 API 크레딧·분당 한도, 학교 키 사용 조건</td><td>3.6 모델 선택과 폴백 빈도</td><td>키 수령 후 호출당 <code>credits</code> 확인, 학교 공지·문의</td><td>미정</td></tr>
   <tr><td>초안 값(<code>FLOOR 0.2</code>, <code>TOP_N 3</code>, 공고 임계 5, 입력 300자, 호출 제한)</td><td>순위·표시 품질</td><td>태그 정답셋과 가상 사용자 20명으로 민감도 확인(5/5 평가), 필요 시 조정</td><td>미정</td></tr>
   <tr><td>사람인 키·약관, 공고 본문 필드</td><td>3.4 ② 정렬이 공고 빈도에 의존</td><td>2/5 §11의 확인 방법 그대로. 키가 없으면 ②는 NCS 순으로 동작</td><td>미정</td></tr>
