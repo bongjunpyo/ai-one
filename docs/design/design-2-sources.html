@@ -185,7 +185,7 @@
   <tr><th style="width:110px">어댑터</th><th>입구</th><th>상태</th><th>비고</th></tr>
   <tr><td><code>mjc</code></td><td>학교 게시판(menu_idx=2207) 순회 → 교육과정 PDF → 코드 파싱(LLM 폴백)</td><td><span class="badge fact">있음</span></td><td>기존 <code>pipeline/collect.py · extract_all.py · parse_table.py · collect_dept_info.py</code>를 위 규약으로 감싼다. 로직 수정 없음, 출력에 접두사·school_id만 추가</td></tr>
   <tr><td><code>baewha</code></td><td>학과 페이지 HTML 본문 표(학년·학기·과목코드·이수구분·교과목명·학점·이론/실습) 파싱. 자격증은 별도 섹션 텍스트. 지난 교육과정 드롭다운 있음</td><td><span class="badge draft">작성 예정</span></td><td>컴퓨터공학과 페이지 1곳만 확인됨. <b>다른 학과도 같은 구조인지 미확인</b> → 3개 학과 샘플로 먼저 확인</td></tr>
-  <tr><td><code>soongeui</code></td><td>공식 사이트 <code>www.sewu.ac.kr</code>(<code>sewc.ac.kr</code>은 포털·평생교육원). 학과별 <code>/{학과}/education/program.do</code> HTML 표(<code>table.sewc-table</code>, 열: 학년·학기·코드·교과목명·상세·학점) 파싱. 서버 렌더링이라 JS 불필요. 과목 설명은 각 행의 팝업 마크업에 포함</td><td><span class="badge todo">미작성 (업로드로 대체)</span></td><td>10-05 6개 학과(문헌정보·패션디자인·소프트웨어융합·유아교육·호텔관광·시각디자인) 같은 구조 확인 <span class="badge fact">확인됨</span>. 주의: ① 학년도 드롭다운에 2026년만 있음 → 지난 교육과정 수집 불가 ② 교양 일부 행은 코드 없음·학점 <code>-</code> ③ 과목 설명 채움률 학과마다 다름(호텔관광 0/57) ④ <b>robots.txt가 ClaudeBot·GPTBot 등 AI 크롤러를 전면 차단</b>(<code>*</code>는 허용) <br><b>10-05 결정: 자동 수집 어댑터를 만들지 않고 <code>upload</code> 어댑터로 대체.</b> 이유: robots.txt 취지 존중 + 2026년 이전 입학생 교육과정은 사이트에 없어 어차피 업로드 필요. 학교 동의를 받으면 위 구조로 어댑터 작성 가능(참고용으로 보존)</td></tr>
+  <tr><td><code>soongeui</code></td><td>공식 사이트 <code>www.sewu.ac.kr</code>(<code>sewc.ac.kr</code>은 포털·평생교육원). 학과별 <code>/{학과}/education/program.do</code> HTML 표(<code>table.sewc-table</code>, 열: 학년·학기·코드·교과목명·상세·학점) 파싱. 서버 렌더링이라 JS 불필요. 과목 설명은 각 행의 팝업 마크업에 포함</td><td><span class="badge todo">미작성 (업로드로 대체)</span></td><td>10-05 6개 학과(문헌정보·패션디자인·소프트웨어융합·유아교육·호텔관광·시각디자인) 같은 구조 확인 <span class="badge fact">확인됨</span>. 주의: ① 학년도 드롭다운에 2026년만 있음 → 지난 교육과정 수집 불가 ② 교양 일부 행은 코드 없음·학점 <code>-</code> ③ 과목 설명 채움률 학과마다 다름(호텔관광 0/57) ④ <b>robots.txt가 ClaudeBot·GPTBot 등 AI 크롤러를 전면 차단</b>(<code>*</code>는 허용) <br><b>10-05 결정: 자동 수집 어댑터를 만들지 않고 <code>upload</code> 어댑터로 대체.</b> 이유: robots.txt 취지 존중 + 2026년 이전 입학생 교육과정은 사이트에 없어 어차피 업로드 필요. 학교 동의를 받으면 위 구조로 어댑터 작성 가능(참고용으로 보존)<br><b>자료 확보는 예선 통과 후 진행</b>: 학과·교무처에 교육과정 파일(2026년 이전 입학생분 포함) 요청 → 공통 양식으로 변환·업로드. 사이트 표 수기 전사는 하지 않음</td></tr>
   <tr><td><code>upload</code></td><td>관리자(= <b>서비스 운영팀, 우리</b>. 학교 직원 아님)가 <b>공통 양식 CSV/XLSX</b>를 업로드</td><td><span class="badge ok">신규 채택</span></td><td>§13 미채택 제안 → 채택. 용도 ① <b>숭의 정식 수집 경로</b>(10-05 결정) ② "새 학교 = 설정 파일 + 표 1개" 시연 ③ 결정 17 지표 증명. <b>관리자 전용 경로</b>로만 노출</td></tr>
 </table>
 
@@ -376,7 +376,7 @@ talent_type, ncs(Y|N), field_based(Y|N)
   <li>NCS 파일 적재 → 자동 후보 → 팀원 확인 → <code>dept_links/mjc.json</code> (2.5) · 이슈 #40 수정</li>
   <li>Q-Net 사전 + 능력단위 사전 + 매칭기 + 미분류 집계 (2.6)</li>
   <li>사람인 수집기(수동 샘플 먼저) + 필터 함수 + 공고 테이블 (2.7·2.8)</li>
-  <li>업로드 어댑터 · 배화 어댑터 (2.3) — 배화는 중간보고서 범위, 숭의는 업로드 어댑터로 적재(공통 양식 CSV 작성, 기한 12-11)</li>
+  <li>업로드 어댑터 · 배화 어댑터 (2.3) — 배화는 중간보고서 범위, 숭의는 업로드 어댑터로 적재(<b>예선 통과 후</b> 학교에 자료 요청 → 공통 양식 CSV 작성, 기한 12-11)</li>
 </ol>
 <p class="small">설계 승인 전 코드 작성 금지 원칙에 따라 이 문서는 설계만 담는다. 위 순서는 3/5~5/5 설계가 끝난 뒤 5/5 일정표에서 다시 배치한다.</p>
 
