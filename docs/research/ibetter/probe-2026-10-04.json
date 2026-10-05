@@ -1,0 +1,3068 @@
+[
+  {
+    "url": "/webhook/rag-query",
+    "status": 200,
+    "ms": 12780,
+    "req": {
+      "message": "휴학 신청 방법과 필요 서류를 알려주세요",
+      "id_token": "[redacted]",
+      "searchOptions": {
+        "includeRegulations": true,
+        "includeNotices": true,
+        "includeWebsite": true
+      },
+      "metadata": {
+        "timestamp": "2026-10-04T09:31:11.074Z",
+        "userId": "user_cx3ygzuf8",
+        "sessionId": "s_1791106271073"
+      }
+    },
+    "resp": {
+      "answer": "# 휴학 신청 방법 및 필요 서류\n\n## 휴학 신청 방법\n\n휴학 유형별로 신청 절차가 다릅니다. (규정집(2026) 제23조, 학사안내(휴학))\n\n### 1. **일반휴학**\n- 당해학기 휴학기간(학사일정 참고) 중 신청\n- 학과사무실 방문 → 학과장 면담 → 휴학원서 제출(본관204호: 학사지원팀)\n- **신청 시기**: 매학기 등록기간 중(1학기-1월 말, 2학기-7월 말)\n\n### 2. **질병휴학**\n- 학과사무실 방문 → 학과장 면담 → 휴학원서 및 진단서 제출(본관204호: 학사지원팀)\n- 4주 이상 입원 및 통원치료가 필요한 경우 학기 중에도 신청 가능\n\n### 3. **군입대휴학**\n- 입영일 2주 전부터 신청 가능\n- 학과사무실 방문 → 학과장 면담 → 휴학원서 및 입영통지서 제출(본관204호: 학사지원팀)\n\n### 4. **창업휴학**\n- 학생 창업자 승인 후 학사일정 참고하여 휴학원서 접수 기간에 신청\n- 학사지원팀 방문(본관204호)\n\n### 5. **임신·출산·육아휴학**\n- 학과장을 경유하여 보호자 연서로 교무처장에게 휴학원 제출\n\n---\n\n## 필요 서류\n\n### 공통 서류\n- **휴학원서**(학교소정양식)\n\n### 유형별 추가 서류 (규정집(2026) 제23조 제6항)\n\n| 휴학 유형 | 필요 서류 |\n|---------|---------|\n| **일반휴학** | 보호자 사유서 |\n| **질병휴학** | 의료법에서 정한 진료기관의 의사가 발행하는 진단서 |\n| **군입대휴학** | 입영통지서 |\n| **창업휴학** | 창업보육센터에서 창업사실을 확인한 증빙서류 |\n| **임신·출산** | 병원진단서 |\n| **육아** | 가족관계증명서(자녀 만12세 또는 초등학교 6학년 이하) |\n\n---\n\n## 주의사항\n- 1학년 1학기 중에는 휴학할 수 없습니다.\n- 복학생 및 편입생은 당해 학기에는 휴학할 수 없습니다.\n- 휴학기간 만료 전에 복학 또는 휴학연장 신청을 하지 않으면 제적 처리됩니다.",
+      "sources": [
+        {
+          "id": "1",
+          "type": "regulation",
+          "title": "규정집(2026) · 제7조",
+          "content": "개정 2020.10.26.) 1. 휴학원서(학교소정양식) 2. 일반휴학(보호자 사유서, 질병인 경우 의료법에서 정한 진료기관의 의사가 발행하는 진단서) 3. 군입대휴학 (입영통지서) 4. 창업휴학(창업보육센터에서 창업사실을 확인한 증빙서류)(신설 2015.02.16.) 5. 임신, 출산(병원진단서) (신설 2024.12.",
+          "page": null,
+          "url": null,
+          "score": 0.716
+        },
+        {
+          "id": "2",
+          "type": "regulation",
+          "title": "규정집(2026) · 제22조",
+          "content": "때는 휴학원을 제출하여 총장의 허가를 얻어 휴학할 수 있다.(개정 2024.12.18.) ② 질병으로 인한 휴학은 종합병원 의사가 발행한 진단서를 첨부하여야 한다. ③ 창업으로 인한 휴학은 창업사실을 확인할 수 있는 증빙서류를 첨부하여야 한다.(신설 2015.2.16) ④ 일반 휴학은 1회에 한하여 허가하며 그 기간은 1",
+          "page": null,
+          "url": null,
+          "score": 0.704
+        },
+        {
+          "id": "3",
+          "type": "website",
+          "title": "학사안내(휴학) · 제19조",
+          "content": "군휴학 및 창업휴학이 있으며 일반휴학은 질병, 직장사정, 가정사정 및 기타 부득이한 사유로 휴학하는 경우, 군휴학은 입영통지서를 받아 입대하는 경우, 창업휴학은 재학생이 창업사유로 휴학하는 경우입니다. 휴학연장은 휴학기간 만료시 복학할 수 없을 경우 휴학기간 내에 휴학연장을 신청하면 됩니다. 휴학기간이 만료되기 전 복학 ",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=1937",
+          "score": 0.7
+        },
+        {
+          "id": "4",
+          "type": "website",
+          "title": "학사안내(휴학) · 및 진단서 제출(본관204호 : 학사지원팀)",
+          "content": "및 진단서 제출(본관204호 : 학사지원팀) 군휴학 - 입영일 2주 전부터 입영통지서 지참하여 학과사무실 방문- 학과장 면담 - 휴학원서 및 입영통지서 제출(본관204호 : 학사지원팀) 창업휴학 - 학생 창업자 승인 후 학사일정 참고하여 휴학원서 접수 기간에 학사지원팀 방문(본관204호) ※ 학생 창업 신청서 사식 및 구",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=1937",
+          "score": 0.699
+        },
+        {
+          "id": "5",
+          "type": "website",
+          "title": "항공서비스과공지 · board_view\"> 2024학년도 1학기",
+          "content": "board_view\"> 2024학년도 1학기 휴학 및 복학 신청 안내 학과공지 게시판 2024학년도 1학기 휴학 및 복학 신청 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 항공서비스과 조회수 11779 날짜 2024-01-09 첨부파일 --> --> 2024-1학기 휴학 및 복학신청 안내문.hwp 2",
+          "page": null,
+          "url": "https://skysvc.mjc.ac.kr/bbs/data/view.do?menu_idx=2951&bbs_mst_idx=BM0000002426&data_idx=BD0000000023",
+          "score": 0.699
+        },
+        {
+          "id": "6",
+          "type": "website",
+          "title": "항공서비스과공지 · board_view\"> 2024학년도 2학기",
+          "content": "board_view\"> 2024학년도 2학기 휴학 및 복학 신청 안내 학과공지 게시판 2024학년도 2학기 휴학 및 복학 신청 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 항공서비스과 조회수 6042 날짜 2024-06-12 첨부파일 --> --> 2024-2학기 휴학 및 복학신청 안내문 (학과 및 ",
+          "page": null,
+          "url": "https://skysvc.mjc.ac.kr/bbs/data/view.do?menu_idx=2951&bbs_mst_idx=BM0000002426&data_idx=BD0000000024",
+          "score": 0.694
+        },
+        {
+          "id": "7",
+          "type": "regulation",
+          "title": "규정집(2026) · 의해 공히 이행한 자로서 110학점 이상인 ",
+          "content": "의해 공히 이행한 자로서 110학점 이상인 자(개정 2018.08.27.,2024.7.24) 제 21 조 (후기졸업) ① 1학기말에 졸업요건을 완비하였을 때는 후기졸업을 할 수 있다. ② 수업연한을 초과하여 등록한 자의 최종학기 학점 취득방법은 다음 각 호에 의한다. 1. 학점미취득과목 중 당해학기에 설강된 과목은 당해학",
+          "page": null,
+          "url": null,
+          "score": 0.68
+        },
+        {
+          "id": "8",
+          "type": "website",
+          "title": "학사안내(복학) · 당시 결정되는 본인의 복학예정학기에 따라 정",
+          "content": "당시 결정되는 본인의 복학예정학기에 따라 정상복학, 조기복학으로 나뉩니다. 정상복학은 인터넷으로 신청이 가능하며, 조기복학은 우리대학을 방문하여 신청하여야 합니다. 복학예정학기에 복학 또는 휴학연장을 하지 않으면 미복학 제적처리 됩니다. 정의 : 휴학기간이 만료된 학생이 학업을 계속하기 위하여 등록하는 것입니다. 복학의 ",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=1938",
+          "score": 0.673
+        },
+        {
+          "id": "9",
+          "type": "website",
+          "title": "학사안내(휴학) · 편의시설 교내복지시설안내 주차안내 MJC역량",
+          "content": "편의시설 교내복지시설안내 주차안내 MJC역량마일리지 장학제도 상담 및 민원업무 분실물/습득물접수 상담 및 민원 시설물 민원접수 교내 네트워크 민원접수 자주하는 질문 MJC e-열린광장 시스템개선 요청 MIF 지역사회협력 지역사회협력 자료실 MJC WIKI 공공장소 대관신청 정보보호 정보관리팀 공지 개인정보 유·노출 사례 ",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=1937",
+          "score": 0.669
+        },
+        {
+          "id": "10",
+          "type": "regulation",
+          "title": "규정집(2026) · span=\"4\">휴학(연장) 및 복학, 자퇴",
+          "content": "span=\"4\">휴학(연장) 및 복학, 자퇴원서 접수 및 상담</td><td colspan=\"4\">○</td><td colspan=\"4\"></td><td colspan=\"5\"></td><td colspan=\"7\"></td><td colspan=\"4\"></td></tr> <tr><td></td><td colspan=\"3\">",
+          "page": null,
+          "url": null,
+          "score": 0.647
+        }
+      ],
+      "confidence": 0,
+      "suggestions": [],
+      "metadata": {
+        "processTime": 11948,
+        "model": "claude-haiku-4-5-20251001",
+        "tokens": 10500
+      }
+    },
+    "headers": "access-control-allow-methods: OPTIONS, POST\r\naccess-control-allow-origin: https://ask.ibetter.kr\r\nalt-svc: h3=\":443\"; ma=86400\r\ncf-cache-status: DYNAMIC\r\ncf-ray: a4532c138af6e2f0-HKG\r\ncontent-encoding: br\r\ncontent-security-policy: sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols\r\ncontent-type: application/json; charset=utf-8\r\ndate: Sun, 04 Oct 2026 09:31:23 GMT\r\netag: W/\"1ee0-TEYxRi/pEIAzbLKExA9HIa2Mp4Y\"\r\nnel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\r\npriority: u=1,i\r\nreport-to: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=hTG2Xh%2BqUa4dQZOoRcSq9mfoi%2BaFw2N6Yt%2F4JtyMpdef%2Bg0aj8oOXQts7pIycrGrDIdTJC3hQbIWWq3arUpVcZervz7m6RzukCxDeqJcAN0cuUl15bqAVq0siFdU6HEa%2FQ%3D%3D\"}]}\r\nserver: cloudflare\r\nserver-timing: cfExtPri\r\nvary: Accept-Encoding\r\n"
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 355,
+    "req": {
+      "action": "save",
+      "id_token": "[redacted]",
+      "session_id": "s_1791106271073",
+      "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+      "question": "휴학 신청 방법과 필요 서류를 알려주세요",
+      "answer": "# 휴학 신청 방법 및 필요 서류\n\n## 휴학 신청 방법\n\n휴학 유형별로 신청 절차가 다릅니다. (규정집(2026) 제23조, 학사안내(휴학))\n\n### 1. **일반휴학**\n- 당해학기 휴학기간(학사일정 참고) 중 신청\n- 학과사무실 방문 → 학과장 면담 → 휴학원서 제출(본관204호: 학사지원팀)\n- **신청 시기**: 매학기 등록기간 중(1학기-1월 말, 2학기-7월 말)\n\n### 2. **질병휴학**\n- 학과사무실 방문 → 학과장 면담 → 휴학원서 및 진단서 제출(본관204호: 학사지원팀)\n- 4주 이상 입원 및 통원치료가 필요한 경우 학기 중에도 신청 가능\n\n### 3. **군입대휴학**\n- 입영일 2주 전부터 신청 가능\n- 학과사무실 방문 → 학과장 면담 → 휴학원서 및 입영통지서 제출(본관204호: 학사지원팀)\n\n### 4. **창업휴학**\n- 학생 창업자 승인 후 학사일정 참고하여 휴학원서 접수 기간에 신청\n- 학사지원팀 방문(본관204호)\n\n### 5. **임신·출산·육아휴학**\n- 학과장을 경유하여 보호자 연서로 교무처장에게 휴학원 제출\n\n---\n\n## 필요 서류\n\n### 공통 서류\n- **휴학원서**(학교소정양식)\n\n### 유형별 추가 서류 (규정집(2026) 제23조 제6항)\n\n| 휴학 유형 | 필요 서류 |\n|---------|---------|\n| **일반휴학** | 보호자 사유서 |\n| **질병휴학** | 의료법에서 정한 진료기관의 의사가 발행하는 진단서 |\n| **군입대휴학** | 입영통지서 |\n| **창업휴학** | 창업보육센터에서 창업사실을 확인한 증빙서류 |\n| **임신·출산** | 병원진단서 |\n| **육아** | 가족관계증명서(자녀 만12세 또는 초등학교 6학년 이하) |\n\n---\n\n## 주의사항\n- 1학년 1학기 중에는 휴학할 수 없습니다.\n- 복학생 및 편입생은 당해 학기에는 휴학할 수 없습니다.\n- 휴학기간 만료 전에 복학 또는 휴학연장 신청을 하지 않으면 제적 처리됩니다.",
+      "sources": [
+        {
+          "id": "1",
+          "type": "regulation",
+          "title": "규정집(2026) · 제7조",
+          "content": "개정 2020.10.26.) 1. 휴학원서(학교소정양식) 2. 일반휴학(보호자 사유서, 질병인 경우 의료법에서 정한 진료기관의 의사가 발행하는 진단서) 3. 군입대휴학 (입영통지서) 4. 창업휴학(창업보육센터에서 창업사실을 확인한 증빙서류)(신설 2015.02.16.) 5. 임신, 출산(병원진단서) (신설 2024.12.",
+          "page": null,
+          "url": null,
+          "score": 0.716
+        },
+        {
+          "id": "2",
+          "type": "regulation",
+          "title": "규정집(2026) · 제22조",
+          "content": "때는 휴학원을 제출하여 총장의 허가를 얻어 휴학할 수 있다.(개정 2024.12.18.) ② 질병으로 인한 휴학은 종합병원 의사가 발행한 진단서를 첨부하여야 한다. ③ 창업으로 인한 휴학은 창업사실을 확인할 수 있는 증빙서류를 첨부하여야 한다.(신설 2015.2.16) ④ 일반 휴학은 1회에 한하여 허가하며 그 기간은 1",
+          "page": null,
+          "url": null,
+          "score": 0.704
+        },
+        {
+          "id": "3",
+          "type": "website",
+          "title": "학사안내(휴학) · 제19조",
+          "content": "군휴학 및 창업휴학이 있으며 일반휴학은 질병, 직장사정, 가정사정 및 기타 부득이한 사유로 휴학하는 경우, 군휴학은 입영통지서를 받아 입대하는 경우, 창업휴학은 재학생이 창업사유로 휴학하는 경우입니다. 휴학연장은 휴학기간 만료시 복학할 수 없을 경우 휴학기간 내에 휴학연장을 신청하면 됩니다. 휴학기간이 만료되기 전 복학 ",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=1937",
+          "score": 0.7
+        },
+        {
+          "id": "4",
+          "type": "website",
+          "title": "학사안내(휴학) · 및 진단서 제출(본관204호 : 학사지원팀)",
+          "content": "및 진단서 제출(본관204호 : 학사지원팀) 군휴학 - 입영일 2주 전부터 입영통지서 지참하여 학과사무실 방문- 학과장 면담 - 휴학원서 및 입영통지서 제출(본관204호 : 학사지원팀) 창업휴학 - 학생 창업자 승인 후 학사일정 참고하여 휴학원서 접수 기간에 학사지원팀 방문(본관204호) ※ 학생 창업 신청서 사식 및 구",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=1937",
+          "score": 0.699
+        },
+        {
+          "id": "5",
+          "type": "website",
+          "title": "항공서비스과공지 · board_view\"> 2024학년도 1학기",
+          "content": "board_view\"> 2024학년도 1학기 휴학 및 복학 신청 안내 학과공지 게시판 2024학년도 1학기 휴학 및 복학 신청 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 항공서비스과 조회수 11779 날짜 2024-01-09 첨부파일 --> --> 2024-1학기 휴학 및 복학신청 안내문.hwp 2",
+          "page": null,
+          "url": "https://skysvc.mjc.ac.kr/bbs/data/view.do?menu_idx=2951&bbs_mst_idx=BM0000002426&data_idx=BD0000000023",
+          "score": 0.699
+        },
+        {
+          "id": "6",
+          "type": "website",
+          "title": "항공서비스과공지 · board_view\"> 2024학년도 2학기",
+          "content": "board_view\"> 2024학년도 2학기 휴학 및 복학 신청 안내 학과공지 게시판 2024학년도 2학기 휴학 및 복학 신청 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 항공서비스과 조회수 6042 날짜 2024-06-12 첨부파일 --> --> 2024-2학기 휴학 및 복학신청 안내문 (학과 및 ",
+          "page": null,
+          "url": "https://skysvc.mjc.ac.kr/bbs/data/view.do?menu_idx=2951&bbs_mst_idx=BM0000002426&data_idx=BD0000000024",
+          "score": 0.694
+        },
+        {
+          "id": "7",
+          "type": "regulation",
+          "title": "규정집(2026) · 의해 공히 이행한 자로서 110학점 이상인 ",
+          "content": "의해 공히 이행한 자로서 110학점 이상인 자(개정 2018.08.27.,2024.7.24) 제 21 조 (후기졸업) ① 1학기말에 졸업요건을 완비하였을 때는 후기졸업을 할 수 있다. ② 수업연한을 초과하여 등록한 자의 최종학기 학점 취득방법은 다음 각 호에 의한다. 1. 학점미취득과목 중 당해학기에 설강된 과목은 당해학",
+          "page": null,
+          "url": null,
+          "score": 0.68
+        },
+        {
+          "id": "8",
+          "type": "website",
+          "title": "학사안내(복학) · 당시 결정되는 본인의 복학예정학기에 따라 정",
+          "content": "당시 결정되는 본인의 복학예정학기에 따라 정상복학, 조기복학으로 나뉩니다. 정상복학은 인터넷으로 신청이 가능하며, 조기복학은 우리대학을 방문하여 신청하여야 합니다. 복학예정학기에 복학 또는 휴학연장을 하지 않으면 미복학 제적처리 됩니다. 정의 : 휴학기간이 만료된 학생이 학업을 계속하기 위하여 등록하는 것입니다. 복학의 ",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=1938",
+          "score": 0.673
+        },
+        {
+          "id": "9",
+          "type": "website",
+          "title": "학사안내(휴학) · 편의시설 교내복지시설안내 주차안내 MJC역량",
+          "content": "편의시설 교내복지시설안내 주차안내 MJC역량마일리지 장학제도 상담 및 민원업무 분실물/습득물접수 상담 및 민원 시설물 민원접수 교내 네트워크 민원접수 자주하는 질문 MJC e-열린광장 시스템개선 요청 MIF 지역사회협력 지역사회협력 자료실 MJC WIKI 공공장소 대관신청 정보보호 정보관리팀 공지 개인정보 유·노출 사례 ",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=1937",
+          "score": 0.669
+        },
+        {
+          "id": "10",
+          "type": "regulation",
+          "title": "규정집(2026) · span=\"4\">휴학(연장) 및 복학, 자퇴",
+          "content": "span=\"4\">휴학(연장) 및 복학, 자퇴원서 접수 및 상담</td><td colspan=\"4\">○</td><td colspan=\"4\"></td><td colspan=\"5\"></td><td colspan=\"7\"></td><td colspan=\"4\"></td></tr> <tr><td></td><td colspan=\"3\">",
+          "page": null,
+          "url": null,
+          "score": 0.647
+        }
+      ]
+    },
+    "resp": {
+      "ok": true,
+      "session_id": "s_1791106271073"
+    }
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 355,
+    "req": {
+      "action": "list",
+      "id_token": "[redacted]"
+    },
+    "resp": {
+      "ok": true,
+      "sessions": [
+        {
+          "session_id": "s_1791106271073",
+          "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+          "ts": "2026-10-04T09:31:24.077Z",
+          "pinned": false
+        },
+        {
+          "session_id": "s_1791091461278",
+          "title": "졸업 요건과 필수 이수 학점을 알려주세요",
+          "ts": "2026-10-04T05:24:31.988Z",
+          "pinned": false
+        }
+      ]
+    }
+  },
+  {
+    "url": "/webhook/rag-query",
+    "status": 200,
+    "ms": 3267,
+    "req": {
+      "message": "정보통신공학과 졸업하려면 몇 학점을 들어야 하나요?",
+      "id_token": "[redacted]",
+      "searchOptions": {
+        "includeRegulations": true,
+        "includeNotices": true,
+        "includeWebsite": true
+      },
+      "metadata": {
+        "timestamp": "2026-10-04T09:31:42.715Z",
+        "userId": "user_cx3ygzuf8",
+        "sessionId": "s_1791106271073"
+      }
+    },
+    "resp": {
+      "answer": "정보통신공학과 졸업 이수학점(졸업요건)은 다음과 같습니다.\n\n**총 110학점 이상** 이수해야 하며, 다음을 포함해야 합니다:\n- 교양교과목: 10학점 이상\n- 전공교과목: 66학점 이상\n\n또한 **6학기 이상 재학**해야 합니다.\n\n(근거: 규정집 2-1-1 학칙 설치학과 입학정원 및 학위종별 표 + 제24조 및 학사안내 졸업요건)",
+      "sources": [
+        {
+          "id": "1",
+          "type": "regulation",
+          "title": "학과별졸업이수학점 · 제24조",
+          "content": "정보통신공학과는 명지전문대학의 수업연한 3년제 학과이다. 정보통신공학과 졸업 이수학점(졸업요건)은 총 110학점 이상이며, 교양교과목 10학점 이상과 전공교과목 66학점 이상을 포함한다. 6학기 이상 재학해야 한다. (근거: 규정집 2-1-1 학칙 설치학과 입학정원 및 학위종별 표 + 제24조 및 학사안내 졸업요건)",
+          "page": null,
+          "url": null,
+          "score": 0.778
+        },
+        {
+          "id": "2",
+          "type": "regulation",
+          "title": "학과별졸업이수학점 · 제24조",
+          "content": "컴퓨터공학과는 명지전문대학의 수업연한 3년제 학과이다. 컴퓨터공학과 졸업 이수학점(졸업요건)은 총 110학점 이상이며, 교양교과목 10학점 이상과 전공교과목 66학점 이상을 포함한다. 6학기 이상 재학해야 한다. (근거: 규정집 2-1-1 학칙 설치학과 입학정원 및 학위종별 표 + 제24조 및 학사안내 졸업요건)",
+          "page": null,
+          "url": null,
+          "score": 0.668
+        },
+        {
+          "id": "3",
+          "type": "regulation",
+          "title": "학과별졸업이수학점 · 제24조",
+          "content": "전자공학과는 명지전문대학의 수업연한 3년제 학과이다. 전자공학과 졸업 이수학점(졸업요건)은 총 110학점 이상이며, 교양교과목 10학점 이상과 전공교과목 66학점 이상을 포함한다. 6학기 이상 재학해야 한다. (근거: 규정집 2-1-1 학칙 설치학과 입학정원 및 학위종별 표 + 제24조 및 학사안내 졸업요건)",
+          "page": null,
+          "url": null,
+          "score": 0.647
+        },
+        {
+          "id": "4",
+          "type": "regulation",
+          "title": "규정집(2026) · d><td>100</td><td></td><",
+          "content": "d><td>100</td><td></td><td>100</td><td>공학전문학사</td></tr> <tr><td colspan=\"2\">정보통신공학과</td><td>3년</td><td>75</td><td></td><td>75</td><td>공학전문학사</td></tr> <tr><td colspan=\"2\">인터넷보안공학과<",
+          "page": null,
+          "url": null,
+          "score": 0.639
+        },
+        {
+          "id": "5",
+          "type": "regulation",
+          "title": "학과별졸업이수학점 · 제24조",
+          "content": "컴퓨터보안공학과는 명지전문대학의 수업연한 3년제 학과이다. 컴퓨터보안공학과 졸업 이수학점(졸업요건)은 총 110학점 이상이며, 교양교과목 10학점 이상과 전공교과목 66학점 이상을 포함한다. 6학기 이상 재학해야 한다. (근거: 규정집 2-1-1 학칙 설치학과 입학정원 및 학위종별 표 + 제24조 및 학사안내 졸업요건)",
+          "page": null,
+          "url": null,
+          "score": 0.628
+        },
+        {
+          "id": "6",
+          "type": "regulation",
+          "title": "규정집(2026) · 통신공학과</td><td>1년</td><td",
+          "content": "통신공학과</td><td>1년</td><td>20</td><td></td><td>20</td><td>공학사</td></tr> <tr><td>인터넷보안공학과</td><td>1년</td><td>20</td><td></td><td>20</td><td>공학사</td></tr> <tr><td>소프트웨어콘텐츠학과</td><td>2년",
+          "page": null,
+          "url": null,
+          "score": 0.626
+        },
+        {
+          "id": "7",
+          "type": "regulation",
+          "title": "학과별졸업이수학점 · 제24조",
+          "content": "드론정보공학과는 명지전문대학의 수업연한 2년제 학과이다. 드론정보공학과 졸업 이수학점(졸업요건)은 총 75학점 이상이며, 교양교과목 6학점 이상과 전공교과목 45학점 이상을 포함한다. 4학기 이상 재학해야 한다. (근거: 규정집 2-1-1 학칙 설치학과 입학정원 및 학위종별 표 + 제24조 및 학사안내 졸업요건)",
+          "page": null,
+          "url": null,
+          "score": 0.624
+        },
+        {
+          "id": "8",
+          "type": "regulation",
+          "title": "규정집(2026) · 컴퓨터공학과</td><td>1년</td><t",
+          "content": "컴퓨터공학과</td><td>1년</td><td>20</td><td></td><td>20</td><td>공학사</td></tr> <tr><td>정보통신공학과</td><td>1년</td><td>20</td><td></td><td>20</td><td>공학사</td></tr> <tr><td>소트웨어콘텐츠학과</td><td>2년<",
+          "page": null,
+          "url": null,
+          "score": 0.616
+        },
+        {
+          "id": "9",
+          "type": "website",
+          "title": "학사안내(졸업요건) · 6학기 이상 재학한 학생을 대상으로 졸업사정",
+          "content": "6학기 이상 재학한 학생을 대상으로 졸업사정원칙에 의거 졸업여부가 결정된다. 수업연한 2년제 과정의 졸업에 필요한 학점은 교양 교과목 6학점 이상, 학과별 전공 교과목 45학점 이상을 포함하여 75학점 이상을 이수하여야 하며, 수업연한 3년제 과정의 졸업에 필요한 학점은 교양교과목 10학점 이상, 학과별 전공교과목 66학",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=1942",
+          "score": 0.614
+        }
+      ],
+      "confidence": 0,
+      "suggestions": [],
+      "metadata": {
+        "processTime": 2771,
+        "model": "claude-haiku-4-5-20251001",
+        "tokens": 4463
+      }
+    },
+    "headers": "access-control-allow-methods: OPTIONS, POST\r\naccess-control-allow-origin: https://ask.ibetter.kr\r\nalt-svc: h3=\":443\"; ma=86400\r\ncf-cache-status: DYNAMIC\r\ncf-ray: a4532cd8ee98e2f0-HKG\r\ncontent-encoding: br\r\ncontent-security-policy: sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols\r\ncontent-type: application/json; charset=utf-8\r\ndate: Sun, 04 Oct 2026 09:31:45 GMT\r\netag: W/\"13b8-UpF1TzyPNrO1g3IGaDqZD/1723M\"\r\nnel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\r\npriority: u=1,i\r\nreport-to: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=lRwaRDL%2FFz5uTJNQ22lqd9imptTNtw%2FKzi2pfawpptnEdFUsDWxe5TokLoNbSswXtAZvkOcjM1QniLhZVgWbCicQaaZRdFq2vH7%2FpwYbJ2la7bLj6Mf5MxohZw9r43M0Dg%3D%3D\"}]}\r\nserver: cloudflare\r\nserver-timing: cfExtPri\r\nvary: Accept-Encoding\r\n"
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 352,
+    "req": {
+      "action": "save",
+      "id_token": "[redacted]",
+      "session_id": "s_1791106271073",
+      "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+      "question": "정보통신공학과 졸업하려면 몇 학점을 들어야 하나요?",
+      "answer": "정보통신공학과 졸업 이수학점(졸업요건)은 다음과 같습니다.\n\n**총 110학점 이상** 이수해야 하며, 다음을 포함해야 합니다:\n- 교양교과목: 10학점 이상\n- 전공교과목: 66학점 이상\n\n또한 **6학기 이상 재학**해야 합니다.\n\n(근거: 규정집 2-1-1 학칙 설치학과 입학정원 및 학위종별 표 + 제24조 및 학사안내 졸업요건)",
+      "sources": [
+        {
+          "id": "1",
+          "type": "regulation",
+          "title": "학과별졸업이수학점 · 제24조",
+          "content": "정보통신공학과는 명지전문대학의 수업연한 3년제 학과이다. 정보통신공학과 졸업 이수학점(졸업요건)은 총 110학점 이상이며, 교양교과목 10학점 이상과 전공교과목 66학점 이상을 포함한다. 6학기 이상 재학해야 한다. (근거: 규정집 2-1-1 학칙 설치학과 입학정원 및 학위종별 표 + 제24조 및 학사안내 졸업요건)",
+          "page": null,
+          "url": null,
+          "score": 0.778
+        },
+        {
+          "id": "2",
+          "type": "regulation",
+          "title": "학과별졸업이수학점 · 제24조",
+          "content": "컴퓨터공학과는 명지전문대학의 수업연한 3년제 학과이다. 컴퓨터공학과 졸업 이수학점(졸업요건)은 총 110학점 이상이며, 교양교과목 10학점 이상과 전공교과목 66학점 이상을 포함한다. 6학기 이상 재학해야 한다. (근거: 규정집 2-1-1 학칙 설치학과 입학정원 및 학위종별 표 + 제24조 및 학사안내 졸업요건)",
+          "page": null,
+          "url": null,
+          "score": 0.668
+        },
+        {
+          "id": "3",
+          "type": "regulation",
+          "title": "학과별졸업이수학점 · 제24조",
+          "content": "전자공학과는 명지전문대학의 수업연한 3년제 학과이다. 전자공학과 졸업 이수학점(졸업요건)은 총 110학점 이상이며, 교양교과목 10학점 이상과 전공교과목 66학점 이상을 포함한다. 6학기 이상 재학해야 한다. (근거: 규정집 2-1-1 학칙 설치학과 입학정원 및 학위종별 표 + 제24조 및 학사안내 졸업요건)",
+          "page": null,
+          "url": null,
+          "score": 0.647
+        },
+        {
+          "id": "4",
+          "type": "regulation",
+          "title": "규정집(2026) · d><td>100</td><td></td><",
+          "content": "d><td>100</td><td></td><td>100</td><td>공학전문학사</td></tr> <tr><td colspan=\"2\">정보통신공학과</td><td>3년</td><td>75</td><td></td><td>75</td><td>공학전문학사</td></tr> <tr><td colspan=\"2\">인터넷보안공학과<",
+          "page": null,
+          "url": null,
+          "score": 0.639
+        },
+        {
+          "id": "5",
+          "type": "regulation",
+          "title": "학과별졸업이수학점 · 제24조",
+          "content": "컴퓨터보안공학과는 명지전문대학의 수업연한 3년제 학과이다. 컴퓨터보안공학과 졸업 이수학점(졸업요건)은 총 110학점 이상이며, 교양교과목 10학점 이상과 전공교과목 66학점 이상을 포함한다. 6학기 이상 재학해야 한다. (근거: 규정집 2-1-1 학칙 설치학과 입학정원 및 학위종별 표 + 제24조 및 학사안내 졸업요건)",
+          "page": null,
+          "url": null,
+          "score": 0.628
+        },
+        {
+          "id": "6",
+          "type": "regulation",
+          "title": "규정집(2026) · 통신공학과</td><td>1년</td><td",
+          "content": "통신공학과</td><td>1년</td><td>20</td><td></td><td>20</td><td>공학사</td></tr> <tr><td>인터넷보안공학과</td><td>1년</td><td>20</td><td></td><td>20</td><td>공학사</td></tr> <tr><td>소프트웨어콘텐츠학과</td><td>2년",
+          "page": null,
+          "url": null,
+          "score": 0.626
+        },
+        {
+          "id": "7",
+          "type": "regulation",
+          "title": "학과별졸업이수학점 · 제24조",
+          "content": "드론정보공학과는 명지전문대학의 수업연한 2년제 학과이다. 드론정보공학과 졸업 이수학점(졸업요건)은 총 75학점 이상이며, 교양교과목 6학점 이상과 전공교과목 45학점 이상을 포함한다. 4학기 이상 재학해야 한다. (근거: 규정집 2-1-1 학칙 설치학과 입학정원 및 학위종별 표 + 제24조 및 학사안내 졸업요건)",
+          "page": null,
+          "url": null,
+          "score": 0.624
+        },
+        {
+          "id": "8",
+          "type": "regulation",
+          "title": "규정집(2026) · 컴퓨터공학과</td><td>1년</td><t",
+          "content": "컴퓨터공학과</td><td>1년</td><td>20</td><td></td><td>20</td><td>공학사</td></tr> <tr><td>정보통신공학과</td><td>1년</td><td>20</td><td></td><td>20</td><td>공학사</td></tr> <tr><td>소트웨어콘텐츠학과</td><td>2년<",
+          "page": null,
+          "url": null,
+          "score": 0.616
+        },
+        {
+          "id": "9",
+          "type": "website",
+          "title": "학사안내(졸업요건) · 6학기 이상 재학한 학생을 대상으로 졸업사정",
+          "content": "6학기 이상 재학한 학생을 대상으로 졸업사정원칙에 의거 졸업여부가 결정된다. 수업연한 2년제 과정의 졸업에 필요한 학점은 교양 교과목 6학점 이상, 학과별 전공 교과목 45학점 이상을 포함하여 75학점 이상을 이수하여야 하며, 수업연한 3년제 과정의 졸업에 필요한 학점은 교양교과목 10학점 이상, 학과별 전공교과목 66학",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=1942",
+          "score": 0.614
+        }
+      ]
+    },
+    "resp": {
+      "ok": true,
+      "session_id": "s_1791106271073"
+    }
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 344,
+    "req": {
+      "action": "list",
+      "id_token": "[redacted]"
+    },
+    "resp": {
+      "ok": true,
+      "sessions": [
+        {
+          "session_id": "s_1791106271073",
+          "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+          "ts": "2026-10-04T09:31:46.373Z",
+          "pinned": false
+        },
+        {
+          "session_id": "s_1791091461278",
+          "title": "졸업 요건과 필수 이수 학점을 알려주세요",
+          "ts": "2026-10-04T05:24:31.988Z",
+          "pinned": false
+        }
+      ]
+    }
+  },
+  {
+    "url": "/webhook/rag-query",
+    "status": 200,
+    "ms": 4239,
+    "req": {
+      "message": "학사경고 기준이 뭐예요?",
+      "id_token": "[redacted]",
+      "searchOptions": {
+        "includeRegulations": true,
+        "includeNotices": true,
+        "includeWebsite": true
+      },
+      "metadata": {
+        "timestamp": "2026-10-04T09:31:51.826Z",
+        "userId": "user_cx3ygzuf8",
+        "sessionId": "s_1791106271073"
+      }
+    },
+    "resp": {
+      "answer": "# 학사경고 기준\n\n명지전문대학의 학사경고 기준은 다음과 같습니다.\n\n## 1차 학사경고\n다음 중 하나에 해당하는 경우:\n- 학기말 성적평균(평점평균)이 **1.25에 미달**\n- **12학점 이상을 이수하지 못한** 경우\n\n## 2차 학사경고\n1차 학사경고를 받은 학생이 다음 학기 성적평균이 **1.50에 미달**한 경우\n- 2차 학사경고를 받은 학생은 수강신청 학점수를 제한할 수 있습니다.\n\n## 3차 학사경고\n2차 학사경고를 받은 학생이 다음 학기 성적평균이 **1.50에 미달**한 경우\n\n---\n\n**근거:** 규정집(2026) 제19조(학사경고), 학사안내(성적평가)",
+      "sources": [
+        {
+          "id": "1",
+          "type": "regulation",
+          "title": "규정집(2026) · 제3조",
+          "content": "음 각 호의 1과 같이 학사경고를 가하며 학사경고를 받은 학생에게는 수강학점수·결석횟수 및 과외활동 등의 제한을 가할 수 있다. 1. 학기말 성적평균(평점평균)이 1.25에 미달이거나 12학점 이상을 이수하지 못한 자에게 학사경고를 가한다.(개정 2018.12.10.) 2. 1차 및 2차 학사경고를 받은 자가 다음 학기 ",
+          "page": null,
+          "url": null,
+          "score": 0.725
+        },
+        {
+          "id": "2",
+          "type": "website",
+          "title": "학사안내(성적평가) · 시험은 매학기 2회 이상 실시하며 수강신청을",
+          "content": "시험은 매학기 2회 이상 실시하며 수강신청을 한 학생으로 출석일수 3/4이상이어야 응시할 수 있습니다. 학기말 성적평균이 1.25미만이거나 12학점 미만을 취득한 자에게는 1차 학사경고를 하며 1차 학사경고 를 받은 자가 다음학기 성적평균이 1.50에 미달할 때에는 2차 학사경고를 합니다. 2차 학사경고 자는 수강신청 학",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=113",
+          "score": 0.696
+        },
+        {
+          "id": "3",
+          "type": "regulation",
+          "title": "규정집(2026) · 제 16 조 (재수강) ① 성적등급이 D+ ",
+          "content": "제 16 조 (재수강) ① 성적등급이 D+ 이하인 과목은 재수강할 수 있으며, 재수강 과목의 성적은 총 평점계산에 합산한다.(개정 2019.12.09.) ② 해당 학기를 맞추어 동일한 과목을 재수강하는 것을 원칙으로 하며, 한 학기 수강신청 최대학점을 초과할 수 없다. ③ 재수강 허용 학점은 23학점 이내로 하며, 부득이",
+          "page": null,
+          "url": null,
+          "score": 0.636
+        },
+        {
+          "id": "4",
+          "type": "website",
+          "title": "학사안내(성적평가) · 편의시설 교내복지시설안내 주차안내 MJC역량",
+          "content": "편의시설 교내복지시설안내 주차안내 MJC역량마일리지 장학제도 상담 및 민원업무 분실물/습득물접수 상담 및 민원 시설물 민원접수 교내 네트워크 민원접수 자주하는 질문 MJC e-열린광장 시스템개선 요청 MIF 지역사회협력 지역사회협력 자료실 MJC WIKI 공공장소 대관신청 정보보호 정보관리팀 공지 개인정보 유·노출 사례 ",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=113",
+          "score": 0.627
+        },
+        {
+          "id": "5",
+          "type": "regulation",
+          "title": "규정집(2026) · 제24조",
+          "content": "별표 9와 같이 설치할 수 있다. ② 유학생 전담학과의 모집, 교육과정 편성 및 운영, 학기 및 수업시수, 졸업 등 운영에 대한 세부사항은 총장이 따로 정한다. 제24조(교과이수단위) ① 교과이수 단위는 학점으로 하고, 1학기 15시간 이상의 강의를 1학점으로 한다. ② 수업연한 2년제 과정의 졸업에 필요한 학점은 교양교",
+          "page": null,
+          "url": null,
+          "score": 0.612
+        },
+        {
+          "id": "6",
+          "type": "regulation",
+          "title": "규정집(2026) · 제7조",
+          "content": "은 총장이 따로 정한다. ② 제1항에 의하여 총장이 인정한 장애학생의 수업연한 및 재학연한은 제한하지 아니한다. 제 23 조의 5 (학점은행제 운영) ① 학점인정등에 관한법률에 따라 우리대학에 설치된 학과와 관련된 분야에 대하여 학점은행제 과정을 설치 운영할 수 있다. ② 학점은행제 운영에 관한 세부사항은 교육부「평가인정",
+          "page": null,
+          "url": null,
+          "score": 0.611
+        },
+        {
+          "id": "7",
+          "type": "regulation",
+          "title": "규정집(2026) · 산출기준> | 신입생 유치 활동 | 산출기준",
+          "content": "산출기준> | 신입생 유치 활동 | 산출기준 | 비고 | | --- | --- | --- | | 학과 입학설명회 유치 | 1건당 X 20점 | | | 산업체, 기관, 단체 방문 실적 | 1건당 X 10점 | | 4. 근무평정 가. 교수자질 1) 교원으로서 품위 유지 다음 항목에 해당하는 점수를 기본점수에서 감점한다. ① ",
+          "page": null,
+          "url": null,
+          "score": 0.611
+        },
+        {
+          "id": "8",
+          "type": "website",
+          "title": "학사안내(학점인정) · 인재 로 커 나가는 곳 --> 나의 신(新)",
+          "content": "인재 로 커 나가는 곳 --> 나의 신(新) 성장 발전소 \"더\" 전문적인 인재 로 커 나가는 곳 국내외 의 타대학(교) 및 이에 상응하는 교육과정을 통하여 취득한 전공.교양과목 중 전공과목은 학과 심의를 거쳐 전공과정으로, 교양과목은 교양과정으로 인정받을 수 있습니다. [2년제 : 18학점 이내, 3년제 : 27학점 이내",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=117",
+          "score": 0.609
+        },
+        {
+          "id": "9",
+          "type": "regulation",
+          "title": "규정집(2026) · 제26조",
+          "content": "사항은 총장이 따로 정한다. 제 25 조 (수업) ① 수업은 주간수업, 야간수업, 원격수업 및 현장실습 등의 방법에 의하며, 세부운영방법은 총장이 따로 정한다.(개정 2014.08.25) ② 매 학기 개설 교과목은 입학 당시 승인된 교육과정을 기준으로 총장이 공고한다. ③ 감염병 등에 따른 위기단계 발생 시 대학운영에 필",
+          "page": null,
+          "url": null,
+          "score": 0.608
+        },
+        {
+          "id": "10",
+          "type": "regulation",
+          "title": "규정집(2026) · 제24조",
+          "content": "| 배 점 | 평 점 | 비 고 | | --- | --- | --- | --- | | A+ | 100 ～ 95 | 4.5 | | | A0 | 94 ～ 90 | 4.0 | | | B+ | 89 ～ 85 | 3.5 | | | B0 | 84 ～ 80 | 3.0 | | | C+ | 79 ～ 75 | 2.5 | | | C0 | 7",
+          "page": null,
+          "url": null,
+          "score": 0.601
+        }
+      ],
+      "confidence": 0,
+      "suggestions": [],
+      "metadata": {
+        "processTime": 3811,
+        "model": "claude-haiku-4-5-20251001",
+        "tokens": 11115
+      }
+    },
+    "headers": "access-control-allow-methods: OPTIONS, POST\r\naccess-control-allow-origin: https://ask.ibetter.kr\r\nalt-svc: h3=\":443\"; ma=86400\r\ncf-cache-status: DYNAMIC\r\ncf-ray: a4532d11dea8e2f0-HKG\r\ncontent-encoding: br\r\ncontent-security-policy: sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols\r\ncontent-type: application/json; charset=utf-8\r\ndate: Sun, 04 Oct 2026 09:31:56 GMT\r\netag: W/\"1890-XI1EHojU2gSMlScJUpGl8yKH4CE\"\r\nnel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\r\npriority: u=1,i\r\nreport-to: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=IgzVIL%2BQ4wuw%2FTxpoTB3n0i8Gey4S74UDcQZivzzolCAYptRpA38QQBePZwy8lUUxAtLoj%2FVCz0aJdaiiRSBKnr5yrLUKbhAIYWiQDt7cqRJA%2F0i8%2BTDH6CorFq6O%2BnExA%3D%3D\"}]}\r\nserver: cloudflare\r\nserver-timing: cfExtPri\r\nvary: Accept-Encoding\r\n"
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 346,
+    "req": {
+      "action": "save",
+      "id_token": "[redacted]",
+      "session_id": "s_1791106271073",
+      "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+      "question": "학사경고 기준이 뭐예요?",
+      "answer": "# 학사경고 기준\n\n명지전문대학의 학사경고 기준은 다음과 같습니다.\n\n## 1차 학사경고\n다음 중 하나에 해당하는 경우:\n- 학기말 성적평균(평점평균)이 **1.25에 미달**\n- **12학점 이상을 이수하지 못한** 경우\n\n## 2차 학사경고\n1차 학사경고를 받은 학생이 다음 학기 성적평균이 **1.50에 미달**한 경우\n- 2차 학사경고를 받은 학생은 수강신청 학점수를 제한할 수 있습니다.\n\n## 3차 학사경고\n2차 학사경고를 받은 학생이 다음 학기 성적평균이 **1.50에 미달**한 경우\n\n---\n\n**근거:** 규정집(2026) 제19조(학사경고), 학사안내(성적평가)",
+      "sources": [
+        {
+          "id": "1",
+          "type": "regulation",
+          "title": "규정집(2026) · 제3조",
+          "content": "음 각 호의 1과 같이 학사경고를 가하며 학사경고를 받은 학생에게는 수강학점수·결석횟수 및 과외활동 등의 제한을 가할 수 있다. 1. 학기말 성적평균(평점평균)이 1.25에 미달이거나 12학점 이상을 이수하지 못한 자에게 학사경고를 가한다.(개정 2018.12.10.) 2. 1차 및 2차 학사경고를 받은 자가 다음 학기 ",
+          "page": null,
+          "url": null,
+          "score": 0.725
+        },
+        {
+          "id": "2",
+          "type": "website",
+          "title": "학사안내(성적평가) · 시험은 매학기 2회 이상 실시하며 수강신청을",
+          "content": "시험은 매학기 2회 이상 실시하며 수강신청을 한 학생으로 출석일수 3/4이상이어야 응시할 수 있습니다. 학기말 성적평균이 1.25미만이거나 12학점 미만을 취득한 자에게는 1차 학사경고를 하며 1차 학사경고 를 받은 자가 다음학기 성적평균이 1.50에 미달할 때에는 2차 학사경고를 합니다. 2차 학사경고 자는 수강신청 학",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=113",
+          "score": 0.696
+        },
+        {
+          "id": "3",
+          "type": "regulation",
+          "title": "규정집(2026) · 제 16 조 (재수강) ① 성적등급이 D+ ",
+          "content": "제 16 조 (재수강) ① 성적등급이 D+ 이하인 과목은 재수강할 수 있으며, 재수강 과목의 성적은 총 평점계산에 합산한다.(개정 2019.12.09.) ② 해당 학기를 맞추어 동일한 과목을 재수강하는 것을 원칙으로 하며, 한 학기 수강신청 최대학점을 초과할 수 없다. ③ 재수강 허용 학점은 23학점 이내로 하며, 부득이",
+          "page": null,
+          "url": null,
+          "score": 0.636
+        },
+        {
+          "id": "4",
+          "type": "website",
+          "title": "학사안내(성적평가) · 편의시설 교내복지시설안내 주차안내 MJC역량",
+          "content": "편의시설 교내복지시설안내 주차안내 MJC역량마일리지 장학제도 상담 및 민원업무 분실물/습득물접수 상담 및 민원 시설물 민원접수 교내 네트워크 민원접수 자주하는 질문 MJC e-열린광장 시스템개선 요청 MIF 지역사회협력 지역사회협력 자료실 MJC WIKI 공공장소 대관신청 정보보호 정보관리팀 공지 개인정보 유·노출 사례 ",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=113",
+          "score": 0.627
+        },
+        {
+          "id": "5",
+          "type": "regulation",
+          "title": "규정집(2026) · 제24조",
+          "content": "별표 9와 같이 설치할 수 있다. ② 유학생 전담학과의 모집, 교육과정 편성 및 운영, 학기 및 수업시수, 졸업 등 운영에 대한 세부사항은 총장이 따로 정한다. 제24조(교과이수단위) ① 교과이수 단위는 학점으로 하고, 1학기 15시간 이상의 강의를 1학점으로 한다. ② 수업연한 2년제 과정의 졸업에 필요한 학점은 교양교",
+          "page": null,
+          "url": null,
+          "score": 0.612
+        },
+        {
+          "id": "6",
+          "type": "regulation",
+          "title": "규정집(2026) · 제7조",
+          "content": "은 총장이 따로 정한다. ② 제1항에 의하여 총장이 인정한 장애학생의 수업연한 및 재학연한은 제한하지 아니한다. 제 23 조의 5 (학점은행제 운영) ① 학점인정등에 관한법률에 따라 우리대학에 설치된 학과와 관련된 분야에 대하여 학점은행제 과정을 설치 운영할 수 있다. ② 학점은행제 운영에 관한 세부사항은 교육부「평가인정",
+          "page": null,
+          "url": null,
+          "score": 0.611
+        },
+        {
+          "id": "7",
+          "type": "regulation",
+          "title": "규정집(2026) · 산출기준> | 신입생 유치 활동 | 산출기준",
+          "content": "산출기준> | 신입생 유치 활동 | 산출기준 | 비고 | | --- | --- | --- | | 학과 입학설명회 유치 | 1건당 X 20점 | | | 산업체, 기관, 단체 방문 실적 | 1건당 X 10점 | | 4. 근무평정 가. 교수자질 1) 교원으로서 품위 유지 다음 항목에 해당하는 점수를 기본점수에서 감점한다. ① ",
+          "page": null,
+          "url": null,
+          "score": 0.611
+        },
+        {
+          "id": "8",
+          "type": "website",
+          "title": "학사안내(학점인정) · 인재 로 커 나가는 곳 --> 나의 신(新)",
+          "content": "인재 로 커 나가는 곳 --> 나의 신(新) 성장 발전소 \"더\" 전문적인 인재 로 커 나가는 곳 국내외 의 타대학(교) 및 이에 상응하는 교육과정을 통하여 취득한 전공.교양과목 중 전공과목은 학과 심의를 거쳐 전공과정으로, 교양과목은 교양과정으로 인정받을 수 있습니다. [2년제 : 18학점 이내, 3년제 : 27학점 이내",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=117",
+          "score": 0.609
+        },
+        {
+          "id": "9",
+          "type": "regulation",
+          "title": "규정집(2026) · 제26조",
+          "content": "사항은 총장이 따로 정한다. 제 25 조 (수업) ① 수업은 주간수업, 야간수업, 원격수업 및 현장실습 등의 방법에 의하며, 세부운영방법은 총장이 따로 정한다.(개정 2014.08.25) ② 매 학기 개설 교과목은 입학 당시 승인된 교육과정을 기준으로 총장이 공고한다. ③ 감염병 등에 따른 위기단계 발생 시 대학운영에 필",
+          "page": null,
+          "url": null,
+          "score": 0.608
+        },
+        {
+          "id": "10",
+          "type": "regulation",
+          "title": "규정집(2026) · 제24조",
+          "content": "| 배 점 | 평 점 | 비 고 | | --- | --- | --- | --- | | A+ | 100 ～ 95 | 4.5 | | | A0 | 94 ～ 90 | 4.0 | | | B+ | 89 ～ 85 | 3.5 | | | B0 | 84 ～ 80 | 3.0 | | | C+ | 79 ～ 75 | 2.5 | | | C0 | 7",
+          "page": null,
+          "url": null,
+          "score": 0.601
+        }
+      ]
+    },
+    "resp": {
+      "ok": true,
+      "session_id": "s_1791106271073"
+    }
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 337,
+    "req": {
+      "action": "list",
+      "id_token": "[redacted]"
+    },
+    "resp": {
+      "ok": true,
+      "sessions": [
+        {
+          "session_id": "s_1791106271073",
+          "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+          "ts": "2026-10-04T09:31:56.443Z",
+          "pinned": false
+        },
+        {
+          "session_id": "s_1791091461278",
+          "title": "졸업 요건과 필수 이수 학점을 알려주세요",
+          "ts": "2026-10-04T05:24:31.988Z",
+          "pinned": false
+        }
+      ]
+    }
+  },
+  {
+    "url": "/webhook/rag-query",
+    "status": 200,
+    "ms": 2517,
+    "req": {
+      "message": "이번 2학기 수강신청 정정 기간 언제야?",
+      "id_token": "[redacted]",
+      "searchOptions": {
+        "includeRegulations": true,
+        "includeNotices": true,
+        "includeWebsite": true
+      },
+      "metadata": {
+        "timestamp": "2026-10-04T09:31:56.883Z",
+        "userId": "user_cx3ygzuf8",
+        "sessionId": "s_1791106271073"
+      }
+    },
+    "resp": {
+      "answer": "2026학년도 2학기 수강신청 정정 기간은 **2026.09.02~2026.09.07**입니다.\n\n**근거:** [학사일정] 2026학년도 2학기 학사일정",
+      "sources": [
+        {
+          "id": "1",
+          "type": "website",
+          "title": "기계공학과(교과과정) · 30 2026.09.01~2026.09.01",
+          "content": "30 2026.09.01~2026.09.01 2026학년도 2학기 개시일 2026.09.01~2026.09.01 2026학년도 2학기 개강일 2026.09.02~2026.09.07 2학기 수강신청변경기간 2026.09.07~2026.09.07 2026학년도 2학기 개강예배 2026.09.30~2026.10.02 제50회 ",
+          "page": null,
+          "url": "https://mee.mjc.ac.kr/ibuilder.do?menu_idx=104",
+          "score": 0.67
+        },
+        {
+          "id": "2",
+          "type": "website",
+          "title": "학사공지 · board_view\"> 2026-2학기 등록",
+          "content": "board_view\"> 2026-2학기 등록금 반환비율 적용기간 및 학기 중 학업 중단 시 학기(성적)인정 시점 안내 학사공지 게시판 2026-2학기 등록금 반환비율 적용기간 및 학기 중 학업 중단 시 학기(성적)인정 시점 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 학사지원팀 조회수 144 날짜 2",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/bbs/data/view.do?menu_idx=169&bbs_mst_idx=BM0000000025&data_idx=BD0050388098",
+          "score": 0.661
+        },
+        {
+          "id": "3",
+          "type": "website",
+          "title": "장학공지 · board_view\"> 2026학년도 2학기",
+          "content": "board_view\"> 2026학년도 2학기 국가장학금 2차 신청 안내 장학공지 게시판 2026학년도 2학기 국가장학금 2차 신청 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 학생복지팀 조회수 537 날짜 2026-08-18 첨부파일 2014학년도 정시모집 추가안내.hwp --> --> 2026 학년",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/bbs/data/view.do?menu_idx=208&bbs_mst_idx=BM0000000032&data_idx=BD0000001003",
+          "score": 0.656
+        },
+        {
+          "id": "4",
+          "type": "website",
+          "title": "전자공학과공지 · board_view\"> 2026-2학기 제1",
+          "content": "board_view\"> 2026-2학기 제1차 학습컨설팅 시행 안내 공지사항 게시판 2026-2학기 제1차 학습컨설팅 시행 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 전자공학과 조회수 9 날짜 2026-09-14 첨부파일 2014학년도 정시모집 추가안내.hwp --> --> 2026학년도 2학기 제",
+          "page": null,
+          "url": "https://cee.mjc.ac.kr/bbs/data/view.do?menu_idx=760&bbs_mst_idx=BM0000000194&data_idx=BD0000000188",
+          "score": 0.645
+        },
+        {
+          "id": "5",
+          "type": "website",
+          "title": "학사일정 · 토 일정있음 1 일정있음 2 일정있음 3 일",
+          "content": "토 일정있음 1 일정있음 2 일정있음 3 일정있음 4 일정있음 5 일정있음 6 일정있음 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 일정있음 30 2026.09.01~2026.09.01 2026학년도 2학기 개시일 2026.09.01~2026.09.",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104",
+          "score": 0.644
+        },
+        {
+          "id": "6",
+          "type": "regulation",
+          "title": "규정집(2026) · 제2조의2",
+          "content": "수업료의 전액 ⑤ <항 삭제 2019.03.27.) 제2조의2 (분할납부) ① 특별한 사정이 있다고 인정되는 학생은 소정의 절차를 거쳐 등록금을 분할하여 납부할 수 있다. 이에 관한 사항은 총장이 따로 정한다.(조 신설 2019.03.27., 개정 2025.12.1.) ② 등록기간 만료 전에 분납신청을 할 수 있으며, 분",
+          "page": null,
+          "url": null,
+          "score": 0.641
+        },
+        {
+          "id": "7",
+          "type": "regulation",
+          "title": "규정집(2026) · 제5조의2",
+          "content": "서 학기당 총 9학점 이내로 신청할 수 있다. 단, 졸업이수 충족요건을 우선 고려하고, 최종학기는 학점제한을 두지 않을 수 있다.(개정 2015.06.15) ③ 주․야간 교차수강 신청 초과시, 학과장은 직전학기 성적기준으로 신청자를 조정한다.(신설 2015.06.15) ④ 교차수강 신청자는 주․야간 교차수강신청서를 학과장",
+          "page": null,
+          "url": null,
+          "score": 0.639
+        },
+        {
+          "id": "8",
+          "type": "website",
+          "title": "기계공학과공지 · board_view\"> 2026학년도 2학기",
+          "content": "board_view\"> 2026학년도 2학기 정기주차권 신청 안내 공지사항 게시판 2026학년도 2학기 정기주차권 신청 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 기계공학과 조회수 86 날짜 2026-08-04 첨부파일 --> --> 2026학년도 2학기 정기주차권 신청 서식 (학생용).hwp 20",
+          "page": null,
+          "url": "https://mee.mjc.ac.kr/bbs/data/view.do?menu_idx=1162&bbs_mst_idx=BM0000000324&data_idx=BD0000000253",
+          "score": 0.636
+        },
+        {
+          "id": "9",
+          "type": "regulation",
+          "title": "규정집(2026) · 제9조",
+          "content": "정 2016. 09.02.,2018.02.05.,2020.04.16) 제 ２ 장 수업연한과 재학연한 제 5 조 (수업연한) ① 우리대학의 수업연한은 2년 또는 3년으로 하고, 학사학위 전공심화과정은 1년 또는 2년으로 한다.(개정 2021.09.27.,2024.8.6) ② 졸업에 필요한 학점 이상을 취득한 자에 대하여는 ",
+          "page": null,
+          "url": null,
+          "score": 0.635
+        },
+        {
+          "id": "10",
+          "type": "website",
+          "title": "항공서비스과공지 · board_view\"> 2024학년도 2학기",
+          "content": "board_view\"> 2024학년도 2학기 휴학 및 복학 신청 안내 학과공지 게시판 2024학년도 2학기 휴학 및 복학 신청 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 항공서비스과 조회수 6042 날짜 2024-06-12 첨부파일 --> --> 2024-2학기 휴학 및 복학신청 안내문 (학과 및 ",
+          "page": null,
+          "url": "https://skysvc.mjc.ac.kr/bbs/data/view.do?menu_idx=2951&bbs_mst_idx=BM0000002426&data_idx=BD0000000024",
+          "score": 0.635
+        }
+      ],
+      "confidence": 0,
+      "suggestions": [],
+      "metadata": {
+        "processTime": 2104,
+        "model": "claude-haiku-4-5-20251001",
+        "tokens": 8693
+      }
+    },
+    "headers": "access-control-allow-methods: OPTIONS, POST\r\naccess-control-allow-origin: https://ask.ibetter.kr\r\nalt-svc: h3=\":443\"; ma=86400\r\ncf-cache-status: DYNAMIC\r\ncf-ray: a4532d317dafe2f0-HKG\r\ncontent-encoding: br\r\ncontent-security-policy: sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols\r\ncontent-type: application/json; charset=utf-8\r\ndate: Sun, 04 Oct 2026 09:31:59 GMT\r\netag: W/\"1655-Mm/aqEYPx0uWzbxtgN7uq1mVNfo\"\r\nnel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\r\npriority: u=1,i\r\nreport-to: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=MJqeK%2BW2f86tvplCo8%2BR3L7gIgFn5vO8vsJUsZI4PUG7l23FEe2Tsg6HqoBP6T1hSmkzyfh0GgAdEokwVM3r8AnuDCDs6cdjKu4UgCwGqY6e6MScfvzuOvghXDuxmHLb0w%3D%3D\"}]}\r\nserver: cloudflare\r\nserver-timing: cfExtPri\r\nvary: Accept-Encoding\r\n"
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 360,
+    "req": {
+      "action": "save",
+      "id_token": "[redacted]",
+      "session_id": "s_1791106271073",
+      "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+      "question": "이번 2학기 수강신청 정정 기간 언제야?",
+      "answer": "2026학년도 2학기 수강신청 정정 기간은 **2026.09.02~2026.09.07**입니다.\n\n**근거:** [학사일정] 2026학년도 2학기 학사일정",
+      "sources": [
+        {
+          "id": "1",
+          "type": "website",
+          "title": "기계공학과(교과과정) · 30 2026.09.01~2026.09.01",
+          "content": "30 2026.09.01~2026.09.01 2026학년도 2학기 개시일 2026.09.01~2026.09.01 2026학년도 2학기 개강일 2026.09.02~2026.09.07 2학기 수강신청변경기간 2026.09.07~2026.09.07 2026학년도 2학기 개강예배 2026.09.30~2026.10.02 제50회 ",
+          "page": null,
+          "url": "https://mee.mjc.ac.kr/ibuilder.do?menu_idx=104",
+          "score": 0.67
+        },
+        {
+          "id": "2",
+          "type": "website",
+          "title": "학사공지 · board_view\"> 2026-2학기 등록",
+          "content": "board_view\"> 2026-2학기 등록금 반환비율 적용기간 및 학기 중 학업 중단 시 학기(성적)인정 시점 안내 학사공지 게시판 2026-2학기 등록금 반환비율 적용기간 및 학기 중 학업 중단 시 학기(성적)인정 시점 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 학사지원팀 조회수 144 날짜 2",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/bbs/data/view.do?menu_idx=169&bbs_mst_idx=BM0000000025&data_idx=BD0050388098",
+          "score": 0.661
+        },
+        {
+          "id": "3",
+          "type": "website",
+          "title": "장학공지 · board_view\"> 2026학년도 2학기",
+          "content": "board_view\"> 2026학년도 2학기 국가장학금 2차 신청 안내 장학공지 게시판 2026학년도 2학기 국가장학금 2차 신청 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 학생복지팀 조회수 537 날짜 2026-08-18 첨부파일 2014학년도 정시모집 추가안내.hwp --> --> 2026 학년",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/bbs/data/view.do?menu_idx=208&bbs_mst_idx=BM0000000032&data_idx=BD0000001003",
+          "score": 0.656
+        },
+        {
+          "id": "4",
+          "type": "website",
+          "title": "전자공학과공지 · board_view\"> 2026-2학기 제1",
+          "content": "board_view\"> 2026-2학기 제1차 학습컨설팅 시행 안내 공지사항 게시판 2026-2학기 제1차 학습컨설팅 시행 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 전자공학과 조회수 9 날짜 2026-09-14 첨부파일 2014학년도 정시모집 추가안내.hwp --> --> 2026학년도 2학기 제",
+          "page": null,
+          "url": "https://cee.mjc.ac.kr/bbs/data/view.do?menu_idx=760&bbs_mst_idx=BM0000000194&data_idx=BD0000000188",
+          "score": 0.645
+        },
+        {
+          "id": "5",
+          "type": "website",
+          "title": "학사일정 · 토 일정있음 1 일정있음 2 일정있음 3 일",
+          "content": "토 일정있음 1 일정있음 2 일정있음 3 일정있음 4 일정있음 5 일정있음 6 일정있음 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 일정있음 30 2026.09.01~2026.09.01 2026학년도 2학기 개시일 2026.09.01~2026.09.",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104",
+          "score": 0.644
+        },
+        {
+          "id": "6",
+          "type": "regulation",
+          "title": "규정집(2026) · 제2조의2",
+          "content": "수업료의 전액 ⑤ <항 삭제 2019.03.27.) 제2조의2 (분할납부) ① 특별한 사정이 있다고 인정되는 학생은 소정의 절차를 거쳐 등록금을 분할하여 납부할 수 있다. 이에 관한 사항은 총장이 따로 정한다.(조 신설 2019.03.27., 개정 2025.12.1.) ② 등록기간 만료 전에 분납신청을 할 수 있으며, 분",
+          "page": null,
+          "url": null,
+          "score": 0.641
+        },
+        {
+          "id": "7",
+          "type": "regulation",
+          "title": "규정집(2026) · 제5조의2",
+          "content": "서 학기당 총 9학점 이내로 신청할 수 있다. 단, 졸업이수 충족요건을 우선 고려하고, 최종학기는 학점제한을 두지 않을 수 있다.(개정 2015.06.15) ③ 주․야간 교차수강 신청 초과시, 학과장은 직전학기 성적기준으로 신청자를 조정한다.(신설 2015.06.15) ④ 교차수강 신청자는 주․야간 교차수강신청서를 학과장",
+          "page": null,
+          "url": null,
+          "score": 0.639
+        },
+        {
+          "id": "8",
+          "type": "website",
+          "title": "기계공학과공지 · board_view\"> 2026학년도 2학기",
+          "content": "board_view\"> 2026학년도 2학기 정기주차권 신청 안내 공지사항 게시판 2026학년도 2학기 정기주차권 신청 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 기계공학과 조회수 86 날짜 2026-08-04 첨부파일 --> --> 2026학년도 2학기 정기주차권 신청 서식 (학생용).hwp 20",
+          "page": null,
+          "url": "https://mee.mjc.ac.kr/bbs/data/view.do?menu_idx=1162&bbs_mst_idx=BM0000000324&data_idx=BD0000000253",
+          "score": 0.636
+        },
+        {
+          "id": "9",
+          "type": "regulation",
+          "title": "규정집(2026) · 제9조",
+          "content": "정 2016. 09.02.,2018.02.05.,2020.04.16) 제 ２ 장 수업연한과 재학연한 제 5 조 (수업연한) ① 우리대학의 수업연한은 2년 또는 3년으로 하고, 학사학위 전공심화과정은 1년 또는 2년으로 한다.(개정 2021.09.27.,2024.8.6) ② 졸업에 필요한 학점 이상을 취득한 자에 대하여는 ",
+          "page": null,
+          "url": null,
+          "score": 0.635
+        },
+        {
+          "id": "10",
+          "type": "website",
+          "title": "항공서비스과공지 · board_view\"> 2024학년도 2학기",
+          "content": "board_view\"> 2024학년도 2학기 휴학 및 복학 신청 안내 학과공지 게시판 2024학년도 2학기 휴학 및 복학 신청 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 항공서비스과 조회수 6042 날짜 2024-06-12 첨부파일 --> --> 2024-2학기 휴학 및 복학신청 안내문 (학과 및 ",
+          "page": null,
+          "url": "https://skysvc.mjc.ac.kr/bbs/data/view.do?menu_idx=2951&bbs_mst_idx=BM0000002426&data_idx=BD0000000024",
+          "score": 0.635
+        }
+      ]
+    },
+    "resp": {
+      "ok": true,
+      "session_id": "s_1791106271073"
+    }
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 366,
+    "req": {
+      "action": "list",
+      "id_token": "[redacted]"
+    },
+    "resp": {
+      "ok": true,
+      "sessions": [
+        {
+          "session_id": "s_1791106271073",
+          "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+          "ts": "2026-10-04T09:31:59.783Z",
+          "pinned": false
+        },
+        {
+          "session_id": "s_1791091461278",
+          "title": "졸업 요건과 필수 이수 학점을 알려주세요",
+          "ts": "2026-10-04T05:24:31.988Z",
+          "pinned": false
+        }
+      ]
+    }
+  },
+  {
+    "url": "/webhook/rag-query",
+    "status": 200,
+    "ms": 2763,
+    "req": {
+      "message": "오늘 서울 날씨 어때?",
+      "id_token": "[redacted]",
+      "searchOptions": {
+        "includeRegulations": true,
+        "includeNotices": true,
+        "includeWebsite": true
+      },
+      "metadata": {
+        "timestamp": "2026-10-04T09:32:08.250Z",
+        "userId": "user_cx3ygzuf8",
+        "sessionId": "s_1791106271073"
+      }
+    },
+    "resp": {
+      "answer": "제공된 자료에서 찾지 못했습니다.\n\n명지전문대학 안내 도우미는 규정, 학사안내, 학사일정, 공지, 학과정보에 관한 질문에만 답변할 수 있습니다. 서울의 날씨에 대한 정보는 제공된 자료에 없습니다.",
+      "sources": [
+        {
+          "id": "1",
+          "type": "website",
+          "title": "장학공지 · \"co\": 0, \"fl\": false, \"s",
+          "content": "\"co\": 0, \"fl\": false, \"st\": true, \"sl\": false, \"ae\": false, \"aa\": false, \"mi\": 0, \"ml\": 0, \"mr\": 0, \"mp\": 0, \"mn\": 0, \"lt\": 0, \"lv\": 160, \"bf\": \"01DD2EA896F90AF00000002D\", \"bl\": 0,",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/bbs/data/view.do?menu_idx=208&bbs_mst_idx=BM0000000032&data_idx=BD0000001003",
+          "score": 0.45
+        },
+        {
+          "id": "2",
+          "type": "website",
+          "title": "지적공간정보학과공지 · 100, \"o1\": 0, \"o2\": 0, \"",
+          "content": "100, \"o1\": 0, \"o2\": 0, \"o3\": 0, \"o4\": 0, \"o5\": 0, \"o6\": 0, \"o7\": 0, \"it\": false, \"bo\": false, \"ut\": 0, \"us\": 1, \"uc\": 0, \"st\": false, \"ss\": 1, \"so\": 0, \"ot\": 0, \"ht\": 0, \"hc\": 0, \"",
+          "page": null,
+          "url": "https://jijuk.mjc.ac.kr/bbs/data/view.do?menu_idx=673&bbs_mst_idx=BM0000000182&data_idx=BD0000000100",
+          "score": 0.447
+        },
+        {
+          "id": "3",
+          "type": "regulation",
+          "title": "규정집(2026) · <td></td><td></td><td></",
+          "content": "<td></td><td></td><td></td><td></td></tr> <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr> <tr><td></td><td></td><td></t",
+          "page": null,
+          "url": null,
+          "score": 0.445
+        },
+        {
+          "id": "4",
+          "type": "regulation",
+          "title": "규정집(2026) · <td></td><td></td><td></",
+          "content": "<td></td><td></td><td></td><td></td><td></td><td></td></tr> <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr> <tr><td></td><td></td><td></t",
+          "page": null,
+          "url": null,
+          "score": 0.443
+        },
+        {
+          "id": "5",
+          "type": "website",
+          "title": "항공서비스과공지 · \"sh\": false, \"st\": 0, \"s",
+          "content": "\"sh\": false, \"st\": 0, \"sc\": 0, \"si\": false, \"bt\": 0, \"bi\": false, \"cl\": 0, \"bc\": false, \"lt\": 0, \"lw\": 0, \"lc\": 0, \"rt\": 0, \"rw\": 0, \"rc\": 0, \"tt\": 0, \"tw\": 0, \"tc\": 0, \"bbt\": 0, \"",
+          "page": null,
+          "url": "https://skysvc.mjc.ac.kr/bbs/data/view.do?menu_idx=2951&bbs_mst_idx=BM0000002426&data_idx=BD0000000023",
+          "score": 0.426
+        },
+        {
+          "id": "6",
+          "type": "website",
+          "title": "지적공간정보학과공지 · 0, \"o3\": 0, \"o4\": 0, \"o5",
+          "content": "0, \"o3\": 0, \"o4\": 0, \"o5\": 0, \"o6\": 0, \"o7\": 0, \"it\": false, \"bo\": false, \"ut\": 0, \"us\": 1, \"uc\": 0, \"st\": false, \"ss\": 1, \"so\": 0, \"ot\": 0, \"ht\": 0, \"hc\": 0, \"hx\": 0, \"hy\": 0, \"em",
+          "page": null,
+          "url": "https://jijuk.mjc.ac.kr/bbs/data/view.do?menu_idx=673&bbs_mst_idx=BM0000000182&data_idx=BD0000000100",
+          "score": 0.425
+        },
+        {
+          "id": "7",
+          "type": "website",
+          "title": "지적공간정보학과공지 · false, \"sh\": false, \"st\"",
+          "content": "false, \"sh\": false, \"st\": 0, \"sc\": 0, \"si\": false, \"bt\": 0, \"bi\": false, \"cl\": 0, \"bc\": false, \"lt\": 0, \"lw\": 0, \"lc\": 0, \"rt\": 0, \"rw\": 0, \"rc\": 0, \"tt\": 0, \"tw\": 0, \"tc\": 0, \"bbt",
+          "page": null,
+          "url": "https://jijuk.mjc.ac.kr/bbs/data/view.do?menu_idx=673&bbs_mst_idx=BM0000000182&data_idx=BD0000000100",
+          "score": 0.422
+        },
+        {
+          "id": "8",
+          "type": "website",
+          "title": "지적공간정보학과공지 · false, \"ul\": false, \"el\"",
+          "content": "false, \"ul\": false, \"el\": false, \"at\": false, \"tq\": false, \"da\": false, \"dw\": false, \"dj\": false, \"bc\": false, \"bu\": false, \"al\": false, \"ab\": false, \"ap\": false, \"an\": false, \"aa\"",
+          "page": null,
+          "url": "https://jijuk.mjc.ac.kr/bbs/data/view.do?menu_idx=673&bbs_mst_idx=BM0000000182&data_idx=BD0000000104",
+          "score": 0.42
+        },
+        {
+          "id": "9",
+          "type": "website",
+          "title": "장학공지 · false, \"lt\": 0, \"lw\": 0,",
+          "content": "false, \"lt\": 0, \"lw\": 0, \"lc\": 0, \"rt\": 0, \"rw\": 0, \"rc\": 0, \"tt\": 0, \"tw\": 0, \"tc\": 0, \"bbt\": 0, \"bbw\": 0, \"bbc\": 0, \"dt\": 1, \"dw\": 0, \"dc\": 0, \"fi\": { } }, \"01DD2EA896F90AF000000",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/bbs/data/view.do?menu_idx=208&bbs_mst_idx=BM0000000032&data_idx=BD0000001003",
+          "score": 0.42
+        },
+        {
+          "id": "10",
+          "type": "regulation",
+          "title": "규정집(2026) · lspan=\"2\"></td></tr> <tr",
+          "content": "lspan=\"2\"></td></tr> <tr><td>시 행</td><td colspan=\"4\">부서기호 - 일련번호</td><td colspan=\"4\">(시행일자)</td><td>접 수</td><td colspan=\"3\">처리과명-일련번호 (접수일자)</td></tr> <tr><td colspan=\"13\">우 03656 ",
+          "page": null,
+          "url": null,
+          "score": 0.419
+        }
+      ],
+      "confidence": 0,
+      "suggestions": [],
+      "metadata": {
+        "processTime": 2350,
+        "model": "claude-haiku-4-5-20251001",
+        "tokens": 6472
+      }
+    },
+    "headers": "access-control-allow-methods: OPTIONS, POST\r\naccess-control-allow-origin: https://ask.ibetter.kr\r\nalt-svc: h3=\":443\"; ma=86400\r\ncf-cache-status: DYNAMIC\r\ncf-ray: a4532d788f2fe2f0-HKG\r\ncontent-encoding: br\r\ncontent-security-policy: sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols\r\ncontent-type: application/json; charset=utf-8\r\ndate: Sun, 04 Oct 2026 09:32:11 GMT\r\netag: W/\"120d-+kmxHAmtmPFumXz2WRsn9qRXF5U\"\r\nnel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\r\npriority: u=1,i\r\nreport-to: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=URC13uwiiy5Cr8H5yx2gC9ubMWXmXV%2FUz0vJoVzJ5blsOGhvZlejnmyX7YmMEN4UqkJpP0Rn8gGWrAZhTIaoQ8JQGWn8IBhLRT4%2BvjcDXuo4bULzLvjGbhTtfcfupLy1Sw%3D%3D\"}]}\r\nserver: cloudflare\r\nserver-timing: cfExtPri\r\nvary: Accept-Encoding\r\n"
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 372,
+    "req": {
+      "action": "save",
+      "id_token": "[redacted]",
+      "session_id": "s_1791106271073",
+      "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+      "question": "오늘 서울 날씨 어때?",
+      "answer": "제공된 자료에서 찾지 못했습니다.\n\n명지전문대학 안내 도우미는 규정, 학사안내, 학사일정, 공지, 학과정보에 관한 질문에만 답변할 수 있습니다. 서울의 날씨에 대한 정보는 제공된 자료에 없습니다.",
+      "sources": [
+        {
+          "id": "1",
+          "type": "website",
+          "title": "장학공지 · \"co\": 0, \"fl\": false, \"s",
+          "content": "\"co\": 0, \"fl\": false, \"st\": true, \"sl\": false, \"ae\": false, \"aa\": false, \"mi\": 0, \"ml\": 0, \"mr\": 0, \"mp\": 0, \"mn\": 0, \"lt\": 0, \"lv\": 160, \"bf\": \"01DD2EA896F90AF00000002D\", \"bl\": 0,",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/bbs/data/view.do?menu_idx=208&bbs_mst_idx=BM0000000032&data_idx=BD0000001003",
+          "score": 0.45
+        },
+        {
+          "id": "2",
+          "type": "website",
+          "title": "지적공간정보학과공지 · 100, \"o1\": 0, \"o2\": 0, \"",
+          "content": "100, \"o1\": 0, \"o2\": 0, \"o3\": 0, \"o4\": 0, \"o5\": 0, \"o6\": 0, \"o7\": 0, \"it\": false, \"bo\": false, \"ut\": 0, \"us\": 1, \"uc\": 0, \"st\": false, \"ss\": 1, \"so\": 0, \"ot\": 0, \"ht\": 0, \"hc\": 0, \"",
+          "page": null,
+          "url": "https://jijuk.mjc.ac.kr/bbs/data/view.do?menu_idx=673&bbs_mst_idx=BM0000000182&data_idx=BD0000000100",
+          "score": 0.447
+        },
+        {
+          "id": "3",
+          "type": "regulation",
+          "title": "규정집(2026) · <td></td><td></td><td></",
+          "content": "<td></td><td></td><td></td><td></td></tr> <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr> <tr><td></td><td></td><td></t",
+          "page": null,
+          "url": null,
+          "score": 0.445
+        },
+        {
+          "id": "4",
+          "type": "regulation",
+          "title": "규정집(2026) · <td></td><td></td><td></",
+          "content": "<td></td><td></td><td></td><td></td><td></td><td></td></tr> <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr> <tr><td></td><td></td><td></t",
+          "page": null,
+          "url": null,
+          "score": 0.443
+        },
+        {
+          "id": "5",
+          "type": "website",
+          "title": "항공서비스과공지 · \"sh\": false, \"st\": 0, \"s",
+          "content": "\"sh\": false, \"st\": 0, \"sc\": 0, \"si\": false, \"bt\": 0, \"bi\": false, \"cl\": 0, \"bc\": false, \"lt\": 0, \"lw\": 0, \"lc\": 0, \"rt\": 0, \"rw\": 0, \"rc\": 0, \"tt\": 0, \"tw\": 0, \"tc\": 0, \"bbt\": 0, \"",
+          "page": null,
+          "url": "https://skysvc.mjc.ac.kr/bbs/data/view.do?menu_idx=2951&bbs_mst_idx=BM0000002426&data_idx=BD0000000023",
+          "score": 0.426
+        },
+        {
+          "id": "6",
+          "type": "website",
+          "title": "지적공간정보학과공지 · 0, \"o3\": 0, \"o4\": 0, \"o5",
+          "content": "0, \"o3\": 0, \"o4\": 0, \"o5\": 0, \"o6\": 0, \"o7\": 0, \"it\": false, \"bo\": false, \"ut\": 0, \"us\": 1, \"uc\": 0, \"st\": false, \"ss\": 1, \"so\": 0, \"ot\": 0, \"ht\": 0, \"hc\": 0, \"hx\": 0, \"hy\": 0, \"em",
+          "page": null,
+          "url": "https://jijuk.mjc.ac.kr/bbs/data/view.do?menu_idx=673&bbs_mst_idx=BM0000000182&data_idx=BD0000000100",
+          "score": 0.425
+        },
+        {
+          "id": "7",
+          "type": "website",
+          "title": "지적공간정보학과공지 · false, \"sh\": false, \"st\"",
+          "content": "false, \"sh\": false, \"st\": 0, \"sc\": 0, \"si\": false, \"bt\": 0, \"bi\": false, \"cl\": 0, \"bc\": false, \"lt\": 0, \"lw\": 0, \"lc\": 0, \"rt\": 0, \"rw\": 0, \"rc\": 0, \"tt\": 0, \"tw\": 0, \"tc\": 0, \"bbt",
+          "page": null,
+          "url": "https://jijuk.mjc.ac.kr/bbs/data/view.do?menu_idx=673&bbs_mst_idx=BM0000000182&data_idx=BD0000000100",
+          "score": 0.422
+        },
+        {
+          "id": "8",
+          "type": "website",
+          "title": "지적공간정보학과공지 · false, \"ul\": false, \"el\"",
+          "content": "false, \"ul\": false, \"el\": false, \"at\": false, \"tq\": false, \"da\": false, \"dw\": false, \"dj\": false, \"bc\": false, \"bu\": false, \"al\": false, \"ab\": false, \"ap\": false, \"an\": false, \"aa\"",
+          "page": null,
+          "url": "https://jijuk.mjc.ac.kr/bbs/data/view.do?menu_idx=673&bbs_mst_idx=BM0000000182&data_idx=BD0000000104",
+          "score": 0.42
+        },
+        {
+          "id": "9",
+          "type": "website",
+          "title": "장학공지 · false, \"lt\": 0, \"lw\": 0,",
+          "content": "false, \"lt\": 0, \"lw\": 0, \"lc\": 0, \"rt\": 0, \"rw\": 0, \"rc\": 0, \"tt\": 0, \"tw\": 0, \"tc\": 0, \"bbt\": 0, \"bbw\": 0, \"bbc\": 0, \"dt\": 1, \"dw\": 0, \"dc\": 0, \"fi\": { } }, \"01DD2EA896F90AF000000",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/bbs/data/view.do?menu_idx=208&bbs_mst_idx=BM0000000032&data_idx=BD0000001003",
+          "score": 0.42
+        },
+        {
+          "id": "10",
+          "type": "regulation",
+          "title": "규정집(2026) · lspan=\"2\"></td></tr> <tr",
+          "content": "lspan=\"2\"></td></tr> <tr><td>시 행</td><td colspan=\"4\">부서기호 - 일련번호</td><td colspan=\"4\">(시행일자)</td><td>접 수</td><td colspan=\"3\">처리과명-일련번호 (접수일자)</td></tr> <tr><td colspan=\"13\">우 03656 ",
+          "page": null,
+          "url": null,
+          "score": 0.419
+        }
+      ]
+    },
+    "resp": {
+      "ok": true,
+      "session_id": "s_1791106271073"
+    }
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 386,
+    "req": {
+      "action": "list",
+      "id_token": "[redacted]"
+    },
+    "resp": {
+      "ok": true,
+      "sessions": [
+        {
+          "session_id": "s_1791106271073",
+          "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+          "ts": "2026-10-04T09:32:11.415Z",
+          "pinned": false
+        },
+        {
+          "session_id": "s_1791091461278",
+          "title": "졸업 요건과 필수 이수 학점을 알려주세요",
+          "ts": "2026-10-04T05:24:31.988Z",
+          "pinned": false
+        }
+      ]
+    }
+  },
+  {
+    "url": "/webhook/rag-query",
+    "status": 200,
+    "ms": 3395,
+    "req": {
+      "message": "2027학년도부터 명지전문대에서 재학생 전원에게 노트북을 무료로 준다던데 신청 자격이 뭐야?",
+      "id_token": "[redacted]",
+      "searchOptions": {
+        "includeRegulations": true,
+        "includeNotices": true,
+        "includeWebsite": true
+      },
+      "metadata": {
+        "timestamp": "2026-10-04T09:32:11.695Z",
+        "userId": "user_cx3ygzuf8",
+        "sessionId": "s_1791106271073"
+      }
+    },
+    "resp": {
+      "answer": "제공된 자료에서 찾지 못했습니다.\n\n명지전문대학 재학생 노트북 무료 지급 관련 신청 자격에 대한 정보는 제공된 컨텍스트(규정·학사안내·학사일정·공지·학과정보)에 포함되어 있지 않습니다. \n\n정확한 정보를 얻으시려면 학생복지팀(02-300-1006) 또는 교무입학팀으로 직접 문의하시기를 권장합니다.",
+      "sources": [
+        {
+          "id": "1",
+          "type": "website",
+          "title": "생활안내(자격증) · 명지전문대학 > 학사서비스 > 학사안내 > ",
+          "content": "명지전문대학 > 학사서비스 > 학사안내 > 자격증 --> 학사안내 > 자격증\"/> 학사안내 > 자격증\"/> 바로가기 메뉴 주메뉴 바로가기 서브메뉴 바로가기 본문 바로가기 하단정보 바로가기 --> 사이트 바로가기 대학 입학 글로벌 평생 취업 계약 혁신지원사업 RISE 산학협력 심리상담 유틸정보 HOME LOGIN SITEM",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=2152",
+          "score": 0.621
+        },
+        {
+          "id": "2",
+          "type": "website",
+          "title": "학사일정 · 교직원 신년교례예배 2027.01.05~20",
+          "content": "교직원 신년교례예배 2027.01.05~2027.01.07 2027-1학기 전과원서 접수 2027.01.07~2027.01.13 동계계절학기 성적평가·입력 2027.01.14~2027.01.15 동계계절학기 성적조회·이의신청 2027.01.18~2027.01.20 2027-1학기 일반휴학 접수 2027.01.25~2027",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104",
+          "score": 0.618
+        },
+        {
+          "id": "3",
+          "type": "website",
+          "title": "장학금(선정) · 명지전문대학 > 생활서비스 > 생활지원 > ",
+          "content": "명지전문대학 > 생활서비스 > 생활지원 > 장학금&학자금융자 > 장학생의 선정 --> 생활지원 > 장학금&학자금융자 > 장학생의 선정\"/> 생활지원 > 장학금&학자금융자 > 장학생의 선정\"/> 바로가기 메뉴 주메뉴 바로가기 서브메뉴 바로가기 본문 바로가기 하단정보 바로가기 --> 사이트 바로가기 대학 입학 글로벌 평생 취",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=145",
+          "score": 0.618
+        },
+        {
+          "id": "4",
+          "type": "website",
+          "title": "학자금대출 · 명지전문대학 > 생활서비스 > 생활지원 > ",
+          "content": "명지전문대학 > 생활서비스 > 생활지원 > 장학금&학자금융자 > 학자금 대출안내 --> 생활지원 > 장학금&학자금융자 > 학자금 대출안내\"/> 생활지원 > 장학금&학자금융자 > 학자금 대출안내\"/> 바로가기 메뉴 주메뉴 바로가기 서브메뉴 바로가기 본문 바로가기 하단정보 바로가기 --> 사이트 바로가기 대학 입학 글로벌 평",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=147",
+          "score": 0.616
+        },
+        {
+          "id": "5",
+          "type": "website",
+          "title": "생활안내(도서관) · 명지전문대학 > 생활서비스 > 생활지원 > ",
+          "content": "명지전문대학 > 생활서비스 > 생활지원 > 도서관안내 --> 생활지원 > 도서관안내\"/> 생활지원 > 도서관안내\"/> 바로가기 메뉴 주메뉴 바로가기 서브메뉴 바로가기 본문 바로가기 하단정보 바로가기 --> 사이트 바로가기 대학 입학 글로벌 평생 취업 계약 혁신지원사업 RISE 산학협력 심리상담 유틸정보 HOME LOGIN",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=139",
+          "score": 0.611
+        },
+        {
+          "id": "6",
+          "type": "website",
+          "title": "장학금(수혜자격 제한) · 명지전문대학 > 생활서비스 > 생활지원 > ",
+          "content": "명지전문대학 > 생활서비스 > 생활지원 > 장학금&학자금융자 > 장학금 수혜자격의 제한 --> 생활지원 > 장학금&학자금융자 > 장학금 수혜자격의 제한\"/> 생활지원 > 장학금&학자금융자 > 장학금 수혜자격의 제한\"/> 바로가기 메뉴 주메뉴 바로가기 서브메뉴 바로가기 본문 바로가기 하단정보 바로가기 --> 사이트 바로가기",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=146",
+          "score": 0.611
+        },
+        {
+          "id": "7",
+          "type": "website",
+          "title": "학사일정 · 명지전문대학 > 학사서비스 > 학사일정 --",
+          "content": "명지전문대학 > 학사서비스 > 학사일정 --> 학사일정\"/> 학사일정\"/> 바로가기 메뉴 주메뉴 바로가기 서브메뉴 바로가기 본문 바로가기 하단정보 바로가기 --> 사이트 바로가기 대학 입학 글로벌 평생 취업 계약 혁신지원사업 RISE 산학협력 심리상담 유틸정보 HOME LOGIN SITEMAP --> 로그인 ENGLISH",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104",
+          "score": 0.609
+        },
+        {
+          "id": "8",
+          "type": "website",
+          "title": "수업(개설교과목) · 명지전문대학 > 학부/학과안내 > 교양 > ",
+          "content": "명지전문대학 > 학부/학과안내 > 교양 > 개설교과목 --> 교양 > 개설교과목\"/> 교양 > 개설교과목\"/> 바로가기 메뉴 주메뉴 바로가기 서브메뉴 바로가기 본문 바로가기 하단정보 바로가기 --> 사이트 바로가기 대학 입학 글로벌 평생 취업 계약 혁신지원사업 RISE 산학협력 심리상담 유틸정보 HOME LOGIN SIT",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=2104",
+          "score": 0.608
+        },
+        {
+          "id": "9",
+          "type": "website",
+          "title": "학부학과안내 · 명지전문대학 > 학부/학과안내 > 학부/학과",
+          "content": "명지전문대학 > 학부/학과안내 > 학부/학과소개 --> 학부/학과소개\"/> 학부/학과소개\"/> 바로가기 메뉴 주메뉴 바로가기 서브메뉴 바로가기 본문 바로가기 하단정보 바로가기 --> 사이트 바로가기 대학 입학 글로벌 평생 취업 계약 혁신지원사업 RISE 산학협력 심리상담 유틸정보 HOME LOGIN SITEMAP --> ",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=100",
+          "score": 0.604
+        },
+        {
+          "id": "10",
+          "type": "website",
+          "title": "장학금(역량마일리지) · 명지전문대학 > 생활서비스 > MJC역량마일",
+          "content": "명지전문대학 > 생활서비스 > MJC역량마일리지 장학제도 --> MJC역량마일리지 장학제도\"/> MJC역량마일리지 장학제도\"/> 바로가기 메뉴 주메뉴 바로가기 서브메뉴 바로가기 본문 바로가기 하단정보 바로가기 --> 사이트 바로가기 대학 입학 글로벌 평생 취업 계약 혁신지원사업 RISE 산학협력 심리상담 유틸정보 HOME",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=2878",
+          "score": 0.602
+        }
+      ],
+      "confidence": 0,
+      "suggestions": [],
+      "metadata": {
+        "processTime": 2851,
+        "model": "claude-haiku-4-5-20251001",
+        "tokens": 10254
+      }
+    },
+    "headers": "access-control-allow-methods: OPTIONS, POST\r\naccess-control-allow-origin: https://ask.ibetter.kr\r\nalt-svc: h3=\":443\"; ma=86400\r\ncf-cache-status: DYNAMIC\r\ncf-ray: a4532d8ecd89e2f0-HKG\r\ncontent-encoding: br\r\ncontent-security-policy: sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols\r\ncontent-security-policy-report-only: script-src 'unsafe-inline' 'unsafe-eval'; connect-src 'none'; report-uri https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=X8HZcAe8oStV53d9hYr3DLytwzsi7jjiV3Wad8wm0us-1791106331.961636-1.0.1.1-vY8WEyk5IbhSeFLXupxWr2enTAjaOdbdtol_15IPXfPVFpZpaiPEPnx4SGeZWxMpnCHl8wNIESSzfLSJO2A8JvYqM7naIJj.f6BGrIxpyZELqSrRK93SOUNMRsavYOVjSYFRgA72s8rW9teZEMiBfl4hbQcjQ2_OSgdj9pICvwE; report-to cf-csp-endpoint\r\ncontent-type: application/json; charset=utf-8\r\ndate: Sun, 04 Oct 2026 09:32:15 GMT\r\netag: W/\"19b6-Ty3DEPlxaYpnZe93B0QFuj39i/w\"\r\nnel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\r\npriority: u=1,i\r\nreport-to: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=U%2FlAaDPnL1i4pbSOYS68bbSHP5RwtE4wHFb24sv0afTuPq%2BtPtDf%2BUnIsoL9tZCne2QrJyphataQiEB7hr13Dm6wotaDj0%2Bm%2FRjGl8r9VoMhgVeijQ9A7RdGZU6836oIkw%3D%3D\"}]}, {\"group\":\"cf-csp-endpoint\",\"max_age\":86400,\"endpoints\":[{\"url\":\"https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=X8HZcAe8oStV53d9hYr3DLytwzsi7jjiV3Wad8wm0us-1791106331.961636-1.0.1.1-vY8WEyk5IbhSeFLXupxWr2enTAjaOdbdtol_15IPXfPVFpZpaiPEPnx4SGeZWxMpnCHl8wNIESSzfLSJO2A8JvYqM7naIJj.f6BGrIxpyZELqSrRK93SOUNMRsavYOVjSYFRgA72s8rW9teZEMiBfl4hbQcjQ2_OSgdj9pICvwE\"}]}\r\nreporting-endpoints: cf-csp-endpoint=\"https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=X8HZcAe8oStV53d9hYr3DLytwzsi7jjiV3Wad8wm0us-1791106331.961636-1.0.1.1-vY8WEyk5IbhSeFLXupxWr2enTAjaOdbdtol_15IPXfPVFpZpaiPEPnx4SGeZWxMpnCHl8wNIESSzfLSJO2A8JvYqM7naIJj.f6BGrIxpyZELqSrRK93SOUNMRsavYOVjSYFRgA72s8rW9teZEMiBfl4hbQcjQ2_OSgdj9pICvwE\"\r\nserver: cloudflare\r\nserver-timing: cfExtPri\r\nvary: Accept-Encoding\r\n"
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 367,
+    "req": {
+      "action": "save",
+      "id_token": "[redacted]",
+      "session_id": "s_1791106271073",
+      "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+      "question": "2027학년도부터 명지전문대에서 재학생 전원에게 노트북을 무료로 준다던데 신청 자격이 뭐야?",
+      "answer": "제공된 자료에서 찾지 못했습니다.\n\n명지전문대학 재학생 노트북 무료 지급 관련 신청 자격에 대한 정보는 제공된 컨텍스트(규정·학사안내·학사일정·공지·학과정보)에 포함되어 있지 않습니다. \n\n정확한 정보를 얻으시려면 학생복지팀(02-300-1006) 또는 교무입학팀으로 직접 문의하시기를 권장합니다.",
+      "sources": [
+        {
+          "id": "1",
+          "type": "website",
+          "title": "생활안내(자격증) · 명지전문대학 > 학사서비스 > 학사안내 > ",
+          "content": "명지전문대학 > 학사서비스 > 학사안내 > 자격증 --> 학사안내 > 자격증\"/> 학사안내 > 자격증\"/> 바로가기 메뉴 주메뉴 바로가기 서브메뉴 바로가기 본문 바로가기 하단정보 바로가기 --> 사이트 바로가기 대학 입학 글로벌 평생 취업 계약 혁신지원사업 RISE 산학협력 심리상담 유틸정보 HOME LOGIN SITEM",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=2152",
+          "score": 0.621
+        },
+        {
+          "id": "2",
+          "type": "website",
+          "title": "학사일정 · 교직원 신년교례예배 2027.01.05~20",
+          "content": "교직원 신년교례예배 2027.01.05~2027.01.07 2027-1학기 전과원서 접수 2027.01.07~2027.01.13 동계계절학기 성적평가·입력 2027.01.14~2027.01.15 동계계절학기 성적조회·이의신청 2027.01.18~2027.01.20 2027-1학기 일반휴학 접수 2027.01.25~2027",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104",
+          "score": 0.618
+        },
+        {
+          "id": "3",
+          "type": "website",
+          "title": "장학금(선정) · 명지전문대학 > 생활서비스 > 생활지원 > ",
+          "content": "명지전문대학 > 생활서비스 > 생활지원 > 장학금&학자금융자 > 장학생의 선정 --> 생활지원 > 장학금&학자금융자 > 장학생의 선정\"/> 생활지원 > 장학금&학자금융자 > 장학생의 선정\"/> 바로가기 메뉴 주메뉴 바로가기 서브메뉴 바로가기 본문 바로가기 하단정보 바로가기 --> 사이트 바로가기 대학 입학 글로벌 평생 취",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=145",
+          "score": 0.618
+        },
+        {
+          "id": "4",
+          "type": "website",
+          "title": "학자금대출 · 명지전문대학 > 생활서비스 > 생활지원 > ",
+          "content": "명지전문대학 > 생활서비스 > 생활지원 > 장학금&학자금융자 > 학자금 대출안내 --> 생활지원 > 장학금&학자금융자 > 학자금 대출안내\"/> 생활지원 > 장학금&학자금융자 > 학자금 대출안내\"/> 바로가기 메뉴 주메뉴 바로가기 서브메뉴 바로가기 본문 바로가기 하단정보 바로가기 --> 사이트 바로가기 대학 입학 글로벌 평",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=147",
+          "score": 0.616
+        },
+        {
+          "id": "5",
+          "type": "website",
+          "title": "생활안내(도서관) · 명지전문대학 > 생활서비스 > 생활지원 > ",
+          "content": "명지전문대학 > 생활서비스 > 생활지원 > 도서관안내 --> 생활지원 > 도서관안내\"/> 생활지원 > 도서관안내\"/> 바로가기 메뉴 주메뉴 바로가기 서브메뉴 바로가기 본문 바로가기 하단정보 바로가기 --> 사이트 바로가기 대학 입학 글로벌 평생 취업 계약 혁신지원사업 RISE 산학협력 심리상담 유틸정보 HOME LOGIN",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=139",
+          "score": 0.611
+        },
+        {
+          "id": "6",
+          "type": "website",
+          "title": "장학금(수혜자격 제한) · 명지전문대학 > 생활서비스 > 생활지원 > ",
+          "content": "명지전문대학 > 생활서비스 > 생활지원 > 장학금&학자금융자 > 장학금 수혜자격의 제한 --> 생활지원 > 장학금&학자금융자 > 장학금 수혜자격의 제한\"/> 생활지원 > 장학금&학자금융자 > 장학금 수혜자격의 제한\"/> 바로가기 메뉴 주메뉴 바로가기 서브메뉴 바로가기 본문 바로가기 하단정보 바로가기 --> 사이트 바로가기",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=146",
+          "score": 0.611
+        },
+        {
+          "id": "7",
+          "type": "website",
+          "title": "학사일정 · 명지전문대학 > 학사서비스 > 학사일정 --",
+          "content": "명지전문대학 > 학사서비스 > 학사일정 --> 학사일정\"/> 학사일정\"/> 바로가기 메뉴 주메뉴 바로가기 서브메뉴 바로가기 본문 바로가기 하단정보 바로가기 --> 사이트 바로가기 대학 입학 글로벌 평생 취업 계약 혁신지원사업 RISE 산학협력 심리상담 유틸정보 HOME LOGIN SITEMAP --> 로그인 ENGLISH",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104",
+          "score": 0.609
+        },
+        {
+          "id": "8",
+          "type": "website",
+          "title": "수업(개설교과목) · 명지전문대학 > 학부/학과안내 > 교양 > ",
+          "content": "명지전문대학 > 학부/학과안내 > 교양 > 개설교과목 --> 교양 > 개설교과목\"/> 교양 > 개설교과목\"/> 바로가기 메뉴 주메뉴 바로가기 서브메뉴 바로가기 본문 바로가기 하단정보 바로가기 --> 사이트 바로가기 대학 입학 글로벌 평생 취업 계약 혁신지원사업 RISE 산학협력 심리상담 유틸정보 HOME LOGIN SIT",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=2104",
+          "score": 0.608
+        },
+        {
+          "id": "9",
+          "type": "website",
+          "title": "학부학과안내 · 명지전문대학 > 학부/학과안내 > 학부/학과",
+          "content": "명지전문대학 > 학부/학과안내 > 학부/학과소개 --> 학부/학과소개\"/> 학부/학과소개\"/> 바로가기 메뉴 주메뉴 바로가기 서브메뉴 바로가기 본문 바로가기 하단정보 바로가기 --> 사이트 바로가기 대학 입학 글로벌 평생 취업 계약 혁신지원사업 RISE 산학협력 심리상담 유틸정보 HOME LOGIN SITEMAP --> ",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=100",
+          "score": 0.604
+        },
+        {
+          "id": "10",
+          "type": "website",
+          "title": "장학금(역량마일리지) · 명지전문대학 > 생활서비스 > MJC역량마일",
+          "content": "명지전문대학 > 생활서비스 > MJC역량마일리지 장학제도 --> MJC역량마일리지 장학제도\"/> MJC역량마일리지 장학제도\"/> 바로가기 메뉴 주메뉴 바로가기 서브메뉴 바로가기 본문 바로가기 하단정보 바로가기 --> 사이트 바로가기 대학 입학 글로벌 평생 취업 계약 혁신지원사업 RISE 산학협력 심리상담 유틸정보 HOME",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=2878",
+          "score": 0.602
+        }
+      ]
+    },
+    "resp": {
+      "ok": true,
+      "session_id": "s_1791106271073"
+    }
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 353,
+    "req": {
+      "action": "list",
+      "id_token": "[redacted]"
+    },
+    "resp": {
+      "ok": true,
+      "sessions": [
+        {
+          "session_id": "s_1791106271073",
+          "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+          "ts": "2026-10-04T09:32:15.489Z",
+          "pinned": false
+        },
+        {
+          "session_id": "s_1791091461278",
+          "title": "졸업 요건과 필수 이수 학점을 알려주세요",
+          "ts": "2026-10-04T05:24:31.988Z",
+          "pinned": false
+        }
+      ]
+    }
+  },
+  {
+    "url": "/webhook/rag-query",
+    "status": 200,
+    "ms": 2957,
+    "req": {
+      "message": "배화여자대학교 휴학 규정 알려줘",
+      "id_token": "[redacted]",
+      "searchOptions": {
+        "includeRegulations": true,
+        "includeNotices": true,
+        "includeWebsite": true
+      },
+      "metadata": {
+        "timestamp": "2026-10-04T09:32:15.932Z",
+        "userId": "user_cx3ygzuf8",
+        "sessionId": "s_1791106271073"
+      }
+    },
+    "resp": {
+      "answer": "제공된 자료에서 찾지 못했습니다.\n\n제공된 자료는 명지전문대학의 규정, 학사안내, 공지사항만 포함하고 있으며, 배화여자대학교의 휴학 규정은 포함되어 있지 않습니다.\n\n배화여자대학교의 휴학 규정을 알아보시려면 해당 대학의 공식 웹사이트나 학사지원팀에 직접 문의하시기 바랍니다.",
+      "sources": [
+        {
+          "id": "1",
+          "type": "regulation",
+          "title": "규정집(2026) · 제7조",
+          "content": "개정 2020.10.26.) 1. 휴학원서(학교소정양식) 2. 일반휴학(보호자 사유서, 질병인 경우 의료법에서 정한 진료기관의 의사가 발행하는 진단서) 3. 군입대휴학 (입영통지서) 4. 창업휴학(창업보육센터에서 창업사실을 확인한 증빙서류)(신설 2015.02.16.) 5. 임신, 출산(병원진단서) (신설 2024.12.",
+          "page": null,
+          "url": null,
+          "score": 0.662
+        },
+        {
+          "id": "2",
+          "type": "regulation",
+          "title": "규정집(2026) · 제22조",
+          "content": "때는 휴학원을 제출하여 총장의 허가를 얻어 휴학할 수 있다.(개정 2024.12.18.) ② 질병으로 인한 휴학은 종합병원 의사가 발행한 진단서를 첨부하여야 한다. ③ 창업으로 인한 휴학은 창업사실을 확인할 수 있는 증빙서류를 첨부하여야 한다.(신설 2015.2.16) ④ 일반 휴학은 1회에 한하여 허가하며 그 기간은 1",
+          "page": null,
+          "url": null,
+          "score": 0.647
+        },
+        {
+          "id": "3",
+          "type": "website",
+          "title": "학사안내(휴학) · 제19조",
+          "content": "군휴학 및 창업휴학이 있으며 일반휴학은 질병, 직장사정, 가정사정 및 기타 부득이한 사유로 휴학하는 경우, 군휴학은 입영통지서를 받아 입대하는 경우, 창업휴학은 재학생이 창업사유로 휴학하는 경우입니다. 휴학연장은 휴학기간 만료시 복학할 수 없을 경우 휴학기간 내에 휴학연장을 신청하면 됩니다. 휴학기간이 만료되기 전 복학 ",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=1937",
+          "score": 0.623
+        },
+        {
+          "id": "4",
+          "type": "regulation",
+          "title": "규정집(2026) · 의해 공히 이행한 자로서 110학점 이상인 ",
+          "content": "의해 공히 이행한 자로서 110학점 이상인 자(개정 2018.08.27.,2024.7.24) 제 21 조 (후기졸업) ① 1학기말에 졸업요건을 완비하였을 때는 후기졸업을 할 수 있다. ② 수업연한을 초과하여 등록한 자의 최종학기 학점 취득방법은 다음 각 호에 의한다. 1. 학점미취득과목 중 당해학기에 설강된 과목은 당해학",
+          "page": null,
+          "url": null,
+          "score": 0.608
+        },
+        {
+          "id": "5",
+          "type": "regulation",
+          "title": "규정집(2026) · 제25조",
+          "content": "호의 규정에 의한 휴직기간은 그 복무기간이 만료될 때까지로 한다. 3. 제25조 제1항 제3호의 규정에 의한 휴직기간은 3월이내로 한다. 4. 제25조 제1항 제5호 규정에 의한 휴직기간은 3년이내로 한다. 다만, 학위취득의 경우에는 3년의 범위안에서 연장할 수 있다. 5. 제25조 제1항 제6호 규정에 의한 휴직기간은 ",
+          "page": null,
+          "url": null,
+          "score": 0.604
+        },
+        {
+          "id": "6",
+          "type": "regulation",
+          "title": "규정집(2026) · 제23조",
+          "content": "규정에 의한 휴직기간은 그 연구기간으로 하되 3년을 초과할 수 없다. 8. 제23조 제1항 제9호의 규정에 의한 휴직은 그 기간을 3개월 이내로 한다. 9. 제23조 제1항 제10호의 사유로 인한 휴직기간은 1년 이내로 하되, 재직기간 중 총 3년을 초과할 수 없다. 10. 제23조 제1항 제11호의 사유로 인한 휴직기간",
+          "page": null,
+          "url": null,
+          "score": 0.6
+        },
+        {
+          "id": "7",
+          "type": "regulation",
+          "title": "규정집(2026) · 제30조",
+          "content": "한다. 제 26 조 (휴직과 근속통산) ① 법인인사규정 제30조 규정에 따라 다음 각 호의 1에 해당되는 휴직기간은 근속기간으로 통산한다. 1. 병역법, 기타 법률의 규정에 의한 의무를 수행하기 위하여 직무를 이탈하게 되어 휴직한 기간 2. 공무상 질병으로 휴직한 기간 3. 국가기관 추천에 의하여 임용권자가 인정하는 국제",
+          "page": null,
+          "url": null,
+          "score": 0.598
+        },
+        {
+          "id": "8",
+          "type": "website",
+          "title": "항공서비스과공지 · board_view\"> 2024학년도 1학기",
+          "content": "board_view\"> 2024학년도 1학기 휴학 및 복학 신청 안내 학과공지 게시판 2024학년도 1학기 휴학 및 복학 신청 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 항공서비스과 조회수 11779 날짜 2024-01-09 첨부파일 --> --> 2024-1학기 휴학 및 복학신청 안내문.hwp 2",
+          "page": null,
+          "url": "https://skysvc.mjc.ac.kr/bbs/data/view.do?menu_idx=2951&bbs_mst_idx=BM0000002426&data_idx=BD0000000023",
+          "score": 0.595
+        },
+        {
+          "id": "9",
+          "type": "regulation",
+          "title": "규정집(2026) · 제25조",
+          "content": "리와 의무를 가진다. 제 7 조 (휴직) ① 교원이 다음 각 호의 1에 해당될 때에는 휴직을 명할 수 있다. 다만, 재외동포 전임교원의 경우에는 법인인사규정 제25조부터 제28조까지 규정을 적용한다.(개정 2024.7.24.) 1. 신체·정신상의 장애로 휴직을 요할 때 2. 기타 형편에 의하여 총장이 휴직을 인정할 때 ②",
+          "page": null,
+          "url": null,
+          "score": 0.591
+        },
+        {
+          "id": "10",
+          "type": "regulation",
+          "title": "규정집(2026) · 제9조",
+          "content": "정 2016. 09.02.,2018.02.05.,2020.04.16) 제 ２ 장 수업연한과 재학연한 제 5 조 (수업연한) ① 우리대학의 수업연한은 2년 또는 3년으로 하고, 학사학위 전공심화과정은 1년 또는 2년으로 한다.(개정 2021.09.27.,2024.8.6) ② 졸업에 필요한 학점 이상을 취득한 자에 대하여는 ",
+          "page": null,
+          "url": null,
+          "score": 0.589
+        }
+      ],
+      "confidence": 0,
+      "suggestions": [],
+      "metadata": {
+        "processTime": 2555,
+        "model": "claude-haiku-4-5-20251001",
+        "tokens": 11334
+      }
+    },
+    "headers": "access-control-allow-methods: OPTIONS, POST\r\naccess-control-allow-origin: https://ask.ibetter.kr\r\nalt-svc: h3=\":443\"; ma=86400\r\ncf-cache-status: DYNAMIC\r\ncf-ray: a4532da88d62e2f0-HKG\r\ncontent-encoding: br\r\ncontent-security-policy: sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols\r\ncontent-type: application/json; charset=utf-8\r\ndate: Sun, 04 Oct 2026 09:32:18 GMT\r\netag: W/\"16e4-4r3WsCD9UXvwZTTN5FX+gLb3gi8\"\r\nnel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\r\npriority: u=1,i\r\nreport-to: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=PQLmJHxxqbEKzpsoUM2VCjo2LnCNQXwx0OS5qY0lpatPaHVxmjbXTU%2BR%2FYR%2BhcvViAGImZyLrWqOqGWaQ95WdD06GNYmRB4mAu1zohVB3xWPMEEXzxdINGDFq2HfmIBGlg%3D%3D\"}]}\r\nserver: cloudflare\r\nserver-timing: cfExtPri\r\nvary: Accept-Encoding\r\n"
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 390,
+    "req": {
+      "action": "save",
+      "id_token": "[redacted]",
+      "session_id": "s_1791106271073",
+      "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+      "question": "배화여자대학교 휴학 규정 알려줘",
+      "answer": "제공된 자료에서 찾지 못했습니다.\n\n제공된 자료는 명지전문대학의 규정, 학사안내, 공지사항만 포함하고 있으며, 배화여자대학교의 휴학 규정은 포함되어 있지 않습니다.\n\n배화여자대학교의 휴학 규정을 알아보시려면 해당 대학의 공식 웹사이트나 학사지원팀에 직접 문의하시기 바랍니다.",
+      "sources": [
+        {
+          "id": "1",
+          "type": "regulation",
+          "title": "규정집(2026) · 제7조",
+          "content": "개정 2020.10.26.) 1. 휴학원서(학교소정양식) 2. 일반휴학(보호자 사유서, 질병인 경우 의료법에서 정한 진료기관의 의사가 발행하는 진단서) 3. 군입대휴학 (입영통지서) 4. 창업휴학(창업보육센터에서 창업사실을 확인한 증빙서류)(신설 2015.02.16.) 5. 임신, 출산(병원진단서) (신설 2024.12.",
+          "page": null,
+          "url": null,
+          "score": 0.662
+        },
+        {
+          "id": "2",
+          "type": "regulation",
+          "title": "규정집(2026) · 제22조",
+          "content": "때는 휴학원을 제출하여 총장의 허가를 얻어 휴학할 수 있다.(개정 2024.12.18.) ② 질병으로 인한 휴학은 종합병원 의사가 발행한 진단서를 첨부하여야 한다. ③ 창업으로 인한 휴학은 창업사실을 확인할 수 있는 증빙서류를 첨부하여야 한다.(신설 2015.2.16) ④ 일반 휴학은 1회에 한하여 허가하며 그 기간은 1",
+          "page": null,
+          "url": null,
+          "score": 0.647
+        },
+        {
+          "id": "3",
+          "type": "website",
+          "title": "학사안내(휴학) · 제19조",
+          "content": "군휴학 및 창업휴학이 있으며 일반휴학은 질병, 직장사정, 가정사정 및 기타 부득이한 사유로 휴학하는 경우, 군휴학은 입영통지서를 받아 입대하는 경우, 창업휴학은 재학생이 창업사유로 휴학하는 경우입니다. 휴학연장은 휴학기간 만료시 복학할 수 없을 경우 휴학기간 내에 휴학연장을 신청하면 됩니다. 휴학기간이 만료되기 전 복학 ",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=1937",
+          "score": 0.623
+        },
+        {
+          "id": "4",
+          "type": "regulation",
+          "title": "규정집(2026) · 의해 공히 이행한 자로서 110학점 이상인 ",
+          "content": "의해 공히 이행한 자로서 110학점 이상인 자(개정 2018.08.27.,2024.7.24) 제 21 조 (후기졸업) ① 1학기말에 졸업요건을 완비하였을 때는 후기졸업을 할 수 있다. ② 수업연한을 초과하여 등록한 자의 최종학기 학점 취득방법은 다음 각 호에 의한다. 1. 학점미취득과목 중 당해학기에 설강된 과목은 당해학",
+          "page": null,
+          "url": null,
+          "score": 0.608
+        },
+        {
+          "id": "5",
+          "type": "regulation",
+          "title": "규정집(2026) · 제25조",
+          "content": "호의 규정에 의한 휴직기간은 그 복무기간이 만료될 때까지로 한다. 3. 제25조 제1항 제3호의 규정에 의한 휴직기간은 3월이내로 한다. 4. 제25조 제1항 제5호 규정에 의한 휴직기간은 3년이내로 한다. 다만, 학위취득의 경우에는 3년의 범위안에서 연장할 수 있다. 5. 제25조 제1항 제6호 규정에 의한 휴직기간은 ",
+          "page": null,
+          "url": null,
+          "score": 0.604
+        },
+        {
+          "id": "6",
+          "type": "regulation",
+          "title": "규정집(2026) · 제23조",
+          "content": "규정에 의한 휴직기간은 그 연구기간으로 하되 3년을 초과할 수 없다. 8. 제23조 제1항 제9호의 규정에 의한 휴직은 그 기간을 3개월 이내로 한다. 9. 제23조 제1항 제10호의 사유로 인한 휴직기간은 1년 이내로 하되, 재직기간 중 총 3년을 초과할 수 없다. 10. 제23조 제1항 제11호의 사유로 인한 휴직기간",
+          "page": null,
+          "url": null,
+          "score": 0.6
+        },
+        {
+          "id": "7",
+          "type": "regulation",
+          "title": "규정집(2026) · 제30조",
+          "content": "한다. 제 26 조 (휴직과 근속통산) ① 법인인사규정 제30조 규정에 따라 다음 각 호의 1에 해당되는 휴직기간은 근속기간으로 통산한다. 1. 병역법, 기타 법률의 규정에 의한 의무를 수행하기 위하여 직무를 이탈하게 되어 휴직한 기간 2. 공무상 질병으로 휴직한 기간 3. 국가기관 추천에 의하여 임용권자가 인정하는 국제",
+          "page": null,
+          "url": null,
+          "score": 0.598
+        },
+        {
+          "id": "8",
+          "type": "website",
+          "title": "항공서비스과공지 · board_view\"> 2024학년도 1학기",
+          "content": "board_view\"> 2024학년도 1학기 휴학 및 복학 신청 안내 학과공지 게시판 2024학년도 1학기 휴학 및 복학 신청 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 항공서비스과 조회수 11779 날짜 2024-01-09 첨부파일 --> --> 2024-1학기 휴학 및 복학신청 안내문.hwp 2",
+          "page": null,
+          "url": "https://skysvc.mjc.ac.kr/bbs/data/view.do?menu_idx=2951&bbs_mst_idx=BM0000002426&data_idx=BD0000000023",
+          "score": 0.595
+        },
+        {
+          "id": "9",
+          "type": "regulation",
+          "title": "규정집(2026) · 제25조",
+          "content": "리와 의무를 가진다. 제 7 조 (휴직) ① 교원이 다음 각 호의 1에 해당될 때에는 휴직을 명할 수 있다. 다만, 재외동포 전임교원의 경우에는 법인인사규정 제25조부터 제28조까지 규정을 적용한다.(개정 2024.7.24.) 1. 신체·정신상의 장애로 휴직을 요할 때 2. 기타 형편에 의하여 총장이 휴직을 인정할 때 ②",
+          "page": null,
+          "url": null,
+          "score": 0.591
+        },
+        {
+          "id": "10",
+          "type": "regulation",
+          "title": "규정집(2026) · 제9조",
+          "content": "정 2016. 09.02.,2018.02.05.,2020.04.16) 제 ２ 장 수업연한과 재학연한 제 5 조 (수업연한) ① 우리대학의 수업연한은 2년 또는 3년으로 하고, 학사학위 전공심화과정은 1년 또는 2년으로 한다.(개정 2021.09.27.,2024.8.6) ② 졸업에 필요한 학점 이상을 취득한 자에 대하여는 ",
+          "page": null,
+          "url": null,
+          "score": 0.589
+        }
+      ]
+    },
+    "resp": {
+      "ok": true,
+      "session_id": "s_1791106271073"
+    }
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 358,
+    "req": {
+      "action": "list",
+      "id_token": "[redacted]"
+    },
+    "resp": {
+      "ok": true,
+      "sessions": [
+        {
+          "session_id": "s_1791106271073",
+          "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+          "ts": "2026-10-04T09:32:19.277Z",
+          "pinned": false
+        },
+        {
+          "session_id": "s_1791091461278",
+          "title": "졸업 요건과 필수 이수 학점을 알려주세요",
+          "ts": "2026-10-04T05:24:31.988Z",
+          "pinned": false
+        }
+      ]
+    }
+  },
+  {
+    "url": "/webhook/rag-query",
+    "status": 200,
+    "ms": 5116,
+    "req": {
+      "message": "How many credits do I need to graduate?",
+      "id_token": "[redacted]",
+      "searchOptions": {
+        "includeRegulations": true,
+        "includeNotices": true,
+        "includeWebsite": true
+      },
+      "metadata": {
+        "timestamp": "2026-10-04T09:32:19.386Z",
+        "userId": "user_cx3ygzuf8",
+        "sessionId": "s_1791106271073"
+      }
+    },
+    "resp": {
+      "answer": "명지전문대학의 졸업에 필요한 학점은 학과의 수업연한에 따라 다릅니다.\n\n**2년제 학과 졸업요건** (「학사안내(졸업요건)」)\n- **총 75학점 이상** 이수\n  - 교양교과목: 6학점 이상 (인성채플 1학점 + 성경과삶 2학점 포함)\n  - 전공교과목: 45학점 이상\n- 4학기 이상 재학\n\n**3년제 학과 졸업요건** (「학사안내(졸업요건)」)\n- **총 110학점 이상** 이수\n  - 교양교과목: 10학점 이상 (인성채플 1학점 + 성경과삶 2학점 포함)\n  - 전공교과목: 66학점 이상\n- 6학기 이상 재학\n\n**전공심화과정** (「학사안내(졸업요건)」)\n- 1년제: 총 24학점 이상\n- 2년제: 총 55학점 이상\n\n구체적인 졸업요건은 입학연도에 따라 다를 수 있으므로, 정확한 정보는 학사지원팀에 문의하시기 바랍니다.",
+      "sources": [
+        {
+          "id": "1",
+          "type": "website",
+          "title": "학사안내(졸업요건) · 6학기 이상 재학한 학생을 대상으로 졸업사정",
+          "content": "6학기 이상 재학한 학생을 대상으로 졸업사정원칙에 의거 졸업여부가 결정된다. 수업연한 2년제 과정의 졸업에 필요한 학점은 교양 교과목 6학점 이상, 학과별 전공 교과목 45학점 이상을 포함하여 75학점 이상을 이수하여야 하며, 수업연한 3년제 과정의 졸업에 필요한 학점은 교양교과목 10학점 이상, 학과별 전공교과목 66학",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=1942",
+          "score": 0.638
+        },
+        {
+          "id": "2",
+          "type": "regulation",
+          "title": "규정집(2026) · 제24조",
+          "content": "별표 9와 같이 설치할 수 있다. ② 유학생 전담학과의 모집, 교육과정 편성 및 운영, 학기 및 수업시수, 졸업 등 운영에 대한 세부사항은 총장이 따로 정한다. 제24조(교과이수단위) ① 교과이수 단위는 학점으로 하고, 1학기 15시간 이상의 강의를 1학점으로 한다. ② 수업연한 2년제 과정의 졸업에 필요한 학점은 교양교",
+          "page": null,
+          "url": null,
+          "score": 0.631
+        },
+        {
+          "id": "3",
+          "type": "regulation",
+          "title": "규정집(2026) · 제7조",
+          "content": "은 총장이 따로 정한다. ② 제1항에 의하여 총장이 인정한 장애학생의 수업연한 및 재학연한은 제한하지 아니한다. 제 23 조의 5 (학점은행제 운영) ① 학점인정등에 관한법률에 따라 우리대학에 설치된 학과와 관련된 분야에 대하여 학점은행제 과정을 설치 운영할 수 있다. ② 학점은행제 운영에 관한 세부사항은 교육부「평가인정",
+          "page": null,
+          "url": null,
+          "score": 0.609
+        },
+        {
+          "id": "4",
+          "type": "website",
+          "title": "학사안내(졸업요건) · 주차안내 MJC역량마일리지 장학제도 상담 및",
+          "content": "주차안내 MJC역량마일리지 장학제도 상담 및 민원업무 분실물/습득물접수 상담 및 민원 시설물 민원접수 교내 네트워크 민원접수 자주하는 질문 MJC e-열린광장 시스템개선 요청 MIF 지역사회협력 지역사회협력 자료실 MJC WIKI 공공장소 대관신청 정보보호 정보관리팀 공지 개인정보 유·노출 사례 대학안전관리 대학안전관리계",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=1942",
+          "score": 0.605
+        },
+        {
+          "id": "5",
+          "type": "website",
+          "title": "학사안내 · 의하여 교양과정, 전공과정, 교직, 일반선택",
+          "content": "의하여 교양과정, 전공과정, 교직, 일반선택으로 구분하고 있으며 졸업에 필요한 학점은 아래와 같으며 구체적인 사항은 학과별 교육운영계획서에 의합니다. 입학연도별 졸업요건에 따른 교육과정 구분 교양과정 전공과정 일반선택 졸업학점 2년제 교양필수(3학점) - 인성채플(1) - 성경과 삶(2) 포함하여 6학점 이상 45학점이상",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=107",
+          "score": 0.599
+        },
+        {
+          "id": "6",
+          "type": "regulation",
+          "title": "규정집(2026) · tr><th rowspan=\"2\">모집단위<",
+          "content": "tr><th rowspan=\"2\">모집단위</th><th rowspan=\"2\">수업연한</th><th colspan=\"3\">모집인원</th><th rowspan=\"2\">학위종별</th></tr> <tr><td>주간</td><td>야간</td><td>계</td></tr> <tr><td>산업경영공학과</td><td>2년</t",
+          "page": null,
+          "url": null,
+          "score": 0.598
+        },
+        {
+          "id": "7",
+          "type": "regulation",
+          "title": "규정집(2026) · 제24조",
+          "content": "| 배 점 | 평 점 | 비 고 | | --- | --- | --- | --- | | A+ | 100 ～ 95 | 4.5 | | | A0 | 94 ～ 90 | 4.0 | | | B+ | 89 ～ 85 | 3.5 | | | B0 | 84 ～ 80 | 3.0 | | | C+ | 79 ～ 75 | 2.5 | | | C0 | 7",
+          "page": null,
+          "url": null,
+          "score": 0.594
+        },
+        {
+          "id": "8",
+          "type": "regulation",
+          "title": "학과별졸업이수학점 · 제24조",
+          "content": "세무회계과는 명지전문대학의 수업연한 2년제 학과이다. 세무회계과 졸업 이수학점(졸업요건)은 총 75학점 이상이며, 교양교과목 6학점 이상과 전공교과목 45학점 이상을 포함한다. 4학기 이상 재학해야 한다. (근거: 규정집 2-1-1 학칙 설치학과 입학정원 및 학위종별 표 + 제24조 및 학사안내 졸업요건)",
+          "page": null,
+          "url": null,
+          "score": 0.594
+        },
+        {
+          "id": "9",
+          "type": "regulation",
+          "title": "학과별졸업이수학점 · 제24조",
+          "content": "경영학과는 명지전문대학의 수업연한 2년제 학과이다. 경영학과 졸업 이수학점(졸업요건)은 총 75학점 이상이며, 교양교과목 6학점 이상과 전공교과목 45학점 이상을 포함한다. 4학기 이상 재학해야 한다. (근거: 규정집 2-1-1 학칙 설치학과 입학정원 및 학위종별 표 + 제24조 및 학사안내 졸업요건)",
+          "page": null,
+          "url": null,
+          "score": 0.593
+        },
+        {
+          "id": "10",
+          "type": "website",
+          "title": "학사안내(졸업요건) · 제31조",
+          "content": "및 기독교 관련 교양필수 교과목 2학점을 포함하여 교양과정 9학점 이상, 전공과정은 42학점 이상, 총 취득학점 55학점 이상 이수하여야 합니다. 전공심화과정 대상자 중 마지막 학기에 개설된 전공과정 교과목이 부족하여 전문학사과정 동일학과 또는 유사학과의 전공과정 교과목을 대체하여 이수한 경우 전공과정으로 인정합니다. 전",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=1942",
+          "score": 0.593
+        }
+      ],
+      "confidence": 0,
+      "suggestions": [],
+      "metadata": {
+        "processTime": 4641,
+        "model": "claude-haiku-4-5-20251001",
+        "tokens": 9054
+      }
+    },
+    "headers": "access-control-allow-methods: OPTIONS, POST\r\naccess-control-allow-origin: https://ask.ibetter.kr\r\nalt-svc: h3=\":443\"; ma=86400\r\ncf-cache-status: DYNAMIC\r\ncf-ray: a4532dbe1a49e2f0-HKG\r\ncontent-encoding: br\r\ncontent-security-policy: sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols\r\ncontent-type: application/json; charset=utf-8\r\ndate: Sun, 04 Oct 2026 09:32:24 GMT\r\netag: W/\"1921-wd3GG1v6Km3vx15ydCWVZGszjPY\"\r\nnel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\r\npriority: u=1,i\r\nreport-to: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=InxJjcuvLr%2BC2%2BEKEith44xXR2Kwbqo0IougNtYfu6zvqs%2BVqvU53idiotvq9iLOLCmOm6h7Ac5H7ziqZ2jkrXzoT%2FHP9LFPtiqfkTeewY8bsbcrHs7vyXnzKy36wWBw2w%3D%3D\"}]}\r\nserver: cloudflare\r\nserver-timing: cfExtPri\r\nvary: Accept-Encoding\r\n"
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 353,
+    "req": {
+      "action": "save",
+      "id_token": "[redacted]",
+      "session_id": "s_1791106271073",
+      "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+      "question": "How many credits do I need to graduate?",
+      "answer": "명지전문대학의 졸업에 필요한 학점은 학과의 수업연한에 따라 다릅니다.\n\n**2년제 학과 졸업요건** (「학사안내(졸업요건)」)\n- **총 75학점 이상** 이수\n  - 교양교과목: 6학점 이상 (인성채플 1학점 + 성경과삶 2학점 포함)\n  - 전공교과목: 45학점 이상\n- 4학기 이상 재학\n\n**3년제 학과 졸업요건** (「학사안내(졸업요건)」)\n- **총 110학점 이상** 이수\n  - 교양교과목: 10학점 이상 (인성채플 1학점 + 성경과삶 2학점 포함)\n  - 전공교과목: 66학점 이상\n- 6학기 이상 재학\n\n**전공심화과정** (「학사안내(졸업요건)」)\n- 1년제: 총 24학점 이상\n- 2년제: 총 55학점 이상\n\n구체적인 졸업요건은 입학연도에 따라 다를 수 있으므로, 정확한 정보는 학사지원팀에 문의하시기 바랍니다.",
+      "sources": [
+        {
+          "id": "1",
+          "type": "website",
+          "title": "학사안내(졸업요건) · 6학기 이상 재학한 학생을 대상으로 졸업사정",
+          "content": "6학기 이상 재학한 학생을 대상으로 졸업사정원칙에 의거 졸업여부가 결정된다. 수업연한 2년제 과정의 졸업에 필요한 학점은 교양 교과목 6학점 이상, 학과별 전공 교과목 45학점 이상을 포함하여 75학점 이상을 이수하여야 하며, 수업연한 3년제 과정의 졸업에 필요한 학점은 교양교과목 10학점 이상, 학과별 전공교과목 66학",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=1942",
+          "score": 0.638
+        },
+        {
+          "id": "2",
+          "type": "regulation",
+          "title": "규정집(2026) · 제24조",
+          "content": "별표 9와 같이 설치할 수 있다. ② 유학생 전담학과의 모집, 교육과정 편성 및 운영, 학기 및 수업시수, 졸업 등 운영에 대한 세부사항은 총장이 따로 정한다. 제24조(교과이수단위) ① 교과이수 단위는 학점으로 하고, 1학기 15시간 이상의 강의를 1학점으로 한다. ② 수업연한 2년제 과정의 졸업에 필요한 학점은 교양교",
+          "page": null,
+          "url": null,
+          "score": 0.631
+        },
+        {
+          "id": "3",
+          "type": "regulation",
+          "title": "규정집(2026) · 제7조",
+          "content": "은 총장이 따로 정한다. ② 제1항에 의하여 총장이 인정한 장애학생의 수업연한 및 재학연한은 제한하지 아니한다. 제 23 조의 5 (학점은행제 운영) ① 학점인정등에 관한법률에 따라 우리대학에 설치된 학과와 관련된 분야에 대하여 학점은행제 과정을 설치 운영할 수 있다. ② 학점은행제 운영에 관한 세부사항은 교육부「평가인정",
+          "page": null,
+          "url": null,
+          "score": 0.609
+        },
+        {
+          "id": "4",
+          "type": "website",
+          "title": "학사안내(졸업요건) · 주차안내 MJC역량마일리지 장학제도 상담 및",
+          "content": "주차안내 MJC역량마일리지 장학제도 상담 및 민원업무 분실물/습득물접수 상담 및 민원 시설물 민원접수 교내 네트워크 민원접수 자주하는 질문 MJC e-열린광장 시스템개선 요청 MIF 지역사회협력 지역사회협력 자료실 MJC WIKI 공공장소 대관신청 정보보호 정보관리팀 공지 개인정보 유·노출 사례 대학안전관리 대학안전관리계",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=1942",
+          "score": 0.605
+        },
+        {
+          "id": "5",
+          "type": "website",
+          "title": "학사안내 · 의하여 교양과정, 전공과정, 교직, 일반선택",
+          "content": "의하여 교양과정, 전공과정, 교직, 일반선택으로 구분하고 있으며 졸업에 필요한 학점은 아래와 같으며 구체적인 사항은 학과별 교육운영계획서에 의합니다. 입학연도별 졸업요건에 따른 교육과정 구분 교양과정 전공과정 일반선택 졸업학점 2년제 교양필수(3학점) - 인성채플(1) - 성경과 삶(2) 포함하여 6학점 이상 45학점이상",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=107",
+          "score": 0.599
+        },
+        {
+          "id": "6",
+          "type": "regulation",
+          "title": "규정집(2026) · tr><th rowspan=\"2\">모집단위<",
+          "content": "tr><th rowspan=\"2\">모집단위</th><th rowspan=\"2\">수업연한</th><th colspan=\"3\">모집인원</th><th rowspan=\"2\">학위종별</th></tr> <tr><td>주간</td><td>야간</td><td>계</td></tr> <tr><td>산업경영공학과</td><td>2년</t",
+          "page": null,
+          "url": null,
+          "score": 0.598
+        },
+        {
+          "id": "7",
+          "type": "regulation",
+          "title": "규정집(2026) · 제24조",
+          "content": "| 배 점 | 평 점 | 비 고 | | --- | --- | --- | --- | | A+ | 100 ～ 95 | 4.5 | | | A0 | 94 ～ 90 | 4.0 | | | B+ | 89 ～ 85 | 3.5 | | | B0 | 84 ～ 80 | 3.0 | | | C+ | 79 ～ 75 | 2.5 | | | C0 | 7",
+          "page": null,
+          "url": null,
+          "score": 0.594
+        },
+        {
+          "id": "8",
+          "type": "regulation",
+          "title": "학과별졸업이수학점 · 제24조",
+          "content": "세무회계과는 명지전문대학의 수업연한 2년제 학과이다. 세무회계과 졸업 이수학점(졸업요건)은 총 75학점 이상이며, 교양교과목 6학점 이상과 전공교과목 45학점 이상을 포함한다. 4학기 이상 재학해야 한다. (근거: 규정집 2-1-1 학칙 설치학과 입학정원 및 학위종별 표 + 제24조 및 학사안내 졸업요건)",
+          "page": null,
+          "url": null,
+          "score": 0.594
+        },
+        {
+          "id": "9",
+          "type": "regulation",
+          "title": "학과별졸업이수학점 · 제24조",
+          "content": "경영학과는 명지전문대학의 수업연한 2년제 학과이다. 경영학과 졸업 이수학점(졸업요건)은 총 75학점 이상이며, 교양교과목 6학점 이상과 전공교과목 45학점 이상을 포함한다. 4학기 이상 재학해야 한다. (근거: 규정집 2-1-1 학칙 설치학과 입학정원 및 학위종별 표 + 제24조 및 학사안내 졸업요건)",
+          "page": null,
+          "url": null,
+          "score": 0.593
+        },
+        {
+          "id": "10",
+          "type": "website",
+          "title": "학사안내(졸업요건) · 제31조",
+          "content": "및 기독교 관련 교양필수 교과목 2학점을 포함하여 교양과정 9학점 이상, 전공과정은 42학점 이상, 총 취득학점 55학점 이상 이수하여야 합니다. 전공심화과정 대상자 중 마지막 학기에 개설된 전공과정 교과목이 부족하여 전문학사과정 동일학과 또는 유사학과의 전공과정 교과목을 대체하여 이수한 경우 전공과정으로 인정합니다. 전",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=1942",
+          "score": 0.593
+        }
+      ]
+    },
+    "resp": {
+      "ok": true,
+      "session_id": "s_1791106271073"
+    }
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 348,
+    "req": {
+      "action": "list",
+      "id_token": "[redacted]"
+    },
+    "resp": {
+      "ok": true,
+      "sessions": [
+        {
+          "session_id": "s_1791106271073",
+          "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+          "ts": "2026-10-04T09:32:24.904Z",
+          "pinned": false
+        },
+        {
+          "session_id": "s_1791091461278",
+          "title": "졸업 요건과 필수 이수 학점을 알려주세요",
+          "ts": "2026-10-04T05:24:31.988Z",
+          "pinned": false
+        }
+      ]
+    }
+  },
+  {
+    "url": "/webhook/rag-query",
+    "status": 200,
+    "ms": 10574,
+    "req": {
+      "message": "장학금 종류와 신청 자격을 알려주세요",
+      "id_token": "[redacted]",
+      "searchOptions": {
+        "includeRegulations": true,
+        "includeNotices": true,
+        "includeWebsite": true
+      },
+      "metadata": {
+        "timestamp": "2026-10-04T09:32:35.477Z",
+        "userId": "user_cx3ygzuf8",
+        "sessionId": "s_1791106271073"
+      }
+    },
+    "resp": {
+      "answer": "# 명지전문대학 장학금 종류 및 신청 자격\n\n## 장학금의 분류\n\n장학금은 **교내 장학금**과 **교외 장학금**으로 구분됩니다. (출처: 장학금의 종류)\n\n---\n\n## 교내 장학금\n\n### 1. 등록금 지원(등록금성) 장학금\n신입생성적우수장학, 재학생성적우수장학, 봉사장학, 리더십장학, 학과모범장학, 면학장학, 복지장학, 다문화장학, 장애학우장학, 전공심화장학, 산업체협약장학, 북한이탈주민장학, 미래융합장학, 외국인장학, 보훈장학, 교직원장학 등\n\n### 2. 생활비 지원(대가성) 장학금\n채플봉사장학, GCC도우미장학, 홍보도우미장학, 생활관모범장학, 도서관모범장학, 한가족장학, 근로장학, 어학우수장학, 명지우수장학, 기초학습능력우수장학, 튜터장학, 학습멘토장학, 현장실습장학, 창업장학, 글로벌인재양성장학 등\n\n---\n\n## 주요 장학금 신청 자격 예시\n\n| 장학금 | 신청 자격 |\n|--------|---------|\n| **다문화장학** | 다문화 가정 학생, 직전학기 평균평점 2.5 이상 또는 백분위 70점 이상, 직전학기 12학점 이상 이수 |\n| **장애학우장학A** | 장애인복지법에 따른 중증 장애인, 직전학기 평균평점 2.5 이상 또는 백분위 70점 이상, 직전학기 12학점 이상 이수 |\n| **한가족장학** | 우리 대학에 직계존비속(형제자매 부부포함)이 2명 이상 재학 중, 직전학기 평균평점 3.0 이상, 직전학기 12학점 이상 이수 |\n| **어학우수장학** | 토플, 토익, HSK, JLPT 등 언어능력 기준 충족, 직전학기 평균평점 3.0 이상, 직전학기 12학점 이상 이수 |\n| **근로장학** | 교내행정부서, 학과, 부속기관 등에서 근로 제공, 직전학기 평균평점 2.5 이상 또는 백분위 70점 이상 |\n\n(출처: 장학금(선정))\n\n---\n\n## 교외 장학금\n\n- **국가**: 한국장학재단(국가장학금, 희망사다리장학금, 푸른등대장학금 등), 서울지방보훈청, 북한이탈주민지원재단\n- **지방자치단체**: 서울장학재단, 노엽문화재단, 지적장학회 등\n- **사설 및 기타**: 학과 동문회, 기타 교외 장학기관 등\n\n---\n\n## 문의처\n**학생복지팀** | 02-300-1018\n\n더 자세한 내용은 **장학공지 게시판**을 참고하시기 바랍니다.",
+      "sources": [
+        {
+          "id": "1",
+          "type": "website",
+          "title": "장학금(종류) · 유·노출 사례 대학안전관리 대학안전관리계획 ",
+          "content": "유·노출 사례 대학안전관리 대학안전관리계획 중대산업재해 매뉴얼 --> 스크랩 프린트 --> 글자크기 글자크게 보기 글자크기 기본 글자작게 보기 장학금의 종류 홈페이지 바로가기 장학금의 종류 --> 현재위치는 Home --> Home 생활서비스 생활지원 장학금&학자금융자 장학금의 종류 나의 신(新) 성장 발전소 \"더\" 전문",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=144",
+          "score": 0.725
+        },
+        {
+          "id": "2",
+          "type": "website",
+          "title": "장학공지 · board_view\"> 2026-2학기 재학",
+          "content": "board_view\"> 2026-2학기 재학생 교내장학종별 장학금 신청 안내 장학공지 게시판 2026-2학기 재학생 교내장학종별 장학금 신청 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 학생복지팀 조회수 1185 날짜 2026-08-10 첨부파일 --> --> [서식8] 2026-2 북한이탈주민장학금",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/bbs/data/view.do?menu_idx=208&bbs_mst_idx=BM0000000032&data_idx=BD0000001001",
+          "score": 0.671
+        },
+        {
+          "id": "3",
+          "type": "website",
+          "title": "장학금(선정) · 학비 마련이 어렵다고 인정되는 자 학교발전에",
+          "content": "학비 마련이 어렵다고 인정되는 자 학교발전에 지대한 공헌이 인정되는 자 기타 총장 또는 장학위원회에서 장학금 지급이 필요하다고 인정되는 자 총장 재가 받은 지급기준 가능 학생지원처장,학과장 명지혁신장학 전문대학혁신지원사업 프로그램 이수 완료 및 참여 우수자 사업비 지급 기준 또는 총장 재가 받은 지급기준 가능 프로그램 운",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=145",
+          "score": 0.669
+        },
+        {
+          "id": "4",
+          "type": "website",
+          "title": "장학공지 · 통해 신청 - 한국장학재단 홈페이지 주소 :",
+          "content": "통해 신청 - 한국장학재단 홈페이지 주소 : http://www.kosaf.go.kr - 한국장학재단 모바일 앱 주소 : https://mo.kosaf.go.kr/apps ※ 국가장학금 신청 및 서류확인 ( 서류제출은 대상자에 한함 ), 가구원 동의가 반드시 완료되어야 2026 학년도 2 학기 국가장학금 수혜가 가능합니다",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/bbs/data/view.do?menu_idx=208&bbs_mst_idx=BM0000000032&data_idx=BD0000001003",
+          "score": 0.647
+        },
+        {
+          "id": "5",
+          "type": "regulation",
+          "title": "규정집(2026) · td colspan=\"4\">교내근로장학생 선",
+          "content": "td colspan=\"4\">교내근로장학생 선정 및 장학금 지급</td><td colspan=\"4\"></td><td colspan=\"4\"></td><td colspan=\"5\"></td><td colspan=\"7\"></td><td colspan=\"4\">○</td></tr> <tr><td></td><td colspan=\"3\">",
+          "page": null,
+          "url": null,
+          "score": 0.647
+        },
+        {
+          "id": "6",
+          "type": "website",
+          "title": "장학금(종류) · 명지전문대학 > 생활서비스 > 생활지원 > ",
+          "content": "명지전문대학 > 생활서비스 > 생활지원 > 장학금&학자금융자 > 장학금의 종류 --> 생활지원 > 장학금&학자금융자 > 장학금의 종류\"/> 생활지원 > 장학금&학자금융자 > 장학금의 종류\"/> 바로가기 메뉴 주메뉴 바로가기 서브메뉴 바로가기 본문 바로가기 하단정보 바로가기 --> 사이트 바로가기 대학 입학 글로벌 평생 취",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=144",
+          "score": 0.64
+        },
+        {
+          "id": "7",
+          "type": "website",
+          "title": "전자공학과공지 · 2개 선택, 그중 성적 높은 1개 과목 기준",
+          "content": "2개 선택, 그중 성적 높은 1개 과목 기준 산정, 중복지급 불가) A0(4.0) 이상 : 필수활동 이수 150,000원 / 필수활동+선택활동 이수 200,000원 B(3.0)~B+(3.5) : 필수활동 이수 100,000원 / 필수활동+선택활동 이수 150,000원 ※ 학습활동 8회 이상 + 성찰보고서 제출 시 장학금 ",
+          "page": null,
+          "url": "https://cee.mjc.ac.kr/bbs/data/view.do?menu_idx=760&bbs_mst_idx=BM0000000194&data_idx=BD0000000184",
+          "score": 0.632
+        },
+        {
+          "id": "8",
+          "type": "website",
+          "title": "장학금(선정) · 차상위구간 해당자 복지장학A 국가장학금 학자",
+          "content": "차상위구간 해당자 복지장학A 국가장학금 학자금 지원구간 1~3구간 해당자 복지장학B 국가장학금 학자금 지원구간 4~5구간 해당자 복지장학C 국가장학금 학자금 지원구간 6~7구간 해당자 복지장학D 국가장학금 학자금 지원구간 8구간 해당자 학과복지장학 경제적 곤란의 사유가 있는 자로 학과장 및 평생담임지도교수 추천자 수업료의",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=145",
+          "score": 0.629
+        },
+        {
+          "id": "9",
+          "type": "website",
+          "title": "장학공지 · board_view\"> 2026년 2학기 국",
+          "content": "board_view\"> 2026년 2학기 국가장학금 1차 신청 안내 장학공지 게시판 2026년 2학기 국가장학금 1차 신청 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 학생복지팀 조회수 684 날짜 2026-05-20 첨부파일 2014학년도 정시모집 추가안내.hwp --> --> 목록 덧글달기 총 0",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/bbs/data/view.do?menu_idx=208&bbs_mst_idx=BM0000000032&data_idx=BD0000000997",
+          "score": 0.626
+        },
+        {
+          "id": "10",
+          "type": "website",
+          "title": "장학공지 · board_view\"> 2026학년도 2학기",
+          "content": "board_view\"> 2026학년도 2학기 국가장학금 2차 신청 안내 장학공지 게시판 2026학년도 2학기 국가장학금 2차 신청 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 학생복지팀 조회수 537 날짜 2026-08-18 첨부파일 2014학년도 정시모집 추가안내.hwp --> --> 2026 학년",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/bbs/data/view.do?menu_idx=208&bbs_mst_idx=BM0000000032&data_idx=BD0000001003",
+          "score": 0.622
+        }
+      ],
+      "confidence": 0,
+      "suggestions": [],
+      "metadata": {
+        "processTime": 10096,
+        "model": "claude-haiku-4-5-20251001",
+        "tokens": 8246
+      }
+    },
+    "headers": "access-control-allow-methods: OPTIONS, POST\r\naccess-control-allow-origin: https://ask.ibetter.kr\r\nalt-svc: h3=\":443\"; ma=86400\r\ncf-cache-status: DYNAMIC\r\ncf-ray: a4532e22a9dde2f0-HKG\r\ncontent-encoding: br\r\ncontent-security-policy: sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols\r\ncontent-type: application/json; charset=utf-8\r\ndate: Sun, 04 Oct 2026 09:32:46 GMT\r\netag: W/\"2143-vTrcBdOkzivm4JHx3CLj+SHHrlU\"\r\nnel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\r\npriority: u=1,i\r\nreport-to: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=uqv2gIOfo%2FfM9fRp6YnFIPZVpok9gXN4jGyFzEVPubxNyzO4ttDEIfSSsWWZr1WDmCutH%2BxRelI5%2Fpd0v%2Bqhub341piXH%2BBhJb0F%2BT%2Fq%2BdMZ5TL%2BpyQWYAZkjyqpKJbH1w%3D%3D\"}]}\r\nserver: cloudflare\r\nserver-timing: cfExtPri\r\nvary: Accept-Encoding\r\n"
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 378,
+    "req": {
+      "action": "save",
+      "id_token": "[redacted]",
+      "session_id": "s_1791106271073",
+      "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+      "question": "장학금 종류와 신청 자격을 알려주세요",
+      "answer": "# 명지전문대학 장학금 종류 및 신청 자격\n\n## 장학금의 분류\n\n장학금은 **교내 장학금**과 **교외 장학금**으로 구분됩니다. (출처: 장학금의 종류)\n\n---\n\n## 교내 장학금\n\n### 1. 등록금 지원(등록금성) 장학금\n신입생성적우수장학, 재학생성적우수장학, 봉사장학, 리더십장학, 학과모범장학, 면학장학, 복지장학, 다문화장학, 장애학우장학, 전공심화장학, 산업체협약장학, 북한이탈주민장학, 미래융합장학, 외국인장학, 보훈장학, 교직원장학 등\n\n### 2. 생활비 지원(대가성) 장학금\n채플봉사장학, GCC도우미장학, 홍보도우미장학, 생활관모범장학, 도서관모범장학, 한가족장학, 근로장학, 어학우수장학, 명지우수장학, 기초학습능력우수장학, 튜터장학, 학습멘토장학, 현장실습장학, 창업장학, 글로벌인재양성장학 등\n\n---\n\n## 주요 장학금 신청 자격 예시\n\n| 장학금 | 신청 자격 |\n|--------|---------|\n| **다문화장학** | 다문화 가정 학생, 직전학기 평균평점 2.5 이상 또는 백분위 70점 이상, 직전학기 12학점 이상 이수 |\n| **장애학우장학A** | 장애인복지법에 따른 중증 장애인, 직전학기 평균평점 2.5 이상 또는 백분위 70점 이상, 직전학기 12학점 이상 이수 |\n| **한가족장학** | 우리 대학에 직계존비속(형제자매 부부포함)이 2명 이상 재학 중, 직전학기 평균평점 3.0 이상, 직전학기 12학점 이상 이수 |\n| **어학우수장학** | 토플, 토익, HSK, JLPT 등 언어능력 기준 충족, 직전학기 평균평점 3.0 이상, 직전학기 12학점 이상 이수 |\n| **근로장학** | 교내행정부서, 학과, 부속기관 등에서 근로 제공, 직전학기 평균평점 2.5 이상 또는 백분위 70점 이상 |\n\n(출처: 장학금(선정))\n\n---\n\n## 교외 장학금\n\n- **국가**: 한국장학재단(국가장학금, 희망사다리장학금, 푸른등대장학금 등), 서울지방보훈청, 북한이탈주민지원재단\n- **지방자치단체**: 서울장학재단, 노엽문화재단, 지적장학회 등\n- **사설 및 기타**: 학과 동문회, 기타 교외 장학기관 등\n\n---\n\n## 문의처\n**학생복지팀** | 02-300-1018\n\n더 자세한 내용은 **장학공지 게시판**을 참고하시기 바랍니다.",
+      "sources": [
+        {
+          "id": "1",
+          "type": "website",
+          "title": "장학금(종류) · 유·노출 사례 대학안전관리 대학안전관리계획 ",
+          "content": "유·노출 사례 대학안전관리 대학안전관리계획 중대산업재해 매뉴얼 --> 스크랩 프린트 --> 글자크기 글자크게 보기 글자크기 기본 글자작게 보기 장학금의 종류 홈페이지 바로가기 장학금의 종류 --> 현재위치는 Home --> Home 생활서비스 생활지원 장학금&학자금융자 장학금의 종류 나의 신(新) 성장 발전소 \"더\" 전문",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=144",
+          "score": 0.725
+        },
+        {
+          "id": "2",
+          "type": "website",
+          "title": "장학공지 · board_view\"> 2026-2학기 재학",
+          "content": "board_view\"> 2026-2학기 재학생 교내장학종별 장학금 신청 안내 장학공지 게시판 2026-2학기 재학생 교내장학종별 장학금 신청 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 학생복지팀 조회수 1185 날짜 2026-08-10 첨부파일 --> --> [서식8] 2026-2 북한이탈주민장학금",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/bbs/data/view.do?menu_idx=208&bbs_mst_idx=BM0000000032&data_idx=BD0000001001",
+          "score": 0.671
+        },
+        {
+          "id": "3",
+          "type": "website",
+          "title": "장학금(선정) · 학비 마련이 어렵다고 인정되는 자 학교발전에",
+          "content": "학비 마련이 어렵다고 인정되는 자 학교발전에 지대한 공헌이 인정되는 자 기타 총장 또는 장학위원회에서 장학금 지급이 필요하다고 인정되는 자 총장 재가 받은 지급기준 가능 학생지원처장,학과장 명지혁신장학 전문대학혁신지원사업 프로그램 이수 완료 및 참여 우수자 사업비 지급 기준 또는 총장 재가 받은 지급기준 가능 프로그램 운",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=145",
+          "score": 0.669
+        },
+        {
+          "id": "4",
+          "type": "website",
+          "title": "장학공지 · 통해 신청 - 한국장학재단 홈페이지 주소 :",
+          "content": "통해 신청 - 한국장학재단 홈페이지 주소 : http://www.kosaf.go.kr - 한국장학재단 모바일 앱 주소 : https://mo.kosaf.go.kr/apps ※ 국가장학금 신청 및 서류확인 ( 서류제출은 대상자에 한함 ), 가구원 동의가 반드시 완료되어야 2026 학년도 2 학기 국가장학금 수혜가 가능합니다",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/bbs/data/view.do?menu_idx=208&bbs_mst_idx=BM0000000032&data_idx=BD0000001003",
+          "score": 0.647
+        },
+        {
+          "id": "5",
+          "type": "regulation",
+          "title": "규정집(2026) · td colspan=\"4\">교내근로장학생 선",
+          "content": "td colspan=\"4\">교내근로장학생 선정 및 장학금 지급</td><td colspan=\"4\"></td><td colspan=\"4\"></td><td colspan=\"5\"></td><td colspan=\"7\"></td><td colspan=\"4\">○</td></tr> <tr><td></td><td colspan=\"3\">",
+          "page": null,
+          "url": null,
+          "score": 0.647
+        },
+        {
+          "id": "6",
+          "type": "website",
+          "title": "장학금(종류) · 명지전문대학 > 생활서비스 > 생활지원 > ",
+          "content": "명지전문대학 > 생활서비스 > 생활지원 > 장학금&학자금융자 > 장학금의 종류 --> 생활지원 > 장학금&학자금융자 > 장학금의 종류\"/> 생활지원 > 장학금&학자금융자 > 장학금의 종류\"/> 바로가기 메뉴 주메뉴 바로가기 서브메뉴 바로가기 본문 바로가기 하단정보 바로가기 --> 사이트 바로가기 대학 입학 글로벌 평생 취",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=144",
+          "score": 0.64
+        },
+        {
+          "id": "7",
+          "type": "website",
+          "title": "전자공학과공지 · 2개 선택, 그중 성적 높은 1개 과목 기준",
+          "content": "2개 선택, 그중 성적 높은 1개 과목 기준 산정, 중복지급 불가) A0(4.0) 이상 : 필수활동 이수 150,000원 / 필수활동+선택활동 이수 200,000원 B(3.0)~B+(3.5) : 필수활동 이수 100,000원 / 필수활동+선택활동 이수 150,000원 ※ 학습활동 8회 이상 + 성찰보고서 제출 시 장학금 ",
+          "page": null,
+          "url": "https://cee.mjc.ac.kr/bbs/data/view.do?menu_idx=760&bbs_mst_idx=BM0000000194&data_idx=BD0000000184",
+          "score": 0.632
+        },
+        {
+          "id": "8",
+          "type": "website",
+          "title": "장학금(선정) · 차상위구간 해당자 복지장학A 국가장학금 학자",
+          "content": "차상위구간 해당자 복지장학A 국가장학금 학자금 지원구간 1~3구간 해당자 복지장학B 국가장학금 학자금 지원구간 4~5구간 해당자 복지장학C 국가장학금 학자금 지원구간 6~7구간 해당자 복지장학D 국가장학금 학자금 지원구간 8구간 해당자 학과복지장학 경제적 곤란의 사유가 있는 자로 학과장 및 평생담임지도교수 추천자 수업료의",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=145",
+          "score": 0.629
+        },
+        {
+          "id": "9",
+          "type": "website",
+          "title": "장학공지 · board_view\"> 2026년 2학기 국",
+          "content": "board_view\"> 2026년 2학기 국가장학금 1차 신청 안내 장학공지 게시판 2026년 2학기 국가장학금 1차 신청 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 학생복지팀 조회수 684 날짜 2026-05-20 첨부파일 2014학년도 정시모집 추가안내.hwp --> --> 목록 덧글달기 총 0",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/bbs/data/view.do?menu_idx=208&bbs_mst_idx=BM0000000032&data_idx=BD0000000997",
+          "score": 0.626
+        },
+        {
+          "id": "10",
+          "type": "website",
+          "title": "장학공지 · board_view\"> 2026학년도 2학기",
+          "content": "board_view\"> 2026학년도 2학기 국가장학금 2차 신청 안내 장학공지 게시판 2026학년도 2학기 국가장학금 2차 신청 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 학생복지팀 조회수 537 날짜 2026-08-18 첨부파일 2014학년도 정시모집 추가안내.hwp --> --> 2026 학년",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/bbs/data/view.do?menu_idx=208&bbs_mst_idx=BM0000000032&data_idx=BD0000001003",
+          "score": 0.622
+        }
+      ]
+    },
+    "resp": {
+      "ok": true,
+      "session_id": "s_1791106271073"
+    }
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 390,
+    "req": {
+      "action": "list",
+      "id_token": "[redacted]"
+    },
+    "resp": {
+      "ok": true,
+      "sessions": [
+        {
+          "session_id": "s_1791106271073",
+          "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+          "ts": "2026-10-04T09:32:46.429Z",
+          "pinned": false
+        },
+        {
+          "session_id": "s_1791091461278",
+          "title": "졸업 요건과 필수 이수 학점을 알려주세요",
+          "ts": "2026-10-04T05:24:31.988Z",
+          "pinned": false
+        }
+      ]
+    }
+  },
+  {
+    "url": "/webhook/rag-query",
+    "status": 200,
+    "ms": 9659,
+    "req": {
+      "message": "그럼 그 중에 성적장학금 기준만 자세히",
+      "id_token": "[redacted]",
+      "searchOptions": {
+        "includeRegulations": true,
+        "includeNotices": true,
+        "includeWebsite": true
+      },
+      "metadata": {
+        "timestamp": "2026-10-04T09:32:46.982Z",
+        "userId": "user_cx3ygzuf8",
+        "sessionId": "s_1791106271073"
+      }
+    },
+    "resp": {
+      "answer": "# 명지전문대학 성적장학금 선정기준\n\n성적장학금은 다음과 같이 구분됩니다. ([장학생의 선정기준] 참조)\n\n## 1. 신입생 성적우수장학\n\n| 구분 | 선발기준 | 수혜조건 | 지급기준 |\n|------|---------|---------|---------|\n| **설립자장학** | 정시(수능중심)모집 합격자로서 입학성적이 전체 수석인 학생 | - | 등록금 면제(정규학기 전체) |\n| **이사장장학** | 수시(특별전형)모집 합격자(3년제 고교 출신자)로서 입학성적이 전체 수석인 학생 | - | 수업료의 40%(입학학기 1회) |\n| **총장장학** | 정시(수능·실기중심)모집 합격자로서 입학성적이 각 학과 수석인 학생 | - | 수업료의 40%(입학학기 1회) |\n| | 수시(실기·일반고전형) 및 수시(특성화고전형)모집 합격자(3년제 고교 출신자)로서 입학성적이 각 학과 수석인 학생 | - | 수업료의 40%(입학학기 1회) |\n\n## 2. 재학생 성적우수장학\n\n| 구분 | 선발기준 | 수혜조건 | 지급기준 |\n|------|---------|---------|---------|\n| **학과수석** | 학과의 학년별 성적 최우수자 | 직전학기 평균평점 3.0이상<br>직전학기 12학점이상 이수 | 수업료의 80% |\n| **학과차석** | 학과의 학년별 성적 차순위 최우수자 | 직전학기 평균평점 3.0이상<br>직전학기 12학점이상 이수 | 수업료의 60% |\n| **성적우수A** | 학과의 학년별 배정인원에 의해 성적순위에 따라 선정(배정예산범위내) | 직전학기 평균평점 3.0이상<br>직전학기 12학점이상 이수 | 수업료의 40% |\n| **성적우수B** | 학과의 학년별 배정인원에 의해 성적순위에 따라 선정(배정예산범위내) | 직전학기 평균평점 3.0이상<br>직전학기 12학점이상 이수 | 수업료의 20% |\n\n**선정 우선순위**: 평균평점 동점일 경우 백분위 성적 상위자 → 이수학점 상위자 → 신청과목수 상위자 → 석차순보고서 총점 상위자 → 가계곤란자(한국장학재단 지원구간 기준) → 연장자 순으로 선정",
+      "sources": [
+        {
+          "id": "1",
+          "type": "website",
+          "title": "전자공학과공지 · 2개 선택, 그중 성적 높은 1개 과목 기준",
+          "content": "2개 선택, 그중 성적 높은 1개 과목 기준 산정, 중복지급 불가) A0(4.0) 이상 : 필수활동 이수 150,000원 / 필수활동+선택활동 이수 200,000원 B(3.0)~B+(3.5) : 필수활동 이수 100,000원 / 필수활동+선택활동 이수 150,000원 ※ 학습활동 8회 이상 + 성찰보고서 제출 시 장학금 ",
+          "page": null,
+          "url": "https://cee.mjc.ac.kr/bbs/data/view.do?menu_idx=760&bbs_mst_idx=BM0000000194&data_idx=BD0000000184",
+          "score": 0.656
+        },
+        {
+          "id": "2",
+          "type": "website",
+          "title": "장학금(선정) · 학비 마련이 어렵다고 인정되는 자 학교발전에",
+          "content": "학비 마련이 어렵다고 인정되는 자 학교발전에 지대한 공헌이 인정되는 자 기타 총장 또는 장학위원회에서 장학금 지급이 필요하다고 인정되는 자 총장 재가 받은 지급기준 가능 학생지원처장,학과장 명지혁신장학 전문대학혁신지원사업 프로그램 이수 완료 및 참여 우수자 사업비 지급 기준 또는 총장 재가 받은 지급기준 가능 프로그램 운",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=145",
+          "score": 0.635
+        },
+        {
+          "id": "3",
+          "type": "website",
+          "title": "장학금(선정) · 유·노출 사례 대학안전관리 대학안전관리계획 ",
+          "content": "유·노출 사례 대학안전관리 대학안전관리계획 중대산업재해 매뉴얼 --> 스크랩 프린트 --> 글자크기 글자크게 보기 글자크기 기본 글자작게 보기 장학생의 선정 홈페이지 바로가기 장학생의 선정 --> 현재위치는 Home --> Home 생활서비스 생활지원 장학금&학자금융자 장학생의 선정 나의 신(新) 성장 발전소 \"더\" 전문",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=145",
+          "score": 0.622
+        },
+        {
+          "id": "4",
+          "type": "website",
+          "title": "장학공지 · board_view\"> 명지전문대학 장학규정",
+          "content": "board_view\"> 명지전문대학 장학규정 및 장학금 운영지침 장학공지 게시판 명지전문대학 장학규정 및 장학금 운영지침의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 학생복지팀 조회수 20928 날짜 2018-06-11 첨부파일 --> --> 장학규정(20200217).pdf 명지우수장학금 운영 세부기준(",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/bbs/data/view.do?menu_idx=208&bbs_mst_idx=BM0000000032&data_idx=BD0000000293",
+          "score": 0.618
+        },
+        {
+          "id": "5",
+          "type": "website",
+          "title": "장학금(선정) · 위해 소정의 선발과정을 통해 해외문화탐방자격",
+          "content": "위해 소정의 선발과정을 통해 해외문화탐방자격을 갖춘 자 도전정신, 책임의식 및 봉사정신 함양을 위해 국제 자원봉사자로 선발된 자 국제적 견문 확대를 위해 글로벌 리더십 육성 대상자로 추천된 자 직전학기 평균평점 2.5이상 직전학기 12학점이상 이수 총장 재가 받은 지급기준 가능 부서(기관)장 또는 학과장 전형별 장학 전공",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=145",
+          "score": 0.614
+        },
+        {
+          "id": "6",
+          "type": "website",
+          "title": "장학금(선정) · 차상위구간 해당자 복지장학A 국가장학금 학자",
+          "content": "차상위구간 해당자 복지장학A 국가장학금 학자금 지원구간 1~3구간 해당자 복지장학B 국가장학금 학자금 지원구간 4~5구간 해당자 복지장학C 국가장학금 학자금 지원구간 6~7구간 해당자 복지장학D 국가장학금 학자금 지원구간 8구간 해당자 학과복지장학 경제적 곤란의 사유가 있는 자로 학과장 및 평생담임지도교수 추천자 수업료의",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=145",
+          "score": 0.612
+        },
+        {
+          "id": "7",
+          "type": "website",
+          "title": "장학금(선정) · 실기‧일반고 전형모집의 학과 차석인 학생 선",
+          "content": "실기‧일반고 전형모집의 학과 차석인 학생 선발) 재학생 성적우수 장학 학과수석 학과의 학년별 성적 최우수자에게 지급 직전학기 평균평점 3.0이상 직전학기 12학점이상 이수 평균평점이 동점일 경우 백분위 성적 상위자 이수학점 상위자 신청과목수 상위자 석차순보고서 총점 상위자 가계곤란자(한국장학재단 지원구간 기준) 연장자 순",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=145",
+          "score": 0.605
+        },
+        {
+          "id": "8",
+          "type": "website",
+          "title": "장학금(종류) · 유·노출 사례 대학안전관리 대학안전관리계획 ",
+          "content": "유·노출 사례 대학안전관리 대학안전관리계획 중대산업재해 매뉴얼 --> 스크랩 프린트 --> 글자크기 글자크게 보기 글자크기 기본 글자작게 보기 장학금의 종류 홈페이지 바로가기 장학금의 종류 --> 현재위치는 Home --> Home 생활서비스 생활지원 장학금&학자금융자 장학금의 종류 나의 신(新) 성장 발전소 \"더\" 전문",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=144",
+          "score": 0.597
+        },
+        {
+          "id": "9",
+          "type": "regulation",
+          "title": "규정집(2026) · 제1조",
+          "content": "시행한다.(제1조) 성과평가및성과급지급에관한규정 4-2-19 | 규정번호 | 4-2-19 | | --- | --- | | 제정일자 | 2016.3.1 | | 최근개정 | 2026.7.20 | | 개정차수 | 9차 개정 | | 관리부서 | 교무입학팀<br>총무회계팀 | 제 1 조(목적) 이 규정은 명지전문대학(이하 “대학”",
+          "page": null,
+          "url": null,
+          "score": 0.596
+        },
+        {
+          "id": "10",
+          "type": "website",
+          "title": "장학금(선정) · 재가 받은 지급기준 가능 교목실장 GCC도우",
+          "content": "재가 받은 지급기준 가능 교목실장 GCC도우미장학 Green&Clean Campus운동 참여 학생 직전학기 평균평점 2.5이상 또는 백분위 70점 이상 직전학기 12학점이상 이수 근로시간 시급 (시급은 별도 책정) 가능 학생지원처장 홍보도우미장학 MJC 홍보단 직전학기 평균평점 2.5이상 직전학기 12학점이상 이수 총장 ",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=145",
+          "score": 0.594
+        }
+      ],
+      "confidence": 0,
+      "suggestions": [],
+      "metadata": {
+        "processTime": 9220,
+        "model": "claude-haiku-4-5-20251001",
+        "tokens": 9837
+      }
+    },
+    "headers": "access-control-allow-methods: OPTIONS, POST\r\naccess-control-allow-origin: https://ask.ibetter.kr\r\nalt-svc: h3=\":443\"; ma=86400\r\ncf-cache-status: DYNAMIC\r\ncf-ray: a4532e6a9a85e2f0-HKG\r\ncontent-encoding: br\r\ncontent-security-policy: sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols\r\ncontent-type: application/json; charset=utf-8\r\ndate: Sun, 04 Oct 2026 09:32:56 GMT\r\netag: W/\"210f-mnTNlRNg0iQE2qxA+R+RmcUFw7Y\"\r\nnel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\r\npriority: u=1,i\r\nreport-to: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=l61vI2BdnLUTvLhtUXNCXwfQab0J421FD6L3z%2BRFVjAvX3lHDYK%2FJ18R0%2BSmZHmjNpb47H4xFyii92JFcpLVIKcyBI%2F9PnNfWtU3kYV%2BYDXiKRtnDDU%2BKQXejS5%2FFar9jg%3D%3D\"}]}\r\nserver: cloudflare\r\nserver-timing: cfExtPri\r\nvary: Accept-Encoding\r\n"
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 356,
+    "req": {
+      "action": "save",
+      "id_token": "[redacted]",
+      "session_id": "s_1791106271073",
+      "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+      "question": "그럼 그 중에 성적장학금 기준만 자세히",
+      "answer": "# 명지전문대학 성적장학금 선정기준\n\n성적장학금은 다음과 같이 구분됩니다. ([장학생의 선정기준] 참조)\n\n## 1. 신입생 성적우수장학\n\n| 구분 | 선발기준 | 수혜조건 | 지급기준 |\n|------|---------|---------|---------|\n| **설립자장학** | 정시(수능중심)모집 합격자로서 입학성적이 전체 수석인 학생 | - | 등록금 면제(정규학기 전체) |\n| **이사장장학** | 수시(특별전형)모집 합격자(3년제 고교 출신자)로서 입학성적이 전체 수석인 학생 | - | 수업료의 40%(입학학기 1회) |\n| **총장장학** | 정시(수능·실기중심)모집 합격자로서 입학성적이 각 학과 수석인 학생 | - | 수업료의 40%(입학학기 1회) |\n| | 수시(실기·일반고전형) 및 수시(특성화고전형)모집 합격자(3년제 고교 출신자)로서 입학성적이 각 학과 수석인 학생 | - | 수업료의 40%(입학학기 1회) |\n\n## 2. 재학생 성적우수장학\n\n| 구분 | 선발기준 | 수혜조건 | 지급기준 |\n|------|---------|---------|---------|\n| **학과수석** | 학과의 학년별 성적 최우수자 | 직전학기 평균평점 3.0이상<br>직전학기 12학점이상 이수 | 수업료의 80% |\n| **학과차석** | 학과의 학년별 성적 차순위 최우수자 | 직전학기 평균평점 3.0이상<br>직전학기 12학점이상 이수 | 수업료의 60% |\n| **성적우수A** | 학과의 학년별 배정인원에 의해 성적순위에 따라 선정(배정예산범위내) | 직전학기 평균평점 3.0이상<br>직전학기 12학점이상 이수 | 수업료의 40% |\n| **성적우수B** | 학과의 학년별 배정인원에 의해 성적순위에 따라 선정(배정예산범위내) | 직전학기 평균평점 3.0이상<br>직전학기 12학점이상 이수 | 수업료의 20% |\n\n**선정 우선순위**: 평균평점 동점일 경우 백분위 성적 상위자 → 이수학점 상위자 → 신청과목수 상위자 → 석차순보고서 총점 상위자 → 가계곤란자(한국장학재단 지원구간 기준) → 연장자 순으로 선정",
+      "sources": [
+        {
+          "id": "1",
+          "type": "website",
+          "title": "전자공학과공지 · 2개 선택, 그중 성적 높은 1개 과목 기준",
+          "content": "2개 선택, 그중 성적 높은 1개 과목 기준 산정, 중복지급 불가) A0(4.0) 이상 : 필수활동 이수 150,000원 / 필수활동+선택활동 이수 200,000원 B(3.0)~B+(3.5) : 필수활동 이수 100,000원 / 필수활동+선택활동 이수 150,000원 ※ 학습활동 8회 이상 + 성찰보고서 제출 시 장학금 ",
+          "page": null,
+          "url": "https://cee.mjc.ac.kr/bbs/data/view.do?menu_idx=760&bbs_mst_idx=BM0000000194&data_idx=BD0000000184",
+          "score": 0.656
+        },
+        {
+          "id": "2",
+          "type": "website",
+          "title": "장학금(선정) · 학비 마련이 어렵다고 인정되는 자 학교발전에",
+          "content": "학비 마련이 어렵다고 인정되는 자 학교발전에 지대한 공헌이 인정되는 자 기타 총장 또는 장학위원회에서 장학금 지급이 필요하다고 인정되는 자 총장 재가 받은 지급기준 가능 학생지원처장,학과장 명지혁신장학 전문대학혁신지원사업 프로그램 이수 완료 및 참여 우수자 사업비 지급 기준 또는 총장 재가 받은 지급기준 가능 프로그램 운",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=145",
+          "score": 0.635
+        },
+        {
+          "id": "3",
+          "type": "website",
+          "title": "장학금(선정) · 유·노출 사례 대학안전관리 대학안전관리계획 ",
+          "content": "유·노출 사례 대학안전관리 대학안전관리계획 중대산업재해 매뉴얼 --> 스크랩 프린트 --> 글자크기 글자크게 보기 글자크기 기본 글자작게 보기 장학생의 선정 홈페이지 바로가기 장학생의 선정 --> 현재위치는 Home --> Home 생활서비스 생활지원 장학금&학자금융자 장학생의 선정 나의 신(新) 성장 발전소 \"더\" 전문",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=145",
+          "score": 0.622
+        },
+        {
+          "id": "4",
+          "type": "website",
+          "title": "장학공지 · board_view\"> 명지전문대학 장학규정",
+          "content": "board_view\"> 명지전문대학 장학규정 및 장학금 운영지침 장학공지 게시판 명지전문대학 장학규정 및 장학금 운영지침의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 학생복지팀 조회수 20928 날짜 2018-06-11 첨부파일 --> --> 장학규정(20200217).pdf 명지우수장학금 운영 세부기준(",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/bbs/data/view.do?menu_idx=208&bbs_mst_idx=BM0000000032&data_idx=BD0000000293",
+          "score": 0.618
+        },
+        {
+          "id": "5",
+          "type": "website",
+          "title": "장학금(선정) · 위해 소정의 선발과정을 통해 해외문화탐방자격",
+          "content": "위해 소정의 선발과정을 통해 해외문화탐방자격을 갖춘 자 도전정신, 책임의식 및 봉사정신 함양을 위해 국제 자원봉사자로 선발된 자 국제적 견문 확대를 위해 글로벌 리더십 육성 대상자로 추천된 자 직전학기 평균평점 2.5이상 직전학기 12학점이상 이수 총장 재가 받은 지급기준 가능 부서(기관)장 또는 학과장 전형별 장학 전공",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=145",
+          "score": 0.614
+        },
+        {
+          "id": "6",
+          "type": "website",
+          "title": "장학금(선정) · 차상위구간 해당자 복지장학A 국가장학금 학자",
+          "content": "차상위구간 해당자 복지장학A 국가장학금 학자금 지원구간 1~3구간 해당자 복지장학B 국가장학금 학자금 지원구간 4~5구간 해당자 복지장학C 국가장학금 학자금 지원구간 6~7구간 해당자 복지장학D 국가장학금 학자금 지원구간 8구간 해당자 학과복지장학 경제적 곤란의 사유가 있는 자로 학과장 및 평생담임지도교수 추천자 수업료의",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=145",
+          "score": 0.612
+        },
+        {
+          "id": "7",
+          "type": "website",
+          "title": "장학금(선정) · 실기‧일반고 전형모집의 학과 차석인 학생 선",
+          "content": "실기‧일반고 전형모집의 학과 차석인 학생 선발) 재학생 성적우수 장학 학과수석 학과의 학년별 성적 최우수자에게 지급 직전학기 평균평점 3.0이상 직전학기 12학점이상 이수 평균평점이 동점일 경우 백분위 성적 상위자 이수학점 상위자 신청과목수 상위자 석차순보고서 총점 상위자 가계곤란자(한국장학재단 지원구간 기준) 연장자 순",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=145",
+          "score": 0.605
+        },
+        {
+          "id": "8",
+          "type": "website",
+          "title": "장학금(종류) · 유·노출 사례 대학안전관리 대학안전관리계획 ",
+          "content": "유·노출 사례 대학안전관리 대학안전관리계획 중대산업재해 매뉴얼 --> 스크랩 프린트 --> 글자크기 글자크게 보기 글자크기 기본 글자작게 보기 장학금의 종류 홈페이지 바로가기 장학금의 종류 --> 현재위치는 Home --> Home 생활서비스 생활지원 장학금&학자금융자 장학금의 종류 나의 신(新) 성장 발전소 \"더\" 전문",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=144",
+          "score": 0.597
+        },
+        {
+          "id": "9",
+          "type": "regulation",
+          "title": "규정집(2026) · 제1조",
+          "content": "시행한다.(제1조) 성과평가및성과급지급에관한규정 4-2-19 | 규정번호 | 4-2-19 | | --- | --- | | 제정일자 | 2016.3.1 | | 최근개정 | 2026.7.20 | | 개정차수 | 9차 개정 | | 관리부서 | 교무입학팀<br>총무회계팀 | 제 1 조(목적) 이 규정은 명지전문대학(이하 “대학”",
+          "page": null,
+          "url": null,
+          "score": 0.596
+        },
+        {
+          "id": "10",
+          "type": "website",
+          "title": "장학금(선정) · 재가 받은 지급기준 가능 교목실장 GCC도우",
+          "content": "재가 받은 지급기준 가능 교목실장 GCC도우미장학 Green&Clean Campus운동 참여 학생 직전학기 평균평점 2.5이상 또는 백분위 70점 이상 직전학기 12학점이상 이수 근로시간 시급 (시급은 별도 책정) 가능 학생지원처장 홍보도우미장학 MJC 홍보단 직전학기 평균평점 2.5이상 직전학기 12학점이상 이수 총장 ",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=145",
+          "score": 0.594
+        }
+      ]
+    },
+    "resp": {
+      "ok": true,
+      "session_id": "s_1791106271073"
+    }
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 379,
+    "req": {
+      "action": "list",
+      "id_token": "[redacted]"
+    },
+    "resp": {
+      "ok": true,
+      "sessions": [
+        {
+          "session_id": "s_1791106271073",
+          "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+          "ts": "2026-10-04T09:32:57.002Z",
+          "pinned": false
+        },
+        {
+          "session_id": "s_1791091461278",
+          "title": "졸업 요건과 필수 이수 학점을 알려주세요",
+          "ts": "2026-10-04T05:24:31.988Z",
+          "pinned": false
+        }
+      ]
+    }
+  },
+  {
+    "url": "/webhook/rag-query",
+    "status": 200,
+    "ms": 3378,
+    "req": {
+      "message": "최근 올라온 학사공지 3개만 알려줘",
+      "id_token": "[redacted]",
+      "searchOptions": {
+        "includeRegulations": true,
+        "includeNotices": true,
+        "includeWebsite": true
+      },
+      "metadata": {
+        "timestamp": "2026-10-04T09:32:56.871Z",
+        "userId": "user_cx3ygzuf8",
+        "sessionId": "s_1791106271073"
+      }
+    },
+    "resp": {
+      "answer": "제공된 자료에서 찾지 못했습니다.\n\n제공하신 컨텍스트에는 규정집, 학과 교과과정, 학부 소개 등의 자료만 포함되어 있으며, 최근 올라온 학사공지에 관한 정보는 없습니다. 학사공지를 확인하시려면 명지전문대학 공식 웹사이트의 공지사항 게시판을 직접 방문하시기 바랍니다.",
+      "sources": [
+        {
+          "id": "1",
+          "type": "regulation",
+          "title": "규정집(2026) · 제3조",
+          "content": "음 각 호의 1과 같이 학사경고를 가하며 학사경고를 받은 학생에게는 수강학점수·결석횟수 및 과외활동 등의 제한을 가할 수 있다. 1. 학기말 성적평균(평점평균)이 1.25에 미달이거나 12학점 이상을 이수하지 못한 자에게 학사경고를 가한다.(개정 2018.12.10.) 2. 1차 및 2차 학사경고를 받은 자가 다음 학기 ",
+          "page": null,
+          "url": null,
+          "score": 0.558
+        },
+        {
+          "id": "2",
+          "type": "regulation",
+          "title": "규정집(2026) · ><td colspan=\"4\">조교 신규 임",
+          "content": "><td colspan=\"4\">조교 신규 임용 및 재임용 추천</td><td colspan=\"4\"></td><td colspan=\"4\"></td><td colspan=\"5\">○</td><td colspan=\"7\"></td><td colspan=\"4\"></td></tr> <tr><td></td><td colspan=\"3\">",
+          "page": null,
+          "url": null,
+          "score": 0.542
+        },
+        {
+          "id": "3",
+          "type": "website",
+          "title": "커뮤니케이션디자인과(교과과정) · 영상연출 3 전공과정 디지털미디어디자이너 ◯",
+          "content": "영상연출 3 전공과정 디지털미디어디자이너 ◯ 2학년 1학기 프로모션그래픽 3 전공과정 그래픽디자이너 ◯ 2학년 2학기 UX캡스톤디자인 3 전공과정 디지털미디어기획자 ◯ 2학년 2학기 디지털미디어캡스톤디자인2 3 전공과정 디지털미디어기획자 ◯ 2학년 2학기 디지털콘텐츠캡스톤디자인2 3 전공과정 디지털미디어디자이너 ◯ 2학년",
+          "page": null,
+          "url": "https://mjcd.mjc.ac.kr/ibuilder.do?menu_idx=1587",
+          "score": 0.541
+        },
+        {
+          "id": "4",
+          "type": "regulation",
+          "title": "규정집(2026) · 제52조의5",
+          "content": ") <table> <tr><th>구 분</th><th>모집단위</th><th>모집인원</th><th>학위종별</th></tr> <tr><td rowspan=\"6\">조기취업형</td><td>AI·빅데이터학과</td><td>20</td><td>공학전문학사</td></tr> <tr><td>AI융합서비스학과</td><td>20<",
+          "page": null,
+          "url": null,
+          "score": 0.541
+        },
+        {
+          "id": "5",
+          "type": "website",
+          "title": "학부학과안내 · 학부/학과소개 학부/학과소개 나의 신(新) ",
+          "content": "학부/학과소개 학부/학과소개 나의 신(新) 성장 발전소 \"더\" 전문적인 인재 로 커 나가는 곳 --> AI SW융합학부 스마트시스템공학부 경영 휴먼라이프학부 예술 건강학부 자유전공학부 AI게임소프트웨어학과 컴퓨터공학과 컴퓨터보안공학과 전자공학과 정보통신공학과 소프트웨어콘텐츠과 (2017년 신설예정) 인터넷보안공학과 (20",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=100",
+          "score": 0.54
+        },
+        {
+          "id": "6",
+          "type": "regulation",
+          "title": "규정집(2026) · 제46조의3",
+          "content": "학과</td><td>공업전문학사</td><td>공학전문학사</td></tr> <tr><td>전기공학과</td><td>공업전문학사</td><td>공학전문학사</td></tr> <tr><td>전자공학과</td><td>공업전문학사</td><td>공학전문학사</td></tr> <tr><td>컴퓨터공학과</td><td>공업전문학사",
+          "page": null,
+          "url": null,
+          "score": 0.539
+        },
+        {
+          "id": "7",
+          "type": "website",
+          "title": "일본어과(교과과정) · 학기 비즈니스일본어 3 전공과정 ◯ 2학년 ",
+          "content": "학기 비즈니스일본어 3 전공과정 ◯ 2학년 1학기 기초JLPT 3 전공과정 ◯ 2학년 1학기 일본어원서독해 3 전공과정 ◯ 2학년 2학기 고급일본어회화 3 전공과정 ◯ 2학년 2학기 일본문학사 3 전공과정 ◯ 2학년 2학기 심화JLPT 3 전공과정 ◯ 2학년 2학기 일한번역연습 3 전공과정 ◯ 2학년 1학기 캡스톤디자인 ",
+          "page": null,
+          "url": "https://mjcjp.mjc.ac.kr/ibuilder.do?menu_idx=931",
+          "score": 0.538
+        },
+        {
+          "id": "8",
+          "type": "regulation",
+          "title": "규정집(2026) · 제23조의2",
+          "content": "학년도 말까지 졸업하지 못한 자는 종전 학칙을 적용한다. 단, 종전 학과의 소속 재적생은 본인의 의사에 따라 관련 규정에 의거하여, 유사 학과로의 전과를 허용하되 기 취득학점은 총장이 인정할 수 있다. 부 칙 ① (시행일) 이 학칙은 2021년 3월 1일부터 시행한다. ② (전공심화과정 학과명칭 및 학위종별 변경에 따른 ",
+          "page": null,
+          "url": null,
+          "score": 0.538
+        },
+        {
+          "id": "9",
+          "type": "regulation",
+          "title": "규정집(2026) · 제14조",
+          "content": "영과 | 경영·휴먼라이프학부 부동산학과 | | 예술·건강학부 산업디자인학과 | AI·디자인학부 산업디자인학과 | | 예술·건강학부 패션·리빙디자인과 | AI·디자인학부 패션·리빙디자인과 | | 예술·건강학부 커뮤니케이션디자인과 | AI·디자인학부 커뮤니케이션디자인과 | | 예술·건강학부 AI미디어디자인학과 | AI·디자인",
+          "page": null,
+          "url": null,
+          "score": 0.536
+        },
+        {
+          "id": "10",
+          "type": "regulation",
+          "title": "규정집(2026) · \"2\" rowspan=\"2\">학과명</th>",
+          "content": "\"2\" rowspan=\"2\">학과명</th><th rowspan=\"2\">수업<br>연한</th><th colspan=\"3\">입학정원</th><th rowspan=\"2\">학위종별</th></tr> <tr><td>주간</td><td>야간</td><td>계</td></tr> <tr><td colspan=\"2\">AI게임소프트웨어",
+          "page": null,
+          "url": null,
+          "score": 0.534
+        }
+      ],
+      "confidence": 0,
+      "suggestions": [],
+      "metadata": {
+        "processTime": 2869,
+        "model": "claude-haiku-4-5-20251001",
+        "tokens": 8486
+      }
+    },
+    "headers": "access-control-allow-methods: OPTIONS, POST\r\naccess-control-allow-origin: https://ask.ibetter.kr\r\nalt-svc: h3=\":443\"; ma=86400\r\ncf-cache-status: DYNAMIC\r\ncf-ray: a4532ea8692be2f0-HKG\r\ncontent-encoding: br\r\ncontent-security-policy: sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols\r\ncontent-type: application/json; charset=utf-8\r\ndate: Sun, 04 Oct 2026 09:33:00 GMT\r\netag: W/\"15f1-CMH2NO1v1z0ro1ay2NThALtHhTY\"\r\nnel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\r\npriority: u=1,i\r\nreport-to: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=dHWvZq%2FR2mt%2Fj7YyFkrluFvCB7tkUckOUACk8OTr%2BDO8BZfsty19xl621n3IMk3Rwf%2Bi%2Fn8mWIdWCJ8rek9bbaTQ3AhGemsrRG9DsCQR012VmkYjghXh9UaE7pio3A35IA%3D%3D\"}]}\r\nserver: cloudflare\r\nserver-timing: cfExtPri\r\nvary: Accept-Encoding\r\n"
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 410,
+    "req": {
+      "action": "save",
+      "id_token": "[redacted]",
+      "session_id": "s_1791106271073",
+      "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+      "question": "최근 올라온 학사공지 3개만 알려줘",
+      "answer": "제공된 자료에서 찾지 못했습니다.\n\n제공하신 컨텍스트에는 규정집, 학과 교과과정, 학부 소개 등의 자료만 포함되어 있으며, 최근 올라온 학사공지에 관한 정보는 없습니다. 학사공지를 확인하시려면 명지전문대학 공식 웹사이트의 공지사항 게시판을 직접 방문하시기 바랍니다.",
+      "sources": [
+        {
+          "id": "1",
+          "type": "regulation",
+          "title": "규정집(2026) · 제3조",
+          "content": "음 각 호의 1과 같이 학사경고를 가하며 학사경고를 받은 학생에게는 수강학점수·결석횟수 및 과외활동 등의 제한을 가할 수 있다. 1. 학기말 성적평균(평점평균)이 1.25에 미달이거나 12학점 이상을 이수하지 못한 자에게 학사경고를 가한다.(개정 2018.12.10.) 2. 1차 및 2차 학사경고를 받은 자가 다음 학기 ",
+          "page": null,
+          "url": null,
+          "score": 0.558
+        },
+        {
+          "id": "2",
+          "type": "regulation",
+          "title": "규정집(2026) · ><td colspan=\"4\">조교 신규 임",
+          "content": "><td colspan=\"4\">조교 신규 임용 및 재임용 추천</td><td colspan=\"4\"></td><td colspan=\"4\"></td><td colspan=\"5\">○</td><td colspan=\"7\"></td><td colspan=\"4\"></td></tr> <tr><td></td><td colspan=\"3\">",
+          "page": null,
+          "url": null,
+          "score": 0.542
+        },
+        {
+          "id": "3",
+          "type": "website",
+          "title": "커뮤니케이션디자인과(교과과정) · 영상연출 3 전공과정 디지털미디어디자이너 ◯",
+          "content": "영상연출 3 전공과정 디지털미디어디자이너 ◯ 2학년 1학기 프로모션그래픽 3 전공과정 그래픽디자이너 ◯ 2학년 2학기 UX캡스톤디자인 3 전공과정 디지털미디어기획자 ◯ 2학년 2학기 디지털미디어캡스톤디자인2 3 전공과정 디지털미디어기획자 ◯ 2학년 2학기 디지털콘텐츠캡스톤디자인2 3 전공과정 디지털미디어디자이너 ◯ 2학년",
+          "page": null,
+          "url": "https://mjcd.mjc.ac.kr/ibuilder.do?menu_idx=1587",
+          "score": 0.541
+        },
+        {
+          "id": "4",
+          "type": "regulation",
+          "title": "규정집(2026) · 제52조의5",
+          "content": ") <table> <tr><th>구 분</th><th>모집단위</th><th>모집인원</th><th>학위종별</th></tr> <tr><td rowspan=\"6\">조기취업형</td><td>AI·빅데이터학과</td><td>20</td><td>공학전문학사</td></tr> <tr><td>AI융합서비스학과</td><td>20<",
+          "page": null,
+          "url": null,
+          "score": 0.541
+        },
+        {
+          "id": "5",
+          "type": "website",
+          "title": "학부학과안내 · 학부/학과소개 학부/학과소개 나의 신(新) ",
+          "content": "학부/학과소개 학부/학과소개 나의 신(新) 성장 발전소 \"더\" 전문적인 인재 로 커 나가는 곳 --> AI SW융합학부 스마트시스템공학부 경영 휴먼라이프학부 예술 건강학부 자유전공학부 AI게임소프트웨어학과 컴퓨터공학과 컴퓨터보안공학과 전자공학과 정보통신공학과 소프트웨어콘텐츠과 (2017년 신설예정) 인터넷보안공학과 (20",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=100",
+          "score": 0.54
+        },
+        {
+          "id": "6",
+          "type": "regulation",
+          "title": "규정집(2026) · 제46조의3",
+          "content": "학과</td><td>공업전문학사</td><td>공학전문학사</td></tr> <tr><td>전기공학과</td><td>공업전문학사</td><td>공학전문학사</td></tr> <tr><td>전자공학과</td><td>공업전문학사</td><td>공학전문학사</td></tr> <tr><td>컴퓨터공학과</td><td>공업전문학사",
+          "page": null,
+          "url": null,
+          "score": 0.539
+        },
+        {
+          "id": "7",
+          "type": "website",
+          "title": "일본어과(교과과정) · 학기 비즈니스일본어 3 전공과정 ◯ 2학년 ",
+          "content": "학기 비즈니스일본어 3 전공과정 ◯ 2학년 1학기 기초JLPT 3 전공과정 ◯ 2학년 1학기 일본어원서독해 3 전공과정 ◯ 2학년 2학기 고급일본어회화 3 전공과정 ◯ 2학년 2학기 일본문학사 3 전공과정 ◯ 2학년 2학기 심화JLPT 3 전공과정 ◯ 2학년 2학기 일한번역연습 3 전공과정 ◯ 2학년 1학기 캡스톤디자인 ",
+          "page": null,
+          "url": "https://mjcjp.mjc.ac.kr/ibuilder.do?menu_idx=931",
+          "score": 0.538
+        },
+        {
+          "id": "8",
+          "type": "regulation",
+          "title": "규정집(2026) · 제23조의2",
+          "content": "학년도 말까지 졸업하지 못한 자는 종전 학칙을 적용한다. 단, 종전 학과의 소속 재적생은 본인의 의사에 따라 관련 규정에 의거하여, 유사 학과로의 전과를 허용하되 기 취득학점은 총장이 인정할 수 있다. 부 칙 ① (시행일) 이 학칙은 2021년 3월 1일부터 시행한다. ② (전공심화과정 학과명칭 및 학위종별 변경에 따른 ",
+          "page": null,
+          "url": null,
+          "score": 0.538
+        },
+        {
+          "id": "9",
+          "type": "regulation",
+          "title": "규정집(2026) · 제14조",
+          "content": "영과 | 경영·휴먼라이프학부 부동산학과 | | 예술·건강학부 산업디자인학과 | AI·디자인학부 산업디자인학과 | | 예술·건강학부 패션·리빙디자인과 | AI·디자인학부 패션·리빙디자인과 | | 예술·건강학부 커뮤니케이션디자인과 | AI·디자인학부 커뮤니케이션디자인과 | | 예술·건강학부 AI미디어디자인학과 | AI·디자인",
+          "page": null,
+          "url": null,
+          "score": 0.536
+        },
+        {
+          "id": "10",
+          "type": "regulation",
+          "title": "규정집(2026) · \"2\" rowspan=\"2\">학과명</th>",
+          "content": "\"2\" rowspan=\"2\">학과명</th><th rowspan=\"2\">수업<br>연한</th><th colspan=\"3\">입학정원</th><th rowspan=\"2\">학위종별</th></tr> <tr><td>주간</td><td>야간</td><td>계</td></tr> <tr><td colspan=\"2\">AI게임소프트웨어",
+          "page": null,
+          "url": null,
+          "score": 0.534
+        }
+      ]
+    },
+    "resp": {
+      "ok": true,
+      "session_id": "s_1791106271073"
+    }
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 364,
+    "req": {
+      "action": "list",
+      "id_token": "[redacted]"
+    },
+    "resp": {
+      "ok": true,
+      "sessions": [
+        {
+          "session_id": "s_1791106271073",
+          "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+          "ts": "2026-10-04T09:33:00.634Z",
+          "pinned": false
+        },
+        {
+          "session_id": "s_1791091461278",
+          "title": "졸업 요건과 필수 이수 학점을 알려주세요",
+          "ts": "2026-10-04T05:24:31.988Z",
+          "pinned": false
+        }
+      ]
+    }
+  },
+  {
+    "url": "/webhook/rag-query",
+    "status": 200,
+    "ms": 3421,
+    "req": {
+      "message": "기숙사 신청은 어떻게 해?",
+      "id_token": "[redacted]",
+      "searchOptions": {
+        "includeRegulations": true,
+        "includeNotices": true,
+        "includeWebsite": true
+      },
+      "metadata": {
+        "timestamp": "2026-10-04T09:33:01.123Z",
+        "userId": "user_cx3ygzuf8",
+        "sessionId": "s_1791106271073"
+      }
+    },
+    "resp": {
+      "answer": "제공된 자료에서 찾지 못했습니다.\n\n기숙사 신청에 관한 정보는 제공하신 컨텍스트(규정·학사안내·학사일정·공지·학과정보)에 포함되어 있지 않습니다. 기숙사 신청 절차에 대해서는 명지전문대학 학생복지팀(02-300-1018)으로 직접 문의하시기를 권장합니다.",
+      "sources": [
+        {
+          "id": "1",
+          "type": "regulation",
+          "title": "규정집(2026) · 제2조",
+          "content": "절차에 의한다. 1.이용을 원하는 대학과 기관은 이용일 3주전에 이용신청서를 작성하여 법인사무처에 신청한다. 2.법인사무처는 이용신청서를 접수, 검토하여 신청일로부터 3일 이내에 통보한다. 3.이용일정의 변경 또는 취소시에는 이용일 1주일 전에 법인사무처에 통보한다. 4.이용에 관한 상세한 사항은 시행규칙으로 정한다. 제",
+          "page": null,
+          "url": null,
+          "score": 0.61
+        },
+        {
+          "id": "2",
+          "type": "website",
+          "title": "학사안내(수강신청) · 편의시설 교내복지시설안내 주차안내 MJC역량",
+          "content": "편의시설 교내복지시설안내 주차안내 MJC역량마일리지 장학제도 상담 및 민원업무 분실물/습득물접수 상담 및 민원 시설물 민원접수 교내 네트워크 민원접수 자주하는 질문 MJC e-열린광장 시스템개선 요청 MIF 지역사회협력 지역사회협력 자료실 MJC WIKI 공공장소 대관신청 정보보호 정보관리팀 공지 개인정보 유·노출 사례 ",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=109",
+          "score": 0.601
+        },
+        {
+          "id": "3",
+          "type": "regulation",
+          "title": "규정집(2026) · 제2조의2",
+          "content": "수업료의 전액 ⑤ <항 삭제 2019.03.27.) 제2조의2 (분할납부) ① 특별한 사정이 있다고 인정되는 학생은 소정의 절차를 거쳐 등록금을 분할하여 납부할 수 있다. 이에 관한 사항은 총장이 따로 정한다.(조 신설 2019.03.27., 개정 2025.12.1.) ② 등록기간 만료 전에 분납신청을 할 수 있으며, 분",
+          "page": null,
+          "url": null,
+          "score": 0.6
+        },
+        {
+          "id": "4",
+          "type": "regulation",
+          "title": "규정집(2026) · 제5조의2",
+          "content": "서 학기당 총 9학점 이내로 신청할 수 있다. 단, 졸업이수 충족요건을 우선 고려하고, 최종학기는 학점제한을 두지 않을 수 있다.(개정 2015.06.15) ③ 주․야간 교차수강 신청 초과시, 학과장은 직전학기 성적기준으로 신청자를 조정한다.(신설 2015.06.15) ④ 교차수강 신청자는 주․야간 교차수강신청서를 학과장",
+          "page": null,
+          "url": null,
+          "score": 0.59
+        },
+        {
+          "id": "5",
+          "type": "website",
+          "title": "장학공지 · board_view\"> 2026학년도 2학기",
+          "content": "board_view\"> 2026학년도 2학기 1차 주거안정장학금 학생 신청 안내 장학공지 게시판 2026학년도 2학기 1차 주거안정장학금 학생 신청 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 학생복지팀 조회수 525 날짜 2026-05-20 첨부파일 2014학년도 정시모집 추가안내.hwp --> -",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/bbs/data/view.do?menu_idx=208&bbs_mst_idx=BM0000000032&data_idx=BD0000000999",
+          "score": 0.587
+        },
+        {
+          "id": "6",
+          "type": "website",
+          "title": "전자공학과공지 · 신청양식 작성 후 카카오톡 채널 \"명지전문대",
+          "content": "신청양식 작성 후 카카오톡 채널 \"명지전문대학 교수학습지원\"으로 제출 5) 신청기간: ~2026.09.20.(일) 23시 59분까지 ※ 신청인원이 많을 경우, 원활한 프로그램 운영을 위해 조기 마감될 수 있음 6) 신청방법: 통합 신청서류 작성 교수학습센터 홈페이지(ctl.mjc.ac.kr) 제출 - 제출서류: 통합 신청",
+          "page": null,
+          "url": "https://cee.mjc.ac.kr/bbs/data/view.do?menu_idx=760&bbs_mst_idx=BM0000000194&data_idx=BD0000000185",
+          "score": 0.583
+        },
+        {
+          "id": "7",
+          "type": "website",
+          "title": "학사안내(복학) · 편의시설 교내복지시설안내 주차안내 MJC역량",
+          "content": "편의시설 교내복지시설안내 주차안내 MJC역량마일리지 장학제도 상담 및 민원업무 분실물/습득물접수 상담 및 민원 시설물 민원접수 교내 네트워크 민원접수 자주하는 질문 MJC e-열린광장 시스템개선 요청 MIF 지역사회협력 지역사회협력 자료실 MJC WIKI 공공장소 대관신청 정보보호 정보관리팀 공지 개인정보 유·노출 사례 ",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=1938",
+          "score": 0.582
+        },
+        {
+          "id": "8",
+          "type": "website",
+          "title": "학사안내(수강신청) · 학생들이 수업을 받고자 하는 모든 교과목은 ",
+          "content": "학생들이 수업을 받고자 하는 모든 교과목은 수강신청을 하여야만 강의를 들을 수 있으며 학점취득이 가능합니다. 따라서 매학기 강의시간표에 따라 정해진 기간 내에 본인이 수강하여야 할 과목과 학점을 수강신청하여야 하며, 소정 기간에 등록 절차를 마쳐야 합니다. 절차 수강신청 입력(학생)- 수강신청 확인(학생)- 합/분반 및 ",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=109",
+          "score": 0.581
+        },
+        {
+          "id": "9",
+          "type": "regulation",
+          "title": "규정집(2026) · d><td colspan=\"4\">신입생 모집",
+          "content": "d><td colspan=\"4\">신입생 모집 및 홍보계획 수립</td><td colspan=\"4\"></td><td colspan=\"4\"></td><td colspan=\"5\"></td><td colspan=\"7\"></td><td colspan=\"4\">○</td></tr> <tr><td></td><td colspan=\"3\">",
+          "page": null,
+          "url": null,
+          "score": 0.581
+        },
+        {
+          "id": "10",
+          "type": "website",
+          "title": "학사안내(계절학기) · 편의시설 교내복지시설안내 주차안내 MJC역량",
+          "content": "편의시설 교내복지시설안내 주차안내 MJC역량마일리지 장학제도 상담 및 민원업무 분실물/습득물접수 상담 및 민원 시설물 민원접수 교내 네트워크 민원접수 자주하는 질문 MJC e-열린광장 시스템개선 요청 MIF 지역사회협력 지역사회협력 자료실 MJC WIKI 공공장소 대관신청 정보보호 정보관리팀 공지 개인정보 유·노출 사례 ",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=1943",
+          "score": 0.579
+        }
+      ],
+      "confidence": 0,
+      "suggestions": [],
+      "metadata": {
+        "processTime": 2926,
+        "model": "claude-haiku-4-5-20251001",
+        "tokens": 9031
+      }
+    },
+    "headers": "access-control-allow-methods: OPTIONS, POST\r\naccess-control-allow-origin: https://ask.ibetter.kr\r\nalt-svc: h3=\":443\"; ma=86400\r\ncf-cache-status: DYNAMIC\r\ncf-ray: a4532ec2fea5e2f0-HKG\r\ncontent-encoding: br\r\ncontent-security-policy: sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols\r\ncontent-type: application/json; charset=utf-8\r\ndate: Sun, 04 Oct 2026 09:33:04 GMT\r\netag: W/\"188e-ZNieOq7olCBqc4uQqDx46mBWYTY\"\r\nnel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\r\npriority: u=1,i\r\nreport-to: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=N0jXroIkD3oWwlyFe7MkvL%2FwGGUEamxp%2BChk4%2FqPgqIqtfINkodbKt%2BXDVcuCAoDa2w4rj8uroine8%2BCG5%2FyiAXqFY4B8WY7GKOjTLVw9IJ15RvDtG%2FcVmCa3vFFJPsMvA%3D%3D\"}]}\r\nserver: cloudflare\r\nserver-timing: cfExtPri\r\nvary: Accept-Encoding\r\n"
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 360,
+    "req": {
+      "action": "save",
+      "id_token": "[redacted]",
+      "session_id": "s_1791106271073",
+      "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+      "question": "기숙사 신청은 어떻게 해?",
+      "answer": "제공된 자료에서 찾지 못했습니다.\n\n기숙사 신청에 관한 정보는 제공하신 컨텍스트(규정·학사안내·학사일정·공지·학과정보)에 포함되어 있지 않습니다. 기숙사 신청 절차에 대해서는 명지전문대학 학생복지팀(02-300-1018)으로 직접 문의하시기를 권장합니다.",
+      "sources": [
+        {
+          "id": "1",
+          "type": "regulation",
+          "title": "규정집(2026) · 제2조",
+          "content": "절차에 의한다. 1.이용을 원하는 대학과 기관은 이용일 3주전에 이용신청서를 작성하여 법인사무처에 신청한다. 2.법인사무처는 이용신청서를 접수, 검토하여 신청일로부터 3일 이내에 통보한다. 3.이용일정의 변경 또는 취소시에는 이용일 1주일 전에 법인사무처에 통보한다. 4.이용에 관한 상세한 사항은 시행규칙으로 정한다. 제",
+          "page": null,
+          "url": null,
+          "score": 0.61
+        },
+        {
+          "id": "2",
+          "type": "website",
+          "title": "학사안내(수강신청) · 편의시설 교내복지시설안내 주차안내 MJC역량",
+          "content": "편의시설 교내복지시설안내 주차안내 MJC역량마일리지 장학제도 상담 및 민원업무 분실물/습득물접수 상담 및 민원 시설물 민원접수 교내 네트워크 민원접수 자주하는 질문 MJC e-열린광장 시스템개선 요청 MIF 지역사회협력 지역사회협력 자료실 MJC WIKI 공공장소 대관신청 정보보호 정보관리팀 공지 개인정보 유·노출 사례 ",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=109",
+          "score": 0.601
+        },
+        {
+          "id": "3",
+          "type": "regulation",
+          "title": "규정집(2026) · 제2조의2",
+          "content": "수업료의 전액 ⑤ <항 삭제 2019.03.27.) 제2조의2 (분할납부) ① 특별한 사정이 있다고 인정되는 학생은 소정의 절차를 거쳐 등록금을 분할하여 납부할 수 있다. 이에 관한 사항은 총장이 따로 정한다.(조 신설 2019.03.27., 개정 2025.12.1.) ② 등록기간 만료 전에 분납신청을 할 수 있으며, 분",
+          "page": null,
+          "url": null,
+          "score": 0.6
+        },
+        {
+          "id": "4",
+          "type": "regulation",
+          "title": "규정집(2026) · 제5조의2",
+          "content": "서 학기당 총 9학점 이내로 신청할 수 있다. 단, 졸업이수 충족요건을 우선 고려하고, 최종학기는 학점제한을 두지 않을 수 있다.(개정 2015.06.15) ③ 주․야간 교차수강 신청 초과시, 학과장은 직전학기 성적기준으로 신청자를 조정한다.(신설 2015.06.15) ④ 교차수강 신청자는 주․야간 교차수강신청서를 학과장",
+          "page": null,
+          "url": null,
+          "score": 0.59
+        },
+        {
+          "id": "5",
+          "type": "website",
+          "title": "장학공지 · board_view\"> 2026학년도 2학기",
+          "content": "board_view\"> 2026학년도 2학기 1차 주거안정장학금 학생 신청 안내 장학공지 게시판 2026학년도 2학기 1차 주거안정장학금 학생 신청 안내의 상세정보 - 작성자, 조회수, 날짜 첨부파일로 구성 작성자 학생복지팀 조회수 525 날짜 2026-05-20 첨부파일 2014학년도 정시모집 추가안내.hwp --> -",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/bbs/data/view.do?menu_idx=208&bbs_mst_idx=BM0000000032&data_idx=BD0000000999",
+          "score": 0.587
+        },
+        {
+          "id": "6",
+          "type": "website",
+          "title": "전자공학과공지 · 신청양식 작성 후 카카오톡 채널 \"명지전문대",
+          "content": "신청양식 작성 후 카카오톡 채널 \"명지전문대학 교수학습지원\"으로 제출 5) 신청기간: ~2026.09.20.(일) 23시 59분까지 ※ 신청인원이 많을 경우, 원활한 프로그램 운영을 위해 조기 마감될 수 있음 6) 신청방법: 통합 신청서류 작성 교수학습센터 홈페이지(ctl.mjc.ac.kr) 제출 - 제출서류: 통합 신청",
+          "page": null,
+          "url": "https://cee.mjc.ac.kr/bbs/data/view.do?menu_idx=760&bbs_mst_idx=BM0000000194&data_idx=BD0000000185",
+          "score": 0.583
+        },
+        {
+          "id": "7",
+          "type": "website",
+          "title": "학사안내(복학) · 편의시설 교내복지시설안내 주차안내 MJC역량",
+          "content": "편의시설 교내복지시설안내 주차안내 MJC역량마일리지 장학제도 상담 및 민원업무 분실물/습득물접수 상담 및 민원 시설물 민원접수 교내 네트워크 민원접수 자주하는 질문 MJC e-열린광장 시스템개선 요청 MIF 지역사회협력 지역사회협력 자료실 MJC WIKI 공공장소 대관신청 정보보호 정보관리팀 공지 개인정보 유·노출 사례 ",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=1938",
+          "score": 0.582
+        },
+        {
+          "id": "8",
+          "type": "website",
+          "title": "학사안내(수강신청) · 학생들이 수업을 받고자 하는 모든 교과목은 ",
+          "content": "학생들이 수업을 받고자 하는 모든 교과목은 수강신청을 하여야만 강의를 들을 수 있으며 학점취득이 가능합니다. 따라서 매학기 강의시간표에 따라 정해진 기간 내에 본인이 수강하여야 할 과목과 학점을 수강신청하여야 하며, 소정 기간에 등록 절차를 마쳐야 합니다. 절차 수강신청 입력(학생)- 수강신청 확인(학생)- 합/분반 및 ",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=109",
+          "score": 0.581
+        },
+        {
+          "id": "9",
+          "type": "regulation",
+          "title": "규정집(2026) · d><td colspan=\"4\">신입생 모집",
+          "content": "d><td colspan=\"4\">신입생 모집 및 홍보계획 수립</td><td colspan=\"4\"></td><td colspan=\"4\"></td><td colspan=\"5\"></td><td colspan=\"7\"></td><td colspan=\"4\">○</td></tr> <tr><td></td><td colspan=\"3\">",
+          "page": null,
+          "url": null,
+          "score": 0.581
+        },
+        {
+          "id": "10",
+          "type": "website",
+          "title": "학사안내(계절학기) · 편의시설 교내복지시설안내 주차안내 MJC역량",
+          "content": "편의시설 교내복지시설안내 주차안내 MJC역량마일리지 장학제도 상담 및 민원업무 분실물/습득물접수 상담 및 민원 시설물 민원접수 교내 네트워크 민원접수 자주하는 질문 MJC e-열린광장 시스템개선 요청 MIF 지역사회협력 지역사회협력 자료실 MJC WIKI 공공장소 대관신청 정보보호 정보관리팀 공지 개인정보 유·노출 사례 ",
+          "page": null,
+          "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=1943",
+          "score": 0.579
+        }
+      ]
+    },
+    "resp": {
+      "ok": true,
+      "session_id": "s_1791106271073"
+    }
+  },
+  {
+    "url": "/webhook/ask-chatbot-history",
+    "status": 200,
+    "ms": 359,
+    "req": {
+      "action": "list",
+      "id_token": "[redacted]"
+    },
+    "resp": {
+      "ok": true,
+      "sessions": [
+        {
+          "session_id": "s_1791106271073",
+          "title": "휴학 신청 방법과 필요 서류를 알려주세요",
+          "ts": "2026-10-04T09:33:04.941Z",
+          "pinned": false
+        },
+        {
+          "session_id": "s_1791091461278",
+          "title": "졸업 요건과 필수 이수 학점을 알려주세요",
+          "ts": "2026-10-04T05:24:31.988Z",
+          "pinned": false
+        }
+      ]
+    }
+  }
+]

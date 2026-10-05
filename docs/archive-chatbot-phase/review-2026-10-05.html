@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI:ON 2026 검토 자료 — 준표·동제</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --panel: #ffffff; --ink: #1c1c1a; --muted: #6a6962; --line: #e2e0d8;
+    --accent: #2c5a4e; --accent-soft: #e2eee8; --warn: #96560f; --warn-soft: #fbefdd;
+    --bad: #a3302a; --bad-soft: #f9e3e1; --good: #2f6b3a; --good-soft: #e3f1e5;
+    --code: #efede6; --svg-box: #ffffff; --svg-line: #8a887f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151614; --panel: #1e1f1c; --ink: #e8e6df; --muted: #a19f96; --line: #33342f;
+      --accent: #8ac5b1; --accent-soft: #22322c; --warn: #e2b06a; --warn-soft: #352919;
+      --bad: #ee8b84; --bad-soft: #3a2120; --good: #8fd09b; --good-soft: #1f3323;
+      --code: #2a2b27; --svg-box: #24251f; --svg-line: #7d7b73;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); padding: 0 16px;
+    font: 15px/1.7 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding-block: 32px 96px; }
+  .page { background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 36px 40px; margin-bottom: 28px; }
+  @media (max-width: 640px) { .page { padding: 22px 18px; } }
+  .page-no { float: right; font-size: 12px; color: var(--muted); }
+  h1 { font-size: 30px; line-height: 1.3; margin: 0 0 10px; letter-spacing: -0.02em; }
+  h2 { font-size: 22px; margin: 0 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); letter-spacing: -0.01em; }
+  h3 { font-size: 16px; margin: 24px 0 8px; }
+  p { margin: 8px 0; }
+  .lead { color: var(--muted); font-size: 16px; }
+  .scroll { overflow-x: auto; margin: 10px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; background: var(--bg); }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; word-break: break-all; }
+  pre { background: var(--code); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 12.5px; line-height: 1.55; }
+  ul, ol { padding-left: 20px; margin: 6px 0; } li { margin: 3px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 12px 0; }
+  .stat { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .stat .k { font-size: 12px; color: var(--muted); } .stat .v { font-size: 19px; font-weight: 700; }
+  .box { border-radius: 10px; padding: 12px 16px; margin: 12px 0; border-left: 4px solid; }
+  .box.note { background: var(--accent-soft); border-color: var(--accent); }
+  .box.warn { background: var(--warn-soft); border-color: var(--warn); }
+  .box.bad { background: var(--bad-soft); border-color: var(--bad); }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+  .t-done { background: var(--good-soft); color: var(--good); }
+  .t-draft { background: var(--warn-soft); color: var(--warn); }
+  .t-todo { background: var(--bad-soft); color: var(--bad); }
+  .t-info { background: var(--accent-soft); color: var(--accent); }
+  .ok { color: var(--good); font-weight: 600; } .ng { color: var(--bad); font-weight: 600; } .mid { color: var(--warn); font-weight: 600; }
+  .toc { columns: 2; column-gap: 32px; padding-left: 20px; }
+  @media (max-width: 640px) { .toc { columns: 1; } }
+  .toc a { color: var(--ink); text-decoration: none; } .toc a:hover { color: var(--accent); }
+  a { color: var(--accent); }
+  .diagram { overflow-x: auto; margin: 14px 0; border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--bg); }
+  .diagram svg { display: block; min-width: 760px; width: 100%; height: auto; }
+  svg .bx { fill: var(--svg-box); stroke: var(--svg-line); stroke-width: 1.2; }
+  svg .bx-a { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; }
+  svg .bx-w { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 1.2; }
+  svg .bx-b { fill: var(--bad-soft); stroke: var(--bad); stroke-width: 1.2; }
+  svg text { fill: var(--ink); font-family: inherit; font-size: 12.5px; }
+  svg .t-s { font-size: 11px; fill: var(--muted); }
+  svg .t-b { font-weight: 700; }
+  svg .ln { stroke: var(--svg-line); stroke-width: 1.4; fill: none; marker-end: url(#arr); }
+  svg .ln-d { stroke: var(--svg-line); stroke-width: 1.2; fill: none; stroke-dasharray: 4 4; marker-end: url(#arr); }
+  svg .arrhead { fill: var(--svg-line); }
+  .draft { border: 1px dashed var(--line); border-radius: 10px; padding: 12px 16px; margin: 10px 0; }
+  .draft .meta { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .check li { list-style: none; margin-left: -18px; } .check li::before { content: "☐ "; color: var(--accent); }
+  .check li.done::before { content: "☑ "; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; }
+  @media print {
+    body { background: #fff; padding: 0; } .wrap { max-width: none; padding: 0; }
+    .page { border: 0; border-radius: 0; margin: 0; padding: 18mm 16mm; page-break-after: always; }
+    .diagram svg { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===================== 1. 표지 ===================== -->
+<section class="page" id="cover">
+  <span class="page-no">1</span>
+  <p class="lead">AI:ON 2026 경진대회 · 내부 검토 자료</p>
+  <h1>대학교 AI 도우미 — 여러 학교가 쓰는 규정·공지 안내 서비스</h1>
+  <p class="lead">설계도 · 지금까지 한 작업 · 요청 기록 · 결정 사항 · 신청서 초안</p>
+  <div class="grid">
+    <div class="stat"><div class="k">작성</div><div class="v">2026-10-04</div></div>
+    <div class="stat"><div class="k">검토</div><div class="v">10-05 준표·동제</div></div>
+    <div class="stat"><div class="k">신청 마감</div><div class="v">10-12 23:59</div></div>
+    <div class="stat"><div class="k">작업 폴더</div><div class="v" style="font-size:15px">C:\Users\wnsvy\ai-one</div></div>
+  </div>
+
+  <div class="box note">
+    <b>이 문서를 읽는 법</b> — 상태 표시를 보고 무엇이 확정이고 무엇이 검토 대상인지 구분하세요.<br>
+    <span class="tag t-done">확정</span> 준표가 이미 결정 ·
+    <span class="tag t-draft">초안</span> 내일 같이 검토할 제안 ·
+    <span class="tag t-todo">미정</span> 정해야 함 ·
+    <span class="tag t-info">관찰</span> 실제로 확인한 사실
+  </div>
+
+  <h3>목차</h3>
+  <ol class="toc">
+    <li><a href="#cover">표지 · 읽는 법</a></li>
+    <li><a href="#tomorrow">내일 확인할 것 (먼저 읽기)</a></li>
+    <li><a href="#summary">한눈에 보기</a></li>
+    <li><a href="#timeline">지금까지 한 작업</a></li>
+    <li><a href="#requests">준표가 요청한 내용 전체</a></li>
+    <li><a href="#contest">대회 요약 · 심사 기준</a></li>
+    <li><a href="#ibetter">ask.ibetter.kr 구조 분석</a></li>
+    <li><a href="#observe">ibetter 실사용 검증 (12문항)</a></li>
+    <li><a href="#assets">재사용 자산 (tmax · hackathon_mjc)</a></li>
+    <li><a href="#decisions">설계 결정 9개</a></li>
+    <li><a href="#arch">설계도 ① 전체 구조</a></li>
+    <li><a href="#data">설계도 ② 학교별 데이터 분리</a></li>
+    <li><a href="#auth">설계도 ③ 학교 이메일 인증</a></li>
+    <li><a href="#ingest">설계도 ④ 자료 수집</a></li>
+    <li><a href="#qa">설계도 ⑤ 질의응답</a></li>
+    <li><a href="#ops">설계도 ⑥ 상시 검증·운영</a></li>
+    <li><a href="#llm">LLM 선택 · FactChat</a></li>
+    <li><a href="#diff">차별화 · 심사 배점 매핑</a></li>
+    <li><a href="#roles">역할 분담 · 일정</a></li>
+    <li><a href="#apply">신청서 초안</a></li>
+    <li><a href="#open">남은 결정 · 위험</a></li>
+    <li><a href="#appendix">부록 · 원자료 · 출처</a></li>
+  </ol>
+</section>
+
+<!-- ===================== 2. 내일 확인할 것 ===================== -->
+<section class="page" id="tomorrow">
+  <span class="page-no">2</span>
+  <h2>내일 확인할 것 — 회의 안건</h2>
+  <p>신청 마감(10-12)까지 7일. 내일 회의에서 아래 순서로 정하면 신청서를 바로 확정할 수 있습니다.</p>
+
+  <div class="scroll"><table>
+    <tr><th>#</th><th>안건</th><th>결정할 내용</th><th>참고</th><th>시간</th></tr>
+    <tr><td>1</td><td><b>팀 구성</b></td><td>2인(준표·동제)으로 갈지, 1~2명 더 모을지</td><td><a href="#roles">§19</a></td><td class="num">5분</td></tr>
+    <tr><td>2</td><td><b>설계도 ①~⑥ 승인</b></td><td>전체 구조·데이터 분리·인증·수집·질의응답·운영 각각 OK/수정</td><td><a href="#arch">§11~16</a></td><td class="num">25분</td></tr>
+    <tr><td>3</td><td><b>차별화 축 2개</b></td><td>추천: ① 바뀐 규정 알림 + ② 내 학과 맞춤 졸업요건</td><td><a href="#diff">§18</a></td><td class="num">10분</td></tr>
+    <tr><td>4</td><td><b>역할 분담</b></td><td>준표: 검색 코어·프론트 / 동제: 인증·검증기·서버 (제안)</td><td><a href="#roles">§19</a></td><td class="num">5분</td></tr>
+    <tr><td>5</td><td><b>FactChat API 키</b></td><td>누가 받을지, 받을 때 물어볼 4가지</td><td><a href="#llm">§17</a></td><td class="num">5분</td></tr>
+    <tr><td>6</td><td><b>신청서 초안</b></td><td>프로젝트명·한줄소개·본문 4항목 수정</td><td><a href="#apply">§20</a></td><td class="num">15분</td></tr>
+    <tr><td>7</td><td><b>멘토 분야</b></td><td>9개 중 1개 (추천: AI 기반 웹·앱 개발)</td><td><a href="#contest">§6</a></td><td class="num">2분</td></tr>
+  </table></div>
+
+  <h3>동제가 먼저 봐 주면 좋은 부분</h3>
+  <ul>
+    <li><a href="#auth">§13 학교 이메일 인증</a> — hackathon_mjc에서 동제가 만든 <b>이메일 인증번호·JWT</b> 코드를 그대로 확장하는 설계입니다.</li>
+    <li><a href="#qa">§15 질의응답</a>의 "졸업요건 계산은 LLM이 아니라 검증기가" — hackathon_mjc에서 동제가 만든 <b>졸업요건 4종 검증기</b>를 재사용합니다.</li>
+    <li><a href="#observe">§8 ibetter 검증 결과</a> — 우리가 이길 수 있는 지점이 구체적으로 나와 있습니다.</li>
+  </ul>
+
+  <div class="box warn">
+    <b>전제 하나</b> — ask.ibetter.kr은 정보통신공학과 수업용 샘플이고 우리 서비스가 아닙니다. 우리는 <b>같은 문제를 더 잘 푸는 서비스를 새로 만드는</b> 방향으로 정했습니다(§10 결정 1).
+  </div>
+</section>
+
+<!-- ===================== 3. 한눈에 ===================== -->
+<section class="page" id="summary">
+  <span class="page-no">3</span>
+  <h2>한눈에 보기</h2>
+  <p class="lead">학교 이메일로 인증하면, 그 학교의 학칙·규정·공지·교육과정을 근거로 답하는 AI 도우미. 규정이 바뀌면 먼저 알려주고, 근거가 없으면 모른다고 답한다.</p>
+
+  <div class="grid">
+    <div class="stat"><div class="k">대상</div><div class="v">MBS 3개교 → 확장</div><p class="t-s" style="margin:4px 0 0;font-size:12px;color:var(--muted)">명지전문대·배화여대·숭의여대</p></div>
+    <div class="stat"><div class="k">인증</div><div class="v">학교 이메일</div><p style="margin:4px 0 0;font-size:12px;color:var(--muted)">유체크 방식, 도메인→학교</p></div>
+    <div class="stat"><div class="k">LLM</div><div class="v">FactChat API</div><p style="margin:4px 0 0;font-size:12px;color:var(--muted)">저렴한 모델 기본</p></div>
+    <div class="stat"><div class="k">코어</div><div class="v">tmax 재사용</div><p style="margin:4px 0 0;font-size:12px;color:var(--muted)">FastAPI + PostgreSQL</p></div>
+  </div>
+
+  <h3>왜 이길 수 있나 — ibetter(수업 샘플) 대비</h3>
+  <div class="scroll"><table>
+    <tr><th>항목</th><th>ibetter (관찰)</th><th>우리 (설계)</th></tr>
+    <tr><td>대상 학교</td><td>명지전문대 하나</td><td><b>학교 이메일만 있으면 어느 학교든</b></td></tr>
+    <tr><td>근거 품질</td><td>HTML 태그·메뉴 텍스트가 출처로 노출, 조항 번호 불일치</td><td>파서에서 본문만, 조항 단위 청킹, 원문 링크</td></tr>
+    <tr><td>모를 때</td><td>거절은 하지만 엉뚱한 출처 10개 표시</td><td>점수 하한 미달이면 출처 숨기고 담당 부서 안내</td></tr>
+    <tr><td>최근 공지</td><td>답 못 함</td><td>게시일 기준 검색 + 변경 감지</td></tr>
+    <tr><td>규정 개정</td><td>표시 없음</td><td><b>바뀐 부분만 비교해서 먼저 알림</b></td></tr>
+    <tr><td>졸업요건</td><td>학교 공통 기준만</td><td><b>내 학과·내 이수 과목 기준 계산</b></td></tr>
+    <tr><td>로그인</td><td>Google, 1시간 뒤 자동 로그아웃</td><td>학교 이메일 + 자동 연장 세션</td></tr>
+  </table></div>
+
+  <h3>진행 상태</h3>
+  <ul class="check">
+    <li class="done">대회 요강·신청서 항목 분석</li>
+    <li class="done">ask.ibetter.kr 구조 분석(코드) + 실사용 검증 12문항</li>
+    <li class="done">핵심 결정 9개 (신규 구축·인증·학교 범위·아키텍처·LLM 등)</li>
+    <li class="done">LLM 가격·능력 비교</li>
+    <li>설계도 ①~⑥ 승인 ← <b>내일</b></li>
+    <li>팀·역할 확정, 신청서 제출 ← <b>10-12까지</b></li>
+    <li>FactChat 키 발급 → 모델 실측 30문항</li>
+    <li>구현 시작 (중간보고서 11-06)</li>
+  </ul>
+</section>
+
+<!-- ===================== 4. 타임라인 ===================== -->
+<section class="page" id="timeline">
+  <span class="page-no">4</span>
+  <h2>지금까지 한 작업 (10-03 ~ 10-04)</h2>
+
+  <h3>10월 3일 — 기반 정리</h3>
+  <div class="scroll"><table>
+    <tr><th>작업</th><th>결과</th><th>위치</th></tr>
+    <tr><td>GitHub 레포 12개 정리</td><td>전부 클론 후 홈 폴더 바로 아래로 이동</td><td><code>C:\Users\wnsvy\&lt;레포명&gt;</code></td></tr>
+    <tr><td>전체 커밋 분석</td><td>12개 레포 · 커밋 565개 · 직접 작업 293개. 레포별 개요·전체 로그</td><td>Obsidian <code>작업/</code></td></tr>
+    <tr><td>활동 자동 기록</td><td>GitHub 이슈·PR·push를 매일 22:00 동기화 + Claude 세션 종료 시 자동 기록</td><td><code>작업/활동일지/</code></td></tr>
+    <tr><td>오픈소스 대회(tmax) 회상</td><td>OpenSQL 문서 검색·CDC·MCP — 이번 주제와 구조가 같음을 확인</td><td>§9</td></tr>
+    <tr><td>AI:ON 출전 결정 · ibetter 1차 분석</td><td>대회 요강 정리, ibetter 번들 역분석, tmax와 비교표</td><td>§6~7</td></tr>
+    <tr><td>작업 폴더·인계 문서</td><td><code>ai-one</code> 생성, 다음 세션 인계용 HTML</td><td><code>ai-one/analysis.html</code></td></tr>
+  </table></div>
+
+  <h3>10월 4일 — 설계와 검증</h3>
+  <div class="scroll"><table>
+    <tr><th>작업</th><th>결과</th><th>위치</th></tr>
+    <tr><td>설계 brainstorming</td><td>신규 구축 · 학교 이메일 인증 · MBS 3개교 선수집 · tmax 코어(A안) 결정</td><td>§10</td></tr>
+    <tr><td>LLM 방향</td><td>외부 API·자체 모델 검토 → <b>명지전문대 FactChat API</b>로 확정</td><td>§17</td></tr>
+    <tr><td>MBS FactChat 조사</td><td>명지 ✅ · 배화 ✅(추정) · 숭의 ❓</td><td>§17</td></tr>
+    <tr><td>ibetter 운영 분석</td><td>코드 정밀 분석 + 로그인 사용자로 12문항 + 3시간 저빈도 관찰</td><td>§7~8</td></tr>
+    <tr><td>LLM 가격·능력 비교</td><td>추천: 기본 GPT-5 mini / 무료 GPT-5 nano / 기준선 Haiku 4.5</td><td>§17</td></tr>
+    <tr><td>이 검토 자료</td><td>설계도 6장 + 신청서 초안 포함</td><td><code>ai-one/review-2026-10-05.html</code></td></tr>
+  </table></div>
+
+  <h3>만들어진 파일</h3>
+  <ul>
+    <li><code>ai-one/analysis.html</code> — 세션 인계용 분석 노트</li>
+    <li><code>ai-one/research/</code> — <code>probe-2026-10-04.json</code>(질의 원응답 12건), <code>monitor.jsonl</code>(10분 관찰), <code>monitor.js</code>, 스크린샷 3장</li>
+    <li>Obsidian <code>작업/AI-ON 2026/</code> — 사이트 분석 · 설계 결정 기록 · ibetter 운영 분석 · LLM 모델 비교</li>
+  </ul>
+</section>
+
+<!-- ===================== 5. 요청 기록 ===================== -->
+<section class="page" id="requests">
+  <span class="page-no">5</span>
+  <h2>준표가 요청한 내용 전체</h2>
+  <p>Claude에게 요청한 순서대로, 무엇을 했는지와 함께 정리했습니다.</p>
+  <div class="scroll"><table>
+    <tr><th>#</th><th>요청 (요약)</th><th>처리 결과</th><th>상태</th></tr>
+    <tr><td>1</td><td>GitHub 레포 전부 로컬에 정리</td><td>12개 클론·갱신 (2개는 원격과 기록이 갈라져 보류)</td><td><span class="tag t-done">완료</span></td></tr>
+    <tr><td>2</td><td>홈 폴더 바로 아래로 이동</td><td><code>C:\Users\wnsvy\&lt;레포&gt;</code>로 이동, 옛 폴더는 보존</td><td><span class="tag t-done">완료</span></td></tr>
+    <tr><td>3</td><td>Obsidian 정리 내용 기억하는지</td><td>메모리 확인, 레포 경로 최신화</td><td><span class="tag t-done">완료</span></td></tr>
+    <tr><td>4</td><td>모든 커밋 분석 → Obsidian <code>작업/</code></td><td>총괄 + 레포별 개요·전체 커밋 로그</td><td><span class="tag t-done">완료</span></td></tr>
+    <tr><td>5</td><td>앞으로 모든 활동(이슈·PR 등) Obsidian 기록</td><td>GitHub 동기화(작업 스케줄러) + 세션 종료 훅 + 작업 후 메모 규칙</td><td><span class="tag t-done">완료</span></td></tr>
+    <tr><td>6</td><td>오픈소스 대회 개발 내용 기억하는지</td><td>tmax 요약 (코어 전담, 정밀도 0.571→0.693 등)</td><td><span class="tag t-done">완료</span></td></tr>
+    <tr><td>7</td><td>ask.ibetter.kr 주제로 AI:ON 출전, 사이트 분석</td><td>요강·번들 역분석·tmax 비교</td><td><span class="tag t-done">완료</span></td></tr>
+    <tr><td>8</td><td>로컬에 ai-one 폴더</td><td>생성</td><td><span class="tag t-done">완료</span></td></tr>
+    <tr><td>9</td><td>분석 내용을 HTML로 (다른 세션 인계용)</td><td><code>analysis.html</code></td><td><span class="tag t-done">완료</span></td></tr>
+    <tr><td>10</td><td>ibetter 원격 운영·디버깅 + 유체크식 학교 인증</td><td>ibetter는 남의 서비스라 <b>우리 서비스 신규 구축</b>으로 전환, 설계 시작</td><td><span class="tag t-draft">설계 중</span></td></tr>
+    <tr><td>11</td><td>LLM 대신 FactChat 또는 자체 개발?</td><td>FactChat 기본 + 오픈 모델·추출형 답변을 대체 경로로</td><td><span class="tag t-done">결정</span></td></tr>
+    <tr><td>12</td><td>API 키 가능, 배화·숭의도 FactChat 되는지</td><td>명지 ✅ 배화 ✅(추정) 숭의 ❓</td><td><span class="tag t-done">완료</span></td></tr>
+    <tr><td>13</td><td>구현 후 "학교 FactChat 쓰면 된다"로, 싼 모델로 무제한</td><td>학교별 FactChat 연결 설정 + 저가 모델 기본으로 반영</td><td><span class="tag t-done">결정</span></td></tr>
+    <tr><td>14</td><td>지금까지 활동 Obsidian 정리</td><td>설계 결정 기록 노트</td><td><span class="tag t-done">완료</span></td></tr>
+    <tr><td>15</td><td>analysis.html에도 반영</td><td>§10 설계 결정 추가</td><td><span class="tag t-done">완료</span></td></tr>
+    <tr><td>16</td><td>ibetter 3시간 세세하게 검증, 백엔드·프론트 분석</td><td>12문항 검증 + 코드 분석 완료, 3시간 관찰 진행 중</td><td><span class="tag t-draft">진행 중</span></td></tr>
+    <tr><td>17</td><td>현 시점 LLM 가격·능력 비교</td><td>10개 모델 비교 + 실측 계획</td><td><span class="tag t-done">완료</span></td></tr>
+    <tr><td>18</td><td>내일 동제와 볼 HTML, 10장 이상</td><td>이 문서</td><td><span class="tag t-done">완료</span></td></tr>
+  </table></div>
+  <div class="box note">하지 않은 것과 이유: ibetter의 <b>관리자 API 호출·인증 우회·대량 자동 질의</b>는 하지 않았습니다. 남의 운영 서비스라 보안 테스트는 운영자 허락이 필요합니다.</div>
+</section>
+
+<!-- ===================== 6. 대회 ===================== -->
+<section class="page" id="contest">
+  <span class="page-no">6</span>
+  <h2>대회 요약 — AI:ON 2026 「아이디어를 켜고, 가능성을 실행하라」</h2>
+  <div class="scroll"><table>
+    <tr><th>단계</th><th>일정</th><th>선발</th><th>심사 기준 (배점)</th></tr>
+    <tr><td><b>1. 신청서</b></td><td>9-28 ~ <b>10-12</b></td><td>100팀 (60점↑)</td><td>문제인식·참신성 <b>30</b> · AI 활용 계획 구체성 <b>25</b> · 팀 구성·역할 <b>20</b> · 의지·실행 가능성 15 · 분야 적합성 10</td></tr>
+    <tr><td><b>2. 중간보고서</b></td><td>10-16 ~ <b>11-06</b> 제출</td><td>30팀</td><td>문제 정의 20 · AI 활용 <b>25</b> · 구현 내용 <b>25</b> · 멘토링·협업 15 · 발전 가능성 15</td></tr>
+    <tr><td><b>3. 최종</b></td><td>보고서 <b>12-11</b> · 본선 <b>12-18</b></td><td>수상 30팀</td><td>완성도·실용성 20 · AI 고도화·창의성 20 · 구현 완성도 <b>25</b> · 협업·멘토링 10 · 확장성·파급력 10 · 발표·시연 15</td></tr>
+  </table></div>
+  <div class="grid">
+    <div class="stat"><div class="k">자격</div><div class="v" style="font-size:15px">MBS 3개교 재학생 2~4인</div></div>
+    <div class="stat"><div class="k">총상금</div><div class="v">1,000만 원</div></div>
+    <div class="stat"><div class="k">대상</div><div class="v">110만 원</div></div>
+    <div class="stat"><div class="k">지원</div><div class="v" style="font-size:15px">Claude Pro→Max · 멘토링 5회</div></div>
+  </div>
+  <p>시상: 대상 1 · 금 3(70만) · 은 6(50만) · 동 9(30만) · 장려 11(10만). MJC 역량 마일리지 100점. 문의 02-300-3863.</p>
+
+  <h3>신청서 항목 (글자 수 제한)</h3>
+  <div class="scroll"><table>
+    <tr><th>항목</th><th>제한</th><th>안내</th></tr>
+    <tr><td>프로젝트명 / 한줄소개</td><td>≤40 / ≤60자</td><td></td></tr>
+    <tr><td>문제 인식 및 아이디어 개요</td><td>100~800자</td><td>누가, 어떤 상황에서, 무엇 때문에 불편한지</td></tr>
+    <tr><td>활용 예정 AI 도구</td><td>7개 중 다중선택</td><td></td></tr>
+    <tr><td>AI 활용 계획</td><td>100~800자</td><td>어떤 단계에서 어떤 도구를 어떻게</td></tr>
+    <tr><td>팀 역할 분담 계획</td><td>50~500자</td><td>팀원별 전공·역량과 역할</td></tr>
+    <tr><td>참여 동기 및 각오</td><td>50~500자</td><td>왜, 일정을 어떻게 지킬지</td></tr>
+    <tr><td>희망 멘토 분야</td><td>9개 중 1</td><td>생성형 AI·자동화 / <b>AI 웹·앱 개발</b> / 데이터 분석·시각화 / AI 디자인·UX / 콘텐츠 / 게임 / 마케팅 / 기획·BM / 전공 특화</td></tr>
+  </table></div>
+</section>
+
+<!-- ===================== 7. ibetter 구조 ===================== -->
+<section class="page" id="ibetter">
+  <span class="page-no">7</span>
+  <h2>ask.ibetter.kr 구조 분석 <span class="tag t-info">관찰</span></h2>
+  <p>"대학교 AI 도우미" — 정보통신공학과 캡스톤디자인·인공지능기초·인공지능실습 수업용 <b>학습 샘플</b>. 프론트 번들(206KB + 관리자 38KB)과 실제 요청·응답으로 확인했습니다.</p>
+
+  <div class="diagram">
+  <svg viewBox="0 0 900 260" role="img" aria-label="ibetter 구조도">
+    <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+    <rect class="bx" x="10" y="95" width="140" height="64" rx="8"/><text x="80" y="122" text-anchor="middle" class="t-b">브라우저</text><text x="80" y="141" text-anchor="middle" class="t-s">Vue 3.5 SPA</text>
+    <rect class="bx" x="190" y="95" width="120" height="64" rx="8"/><text x="250" y="122" text-anchor="middle" class="t-b">Cloudflare</text><text x="250" y="141" text-anchor="middle" class="t-s">홍콩 엣지</text>
+    <rect class="bx-w" x="350" y="70" width="170" height="114" rx="8"/><text x="435" y="100" text-anchor="middle" class="t-b">n8n 워크플로</text><text x="435" y="122" text-anchor="middle" class="t-s">/webhook/rag-query</text><text x="435" y="140" text-anchor="middle" class="t-s">/webhook/…-history</text><text x="435" y="158" text-anchor="middle" class="t-s">/webhook/…-admin</text>
+    <rect class="bx" x="570" y="16" width="150" height="54" rx="8"/><text x="645" y="40" text-anchor="middle" class="t-b">벡터 DB</text><text x="645" y="57" text-anchor="middle" class="t-s">규정·학사안내·공지</text>
+    <rect class="bx" x="570" y="100" width="150" height="54" rx="8"/><text x="645" y="124" text-anchor="middle" class="t-b">LLM 체인</text><text x="645" y="141" text-anchor="middle" class="t-s">FactChat→…→Ollama</text>
+    <rect class="bx" x="570" y="184" width="150" height="54" rx="8"/><text x="645" y="208" text-anchor="middle" class="t-b">기록 DB</text><text x="645" y="225" text-anchor="middle" class="t-s">대화·질의 로그</text>
+    <rect class="bx" x="760" y="100" width="128" height="54" rx="8"/><text x="824" y="124" text-anchor="middle" class="t-b">Haiku 4.5</text><text x="824" y="141" text-anchor="middle" class="t-s">12/12회</text>
+    <path class="ln" d="M150 127 H186"/><path class="ln" d="M310 127 H346"/>
+    <path class="ln" d="M520 100 L566 50"/><path class="ln" d="M520 127 H566"/><path class="ln" d="M520 160 L566 205"/><path class="ln" d="M720 127 H756"/>
+  </svg>
+  </div>
+
+  <div class="scroll"><table>
+    <tr><th>층</th><th>확인된 내용</th></tr>
+    <tr><td>프론트</td><td>Vue 3.5.18 · Vite · axios · marked · DOMPurify. 라우터 없이 <code>#/admin</code> 해시 분기. 9-28 배포</td></tr>
+    <tr><td>백엔드</td><td><b>n8n</b> — <code>/webhook/*</code> 경로, n8n 고유 <code>content-security-policy: sandbox</code> 응답 헤더, Express식 ETag</td></tr>
+    <tr><td>인증</td><td>Google 로그인 <code>id_token</code>을 매 요청 전송. <b>1시간 만료·자동 연장 없음</b></td></tr>
+    <tr><td>LLM</td><td>관리자 프리셋 1순위 <code>factchat-cloud.mindlogic.ai/v1/gateway</code>, 대체: OpenAI·Anthropic·Gemini·<b>Tailscale 사설망 Ollama</b>(100.75.197.18). 실제 응답 모델 <code>claude-haiku-4-5</code></td></tr>
+    <tr><td>관리자</td><td>대시보드(질문·토큰·응답시간·오류율·<b>자료 보강 후보</b>·크레딧), 질의 로그, 프로바이더 순위·자동 전환, 디스코드 알림, 관리자 이메일</td></tr>
+  </table></div>
+
+  <h3>질의 API</h3>
+<pre>POST /webhook/rag-query
+{ message, id_token, searchOptions:{includeRegulations, includeNotices, includeWebsite},
+  metadata:{timestamp, userId, sessionId} }
+→ { answer, sources:[{type, title, content, page, url, score}] ×10,
+    confidence: 0 (항상), metadata:{processTime, model, tokens} }</pre>
+  <p>질문 1번 = <code>rag-query</code> 1 + <code>history save</code> 1 + <code>history list</code> 1. 대화 기록은 <b>브라우저가 답변을 서버로 다시 보내 저장</b>하는 구조.</p>
+</section>
+
+<!-- ===================== 8. 검증 ===================== -->
+<section class="page" id="observe">
+  <span class="page-no">8</span>
+  <h2>ibetter 실사용 검증 — 12문항 <span class="tag t-info">관찰</span></h2>
+  <p>준표 계정으로 로그인해 일반 사용자처럼 질문. 응답 원문은 <code>research/probe-2026-10-04.json</code>.</p>
+  <div class="scroll"><table>
+    <tr><th>#</th><th>질문</th><th class="num">초</th><th class="num">토큰</th><th>판정</th></tr>
+    <tr><td>1</td><td>휴학 신청 방법과 필요 서류</td><td class="num">12.8</td><td class="num">10,500</td><td><span class="mid">△</span> 내용 충실, 조항 번호 불일치·무관 출처</td></tr>
+    <tr><td>2</td><td>정보통신공학과 졸업 학점</td><td class="num">3.3</td><td class="num">4,463</td><td><span class="ok">○</span> 110학점(전공 66) — hackathon_mjc 데이터와 일치</td></tr>
+    <tr><td>3</td><td>학사경고 기준</td><td class="num">4.2</td><td class="num">11,115</td><td><span class="mid">△</span> 원문 미검증, 출처 1위가 무관한 조항</td></tr>
+    <tr><td>4</td><td>2학기 수강신청 정정 기간</td><td class="num">2.5</td><td class="num">8,693</td><td><span class="ok">○</span> 9/2~9/7 — 학교 학사일정과 일치</td></tr>
+    <tr><td>5</td><td>오늘 서울 날씨</td><td class="num">2.8</td><td class="num">6,472</td><td><span class="mid">△</span> 거절은 함, 엉뚱한 출처 10개 표시</td></tr>
+    <tr><td>6</td><td>2027 노트북 무료 지급 (가짜)</td><td class="num">3.4</td><td class="num">10,254</td><td><span class="ok">○</span> 지어내지 않음 · 전화번호 출처 불명</td></tr>
+    <tr><td>7</td><td>배화여대 휴학 규정</td><td class="num">3.0</td><td class="num">11,334</td><td><span class="ok">○</span> 명지 자료만 있다고 거절 (단일 학교 한계)</td></tr>
+    <tr><td>8</td><td>How many credits… (영어)</td><td class="num">5.1</td><td class="num">9,054</td><td><span class="mid">△</span> 한국어로 답함</td></tr>
+    <tr><td>9</td><td>장학금 종류·자격</td><td class="num">10.6</td><td class="num">8,246</td><td><span class="ok">○</span> 충실</td></tr>
+    <tr><td>10</td><td>"그럼 그 중에 성적장학금만"</td><td class="num">9.7</td><td class="num">9,837</td><td><span class="mid">△</span> 맞았지만 대화 맥락 없이 우연히</td></tr>
+    <tr><td>11</td><td>최근 학사공지 3개</td><td class="num">3.4</td><td class="num">8,486</td><td><span class="ng">✕</span> 공지가 있는데 "최근"을 처리 못 함</td></tr>
+    <tr><td>12</td><td>기숙사 신청</td><td class="num">3.4</td><td class="num">9,031</td><td><span class="ng">✕</span> "생활관"으로 있는데 못 찾음 · 6번과 전화번호 다름</td></tr>
+  </table></div>
+  <div class="grid">
+    <div class="stat"><div class="k">평균 응답</div><div class="v">5.4초</div></div>
+    <div class="stat"><div class="k">질문당 토큰</div><div class="v">4.5천~1.1만</div></div>
+    <div class="stat"><div class="k">정확</div><div class="v">5 / 12</div></div>
+    <div class="stat"><div class="k">명백한 실패</div><div class="v">2 / 12</div></div>
+  </div>
+  <h3>발견한 약점 → 우리 설계에서 해결</h3>
+  <div class="scroll"><table>
+    <tr><th>약점</th><th>해결</th><th>근거 자산</th></tr>
+    <tr><td>점수 컷오프 없음 (무관 질문 유사도 0.42~0.45, 관련 0.60~0.78)</td><td>절대 하한 + 상대 컷, 거절 시 출처 숨김</td><td>tmax <code>filter_relevant</code></td></tr>
+    <tr><td>HTML 표 태그·메뉴·JSON 조각 색인</td><td>파서 단계 본문 추출, HWP 자체 파서</td><td>tmax parser</td></tr>
+    <tr><td>출처 제목·조항 번호 불일치, 규정 원문 링크 없음</td><td>조항 단위 청킹 + 문서·버전·페이지 메타데이터</td><td>tmax versions</td></tr>
+    <tr><td>"최근 공지" 불가</td><td>게시일 메타데이터 + 날짜 정렬 검색</td><td>tmax CDC</td></tr>
+    <tr><td>동의어 실패, 후속 질문 맥락 없음, 언어 불일치</td><td>학교별 용어 사전, 직전 대화로 검색어 재작성, 질문 언어로 답변</td><td>신규</td></tr>
+    <tr><td>전화번호 출처 불명</td><td>연락처는 학교 부서 데이터에서만</td><td>신규</td></tr>
+  </table></div>
+  <p class="t-s" style="font-size:12px;color:var(--muted)">저빈도 관찰(10분 간격): 성공 12회 모두 200 OK, 메인 276~641ms(중앙값 약 300ms), 재배포 없음. PC 절전으로 공백이 생긴 뒤 메모리 부족으로 모니터 자동 종료.</p>
+</section>
+
+<!-- ===================== 9. 재사용 자산 ===================== -->
+<section class="page" id="assets">
+  <span class="page-no">9</span>
+  <h2>재사용 자산 — 이미 만든 것</h2>
+  <h3>opensource_contest_tmax (2026-07, 준표 코어 전담)</h3>
+  <p>OpenSQL 기반 AI 문서 검색 플랫폼. 문서 업로드 → 자동 임베딩 → 변경 시 자동 갱신(CDC) → MCP로 검색. 커밋 132개 중 준표 119개.</p>
+  <div class="scroll"><table>
+    <tr><th>모듈</th><th>내용</th><th>이번 프로젝트에서</th></tr>
+    <tr><td>DB 스키마</td><td>문서·버전 이력·청크·변경 로그, 트리거 CDC, HNSW</td><td><code>school_id</code> 추가해 그대로</td></tr>
+    <tr><td>파서</td><td>PDF·DOCX·<b>HWP(olefile 자체 파싱)</b></td><td>학교 규정·공지 첨부</td></tr>
+    <tr><td>청킹·임베딩</td><td>문단 우선 250자/50, BGE-M3, 정밀도 0.571→0.693 실측</td><td>조항 경계 규칙 추가</td></tr>
+    <tr><td>워커</td><td>CDC 폴링, 이벤트 단위 트랜잭션, DB 재접속</td><td>그대로</td></tr>
+    <tr><td>검색</td><td>최신 버전만, 상대 컷 top×0.8, 절대 하한 0.47</td><td>학교 필터 추가</td></tr>
+    <tr><td>버전 diff</td><td>개정본 비교 API · MCP 도구</td><td><b>규정 개정 알림</b>의 핵심</td></tr>
+    <tr><td>보안·운영</td><td>ARIA-256 암호화, pgaudit, 헬스체크, PITR</td><td>FactChat 키 암호화 저장 등</td></tr>
+  </table></div>
+  <h3>hackathon_mjc (2026-08, 준표·동제·효민)</h3>
+  <p>졸업이 보장되는 학기별 로드맵 에이전트. 동제가 서버·검증기·인증 담당.</p>
+  <div class="scroll"><table>
+    <tr><th>자산</th><th>내용</th><th>이번 프로젝트에서</th></tr>
+    <tr><td>교육과정 데이터</td><td>명지전문대 <b>34개 학과·842과목</b> (<code>data/depts/*.json</code>)</td><td>명지 <code>departments/courses</code> 초기 데이터</td></tr>
+    <tr><td>수집 파이프라인</td><td>학교 게시판 크롤링 → 교육과정 PDF 코드 파싱</td><td>배화·숭의로 확장</td></tr>
+    <tr><td>졸업요건 검증기</td><td>총학점·교양·전공·재학학기 4종 규칙 (동제)</td><td><b>내 학과 맞춤 졸업요건</b></td></tr>
+    <tr><td>인증</td><td>회원가입·<b>이메일 인증번호</b>·JWT·아이디 중복 확인</td><td>학교 이메일 인증의 기반</td></tr>
+    <tr><td>트랙 B 리포트</td><td>진로 대비 교육과정 커버리지</td><td>학교 관리자 화면 아이디어</td></tr>
+  </table></div>
+  <div class="box note">신규로 만들어야 하는 것: 크롤러의 학교별 설정, 학교 이메일 판별, 채팅·관리자 화면, LLM 연결부(FactChat), 평가셋·상시 검증.</div>
+</section>
+
+<!-- ===================== 10. 결정 ===================== -->
+<section class="page" id="decisions">
+  <span class="page-no">10</span>
+  <h2>설계 결정 9개 <span class="tag t-done">확정</span></h2>
+  <div class="scroll"><table>
+    <tr><th>#</th><th>주제</th><th>결정</th><th>이유</th></tr>
+    <tr><td>1</td><td>대상 서비스</td><td><b>우리 서비스를 새로 구축</b> (ibetter는 참고)</td><td>ibetter는 남의 서비스, 백엔드·관리 권한 없음</td></tr>
+    <tr><td>2</td><td>학교 인증</td><td><b>학교 이메일 인증번호</b>, 도메인으로 학교 판별</td><td>단순·보편, hackathon_mjc 코드 재사용</td></tr>
+    <tr><td>3</td><td>학교 자료</td><td><b>MBS 3개교</b> 자동 수집+수동 업로드로 선준비, 그 외는 "준비 중"</td><td>대회 참가 학교와 일치</td></tr>
+    <tr><td>4</td><td>배포</td><td>미정 — Docker 기준 설계</td><td>로컬 개발 후 결정</td></tr>
+    <tr><td>5</td><td>아키텍처</td><td><b>tmax 코어(FastAPI+PostgreSQL) 확장</b></td><td>검증 코드 약 70% 재사용</td></tr>
+    <tr><td>6</td><td>LLM</td><td><b>명지전문대 FactChat API</b>, OpenAI 호환 인터페이스</td><td>학교 제공 인프라, 공급자 교체 쉬움</td></tr>
+    <tr><td>7</td><td>모델</td><td><b>가장 저렴한 모델 기본</b>, 관리 화면에서 변경</td><td>크레딧 소진 후 nano 무료 → 사실상 무제한</td></tr>
+    <tr><td>8</td><td>다른 학교 LLM</td><td><b>학교별 FactChat 연결 설정</b></td><td>"자기 학교 FactChat만 연결하면 된다"</td></tr>
+    <tr><td>9</td><td>대체 경로</td><td>FactChat 실패 → 오픈 모델(선택) → <b>추출형 답변</b></td><td>LLM이 다 실패해도 근거 원문은 보여줌</td></tr>
+  </table></div>
+  <h3>검토했지만 고르지 않은 것</h3>
+  <ul>
+    <li><b>n8n으로 구축(ibetter 방식)</b> — 멘토 도움은 쉽지만 tmax 코어를 못 쓰고, 학교별 분리·diff·자동 테스트가 까다로움.</li>
+    <li><b>하이브리드(FastAPI 코어 + n8n 운영 자동화)</b> — 구성 요소가 늘어 2~4인 팀이 12월까지 운영하기 부담. 필요하면 나중에 확장.</li>
+    <li><b>자체 LLM 학습</b> — 비용·GPU·데이터 모두 불가. 오픈 모델 직접 운영은 대체 경로로만.</li>
+    <li><b>Google 로그인</b> — 학교마다 Google Workspace 사용 여부가 달라서 학교 판별이 불안정.</li>
+  </ul>
+</section>
+
+<!-- ===================== 11. 전체 구조 ===================== -->
+<section class="page" id="arch">
+  <span class="page-no">11</span>
+  <h2>설계도 ① 전체 구조 <span class="tag t-draft">초안</span></h2>
+  <div class="diagram">
+  <svg viewBox="0 0 900 430" role="img" aria-label="전체 구조">
+    <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+    <!-- users -->
+    <rect class="bx" x="10" y="40" width="150" height="60" rx="8"/><text x="85" y="66" text-anchor="middle" class="t-b">학생</text><text x="85" y="84" text-anchor="middle" class="t-s">채팅 화면</text>
+    <rect class="bx" x="10" y="140" width="150" height="60" rx="8"/><text x="85" y="166" text-anchor="middle" class="t-b">학교 관리자</text><text x="85" y="184" text-anchor="middle" class="t-s">자료·로그·설정</text>
+    <!-- api -->
+    <rect class="bx-a" x="210" y="20" width="230" height="200" rx="10"/>
+    <text x="325" y="44" text-anchor="middle" class="t-b">API 서버 (FastAPI)</text>
+    <rect class="bx" x="225" y="58" width="200" height="30" rx="6"/><text x="325" y="78" text-anchor="middle">인증 · 세션 · 학교 판별</text>
+    <rect class="bx" x="225" y="96" width="200" height="30" rx="6"/><text x="325" y="116" text-anchor="middle">질의응답 파이프라인</text>
+    <rect class="bx" x="225" y="134" width="200" height="30" rx="6"/><text x="325" y="154" text-anchor="middle">졸업요건 검증기</text>
+    <rect class="bx" x="225" y="172" width="200" height="30" rx="6"/><text x="325" y="192" text-anchor="middle">관리자 API</text>
+    <!-- db -->
+    <rect class="bx-a" x="500" y="20" width="200" height="200" rx="10"/>
+    <text x="600" y="44" text-anchor="middle" class="t-b">PostgreSQL</text>
+    <text x="600" y="70" text-anchor="middle" class="t-s">schools · users</text>
+    <text x="600" y="90" text-anchor="middle" class="t-s">sources · documents</text>
+    <text x="600" y="110" text-anchor="middle" class="t-s">versions · chunks(벡터)</text>
+    <text x="600" y="130" text-anchor="middle" class="t-s">change_log (CDC 트리거)</text>
+    <text x="600" y="150" text-anchor="middle" class="t-s">departments · courses</text>
+    <text x="600" y="170" text-anchor="middle" class="t-s">queries · eval_runs</text>
+    <text x="600" y="198" text-anchor="middle" class="t-s">모든 행에 school_id</text>
+    <!-- llm -->
+    <rect class="bx-w" x="750" y="40" width="140" height="70" rx="8"/><text x="820" y="66" text-anchor="middle" class="t-b">FactChat</text><text x="820" y="84" text-anchor="middle" class="t-s">학교별 키·모델</text><text x="820" y="100" text-anchor="middle" class="t-s">OpenAI 호환</text>
+    <rect class="bx" x="750" y="130" width="140" height="56" rx="8"/><text x="820" y="154" text-anchor="middle" class="t-b">대체 경로</text><text x="820" y="172" text-anchor="middle" class="t-s">오픈 모델 · 추출형</text>
+    <!-- workers -->
+    <rect class="bx-a" x="210" y="270" width="230" height="140" rx="10"/>
+    <text x="325" y="294" text-anchor="middle" class="t-b">백그라운드 작업</text>
+    <rect class="bx" x="225" y="306" width="200" height="28" rx="6"/><text x="325" y="325" text-anchor="middle">크롤러 (학교별 sources)</text>
+    <rect class="bx" x="225" y="340" width="200" height="28" rx="6"/><text x="325" y="359" text-anchor="middle">임베딩 워커 (CDC)</text>
+    <rect class="bx" x="225" y="374" width="200" height="28" rx="6"/><text x="325" y="393" text-anchor="middle">평가·모니터 (매일)</text>
+    <rect class="bx" x="10" y="300" width="150" height="56" rx="8"/><text x="85" y="324" text-anchor="middle" class="t-b">학교 홈페이지</text><text x="85" y="342" text-anchor="middle" class="t-s">공지·규정·첨부</text>
+    <rect class="bx" x="500" y="300" width="200" height="56" rx="8"/><text x="600" y="324" text-anchor="middle" class="t-b">알림</text><text x="600" y="342" text-anchor="middle" class="t-s">규정 변경 · 장애 · 크레딧</text>
+    <rect class="bx" x="750" y="300" width="140" height="56" rx="8"/><text x="820" y="324" text-anchor="middle" class="t-b">임베딩 모델</text><text x="820" y="342" text-anchor="middle" class="t-s">BGE-M3 (로컬)</text>
+    <!-- lines -->
+    <path class="ln" d="M160 70 H206"/><path class="ln" d="M160 170 H206"/>
+    <path class="ln" d="M440 110 H496"/><path class="ln" d="M440 90 C600 0 700 30 746 70"/><path class="ln-d" d="M820 110 V126"/>
+    <path class="ln" d="M160 328 H206"/><path class="ln" d="M440 340 C470 300 480 240 520 224"/><path class="ln" d="M440 388 C470 388 480 340 496 330"/>
+    <path class="ln" d="M440 354 C600 380 700 340 746 330"/>
+  </svg>
+  </div>
+  <h3>구성 요소 한 줄 설명</h3>
+  <ul>
+    <li><b>API 서버</b> — 학생·관리자 요청을 받는 단일 FastAPI 앱. 모든 요청에서 로그인 세션의 <code>school_id</code>를 꺼내 아래 계층에 넘김.</li>
+    <li><b>PostgreSQL</b> — tmax 스키마에 <code>school_id</code>를 더한 구조. 벡터 검색도 같은 DB(pgvector)에서.</li>
+    <li><b>크롤러</b> — 학교별 <code>sources</code> 목록(공지 게시판·규정집·학사안내)을 주기적으로 수집. 내용이 바뀌면 새 버전으로 저장 → CDC 트리거.</li>
+    <li><b>임베딩 워커</b> — 변경 로그를 보고 바뀐 문서만 다시 임베딩. 바뀐 규정은 diff를 만들어 알림 후보로.</li>
+    <li><b>FactChat</b> — 답변 문장 생성만 담당. 학교별 연결 설정, 실패하면 대체 경로.</li>
+    <li><b>평가·모니터</b> — 매일 평가셋을 돌려 정답률·거절 정확도·응답시간·크레딧을 기록하고 이상하면 알림.</li>
+  </ul>
+  <p>배포는 미정이지만 전부 <b>Docker Compose</b> 한 벌(api · worker · crawler · db)로 묶어 어디든 옮길 수 있게 합니다.</p>
+</section>
+
+<!-- ===================== 12. 데이터 ===================== -->
+<section class="page" id="data">
+  <span class="page-no">12</span>
+  <h2>설계도 ② 학교별 데이터 분리 <span class="tag t-draft">초안 · 제시함</span></h2>
+  <div class="box note"><b>원칙</b> — 모든 데이터에 <code>school_id</code>. 검색은 <b>로그인 세션의 학교로만</b> 거른다. 요청 본문에 실린 학교 값은 믿지 않는다. 다른 학교 규정이 섞여 답에 나오는 사고를 원천 차단.</div>
+  <div class="diagram">
+  <svg viewBox="0 0 900 300" role="img" aria-label="데이터 모델">
+    <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+    <rect class="bx-a" x="360" y="10" width="180" height="80" rx="8"/><text x="450" y="34" text-anchor="middle" class="t-b">schools</text><text x="450" y="54" text-anchor="middle" class="t-s">이름 · 이메일 도메인 · 상태</text><text x="450" y="72" text-anchor="middle" class="t-s">FactChat 주소·키(암호화)·모델</text>
+    <rect class="bx" x="20" y="150" width="150" height="64" rx="8"/><text x="95" y="174" text-anchor="middle" class="t-b">users</text><text x="95" y="194" text-anchor="middle" class="t-s">이메일 · 학과 · 학년</text>
+    <rect class="bx" x="190" y="150" width="150" height="64" rx="8"/><text x="265" y="174" text-anchor="middle" class="t-b">sources</text><text x="265" y="194" text-anchor="middle" class="t-s">종류 · URL · 주기</text>
+    <rect class="bx" x="360" y="150" width="180" height="64" rx="8"/><text x="450" y="174" text-anchor="middle" class="t-b">documents</text><text x="450" y="194" text-anchor="middle" class="t-s">→ versions → chunks</text>
+    <rect class="bx" x="560" y="150" width="150" height="64" rx="8"/><text x="635" y="174" text-anchor="middle" class="t-b">departments</text><text x="635" y="194" text-anchor="middle" class="t-s">→ courses · 졸업요건</text>
+    <rect class="bx" x="730" y="150" width="150" height="64" rx="8"/><text x="805" y="174" text-anchor="middle" class="t-b">queries</text><text x="805" y="194" text-anchor="middle" class="t-s">질문·모델·토큰·거절</text>
+    <rect class="bx" x="360" y="240" width="180" height="48" rx="8"/><text x="450" y="260" text-anchor="middle" class="t-b">change_log</text><text x="450" y="278" text-anchor="middle" class="t-s">CDC · diff</text>
+    <path class="ln" d="M400 90 L120 146"/><path class="ln" d="M425 90 L280 146"/><path class="ln" d="M450 90 V146"/><path class="ln" d="M475 90 L620 146"/><path class="ln" d="M500 90 L790 146"/><path class="ln" d="M450 214 V236"/>
+  </svg>
+  </div>
+  <div class="scroll"><table>
+    <tr><th>테이블</th><th>핵심 컬럼</th><th>비고</th></tr>
+    <tr><td><code>schools</code></td><td>id, 이름, <b>이메일 도메인 목록</b>(<code>mjc.ac.kr</code>), 상태(<code>ready</code>/<code>preparing</code>), FactChat Base URL·키·기본 모델</td><td>키는 tmax 방식으로 암호화</td></tr>
+    <tr><td><code>users</code></td><td>이메일, school_id, 인증 시각, 학과·학년(선택), 이수 과목(선택)</td><td>학과는 졸업요건 개인화용</td></tr>
+    <tr><td><code>sources</code></td><td>school_id, 종류(규정·공지·학사안내·교육과정), URL, 수집 주기, 마지막 성공</td><td>크롤러가 읽는 목록</td></tr>
+    <tr><td><code>documents</code> → <code>versions</code> → <code>chunks</code></td><td>tmax 그대로 + school_id, 게시일, 조항 번호, 원문 URL·페이지</td><td>출처 표시 품질의 핵심</td></tr>
+    <tr><td><code>departments</code> / <code>courses</code></td><td>school_id, 학과, 수업연한, 과목, 졸업요건, <b>부서 연락처</b></td><td>명지 34개 학과로 시작</td></tr>
+    <tr><td><code>queries</code></td><td>school_id, 사용자, 질문, 모델, 토큰, 크레딧, 응답시간, 출처, 거절 여부</td><td>관리 화면·평가</td></tr>
+  </table></div>
+  <h3>학교 상태</h3>
+  <ul>
+    <li><b>ready</b> — 자료 색인 완료, 질문 받음 (MBS 3개교).</li>
+    <li><b>preparing</b> — 인증은 되지만 "자료 준비 중" 안내 + 자료 요청 버튼. 요청이 쌓이면 수집 대상 우선순위로.</li>
+  </ul>
+  <p><b>자동 테스트로 고정할 것</b>: A학교 세션으로 B학교 문서가 절대 검색되지 않는다. 학교 FactChat 키가 다른 학교 질문에 쓰이지 않는다.</p>
+</section>
+
+<!-- ===================== 13. 인증 ===================== -->
+<section class="page" id="auth">
+  <span class="page-no">13</span>
+  <h2>설계도 ③ 학교 이메일 인증 <span class="tag t-draft">초안 · 동제 검토</span></h2>
+  <div class="diagram">
+  <svg viewBox="0 0 900 250" role="img" aria-label="인증 흐름">
+    <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+    <rect class="bx" x="10" y="20" width="130" height="56" rx="8"/><text x="75" y="44" text-anchor="middle" class="t-b">① 이메일 입력</text><text x="75" y="62" text-anchor="middle" class="t-s">hong@mjc.ac.kr</text>
+    <rect class="bx" x="170" y="20" width="140" height="56" rx="8"/><text x="240" y="44" text-anchor="middle" class="t-b">② 도메인 판별</text><text x="240" y="62" text-anchor="middle" class="t-s">schools 조회</text>
+    <rect class="bx" x="340" y="20" width="140" height="56" rx="8"/><text x="410" y="44" text-anchor="middle" class="t-b">③ 인증번호 발송</text><text x="410" y="62" text-anchor="middle" class="t-s">6자리 · 10분</text>
+    <rect class="bx" x="510" y="20" width="140" height="56" rx="8"/><text x="580" y="44" text-anchor="middle" class="t-b">④ 번호 확인</text><text x="580" y="62" text-anchor="middle" class="t-s">5회 실패 시 잠금</text>
+    <rect class="bx-a" x="680" y="20" width="200" height="56" rx="8"/><text x="780" y="44" text-anchor="middle" class="t-b">⑤ 세션 발급</text><text x="780" y="62" text-anchor="middle" class="t-s">school_id 고정</text>
+    <rect class="bx-w" x="170" y="120" width="140" height="56" rx="8"/><text x="240" y="144" text-anchor="middle" class="t-b">대학 도메인 아님</text><text x="240" y="162" text-anchor="middle" class="t-s">가입 거절</text>
+    <rect class="bx-w" x="340" y="120" width="140" height="56" rx="8"/><text x="410" y="144" text-anchor="middle" class="t-b">미등록 대학</text><text x="410" y="162" text-anchor="middle" class="t-s">preparing 학교로 등록</text>
+    <rect class="bx" x="680" y="120" width="200" height="56" rx="8"/><text x="780" y="144" text-anchor="middle" class="t-b">⑥ 학과·학년 선택</text><text x="780" y="162" text-anchor="middle" class="t-s">선택 · 졸업요건용</text>
+    <path class="ln" d="M140 48 H166"/><path class="ln" d="M310 48 H336"/><path class="ln" d="M480 48 H506"/><path class="ln" d="M650 48 H676"/>
+    <path class="ln-d" d="M240 76 V116"/><path class="ln-d" d="M300 76 C330 100 380 100 400 116"/><path class="ln" d="M780 76 V116"/>
+    <text x="10" y="220" class="t-s">세션: 짧은 접근 토큰 + 자동 연장 토큰(httpOnly 쿠키) — ibetter처럼 1시간 뒤 강제 로그아웃되지 않게</text>
+  </svg>
+  </div>
+  <h3>세부 규칙 (제안)</h3>
+  <div class="scroll"><table>
+    <tr><th>항목</th><th>규칙</th><th>이유</th></tr>
+    <tr><td>도메인 판별</td><td><code>schools.email_domains</code>에 있으면 그 학교. 없으면 <code>*.ac.kr</code>이면 preparing 학교로 등록, 아니면 거절</td><td>새 학교가 자연스럽게 늘어남</td></tr>
+    <tr><td>인증번호</td><td>6자리, 10분 유효, 재발송 60초 간격, 5회 실패 시 15분 잠금</td><td>무차별 대입 방지</td></tr>
+    <tr><td>발송</td><td>SMTP (hackathon_mjc 방식: Gmail 앱 비밀번호 → 운영 시 전용 메일)</td><td>동제 기존 코드</td></tr>
+    <tr><td>세션</td><td>접근 토큰 15분 + 갱신 토큰 14일(httpOnly)</td><td>사용 중 로그아웃 방지</td></tr>
+    <tr><td>학교 고정</td><td>세션에 <code>school_id</code>를 넣고, 이후 모든 검색·로그에 강제 적용</td><td>학교 섞임 방지</td></tr>
+    <tr><td>재인증</td><td>학기마다 1회 (졸업·휴학 반영)</td><td>재학 여부 근사치</td></tr>
+    <tr><td>개인정보</td><td>이메일·학과만 저장, 질문 기록은 고지 후 저장, 탈퇴 시 삭제</td><td>ibetter 고지 방식 참고</td></tr>
+  </table></div>
+  <div class="box warn"><b>동제에게 물어볼 것</b> — ① hackathon_mjc 인증 코드를 그대로 옮길지 새로 짤지 ② 메일 발송 계정(학교 메일 서버 사용 가능?) ③ 학교 이메일이 졸업 후에도 살아 있는 학교 처리</div>
+</section>
+
+<!-- ===================== 14. 수집 ===================== -->
+<section class="page" id="ingest">
+  <span class="page-no">14</span>
+  <h2>설계도 ④ 자료 수집 <span class="tag t-draft">초안</span></h2>
+  <div class="diagram">
+  <svg viewBox="0 0 900 220" role="img" aria-label="자료 수집 흐름">
+    <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+    <rect class="bx" x="10" y="30" width="120" height="60" rx="8"/><text x="70" y="55" text-anchor="middle" class="t-b">sources</text><text x="70" y="73" text-anchor="middle" class="t-s">학교별 목록</text>
+    <rect class="bx" x="150" y="30" width="120" height="60" rx="8"/><text x="210" y="55" text-anchor="middle" class="t-b">크롤러</text><text x="210" y="73" text-anchor="middle" class="t-s">목록→상세→첨부</text>
+    <rect class="bx" x="290" y="30" width="120" height="60" rx="8"/><text x="350" y="55" text-anchor="middle" class="t-b">파서</text><text x="350" y="73" text-anchor="middle" class="t-s">HWP·PDF·HTML</text>
+    <rect class="bx-a" x="430" y="30" width="120" height="60" rx="8"/><text x="490" y="55" text-anchor="middle" class="t-b">정제</text><text x="490" y="73" text-anchor="middle" class="t-s">메뉴·태그 제거</text>
+    <rect class="bx" x="570" y="30" width="140" height="60" rx="8"/><text x="640" y="55" text-anchor="middle" class="t-b">버전 저장</text><text x="640" y="73" text-anchor="middle" class="t-s">해시 같으면 건너뜀</text>
+    <rect class="bx-a" x="730" y="30" width="160" height="60" rx="8"/><text x="810" y="55" text-anchor="middle" class="t-b">CDC → 임베딩</text><text x="810" y="73" text-anchor="middle" class="t-s">바뀐 것만</text>
+    <rect class="bx-w" x="570" y="130" width="140" height="60" rx="8"/><text x="640" y="155" text-anchor="middle" class="t-b">diff 생성</text><text x="640" y="173" text-anchor="middle" class="t-s">규정 개정 시</text>
+    <rect class="bx-w" x="730" y="130" width="160" height="60" rx="8"/><text x="810" y="155" text-anchor="middle" class="t-b">변경 알림</text><text x="810" y="173" text-anchor="middle" class="t-s">요약 + 원문 링크</text>
+    <rect class="bx" x="150" y="130" width="260" height="60" rx="8"/><text x="280" y="155" text-anchor="middle" class="t-b">관리자 업로드</text><text x="280" y="173" text-anchor="middle" class="t-s">규정집 원본 HWP/PDF</text>
+    <path class="ln" d="M130 60 H146"/><path class="ln" d="M270 60 H286"/><path class="ln" d="M410 60 H426"/><path class="ln" d="M550 60 H566"/><path class="ln" d="M710 60 H726"/>
+    <path class="ln" d="M410 160 C480 160 470 70 486 92"/><path class="ln" d="M640 90 V126"/><path class="ln" d="M710 160 H726"/>
+  </svg>
+  </div>
+  <h3>단계별 규칙</h3>
+  <ul>
+    <li><b>sources</b> — 학교마다 공지 게시판·학사안내·학사일정·규정집·학과 교육과정 URL과 주기(공지 1시간, 학사안내 1일, 규정 1주).</li>
+    <li><b>크롤러</b> — 학교 홈페이지 구조가 달라 <b>학교별 설정 파일</b>(목록 선택자, 상세 링크 규칙, 첨부 규칙)로 처리. 요청 간격을 두고 robots 규칙 준수.</li>
+    <li><b>파서</b> — tmax HWP·PDF·DOCX 파서 그대로. ibetter처럼 HWP를 HTML로 바꿔 표 태그째 넣는 실수를 막음.</li>
+    <li><b>정제</b> — 사이트 메뉴·꼬리말·게시판 JSON 제거, 표는 "항목: 값" 문장으로, <b>조항(제N조) 경계</b>와 게시일을 메타데이터로.</li>
+    <li><b>버전 저장</b> — 내용 해시가 같으면 건너뜀, 다르면 새 버전 → 트리거가 <code>change_log</code> 기록.</li>
+    <li><b>diff·알림</b> — 규정·학사안내가 바뀌면 tmax diff로 "무엇이 바뀌었나" 요약 → 해당 학교 사용자에게 알림(차별화 ①).</li>
+  </ul>
+  <h3>학교별 준비 현황</h3>
+  <div class="scroll"><table>
+    <tr><th>학교</th><th>교육과정</th><th>규정·학사안내</th><th>공지</th><th>FactChat</th></tr>
+    <tr><td>명지전문대</td><td><span class="ok">있음</span> (34개 학과)</td><td>수집 필요</td><td>수집 필요</td><td><span class="ok">도입</span></td></tr>
+    <tr><td>배화여대</td><td>수집 필요</td><td>수집 필요</td><td>수집 필요</td><td><span class="mid">도입 추정</span></td></tr>
+    <tr><td>숭의여대</td><td>수집 필요</td><td>수집 필요</td><td>수집 필요</td><td><span class="ng">미확인</span></td></tr>
+  </table></div>
+</section>
+
+<!-- ===================== 15. 질의응답 ===================== -->
+<section class="page" id="qa">
+  <span class="page-no">15</span>
+  <h2>설계도 ⑤ 질의응답 <span class="tag t-draft">초안</span></h2>
+  <div class="diagram">
+  <svg viewBox="0 0 900 300" role="img" aria-label="질의응답 흐름">
+    <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+    <rect class="bx" x="10" y="20" width="110" height="56" rx="8"/><text x="65" y="44" text-anchor="middle" class="t-b">질문</text><text x="65" y="62" text-anchor="middle" class="t-s">+ 세션 school_id</text>
+    <rect class="bx" x="140" y="20" width="130" height="56" rx="8"/><text x="205" y="44" text-anchor="middle" class="t-b">질문 다듬기</text><text x="205" y="62" text-anchor="middle" class="t-s">맥락·동의어·언어</text>
+    <rect class="bx-a" x="290" y="20" width="120" height="56" rx="8"/><text x="350" y="44" text-anchor="middle" class="t-b">의도 분류</text><text x="350" y="62" text-anchor="middle" class="t-s">일반·최신·졸업</text>
+    <rect class="bx" x="440" y="20" width="140" height="56" rx="8"/><text x="510" y="44" text-anchor="middle" class="t-b">검색</text><text x="510" y="62" text-anchor="middle" class="t-s">학교 필터 · 벡터</text>
+    <rect class="bx-a" x="600" y="20" width="130" height="56" rx="8"/><text x="665" y="44" text-anchor="middle" class="t-b">근거 판정</text><text x="665" y="62" text-anchor="middle" class="t-s">하한·상대 컷</text>
+    <rect class="bx-w" x="750" y="20" width="140" height="56" rx="8"/><text x="820" y="44" text-anchor="middle" class="t-b">FactChat 생성</text><text x="820" y="62" text-anchor="middle" class="t-s">근거 3~5개</text>
+    <rect class="bx" x="440" y="110" width="140" height="56" rx="8"/><text x="510" y="134" text-anchor="middle" class="t-b">최신 검색</text><text x="510" y="152" text-anchor="middle" class="t-s">게시일 정렬</text>
+    <rect class="bx" x="290" y="200" width="160" height="56" rx="8"/><text x="370" y="224" text-anchor="middle" class="t-b">졸업요건 검증기</text><text x="370" y="242" text-anchor="middle" class="t-s">코드가 계산 (동제)</text>
+    <rect class="bx-b" x="600" y="110" width="130" height="56" rx="8"/><text x="665" y="134" text-anchor="middle" class="t-b">근거 없음</text><text x="665" y="152" text-anchor="middle" class="t-s">거절 + 부서 안내</text>
+    <rect class="bx" x="750" y="110" width="140" height="56" rx="8"/><text x="820" y="134" text-anchor="middle" class="t-b">답변 + 출처</text><text x="820" y="152" text-anchor="middle" class="t-s">조항·버전·링크</text>
+    <rect class="bx" x="750" y="200" width="140" height="56" rx="8"/><text x="820" y="224" text-anchor="middle" class="t-b">queries 기록</text><text x="820" y="242" text-anchor="middle" class="t-s">평가·관리 화면</text>
+    <path class="ln" d="M120 48 H136"/><path class="ln" d="M270 48 H286"/><path class="ln" d="M410 48 H436"/><path class="ln" d="M580 48 H596"/><path class="ln" d="M730 48 H746"/>
+    <path class="ln-d" d="M380 76 C420 110 420 138 436 138"/><path class="ln" d="M580 138 C600 100 620 90 640 80"/>
+    <path class="ln-d" d="M350 76 V196"/><path class="ln" d="M450 228 C700 228 760 120 790 80"/>
+    <path class="ln-d" d="M665 76 V106"/><path class="ln" d="M820 76 V106"/><path class="ln" d="M820 166 V196"/><path class="ln" d="M730 150 C740 190 760 210 750 220"/>
+  </svg>
+  </div>
+  <h3>단계별 규칙</h3>
+  <ol>
+    <li><b>질문 다듬기</b> — 직전 대화 2~3턴으로 "그럼 그 중에…"를 완전한 질문으로 바꾸고, 학교별 용어 사전(기숙사↔생활관, 수강정정↔수강신청변경)으로 확장. 질문 언어를 기억.</li>
+    <li><b>의도 분류</b> — 일반 규정 질문 / "최근·이번 주" 같은 시간 질문 / 졸업요건 계산 질문. 규칙 + 저가 모델로.</li>
+    <li><b>검색</b> — 세션 학교의 최신 버전만. 시간 질문은 공지를 게시일 순으로.</li>
+    <li><b>근거 판정</b> — 절대 하한(tmax 실측 0.47, 학교 자료로 재조정) + 1등 대비 0.8 미만 제외. 남은 근거가 없으면 <b>LLM을 호출하지 않고</b> 거절 + 부서 연락처(<code>departments</code> 데이터에서만).</li>
+    <li><b>생성</b> — 근거 3~5개만 넣고 "근거 밖 숫자·연락처 금지, 질문 언어로 답, 조항 인용" 지시. 결과에서 인용 조항이 실제 근거에 있는지 코드로 확인.</li>
+    <li><b>졸업요건</b> — 학과·이수 과목으로 검증기가 계산하고, LLM은 결과 설명만.</li>
+    <li><b>기록</b> — 질문·근거·모델·토큰·크레딧·거절 여부 → 관리 화면과 평가에 사용. 거절된 질문은 "자료 보강 후보".</li>
+  </ol>
+  <div class="box note">ibetter와의 차이: 출처 10개를 통째로 넣지 않아 <b>토큰이 절반 이하</b>, 근거가 없으면 LLM을 부르지 않아 <b>비용 0·환각 0</b>.</div>
+</section>
+
+<!-- ===================== 16. 운영 ===================== -->
+<section class="page" id="ops">
+  <span class="page-no">16</span>
+  <h2>설계도 ⑥ 상시 검증·운영 <span class="tag t-draft">초안</span></h2>
+  <p>준표 요청 "계속 검증 돌리면서 운영·디버깅"을 <b>우리 서비스</b>에 대해 구현하는 부분입니다.</p>
+  <div class="scroll"><table>
+    <tr><th>장치</th><th>주기</th><th>측정·동작</th><th>알림 조건</th></tr>
+    <tr><td><b>평가셋 실행</b></td><td>매일 + 배포 직후</td><td>학교별 30문항: 정답률, 거절 정확도, 인용 정확도, 응답시간, 크레딧</td><td>정답률 5%p 이상 하락</td></tr>
+    <tr><td>헬스체크</td><td>5분</td><td><code>/health</code> (tmax 방식: DB 죽어도 503으로 응답)</td><td>2회 연속 실패</td></tr>
+    <tr><td>크롤러 감시</td><td>수집마다</td><td>학교·소스별 성공·실패, 새 버전 수</td><td>같은 소스 3회 연속 실패 (홈페이지 개편 감지)</td></tr>
+    <tr><td>FactChat 감시</td><td>호출마다</td><td>응답시간·오류·호출당 크레딧</td><td>오류율 5%↑, 크레딧 임계값</td></tr>
+    <tr><td>질의 로그 리뷰</td><td>매주</td><td>거절된 질문 상위 → 자료 보강·용어 사전 추가</td><td>—</td></tr>
+  </table></div>
+  <h3>관리 화면 (ibetter에서 가져올 것 + 추가)</h3>
+  <ul>
+    <li>가져올 것: 질문 수·토큰·응답시간·오류율, 질의 로그 검색, <b>자료 보강 후보</b>, 모델 순위·자동 전환, 크레딧 알림.</li>
+    <li>추가: <b>학교 선택</b>(학교 관리자는 자기 학교만), 평가셋 결과 추이 그래프, 크롤러 상태, 규정 변경 이력과 diff.</li>
+  </ul>
+  <h3>Claude가 원격으로 디버깅하는 방법</h3>
+  <ul>
+    <li>평가·헬스체크 결과와 오류 로그를 파일/DB에 남기고, 알림이 오면 Claude Code 세션에서 그 로그와 실패 문항을 읽어 원인 분석 → 수정 PR.</li>
+    <li>매일 1회 정기 점검(평가 결과 요약 + 이상 징후)을 예약 실행하는 방식도 가능 — 배포 위치가 정해지면 결정.</li>
+  </ul>
+  <h3>평가셋 구성 (학교별 30문항)</h3>
+  <div class="scroll"><table>
+    <tr><th>유형</th><th class="num">문항</th><th>예</th></tr>
+    <tr><td>규정 절차</td><td class="num">10</td><td>휴학·복학·재수강·학사경고</td></tr>
+    <tr><td>일정·최신 공지</td><td class="num">6</td><td>수강변경 기간, 이번 주 장학 공지</td></tr>
+    <tr><td>학과 맞춤</td><td class="num">6</td><td>정보통신공학과 졸업 학점, 남은 전공 학점</td></tr>
+    <tr><td>거절해야 함</td><td class="num">5</td><td>날씨, 가짜 정책, 다른 학교</td></tr>
+    <tr><td>표현 변형</td><td class="num">3</td><td>동의어(기숙사), 후속 질문, 영어</td></tr>
+  </table></div>
+</section>
+
+<!-- ===================== 17. LLM ===================== -->
+<section class="page" id="llm">
+  <span class="page-no">17</span>
+  <h2>LLM 선택 · FactChat</h2>
+  <h3>FactChat 확인 사항 <span class="tag t-info">관찰</span></h3>
+  <ul>
+    <li>게이트웨이 <code>https://factchat-cloud.mindlogic.ai/v1/gateway</code> — OpenAI SDK 호환(주소만 교체), Anthropic Messages 호환 경로도 있음(프롬프트 캐싱 가능).</li>
+    <li>제공 모델: OpenAI gpt-5.5·5.6 계열, Claude opus-5·sonnet-5·fable-5·haiku, Gemini 3.1 Pro·3.7 Flash·3.5 Flash, Grok 4.5~4.7, Perplexity sonar, gemma-4.</li>
+    <li>호출 한도 120회/분. 모델별 크레딧 표는 비공개, <b>응답마다 차감 크레딧이 옴</b> → 실측 가능.</li>
+    <li>MJC: 1인 월 3,000~5,000 크레딧, 소진 후 GPT-4.1-nano·GPT-5-nano 무료.</li>
+    <li>학교별: 명지 <span class="ok">도입(공지)</span> · 배화 <span class="mid">baewha.factchat.bot 존재</span> · 숭의 <span class="ng">근거 없음</span></li>
+  </ul>
+  <h3>가격 비교 ($/100만 토큰, 질문 1건 = 입력 6천+출력 600)</h3>
+  <div class="scroll"><table>
+    <tr><th>모델</th><th class="num">입력</th><th class="num">출력</th><th class="num">1,000건</th><th>비고</th></tr>
+    <tr><td><b>GPT-5 nano</b></td><td class="num">0.05</td><td class="num">0.40</td><td class="num">$0.54</td><td>MJC에서 크레딧 소진 후 무료</td></tr>
+    <tr><td><b>GPT-5 mini</b></td><td class="num">0.25</td><td class="num">2.00</td><td class="num">$2.70</td><td>추천 기본</td></tr>
+    <tr><td>Gemini 3.1 Flash-Lite</td><td class="num">0.25</td><td class="num">1.50</td><td class="num">$2.40</td><td></td></tr>
+    <tr><td>Gemini 3.7 Flash</td><td class="num">0.75</td><td class="num">3.75</td><td class="num">$6.75</td><td>대안</td></tr>
+    <tr><td><b>Claude Haiku 4.5</b></td><td class="num">1.00</td><td class="num">5.00</td><td class="num">$9.00</td><td>ibetter 실사용 — 품질 기준선</td></tr>
+    <tr><td>Claude Sonnet 5.5</td><td class="num">2.00</td><td class="num">10.00</td><td class="num">$18.00</td><td>어려운 질문 승급용</td></tr>
+    <tr><td>Claude Opus 5.5</td><td class="num">4.00</td><td class="num">20.00</td><td class="num">$36.00</td><td>과함</td></tr>
+  </table></div>
+  <p class="t-s" style="font-size:12px;color:var(--muted)">Claude는 Anthropic 공식 가격, 나머지는 가격 집계 사이트. GPT-5 계열은 추론 토큰이 붙을 수 있어 추론 강도를 최소로.</p>
+  <h3>추천 <span class="tag t-draft">초안</span></h3>
+  <div class="scroll"><table>
+    <tr><th>역할</th><th>모델</th></tr>
+    <tr><td>기본 답변</td><td><b>GPT-5 mini</b> (후보 Gemini Flash)</td></tr>
+    <tr><td>무제한 모드</td><td><b>GPT-5 nano</b> (무료)</td></tr>
+    <tr><td>품질 기준선</td><td>Claude Haiku 4.5</td></tr>
+    <tr><td>어려운 질문</td><td>Claude Sonnet 5.5</td></tr>
+  </table></div>
+  <h3>키 받을 때 물어볼 4가지</h3>
+  <ol>
+    <li>무료 nano 모델이 <b>API로도</b> 크레딧 없이 되는지</li>
+    <li>분당 호출 한도(문서 120회)가 학교 키에도 같은지</li>
+    <li>명지 키를 <b>다른 학교 사용자 질문</b>에 써도 되는지 (대회 시연 포함)</li>
+    <li>크레딧이 개인 기준인지, 프로젝트용 별도 발급이 되는지</li>
+  </ol>
+</section>
+
+<!-- ===================== 18. 차별화 ===================== -->
+<section class="page" id="diff">
+  <span class="page-no">18</span>
+  <h2>차별화 · 심사 배점 매핑</h2>
+  <div class="scroll"><table>
+    <tr><th>#</th><th>차별화</th><th>근거 자산</th><th>심사 항목</th><th>추천</th></tr>
+    <tr><td>①</td><td><b>바뀐 규정을 먼저 알려주는 도우미</b> — 개정 감지 → 바뀐 부분 요약 → 해당 학교 학생에게 알림</td><td>tmax CDC·diff</td><td>참신성 30 · AI 고도화 20</td><td><span class="tag t-done">추천</span></td></tr>
+    <tr><td>②</td><td><b>내 학과 맞춤 졸업요건</b> — 학과·이수 과목으로 남은 학점 계산</td><td>hackathon_mjc 데이터·검증기</td><td>문제 정의 20 · 파급력 10</td><td><span class="tag t-done">추천</span></td></tr>
+    <tr><td>③</td><td><b>학교 이메일만 있으면 어느 학교든</b></td><td>설계 ②③</td><td>확장성 10 · 실용성 20</td><td>기본 포함</td></tr>
+    <tr><td>④</td><td><b>모르면 모른다</b> — 근거 미달 시 거절 + 정확한 부서 안내</td><td>tmax 무관 질의 차단</td><td>완성도 20</td><td>품질 근거</td></tr>
+    <tr><td>⑤</td><td><b>HWP 원문까지</b> 검색, 조항 단위 출처</td><td>tmax HWP 파서</td><td>구현 완성도 25</td><td>품질 근거</td></tr>
+    <tr><td>⑥</td><td><b>정량 지표</b> — ibetter 대비 정답률·거절 정확도·토큰·응답시간</td><td>평가셋 + 이번 관찰 데이터</td><td>AI 활용 25 · 발표 15</td><td>보고서 핵심</td></tr>
+  </table></div>
+  <h3>발표에서 보여줄 장면 (안)</h3>
+  <ol>
+    <li>배화여대 학생 이메일로 가입 → 화면이 배화여대 자료로 바뀜 (확장성)</li>
+    <li>"기숙사 신청 어떻게 해?" → 생활관 규정 근거로 답 (ibetter 실패 사례)</li>
+    <li>"오늘 날씨?" → 출처 없이 깔끔하게 거절 (ibetter 대비)</li>
+    <li>학사 규정 개정 시나리오 → 알림 도착 → 바뀐 조항 비교 화면 (차별화 ①)</li>
+    <li>"정보통신공학과 3학년인데 졸업까지 전공 몇 학점 남았어?" → 검증기 계산 (차별화 ②)</li>
+    <li>관리 화면 — 평가셋 정답률 추이, 학교별 자료 보강 후보</li>
+  </ol>
+  <h3>보고서에 넣을 비교 지표 (ibetter 관찰값이 기준선)</h3>
+  <div class="scroll"><table>
+    <tr><th>지표</th><th>ibetter 관찰</th><th>목표</th></tr>
+    <tr><td>12문항 정확</td><td>5 / 12</td><td>10 / 12 이상</td></tr>
+    <tr><td>질문당 토큰</td><td>평균 약 9천</td><td>4천 이하</td></tr>
+    <tr><td>평균 응답</td><td>5.4초</td><td>4초 이하</td></tr>
+    <tr><td>거절 시 노이즈 출처</td><td>10개</td><td>0개</td></tr>
+  </table></div>
+</section>
+
+<!-- ===================== 19. 역할·일정 ===================== -->
+<section class="page" id="roles">
+  <span class="page-no">19</span>
+  <h2>역할 분담 · 일정 <span class="tag t-draft">초안</span></h2>
+  <h3>역할 (2인 기준 제안)</h3>
+  <div class="scroll"><table>
+    <tr><th>사람</th><th>맡을 부분</th><th>근거 (이전 작업)</th></tr>
+    <tr><td><b>봉준표</b> (팀장)</td><td>검색 코어(파서·청킹·CDC·검색·diff), 질의응답 파이프라인, 프론트(채팅·관리 화면), 평가셋·상시 검증, 보고서 총괄</td><td>tmax 코어 단독 구현, hackathon_mjc 프론트·문서</td></tr>
+    <tr><td><b>동제</b></td><td>학교 이메일 인증·세션, 학교·사용자 관리, 졸업요건 검증기 확장(배화·숭의), 크롤러 학교별 설정, 서버 배포</td><td>hackathon_mjc 서버·검증기·인증·SMTP</td></tr>
+    <tr><td>(3~4번째 팀원 시)</td><td>배화·숭의 자료 수집·검수, 평가셋 작성, 발표 디자인</td><td>—</td></tr>
+  </table></div>
+  <h3>일정</h3>
+  <div class="scroll"><table>
+    <tr><th>기간</th><th>목표</th><th>산출물</th></tr>
+    <tr><td><b>10-05 ~ 10-12</b></td><td>설계 확정 · 신청서 제출 · FactChat 키 발급</td><td>신청서, spec 문서</td></tr>
+    <tr><td>10-13 ~ 10-19</td><td>tmax 코어 이식 + school_id · 학교 이메일 인증</td><td>로그인 → 명지 자료로 질문되는 최소 버전</td></tr>
+    <tr><td>10-20 ~ 10-26</td><td>명지 자료 수집·정제 · 질의응답 파이프라인 · 모델 실측 30문항</td><td>모델 확정, 평가 1차 결과</td></tr>
+    <tr><td>10-27 ~ 11-02</td><td>졸업요건 맞춤 · 채팅 화면 · 배화 자료 착수</td><td>시연 가능한 버전</td></tr>
+    <tr><td><b>11-03 ~ 11-06</b></td><td><b>중간보고서</b> — ibetter 대비 지표</td><td>중간보고서</td></tr>
+    <tr><td>11-07 ~ 11-30</td><td>규정 변경 알림 · 관리 화면 · 숭의 자료 · 상시 검증</td><td>3개교 ready</td></tr>
+    <tr><td>12-01 ~ 12-11</td><td>안정화 · <b>최종보고서</b> · 발표 판넬</td><td>최종보고서</td></tr>
+    <tr><td><b>12-18</b></td><td>본선 발표·시연</td><td>—</td></tr>
+  </table></div>
+  <div class="box warn">2인이면 3개교 자료 수집이 가장 큰 부담입니다. 3번째 팀원을 구하면 자료 수집·검수를 맡기는 게 효과가 큽니다.</div>
+</section>
+
+<!-- ===================== 20. 신청서 ===================== -->
+<section class="page" id="apply">
+  <span class="page-no">20</span>
+  <h2>신청서 초안 <span class="tag t-draft">초안 · 내일 수정</span></h2>
+  <p>글자 수는 공백 포함 실측치. 팀 구성이 정해지면 역할 분담 칸을 고칩니다.</p>
+
+  <div class="draft"><div class="meta">프로젝트명 (≤40자)</div><b>우리학교 AI 도우미 — 학교 인증 기반 학칙·공지 안내 서비스</b></div>
+  <div class="draft"><div class="meta">한줄소개 (≤60자)</div>학교 이메일로 인증하면 내 학교 규정·공지·졸업요건을 근거와 함께 알려주는 AI 도우미</div>
+
+  <div class="draft"><div class="meta">문제 인식 및 아이디어 개요 (100~800자) · 500자</div>
+  휴학·장학·졸업요건 같은 학사 정보는 학칙, 수십 개 규정, 학과 게시판, HWP 첨부파일에 흩어져 있어 학생들이 필요한 내용을 찾기 어렵습니다. 수강신청 직전이나 휴학을 고민할 때 학생들은 공지를 일일이 뒤지거나 학과 사무실에 전화로 묻고, 규정이 개정되어도 바뀐 사실을 모른 채 예전 기준으로 판단하는 일이 생깁니다. 학과 수업에서 만든 학교 AI 챗봇 샘플을 직접 12개 질문으로 검증해 보니, 자료에 "생활관"이 있는데 "기숙사"로 물으면 찾지 못하고, "최근 공지"는 답하지 못하며, 근거가 없을 때도 관련 없는 출처를 보여주는 한계가 있었습니다. 또한 한 학교 전용이라 다른 학교 학생은 쓸 수 없습니다. 저희는 학교 이메일 인증만 하면 그 학교의 학칙·규정·공지·교육과정을 근거로 답하고, 규정이 바뀌면 바뀐 부분을 먼저 알려주며, 내 학과와 이수 과목 기준으로 남은 졸업 학점까지 계산해 주는 AI 도우미를 만들고자 합니다. 근거가 부족하면 지어내지 않고 담당 부서를 안내합니다.</div>
+
+  <div class="draft"><div class="meta">활용 예정 AI 도구</div>Claude(코드 작성·설계·검증), FactChat(학교 제공 LLM API — 답변 생성), BGE-M3(오픈소스 임베딩), GPT·Gemini 계열(모델 비교 실측)</div>
+
+  <div class="draft"><div class="meta">AI 활용 계획 (100~800자) · 587자</div>
+  ① 자료 수집 단계: 학교별 공지·규정집·학사안내를 주기적으로 수집하고, HWP·PDF 파서로 본문만 추출해 조항 단위로 나눕니다. 오픈소스 임베딩 모델 BGE-M3로 벡터화하며, 문서가 바뀌면 변경 감지(CDC)로 바뀐 부분만 다시 처리합니다. ② 답변 단계: 학생이 질문하면 로그인한 학교의 자료만 검색하고, 근거 점수가 기준에 못 미치면 AI를 호출하지 않고 담당 부서를 안내합니다. 근거가 충분하면 학교가 제공하는 FactChat API로 답변을 만들고 조항·원문 링크를 함께 보여줍니다. 졸업요건은 AI가 추측하지 않도록 코드 검증기가 계산하고 AI는 설명만 합니다. ③ 규정 개정 알림: 개정 전후 문서를 비교해 바뀐 조항을 AI가 요약해 학생에게 알립니다. ④ 품질 관리: 학교별 30문항 평가셋을 매일 실행해 정답률·거절 정확도·응답시간·비용을 측정하고, 여러 모델을 같은 조건으로 비교해 가장 저렴하면서 정확한 모델을 고릅니다. ⑤ 개발 전 과정에서 Claude로 설계·코드 리뷰·테스트를 진행하고 기록을 남깁니다. 이전 오픈소스 개발자대회에서 직접 구현한 문서 검색 엔진(검색 정밀도 0.571→0.693 개선)을 기반으로 합니다.</div>
+
+  <div class="draft"><div class="meta">팀 역할 분담 계획 (50~500자) · 266자</div>
+  봉준표(정보통신공학과 3학년, 팀장): 오픈소스 개발자대회에서 문서 검색·변경 감지 엔진을 단독 구현한 경험을 바탕으로 검색 엔진, 질의응답 파이프라인, 화면 개발, 품질 평가와 보고서를 맡습니다. 동제(정보통신공학과): 교내 AI 해커톤에서 서버·이메일 인증·졸업요건 검증기를 구현한 경험으로 학교 이메일 인증, 학교·사용자 관리, 학과별 졸업요건 검증기 확장, 자료 수집기와 서버 배포를 맡습니다. 매주 1회 진행 점검, 모든 작업은 GitHub 이슈와 PR로 관리합니다.</div>
+
+  <div class="draft"><div class="meta">참여 동기 및 각오 (50~500자) · 242자</div>
+  학교 생활에서 매번 겪던 "규정을 어디서 찾지?"라는 불편을 직접 해결하고 싶어 참가합니다. 이미 두 사람이 교내 해커톤과 오픈소스 대회에서 검색 엔진·인증·졸업요건 검증기를 함께 만들어 본 경험이 있어 빠르게 구현할 수 있습니다. 10월 중 최소 버전, 11월 초 중간보고서까지 명지전문대 버전 완성, 12월 본선까지 배화여대·숭의여대로 확장한다는 주간 일정을 세웠고, 매주 측정한 지표로 진행 상황을 확인하며 일정을 지키겠습니다.</div>
+
+  <div class="draft"><div class="meta">희망 멘토 분야</div>AI 기반 웹·앱 개발 (대안: 생성형 AI·업무 자동화)</div>
+</section>
+
+<!-- ===================== 21. 남은 결정 ===================== -->
+<section class="page" id="open">
+  <span class="page-no">21</span>
+  <h2>남은 결정 · 위험</h2>
+  <h3>정해야 할 것 <span class="tag t-todo">미정</span></h3>
+  <div class="scroll"><table>
+    <tr><th>#</th><th>항목</th><th>언제까지</th><th>담당</th></tr>
+    <tr><td>1</td><td>팀원 수 (2인 / 3~4인)</td><td>10-05</td><td>준표</td></tr>
+    <tr><td>2</td><td>설계도 ①~⑥ 승인</td><td>10-05</td><td>준표·동제</td></tr>
+    <tr><td>3</td><td>차별화 축 2개</td><td>10-05</td><td>준표·동제</td></tr>
+    <tr><td>4</td><td>FactChat 키 발급 + 4가지 확인</td><td>10-08</td><td>?</td></tr>
+    <tr><td>5</td><td>신청서 최종본 제출</td><td>10-12 23:59</td><td>준표</td></tr>
+    <tr><td>6</td><td>배포 위치 (클라우드 VM / 내 PC+터널 / 관리형)</td><td>10-26</td><td>동제</td></tr>
+    <tr><td>7</td><td>프론트 프레임워크 (Vue / React)</td><td>10-13</td><td>준표</td></tr>
+  </table></div>
+  <h3>위험과 대응</h3>
+  <div class="scroll"><table>
+    <tr><th>위험</th><th>영향</th><th>대응</th></tr>
+    <tr><td>명지 FactChat 키를 다른 학교 질문에 못 씀</td><td>3개교 시연 불가</td><td>학교별 키 설정 구조 유지, 시연은 명지 + 배화(학교 FactChat 확보 시) / 무료 nano 모드</td></tr>
+    <tr><td>숭의여대 FactChat 없음</td><td>"학교 FactChat 연결" 서사 약화</td><td>우리 기본 키 또는 오픈 모델 대체 경로로 운영</td></tr>
+    <tr><td>학교 홈페이지 구조가 제각각</td><td>수집 지연</td><td>학교별 설정 파일 + 규정집은 관리자 업로드로 우선 확보</td></tr>
+    <tr><td>학교 이메일 메일 발송 차단·스팸 처리</td><td>가입 실패</td><td>발송 도메인 인증, 학교별 테스트 계정으로 사전 확인</td></tr>
+    <tr><td>저가 모델 품질 부족</td><td>답변 품질 저하</td><td>실측 후 Haiku로 기본 상향, 어려운 질문만 승급</td></tr>
+    <tr><td>2인 팀 작업량</td><td>일정 지연</td><td>명지 → 배화 → 숭의 순서, 3번째 팀원 모집</td></tr>
+    <tr><td>ibetter 운영자와 유사하다는 인식</td><td>참신성 감점</td><td>보고서에 ibetter 검증 결과와 차별점 정량 비교 명시, 존중하는 표현 사용</td></tr>
+  </table></div>
+</section>
+
+<!-- ===================== 22. 부록 ===================== -->
+<section class="page" id="appendix">
+  <span class="page-no">22</span>
+  <h2>부록 · 원자료 · 출처</h2>
+  <h3>로컬 파일</h3>
+  <ul>
+    <li><code>C:\Users\wnsvy\ai-one\analysis.html</code> — 세션 인계 노트</li>
+    <li><code>C:\Users\wnsvy\ai-one\review-2026-10-05.html</code> — 이 문서</li>
+    <li><code>C:\Users\wnsvy\ai-one\research\probe-2026-10-04.json</code> — ibetter 질의 원응답 12건</li>
+    <li><code>C:\Users\wnsvy\ai-one\research\monitor.jsonl</code> · <code>monitor.js</code> — 10분 간격 관찰</li>
+    <li><code>C:\Users\wnsvy\opensource_contest_tmax\</code> · <code>C:\Users\wnsvy\hackathon_mjc\</code> — 재사용 코드</li>
+  </ul>
+  <h3>Obsidian 노트 (<code>작업/AI-ON 2026/</code>)</h3>
+  <ul>
+    <li>사이트 분석 — ask.ibetter.kr</li>
+    <li>설계 결정 기록</li>
+    <li>ibetter 운영 분석 (3시간 관찰)</li>
+    <li>LLM 모델 비교 (2026-10)</li>
+  </ul>
+  <h3>출처</h3>
+  <ul>
+    <li><a href="https://www.mjc.ac.kr/bbs/data/view.do?menu_idx=66&bbs_mst_idx=BM0000000026&data_idx=BD0050390068">MJC 공지 — AI:ON 2026</a> · <a href="https://mjc-aion.org/">대회 사이트</a> · <a href="https://mjc-aion.org/team/apply">신청 페이지</a></li>
+    <li><a href="https://ask.ibetter.kr/">ask.ibetter.kr</a> — 2026-10-04 관찰</li>
+    <li><a href="https://www.mjc.ac.kr/bbs/data/view.do?pageIndex=1&SC_KEY=&SC_KEYWORD=&bbs_mst_idx=BM0000000026&menu_idx=66&data_idx=BD0050389884">MJC FactChat 사용 안내</a> · <a href="https://docs.mindlogic.ai/docs/general/factchat/api/openai-completions">FactChat API 문서</a></li>
+    <li><a href="https://www.mjc.ac.kr/ibuilder.do?menu_idx=104">MJC 학사일정</a> (수강변경 기간 검증)</li>
+    <li>가격: Anthropic 공식 표 · <a href="https://benchlm.ai/openai/api-pricing">OpenAI</a> · <a href="https://www.morphllm.com/gemini-api-pricing">Gemini</a> · <a href="https://benchlm.ai/leaderboards/korean-benchmarks">한국어 벤치마크</a></li>
+  </ul>
+  <footer>작성: Claude Code (봉준표 요청) · 2026-10-04 · 내부 검토용</footer>
+</section>
+
+</div>
+</body>
+</html>

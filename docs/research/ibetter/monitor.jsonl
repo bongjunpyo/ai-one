@@ -1,0 +1,13 @@
+{"at":"2026-10-04T09:28:14.415Z","status":200,"ms":468,"bundle":"index-DjfWWrFt.js","css":"index-CwiPlp2H.css","colo":"HKG","cache":"DYNAMIC","bundleStatus":200,"bundleMs":204,"bundleAge":null,"bundleCache":"REVALIDATED"}
+{"at":"2026-10-04T09:38:15.095Z","status":200,"ms":300,"bundle":"index-DjfWWrFt.js","css":"index-CwiPlp2H.css","colo":"HKG","cache":"DYNAMIC","bundleStatus":200,"bundleMs":59,"bundleAge":"600","bundleCache":"HIT"}
+{"at":"2026-10-04T09:48:15.470Z","status":200,"ms":296,"bundle":"index-DjfWWrFt.js","css":"index-CwiPlp2H.css","colo":"HKG","cache":"DYNAMIC","bundleStatus":200,"bundleMs":58,"bundleAge":"1200","bundleCache":"HIT"}
+{"at":"2026-10-04T09:58:15.841Z","status":200,"ms":291,"bundle":"index-DjfWWrFt.js","css":"index-CwiPlp2H.css","colo":"HKG","cache":"DYNAMIC","bundleStatus":200,"bundleMs":49,"bundleAge":"1801","bundleCache":"HIT"}
+{"at":"2026-10-04T10:08:16.187Z","status":200,"ms":352,"bundle":"index-DjfWWrFt.js","css":"index-CwiPlp2H.css","colo":"HKG","cache":"DYNAMIC","bundleStatus":200,"bundleMs":73,"bundleAge":"2401","bundleCache":"HIT"}
+{"at":"2026-10-04T10:18:16.627Z","status":200,"ms":276,"bundle":"index-DjfWWrFt.js","css":"index-CwiPlp2H.css","colo":"NRT","cache":"DYNAMIC","bundleStatus":200,"bundleMs":184,"bundleAge":null,"bundleCache":"MISS"}
+{"at":"2026-10-04T10:28:17.105Z","status":200,"ms":289,"bundle":"index-DjfWWrFt.js","css":"index-CwiPlp2H.css","colo":"HKG","cache":"DYNAMIC","bundleStatus":200,"bundleMs":48,"bundleAge":"3602","bundleCache":"HIT"}
+{"at":"2026-10-04T10:38:17.455Z","status":200,"ms":340,"bundle":"index-DjfWWrFt.js","css":"index-CwiPlp2H.css","colo":"HKG","cache":"DYNAMIC","bundleStatus":200,"bundleMs":73,"bundleAge":"4202","bundleCache":"HIT"}
+{"at":"2026-10-04T10:48:17.882Z","status":200,"ms":300,"bundle":"index-DjfWWrFt.js","css":"index-CwiPlp2H.css","colo":"HKG","cache":"DYNAMIC","bundleStatus":200,"bundleMs":53,"bundleAge":"4803","bundleCache":"HIT"}
+{"at":"2026-10-04T10:58:18.246Z","status":200,"ms":289,"bundle":"index-DjfWWrFt.js","css":"index-CwiPlp2H.css","colo":"HKG","cache":"DYNAMIC","bundleStatus":200,"bundleMs":55,"bundleAge":"5403","bundleCache":"HIT"}
+{"at":"2026-10-04T11:08:18.598Z","status":200,"ms":401,"bundle":"index-DjfWWrFt.js","css":"index-CwiPlp2H.css","colo":"HKG","cache":"DYNAMIC","bundleStatus":200,"bundleMs":68,"bundleAge":"6004","bundleCache":"HIT"}
+{"at":"2026-10-04T11:59:53.926Z","status":200,"ms":641,"bundle":"index-DjfWWrFt.js","css":"index-CwiPlp2H.css","colo":"HKG","cache":"DYNAMIC","bundleStatus":200,"bundleMs":100,"bundleAge":null,"bundleCache":"REVALIDATED"}
+{"at":"2026-10-05T04:03:03.500Z","error":"fetch failed","ms":36}
