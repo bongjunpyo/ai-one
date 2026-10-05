@@ -76,7 +76,7 @@
   <tr><th style="width:52px">#</th><th style="width:170px">주제</th><th>결정</th><th style="width:70px">상태</th></tr>
   <tr><td>2.1</td><td>DB 이관</td><td>해커톤 DB는 비우고 새 구조로 시작. Alembic 도입(첫 리비전 = 새 스키마 baseline). 기존 계정·저장 로드맵은 옮기지 않음. 학과 JSON은 스크립트로 <code>mjc-</code> 접두사 부여 + 자동 검사.</td><td><span class="badge ok">확정</span></td></tr>
   <tr><td>2.2</td><td>공통 스키마</td><td>학교당 설정 파일 1개 <code>data/schools/{school_id}.json</code>. 학과 데이터는 <code>data/depts/{school_id}/</code> 아래. 서버 기동 시 읽어 <code>schools</code> 테이블에 적재.</td><td><span class="badge ok">확정</span></td></tr>
-  <tr><td>2.3</td><td>어댑터</td><td>입구는 학교마다 다르고 출구는 동일(학과 JSON + <code>_report.json</code>). 어댑터 4개: 명지(기존 pipeline 포장) · 배화(HTML 표) · 숭의(형태 미확인) · <b>관리자 업로드(CSV/XLSX)</b>.</td><td><span class="badge ok">확정</span></td></tr>
+  <tr><td>2.3</td><td>어댑터</td><td>입구는 학교마다 다르고 출구는 동일(학과 JSON + <code>_report.json</code>). 어댑터 4개: 명지(기존 pipeline 포장) · 배화(HTML 표) · 숭의(HTML 표 확인 → <b>업로드로 대체</b>, 10-05) ·<b>관리자 업로드(CSV/XLSX)</b>.</td><td><span class="badge ok">확정</span></td></tr>
   <tr><td>2.4</td><td>졸업요건</td><td>규칙을 <b>판정 규칙</b>(검증기가 ✓/✗)과 <b>안내 규칙</b>(판정 없이 안내만)으로 나눠 설정 파일에 기록. 규칙마다 출처 URL + 확인 날짜.</td><td><span class="badge ok">확정</span></td></tr>
   <tr><td>2.5</td><td>NCS</td><td>표 3개(<code>ncs_units</code>·<code>ncs_unit_certs</code>·<code>dept_ncs_links</code>). 학과 직무 라벨 ↔ NCS 세분류 연결은 <b>이름 자동 매칭 후보 → 팀원 확인 → 파일 저장</b>. 미연결은 숫자로 노출.</td><td><span class="badge ok">확정</span></td></tr>
   <tr><td>2.6</td><td>요구 항목 사전</td><td>Q-Net 국가자격 전체 + NCS 능력단위명. 사전 한 줄 = 정식 이름·코드·별명들[]. 별명은 팀원이 채우고 "미분류 상위 50개"를 보며 키움. AI 사용 없음.</td><td><span class="badge ok">확정</span></td></tr>
@@ -185,8 +185,8 @@
   <tr><th style="width:110px">어댑터</th><th>입구</th><th>상태</th><th>비고</th></tr>
   <tr><td><code>mjc</code></td><td>학교 게시판(menu_idx=2207) 순회 → 교육과정 PDF → 코드 파싱(LLM 폴백)</td><td><span class="badge fact">있음</span></td><td>기존 <code>pipeline/collect.py · extract_all.py · parse_table.py · collect_dept_info.py</code>를 위 규약으로 감싼다. 로직 수정 없음, 출력에 접두사·school_id만 추가</td></tr>
   <tr><td><code>baewha</code></td><td>학과 페이지 HTML 본문 표(학년·학기·과목코드·이수구분·교과목명·학점·이론/실습) 파싱. 자격증은 별도 섹션 텍스트. 지난 교육과정 드롭다운 있음</td><td><span class="badge draft">작성 예정</span></td><td>컴퓨터공학과 페이지 1곳만 확인됨. <b>다른 학과도 같은 구조인지 미확인</b> → 3개 학과 샘플로 먼저 확인</td></tr>
-  <tr><td><code>soongeui</code></td><td><span class="badge todo">미확인</span> 공식 사이트·교육과정 공개 형태를 사람이 브라우저로 먼저 확인</td><td><span class="badge todo">미확인</span></td><td>전문대학포털(procollege.kr)에서 학과 목록만 확인됨. 형태 확인 후 배화처럼 코드 작성하거나, 아래 업로드 어댑터로 대체</td></tr>
-  <tr><td><code>upload</code></td><td>관리자가 <b>공통 양식 CSV/XLSX</b>를 업로드</td><td><span class="badge ok">신규 채택</span></td><td>§13 미채택 제안 → 채택. 용도 ① 숭의 보험 ② "새 학교 = 설정 파일 + 표 1개" 시연 ③ 결정 17 지표 증명. <b>관리자 전용 경로</b>로만 노출</td></tr>
+  <tr><td><code>soongeui</code></td><td>공식 사이트 <code>www.sewu.ac.kr</code>(<code>sewc.ac.kr</code>은 포털·평생교육원). 학과별 <code>/{학과}/education/program.do</code> HTML 표(<code>table.sewc-table</code>, 열: 학년·학기·코드·교과목명·상세·학점) 파싱. 서버 렌더링이라 JS 불필요. 과목 설명은 각 행의 팝업 마크업에 포함</td><td><span class="badge todo">미작성 (업로드로 대체)</span></td><td>10-05 6개 학과(문헌정보·패션디자인·소프트웨어융합·유아교육·호텔관광·시각디자인) 같은 구조 확인 <span class="badge fact">확인됨</span>. 주의: ① 학년도 드롭다운에 2026년만 있음 → 지난 교육과정 수집 불가 ② 교양 일부 행은 코드 없음·학점 <code>-</code> ③ 과목 설명 채움률 학과마다 다름(호텔관광 0/57) ④ <b>robots.txt가 ClaudeBot·GPTBot 등 AI 크롤러를 전면 차단</b>(<code>*</code>는 허용) <br><b>10-05 결정: 자동 수집 어댑터를 만들지 않고 <code>upload</code> 어댑터로 대체.</b> 이유: robots.txt 취지 존중 + 2026년 이전 입학생 교육과정은 사이트에 없어 어차피 업로드 필요. 학교 동의를 받으면 위 구조로 어댑터 작성 가능(참고용으로 보존)</td></tr>
+  <tr><td><code>upload</code></td><td>관리자(= <b>서비스 운영팀, 우리</b>. 학교 직원 아님)가 <b>공통 양식 CSV/XLSX</b>를 업로드</td><td><span class="badge ok">신규 채택</span></td><td>§13 미채택 제안 → 채택. 용도 ① <b>숭의 정식 수집 경로</b>(10-05 결정) ② "새 학교 = 설정 파일 + 표 1개" 시연 ③ 결정 17 지표 증명. <b>관리자 전용 경로</b>로만 노출</td></tr>
 </table>
 
 <h3>업로드 어댑터 — 공통 양식 (CSV 열)</h3>
@@ -220,13 +220,13 @@ talent_type, ncs(Y|N), field_based(Y|N)
 <h3>배화·숭의 조사 체크리스트 (담당자가 학칙·교육과정 페이지를 보고 채움)</h3>
 <table>
   <tr><th>조사 항목</th><th>명지 값 (참고)</th><th>배화</th><th>숭의</th></tr>
-  <tr><td>2년제 / 3년제 전공 최소 학점</td><td>45 / 66</td><td><span class="badge todo">미확인</span></td><td><span class="badge todo">미확인</span></td></tr>
-  <tr><td>교양필수 학점 + 지정 과목명</td><td>3 (인성채플 1 + 성경과삶 2)</td><td><span class="badge todo">미확인</span></td><td><span class="badge todo">미확인</span></td></tr>
-  <tr><td>최소 재학 학기</td><td>4 / 6</td><td><span class="badge todo">미확인</span></td><td><span class="badge todo">미확인</span></td></tr>
-  <tr><td>채플·종교 과목 유무</td><td>있음</td><td><span class="badge todo">미확인</span></td><td><span class="badge todo">미확인</span></td></tr>
-  <tr><td>졸업인증제·비교과 요건 (→ 안내 규칙 후보)</td><td>미조사</td><td><span class="badge todo">미확인</span></td><td><span class="badge todo">미확인</span></td></tr>
-  <tr><td>교육과정 적용 연도 기준 (입학년도? 현재년도?)</td><td><span class="badge todo">미확인</span></td><td><span class="badge todo">미확인</span> (지난 교육과정 드롭다운 있어 유리)</td><td><span class="badge todo">미확인</span></td></tr>
-  <tr><td>출처 URL + 확인 날짜</td><td>—</td><td></td><td></td></tr>
+  <tr><td>2년제 / 3년제 전공 최소 학점</td><td>45 / 66</td><td><span class="badge todo">미확인</span></td><td>입학년도별(학칙 제41조②): 2025~2026 입학 <b>57 / 87</b>, 2027~ 입학 <b>51 / 78</b>, 2024 이전 입학은 전공 최소 학점 규정 없음. 총 졸업학점은 75 / 110(2018 이전 80 / 120)</td></tr>
+  <tr><td>교양필수 학점 + 지정 과목명</td><td>3 (인성채플 1 + 성경과삶 2)</td><td><span class="badge todo">미확인</span></td><td>교양필수 2025~ 입학 <b>8</b>, 2019~2024 입학 2. 교양 최소 12 / 18(2025~). 교육과정표 "교양필수" 표기 예: 기독교와윤리 2 · 지속가능발전과ESG경영 2 (8학점 전체 목록은 어댑터로 집계)</td></tr>
+  <tr><td>최소 재학 학기</td><td>4 / 6</td><td><span class="badge todo">미확인</span></td><td>4 / 6 (학칙 제6조 수업연한 2·3년. 재학연한 제한 없음)</td></tr>
+  <tr><td>채플·종교 과목 유무</td><td>있음</td><td><span class="badge todo">미확인</span></td><td>있음. 대학예배(채플) <b>재학 전 학기 P</b>가 졸업자격 — 학점 과목 아님 → <code>injected_courses</code>가 아니라 안내 규칙. 종교 교양필수 "기독교와윤리"(2)는 교육과정표에 있음</td></tr>
+  <tr><td>졸업인증제·비교과 요건 (→ 안내 규칙 후보)</td><td>미조사</td><td><span class="badge todo">미확인</span></td><td>학칙에 졸업인증제 조항 없음(검색 확인). 안내 규칙 후보: 채플 전 학기 P, 총 졸업학점</td></tr>
+  <tr><td>교육과정 적용 연도 기준 (입학년도? 현재년도?)</td><td><span class="badge todo">미확인</span></td><td><span class="badge todo">미확인</span> (지난 교육과정 드롭다운 있어 유리)</td><td>졸업학점은 <b>입학년도</b> 기준(학칙 표가 입학년도별). 단 사이트 교육과정표는 2026년만 공개 → 이전 입학생 교육과정은 업로드로 보완</td></tr>
+  <tr><td>출처 URL + 확인 날짜</td><td>—</td><td></td><td><code>sewu.ac.kr/sewu/life/academic07.do</code>(졸업) · <code>/sewu/life/chapel01.do</code>(채플) · <code>/sewu/life/rules.do</code> "1-2. 학칙"(2026.9.1. 개정본) · 학과 <code>/{학과}/education/program.do</code> — 2026-10-05</td></tr>
 </table>
 <div class="box warn">배화 교육과정 표에 "총계 135학점"이 표기돼 있다고 인수인계 §8에 적혀 있으나, 이것이 졸업학점인지 개설학점 합계인지는 미확인입니다. 조사 때 구분해 주세요.</div>
 
@@ -356,9 +356,9 @@ talent_type, ncs(Y|N), field_based(Y|N)
 <p>아래는 아직 사실로 확인되지 않은 것이다. 설계·신청서에서 확정처럼 쓰지 않는다.</p>
 <table>
   <tr><th>항목</th><th>영향</th><th>확인 방법</th><th>담당</th></tr>
-  <tr><td>숭의여대 공식 사이트 · 교육과정 공개 형태</td><td>어댑터 작성 가능 여부. 불가 시 업로드 어댑터</td><td>사람이 브라우저로 접속. 학과 페이지 2~3개 캡처</td><td>미정</td></tr>
+  <tr><td><s>숭의여대 공식 사이트 · 교육과정 공개 형태</s> <span class="badge fact">확인됨</span></td><td>HTML 표 확인. robots.txt AI 크롤러 차단 → <b>업로드 어댑터로 대체 결정</b>(§4 표)</td><td>10-05 브라우저 확인(이슈 #1)</td><td>—</td></tr>
   <tr><td>배화 다른 학과 페이지가 컴퓨터공학과와 같은 구조인지</td><td>배화 어댑터 범용성</td><td>비공학 학과 3곳 페이지 확인</td><td>미정</td></tr>
-  <tr><td>배화·숭의 졸업요건·특수 규칙·교육과정 적용 연도</td><td>2.4 설정 파일</td><td>§5 체크리스트로 학칙·교육과정 페이지 조사</td><td>미정</td></tr>
+  <tr><td>배화 졸업요건·특수 규칙·교육과정 적용 연도 (숭의는 10-05 §5 채움)</td><td>2.4 설정 파일</td><td>§5 체크리스트로 학칙·교육과정 페이지 조사</td><td>미정</td></tr>
   <tr><td>배화·숭의 학생 이메일 도메인 · 발급 절차</td><td>로그인(결정 9)</td><td>각 학교 정보전산 안내 페이지 확인</td><td>미정</td></tr>
   <tr><td>사람인 앱 승인 조건·기간 · 학생 계정 승인 여부 · 일일 한도 수치</td><td>수집 계획, 상위 직무 개수</td><td><b>10-12 전에 앱 등록 신청</b>. 승인 전엔 수동 샘플</td><td>미정</td></tr>
   <tr><td>사람인 응답에 공고 본문 포함 여부</td><td>사전 매칭 재현율</td><td>키 수령 후 샘플 1건 전체 필드 확인. 없으면 title·keyword·job-code만으로 설계 유지</td><td>미정</td></tr>
@@ -376,7 +376,7 @@ talent_type, ncs(Y|N), field_based(Y|N)
   <li>NCS 파일 적재 → 자동 후보 → 팀원 확인 → <code>dept_links/mjc.json</code> (2.5) · 이슈 #40 수정</li>
   <li>Q-Net 사전 + 능력단위 사전 + 매칭기 + 미분류 집계 (2.6)</li>
   <li>사람인 수집기(수동 샘플 먼저) + 필터 함수 + 공고 테이블 (2.7·2.8)</li>
-  <li>업로드 어댑터 · 배화 어댑터 (2.3) — 배화는 중간보고서 범위, 숭의는 확인 후</li>
+  <li>업로드 어댑터 · 배화 어댑터 (2.3) — 배화는 중간보고서 범위, 숭의는 업로드 어댑터로 적재(공통 양식 CSV 작성, 기한 12-11)</li>
 </ol>
 <p class="small">설계 승인 전 코드 작성 금지 원칙에 따라 이 문서는 설계만 담는다. 위 순서는 3/5~5/5 설계가 끝난 뒤 5/5 일정표에서 다시 배치한다.</p>
 
