@@ -186,8 +186,10 @@
   <tr><td><code>mjc</code></td><td>학교 게시판(menu_idx=2207) 순회 → 교육과정 PDF → 코드 파싱(LLM 폴백)</td><td><span class="badge fact">있음</span></td><td>기존 <code>pipeline/collect.py · extract_all.py · parse_table.py · collect_dept_info.py</code>를 위 규약으로 감싼다. 로직 수정 없음, 출력에 접두사·school_id만 추가</td></tr>
   <tr><td><code>baewha</code></td><td>학과 페이지 HTML 본문 표(학년·학기·과목코드·이수구분·교과목명·학점·이론/실습) 파싱. 자격증은 별도 섹션 텍스트. 지난 교육과정 드롭다운 있음</td><td><span class="badge draft">본선 진출 후 작성</span></td><td>10-05 7개 학과(컴퓨터공학·세무회계·아동심리·글로벌호텔관광·식품영양·패션산업·사회복지) 같은 표 구조 확인 <span class="badge fact">확인됨</span>. 표는 <b>전공만</b>(교양은 menuId=3331 별도 표, 학기 표기 없음). 이수구분: 학부공통전공·전공직업기초·일반전공·융복합전공(필수/선택 구분 없음). 학년·학기 칸은 rowspan. 지난 교육과정은 PDF. robots.txt는 학과 페이지 허용(AI 크롤러 별도 차단 없음)</td></tr>
   <tr><td><code>soongeui</code></td><td>공식 사이트 <code>www.sewu.ac.kr</code>(<code>sewc.ac.kr</code>은 포털·평생교육원). 학과별 <code>/{학과}/education/program.do</code> HTML 표(<code>table.sewc-table</code>, 열: 학년·학기·코드·교과목명·상세·학점) 파싱. 서버 렌더링이라 JS 불필요. 과목 설명은 각 행의 팝업 마크업에 포함</td><td><span class="badge todo">미작성 (업로드로 대체)</span></td><td>10-05 6개 학과(문헌정보·패션디자인·소프트웨어융합·유아교육·호텔관광·시각디자인) 같은 구조 확인 <span class="badge fact">확인됨</span>. 주의: ① 학년도 드롭다운에 2026년만 있음 → 지난 교육과정 수집 불가 ② 교양 일부 행은 코드 없음·학점 <code>-</code> ③ 과목 설명 채움률 학과마다 다름(호텔관광 0/57) ④ <b>robots.txt가 ClaudeBot·GPTBot 등 AI 크롤러를 전면 차단</b>(<code>*</code>는 허용) <br><b>10-05 결정: 자동 수집 어댑터를 만들지 않고 <code>upload</code> 어댑터로 대체.</b> 이유: robots.txt 취지 존중 + 2026년 이전 입학생 교육과정은 사이트에 없어 어차피 업로드 필요. 학교 동의를 받으면 위 구조로 어댑터 작성 가능(참고용으로 보존)<br><b>자료 확보는 예선 통과 후 진행</b>: 학과·교무처에 교육과정 파일(2026년 이전 입학생분 포함) 요청 → 공통 양식으로 변환·업로드. 사이트 표 수기 전사는 하지 않음</td></tr>
-  <tr><td><code>upload</code></td><td>관리자(= <b>서비스 운영팀, 우리</b>. 학교 직원 아님)가 <b>공통 양식 CSV/XLSX</b>를 업로드</td><td><span class="badge ok">신규 채택</span></td><td>§13 미채택 제안 → 채택. 용도 ① <b>숭의 정식 수집 경로</b>(10-05 결정) ② "새 학교 = 설정 파일 + 표 1개" 시연 ③ 결정 17 지표 증명. <b>관리자 전용 경로</b>로만 노출</td></tr>
+  <tr><td><code>upload</code></td><td>관리자(= <b>서비스 운영팀, 우리</b>. 학교 직원 아님)가 <b>공통 양식 CSV/XLSX</b>를 업로드</td><td><span class="badge ok">신규 채택</span></td><td>§13 미채택 제안 → 채택. 용도 ① <b>숭의 시연 자료 경로</b>(10-05 결정, 아래 정책) ② "새 학교 = 설정 파일 + 표 1개" 시연 ③ 결정 17 지표 증명. <b>관리자 전용 경로</b>로만 노출</td></tr>
 </table>
+
+<div class="box warn"><b>타 학교 데이터 정책 (10-05 결정)</b> — 운영 주체는 명지전문대 학생팀이다. 학교 협약 없이 다른 학교 학생의 개인정보(이메일·수강 기록)를 받지 않는다.<br>① <b>예선(~11-06)</b>: 명지만 운영. 배화·숭의는 "구조 조사 완료"로만 언급.<br>② <b>본선(시연 한정)</b>: 공개 교육과정·졸업요건으로 만든 <b>시연용 데이터 + 테스트 계정</b>만 사용. 그 학교 실제 학생 가입 없음, 학교 로고 미사용, 화면에 "시연용 · 해당 학교와 무관" 표시. 숭의는 학교 자료를 받지 못하면 시연에서 제외.<br>③ <b>정식 서비스</b>: 학교와 협약 → 자료 공식 수령 → 개인정보 처리방침 갖춘 뒤 실제 학생 로그인(학교 이메일 도메인) 개방.<br>대회 규정상 문제없는지 운영측·멘토 확인 권장.</div>
 
 <h3>업로드 어댑터 — 공통 양식 (CSV 열)</h3>
 <pre>dept_id, dept_name, years, course_name, year, semester, credits, category(전공|교양), required(Y|N),
@@ -359,7 +361,7 @@ talent_type, ncs(Y|N), field_based(Y|N)
   <tr><td><s>숭의여대 공식 사이트 · 교육과정 공개 형태</s> <span class="badge fact">확인됨</span></td><td>HTML 표 확인. robots.txt AI 크롤러 차단 → <b>업로드 어댑터로 대체 결정</b>(§4 표)</td><td>10-05 브라우저 확인(이슈 #1)</td><td>—</td></tr>
   <tr><td><s>배화 다른 학과 페이지가 컴퓨터공학과와 같은 구조인지</s> <span class="badge fact">확인됨</span></td><td>배화 어댑터 범용성</td><td>10-05 7개 학과 동일 구조(§4 표, 이슈 #2)</td><td>—</td></tr>
   <tr><td><s>배화 졸업요건·특수 규칙·교육과정 적용 연도</s> <span class="badge fact">확인됨</span></td><td>2.4 설정 파일</td><td>10-05 §5 채움(최소 재학 학기의 학칙 조항만 미확인)</td><td>—</td></tr>
-  <tr><td>배화·숭의 학생 이메일 도메인 · 발급 절차</td><td>로그인(결정 9)</td><td>공개 페이지에 학생 메일 안내 없음(10-05). 단서: 배화 교수 <code>@baewha.ac.kr</code>(MX 메일플러그), <code>g.baewha.ac.kr</code>은 Google Workspace MX → 학생용 후보. 숭의 <code>sewu.ac.kr</code>·<code>sewc.ac.kr</code> 모두 자체 메일서버. <b>재학생 1명 또는 학교 전산팀에 확인 필요</b></td><td>미정</td></tr>
+  <tr><td>배화·숭의 학생 이메일 도메인 · 발급 절차</td><td>로그인(결정 9)</td><td>공개 페이지에 학생 메일 안내 없음(10-05). 단서: 배화 교수 <code>@baewha.ac.kr</code>(MX 메일플러그), <code>g.baewha.ac.kr</code>은 Google Workspace MX → 학생용 후보. 숭의 <code>sewu.ac.kr</code>·<code>sewc.ac.kr</code> 모두 자체 메일서버. <b>시연은 테스트 계정이라 불필요. 정식 서비스 전환(학교 협약) 때 학교에서 받음</b></td><td>정식 전환 시</td></tr>
   <tr><td>사람인 앱 승인 조건·기간 · 학생 계정 승인 여부 · 일일 한도 수치</td><td>수집 계획, 상위 직무 개수</td><td><b>10-12 전에 앱 등록 신청</b>. 승인 전엔 수동 샘플</td><td>미정</td></tr>
   <tr><td>사람인 응답에 공고 본문 포함 여부</td><td>사전 매칭 재현율</td><td>키 수령 후 샘플 1건 전체 필드 확인. 없으면 title·keyword·job-code만으로 설계 유지</td><td>미정</td></tr>
   <tr><td>NCS 공공데이터 실제 컬럼</td><td>2.5 테이블 컬럼</td><td>공공데이터포털에서 파일 내려받아 헤더 확인</td><td>미정</td></tr>
@@ -376,7 +378,7 @@ talent_type, ncs(Y|N), field_based(Y|N)
   <li>NCS 파일 적재 → 자동 후보 → 팀원 확인 → <code>dept_links/mjc.json</code> (2.5) · 이슈 #40 수정</li>
   <li>Q-Net 사전 + 능력단위 사전 + 매칭기 + 미분류 집계 (2.6)</li>
   <li>사람인 수집기(수동 샘플 먼저) + 필터 함수 + 공고 테이블 (2.7·2.8)</li>
-  <li><b>본선 진출 후(11-12~)</b>: 업로드 어댑터 · 배화 어댑터 (2.3) — 중간보고서(11-06)는 명지만 (10-05 결정: 11-06은 명지만, 배화·숭의는 본선 진출 후), 숭의는 업로드 어댑터로 적재(<b>예선 통과 후</b> 학교에 자료 요청 → 공통 양식 CSV 작성, 기한 12-11)</li>
+  <li><b>본선 진출 시, 시연 한정(11-13~)</b>: 업로드 어댑터 · 배화 어댑터 (2.3). 정식 도입은 학교 협약 후(§4 정책) — 중간보고서(11-06)는 명지만 (10-05 결정: 11-06은 명지만, 배화·숭의는 본선 진출 후), 숭의는 업로드 어댑터로 적재(<b>예선 통과 후</b> 학교에 자료 요청 → 공통 양식 CSV 작성, 기한 12-11)</li>
 </ol>
 <p class="small">설계 승인 전 코드 작성 금지 원칙에 따라 이 문서는 설계만 담는다. 위 순서는 3/5~5/5 설계가 끝난 뒤 5/5 일정표에서 다시 배치한다.</p>
 
