@@ -129,7 +129,7 @@
 <h3>방침</h3>
 <ul>
   <li><b>시각 디자인은 Figma</b>에서 나중에 진행한다. 이 문서는 화면 목록, 화면별로 있어야 하는 정보, 호출할 API, 상태 표현 규칙만 정한다.</li>
-  <li>구현은 React 또는 Vue 같은 프레임워크로 한다. <span class="badge draft">초안</span> <b>React 추천</b> — 해커톤 웹(<code>web/</code>: React + Vite + Tailwind)의 화면·<code>lib/</code> 코드(예: <code>jobmatch.js</code>)를 재사용할 수 있고 팀이 이미 경험이 있다. Vue로 갈 때는 재사용분이 줄어든다.</li>
+  <li>구현은 React 또는 Vue 같은 프레임워크로 한다. <span class="badge ok">확정</span> <b>React</b>(이슈 #6) — 해커톤 웹(<code>web/</code>: React + Vite + Tailwind)의 화면·<code>lib/</code> 코드(예: <code>jobmatch.js</code>)를 재사용할 수 있고 팀이 이미 경험이 있다. Vue로 가면 재사용분이 줄어 11-06 범위가 위험해져 채택하지 않았다.</li>
   <li>디자인이 나오면 Figma의 디자인 데이터를 읽어 구현에 연결할 수 있다(별도 안내).</li>
   <li><b>게스트 모드는 없다</b>(v2 결정 9). 비로그인 사용자는 공개 소개 페이지만 보고, 로드맵·추천·자격증·진행 관리는 모두 학교 이메일 로그인 후 쓴다(결정 16과 한 쌍). 그래서 모든 API 경로에 세션이 있어 "학교 섞임 방지" 원칙과 충돌하지 않는다.</li>
 </ul>
@@ -182,7 +182,7 @@
   <tr><td><b>로그인이 필요해요 · 세션 만료</b></td><td>비로그인 접근 또는 세션 만료 — 소개 페이지로 안내(게스트 모드 없음)</td><td>전 화면</td></tr>
   <tr><td>로딩 · 네트워크 오류 · 서버 오류(인증 DB 장애는 코어와 분리)</td><td>일반 상태. 해커톤은 인증 DB가 죽어도 코어는 계속 동작</td><td>전 화면</td></tr>
 </table>
-<p class="small">표시 규칙: 불확실 상태는 색만으로 구분하지 않고 문구를 함께 둔다(접근성). 모바일 우선 여부·다크 모드는 Figma 단계에서 정한다 <span class="badge todo">미확인</span>.</p>
+<p class="small">표시 규칙: 불확실 상태는 색만으로 구분하지 않고 문구를 함께 둔다(접근성). <span class="badge ok">확정</span> 데스크톱 우선 + 모바일 열람 가능(이슈 #6): 11-06은 로드맵 표·행선판 트랙을 넓은 화면 기준으로 만들고 모바일에서는 깨지지 않는 수준까지만 맞춘다(현재 <code>web/</code>는 반응형 클래스가 거의 없음). 다크 모드는 Figma 단계에서 정한다 <span class="badge todo">미확인</span>.</p>
 
 <!-- 4 -->
 <h2>4. 5.3 평가 지표 <span class="badge draft">초안</span></h2>
@@ -286,7 +286,7 @@ AI는 "판단"이 아니라 "입력을 정리하고 후보를 제안하는 곳"�
   <tr><th>항목</th><th>영향</th><th>확인 방법</th><th>담당</th></tr>
   <tr><td>팀 인원 · 역할(신청서 역할 칸)</td><td>1단계 심사 20점</td><td>10-12 전 확정</td><td>준표</td></tr>
   <tr><td>신청서 AI 도구 선택지(7개)·실제 입력 화면</td><td>신청서 제출</td><td><code>mjc-aion.org/team/apply</code> 확인</td><td>미정</td></tr>
-  <tr><td>프론트 프레임워크(React/Vue) · Figma 일정 · 모바일 우선 여부</td><td>S4~S9 구현 일정</td><td>팀 결정, 디자인 담당 지정</td><td>미정</td></tr>
+  <tr><td>프론트 프레임워크(React/Vue) · Figma 일정 · 모바일 우선 여부</td><td>S4~S9 구현 일정</td><td>팀 결정, 디자인 담당 지정</td><td>10-05 결정(이슈 #6): React 유지 · 데스크톱 우선+모바일 열람 · Figma는 10-12 이전 착수, S1·S2·S4~S9를 10-19까지 먼저 완료하고 S3·S10~S13은 구현과 병행 <span class="badge ok">확정</span>. 담당은 프론트 이동제·백엔드 봉준표(이슈 기재)</td></tr>
   <tr><td><code>server/metrics.py</code>를 지표 측정에 확장할 수 있는지</td><td>M1·M9 측정 방식</td><td>코드 확인</td><td>10-05 확인: M1은 <code>metrics.py</code>가 이미 측정(학교 인자 추가 필요). M9는 로드맵 생성이 불필요한 집계라 <code>build_report.py</code>/<code>_report.json</code> 쪽에 두고 한 표로 합쳐 표시 <span class="badge fact">확인됨</span> (이슈 #8)</td></tr>
   <tr><td>FactChat 키 발급 · 호출당 실제 크레딧</td><td>M2·M8</td><td>10-05 확인: 무료 nano API 불가, 한도 120건/분, 키는 개인 계정·개발/시연 전용. 타 학교 실사용자 없음(시연 한정 정책)이라 "학교 키로 타 학교 요청" 질문은 해당 없음. 키 발급 후 실측</td><td>미정</td></tr>
   <tr><td><s>배화·숭의의 개설 학기 표기·현장중심 표시</s> <span class="badge fact">확인됨</span></td><td>시점 계산 전제(4.2), 현장중심 표시(3.5)</td><td>10-05 확인(이슈 #2): 학기 표기 있음(예외 있음), 현장중심 표시 없음</td><td>—</td></tr>
