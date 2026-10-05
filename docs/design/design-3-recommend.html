@@ -212,11 +212,11 @@ score(job)       = interest(job) × feasibility(job)
 <table>
   <tr><th style="width:170px">항목</th><th>값</th></tr>
   <tr><td>엔드포인트</td><td>FactChat OpenAI 호환 API(<code>https://factchat-cloud.mindlogic.ai/v1/gateway</code>)</td></tr>
-  <tr><td>모델</td><td><b>가장 저렴한 모델</b>(후보: GPT-5 nano → mini). 태그 정답셋(40문장)으로 정확도를 비교해 "정확도가 비슷한 가장 싼 모델"로 결정(5/5 평가). 추론 강도는 최소.</td></tr>
+  <tr><td>모델</td><td><b>가장 저렴한 모델</b>(후보, 크레딧/1K 토큰: GPT-6 Luna(입력 0.1 / 출력 0.5) · Solar Mini 4(0.1 / 0.4, 한국어) · Gemini 3.5 Flash-Lite(0.3 / 2.5) · Claude 4.5 Haiku(1 / 5)). <b>무료 모델(gpt-5-nano 등)은 게이트웨이 API에서 제외</b>되고 gpt-5.4-nano·mini는 레거시라 후보에서 뺌 <span class="badge fact">10-05 Mindlogic 문서 확인</span>. 태그 정답셋(40문장)으로 정확도를 비교해 "정확도가 비슷한 가장 싼 모델"로 결정(5/5 평가). 추론 강도는 최소.</td></tr>
   <tr><td>온도·제한</td><td>온도 0 · 출력 토큰 상한(태그 id 5개면 충분) · <b>시간 제한 10초 · 재시도 1회</b></td></tr>
-  <tr><td>키</td><td><b>팀 공용 키 1개.</b> 2/5 학교 설정의 <code>llm.key_ref</code>는 값만 두고 이 단계에서는 사용하지 않는다(2/5가 3/5에 넘긴 "FactChat 키 단순화"의 결정). 학교별 키가 필요해지면 그때 활성화한다.</td></tr>
+  <tr><td>키</td><td><b>팀 공용 키 1개 = 봉준표 개인 계정에서 발급한 키</b>(10-05 결정). 크레딧은 키를 만든 계정에서 차감(그룹 → 조직 → 개인 순). <b>용도는 개발 테스트·시연에만</b> 한정하고 공개 운영에는 쓰지 않는다. 정식 서비스는 학교·Mindlogic과 별도 협의. 키는 환경 변수로만 두고 저장소에 넣지 않으며, 노출 시 즉시 해지(/keys/revoke). 2/5 학교 설정의 <code>llm.key_ref</code>는 값만 두고 이 단계에서는 사용하지 않는다(2/5가 3/5에 넘긴 "FactChat 키 단순화"의 결정). 학교별 키가 필요해지면 그때 활성화한다.</td></tr>
   <tr><td>호출 제한</td><td>사용자당 <b>분당 3회 · 일 30회</b> 정도 <span class="badge draft">초안</span> — 비용·남용 방지. 초과 시 ②·③ 경로로 자동 전환(오류가 아님).</td></tr>
-  <tr><td>호출 한도(서비스)</td><td>FactChat 일반 한도 120회/분 <span class="badge fact">확인됨</span> 내에서 설정.</td></tr>
+  <tr><td>호출 한도(서비스)</td><td>게이트웨이 공통 한도 <b>회원당 60초에 120건</b>(초과 시 429 + Retry-After) <span class="badge fact">확인됨</span> 내에서 설정. 호출당 크레딧은 응답의 <code>credits</code>, 잔액은 <code>GET /v1/gateway/credits/</code>로 확인. 크레딧 소진(402)·한도 초과(429)는 별명 폴백으로 처리.</td></tr>
 </table>
 
 <h3>보안 · 개인정보 <span class="badge draft">초안</span></h3>
@@ -262,7 +262,7 @@ score(job)       = interest(job) × feasibility(job)
   <tr><td>태그 사전 초안 작성·별명 보강의 담당과 소요</td><td>3.1이 전부 사람 손에 의존</td><td>초안 50개를 한 번에 작성하는 데 걸리는 시간을 한 학과로 시험(예: 정보통신공학과 → 태그 → 직무까지 끝까지)</td><td>미정</td></tr>
   <tr><td>NCS 실제 연결률 (학과 라벨 → 세분류)</td><td>3.2 추천 품질, NCS 미연결 학과 비율</td><td>2.5 스크립트로 자동 후보를 뽑고 팀원 확인 후 <code>_report.json</code>의 연결률 확인</td><td>미정</td></tr>
   <tr><td><s>배화·숭의 교육과정의 "현장중심" 표시 유무</s> <span class="badge fact">확인됨</span></td><td>3.5 표시 가능 여부 → 두 학교는 배지 대신 "현장중심 표시 과목이 없어요" 안내</td><td>10-05 전 학과 표 확인: 표시 없음(이슈 #2)</td><td>—</td></tr>
-  <tr><td>FactChat 무료 nano 모델의 API 크레딧·분당 한도, 학교 키 사용 조건</td><td>3.6 모델 선택과 폴백 빈도</td><td>키 수령 후 호출당 <code>credits</code> 확인, 학교 공지·문의</td><td>미정</td></tr>
+  <tr><td>FactChat 호출당 실제 크레딧(관심사 문장 1건)</td><td>3.6 모델 선택과 폴백 빈도</td><td>10-05 확인: 무료 nano는 API 불가, 한도 120건/분, 단가표 있음. 추정 1회 약 0.25크레딧(GPT-6 Luna, 입력 1.5K·출력 0.2K 가정) — <b>키 발급 후 응답 <code>credits</code>로 실측</b></td><td>미정</td></tr>
   <tr><td>초안 값(<code>FLOOR 0.2</code>, <code>TOP_N 3</code>, 공고 임계 5, 입력 300자, 호출 제한)</td><td>순위·표시 품질</td><td>태그 정답셋과 가상 사용자 20명으로 민감도 확인(5/5 평가), 필요 시 조정</td><td>미정</td></tr>
   <tr><td>사람인 키·약관, 공고 본문 필드</td><td>3.4 ② 정렬이 공고 빈도에 의존</td><td>2/5 §11의 확인 방법 그대로. 키가 없으면 ②는 NCS 순으로 동작</td><td>미정</td></tr>
 </table>
