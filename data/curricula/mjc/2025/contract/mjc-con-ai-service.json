@@ -1,19 +1,19 @@
 {
   "school_id": "mjc",
-  "dept_id": "mjc-con-digital-content",
-  "dept_name": "디지털콘텐츠융합과",
+  "dept_id": "mjc-con-ai-service",
+  "dept_name": "스마트건설공학과",
   "program": "contract",
   "entry_year": 2025,
   "years": 2,
   "source": {
-    "title": "2025학년도 조기취업형 계약학과 교과과정표(디지털콘텐츠융합과)",
-    "data_idx": "BD0000000551",
-    "file": "2025/contract/디지털콘텐츠융합과_BF0000000612.pdf",
-    "sha256": "8601e9f4f32e30b362e3f750203eee1390531c334da348323511455bfbfec605"
+    "title": "2025학년도 조기취업형 계약학과 교과과정표(스마트건설공학과)",
+    "data_idx": "BD0000000549",
+    "file": "2025/contract/스마트건설공학과_BF0000000610.pdf",
+    "sha256": "7dd0369e508f8db066722b3e3d567a34c7727f0283d217e1d5f3517fa1de0ca9"
   },
   "courses": [
     {
-      "name": "디지털영상연출기초",
+      "name": "도로공학",
       "year": 1,
       "semester": 1,
       "session": null,
@@ -23,69 +23,15 @@
       "credits": 3,
       "category": "전공",
       "teaching": false,
-      "theory_hours": 1,
-      "practice_hours": 2,
+      "theory_hours": 3,
+      "practice_hours": 0,
       "ncs": true,
       "field_based": false,
-      "talent_type": "디지털콘텐츠제작자",
-      "course_id": "mjc-con-digital-content-디지털영상연출기초"
+      "talent_type": "스마트건설설계전문가",
+      "course_id": "mjc-con-ai-service-도로공학"
     },
     {
-      "name": "디지털영상편집 기초",
-      "year": 1,
-      "semester": 1,
-      "session": null,
-      "offered_semesters": [
-        1
-      ],
-      "credits": 3,
-      "category": "전공",
-      "teaching": false,
-      "theory_hours": 1,
-      "practice_hours": 2,
-      "ncs": true,
-      "field_based": false,
-      "talent_type": "디지털콘텐츠제작자",
-      "course_id": "mjc-con-digital-content-디지털영상편집기초"
-    },
-    {
-      "name": "디지털콘텐츠 그래픽 기초",
-      "year": 1,
-      "semester": 1,
-      "session": null,
-      "offered_semesters": [
-        1
-      ],
-      "credits": 3,
-      "category": "전공",
-      "teaching": false,
-      "theory_hours": 1,
-      "practice_hours": 2,
-      "ncs": true,
-      "field_based": false,
-      "talent_type": "디지털콘텐츠제작자",
-      "course_id": "mjc-con-digital-content-디지털콘텐츠그래픽기초"
-    },
-    {
-      "name": "디지털 콘텐츠 트렌드 이해",
-      "year": 1,
-      "semester": 1,
-      "session": null,
-      "offered_semesters": [
-        1
-      ],
-      "credits": 3,
-      "category": "전공",
-      "teaching": false,
-      "theory_hours": 1,
-      "practice_hours": 2,
-      "ncs": true,
-      "field_based": false,
-      "talent_type": "디지털마케터",
-      "course_id": "mjc-con-digital-content-디지털콘텐츠트렌드이해"
-    },
-    {
-      "name": "디지털마케팅이해",
+      "name": "측량학 및 실습",
       "year": 1,
       "semester": 1,
       "session": null,
@@ -99,11 +45,65 @@
       "practice_hours": 1,
       "ncs": true,
       "field_based": false,
-      "talent_type": "디지털마케터",
-      "course_id": "mjc-con-digital-content-디지털마케팅이해"
+      "talent_type": "스마트건설설계전문가",
+      "course_id": "mjc-con-ai-service-측량학및실습"
     },
     {
-      "name": "디지털 콘텐츠 글쓰기 실습",
+      "name": "구조역학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스마트건설설계전문가",
+      "course_id": "mjc-con-ai-service-구조역학"
+    },
+    {
+      "name": "지반공학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스마트건설설계전문가",
+      "course_id": "mjc-con-ai-service-지반공학"
+    },
+    {
+      "name": "산업실무실습Ⅰ",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스마트건설설계전문가",
+      "course_id": "mjc-con-ai-service-산업실무실습1"
+    },
+    {
+      "name": "드론이론 및 원리",
       "year": 1,
       "semester": 1,
       "session": null,
@@ -117,14 +117,14 @@
       "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "디지털콘텐츠제작자",
-      "course_id": "mjc-con-digital-content-디지털콘텐츠글쓰기실습"
+      "talent_type": "스마트건설설계전문가",
+      "course_id": "mjc-con-ai-service-드론이론및원리"
     },
     {
-      "name": "방송영상조명실습",
+      "name": "드론사진측량학",
       "year": 1,
       "semester": 1,
-      "session": "summer",
+      "session": null,
       "offered_semesters": [
         1
       ],
@@ -135,29 +135,47 @@
       "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "디지털콘텐츠제작자",
-      "course_id": "mjc-con-digital-content-방송영상조명실습"
+      "talent_type": "스마트건설설계전문가",
+      "course_id": "mjc-con-ai-service-드론사진측량학"
     },
     {
-      "name": "검색광고마케팅 이해",
+      "name": "응용측량 및 실습(하계)",
       "year": 1,
       "semester": 1,
-      "session": "summer",
+      "session": null,
       "offered_semesters": [
         1
       ],
       "credits": 3,
       "category": "전공",
       "teaching": false,
-      "theory_hours": 2,
-      "practice_hours": 1,
+      "theory_hours": 1,
+      "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "디지털마케터",
-      "course_id": "mjc-con-digital-content-검색광고마케팅이해"
+      "talent_type": "스마트건설설계전문가",
+      "course_id": "mjc-con-ai-service-응용측량및실습하계"
     },
     {
-      "name": "모션그랙픽 기초",
+      "name": "토목시공학(하계)",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스마트건설설계전문가",
+      "course_id": "mjc-con-ai-service-토목시공학하계"
+    },
+    {
+      "name": "연약지반 개량 및 지반설계 실무",
       "year": 1,
       "semester": 2,
       "session": null,
@@ -171,11 +189,11 @@
       "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "디지털콘텐츠제작자",
-      "course_id": "mjc-con-digital-content-모션그랙픽기초"
+      "talent_type": "스마트건설설계전문가",
+      "course_id": "mjc-con-ai-service-연약지반개량및지반설계실무"
     },
     {
-      "name": "디지털 영상편집 심화",
+      "name": "교량설계실무",
       "year": 1,
       "semester": 2,
       "session": null,
@@ -189,11 +207,11 @@
       "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "디지털콘텐츠제작자",
-      "course_id": "mjc-con-digital-content-디지털영상편집심화"
+      "talent_type": "스마트건설설계전문가",
+      "course_id": "mjc-con-ai-service-교량설계실무"
     },
     {
-      "name": "디지털콘텐츠 그래픽 심화",
+      "name": "도로설계실무",
       "year": 1,
       "semester": 2,
       "session": null,
@@ -207,11 +225,11 @@
       "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "디지털콘텐츠제작자",
-      "course_id": "mjc-con-digital-content-디지털콘텐츠그래픽심화"
+      "talent_type": "스마트건설설계전문가",
+      "course_id": "mjc-con-ai-service-도로설계실무"
     },
     {
-      "name": "디저털마케팅전략",
+      "name": "드론영상 3D해석",
       "year": 1,
       "semester": 2,
       "session": null,
@@ -225,11 +243,11 @@
       "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "디지털마케터",
-      "course_id": "mjc-con-digital-content-디저털마케팅전략"
+      "talent_type": "스마트건설설계전문가",
+      "course_id": "mjc-con-ai-service-드론영상3d해석"
     },
     {
-      "name": "디지털 콘텐츠 아이디어 발상",
+      "name": "터널설계 공학",
       "year": 1,
       "semester": 2,
       "session": null,
@@ -243,11 +261,11 @@
       "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "디지털마케터",
-      "course_id": "mjc-con-digital-content-디지털콘텐츠아이디어발상"
+      "talent_type": "스마트건설설계전문가",
+      "course_id": "mjc-con-ai-service-터널설계공학"
     },
     {
-      "name": "디지털영상촬영기법",
+      "name": "마이다스구조해석실무(동계)",
       "year": 1,
       "semester": 2,
       "session": null,
@@ -261,14 +279,14 @@
       "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "디지털마케터",
-      "course_id": "mjc-con-digital-content-디지털영상촬영기법"
+      "talent_type": "스마트건설설계전문가",
+      "course_id": "mjc-con-ai-service-마이다스구조해석실무동계"
     },
     {
-      "name": "모션그랙픽 스튜디오",
+      "name": "마이다스지반해석실무(동계)",
       "year": 1,
       "semester": 2,
-      "session": "winter",
+      "session": null,
       "offered_semesters": [
         2
       ],
@@ -279,29 +297,11 @@
       "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "디지털콘텐츠제작자",
-      "course_id": "mjc-con-digital-content-모션그랙픽스튜디오"
+      "talent_type": "스마트건설설계전문가",
+      "course_id": "mjc-con-ai-service-마이다스지반해석실무동계"
     },
     {
-      "name": "라이브스튜디오",
-      "year": 1,
-      "semester": 2,
-      "session": "winter",
-      "offered_semesters": [
-        2
-      ],
-      "credits": 3,
-      "category": "전공",
-      "teaching": false,
-      "theory_hours": 1,
-      "practice_hours": 2,
-      "ncs": true,
-      "field_based": false,
-      "talent_type": "디지털콘텐츠제작자",
-      "course_id": "mjc-con-digital-content-라이브스튜디오"
-    },
-    {
-      "name": "디지털 콘텐츠 스튜디오",
+      "name": "도로종합설계실무",
       "year": 2,
       "semester": 1,
       "session": null,
@@ -315,11 +315,11 @@
       "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "디지털콘텐츠제작자",
-      "course_id": "mjc-con-digital-content-디지털콘텐츠스튜디오"
+      "talent_type": "스마트건설설계전문가",
+      "course_id": "mjc-con-ai-service-도로종합설계실무"
     },
     {
-      "name": "디지털 그래픽 스튜디오",
+      "name": "드론영상 3D모델링설계실무",
       "year": 2,
       "semester": 1,
       "session": null,
@@ -333,11 +333,11 @@
       "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "디지털콘텐츠제작자",
-      "course_id": "mjc-con-digital-content-디지털그래픽스튜디오"
+      "talent_type": "스마트건설설계전문가",
+      "course_id": "mjc-con-ai-service-드론영상3d모델링설계실무"
     },
     {
-      "name": "디지털 영상제작 프로젝트",
+      "name": "터널해석실무",
       "year": 2,
       "semester": 1,
       "session": null,
@@ -351,11 +351,11 @@
       "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "디지털콘텐츠제작자",
-      "course_id": "mjc-con-digital-content-디지털영상제작프로젝트"
+      "talent_type": "스마트건설설계전문가",
+      "course_id": "mjc-con-ai-service-터널해석실무"
     },
     {
-      "name": "디지털 마케팅 프로젝트",
+      "name": "BIM설계실무",
       "year": 2,
       "semester": 1,
       "session": null,
@@ -369,11 +369,11 @@
       "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "디지털마케터",
-      "course_id": "mjc-con-digital-content-디지털마케팅프로젝트"
+      "talent_type": "스마트건설설계전문가",
+      "course_id": "mjc-con-ai-service-bim설계실무"
     },
     {
-      "name": "현장직무훈련(OJT)",
+      "name": "현장직무훈련OJT",
       "year": 2,
       "semester": 1,
       "session": null,
@@ -385,10 +385,10 @@
       "teaching": false,
       "theory_hours": 0,
       "practice_hours": 3,
-      "ncs": true,
+      "ncs": false,
       "field_based": false,
-      "talent_type": "디지털마케터",
-      "course_id": "mjc-con-digital-content-현장직무훈련ojt"
+      "talent_type": "스마트건설설계전문가",
+      "course_id": "mjc-con-ai-service-현장직무훈련ojt"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "school_id": "mjc",
-  "dept_id": "mjc-뷰티스킨케어전공-2024",
+  "dept_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메",
   "dept_name": "뷰티매니지먼트과 뷰티스킨케어전공",
   "program": "regular",
   "entry_year": 2024,
@@ -28,7 +28,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "피부미용사",
-      "course_id": "mjc-뷰티스킨케어전공-2024-피부학"
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-피부학"
     },
     {
       "name": "화장품성분학",
@@ -46,7 +46,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "피부미용사",
-      "course_id": "mjc-뷰티스킨케어전공-2024-화장품성분학"
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-화장품성분학"
     },
     {
       "name": "기초에스테틱",
@@ -64,7 +64,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "피부미용사",
-      "course_id": "mjc-뷰티스킨케어전공-2024-기초에스테틱"
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-기초에스테틱"
     },
     {
       "name": "기초슬리밍케어",
@@ -82,7 +82,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "피부미용사",
-      "course_id": "mjc-뷰티스킨케어전공-2024-기초슬리밍케어"
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-기초슬리밍케어"
     },
     {
       "name": "트렌드뷰티케어Ⅰ",
@@ -100,7 +100,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "피부미용사",
-      "course_id": "mjc-뷰티스킨케어전공-2024-트렌드뷰티케어1"
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-트렌드뷰티케어1"
     },
     {
       "name": "다이어트건강관리실습",
@@ -118,7 +118,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "피부미용사",
-      "course_id": "mjc-뷰티스킨케어전공-2024-다이어트건강관리실습"
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-다이어트건강관리실습"
     },
     {
       "name": "쁘띠스킨케어",
@@ -136,7 +136,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "피부미용사",
-      "course_id": "mjc-뷰티스킨케어전공-2024-쁘띠스킨케어"
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-쁘띠스킨케어"
     },
     {
       "name": "메디컬에스테틱기기관리",
@@ -154,7 +154,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "피부미용사",
-      "course_id": "mjc-뷰티스킨케어전공-2024-메디컬에스테틱기기관리"
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-메디컬에스테틱기기관리"
     },
     {
       "name": "메디컬슬리밍케어",
@@ -172,7 +172,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "피부미용사",
-      "course_id": "mjc-뷰티스킨케어전공-2024-메디컬슬리밍케어"
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-메디컬슬리밍케어"
     },
     {
       "name": "살롱에스테틱",
@@ -190,7 +190,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "피부미용사",
-      "course_id": "mjc-뷰티스킨케어전공-2024-살롱에스테틱"
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-살롱에스테틱"
     },
     {
       "name": "맞춤형화장품조제관리사",
@@ -208,7 +208,7 @@
       "ncs": false,
       "field_based": false,
       "talent_type": "피부미용사",
-      "course_id": "mjc-뷰티스킨케어전공-2024-맞춤형화장품조제관리사"
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-맞춤형화장품조제관리사"
     },
     {
       "name": "왁싱자격증",
@@ -226,7 +226,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "피부미용사",
-      "course_id": "mjc-뷰티스킨케어전공-2024-왁싱자격증"
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-왁싱자격증"
     },
     {
       "name": "뷰티소셜미디어제작실습",
@@ -244,7 +244,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "피부미용사",
-      "course_id": "mjc-뷰티스킨케어전공-2024-뷰티소셜미디어제작실습"
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-뷰티소셜미디어제작실습"
     },
     {
       "name": "아로마테라피&조향",
@@ -262,7 +262,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "피부미용사",
-      "course_id": "mjc-뷰티스킨케어전공-2024-아로마테라피&조향"
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-아로마테라피&조향"
     },
     {
       "name": "창업메디컬에스테틱실무",
@@ -280,7 +280,7 @@
       "ncs": false,
       "field_based": false,
       "talent_type": "피부미용사",
-      "course_id": "mjc-뷰티스킨케어전공-2024-창업메디컬에스테틱실무"
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-창업메디컬에스테틱실무"
     },
     {
       "name": "컨투어아티스트Ⅰ",
@@ -298,7 +298,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "피부미용사",
-      "course_id": "mjc-뷰티스킨케어전공-2024-컨투어아티스트1"
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-컨투어아티스트1"
     },
     {
       "name": "피부미용국가자격증",
@@ -316,7 +316,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "피부미용사",
-      "course_id": "mjc-뷰티스킨케어전공-2024-피부미용국가자격증"
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-피부미용국가자격증"
     },
     {
       "name": "화장품샘플링제조실무",
@@ -334,7 +334,7 @@
       "ncs": false,
       "field_based": false,
       "talent_type": "피부미용사",
-      "course_id": "mjc-뷰티스킨케어전공-2024-화장품샘플링제조실무"
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-화장품샘플링제조실무"
     },
     {
       "name": "브랜드화장품포트폴리오",
@@ -352,7 +352,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "피부미용사",
-      "course_id": "mjc-뷰티스킨케어전공-2024-브랜드화장품포트폴리오"
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-브랜드화장품포트폴리오"
     },
     {
       "name": "상품∙기획∙BM실무",
@@ -370,7 +370,7 @@
       "ncs": false,
       "field_based": false,
       "talent_type": "피부미용사",
-      "course_id": "mjc-뷰티스킨케어전공-2024-상품∙기획∙bm실무"
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-상품∙기획∙bm실무"
     },
     {
       "name": "컨투어아티스트Ⅱ",
@@ -388,7 +388,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "피부미용사",
-      "course_id": "mjc-뷰티스킨케어전공-2024-컨투어아티스트2"
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-컨투어아티스트2"
     },
     {
       "name": "뷰티테라피케이스스터디",
@@ -406,7 +406,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "피부미용사",
-      "course_id": "mjc-뷰티스킨케어전공-2024-뷰티테라피케이스스터디"
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-뷰티테라피케이스스터디"
     }
   ]
 }

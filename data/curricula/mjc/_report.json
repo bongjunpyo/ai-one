@@ -589,7 +589,7 @@
     },
     {
       "file": "2025/contract/뮤직콘텐츠기획과_BF0000000615.pdf",
-      "dept_id": "mjc-con-music-content",
+      "dept_id": "mjc-con-ai-music-content",
       "entry_year": 2025,
       "program": "contract",
       "courses": 21,
@@ -616,7 +616,7 @@
     },
     {
       "file": "2025/contract/디지털콘텐츠융합과_BF0000000612.pdf",
-      "dept_id": "mjc-con-digital-content",
+      "dept_id": "mjc-con-ai-content",
       "entry_year": 2025,
       "program": "contract",
       "courses": 21,
@@ -634,7 +634,7 @@
     },
     {
       "file": "2025/contract/스마트건설공학과_BF0000000610.pdf",
-      "dept_id": "mjc-con-smart-construction",
+      "dept_id": "mjc-con-ai-service",
       "entry_year": 2025,
       "program": "contract",
       "courses": 21,
@@ -1174,7 +1174,7 @@
     },
     {
       "file": "2024/contract/뮤직콘텐츠기획과_BF0000000546.pdf",
-      "dept_id": "mjc-con-music-content",
+      "dept_id": "mjc-con-ai-music-content",
       "entry_year": 2024,
       "program": "contract",
       "courses": 21,
@@ -1203,7 +1203,7 @@
     },
     {
       "file": "2024/contract/디지털콘텐츠융합과_BF0000000543.pdf",
-      "dept_id": "mjc-con-digital-content",
+      "dept_id": "mjc-con-ai-content",
       "entry_year": 2024,
       "program": "contract",
       "courses": 21,
@@ -1221,7 +1221,7 @@
     },
     {
       "file": "2024/contract/스마트건설공학과_BF0000000540.pdf",
-      "dept_id": "mjc-con-smart-construction",
+      "dept_id": "mjc-con-ai-service",
       "entry_year": 2024,
       "program": "contract",
       "courses": 21,
@@ -1464,7 +1464,7 @@
     },
     {
       "file": "2024/regular/뷰티_뷰티스킨케어전공_BF0000000512.pdf",
-      "dept_id": "mjc-뷰티스킨케어전공-2024",
+      "dept_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메",
       "entry_year": 2024,
       "program": "regular",
       "courses": 22,

@@ -12,7 +12,7 @@
 
 - 자동 갱신 없음: 사람이 실행한다. 같은 입력이면 같은 출력(멱등).
 - 자격 사전: `data/dict/certifications.json`(어학·대한상의, 수동) + `certifications_qnet.json`(수집). 별명 충돌은 실행 시 오류.
-- 학과 코드: `data/schools/mjc_units.json` — 과정별 `{슬러그: [제목·표기들]}`. 이름이 바뀐 학과는 같은 슬러그에 묶는다(과목 ID가 연도를 넘어 이어짐). 확인 안 된 개명은 `_unconfirmed_renames`.
+- 학과 코드: `data/schools/mjc_units.json` — 과정별 `{슬러그: [제목·표기들]}`. 이름이 바뀐 학과는 같은 슬러그에 묶는다(과목 ID가 연도를 넘어 이어짐).
 - 학기 표기: `1학기(하계)`→ semester 1 + session summer, `1,2학기`→ semester 1 + offered_semesters [1,2]. 이수구분 `전공(교직)과정`→ 전공 + teaching.
 - 학교 설정: `data/schools/mjc.json` (졸업요건 — 확인 안 된 항목은 `unverified`에 둔다).
 - 테스트: `uv run pytest` (Q-Net 파서 fixture는 공공데이터포털 명세 기반 — 실제 응답 확인 후 교체)

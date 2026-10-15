@@ -1,15 +1,15 @@
 {
   "school_id": "mjc",
-  "dept_id": "mjc-con-music-content",
+  "dept_id": "mjc-con-ai-music-content",
   "dept_name": "뮤직콘텐츠기획과",
   "program": "contract",
-  "entry_year": 2024,
+  "entry_year": 2025,
   "years": 2,
   "source": {
-    "title": "2024학년도 조기취업형 계약학과 교과과정표(뮤직콘텐츠기획과)",
-    "data_idx": "BD0000000489",
-    "file": "2024/contract/뮤직콘텐츠기획과_BF0000000546.pdf",
-    "sha256": "611a1cc9ebbd4e59042d2ad75b4d6d9e1696d4895f27de3a1c4d92966d3e4b9c"
+    "title": "2025학년도 조기취업형 계약학과 교과과정표(뮤직콘텐츠기획과)",
+    "data_idx": "BD0000000554",
+    "file": "2025/contract/뮤직콘텐츠기획과_BF0000000615.pdf",
+    "sha256": "0957cd71f67427dabbb5276cd701d3a567adf28657b58ad9856b1f3ab0ba88da"
   },
   "courses": [
     {
@@ -27,26 +27,8 @@
       "practice_hours": 1,
       "ncs": false,
       "field_based": false,
-      "talent_type": "음악콘텐츠제작자",
-      "course_id": "mjc-con-music-content-실용음악기초이론"
-    },
-    {
-      "name": "뮤직프로듀싱의 이해",
-      "year": 1,
-      "semester": 1,
-      "session": null,
-      "offered_semesters": [
-        1
-      ],
-      "credits": 3,
-      "category": "전공",
-      "teaching": false,
-      "theory_hours": 2,
-      "practice_hours": 1,
-      "ncs": true,
-      "field_based": false,
-      "talent_type": "음악콘텐츠제작자",
-      "course_id": "mjc-con-music-content-뮤직프로듀싱의이해"
+      "talent_type": "음악콘텐츠제작",
+      "course_id": "mjc-con-ai-music-content-실용음악기초이론"
     },
     {
       "name": "콘텐츠기획",
@@ -63,29 +45,11 @@
       "practice_hours": 1,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠유통·서비스사무원",
-      "course_id": "mjc-con-music-content-콘텐츠기획"
+      "talent_type": "음악콘텐츠유통서비스",
+      "course_id": "mjc-con-ai-music-content-콘텐츠기획"
     },
     {
-      "name": "빅데이터기반홍보마케팅",
-      "year": 1,
-      "semester": 1,
-      "session": null,
-      "offered_semesters": [
-        1
-      ],
-      "credits": 3,
-      "category": "전공",
-      "teaching": false,
-      "theory_hours": 2,
-      "practice_hours": 1,
-      "ncs": true,
-      "field_based": false,
-      "talent_type": "음악콘텐츠유통·서비스사무원",
-      "course_id": "mjc-con-music-content-빅데이터기반홍보마케팅"
-    },
-    {
-      "name": "영상콘텐츠제작1",
+      "name": "영상콘텐츠제작",
       "year": 1,
       "semester": 1,
       "session": null,
@@ -99,8 +63,26 @@
       "practice_hours": 3,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠제작자",
-      "course_id": "mjc-con-music-content-영상콘텐츠제작1"
+      "talent_type": "음악콘텐츠제작",
+      "course_id": "mjc-con-ai-music-content-영상콘텐츠제작"
+    },
+    {
+      "name": "실용음악작곡",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "음악콘텐츠제작",
+      "course_id": "mjc-con-ai-music-content-실용음악작곡"
     },
     {
       "name": "대중음악론",
@@ -117,8 +99,26 @@
       "practice_hours": 1,
       "ncs": false,
       "field_based": false,
-      "talent_type": "음악콘텐츠제작자",
-      "course_id": "mjc-con-music-content-대중음악론"
+      "talent_type": "음악콘텐츠",
+      "course_id": "mjc-con-ai-music-content-대중음악론"
+    },
+    {
+      "name": "빅데이터 기반 홍보마케팅",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "음악콘텐츠유통서비스",
+      "course_id": "mjc-con-ai-music-content-빅데이터기반홍보마케팅"
     },
     {
       "name": "산업실무실습",
@@ -135,8 +135,8 @@
       "practice_hours": 3,
       "ncs": false,
       "field_based": false,
-      "talent_type": "음악콘텐츠제작자",
-      "course_id": "mjc-con-music-content-산업실무실습"
+      "talent_type": "음악콘텐츠제작",
+      "course_id": "mjc-con-ai-music-content-산업실무실습"
     },
     {
       "name": "콘텐츠유통1",
@@ -153,26 +153,8 @@
       "practice_hours": 1,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠유통·서비스사무원",
-      "course_id": "mjc-con-music-content-콘텐츠유통1"
-    },
-    {
-      "name": "실용음악작곡",
-      "year": 1,
-      "semester": 2,
-      "session": null,
-      "offered_semesters": [
-        2
-      ],
-      "credits": 3,
-      "category": "전공",
-      "teaching": false,
-      "theory_hours": 1,
-      "practice_hours": 2,
-      "ncs": false,
-      "field_based": false,
-      "talent_type": "음악콘텐츠제작자",
-      "course_id": "mjc-con-music-content-실용음악작곡"
+      "talent_type": "음악콘텐츠유통서비스",
+      "course_id": "mjc-con-ai-music-content-콘텐츠유통1"
     },
     {
       "name": "사운드디자인",
@@ -189,8 +171,26 @@
       "practice_hours": 3,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠제작자",
-      "course_id": "mjc-con-music-content-사운드디자인"
+      "talent_type": "음악콘텐츠제작",
+      "course_id": "mjc-con-ai-music-content-사운드디자인"
+    },
+    {
+      "name": "뮤직프로듀싱의 이해",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "음악콘텐츠제작",
+      "course_id": "mjc-con-ai-music-content-뮤직프로듀싱의이해"
     },
     {
       "name": "SNS 활용기법",
@@ -207,8 +207,8 @@
       "practice_hours": 1,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠제작자",
-      "course_id": "mjc-con-music-content-sns활용기법"
+      "talent_type": "음악콘텐츠제작",
+      "course_id": "mjc-con-ai-music-content-sns활용기법"
     },
     {
       "name": "콘텐츠마케팅1",
@@ -225,11 +225,11 @@
       "practice_hours": 1,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠유통·서비스사무원",
-      "course_id": "mjc-con-music-content-콘텐츠마케팅1"
+      "talent_type": "음악콘텐츠유통서비스",
+      "course_id": "mjc-con-ai-music-content-콘텐츠마케팅1"
     },
     {
-      "name": "영상콘텐츠제작2",
+      "name": "AI기반영상콘텐츠제작",
       "year": 1,
       "semester": 2,
       "session": null,
@@ -243,11 +243,11 @@
       "practice_hours": 3,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠제작자",
-      "course_id": "mjc-con-music-content-영상콘텐츠제작2"
+      "talent_type": "음악콘텐츠제작",
+      "course_id": "mjc-con-ai-music-content-ai기반영상콘텐츠제작"
     },
     {
-      "name": "콘텐츠인문학",
+      "name": "콘텐츠 인문학",
       "year": 1,
       "semester": 2,
       "session": null,
@@ -261,8 +261,8 @@
       "practice_hours": 1,
       "ncs": false,
       "field_based": false,
-      "talent_type": "음악콘텐츠제작자",
-      "course_id": "mjc-con-music-content-콘텐츠인문학"
+      "talent_type": "음악콘텐츠",
+      "course_id": "mjc-con-ai-music-content-콘텐츠인문학"
     },
     {
       "name": "실용음악제작1",
@@ -279,8 +279,8 @@
       "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠제작자",
-      "course_id": "mjc-con-music-content-실용음악제작1"
+      "talent_type": "음악콘텐츠제작",
+      "course_id": "mjc-con-ai-music-content-실용음악제작1"
     },
     {
       "name": "디지털 스토리텔링",
@@ -297,8 +297,8 @@
       "practice_hours": 1,
       "ncs": false,
       "field_based": false,
-      "talent_type": "음악콘텐츠제작자",
-      "course_id": "mjc-con-music-content-디지털스토리텔링"
+      "talent_type": "음악콘텐츠",
+      "course_id": "mjc-con-ai-music-content-디지털스토리텔링"
     },
     {
       "name": "실용음악제작2",
@@ -315,8 +315,8 @@
       "practice_hours": 3,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠제작자",
-      "course_id": "mjc-con-music-content-실용음악제작2"
+      "talent_type": "음악콘텐츠제작",
+      "course_id": "mjc-con-ai-music-content-실용음악제작2"
     },
     {
       "name": "콘텐츠마케팅2",
@@ -333,8 +333,8 @@
       "practice_hours": 1,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠유통·서비스사무원",
-      "course_id": "mjc-con-music-content-콘텐츠마케팅2"
+      "talent_type": "음악콘텐츠유통서비스",
+      "course_id": "mjc-con-ai-music-content-콘텐츠마케팅2"
     },
     {
       "name": "콘텐츠유통2",
@@ -351,8 +351,8 @@
       "practice_hours": 1,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠유통·서비스사무원",
-      "course_id": "mjc-con-music-content-콘텐츠유통2"
+      "talent_type": "음악콘텐츠유통서비스",
+      "course_id": "mjc-con-ai-music-content-콘텐츠유통2"
     },
     {
       "name": "IP계약관리실무",
@@ -369,8 +369,8 @@
       "practice_hours": 1,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠유통·서비스사무원",
-      "course_id": "mjc-con-music-content-ip계약관리실무"
+      "talent_type": "음악콘텐츠유통서비스",
+      "course_id": "mjc-con-ai-music-content-ip계약관리실무"
     },
     {
       "name": "현장직무훈련(OJT)",
@@ -387,8 +387,8 @@
       "practice_hours": 3,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠유통·서비스사무원",
-      "course_id": "mjc-con-music-content-현장직무훈련ojt"
+      "talent_type": "음악콘텐츠유통서비스",
+      "course_id": "mjc-con-ai-music-content-현장직무훈련ojt"
     }
   ]
 }

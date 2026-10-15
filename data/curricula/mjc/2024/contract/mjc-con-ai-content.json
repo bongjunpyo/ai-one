@@ -1,73 +1,19 @@
 {
   "school_id": "mjc",
-  "dept_id": "mjc-con-music-content",
-  "dept_name": "뮤직콘텐츠기획과",
+  "dept_id": "mjc-con-ai-content",
+  "dept_name": "디지털콘텐츠융합과",
   "program": "contract",
-  "entry_year": 2025,
+  "entry_year": 2024,
   "years": 2,
   "source": {
-    "title": "2025학년도 조기취업형 계약학과 교과과정표(뮤직콘텐츠기획과)",
-    "data_idx": "BD0000000554",
-    "file": "2025/contract/뮤직콘텐츠기획과_BF0000000615.pdf",
-    "sha256": "0957cd71f67427dabbb5276cd701d3a567adf28657b58ad9856b1f3ab0ba88da"
+    "title": "2024학년도 조기취업형 계약학과 교과과정표(디지털콘텐츠융합과)",
+    "data_idx": "BD0000000486",
+    "file": "2024/contract/디지털콘텐츠융합과_BF0000000543.pdf",
+    "sha256": "941d17319dde7f3b57e9d1d5802eeef56c85be6a969146b4e674d7669f44d8a7"
   },
   "courses": [
     {
-      "name": "실용음악기초이론",
-      "year": 1,
-      "semester": 1,
-      "session": null,
-      "offered_semesters": [
-        1
-      ],
-      "credits": 3,
-      "category": "전공",
-      "teaching": false,
-      "theory_hours": 2,
-      "practice_hours": 1,
-      "ncs": false,
-      "field_based": false,
-      "talent_type": "음악콘텐츠제작",
-      "course_id": "mjc-con-music-content-실용음악기초이론"
-    },
-    {
-      "name": "콘텐츠기획",
-      "year": 1,
-      "semester": 1,
-      "session": null,
-      "offered_semesters": [
-        1
-      ],
-      "credits": 3,
-      "category": "전공",
-      "teaching": false,
-      "theory_hours": 2,
-      "practice_hours": 1,
-      "ncs": true,
-      "field_based": false,
-      "talent_type": "음악콘텐츠유통서비스",
-      "course_id": "mjc-con-music-content-콘텐츠기획"
-    },
-    {
-      "name": "영상콘텐츠제작",
-      "year": 1,
-      "semester": 1,
-      "session": null,
-      "offered_semesters": [
-        1
-      ],
-      "credits": 3,
-      "category": "전공",
-      "teaching": false,
-      "theory_hours": 0,
-      "practice_hours": 3,
-      "ncs": true,
-      "field_based": false,
-      "talent_type": "음악콘텐츠제작",
-      "course_id": "mjc-con-music-content-영상콘텐츠제작"
-    },
-    {
-      "name": "실용음악작곡",
+      "name": "디지털영상연출기초",
       "year": 1,
       "semester": 1,
       "session": null,
@@ -79,13 +25,13 @@
       "teaching": false,
       "theory_hours": 1,
       "practice_hours": 2,
-      "ncs": false,
+      "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠제작",
-      "course_id": "mjc-con-music-content-실용음악작곡"
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-디지털영상연출기초"
     },
     {
-      "name": "대중음악론",
+      "name": "디지털영상편집기초",
       "year": 1,
       "semester": 1,
       "session": null,
@@ -95,15 +41,51 @@
       "credits": 3,
       "category": "전공",
       "teaching": false,
-      "theory_hours": 2,
-      "practice_hours": 1,
-      "ncs": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠",
-      "course_id": "mjc-con-music-content-대중음악론"
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-디지털영상편집기초"
     },
     {
-      "name": "빅데이터 기반 홍보마케팅",
+      "name": "디지털콘텐츠그래픽기초",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-디지털콘텐츠그래픽기초"
+    },
+    {
+      "name": "디지털콘텐츠트렌드이해",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털마케터",
+      "course_id": "mjc-con-ai-content-디지털콘텐츠트렌드이해"
+    },
+    {
+      "name": "디지털마케팅이해",
       "year": 1,
       "semester": 1,
       "session": null,
@@ -117,11 +99,29 @@
       "practice_hours": 1,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠유통서비스",
-      "course_id": "mjc-con-music-content-빅데이터기반홍보마케팅"
+      "talent_type": "디지털마케터",
+      "course_id": "mjc-con-ai-content-디지털마케팅이해"
     },
     {
-      "name": "산업실무실습",
+      "name": "디지털콘텐츠글쓰기실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-디지털콘텐츠글쓰기실습"
+    },
+    {
+      "name": "방송영상조명실습",
       "year": 1,
       "semester": 1,
       "session": "summer",
@@ -131,15 +131,15 @@
       "credits": 3,
       "category": "전공",
       "teaching": false,
-      "theory_hours": 0,
-      "practice_hours": 3,
-      "ncs": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠제작",
-      "course_id": "mjc-con-music-content-산업실무실습"
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-방송영상조명실습"
     },
     {
-      "name": "콘텐츠유통1",
+      "name": "검색광고마케팅이해",
       "year": 1,
       "semester": 1,
       "session": "summer",
@@ -153,11 +153,11 @@
       "practice_hours": 1,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠유통서비스",
-      "course_id": "mjc-con-music-content-콘텐츠유통1"
+      "talent_type": "디지털마케터",
+      "course_id": "mjc-con-ai-content-검색광고마케팅이해"
     },
     {
-      "name": "사운드디자인",
+      "name": "모션그랙픽기초",
       "year": 1,
       "semester": 2,
       "session": null,
@@ -167,15 +167,15 @@
       "credits": 3,
       "category": "전공",
       "teaching": false,
-      "theory_hours": 0,
-      "practice_hours": 3,
+      "theory_hours": 1,
+      "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠제작",
-      "course_id": "mjc-con-music-content-사운드디자인"
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-모션그랙픽기초"
     },
     {
-      "name": "뮤직프로듀싱의 이해",
+      "name": "디지털영상편집심화",
       "year": 1,
       "semester": 2,
       "session": null,
@@ -185,15 +185,15 @@
       "credits": 3,
       "category": "전공",
       "teaching": false,
-      "theory_hours": 2,
-      "practice_hours": 1,
+      "theory_hours": 1,
+      "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠제작",
-      "course_id": "mjc-con-music-content-뮤직프로듀싱의이해"
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-디지털영상편집심화"
     },
     {
-      "name": "SNS 활용기법",
+      "name": "디지털콘텐츠그래픽심화",
       "year": 1,
       "semester": 2,
       "session": null,
@@ -203,15 +203,15 @@
       "credits": 3,
       "category": "전공",
       "teaching": false,
-      "theory_hours": 2,
-      "practice_hours": 1,
+      "theory_hours": 1,
+      "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠제작",
-      "course_id": "mjc-con-music-content-sns활용기법"
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-디지털콘텐츠그래픽심화"
     },
     {
-      "name": "콘텐츠마케팅1",
+      "name": "디저털마케팅전략",
       "year": 1,
       "semester": 2,
       "session": null,
@@ -221,15 +221,15 @@
       "credits": 3,
       "category": "전공",
       "teaching": false,
-      "theory_hours": 2,
-      "practice_hours": 1,
+      "theory_hours": 1,
+      "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠유통서비스",
-      "course_id": "mjc-con-music-content-콘텐츠마케팅1"
+      "talent_type": "디지털마케터",
+      "course_id": "mjc-con-ai-content-디저털마케팅전략"
     },
     {
-      "name": "AI기반영상콘텐츠제작",
+      "name": "디지털콘텐츠아이디어발상",
       "year": 1,
       "semester": 2,
       "session": null,
@@ -239,15 +239,15 @@
       "credits": 3,
       "category": "전공",
       "teaching": false,
-      "theory_hours": 0,
-      "practice_hours": 3,
+      "theory_hours": 1,
+      "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠제작",
-      "course_id": "mjc-con-music-content-ai기반영상콘텐츠제작"
+      "talent_type": "디지털마케터",
+      "course_id": "mjc-con-ai-content-디지털콘텐츠아이디어발상"
     },
     {
-      "name": "콘텐츠 인문학",
+      "name": "디지털영상촬영기법",
       "year": 1,
       "semester": 2,
       "session": null,
@@ -257,15 +257,15 @@
       "credits": 3,
       "category": "전공",
       "teaching": false,
-      "theory_hours": 2,
-      "practice_hours": 1,
-      "ncs": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠",
-      "course_id": "mjc-con-music-content-콘텐츠인문학"
+      "talent_type": "디지털마케터",
+      "course_id": "mjc-con-ai-content-디지털영상촬영기법"
     },
     {
-      "name": "실용음악제작1",
+      "name": "모션그랙픽스튜디오",
       "year": 1,
       "semester": 2,
       "session": "winter",
@@ -279,11 +279,11 @@
       "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠제작",
-      "course_id": "mjc-con-music-content-실용음악제작1"
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-모션그랙픽스튜디오"
     },
     {
-      "name": "디지털 스토리텔링",
+      "name": "라이브스튜디오",
       "year": 1,
       "semester": 2,
       "session": "winter",
@@ -293,15 +293,15 @@
       "credits": 3,
       "category": "전공",
       "teaching": false,
-      "theory_hours": 2,
-      "practice_hours": 1,
-      "ncs": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠",
-      "course_id": "mjc-con-music-content-디지털스토리텔링"
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-라이브스튜디오"
     },
     {
-      "name": "실용음악제작2",
+      "name": "디지털콘텐츠스튜디오",
       "year": 2,
       "semester": 1,
       "session": null,
@@ -311,15 +311,15 @@
       "credits": 3,
       "category": "전공",
       "teaching": false,
-      "theory_hours": 0,
-      "practice_hours": 3,
+      "theory_hours": 1,
+      "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠제작",
-      "course_id": "mjc-con-music-content-실용음악제작2"
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-디지털콘텐츠스튜디오"
     },
     {
-      "name": "콘텐츠마케팅2",
+      "name": "디지털그래픽스튜디오",
       "year": 2,
       "semester": 1,
       "session": null,
@@ -329,15 +329,15 @@
       "credits": 3,
       "category": "전공",
       "teaching": false,
-      "theory_hours": 2,
-      "practice_hours": 1,
+      "theory_hours": 1,
+      "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠유통서비스",
-      "course_id": "mjc-con-music-content-콘텐츠마케팅2"
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-디지털그래픽스튜디오"
     },
     {
-      "name": "콘텐츠유통2",
+      "name": "디지털영상제작프로젝트",
       "year": 2,
       "semester": 1,
       "session": null,
@@ -347,15 +347,15 @@
       "credits": 3,
       "category": "전공",
       "teaching": false,
-      "theory_hours": 2,
-      "practice_hours": 1,
+      "theory_hours": 1,
+      "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠유통서비스",
-      "course_id": "mjc-con-music-content-콘텐츠유통2"
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-디지털영상제작프로젝트"
     },
     {
-      "name": "IP계약관리실무",
+      "name": "디지털마케팅프로젝트",
       "year": 2,
       "semester": 1,
       "session": null,
@@ -365,12 +365,12 @@
       "credits": 3,
       "category": "전공",
       "teaching": false,
-      "theory_hours": 2,
-      "practice_hours": 1,
+      "theory_hours": 1,
+      "practice_hours": 2,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠유통서비스",
-      "course_id": "mjc-con-music-content-ip계약관리실무"
+      "talent_type": "디지털마케터",
+      "course_id": "mjc-con-ai-content-디지털마케팅프로젝트"
     },
     {
       "name": "현장직무훈련(OJT)",
@@ -387,8 +387,8 @@
       "practice_hours": 3,
       "ncs": true,
       "field_based": false,
-      "talent_type": "음악콘텐츠유통서비스",
-      "course_id": "mjc-con-music-content-현장직무훈련ojt"
+      "talent_type": "디지털마케터",
+      "course_id": "mjc-con-ai-content-현장직무훈련ojt"
     }
   ]
 }
