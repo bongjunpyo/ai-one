@@ -1,0 +1,12 @@
+[
+  {"cert_id": "lang-toeic", "name": "TOEIC", "aliases": ["토익"], "source": "language", "kind": "score", "issuer": "ETS / 한국TOEIC위원회"},
+  {"cert_id": "lang-toeic-speaking", "name": "TOEIC Speaking", "aliases": ["토익스피킹", "TOEIC SPEAKING"], "source": "language", "kind": "score", "issuer": "ETS / 한국TOEIC위원회"},
+  {"cert_id": "lang-toefl", "name": "TOEFL", "aliases": ["토플"], "source": "language", "kind": "score", "issuer": "ETS"},
+  {"cert_id": "lang-opic", "name": "OPIc", "aliases": ["오픽"], "source": "language", "kind": "score", "issuer": "ACTFL / 멀티캠퍼스"},
+  {"cert_id": "lang-jlpt", "name": "JLPT", "aliases": ["일본어능력시험"], "source": "language", "kind": "score", "issuer": "일본국제교육지원협회"},
+  {"cert_id": "lang-hsk", "name": "HSK", "aliases": ["중국어능력시험", "한어수평고시"], "source": "language", "kind": "score", "issuer": "중국 교육부 중외어언교류합작중심"},
+  {"cert_id": "lang-hskk", "name": "HSKK", "aliases": ["중국어말하기시험"], "source": "language", "kind": "score", "issuer": "중국 교육부 중외어언교류합작중심"},
+  {"cert_id": "korcham-computer", "name": "컴퓨터활용능력", "aliases": [], "source": "korcham", "kind": "exam", "issuer": "대한상공회의소"},
+  {"cert_id": "korcham-wordproc", "name": "워드프로세서", "aliases": [], "source": "korcham", "kind": "exam", "issuer": "대한상공회의소"},
+  {"cert_id": "korcham-accounting", "name": "전산회계운용사", "aliases": [], "source": "korcham", "kind": "exam", "issuer": "대한상공회의소"}
+]

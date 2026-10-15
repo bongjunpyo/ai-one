@@ -1,0 +1,20 @@
+[project]
+name = "ai-one"
+version = "0.1.0"
+description = "AI:ON 2026 — 학과 맞춤 로드맵·포트폴리오 (데이터 파이프라인)"
+requires-python = ">=3.12"
+dependencies = [
+    "defusedxml>=0.7.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+extraPaths = ["."]

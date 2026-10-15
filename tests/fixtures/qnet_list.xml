@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 명세 기반 fixture (data.go.kr 15003024 응답 항목). 실제 응답 확인 전 -->
+<response><header><resultCode>00</resultCode><resultMsg>NORMAL SERVICE.</resultMsg></header>
+<body><items>
+<item><qualgbcd>T</qualgbcd><qualgbnm>국가기술자격</qualgbnm><seriescd>03</seriescd><seriesnm>산업기사</seriesnm><jmcd>2290</jmcd><jmfldnm>정보처리산업기사</jmfldnm><obligfldcd>21</obligfldcd><obligfldnm>정보통신</obligfldnm><mdobligfldcd>211</mdobligfldcd><mdobligfldnm>정보기술</mdobligfldnm></item>
+<item><qualgbcd>S</qualgbcd><qualgbnm>국가전문자격</qualgbnm><seriescd>01</seriescd><seriesnm>전문자격</seriesnm><jmcd>9999</jmcd><jmfldnm>예시전문자격</jmfldnm><obligfldcd></obligfldcd><obligfldnm></obligfldnm><mdobligfldcd></mdobligfldcd><mdobligfldnm></mdobligfldnm></item>
+</items></body></response>

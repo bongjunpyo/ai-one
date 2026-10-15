@@ -1,0 +1,42 @@
+{
+  "school_id": "mjc",
+  "name": "명지전문대학",
+  "school_type": "junior_college",
+  "email_domains": [],
+  "status": "ready",
+  "grad_rules": [
+    {
+      "years": 3, "entry_year_from": 2026, "entry_year_to": null,
+      "major_min": 66, "liberal_required_min": 3, "min_semesters": 6,
+      "judged": ["major_min", "liberal_required_min", "min_semesters"],
+      "required_courses": [
+        {"name": "인성채플", "credits": 1, "category": "교양"},
+        {"name": "성경과삶", "credits": 2, "category": "교양"}
+      ],
+      "advisory": [
+        {"label": "총 졸업학점", "note": "110학점. 교양선택·일반선택이 데이터에 없어 판정하지 않음"}
+      ],
+      "source": "해커톤 DESIGN.md §5 / design-2 2.4", "checked_at": "2026-10-05"
+    },
+    {
+      "years": 2, "entry_year_from": 2026, "entry_year_to": null,
+      "major_min": 45, "liberal_required_min": 3, "min_semesters": 4,
+      "judged": ["major_min", "liberal_required_min", "min_semesters"],
+      "required_courses": [
+        {"name": "인성채플", "credits": 1, "category": "교양"},
+        {"name": "성경과삶", "credits": 2, "category": "교양"}
+      ],
+      "advisory": [
+        {"label": "총 졸업학점", "note": "75학점. 교양선택·일반선택이 데이터에 없어 판정하지 않음"}
+      ],
+      "source": "해커톤 DESIGN.md §5 / design-2 2.4", "checked_at": "2026-10-05"
+    }
+  ],
+  "unverified": [
+    "입학년도별 졸업요건 차이 (2025 이전 입학생)",
+    "교육과정 적용 연도 기준",
+    "학점 인정 규정 (자격증·어학 점수)",
+    "학사일정 (학기 시작·종료일)",
+    "학생 이메일 도메인"
+  ]
+}
