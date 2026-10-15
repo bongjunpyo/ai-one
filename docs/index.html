@@ -28,11 +28,12 @@ a{color:var(--ac)}code{background:rgba(127,127,127,.15);padding:1px 5px;border-r
 <tr><td><a href="handoff/index.html">handoff/index.html</a></td><td>인수인계 v1 (v2의 이전 버전, 보관)</td></tr>
 <tr><td><a href="archive-chatbot-phase/analysis.html">archive-chatbot-phase/</a></td><td>챗봇 단계 분석·검토 (방향 전환 전, 참고용)</td></tr>
 <tr><td><a href="research/ibetter/">research/ibetter/</a></td><td>ask.ibetter.kr 관찰·분석 원자료</td></tr>
+<tr><td><a href="hackathon/README.md">hackathon/</a></td><td>hackathon_mjc 원본 문서(README·CLAUDE.md·DESIGN.md·보고서). 해커톤 시점 기준이라 v2 결정과 다를 수 있음</td></tr>
 </table>
 
 <h2>폴더 규칙</h2>
 <ul>
-<li>루트에는 <code>README.md</code>와 <code>docs/</code>만 둔다.</li>
+<li>루트: <code>README.md</code> · <code>docs/</code>(문서) · <code>data/</code>(사전·학교 데이터) · <code>scripts/</code> · <code>server/</code>(FastAPI) · <code>web/</code>(프론트) · <code>pipeline/</code>(명지 수집 파이프라인). 코드는 hackathon_mjc 히스토리를 보존해 이관했다.</li>
 <li>설계 문서는 <code>docs/design/</code>, 인수인계는 <code>docs/handoff/</code>.</li>
 <li>충돌 시 우선순위: v2 결정(1~19) → 설계 문서의 새 결정. 어긋나면 문서에 명시한다.</li>
 <li>force push 금지. 수정은 새 커밋으로.</li>
