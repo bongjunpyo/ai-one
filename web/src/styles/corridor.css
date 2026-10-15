@@ -1,0 +1,416 @@
+/* 행선판 복도 3D 씬 — web/reference/walk-concept.html에서 포팅.
+   Tailwind로 옮기지 않고 손으로 튜닝한 CSS를 그대로 유지한다 (원근·세그먼트 좌표가 값에 묶여 있음).
+   색 토큰은 index.css @theme의 --color-* 를 참조한다. */
+
+.corridor {
+  --navy: var(--color-navy);
+  --navy-deep: var(--color-navy-deep);
+  --sky: var(--color-sky);
+  --sky-soft: var(--color-sky-soft);
+  --gold: var(--color-gold);
+  --hall: var(--color-hall);
+  --hall-far: #dce7f3;
+  --floor: #e7eef7;
+  --figure: var(--color-navy);
+  --ink: var(--color-ink);
+  --ink-2: var(--color-ink-2);
+  --steel: var(--color-steel);
+  --surface: #fff;
+  --edge: var(--color-edge);
+  --board: var(--color-navy);
+  --board-ink: #fff;
+  --f-mono: var(--font-mono);
+  --t-xs: 0.75rem;
+  --t-sm: 0.8125rem;
+  --t-base: 0.9375rem;
+  --t-md: 1.0625rem;
+  --t-lg: 1.5rem;
+  --t-xl: 2.25rem;
+  --gut: clamp(20px, 5vw, 64px);
+}
+
+/* 의도적 단일 테마 — 명지전문대 홈페이지처럼 밝은 낮 야외 톤으로 고정 */
+
+
+/* ================= 인트로 ================= */
+
+@media (prefers-color-scheme: dark) { .intro h1 em { color: var(--sky); } }
+
+
+/* ================= 복도 (핵심) ================= */
+
+.hallway { position: relative; height: 615vh; }
+.stage {
+  position: sticky; top: 0; height: 100vh;
+  overflow: hidden;
+  perspective: 950px;
+  perspective-origin: 50% 46%;
+  background:
+    /* 하늘 → 지평선 → 보도.
+       55% 아래는 .walkseg 바탕색(#e8edf2)과 같아야 한다 — 3D 노면 세그먼트는
+       근경 가장자리가 화면 y 59~70%에서 컬링돼 끊기는데, 톤이 다르면 그 선이 이음매로 보인다. */
+    linear-gradient(
+      #BFE0F8 0%, #D8ECFB 30%, #EDF6FE 54.6%,
+      #e8edf2 55%, #e4e9ef 100%);
+}
+/* 해 — 우상단 */
+.stage::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle 220px at 82% 12%,
+    color-mix(in srgb, var(--gold) 42%, #fff) 0%,
+    color-mix(in srgb, var(--gold) 18%, transparent) 34%,
+    transparent 62%);
+  pointer-events: none;
+}
+/* 소실점 대기 원근 — 지평선 부근만 얇게 */
+.stage::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 46% 16% at 50% 55%, rgba(255,255,255,.9), transparent 62%);
+  pointer-events: none;
+}
+/* 지평선 스카이라인 (원경 캠퍼스) */
+.skyline {
+  position: absolute; left: 0; right: 0; top: 55%;
+  height: 74px; translate: 0 -100%;
+  color: var(--navy);
+  opacity: .14;
+  pointer-events: none;
+}
+.skyline svg { width: 100%; height: 100%; display: block; }
+/* 구름 */
+.cloud {
+  position: absolute;
+  width: 150px; height: 34px; border-radius: 999px;
+  background: rgba(255,255,255,.92);
+  filter: blur(1px);
+  box-shadow: 0 6px 18px rgba(0,45,101,.05);
+  pointer-events: none;
+}
+.cloud::before, .cloud::after {
+  content: ""; position: absolute; border-radius: 50%;
+  background: inherit;
+}
+.cloud::before { width: 62px; height: 52px; left: 24px; top: -24px; }
+.cloud::after  { width: 46px; height: 38px; right: 26px; top: -16px; }
+.cloud.c1 { top: 10%; left: -160px; animation: drift 76s linear infinite; }
+.cloud.c2 { top: 22%; left: -160px; scale: .62; opacity: .8; animation: drift 104s linear infinite; animation-delay: -48s; }
+@keyframes drift { to { translate: calc(100vw + 340px) 0; } }
+/* 근경 점자블록 — 3D 노면 세그먼트는 화면 y 59~70%에서 컬링돼 유도선이 허공에서 끊긴다.
+   소실점(50% 46%)에서 노면 앵커(55%)의 46px 폭을 지나는 직선을 그대로 연장한 삼각형이라
+   3D 쪽이 어디서 잘리든 폭이 정확히 이어진다. 하단 반폭 = 23px × (100−46)/(55−46) = 138px —
+   뷰포트 높이와 무관한 상수다. 블록 무늬는 이 깊이에서 한 장이 화면을 덮으므로 단색으로 둔다. */
+.nearfield {
+  position: absolute; left: 50%; top: 46%; bottom: 0;
+  width: 276px;
+  translate: -50% 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: linear-gradient(
+    color-mix(in srgb, var(--gold) 72%, #fff) 0 6%,
+    var(--gold) 20%);
+  /* 근경일수록 옅게 — 폭이 그대로면 화면 하단을 노랑이 지배한다 */
+  mask-image: linear-gradient(#000 0 34%, rgba(0, 0, 0, 0.28) 100%);
+  pointer-events: none;
+}
+.scene {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--p, 0) * var(--depth)));
+  will-change: transform;
+}
+
+/* 도로·안전선·펜스는 역 간격(GAP) 세그먼트로 분할 —
+   한 장짜리 거대 평면은 앵커가 카메라 뒤로 가는 순간 통째로 컬링된다 */
+.walkseg {
+  position: absolute; left: 50%; top: 55%;
+  width: 520px; height: 302px;
+  translate: -50% 0;
+  transform-origin: top center;
+  background:
+    /* 중앙 점자블록 유도선 — 30cm 블록 비율 */
+    repeating-linear-gradient(
+      to bottom,
+      var(--gold) 0 26px,
+      color-mix(in srgb, var(--gold) 45%, #fff) 26px 44px
+    ) center / 46px 100% no-repeat,
+    /* 보도블록 줄눈 */
+    repeating-linear-gradient(to bottom, rgba(0,45,101,.09) 0 1.5px, transparent 1.5px 44px),
+    repeating-linear-gradient(90deg, rgba(0,45,101,.09) 0 1.5px, transparent 1.5px 74px),
+    #e8edf2;
+  pointer-events: none;
+}
+.fenceseg {
+  position: absolute; left: 50%; top: calc(55% - 14px);
+  width: 1054px; height: 14px;
+  transform-origin: left bottom;
+  /* 낮은 화단 경계석 */
+  background: linear-gradient(to bottom,
+    #d7dee6 0 4px,
+    #c3ccd6 4px 100%);
+  opacity: .95;
+  pointer-events: none;
+}
+/* 가로등 — 역 사이마다 양옆 */
+.lamp {
+  position: absolute; left: 50%; top: calc(55% - 168px);
+  width: 8px; height: 168px;
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--steel) 55%, #fff) 0%,
+    var(--steel) 45%,
+    color-mix(in srgb, var(--steel) 60%, var(--navy)) 100%);
+  border-radius: 4px 4px 0 0;
+  pointer-events: none;
+}
+.lamp::before {          /* 도로 쪽으로 뻗는 암 */
+  content: ""; position: absolute; top: 2px;
+  width: 30px; height: 6px; border-radius: 3px;
+  background: inherit;
+}
+.lamp.ls::before { left: 4px; }
+.lamp.rs::before { right: 4px; }
+.lamp::after {           /* 등 헤드 */
+  content: ""; position: absolute; top: -2px;
+  width: 16px; height: 12px; border-radius: 8px 8px 3px 3px;
+  background: var(--gold);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--gold) 55%, transparent);
+}
+.lamp.ls::after { left: 26px; }
+.lamp.rs::after { right: 26px; }
+
+/* 행선판 — 기둥 끝(판 아래 114px)이 노면(55%)에 닿도록 아래를 기준으로 앉힌다.
+   소실점(46%)에 세로 중앙 정렬하면 명패가 길수록 지면 아래로 파고들어
+   노면 평면이 그 부분을 잘라먹는다 (preserve-3d라 두 평면이 실제로 교차한다). */
+.signpost {
+  position: absolute; left: 50%; bottom: calc(45% + 114px);
+  width: min(420px, 72vw);
+  transform-style: preserve-3d;
+}
+.signboard {
+  position: relative;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 18px 20px 12px;
+  border-top: 9px solid var(--navy);          /* 노선색 띠 */
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 45, 101, .14),
+    0 3px 8px rgba(0, 26, 61, 0.16),
+    0 18px 44px rgba(0, 26, 61, 0.22);
+}
+.sign-route {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: 10px; padding-top: 9px;
+  border-top: 1px solid #e3e9f0;
+  font-size: var(--t-xs); color: var(--steel);
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.sign-route .dir {
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.sign-route .dir i {
+  font-style: normal;
+  width: 16px; height: 16px; border-radius: 50%;
+  display: inline-grid; place-items: center;
+  background: #eef2f7; color: var(--steel); font-size: 0.58rem;
+}
+.sign-route .dir.next i { background: var(--navy); color: #fff; }
+.sign-name {
+  text-align: center;
+  font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-block: 2px 0;
+  text-wrap: balance;
+}
+.sign-name small {
+  display: block; font-size: 0.6875rem; font-weight: 600;
+  color: var(--steel); letter-spacing: 0.2em; margin-top: 4px;
+}
+/* 역번호 캡슐 — 지하철 문법 */
+.sign-line {
+  position: absolute; top: 12px; left: 16px;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--navy); color: #fff;
+  display: inline-grid; place-items: center;
+  font-weight: 800; font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.plaque {
+  margin-top: 7px;
+  background: #f4f7fa;
+  color: var(--ink-2);
+  border-radius: 8px;
+  padding: 9px 14px;
+  box-shadow: inset 0 0 0 1px rgba(0,45,101,.12), 0 6px 16px rgba(0,26,61,.10);
+  display: flex; flex-direction: column; gap: 5px;
+}
+/* 행선판 인터랙션 — 클릭하면 학기 상세 */
+.signpost { cursor: pointer; }
+.signpost:hover .signboard,
+.signpost:focus-visible .signboard {
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 45, 101, .14),
+    0 3px 8px rgba(0, 26, 61, 0.16),
+    0 18px 44px rgba(0, 26, 61, 0.22),
+    0 0 0 3px color-mix(in srgb, var(--gold) 70%, transparent);
+}
+.signpost:focus-visible { outline: none; }
+
+/* 학기 상세 오버레이 */
+.course-card {
+  border-radius: 12px;
+  background: var(--sky-soft);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  padding: 12px 16px;
+}
+.course-card b { display: block; color: var(--navy); margin-bottom: 3px; }
+.course-card p { margin: 0; font-size: var(--t-sm); color: var(--ink-2); }
+.cert-card {
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--gold) 16%, var(--surface));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--gold) 55%, transparent);
+  padding: 12px 16px;
+}
+.cert-card b { display: block; color: var(--navy); margin-bottom: 3px; }
+.cert-card p { margin: 0; font-size: var(--t-sm); color: var(--ink-2); }
+
+/* 기둥 — 행선판을 바닥에 앉힌다 (.signpost 기준) */
+.pole {
+  position: absolute; top: 100%; width: 7px; height: 118px;
+  margin-top: -4px;
+  z-index: -1;
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--steel) 60%, var(--hall)) 0%,
+    var(--steel) 45%,
+    color-mix(in srgb, var(--steel) 45%, #000) 100%);
+  border-radius: 0 0 3px 3px;
+}
+.pole.l { left: 13%; }
+.pole.r { right: 13%; }
+.pole::after {              /* 바닥 접지 그림자 */
+  content: ""; position: absolute; bottom: -5px; left: 50%;
+  translate: -50% 0;
+  width: 30px; height: 9px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0,26,61,.32), transparent 70%);
+}
+.plaque ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.plaque li { font-size: var(--t-sm); color: var(--ink-2); padding-left: 12px; position: relative; }
+.plaque li::before {
+  content: ""; position: absolute; left: 0; top: .58em;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--sky);
+}
+.plaque .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.plaque .credits { font-family: var(--f-mono); font-size: var(--t-xs); color: var(--steel); }
+.cert {
+  align-self: flex-start;
+  font-size: var(--t-xs); font-weight: 700;
+  color: var(--navy-deep);
+  background: var(--gold);
+  border-radius: 4px; padding: 3px 9px;
+}
+
+/* 도착 게이트 — 행선판과 같은 이유로 아래 기준. 기둥이 없으니 노면에서 24px 띄운다 */
+.gate {
+  position: absolute; left: 50%; bottom: calc(45% + 24px);
+  width: min(520px, 82vw);
+  text-align: center;
+  transform-style: preserve-3d;
+}
+.gate-board {
+  background: linear-gradient(160deg, var(--navy), var(--navy-deep));
+  border-radius: 18px;
+  color: #fff;
+  padding: 34px 30px 30px;
+  box-shadow:
+    inset 0 0 0 2.5px var(--gold),
+    inset 0 0 0 4px rgba(255,255,255,.12),
+    0 6px 18px rgba(0, 26, 61, 0.3),
+    0 30px 80px rgba(0, 26, 61, 0.45),
+    0 0 64px color-mix(in srgb, var(--gold) 26%, transparent);
+  animation: gate-glow 2.6s ease-in-out infinite;
+}
+@keyframes gate-glow {
+  0%, 100% { box-shadow:
+    inset 0 0 0 2.5px var(--gold), inset 0 0 0 4px rgba(255,255,255,.12),
+    0 6px 18px rgba(0,26,61,.3), 0 30px 80px rgba(0,26,61,.45),
+    0 0 44px color-mix(in srgb, var(--gold) 20%, transparent); }
+  50% { box-shadow:
+    inset 0 0 0 2.5px var(--gold), inset 0 0 0 4px rgba(255,255,255,.12),
+    0 6px 18px rgba(0,26,61,.3), 0 30px 80px rgba(0,26,61,.45),
+    0 0 84px color-mix(in srgb, var(--gold) 38%, transparent); }
+}
+.gate-kicker { font-family: var(--f-mono); font-size: var(--t-xs); letter-spacing: 0.22em; color: var(--sky); }
+.gate-title { font-size: var(--t-xl); font-weight: 800; margin-block: 10px 6px; }
+.gate-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 14px;
+  background: var(--gold); color: var(--navy-deep);
+  font-weight: 800; font-size: var(--t-base);
+  border-radius: 999px; padding: 8px 20px;
+}
+.gate-badge.warn { background: var(--gold); color: var(--navy-deep, #001a3d); }
+.gate-sub { color: var(--sky); font-size: var(--t-sm); margin-top: 12px; }
+
+/* 걷는 캐릭터 — SVG 인물 (등에 가방, 걷기 사이클) */
+/* 접지점 = 그림자 중심(viewBox cy=88 → 박스의 88%)을 노면 y=80%에 앉힌다.
+   지평선이 46%라 원근상 정확한 키는 이보다 크지만(머리가 지평선에 닿는다)
+   그러면 머리가 행선판을 가린다 — 의도적으로 덜 키운다. */
+/* 배치는 복도 전용 — 트랙(.track-scene)의 walker에 새지 않게 스코프한다 */
+.corridor .walker {
+  position: absolute; left: 50%; top: 80%;
+  translate: -50% -88%;
+  scale: 1.28;
+  z-index: 5;
+  transform-origin: 50% 88%;
+}
+/* 진행 HUD — 지하철 노선도식 */
+.hud {
+  position: absolute; left: 50%; bottom: 3vh; translate: -50% 0;
+  z-index: 6;
+  display: flex; align-items: center; gap: 0;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  padding: 10px 18px;
+}
+.hud .stop {
+  width: 11px; height: 11px; border-radius: 50%;
+  border: 2.5px solid var(--figure);
+  background: var(--surface);
+  transition: background .25s, border-color .25s;
+}
+.hud .stop.past { background: var(--figure); }
+.hud .stop.here { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 30%, transparent); }
+.hud .seg { width: 26px; height: 2.5px; background: var(--edge); }
+.hud .seg.past { background: var(--figure); }
+.hud .label {
+  margin-left: 14px;
+  font-family: var(--f-mono); font-size: var(--t-xs);
+  color: var(--ink-2); letter-spacing: 0.04em;
+  min-width: 9ch;
+}
+
+/* ================= 도착 후 섹션 ================= */
+
+
+
+/* ================= reduced motion ================= */
+/* 정적 전체 보기 — prefers-reduced-motion 자동 적용 + 버튼 수동 토글(.static-mode) */
+@media (prefers-reduced-motion: reduce) {
+  .hallway { height: auto; }
+  .stage { position: relative; height: auto; overflow: visible; perspective: none; background: var(--hall); }
+  .stage::before, .stage::after { display: none; }
+  .scene { position: static; transform: none !important; display: flex; flex-direction: column; gap: 26px; padding: 48px var(--gut); align-items: center; }
+  .signpost, .gate { position: static; translate: none; transform: none !important; opacity: 1 !important; visibility: visible !important; }
+  .walkseg, .fenceseg, .lamp, .walker, .hud, .scroll-cue, .cloud, .skyline, .nearfield { display: none; }
+}
+/* 수동 전체 보기 토글은 제거 — 걷기 모드 단일 (2026-08-06 결정).
+   위 reduced-motion 블록이 접근성 폴백을 계속 담당한다. */
+
+/* 카메라 보행 바운스 — 걸음에 맞춰 시점이 미세하게 오르내린다.
+   1인칭 워킹 시뮬레이터의 핵심 단서. 진폭은 과하면 멀미를 부르므로 작게. */
+.stage.walking { animation: cam-bob var(--bob, .62s) ease-in-out infinite; }
+@keyframes cam-bob {
+  0%, 100% { perspective-origin: 50% 46%; }
+  50%      { perspective-origin: 50% 45.4%; }
+}
