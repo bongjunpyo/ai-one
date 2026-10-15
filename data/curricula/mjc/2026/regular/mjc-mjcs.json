@@ -1,0 +1,466 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-mjcs",
+  "dept_name": "컴퓨터공학과",
+  "program": "regular",
+  "entry_year": 2026,
+  "years": 3,
+  "source": {
+    "title": "2026학년도 교과과정표_컴퓨터공학과",
+    "data_idx": "BD0000000556",
+    "file": "2026/regular/컴퓨터공학과_BF0000000686.pdf",
+    "sha256": "e1270ad085f1b90fe7a9888aada3a097046f9cdfd2e83ea26951815274fb672b"
+  },
+  "courses": [
+    {
+      "name": "컴퓨터과학개론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-mjcs-컴퓨터과학개론"
+    },
+    {
+      "name": "프로그래밍언어실습I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-mjcs-프로그래밍언어실습1"
+    },
+    {
+      "name": "인터넷콘텐츠",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-mjcs-인터넷콘텐츠"
+    },
+    {
+      "name": "프로그래밍언어실습II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-mjcs-프로그래밍언어실습2"
+    },
+    {
+      "name": "인터넷프로그래밍",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-mjcs-인터넷프로그래밍"
+    },
+    {
+      "name": "데이터베이스",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-mjcs-데이터베이스"
+    },
+    {
+      "name": "자료구조",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-mjcs-자료구조"
+    },
+    {
+      "name": "인공지능시스템",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-mjcs-인공지능시스템"
+    },
+    {
+      "name": "객체지향언어",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-mjcs-객체지향언어"
+    },
+    {
+      "name": "UX/UI 프로그래밍",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-mjcs-uxui프로그래밍"
+    },
+    {
+      "name": "운영체제",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-mjcs-운영체제"
+    },
+    {
+      "name": "컴퓨터아키텍쳐",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-mjcs-컴퓨터아키텍쳐"
+    },
+    {
+      "name": "객체지향언어실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-mjcs-객체지향언어실습"
+    },
+    {
+      "name": "웹프로그래밍",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-mjcs-웹프로그래밍"
+    },
+    {
+      "name": "모바일프로그래밍",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "모바일콘텐츠개발자",
+      "course_id": "mjc-mjcs-모바일프로그래밍"
+    },
+    {
+      "name": "서버시스템관리",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-mjcs-서버시스템관리"
+    },
+    {
+      "name": "웹프로그래밍실습",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-mjcs-웹프로그래밍실습"
+    },
+    {
+      "name": "모바일프로그래밍응용",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "모바일콘텐츠개발자",
+      "course_id": "mjc-mjcs-모바일프로그래밍응용"
+    },
+    {
+      "name": "융합게임제작실습I",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "모바일콘텐츠개발자",
+      "course_id": "mjc-mjcs-융합게임제작실습1"
+    },
+    {
+      "name": "데이터통신",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-mjcs-데이터통신"
+    },
+    {
+      "name": "AI응용캡스톤디자인I",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "모바일콘텐츠개발자",
+      "course_id": "mjc-mjcs-ai응용캡스톤디자인1"
+    },
+    {
+      "name": "융합게임제작실습II",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "모바일콘텐츠개발자",
+      "course_id": "mjc-mjcs-융합게임제작실습2"
+    },
+    {
+      "name": "AI기반클라우드컴퓨팅",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-mjcs-ai기반클라우드컴퓨팅"
+    },
+    {
+      "name": "컴퓨터보안",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-mjcs-컴퓨터보안"
+    },
+    {
+      "name": "AI응용캡스톤디자인II",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "모바일콘텐츠개발자",
+      "course_id": "mjc-mjcs-ai응용캡스톤디자인2"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ import unicodedata
 _ROMAN_VALUE = {"I": 1, "V": 5, "X": 10}
 # 끝에 붙은 로마숫자만 숫자로 바꾼다. `IT활용`처럼 앞머리 영문은 건드리지 않는다.
 _TRAILING_ROMAN = re.compile(r"(?<=[^A-Za-z])([IVX](?:\s*[IVX])*)\s*$")
-_DROP = re.compile(r"[\s·•ㆍ,\-_/]")
+_DROP = re.compile(r"[\s·•ㆍ・･,\-_/]")
 
 
 def _roman_to_int(s: str) -> int:

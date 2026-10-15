@@ -1,0 +1,430 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-yde",
+  "dept_name": "청소년교육상담과",
+  "program": "regular",
+  "entry_year": 2025,
+  "years": 2,
+  "source": {
+    "title": "2025학년도 교과과정표_청소년교육상담과",
+    "data_idx": "BD0000000512",
+    "file": "2025/regular/청소년교육상담과_BF0000000575.pdf",
+    "sha256": "f047caebff92cdc5aafa85622f1d10b7e4f392fc2c55544c38f2b40a2545fec2"
+  },
+  "courses": [
+    {
+      "name": "청소년교육론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "평생교육사",
+      "course_id": "mjc-yde-청소년교육론"
+    },
+    {
+      "name": "청소년심리및상담",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "청소년지도사",
+      "course_id": "mjc-yde-청소년심리및상담"
+    },
+    {
+      "name": "청소년활동",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "청소년지도사",
+      "course_id": "mjc-yde-청소년활동"
+    },
+    {
+      "name": "성인학습및상담",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "평생교육사",
+      "course_id": "mjc-yde-성인학습및상담"
+    },
+    {
+      "name": "평생교육론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "평생교육사",
+      "course_id": "mjc-yde-평생교육론"
+    },
+    {
+      "name": "청소년여가레크레이션지도",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "청소년지도사",
+      "course_id": "mjc-yde-청소년여가레크레이션지도"
+    },
+    {
+      "name": "청소년문화",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "청소년지도사",
+      "course_id": "mjc-yde-청소년문화"
+    },
+    {
+      "name": "청소년지도방법",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "청소년지도사",
+      "course_id": "mjc-yde-청소년지도방법"
+    },
+    {
+      "name": "청소년문제와보호",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "청소년지도사",
+      "course_id": "mjc-yde-청소년문제와보호"
+    },
+    {
+      "name": "시민교육론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "평생교육사",
+      "course_id": "mjc-yde-시민교육론"
+    },
+    {
+      "name": "평생교육프로그램개발론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "평생교육사",
+      "course_id": "mjc-yde-평생교육프로그램개발론"
+    },
+    {
+      "name": "발달심리",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "청소년상담사",
+      "course_id": "mjc-yde-발달심리"
+    },
+    {
+      "name": "청소년육성제도론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "청소년지도사",
+      "course_id": "mjc-yde-청소년육성제도론"
+    },
+    {
+      "name": "청소년프로그램개발과평가",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "청소년지도사",
+      "course_id": "mjc-yde-청소년프로그램개발과평가"
+    },
+    {
+      "name": "여성교육론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "평생교육사",
+      "course_id": "mjc-yde-여성교육론"
+    },
+    {
+      "name": "평생교육방법론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "평생교육사",
+      "course_id": "mjc-yde-평생교육방법론"
+    },
+    {
+      "name": "평생교육경영론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "평생교육사",
+      "course_id": "mjc-yde-평생교육경영론"
+    },
+    {
+      "name": "상담이론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "청소년상담사",
+      "course_id": "mjc-yde-상담이론"
+    },
+    {
+      "name": "청소년기관 현장실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "청소년지도사",
+      "course_id": "mjc-yde-청소년기관현장실습"
+    },
+    {
+      "name": "청소년복지",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "청소년지도사",
+      "course_id": "mjc-yde-청소년복지"
+    },
+    {
+      "name": "직업진로설계",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "평생교육사",
+      "course_id": "mjc-yde-직업진로설계"
+    },
+    {
+      "name": "평생교육실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "평생교육사",
+      "course_id": "mjc-yde-평생교육실습"
+    },
+    {
+      "name": "집단상담의기초",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "청소년상담사",
+      "course_id": "mjc-yde-집단상담의기초"
+    }
+  ]
+}

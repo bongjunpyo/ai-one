@@ -1,0 +1,340 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-sls",
+  "dept_name": "사회체육학과",
+  "program": "advanced",
+  "entry_year": 2026,
+  "years": 2,
+  "source": {
+    "title": "2026학년도_전공심화 교과과정표_사회체육학과",
+    "data_idx": "BD0000000610",
+    "file": "2026/advanced/사회체육학과_BF0000000675.pdf",
+    "sha256": "e3a4b7e41c0021057a0dd6a6037ecbcca7df7224ab931a03f82a0f82963891e6"
+  },
+  "courses": [
+    {
+      "name": "골프스윙분석법",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회체육전문가",
+      "course_id": "mjc-adv-sls-골프스윙분석법"
+    },
+    {
+      "name": "테니스지도법",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회체육전문가",
+      "course_id": "mjc-adv-sls-테니스지도법"
+    },
+    {
+      "name": "스포츠마사지&테이핑",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회체육전문가",
+      "course_id": "mjc-adv-sls-스포츠마사지&테이핑"
+    },
+    {
+      "name": "농구지도법",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회체육전문가",
+      "course_id": "mjc-adv-sls-농구지도법"
+    },
+    {
+      "name": "탁구지도법",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회체육전문가",
+      "course_id": "mjc-adv-sls-탁구지도법"
+    },
+    {
+      "name": "특수체육",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회체육전문가",
+      "course_id": "mjc-adv-sls-특수체육"
+    },
+    {
+      "name": "여가론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회체육전문가",
+      "course_id": "mjc-adv-sls-여가론"
+    },
+    {
+      "name": "배드민턴지도법",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회체육전문가",
+      "course_id": "mjc-adv-sls-배드민턴지도법"
+    },
+    {
+      "name": "GX운동",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회체육전문가",
+      "course_id": "mjc-adv-sls-gx운동"
+    },
+    {
+      "name": "운동기능해부학",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회체육전문가",
+      "course_id": "mjc-adv-sls-운동기능해부학"
+    },
+    {
+      "name": "사회체육프로그램캡스톤디자인",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회체육전문가",
+      "course_id": "mjc-adv-sls-사회체육프로그램캡스톤디자인"
+    },
+    {
+      "name": "스포츠멘탈코칭",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회체육전문가",
+      "course_id": "mjc-adv-sls-스포츠멘탈코칭"
+    },
+    {
+      "name": "스포츠시설론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회체육전문가",
+      "course_id": "mjc-adv-sls-스포츠시설론"
+    },
+    {
+      "name": "사회체육조사연구",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회체육전문가",
+      "course_id": "mjc-adv-sls-사회체육조사연구"
+    },
+    {
+      "name": "스포츠클라이밍",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회체육전문가",
+      "course_id": "mjc-adv-sls-스포츠클라이밍"
+    },
+    {
+      "name": "체력관리학",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회체육전문가",
+      "course_id": "mjc-adv-sls-체력관리학"
+    },
+    {
+      "name": "스포츠재활요법",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회체육전문가",
+      "course_id": "mjc-adv-sls-스포츠재활요법"
+    },
+    {
+      "name": "스포츠센터실무",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회체육전문가",
+      "course_id": "mjc-adv-sls-스포츠센터실무"
+    }
+  ]
+}

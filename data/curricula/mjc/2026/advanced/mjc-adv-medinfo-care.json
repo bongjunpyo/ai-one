@@ -1,0 +1,286 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-medinfo-care",
+  "dept_name": "보건의료정보학과(요양보건관리전공)",
+  "program": "advanced",
+  "entry_year": 2026,
+  "years": 2,
+  "source": {
+    "title": "2026학년도_전공심화 교과과정표_보건의료정보학과(요양보건관리전공)",
+    "data_idx": "BD0000000613",
+    "file": "2026/advanced/요양보건관리전공_BF0000000678.pdf",
+    "sha256": "a1ffe720f16aad9f32c618eca0e5a952024a7b650e63180305d1e0f6f2730239"
+  },
+  "courses": [
+    {
+      "name": "요양보호와 인권",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "글로벌요양·돌봄전문인",
+      "course_id": "mjc-adv-medinfo-care-요양보호와인권"
+    },
+    {
+      "name": "노화와 건강증진",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "글로벌요양·돌봄전문인",
+      "course_id": "mjc-adv-medinfo-care-노화와건강증진"
+    },
+    {
+      "name": "요양보호와 생활지원 I",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 1,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "글로벌요양·돌봄전문인",
+      "course_id": "mjc-adv-medinfo-care-요양보호와생활지원1"
+    },
+    {
+      "name": "요양보호와 생활지원 II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "글로벌요양·돌봄전문인",
+      "course_id": "mjc-adv-medinfo-care-요양보호와생활지원2"
+    },
+    {
+      "name": "노인보건학",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "글로벌요양·돌봄전문인",
+      "course_id": "mjc-adv-medinfo-care-노인보건학"
+    },
+    {
+      "name": "요양보호와 생활지원 III",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "글로벌요양·돌봄전문인",
+      "course_id": "mjc-adv-medinfo-care-요양보호와생활지원3"
+    },
+    {
+      "name": "요양보호와 생활지원 IV",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "글로벌요양·돌봄전문인",
+      "course_id": "mjc-adv-medinfo-care-요양보호와생활지원4"
+    },
+    {
+      "name": "상황별 요양보호 기술 I",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "글로벌요양·돌봄전문인",
+      "course_id": "mjc-adv-medinfo-care-상황별요양보호기술1"
+    },
+    {
+      "name": "상황별 요양보호 기술 II",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "글로벌요양·돌봄전문인",
+      "course_id": "mjc-adv-medinfo-care-상황별요양보호기술2"
+    },
+    {
+      "name": "보건커뮤니케이션",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "글로벌요양·돌봄전문인",
+      "course_id": "mjc-adv-medinfo-care-보건커뮤니케이션"
+    },
+    {
+      "name": "국제보건학",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "글로벌요양·돌봄전문인",
+      "course_id": "mjc-adv-medinfo-care-국제보건학"
+    },
+    {
+      "name": "상황별 요양보호 기술 III",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "글로벌요양·돌봄전문인",
+      "course_id": "mjc-adv-medinfo-care-상황별요양보호기술3"
+    },
+    {
+      "name": "노인요양시설 실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "글로벌요양·돌봄전문인",
+      "course_id": "mjc-adv-medinfo-care-노인요양시설실습"
+    },
+    {
+      "name": "재가노인복지시설 실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "글로벌요양·돌봄전문인",
+      "course_id": "mjc-adv-medinfo-care-재가노인복지시설실습"
+    },
+    {
+      "name": "디지털헬스케어",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "디지털기반돌봄·보건데이터활용전문가",
+      "course_id": "mjc-adv-medinfo-care-디지털헬스케어"
+    }
+  ]
+}

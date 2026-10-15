@@ -1,0 +1,394 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-mee",
+  "dept_name": "기계공학과",
+  "program": "regular",
+  "entry_year": 2026,
+  "years": 2,
+  "source": {
+    "title": "2026학년도 교과과정표_기계공학과",
+    "data_idx": "BD0000000560",
+    "file": "2026/regular/기계공학과_BF0000000690.pdf",
+    "sha256": "a707f1373257b1168eafce5ee7806f7ccb9b298fc6dc0ae743038647e6889306"
+  },
+  "courses": [
+    {
+      "name": "기계공학기초",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공통",
+      "course_id": "mjc-mee-기계공학기초"
+    },
+    {
+      "name": "전산응용제도",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 기반지능형설계엔지니어",
+      "course_id": "mjc-mee-전산응용제도"
+    },
+    {
+      "name": "기계제작실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스마트팩토리및기계설비엔지니어",
+      "course_id": "mjc-mee-기계제작실습"
+    },
+    {
+      "name": "AI영상인식응용실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스마트팩토리및기계설비엔지니어",
+      "course_id": "mjc-mee-ai영상인식응용실습"
+    },
+    {
+      "name": "승강기기초",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 기반승강기설치및예지보전엔지니어",
+      "course_id": "mjc-mee-승강기기초"
+    },
+    {
+      "name": "기초역학",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공통",
+      "course_id": "mjc-mee-기초역학"
+    },
+    {
+      "name": "기계도면해독",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 기반지능형설계엔지니어",
+      "course_id": "mjc-mee-기계도면해독"
+    },
+    {
+      "name": "3차원모델링기초실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 기반지능형설계엔지니어",
+      "course_id": "mjc-mee-3차원모델링기초실습"
+    },
+    {
+      "name": "기계디자인씽킹",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 기반지능형설계엔지니어",
+      "course_id": "mjc-mee-기계디자인씽킹"
+    },
+    {
+      "name": "MRO응용실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스마트팩토리및기계설비엔지니어",
+      "course_id": "mjc-mee-mro응용실습"
+    },
+    {
+      "name": "승강기유지및안전관리",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 기반승강기설치및예지보전엔지니어",
+      "course_id": "mjc-mee-승강기유지및안전관리"
+    },
+    {
+      "name": "스마트설비실무실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스마트팩토리및기계설비엔지니어",
+      "course_id": "mjc-mee-스마트설비실무실습"
+    },
+    {
+      "name": "냉동공조",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스마트팩토리및기계설비엔지니어",
+      "course_id": "mjc-mee-냉동공조"
+    },
+    {
+      "name": "전기전자제어공학실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스마트팩토리및기계설비엔지니어",
+      "course_id": "mjc-mee-전기전자제어공학실습"
+    },
+    {
+      "name": "메카트로닉스",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스마트팩토리및기계설비엔지니어",
+      "course_id": "mjc-mee-메카트로닉스"
+    },
+    {
+      "name": "승강기구 및실습 (사회맞춤형)",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 기반승강기설치및예지보전엔지니어",
+      "course_id": "mjc-mee-승강기구및실습사회맞춤형"
+    },
+    {
+      "name": "캡스톤디자인",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 기반지능형설계엔지니어",
+      "course_id": "mjc-mee-캡스톤디자인"
+    },
+    {
+      "name": "AI/DX기계설비실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스마트팩토리및기계설비엔지니어",
+      "course_id": "mjc-mee-aidx기계설비실습"
+    },
+    {
+      "name": "ROS프로그래밍",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스마트팩토리및기계설비엔지니어",
+      "course_id": "mjc-mee-ros프로그래밍"
+    },
+    {
+      "name": "AI객체탐색프로젝트",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스마트팩토리및기계설비엔지니어",
+      "course_id": "mjc-mee-ai객체탐색프로젝트"
+    },
+    {
+      "name": "승강기자동제어실습 (사회맞춤형)",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 기반승강기설치및예지보전엔지니어",
+      "course_id": "mjc-mee-승강기자동제어실습사회맞춤형"
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-idm",
+  "dept_name": "산업경영공학과",
+  "program": "regular",
+  "entry_year": 2025,
+  "years": 2,
+  "source": {
+    "title": "2025학년도 교과과정표_산업경영공학과",
+    "data_idx": "BD0000000490",
+    "file": "2025/regular/산업경영공학과_BF0000000554.pdf",
+    "sha256": "b8c01b5f5244b447064aee0d644111ce7a83aa19923f7c17a1049ab6d9a33bc5"
+  },
+  "courses": [
+    {
+      "name": "경영과학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "물류・유통관리자",
+      "course_id": "mjc-idm-경영과학"
+    },
+    {
+      "name": "물류시스템경영",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "물류・유통관리자",
+      "course_id": "mjc-idm-물류시스템경영"
+    },
+    {
+      "name": "산업경영공학개론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "생산・품질관리자",
+      "course_id": "mjc-idm-산업경영공학개론"
+    },
+    {
+      "name": "통계학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "생산・품질관리자",
+      "course_id": "mjc-idm-통계학"
+    },
+    {
+      "name": "데이터분석실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "물류・유통관리자",
+      "course_id": "mjc-idm-데이터분석실습"
+    },
+    {
+      "name": "품질경영",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "생산・품질관리자",
+      "course_id": "mjc-idm-품질경영"
+    },
+    {
+      "name": "생산관리",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "생산・품질관리자",
+      "course_id": "mjc-idm-생산관리"
+    },
+    {
+      "name": "인간공학",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "생산・품질관리자",
+      "course_id": "mjc-idm-인간공학"
+    },
+    {
+      "name": "공급사슬관리",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "물류・유통관리자",
+      "course_id": "mjc-idm-공급사슬관리"
+    },
+    {
+      "name": "경제성공학",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "물류・유통관리자",
+      "course_id": "mjc-idm-경제성공학"
+    },
+    {
+      "name": "유통경영과물류혁신",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "물류・유통관리자",
+      "course_id": "mjc-idm-유통경영과물류혁신"
+    },
+    {
+      "name": "제품연구개발",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "물류・유통관리자",
+      "course_id": "mjc-idm-제품연구개발"
+    },
+    {
+      "name": "회계정보시스템",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "물류・유통관리자",
+      "course_id": "mjc-idm-회계정보시스템"
+    },
+    {
+      "name": "물류관리실무",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "물류・유통관리자",
+      "course_id": "mjc-idm-물류관리실무"
+    },
+    {
+      "name": "품질정보시스템",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "생산・품질관리자",
+      "course_id": "mjc-idm-품질정보시스템"
+    },
+    {
+      "name": "설비관리",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "생산・품질관리자",
+      "course_id": "mjc-idm-설비관리"
+    },
+    {
+      "name": "안전경영",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "생산・품질관리자",
+      "course_id": "mjc-idm-안전경영"
+    },
+    {
+      "name": "실험계획법",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "생산・품질관리자",
+      "course_id": "mjc-idm-실험계획법"
+    },
+    {
+      "name": "원가경영",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "물류・유통관리자",
+      "course_id": "mjc-idm-원가경영"
+    },
+    {
+      "name": "스마트공급망관리",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "생산・품질관리자/물류・유통관리자",
+      "course_id": "mjc-idm-스마트공급망관리"
+    }
+  ]
+}

@@ -1,0 +1,574 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-beauty",
+  "dept_name": "뷰티매니지먼트학과",
+  "program": "advanced",
+  "entry_year": 2026,
+  "years": 2,
+  "source": {
+    "title": "2026학년도_전공심화 교과과정표_뷰티매니지먼트학과",
+    "data_idx": "BD0000000608",
+    "file": "2026/advanced/뷰티매니지먼트학과_BF0000000673.pdf",
+    "sha256": "cc077f9a64e5759801c680ba66528b8172b34ae3cc76e0f124245b7d43c9d5a2"
+  },
+  "courses": [
+    {
+      "name": "커트도해도론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-adv-beauty-커트도해도론"
+    },
+    {
+      "name": "클래식커트",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-adv-beauty-클래식커트"
+    },
+    {
+      "name": "퍼스널브랜딩I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-adv-beauty-퍼스널브랜딩1"
+    },
+    {
+      "name": "퍼스널브랜딩II",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-adv-beauty-퍼스널브랜딩2"
+    },
+    {
+      "name": "바버링I",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-adv-beauty-바버링1"
+    },
+    {
+      "name": "바버링II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-adv-beauty-바버링2"
+    },
+    {
+      "name": "열펌과학",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-adv-beauty-열펌과학"
+    },
+    {
+      "name": "디자인헤어펌",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-adv-beauty-디자인헤어펌"
+    },
+    {
+      "name": "헤어컬러조색실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-adv-beauty-헤어컬러조색실습"
+    },
+    {
+      "name": "응용헤어컬러링",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-adv-beauty-응용헤어컬러링"
+    },
+    {
+      "name": "살롱커트I",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-adv-beauty-살롱커트1"
+    },
+    {
+      "name": "살롱커트II",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-adv-beauty-살롱커트2"
+    },
+    {
+      "name": "어드밴스업스타일I",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-adv-beauty-어드밴스업스타일1"
+    },
+    {
+      "name": "어드밴스업스타일II",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-adv-beauty-어드밴스업스타일2"
+    },
+    {
+      "name": "특수목적샴푸",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-adv-beauty-특수목적샴푸"
+    },
+    {
+      "name": "모발화장품제조",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-adv-beauty-모발화장품제조"
+    },
+    {
+      "name": "메이크업살롱테크닉실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "메이크업아티스트",
+      "course_id": "mjc-adv-beauty-메이크업살롱테크닉실습"
+    },
+    {
+      "name": "피부임상학과진단분석",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부관리사",
+      "course_id": "mjc-adv-beauty-피부임상학과진단분석"
+    },
+    {
+      "name": "메디컬스킨케어특론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부관리사",
+      "course_id": "mjc-adv-beauty-메디컬스킨케어특론"
+    },
+    {
+      "name": "퍼스널컬러",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스타일디렉터",
+      "course_id": "mjc-adv-beauty-퍼스널컬러"
+    },
+    {
+      "name": "메이크업샵트랜드분석",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "메이크업아티스트",
+      "course_id": "mjc-adv-beauty-메이크업샵트랜드분석"
+    },
+    {
+      "name": "네일살롱디렉터실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "네일아티스트",
+      "course_id": "mjc-adv-beauty-네일살롱디렉터실습"
+    },
+    {
+      "name": "기능성스킨케어성분학",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부관리사",
+      "course_id": "mjc-adv-beauty-기능성스킨케어성분학"
+    },
+    {
+      "name": "이미지컨설턴트",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스타일디렉터",
+      "course_id": "mjc-adv-beauty-이미지컨설턴트"
+    },
+    {
+      "name": "스킨케어화장품개발실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부관리사",
+      "course_id": "mjc-adv-beauty-스킨케어화장품개발실습"
+    },
+    {
+      "name": "비쥬얼브랜딩코디네이션",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스타일디렉터",
+      "course_id": "mjc-adv-beauty-비쥬얼브랜딩코디네이션"
+    },
+    {
+      "name": "스타일컨설턴트",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스타일디렉터",
+      "course_id": "mjc-adv-beauty-스타일컨설턴트"
+    },
+    {
+      "name": "현장메이크업디자인분석",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "메이크업아티스트",
+      "course_id": "mjc-adv-beauty-현장메이크업디자인분석"
+    },
+    {
+      "name": "맞춤형메이크업실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "메이크업아티스트",
+      "course_id": "mjc-adv-beauty-맞춤형메이크업실습"
+    },
+    {
+      "name": "스파프로그램플래닝",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부관리사",
+      "course_id": "mjc-adv-beauty-스파프로그램플래닝"
+    },
+    {
+      "name": "패션의흐름",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스타일디렉터",
+      "course_id": "mjc-adv-beauty-패션의흐름"
+    }
+  ]
+}

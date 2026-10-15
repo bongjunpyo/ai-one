@@ -1,0 +1,430 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-뷰티매니지먼트과메이크업네일전공",
+  "dept_name": "뷰티매니지먼트과 메이크업· 네일 전공",
+  "program": "regular",
+  "entry_year": 2026,
+  "years": 2,
+  "source": {
+    "title": "2026학년도 교과과정표_뷰티매니지먼트과 메이크업·네일 전공",
+    "data_idx": "BD0000000582",
+    "file": "2026/regular/뷰티매니지먼트과 메이크업·네일 전공_BF0000000712.pdf",
+    "sha256": "4ee489f0b6597cc5b438b023ce46990631f2965b92dea3de86d280f7de8a8e37"
+  },
+  "courses": [
+    {
+      "name": "기초메이크업실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "메이크업아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-기초메이크업실습"
+    },
+    {
+      "name": "네일케어실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "네일아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-네일케어실습"
+    },
+    {
+      "name": "이미지메이크업",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "메이크업아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-이미지메이크업"
+    },
+    {
+      "name": "응용메이크업실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "메이크업아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-응용메이크업실습"
+    },
+    {
+      "name": "무대공연기본메이크업",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "메이크업아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-무대공연기본메이크업"
+    },
+    {
+      "name": "맞춤형화장품 조제 및 관리",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "메이크업아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-맞춤형화장품조제및관리"
+    },
+    {
+      "name": "네일국가자격증테크닉",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "네일아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-네일국가자격증테크닉"
+    },
+    {
+      "name": "메이크업국가자격증테크닉",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "메이크업아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-메이크업국가자격증테크닉"
+    },
+    {
+      "name": "코스메틱브랜드분석테크닉",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "메이크업아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-코스메틱브랜드분석테크닉"
+    },
+    {
+      "name": "코스메틱브랜드실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "메이크업아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-코스메틱브랜드실습"
+    },
+    {
+      "name": "캐릭터분장실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "메이크업아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-캐릭터분장실습"
+    },
+    {
+      "name": "응용네일숍관리",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "네일아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-응용네일숍관리"
+    },
+    {
+      "name": "네일아트작품",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "네일아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-네일아트작품"
+    },
+    {
+      "name": "메이크업아트작품",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "메이크업아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-메이크업아트작품"
+    },
+    {
+      "name": "바디페인팅",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "메이크업아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-바디페인팅"
+    },
+    {
+      "name": "아이브로우트리트먼트",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "메이크업아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-아이브로우트리트먼트"
+    },
+    {
+      "name": "미디어메이크업",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "메이크업아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-미디어메이크업"
+    },
+    {
+      "name": "뷰티웹디자인",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "메이크업아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-뷰티웹디자인"
+    },
+    {
+      "name": "시대별 메이크업",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "메이크업아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-시대별메이크업"
+    },
+    {
+      "name": "네일폴리시아트",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "네일아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-네일폴리시아트"
+    },
+    {
+      "name": "AI할로윈특수분장",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "메이크업아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-ai할로윈특수분장"
+    },
+    {
+      "name": "토탈메이크업",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "메이크업아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-토탈메이크업"
+    },
+    {
+      "name": "메이크업현장세미나",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "메이크업아티스트",
+      "course_id": "mjc-뷰티매니지먼트과메이크업네일전공-메이크업현장세미나"
+    }
+  ]
+}

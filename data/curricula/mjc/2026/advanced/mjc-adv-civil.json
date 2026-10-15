@@ -1,0 +1,304 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-civil",
+  "dept_name": "토목공학과",
+  "program": "advanced",
+  "entry_year": 2026,
+  "years": 2,
+  "source": {
+    "title": "2026학년도_전공심화 교과과정표_토목공학과",
+    "data_idx": "BD0000000596",
+    "file": "2026/advanced/토목공학과_BF0000000661.pdf",
+    "sha256": "2c4f892cdb21c9eae4c10faee2e8ad6403afbdd1ecfae48ec29c63433436dea4"
+  },
+  "courses": [
+    {
+      "name": "해안공학실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스마트건설전문가",
+      "course_id": "mjc-adv-civil-해안공학실습"
+    },
+    {
+      "name": "지반설계",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스마트건설전문가",
+      "course_id": "mjc-adv-civil-지반설계"
+    },
+    {
+      "name": "시공측량및실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스마트건설전문가",
+      "course_id": "mjc-adv-civil-시공측량및실습"
+    },
+    {
+      "name": "수치해석을활용한토목설계",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스마트건설전문가",
+      "course_id": "mjc-adv-civil-수치해석을활용한토목설계"
+    },
+    {
+      "name": "도로포장실무",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스마트건설전문가",
+      "course_id": "mjc-adv-civil-도로포장실무"
+    },
+    {
+      "name": "구조설계실무",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스마트건설전문가",
+      "course_id": "mjc-adv-civil-구조설계실무"
+    },
+    {
+      "name": "수자원시스템계획",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스마트건설전문가",
+      "course_id": "mjc-adv-civil-수자원시스템계획"
+    },
+    {
+      "name": "3차원측량및실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스마트건설전문가",
+      "course_id": "mjc-adv-civil-3차원측량및실습"
+    },
+    {
+      "name": "강교설계및해석실무",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스마트건설전문가",
+      "course_id": "mjc-adv-civil-강교설계및해석실무"
+    },
+    {
+      "name": "수공설계실무",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스마트건설전문가",
+      "course_id": "mjc-adv-civil-수공설계실무"
+    },
+    {
+      "name": "GPS측량및실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스마트건설전문가",
+      "course_id": "mjc-adv-civil-gps측량및실습"
+    },
+    {
+      "name": "철도노반설계",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스마트건설전문가",
+      "course_id": "mjc-adv-civil-철도노반설계"
+    },
+    {
+      "name": "지반환경실무",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스마트건설전문가",
+      "course_id": "mjc-adv-civil-지반환경실무"
+    },
+    {
+      "name": "친수공간설계",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스마트건설전문가",
+      "course_id": "mjc-adv-civil-친수공간설계"
+    },
+    {
+      "name": "측량설계실무",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스마트건설전문가",
+      "course_id": "mjc-adv-civil-측량설계실무"
+    },
+    {
+      "name": "내진구조해석및설계실무",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스마트건설전문가",
+      "course_id": "mjc-adv-civil-내진구조해석및설계실무"
+    }
+  ]
+}

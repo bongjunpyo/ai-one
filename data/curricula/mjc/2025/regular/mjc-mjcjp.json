@@ -1,0 +1,376 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-mjcjp",
+  "dept_name": "일본어과",
+  "program": "regular",
+  "entry_year": 2025,
+  "years": 2,
+  "source": {
+    "title": "2025학년도 교과과정표_일본어과",
+    "data_idx": "BD0000000509",
+    "file": "2025/regular/일본어과_BF0000000572.pdf",
+    "sha256": "6aa4a53373e2c8b8e71b0552f27937ef01b1343fb7f2b5784c1cc11b5bafa081"
+  },
+  "courses": [
+    {
+      "name": "시청각일본어",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "일본어실무전문가",
+      "course_id": "mjc-mjcjp-시청각일본어"
+    },
+    {
+      "name": "기초일본어회화",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "일본어실무전문가",
+      "course_id": "mjc-mjcjp-기초일본어회화"
+    },
+    {
+      "name": "일본어입문",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "일본어실무전문가",
+      "course_id": "mjc-mjcjp-일본어입문"
+    },
+    {
+      "name": "일본어강독I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "일본어실무전문가",
+      "course_id": "mjc-mjcjp-일본어강독1"
+    },
+    {
+      "name": "일본어작문I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "일본어실무전문가",
+      "course_id": "mjc-mjcjp-일본어작문1"
+    },
+    {
+      "name": "일본문화의이해",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "일본어실무전문가",
+      "course_id": "mjc-mjcjp-일본문화의이해"
+    },
+    {
+      "name": "일본어문자의이해",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "일본어실무전문가",
+      "course_id": "mjc-mjcjp-일본어문자의이해"
+    },
+    {
+      "name": "초급일본어회화",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "일본어실무전문가",
+      "course_id": "mjc-mjcjp-초급일본어회화"
+    },
+    {
+      "name": "일본어문법",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "일본어실무전문가",
+      "course_id": "mjc-mjcjp-일본어문법"
+    },
+    {
+      "name": "일본어강독II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "일본어실무전문가",
+      "course_id": "mjc-mjcjp-일본어강독2"
+    },
+    {
+      "name": "일본어작문II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "일본어실무전문가",
+      "course_id": "mjc-mjcjp-일본어작문2"
+    },
+    {
+      "name": "기초 JLPT",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "일본어실무전문가",
+      "course_id": "mjc-mjcjp-기초jlpt"
+    },
+    {
+      "name": "일본어원서독해",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "일본어실무전문가",
+      "course_id": "mjc-mjcjp-일본어원서독해"
+    },
+    {
+      "name": "미디어일본어",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "일본어실무전문가",
+      "course_id": "mjc-mjcjp-미디어일본어"
+    },
+    {
+      "name": "비즈니스일본어",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "일본어실무전문가",
+      "course_id": "mjc-mjcjp-비즈니스일본어"
+    },
+    {
+      "name": "중급일본어회화",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "일본어실무전문가",
+      "course_id": "mjc-mjcjp-중급일본어회화"
+    },
+    {
+      "name": "일한번역연습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "일본어실무전문가",
+      "course_id": "mjc-mjcjp-일한번역연습"
+    },
+    {
+      "name": "고급일본어회화",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "일본어실무전문가",
+      "course_id": "mjc-mjcjp-고급일본어회화"
+    },
+    {
+      "name": "심화 JLPT",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "일본어실무전문가",
+      "course_id": "mjc-mjcjp-심화jlpt"
+    },
+    {
+      "name": "일본문학사",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "일본어실무전문가",
+      "course_id": "mjc-mjcjp-일본문학사"
+    }
+  ]
+}

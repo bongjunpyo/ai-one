@@ -1,0 +1,52 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-free-biz",
+  "dept_name": "경영· 휴먼라이프학부 자유전공학과",
+  "program": "regular",
+  "entry_year": 2025,
+  "years": 2,
+  "source": {
+    "title": "2025학년도 경영·휴먼라이프학부 자유전공학과 교과과정",
+    "data_idx": "BD0000000513",
+    "file": "2025/regular/경영·휴먼라이프학부 자유전공학과_BF0000000617.pdf",
+    "sha256": "4ad1808e7f787f48fdfc5563fee75979f90fbceeba9670e8ac94f1476353d19b"
+  },
+  "courses": [
+    {
+      "name": "전공기초학문탐구",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 1,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": null,
+      "course_id": "mjc-free-biz-전공기초학문탐구"
+    },
+    {
+      "name": "전공탐색동행세미나",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": null,
+      "course_id": "mjc-free-biz-전공탐색동행세미나"
+    }
+  ]
+}

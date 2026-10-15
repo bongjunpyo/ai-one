@@ -1,0 +1,376 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-패션리빙디자인과",
+  "dept_name": "패션 · 리빙디자인학과",
+  "program": "advanced",
+  "entry_year": 2026,
+  "years": 2,
+  "source": {
+    "title": "2026학년도_전공심화 교과과정표_패션·리빙디자인학과",
+    "data_idx": "BD0000000606",
+    "file": "2026/advanced/패션·리빙디자인학과_BF0000000671.pdf",
+    "sha256": "e39f3172a922170e7587e40e0c0cfb7e95e70520f677caea2d023a6e71f9cdb8"
+  },
+  "courses": [
+    {
+      "name": "리빙메이커스디자인Ⅰ",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "리빙상품디자이너",
+      "course_id": "mjc-adv-패션리빙디자인과-리빙메이커스디자인1"
+    },
+    {
+      "name": "리빙3D디지털디자인",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "상품기획자",
+      "course_id": "mjc-adv-패션리빙디자인과-리빙3d디지털디자인"
+    },
+    {
+      "name": "어패럴디자인프로세스",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "패션디자이너",
+      "course_id": "mjc-adv-패션리빙디자인과-어패럴디자인프로세스"
+    },
+    {
+      "name": "패브릭디자인",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "패션디자이너",
+      "course_id": "mjc-adv-패션리빙디자인과-패브릭디자인"
+    },
+    {
+      "name": "컴퓨터그래픽디자인",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "패션·리빙디자이너",
+      "course_id": "mjc-adv-패션리빙디자인과-컴퓨터그래픽디자인"
+    },
+    {
+      "name": "패션디자인스튜디오Ⅰ",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "패션디자이너",
+      "course_id": "mjc-adv-패션리빙디자인과-패션디자인스튜디오1"
+    },
+    {
+      "name": "리빙메이커스디자인Ⅱ",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "리빙상품디자이너",
+      "course_id": "mjc-adv-패션리빙디자인과-리빙메이커스디자인2"
+    },
+    {
+      "name": "컴퓨터텍스타일",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "패션디자이너",
+      "course_id": "mjc-adv-패션리빙디자인과-컴퓨터텍스타일"
+    },
+    {
+      "name": "리빙상품스튜디오디자인",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "리빙상품디자이너",
+      "course_id": "mjc-adv-패션리빙디자인과-리빙상품스튜디오디자인"
+    },
+    {
+      "name": "세라믹조형",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "패션·리빙디자이너",
+      "course_id": "mjc-adv-패션리빙디자인과-세라믹조형"
+    },
+    {
+      "name": "리빙MD프로젝트",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "리빙상품디자이너",
+      "course_id": "mjc-adv-패션리빙디자인과-리빙md프로젝트"
+    },
+    {
+      "name": "리빙브랜드디자인Ⅰ",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "리빙상품디자이너",
+      "course_id": "mjc-adv-패션리빙디자인과-리빙브랜드디자인1"
+    },
+    {
+      "name": "패션디자인스튜디오Ⅱ",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "패션디자이너",
+      "course_id": "mjc-adv-패션리빙디자인과-패션디자인스튜디오2"
+    },
+    {
+      "name": "패션트렌드와문화",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "패션디자이너",
+      "course_id": "mjc-adv-패션리빙디자인과-패션트렌드와문화"
+    },
+    {
+      "name": "패션패턴",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "패션디자이너",
+      "course_id": "mjc-adv-패션리빙디자인과-패션패턴"
+    },
+    {
+      "name": "패션악세사리",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "패션디자이너",
+      "course_id": "mjc-adv-패션리빙디자인과-패션악세사리"
+    },
+    {
+      "name": "포트폴리오",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "패션·리빙디자이너",
+      "course_id": "mjc-adv-패션리빙디자인과-포트폴리오"
+    },
+    {
+      "name": "미술교육지도",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "패션·리빙디자이너",
+      "course_id": "mjc-adv-패션리빙디자인과-미술교육지도"
+    },
+    {
+      "name": "리빙브랜드디자인Ⅱ",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "패션·리빙디자이너",
+      "course_id": "mjc-adv-패션리빙디자인과-리빙브랜드디자인2"
+    },
+    {
+      "name": "패션3D클로",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "패션디자이너",
+      "course_id": "mjc-adv-패션리빙디자인과-패션3d클로"
+    }
+  ]
+}

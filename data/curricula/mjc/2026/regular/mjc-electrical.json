@@ -1,0 +1,358 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-electrical",
+  "dept_name": "전기공학과",
+  "program": "regular",
+  "entry_year": 2026,
+  "years": 2,
+  "source": {
+    "title": "2026학년도 교과과정표_전기공학과",
+    "data_idx": "BD0000000562",
+    "file": "2026/regular/전기공학과_BF0000000692.pdf",
+    "sha256": "7e0e7b757a013da4ec95ec9ff280d47b8fcfc7953a2ad7d4e11405e1ec310e07"
+  },
+  "courses": [
+    {
+      "name": "회로이론I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "course_id": "mjc-electrical-회로이론1"
+    },
+    {
+      "name": "회로이론실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "course_id": "mjc-electrical-회로이론실습"
+    },
+    {
+      "name": "전기자기학I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "course_id": "mjc-electrical-전기자기학1"
+    },
+    {
+      "name": "디지털공학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원",
+      "course_id": "mjc-electrical-디지털공학"
+    },
+    {
+      "name": "C언어",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "ICT-AI 응용제어운용사",
+      "course_id": "mjc-electrical-c언어"
+    },
+    {
+      "name": "AI전기디자인씽킹",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "ICT-AI 응용제어운용사",
+      "course_id": "mjc-electrical-ai전기디자인씽킹"
+    },
+    {
+      "name": "회로이론II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "course_id": "mjc-electrical-회로이론2"
+    },
+    {
+      "name": "전기자기학II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "course_id": "mjc-electrical-전기자기학2"
+    },
+    {
+      "name": "전력공학I",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "course_id": "mjc-electrical-전력공학1"
+    },
+    {
+      "name": "전기기기",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "course_id": "mjc-electrical-전기기기"
+    },
+    {
+      "name": "마이크로프로세서",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원",
+      "course_id": "mjc-electrical-마이크로프로세서"
+    },
+    {
+      "name": "전력공학II",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "course_id": "mjc-electrical-전력공학2"
+    },
+    {
+      "name": "전기설비설계실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전력계통해석및설계사",
+      "course_id": "mjc-electrical-전기설비설계실습"
+    },
+    {
+      "name": "전기기기실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "course_id": "mjc-electrical-전기기기실습"
+    },
+    {
+      "name": "데이터통신",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "ICT-AI 응용제어운용사",
+      "course_id": "mjc-electrical-데이터통신"
+    },
+    {
+      "name": "시퀀스제어",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원",
+      "course_id": "mjc-electrical-시퀀스제어"
+    },
+    {
+      "name": "인공지능프로그래밍",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "ICT-AI 응용제어운용사",
+      "course_id": "mjc-electrical-인공지능프로그래밍"
+    },
+    {
+      "name": "PLC제어기술",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원",
+      "course_id": "mjc-electrical-plc제어기술"
+    },
+    {
+      "name": "캡스톤디자인I",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원",
+      "course_id": "mjc-electrical-캡스톤디자인1"
+    }
+  ]
+}

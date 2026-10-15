@@ -1,0 +1,124 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-ece",
+  "dept_name": "유아교육학과",
+  "program": "advanced",
+  "entry_year": 2024,
+  "years": 1,
+  "source": {
+    "title": "2024학년도 전공심화 교과과정표(유아교육학과)",
+    "data_idx": "BD0000000475",
+    "file": "2024/advanced/유아교육학과_BF0000000531.pdf",
+    "sha256": "e33dfcebde6a17021e7cecc9f5cf821d5f7d85feda07c6630e76ffd98a356067"
+  },
+  "courses": [
+    {
+      "name": "심리(놀이)치료",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-adv-ece-심리놀이치료"
+    },
+    {
+      "name": "유아교육과정평가",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-adv-ece-유아교육과정평가"
+    },
+    {
+      "name": "교직의철학적이해",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-adv-ece-교직의철학적이해"
+    },
+    {
+      "name": "부모지원프로그램",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-adv-ece-부모지원프로그램"
+    },
+    {
+      "name": "현장연구세미나",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-adv-ece-현장연구세미나"
+    },
+    {
+      "name": "프로젝트교수법",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-adv-ece-프로젝트교수법"
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-mjccrw",
+  "dept_name": "문예창작과",
+  "program": "regular",
+  "entry_year": 2024,
+  "years": 2,
+  "source": {
+    "title": "2024학년도 교과과정표(문예창작과)",
+    "data_idx": "BD0000000447",
+    "file": "2024/regular/문예창작과_BF0000000502.pdf",
+    "sha256": "a81a8ce148dc70f5ebd3db13f70e53df8a17e666af8115ee3cd4285883dc6ec1"
+  },
+  "courses": [
+    {
+      "name": "문예창작",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-mjccrw-문예창작"
+    },
+    {
+      "name": "소설창작론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-mjccrw-소설창작론"
+    },
+    {
+      "name": "시론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-mjccrw-시론"
+    },
+    {
+      "name": "희곡론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-mjccrw-희곡론"
+    },
+    {
+      "name": "소설의이해및분석",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-mjccrw-소설의이해및분석"
+    },
+    {
+      "name": "문학비평론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-mjccrw-문학비평론"
+    },
+    {
+      "name": "소설창작입문",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-mjccrw-소설창작입문"
+    },
+    {
+      "name": "희곡창작입문",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-mjccrw-희곡창작입문"
+    },
+    {
+      "name": "시창작입문",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-mjccrw-시창작입문"
+    },
+    {
+      "name": "스토리콘텐츠창작",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-mjccrw-스토리콘텐츠창작"
+    },
+    {
+      "name": "독서교육방법실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "문학교사",
+      "course_id": "mjc-mjccrw-독서교육방법실습"
+    },
+    {
+      "name": "소설창작일반",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-mjccrw-소설창작일반"
+    },
+    {
+      "name": "시창작일반",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-mjccrw-시창작일반"
+    },
+    {
+      "name": "편집실무캡스톤디자인",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "출판〮편집〮홍보전문가",
+      "course_id": "mjc-mjccrw-편집실무캡스톤디자인"
+    },
+    {
+      "name": "비평연습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-mjccrw-비평연습"
+    },
+    {
+      "name": "시나리오창작",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-mjccrw-시나리오창작"
+    },
+    {
+      "name": "소설창작심화",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-mjccrw-소설창작심화"
+    },
+    {
+      "name": "글쓰기교육캡스톤디자인",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "문학교사",
+      "course_id": "mjc-mjccrw-글쓰기교육캡스톤디자인"
+    },
+    {
+      "name": "현대희곡창작",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-mjccrw-현대희곡창작"
+    },
+    {
+      "name": "현대시특강",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-mjccrw-현대시특강"
+    },
+    {
+      "name": "시창작심화",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-mjccrw-시창작심화"
+    }
+  ]
+}

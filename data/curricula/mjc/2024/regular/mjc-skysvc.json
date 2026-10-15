@@ -1,0 +1,430 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-skysvc",
+  "dept_name": "항공서비스과",
+  "program": "regular",
+  "entry_year": 2024,
+  "years": 2,
+  "source": {
+    "title": "2024학년도 교과과정표(항공서비스과)",
+    "data_idx": "BD0000000444",
+    "file": "2024/regular/항공서비스과_BF0000000499.pdf",
+    "sha256": "6aa06e17a1bd73fb33f5af31ff07d38e60cbe090290204bc946c0439bf210d10"
+  },
+  "courses": [
+    {
+      "name": "이미지메이킹실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-이미지메이킹실습"
+    },
+    {
+      "name": "항공객실업무이해",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-항공객실업무이해"
+    },
+    {
+      "name": "항공안전보안실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-항공안전보안실습"
+    },
+    {
+      "name": "항공운송실무실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-항공운송실무실습"
+    },
+    {
+      "name": "영어청취기초",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-영어청취기초"
+    },
+    {
+      "name": "영어문법기초",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-영어문법기초"
+    },
+    {
+      "name": "항공객실서비스실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-항공객실서비스실습"
+    },
+    {
+      "name": "기내식음료실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-기내식음료실습"
+    },
+    {
+      "name": "서비스커뮤니케이션실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-서비스커뮤니케이션실습"
+    },
+    {
+      "name": "항공면접기초연습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-항공면접기초연습"
+    },
+    {
+      "name": "항공예약실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-항공예약실습"
+    },
+    {
+      "name": "토익청취",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-토익청취"
+    },
+    {
+      "name": "토익리딩",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-토익리딩"
+    },
+    {
+      "name": "객실서비스 롤플레이 실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-객실서비스롤플레이실습"
+    },
+    {
+      "name": "기내방송연습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-기내방송연습"
+    },
+    {
+      "name": "항공면접실전연습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-항공면접실전연습"
+    },
+    {
+      "name": "실전토익",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-실전토익"
+    },
+    {
+      "name": "토익스피킹",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-토익스피킹"
+    },
+    {
+      "name": "고급토익",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-고급토익"
+    },
+    {
+      "name": "항공서비스세미나",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-항공서비스세미나"
+    },
+    {
+      "name": "비서실무실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-비서실무실습"
+    },
+    {
+      "name": "호텔서비스실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-호텔서비스실습"
+    },
+    {
+      "name": "항공캡스톤디자인",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "항공객실승무원",
+      "course_id": "mjc-skysvc-항공캡스톤디자인"
+    }
+  ]
+}

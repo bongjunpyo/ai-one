@@ -1,0 +1,448 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-AI미디어디자인학과",
+  "dept_name": "AI미디어디자인학과",
+  "program": "regular",
+  "entry_year": 2026,
+  "years": 3,
+  "source": {
+    "title": "2026학년도 교과과정표_AI미디어디자인학과",
+    "data_idx": "BD0000000580",
+    "file": "2026/regular/AI미디어디자인학과_BF0000000710.pdf",
+    "sha256": "19177a3d5302821ba416322857b14c9756cabca67a20414e0492e966c6f92185"
+  },
+  "courses": [
+    {
+      "name": "기초미디어디자인",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합미디어기획자",
+      "course_id": "mjc-AI미디어디자인학과-기초미디어디자인"
+    },
+    {
+      "name": "기초모션디자인",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI영상미디어디자이너",
+      "course_id": "mjc-AI미디어디자인학과-기초모션디자인"
+    },
+    {
+      "name": "기초콘텐츠디자인",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합미디어기획자",
+      "course_id": "mjc-AI미디어디자인학과-기초콘텐츠디자인"
+    },
+    {
+      "name": "디지털타이포그라피",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합미디어기획자",
+      "course_id": "mjc-AI미디어디자인학과-디지털타이포그라피"
+    },
+    {
+      "name": "미디어디자인",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합미디어기획자",
+      "course_id": "mjc-AI미디어디자인학과-미디어디자인"
+    },
+    {
+      "name": "기초영상연출",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI영상미디어디자이너",
+      "course_id": "mjc-AI미디어디자인학과-기초영상연출"
+    },
+    {
+      "name": "기초3D모션디자인",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI영상미디어디자이너",
+      "course_id": "mjc-AI미디어디자인학과-기초3d모션디자인"
+    },
+    {
+      "name": "콘텐츠디자인",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합미디어기획자",
+      "course_id": "mjc-AI미디어디자인학과-콘텐츠디자인"
+    },
+    {
+      "name": "AI브랜드디자인",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합미디어기획자",
+      "course_id": "mjc-AI미디어디자인학과-ai브랜드디자인"
+    },
+    {
+      "name": "영상연출캡스톤디자인",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI영상미디어디자이너",
+      "course_id": "mjc-AI미디어디자인학과-영상연출캡스톤디자인"
+    },
+    {
+      "name": "디자인마케팅",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합미디어기획자",
+      "course_id": "mjc-AI미디어디자인학과-디자인마케팅"
+    },
+    {
+      "name": "AI· UX디자인",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합미디어기획자",
+      "course_id": "mjc-AI미디어디자인학과-aiux디자인"
+    },
+    {
+      "name": "웹퍼블리싱",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합미디어기획자",
+      "course_id": "mjc-AI미디어디자인학과-웹퍼블리싱"
+    },
+    {
+      "name": "AI브랜드매니지먼트",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합미디어기획자",
+      "course_id": "mjc-AI미디어디자인학과-ai브랜드매니지먼트"
+    },
+    {
+      "name": "3D영상그래픽",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI영상미디어디자이너",
+      "course_id": "mjc-AI미디어디자인학과-3d영상그래픽"
+    },
+    {
+      "name": "융합콘텐츠캡스톤디자인",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합미디어기획자",
+      "course_id": "mjc-AI미디어디자인학과-융합콘텐츠캡스톤디자인"
+    },
+    {
+      "name": "AI· UX디자인스튜디오",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합미디어기획자",
+      "course_id": "mjc-AI미디어디자인학과-aiux디자인스튜디오"
+    },
+    {
+      "name": "바이브코딩",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합미디어기획자",
+      "course_id": "mjc-AI미디어디자인학과-바이브코딩"
+    },
+    {
+      "name": "AI비즈니스스튜디오",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "융합미디어기획자",
+      "course_id": "mjc-AI미디어디자인학과-ai비즈니스스튜디오"
+    },
+    {
+      "name": "졸업캡스톤디자인1",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합미디어기획자",
+      "course_id": "mjc-AI미디어디자인학과-졸업캡스톤디자인1"
+    },
+    {
+      "name": "첨단미디어디자인",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI영상미디어디자이너",
+      "course_id": "mjc-AI미디어디자인학과-첨단미디어디자인"
+    },
+    {
+      "name": "디자인포트폴리오",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "융합미디어기획자",
+      "course_id": "mjc-AI미디어디자인학과-디자인포트폴리오"
+    },
+    {
+      "name": "졸업캡스톤디자인2",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합미디어기획자",
+      "course_id": "mjc-AI미디어디자인학과-졸업캡스톤디자인2"
+    },
+    {
+      "name": "미래디자인트렌드",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "융합미디어기획자",
+      "course_id": "mjc-AI미디어디자인학과-미래디자인트렌드"
+    }
+  ]
+}

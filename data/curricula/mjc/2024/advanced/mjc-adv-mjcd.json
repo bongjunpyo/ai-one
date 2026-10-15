@@ -1,0 +1,286 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-mjcd",
+  "dept_name": "커뮤니케이션디자인학과",
+  "program": "advanced",
+  "entry_year": 2024,
+  "years": 2,
+  "source": {
+    "title": "2024학년도 전공심화 교과과정표(커뮤니케이션디자인학과)",
+    "data_idx": "BD0000000479",
+    "file": "2024/advanced/커뮤니케이션디자인학과_BF0000000535.pdf",
+    "sha256": "438a95728f9dbba415fde2b83ea1be0193d6618f896013729a160068d5123712"
+  },
+  "courses": [
+    {
+      "name": "모션스튜디오1",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "디지털미디어디자이너",
+      "course_id": "mjc-adv-mjcd-모션스튜디오1"
+    },
+    {
+      "name": "3D영상그래픽1",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "디지털미디어디자이너",
+      "course_id": "mjc-adv-mjcd-3d영상그래픽1"
+    },
+    {
+      "name": "영상브랜딩1",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "디지털미디어디자이너",
+      "course_id": "mjc-adv-mjcd-영상브랜딩1"
+    },
+    {
+      "name": "디자인트랜드",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "디지털미디어기획자",
+      "course_id": "mjc-adv-mjcd-디자인트랜드"
+    },
+    {
+      "name": "모션스튜디오2",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "디지털미디어디자이너",
+      "course_id": "mjc-adv-mjcd-모션스튜디오2"
+    },
+    {
+      "name": "3D영상그래픽2",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "디지털미디어디자이너",
+      "course_id": "mjc-adv-mjcd-3d영상그래픽2"
+    },
+    {
+      "name": "영상브랜딩2",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "디지털미디어디자이너",
+      "course_id": "mjc-adv-mjcd-영상브랜딩2"
+    },
+    {
+      "name": "BX디자인1",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "디지털미디어기획자",
+      "course_id": "mjc-adv-mjcd-bx디자인1"
+    },
+    {
+      "name": "모션캡스톤디자인",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "디지털미디어디자이너",
+      "course_id": "mjc-adv-mjcd-모션캡스톤디자인"
+    },
+    {
+      "name": "영상스튜디오",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "디지털미디어디자이너",
+      "course_id": "mjc-adv-mjcd-영상스튜디오"
+    },
+    {
+      "name": "디자인창업프로젝트",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공통",
+      "course_id": "mjc-adv-mjcd-디자인창업프로젝트"
+    },
+    {
+      "name": "BX디자인2",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "디지털미디어기획자",
+      "course_id": "mjc-adv-mjcd-bx디자인2"
+    },
+    {
+      "name": "영상브랜딩캡스톤디자인",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "디지털미디어디자이너",
+      "course_id": "mjc-adv-mjcd-영상브랜딩캡스톤디자인"
+    },
+    {
+      "name": "디자인워크샵",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공통",
+      "course_id": "mjc-adv-mjcd-디자인워크샵"
+    },
+    {
+      "name": "졸업프로젝트",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "디지털미디어디자이너",
+      "course_id": "mjc-adv-mjcd-졸업프로젝트"
+    }
+  ]
+}

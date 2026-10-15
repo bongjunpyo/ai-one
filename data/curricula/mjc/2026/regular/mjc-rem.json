@@ -1,0 +1,286 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-rem",
+  "dept_name": "부동산경영과",
+  "program": "regular",
+  "entry_year": 2026,
+  "years": 2,
+  "source": {
+    "title": "2026학년도 교과과정표_부동산경영과",
+    "data_idx": "BD0000000568",
+    "file": "2026/regular/부동산경영과_BF0000000698.pdf",
+    "sha256": "6ef24da4f80ea8107e1ce985239eb9407d97e374544590faffef37c194e38ad9"
+  },
+  "courses": [
+    {
+      "name": "부동산경제학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "부동산중개사",
+      "course_id": "mjc-rem-부동산경제학"
+    },
+    {
+      "name": "부동산사법I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "부동산중개사",
+      "course_id": "mjc-rem-부동산사법1"
+    },
+    {
+      "name": "부동산AI디지털정보처리",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "부동산중개사",
+      "course_id": "mjc-rem-부동산ai디지털정보처리"
+    },
+    {
+      "name": "부동산학개론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "부동산중개사",
+      "course_id": "mjc-rem-부동산학개론"
+    },
+    {
+      "name": "건축학개론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "부동산공급기능인",
+      "course_id": "mjc-rem-건축학개론"
+    },
+    {
+      "name": "부동산공법I",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "부동산중개사",
+      "course_id": "mjc-rem-부동산공법1"
+    },
+    {
+      "name": "부동산사법II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "부동산중개사",
+      "course_id": "mjc-rem-부동산사법2"
+    },
+    {
+      "name": "부동산관리디자인씽킹",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "건물관리사",
+      "course_id": "mjc-rem-부동산관리디자인씽킹"
+    },
+    {
+      "name": "부동산개발론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "부동산공급기능인",
+      "course_id": "mjc-rem-부동산개발론"
+    },
+    {
+      "name": "부동산공법II",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "부동산중개사",
+      "course_id": "mjc-rem-부동산공법2"
+    },
+    {
+      "name": "부동산투자캡스톤디자인",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "부동산중개사·건물관리사·부동산공급기능인",
+      "course_id": "mjc-rem-부동산투자캡스톤디자인"
+    },
+    {
+      "name": "부동산감정평가론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "부동산중개사",
+      "course_id": "mjc-rem-부동산감정평가론"
+    },
+    {
+      "name": "정보기술과부동산",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "부동산중개사·건물관리사·부동산공급기능인",
+      "course_id": "mjc-rem-정보기술과부동산"
+    },
+    {
+      "name": "부동산금융론",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "건물관리사",
+      "course_id": "mjc-rem-부동산금융론"
+    },
+    {
+      "name": "부동산이용론",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "부동산중개사",
+      "course_id": "mjc-rem-부동산이용론"
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-mjcd",
+  "dept_name": "커뮤니케이션디자인과",
+  "program": "regular",
+  "entry_year": 2026,
+  "years": 2,
+  "source": {
+    "title": "2026학년도 교과과정표_커뮤니케이션디자인과",
+    "data_idx": "BD0000000579",
+    "file": "2026/regular/커뮤니케이션디자인과_BF0000000709.pdf",
+    "sha256": "b5a02f8ab9610c04b50eef2cdba02ae2e8d112a32a7dd9b5fce669e9085136fa"
+  },
+  "courses": [
+    {
+      "name": "레이아웃디자인",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "그래픽디자이너/ 브랜드디자이너",
+      "course_id": "mjc-mjcd-레이아웃디자인"
+    },
+    {
+      "name": "타이포그라피1",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "그래픽디자이너/ 브랜드디자이너",
+      "course_id": "mjc-mjcd-타이포그라피1"
+    },
+    {
+      "name": "영상디자인기초",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "그래픽디자이너/ 브랜드디자이너",
+      "course_id": "mjc-mjcd-영상디자인기초"
+    },
+    {
+      "name": "창의적아이디어",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "그래픽디자이너/ 브랜드디자이너",
+      "course_id": "mjc-mjcd-창의적아이디어"
+    },
+    {
+      "name": "일러스트레이션",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "그래픽디자이너/ 브랜드디자이너",
+      "course_id": "mjc-mjcd-일러스트레이션"
+    },
+    {
+      "name": "그래픽디자인",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "그래픽디자이너/ 브랜드디자이너",
+      "course_id": "mjc-mjcd-그래픽디자인"
+    },
+    {
+      "name": "타이포그라피2",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "그래픽디자이너/ 브랜드디자이너",
+      "course_id": "mjc-mjcd-타이포그라피2"
+    },
+    {
+      "name": "웹콘텐츠디자인",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "그래픽디자이너/ 브랜드디자이너",
+      "course_id": "mjc-mjcd-웹콘텐츠디자인"
+    },
+    {
+      "name": "창의적디자인표현",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "그래픽디자이너/ 브랜드디자이너",
+      "course_id": "mjc-mjcd-창의적디자인표현"
+    },
+    {
+      "name": "일러스트레이션프로젝트",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "그래픽디자이너/ 브랜드디자이너",
+      "course_id": "mjc-mjcd-일러스트레이션프로젝트"
+    },
+    {
+      "name": "디자인경영프로젝트",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "그래픽디자이너/ 브랜드디자이너",
+      "course_id": "mjc-mjcd-디자인경영프로젝트"
+    },
+    {
+      "name": "콘텐츠디자인(산학인턴십)",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "그래픽디자이너/ 브랜드디자이너",
+      "course_id": "mjc-mjcd-콘텐츠디자인산학인턴십"
+    },
+    {
+      "name": "모션브랜딩",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "그래픽디자이너/ 브랜드디자이너",
+      "course_id": "mjc-mjcd-모션브랜딩"
+    },
+    {
+      "name": "아트디렉팅캡스톤디자인",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "그래픽디자이너/ 브랜드디자이너",
+      "course_id": "mjc-mjcd-아트디렉팅캡스톤디자인"
+    },
+    {
+      "name": "콘텐츠캡스톤디자인",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "그래픽디자이너/ 브랜드디자이너",
+      "course_id": "mjc-mjcd-콘텐츠캡스톤디자인"
+    },
+    {
+      "name": "포트폴리오연출(산학인턴십)",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "공통",
+      "course_id": "mjc-mjcd-포트폴리오연출산학인턴십"
+    },
+    {
+      "name": "AI로컬크리에이션",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "브랜드디자이너/그래픽디자이너",
+      "course_id": "mjc-mjcd-ai로컬크리에이션"
+    },
+    {
+      "name": "아트디렉팅캡스톤스튜디오",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "브랜드디자이너/그래픽디자이너",
+      "course_id": "mjc-mjcd-아트디렉팅캡스톤스튜디오"
+    }
+  ]
+}

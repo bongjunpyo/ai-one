@@ -1,0 +1,196 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-mjcs",
+  "dept_name": "컴퓨터공학과",
+  "program": "advanced",
+  "entry_year": 2025,
+  "years": 1,
+  "source": {
+    "title": "2025학년도 전공심화 교과과정표(컴퓨터공학과)",
+    "data_idx": "BD0000000527",
+    "file": "2025/advanced/컴퓨터공학과_BF0000000588.pdf",
+    "sha256": "0c1547fad397d2d977ec694e96b49222a2a31e5d873d96d3936f3cbeb4746759"
+  },
+  "courses": [
+    {
+      "name": "인공지능",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-adv-mjcs-인공지능"
+    },
+    {
+      "name": "알고리즘",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-adv-mjcs-알고리즘"
+    },
+    {
+      "name": "고급컴퓨터프로그래밍",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-adv-mjcs-고급컴퓨터프로그래밍"
+    },
+    {
+      "name": "웹프로그래밍응용",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-adv-mjcs-웹프로그래밍응용"
+    },
+    {
+      "name": "게임프로그래밍응용",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-adv-mjcs-게임프로그래밍응용"
+    },
+    {
+      "name": "디지털신호처리",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-adv-mjcs-디지털신호처리"
+    },
+    {
+      "name": "데이타마이닝",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-adv-mjcs-데이타마이닝"
+    },
+    {
+      "name": "고급서버관리",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-adv-mjcs-고급서버관리"
+    },
+    {
+      "name": "스마트앱프로그래밍",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "모바일콘텐츠개발자",
+      "course_id": "mjc-adv-mjcs-스마트앱프로그래밍"
+    },
+    {
+      "name": "실무프로젝트개발",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "응용소프트웨어개발자",
+      "course_id": "mjc-adv-mjcs-실무프로젝트개발"
+    }
+  ]
+}

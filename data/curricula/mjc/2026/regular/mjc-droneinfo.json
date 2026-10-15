@@ -1,0 +1,286 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-droneinfo",
+  "dept_name": "드론정보공학과",
+  "program": "regular",
+  "entry_year": 2026,
+  "years": 2,
+  "source": {
+    "title": "2026학년도 교과과정표_드론정보공학과",
+    "data_idx": "BD0000000565",
+    "file": "2026/regular/드론정보공학과_BF0000000695.pdf",
+    "sha256": "f212647641fd961d5712d5251a49901f3344678021ab17ff9ba8b0924177b197"
+  },
+  "courses": [
+    {
+      "name": "드론과항공기상",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": null,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "드론운용전문가",
+      "course_id": "mjc-droneinfo-드론과항공기상"
+    },
+    {
+      "name": "측량학및실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "드론운용전문가",
+      "course_id": "mjc-droneinfo-측량학및실습"
+    },
+    {
+      "name": "항공법규",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": null,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "드론운용전문가",
+      "course_id": "mjc-droneinfo-항공법규"
+    },
+    {
+      "name": "드론조종및시뮬레이션실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": null,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "드론운용전문가",
+      "course_id": "mjc-droneinfo-드론조종및시뮬레이션실습"
+    },
+    {
+      "name": "드론실무영어",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": null,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "드론운용전문가",
+      "course_id": "mjc-droneinfo-드론실무영어"
+    },
+    {
+      "name": "드론비행이론및운용",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "드론운용전문가",
+      "course_id": "mjc-droneinfo-드론비행이론및운용"
+    },
+    {
+      "name": "GNSS및지상기준점측량",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "드론운용전문가",
+      "course_id": "mjc-droneinfo-gnss및지상기준점측량"
+    },
+    {
+      "name": "드론실무운용실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": null,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "드론운용전문가",
+      "course_id": "mjc-droneinfo-드론실무운용실습"
+    },
+    {
+      "name": "드론설계실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": null,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "드론운용전문가",
+      "course_id": "mjc-droneinfo-드론설계실습"
+    },
+    {
+      "name": "응용측량",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "드론운용전문가",
+      "course_id": "mjc-droneinfo-응용측량"
+    },
+    {
+      "name": "사진측량및원격탐사",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": null,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "드론운용전문가",
+      "course_id": "mjc-droneinfo-사진측량및원격탐사"
+    },
+    {
+      "name": "임베디드응용AI드론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": null,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "드론운용전문가",
+      "course_id": "mjc-droneinfo-임베디드응용ai드론"
+    },
+    {
+      "name": "드론공기역학",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": null,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "드론운용전문가",
+      "course_id": "mjc-droneinfo-드론공기역학"
+    },
+    {
+      "name": "드론제작캡스톤디자인",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": null,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "드론운용전문가",
+      "course_id": "mjc-droneinfo-드론제작캡스톤디자인"
+    },
+    {
+      "name": "GIS",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": null,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "드론운용전문가",
+      "course_id": "mjc-droneinfo-gis"
+    }
+  ]
+}

@@ -33,3 +33,7 @@ def test_unclosed_paren_becomes_alias():
 
 def test_no_paren_no_alias():
     assert split_aliases("정보처리 산업기사") == ("정보처리산업기사", [])
+
+
+def test_middle_dot_variants_converge():
+    assert norm("헤어·메이크업과") == norm("헤어･메이크업과") == norm("헤어・메이크업과")
