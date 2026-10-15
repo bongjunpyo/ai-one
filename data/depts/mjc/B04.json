@@ -1,0 +1,20 @@
+{
+  "code": "B04",
+  "url": "https://www.mjc.ac.kr/faculty/facultyIntro.do?facultyType=B04&facultyContent=01",
+  "dept_name": "사회복지과",
+  "certificates": [
+    "사회복지사 2급 자격증",
+    "건강가정사 자격 이수"
+  ],
+  "careers_text": "- 다양한 사회복지 기관 및 시설 취업 (종합사회복지관, 장애인복지관, 노인복지관, 장애인 및 노인복지시설, 지역아동센터 등 아동복지시설, 발달장애인평생교육센터, 시니어클럽 등) - 사회복지직 공무원 등 공무직 진출, 국민연금공단 및 국민건강보험공단 등 공단 취업 - 가족센터, 여성쉼터, 청소년쉼터 등 가족·청소년 관련 분야 취업",
+  "talent_types": [
+    {
+      "name": "사회복지사",
+      "ncs_job": null,
+      "description": "지역사회에 대한 조사와 분석을 통해 사회문제와 욕구를 파악하여 주민조직화, 자원개발, 지역사회복지계획수립, 정책 제안 등을 추진하는 업무"
+    }
+  ],
+  "talent_text": null,
+  "partners": [],
+  "missing_sections": []
+}

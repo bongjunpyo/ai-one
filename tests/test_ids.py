@@ -1,4 +1,3 @@
-import json
 from pathlib import Path
 
 from pipeline.curriculum import parse_pdf
@@ -22,8 +21,9 @@ def test_duplicate_names_get_suffix_in_schedule_order():
     assert ids == ["mjc-x-현장실습-2", "mjc-x-현장실습"]
 
 
-def test_ids_match_existing_2026_ids():
+def test_real_pdf_ids():
+    # 해커톤 2026 id와 대조 완료(2026-10-15, 34개 학과 중 33개 동일 · 실용음악 Ensemble I→1 규칙 변경)
     courses, _ = parse_pdf(FIX / "2026_regular_정보통신공학과.pdf")
-    new = {c["course_id"] for c in assign_course_ids("mjc-itc", courses)}
-    old = {c["course_id"] for c in json.loads(Path("data/depts/mjc/mjc-itc.json").read_text(encoding="utf-8"))["courses"]}
-    assert new == old - {"mjc-itc-1-1-chapel", "mjc-itc-1-1-bible-life"}  # 해커톤 주입 과목
+    ids = [c["course_id"] for c in assign_course_ids("mjc-itc", courses)]
+    assert ids[:3] == ["mjc-itc-인터넷프로그래밍", "mjc-itc-프로그래밍언어실습", "mjc-itc-디지털공학개론"]
+    assert len(set(ids)) == len(ids)

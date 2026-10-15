@@ -1,0 +1,36 @@
+{
+  "code": "C07",
+  "url": "https://www.mjc.ac.kr/faculty/facultyIntro.do?facultyType=C07&facultyContent=01",
+  "dept_name": "항공서비스과",
+  "certificates": [
+    "TOEIC",
+    "TOEIC SPEAKING",
+    "HSK",
+    "JPT 공인외국어 자격증",
+    "서비스경영자격(SMAT) Module A",
+    "B",
+    "C",
+    "CS리더스 관리사 자격증",
+    "항공예약자격증",
+    "항공발권자격증",
+    "심폐소생술(CPR)자격증",
+    "응급처치사 자격증",
+    "비서자격증",
+    "컴퓨터 활용능력 자격증",
+    "MOS",
+    "ITQ"
+  ],
+  "careers_text": null,
+  "talent_types": [
+    {
+      "name": "항공서비스",
+      "ncs_job": "항공사 객실승무원",
+      "description": "항공객실서비스"
+    }
+  ],
+  "talent_text": null,
+  "partners": [],
+  "missing_sections": [
+    "careers"
+  ]
+}

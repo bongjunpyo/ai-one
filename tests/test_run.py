@@ -7,24 +7,6 @@ def _write(p, obj):
     p.write_text(json.dumps(obj, ensure_ascii=False), encoding="utf-8")
 
 
-def test_depts_step_writes_prefixed_files_and_report(tmp_path):
-    src = tmp_path / "src"; src.mkdir()
-    _write(src / "itc.json", {"dept_id": "itc", "dept_name": "정보통신공학과", "years": 3,
-                              "certificates": ["토익(TOEIC)"],
-                              "courses": [{"course_id": "itc-a", "name": "A", "year": 1, "semester": 1,
-                                           "credits": 3, "category": "전공", "required": False}]})
-    _write(src / "_report.json", [{"dept_id": "itc"}])          # 학과 파일이 아니므로 건너뜀
-    dicts = tmp_path / "dict"; dicts.mkdir()
-    _write(dicts / "certifications.json", [{"cert_id": "lang-toeic", "name": "TOEIC", "aliases": ["토익"]}])
-    out = tmp_path / "out"
-
-    main(["depts", "--school", "mjc", "--entry-year", "2026", "--src", str(src),
-          "--out", str(out), "--dict", str(dicts)])
-
-    dept = json.loads((out / "mjc-itc.json").read_text(encoding="utf-8"))
-    assert dept["courses"][0]["course_id"] == "mjc-itc-a"
-    report = json.loads((out / "_report.json").read_text(encoding="utf-8"))
-    assert report["depts"] == 1 and report["certificates"]["resolved"] == 1
 
 
 def test_mjc_curricula_step(tmp_path):
@@ -50,3 +32,30 @@ def test_mjc_curricula_step(tmp_path):
     rep = json.loads((out / "_report.json").read_text(encoding="utf-8"))
     assert rep["parsed"] == 1
     assert rep["skipped"] == [{"file": "2026/regular/메모_BF2.hwp", "reason": "not pdf"}]
+
+
+def test_mjc_faculty_step(tmp_path, monkeypatch):
+    from pathlib import Path
+    from pipeline.sources import mjc_faculty
+    fix = Path(__file__).parent / "fixtures/mjc"
+    pages = [{"code": c, "url": f"u/{c}", "html": "<html/>",
+              **mjc_faculty.parse_faculty((fix / f"faculty_{c}.html").read_text(encoding="utf-8"))}
+             for c in ("A08", "F02")]
+    monkeypatch.setattr(mjc_faculty, "crawl", lambda: pages)          # 네트워크 경계만 대체
+    cur = tmp_path / "cur" / "2026" / "advanced"; cur.mkdir(parents=True)
+    _write(cur / "mjc-adv-itc.json", {"dept_id": "mjc-adv-itc"})
+    units = tmp_path / "units.json"
+    _write(units, {"regular": {"itc": ["정보통신공학과"]}, "advanced": {"itc": ["정보통신공학과"]},
+                   "contract": {"ai-bigdata": ["AI·빅데이터학과"]}})
+    dicts = tmp_path / "dict"; dicts.mkdir()
+    _write(dicts / "certifications.json", [])
+    out, raw = tmp_path / "depts", tmp_path / "raw"
+
+    main(["mjc-faculty", "--out", str(out), "--raw", str(raw), "--curricula", str(tmp_path / "cur"),
+          "--units", str(units), "--dict", str(dicts)])
+
+    prof = json.loads((out / "A08.json").read_text(encoding="utf-8"))
+    assert prof["dept_name"] == "정보통신공학과" and "html" not in prof
+    assert (raw / "A08.html").exists()
+    links = json.loads((out / "_links.json").read_text(encoding="utf-8"))
+    assert links == {"mjc-adv-itc": "A08"}

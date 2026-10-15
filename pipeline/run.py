@@ -2,7 +2,7 @@
 
     uv run python -m pipeline.run mjc-board --year-from 2024 --year-to 2026
     uv run python -m pipeline.run mjc-curricula
-    uv run python -m pipeline.run depts --src ~/hackathon_mjc/data/depts
+    uv run python -m pipeline.run mjc-faculty
     DATA_GO_KR_KEY=... uv run python -m pipeline.run qnet-list
     DATA_GO_KR_KEY=... uv run python -m pipeline.run qnet-schedule --year 2027
 """
@@ -12,10 +12,9 @@ import json
 from pathlib import Path
 
 from pipeline.certs import build_index
-from pipeline.report import build_report
-from pipeline.sources import mjc_board, qnet
+from pipeline.profiles import cert_report, link_profiles
+from pipeline.sources import mjc_board, mjc_faculty, qnet
 from pipeline.sources.mjc_curricula import build_curriculum
-from pipeline.sources.mjc_depts import convert_dept
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = 50  # 시험일정 API numOfRows 상한(제3자 자료 기준, 실측 전)
@@ -32,22 +31,25 @@ def load_cert_dict(dict_dir: Path) -> list[dict]:
             for e in json.loads(f.read_text(encoding="utf-8"))]
 
 
-def step_depts(a) -> None:
-    depts = []
-    for f in sorted(Path(a.src).glob("*.json")):
-        src = json.loads(f.read_text(encoding="utf-8"))
-        if not isinstance(src, dict) or "dept_id" not in src:
-            continue
-        d = convert_dept(src, a.school, a.entry_year)
-        _dump(Path(a.out) / f"{d['dept_id']}.json", d)
-        depts.append(d)
-    report = build_report(depts, build_index(load_cert_dict(Path(a.dict))))
-    _dump(Path(a.out) / "_report.json", report)
+def step_mjc_faculty(a) -> None:
+    out, raw = Path(a.out), Path(a.raw)
+    raw.mkdir(parents=True, exist_ok=True)
+    profiles = []
+    for page in mjc_faculty.crawl():
+        (raw / f"{page['code']}.html").write_text(page.pop("html"), encoding="utf-8")
+        _dump(out / f"{page['code']}.json", page)
+        profiles.append(page)
+    dept_ids = sorted({f.stem for f in Path(a.curricula).glob("*/*/*.json") if not f.stem.startswith("_")})
+    links = link_profiles(dept_ids, profiles, json.loads(Path(a.units).read_text(encoding="utf-8")))
+    _dump(out / "_links.json", links)
+    report = {"pages": len(profiles),
+              "missing_sections": {p["code"]: p["missing_sections"] for p in profiles if p["missing_sections"]},
+              "unlinked_depts": [d for d, c in links.items() if c is None],
+              "certificates": cert_report(profiles, build_index(load_cert_dict(Path(a.dict))))}
+    _dump(out / "_report.json", report)
     c = report["certificates"]
-    print(f"학과 {report['depts']} · 과목 {report['courses']['total']} · "
-          f"자격 문자열 {c['unique_strings']}종 중 해석 {c['resolved']} / 미해석 {c['unresolved']} · "
-          f"검사 이상 {sum(map(len, report['issues'].values()))}건")
-
+    print(f"학과 페이지 {len(profiles)} · 교육과정 학과 {len(links)}개 중 연결 {len(links) - len(report['unlinked_depts'])} · "
+          f"자격 문자열 {c['unique_strings']}종 중 해석 {c['resolved']}")
 
 def step_qnet_list(a) -> None:
     text = qnet.fetch(qnet.LIST_URL, {}, ROOT / "data/raw/qnet", "qual_list")
@@ -100,12 +102,12 @@ def step_mjc_curricula(a) -> None:
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="pipeline.run")
     sub = p.add_subparsers(dest="step", required=True)
-    d = sub.add_parser("depts", help="학과·과목 변환 + 자격 문자열 해석 + _report.json")
-    d.add_argument("--school", default="mjc")
-    d.add_argument("--entry-year", type=int, default=2026)
-    d.add_argument("--src", required=True, help="해커톤 data/depts 폴더 (읽기 전용 입력)")
-    d.add_argument("--out", default=str(ROOT / "data/depts/mjc"))
-    d.add_argument("--dict", default=str(ROOT / "data/dict"))
+    f = sub.add_parser("mjc-faculty", help="명지 학과 소개 페이지 → data/depts/mjc/{코드}.json + _links.json")
+    f.add_argument("--out", default=str(ROOT / "data/depts/mjc"))
+    f.add_argument("--raw", default=str(ROOT / "data/raw/mjc/faculty"))
+    f.add_argument("--curricula", default=str(ROOT / "data/curricula/mjc"))
+    f.add_argument("--units", default=str(ROOT / "data/schools/mjc_units.json"))
+    f.add_argument("--dict", default=str(ROOT / "data/dict"))
     q = sub.add_parser("qnet-list", help="Q-Net 국가자격 종목 목록 → data/dict/certifications_qnet.json")
     q.add_argument("--dict", default=str(ROOT / "data/dict"))
     s = sub.add_parser("qnet-schedule", help="Q-Net 시험일정 → data/exam/")
@@ -121,7 +123,7 @@ def main(argv: list[str] | None = None) -> None:
     c.add_argument("--units", default=str(ROOT / "data/schools/mjc_units.json"))
     c.add_argument("--out", default=str(ROOT / "data/curricula/mjc"))
     a = p.parse_args(argv)
-    {"mjc-board": step_mjc_board, "mjc-curricula": step_mjc_curricula, "depts": step_depts, "qnet-list": step_qnet_list, "qnet-schedule": step_qnet_schedule}[a.step](a)
+    {"mjc-board": step_mjc_board, "mjc-curricula": step_mjc_curricula, "mjc-faculty": step_mjc_faculty, "qnet-list": step_qnet_list, "qnet-schedule": step_qnet_schedule}[a.step](a)
 
 
 if __name__ == "__main__":

@@ -1,219 +1,227 @@
 {
-  "depts": 34,
-  "courses": {
-    "total": 842,
-    "by_category": {
-      "전공": 759,
-      "교양": 68,
-      "일반선택": 15
-    }
+  "pages": 38,
+  "missing_sections": {
+    "C07": [
+      "careers"
+    ],
+    "D05": [
+      "certificates"
+    ],
+    "D07": [
+      "certificates"
+    ]
   },
+  "unlinked_depts": [
+    "mjc-adv-enter",
+    "mjc-free",
+    "mjc-free-aisw",
+    "mjc-free-biz"
+  ],
   "certificates": {
-    "unique_strings": 242,
+    "unique_strings": 310,
     "resolved": 10,
-    "unresolved": 232,
+    "unresolved": 300,
     "unresolved_top": [
       {
         "raw": "정보처리산업기사",
-        "depts": 5
-      },
-      {
-        "raw": "산업안전산업기사",
-        "depts": 3
+        "pages": 6
       },
       {
         "raw": "컴퓨터그래픽스운용기능사",
-        "depts": 3
-      },
-      {
-        "raw": "OCJP(Oracle Certified Java Programmer)",
-        "depts": 2
-      },
-      {
-        "raw": "Unity Certification",
-        "depts": 2
-      },
-      {
-        "raw": "감정평가사",
-        "depts": 2
+        "pages": 4
       },
       {
         "raw": "건설안전산업기사",
-        "depts": 2
+        "pages": 3
       },
       {
-        "raw": "공인중개사",
-        "depts": 2
-      },
-      {
-        "raw": "대기환경산업기사",
-        "depts": 2
+        "raw": "네트워크관리사",
+        "pages": 3
       },
       {
         "raw": "멀티미디어콘텐츠제작전문가",
-        "depts": 2
+        "pages": 3
       },
       {
-        "raw": "번역사",
-        "depts": 2
-      },
-      {
-        "raw": "사무자동화산업기사",
-        "depts": 2
-      },
-      {
-        "raw": "산업위생관리산업기사",
-        "depts": 2
-      },
-      {
-        "raw": "웹디자인기능사",
-        "depts": 2
-      },
-      {
-        "raw": "유통관리사",
-        "depts": 2
-      },
-      {
-        "raw": "재경관리사",
-        "depts": 2
-      },
-      {
-        "raw": "전산회계",
-        "depts": 2
+        "raw": "산업안전산업기사",
+        "pages": 3
       },
       {
         "raw": "전자상거래관리사",
-        "depts": 2
+        "pages": 3
       },
       {
         "raw": "정보통신산업기사",
-        "depts": 2
-      },
-      {
-        "raw": "컬러리스트산업기사",
-        "depts": 2
-      },
-      {
-        "raw": "2급 생활스포츠지도사",
-        "depts": 1
-      },
-      {
-        "raw": "2급 장애인스포츠지도사",
-        "depts": 1
-      },
-      {
-        "raw": "2급 전문스포츠지도사",
-        "depts": 1
-      },
-      {
-        "raw": "2종",
-        "depts": 1
-      },
-      {
-        "raw": "3D 프린터개발산업기사",
-        "depts": 1
-      },
-      {
-        "raw": "3D 프린터운용기능사",
-        "depts": 1
-      },
-      {
-        "raw": "3종",
-        "depts": 1
-      },
-      {
-        "raw": "4종) 조종자",
-        "depts": 1
-      },
-      {
-        "raw": "AI-POT디지털디자인기능사",
-        "depts": 1
-      },
-      {
-        "raw": "BCT",
-        "depts": 1
-      },
-      {
-        "raw": "BI 디자이너",
-        "depts": 1
-      },
-      {
-        "raw": "C • CS리더스 관리사 자격증 • 항공예약자격증",
-        "depts": 1
+        "pages": 3
       },
       {
         "raw": "CCIE",
-        "depts": 1
+        "pages": 2
       },
       {
         "raw": "CCNA",
-        "depts": 1
+        "pages": 2
       },
       {
         "raw": "CCNP",
-        "depts": 1
+        "pages": 2
       },
       {
-        "raw": "CI",
-        "depts": 1
+        "raw": "OCJP(Oracle Certified Java Programmer)",
+        "pages": 2
+      },
+      {
+        "raw": "Unity Certification",
+        "pages": 2
+      },
+      {
+        "raw": "감정평가사",
+        "pages": 2
+      },
+      {
+        "raw": "공인중개사",
+        "pages": 2
+      },
+      {
+        "raw": "대기환경산업기사",
+        "pages": 2
+      },
+      {
+        "raw": "미용사 면허증 발급",
+        "pages": 2
+      },
+      {
+        "raw": "번역사",
+        "pages": 2
+      },
+      {
+        "raw": "병원코디네이터",
+        "pages": 2
+      },
+      {
+        "raw": "사무자동화산업기사",
+        "pages": 2
+      },
+      {
+        "raw": "산업위생관리산업기사",
+        "pages": 2
+      },
+      {
+        "raw": "웹디자인기능사",
+        "pages": 2
+      },
+      {
+        "raw": "유통관리사",
+        "pages": 2
+      },
+      {
+        "raw": "재경관리사",
+        "pages": 2
+      },
+      {
+        "raw": "전산회계",
+        "pages": 2
+      },
+      {
+        "raw": "정보보안산업기사",
+        "pages": 2
+      },
+      {
+        "raw": "컬러리스트산업기사",
+        "pages": 2
+      },
+      {
+        "raw": "토목산업기사",
+        "pages": 2
+      },
+      {
+        "raw": "(민간자격증) 드론교육지도자. 드론항공촬영 전문가. 드론코딩전문가",
+        "pages": 1
+      },
+      {
+        "raw": "1인 미디어크리에이터",
+        "pages": 1
+      },
+      {
+        "raw": "1종",
+        "pages": 1
+      },
+      {
+        "raw": "2027년 이후 청소년지도사 2급 취득)",
+        "pages": 1
+      },
+      {
+        "raw": "2급 생활스포츠지도사",
+        "pages": 1
+      },
+      {
+        "raw": "2급 장애인스포츠지도사",
+        "pages": 1
+      },
+      {
+        "raw": "2급 전문스포츠지도사",
+        "pages": 1
+      },
+      {
+        "raw": "2종",
+        "pages": 1
+      },
+      {
+        "raw": "3D 프린터개발산업기사",
+        "pages": 1
+      },
+      {
+        "raw": "3D 프린터운용기능사",
+        "pages": 1
+      },
+      {
+        "raw": "3종",
+        "pages": 1
+      },
+      {
+        "raw": "4종) 조종자",
+        "pages": 1
+      },
+      {
+        "raw": "ACP (Adobe Certified Professional)",
+        "pages": 1
+      },
+      {
+        "raw": "AI 프롬프트전문가",
+        "pages": 1
+      },
+      {
+        "raw": "AI-POT (AI 프롬프트 활용능력 - 1급/2급)",
+        "pages": 1
+      },
+      {
+        "raw": "AICE Basic",
+        "pages": 1
+      },
+      {
+        "raw": "AWS Cloud",
+        "pages": 1
+      },
+      {
+        "raw": "B",
+        "pages": 1
+      },
+      {
+        "raw": "BCT",
+        "pages": 1
+      },
+      {
+        "raw": "C",
+        "pages": 1
       },
       {
         "raw": "CPIM",
-        "depts": 1
+        "pages": 1
       },
       {
         "raw": "CPT",
-        "depts": 1
-      },
-      {
-        "raw": "CRS",
-        "depts": 1
-      },
-      {
-        "raw": "DCS",
-        "depts": 1
-      },
-      {
-        "raw": "ERP 정보관리사 회계",
-        "depts": 1
-      },
-      {
-        "raw": "ESDP",
-        "depts": 1
-      },
-      {
-        "raw": "FAT",
-        "depts": 1
-      },
-      {
-        "raw": "GTQi)",
-        "depts": 1
-      },
-      {
-        "raw": "ISO 9000/14000 품질경영진단사/심사원",
-        "depts": 1
-      },
-      {
-        "raw": "ITQ마스터",
-        "depts": 1
-      },
-      {
-        "raw": "JPT 공인외국어 자격증 • 서비스경영자격(SMAT) Module A",
-        "depts": 1
-      },
-      {
-        "raw": "JPT)",
-        "depts": 1
-      },
-      {
-        "raw": "MCSE",
-        "depts": 1
-      },
-      {
-        "raw": "MOS",
-        "depts": 1
+        "pages": 1
       }
     ]
-  },
-  "issues": {}
+  }
 }
