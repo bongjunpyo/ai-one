@@ -1,4 +1,4 @@
-"""유저 데이터 테이블. 스키마 원본은 ../docs/DESIGN.md §5.
+"""유저 데이터 테이블. 스키마 원본은 ../docs/hackathon/DESIGN.md §5.
 
 `completed_courses`는 **course_id**로 저장한다 (이슈 #4). 과목명으로 저장하면
 Ⅰ/I/1 표기 혼재 때문에 로그인 경로에서 매칭이 깨진다.

@@ -286,9 +286,9 @@
 
 | 템플릿 | 복사 위치 | 작성 시점 | 걸린 점수 |
 |---|---|---|---|
-| [`templates/CLAUDE.md`](../templates/CLAUDE.md) | 프로젝트 루트 `CLAUDE.md` | `T+0:55~1:30` | AI 활용 20 |
-| [`templates/AI_USAGE.md`](../templates/AI_USAGE.md) | `docs/AI_USAGE.md` | 작업하며 계속 | AI 활용 20 |
-| [`templates/SUBMISSION_README.md`](../templates/SUBMISSION_README.md) | 프로젝트 루트 `README.md` | 1일차 뼈대 → 2일차 완성 | 산출물 10 |
+| [`templates/CLAUDE.md`](../../templates/CLAUDE.md) | 프로젝트 루트 `CLAUDE.md` | `T+0:55~1:30` | AI 활용 20 |
+| [`templates/AI_USAGE.md`](../../templates/AI_USAGE.md) | `docs/AI_USAGE.md` | 작업하며 계속 | AI 활용 20 |
+| [`templates/SUBMISSION_README.md`](../../templates/SUBMISSION_README.md) | 프로젝트 루트 `README.md` | 1일차 뼈대 → 2일차 완성 | 산출물 10 |
 
 > [!WARNING]
 > **빈칸을 남기지 않는다**

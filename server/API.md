@@ -1,6 +1,6 @@
 # API 명세 (server)
 
-> **구현 기준**입니다. 계약의 진실 원천은 `../docs/DESIGN.md` §5이고, 이 문서는 실제로 도는 것을 적었습니다.
+> **구현 기준**입니다. 계약의 진실 원천은 `../docs/hackathon/DESIGN.md` §5이고, 이 문서는 실제로 도는 것을 적었습니다.
 > 동결 스펙과 다른 곳은 ⚠️로 표시했습니다 — 설계서 반영은 이슈 #24에서 진행 중입니다.
 
 기본 주소 `http://localhost:8000` · 요청/응답 모두 JSON · 인증은 `Authorization: Bearer <access_token>`

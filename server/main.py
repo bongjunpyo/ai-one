@@ -1,4 +1,4 @@
-"""API 표면. 계약 원본은 ../docs/DESIGN.md §5 (동결).
+"""API 표면. 계약 원본은 ../docs/hackathon/DESIGN.md §5 (동결).
 
 라우트 등록 순서가 중요하다 — 정적 catch-all이 API 경로를 삼키면 화면 요청이
 백엔드로 넘어가 502가 난다 (프론트에서 실제로 발생, PR #7).

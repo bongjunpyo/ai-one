@@ -1,4 +1,4 @@
-"""docs/REPORT_FINAL.md → docs/REPORT_FINAL.pdf
+"""docs/hackathon/REPORT_FINAL.md → docs/hackathon/REPORT_FINAL.pdf
 
 실행: ~/venv/bin/python scripts/build_report_pdf.py
 필요: pip install markdown · macOS Chrome
@@ -12,7 +12,7 @@ import markdown
 ROOT = pathlib.Path(__file__).parent.parent
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
-md = (ROOT / "docs/REPORT_FINAL.md").read_text()
+md = (ROOT / "docs/hackathon/REPORT_FINAL.md").read_text()
 body = markdown.markdown(md, extensions=["tables", "fenced_code", "sane_lists"])
 
 # 브랜드 토큰 그대로 — navy #002d65 · sky #6dcbf9 · gold #ffba00
@@ -51,6 +51,6 @@ html = f"""<!DOCTYPE html>
 tmp = ROOT / "docs" / ".report.html"
 tmp.write_text(html)
 subprocess.run([CHROME, "--headless", "--disable-gpu", "--no-pdf-header-footer",
-                f"--print-to-pdf={ROOT}/docs/REPORT_FINAL.pdf", str(tmp)], check=True)
+                f"--print-to-pdf={ROOT}/docs/hackathon/REPORT_FINAL.pdf", str(tmp)], check=True)
 tmp.unlink()
-print("docs/REPORT_FINAL.pdf 생성 완료")
+print("docs/hackathon/REPORT_FINAL.pdf 생성 완료")

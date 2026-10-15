@@ -1,4 +1,4 @@
-"""courses.json 스키마 — docs/DESIGN.md §5 동결본.
+"""courses.json 스키마 — docs/hackathon/DESIGN.md §5 동결본.
 
 LLM 구조화 추출의 출력 계약이자 검증 대상. 스키마가 곧 검증기이므로
 필드를 늘리려면 설계서를 먼저 고친다.

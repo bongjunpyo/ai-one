@@ -5,21 +5,21 @@
 
 <!-- TODO(제출 전): 데모 GIF를 여기, 글보다 먼저 -->
 
-2026학년도 명지전문대학 AI 해커톤 · 팀 3인 · [설계서](docs/DESIGN.md) · [AI 활용 기록](docs/AI_USAGE.md)
+2026학년도 명지전문대학 AI 해커톤 · 팀 3인 · [설계서](DESIGN.md) · [AI 활용 기록](AI_USAGE.md)
 
 ---
 
 ## 주요 화면
 
-![데모 — 랜딩 → 로드맵 생성 → 트랙 걷기 → 자격증 분기 → 졸업 배지 → 3D 걷기](docs/screenshots/demo.gif)
+![데모 — 랜딩 → 로드맵 생성 → 트랙 걷기 → 자격증 분기 → 졸업 배지 → 3D 걷기](screenshots/demo.gif)
 
 | | |
 |---|---|
-| ![로드맵 스튜디오 — 2D 트랙](docs/screenshots/studio-track.png) | ![자격증 분기 패널](docs/screenshots/cert-panel.png) |
+| ![로드맵 스튜디오 — 2D 트랙](screenshots/studio-track.png) | ![자격증 분기 패널](screenshots/cert-panel.png) |
 | **로드맵 스튜디오** — 생성된 노선 위를 캐릭터가 걷는다. 검증 배지(`전공 78/66 ✓ …`)와 엔진 태그가 항상 붙는다 | **자격증 분기** — 분기 동그라미를 누르면 캐릭터가 걸어가 도착한 뒤 자격증 패널(Q-Net 안내 포함)이 열린다 |
-| ![3D 걷기 모드](docs/screenshots/walk-3d.png) | ![학교용 진단 리포트](docs/screenshots/report.png) |
+| ![3D 걷기 모드](screenshots/walk-3d.png) | ![학교용 진단 리포트](screenshots/report.png) |
 | **3D 걷기** — 같은 로드맵을 복도로 걷는다. 행선판을 누르면 그 학기의 추천 이유가 열린다 | **트랙 B 리포트** — 직무 커버리지 · 대응 없는 진로 · 자격증 결손 · 라벨 품질. 판정불가는 결손으로 세지 않는다 |
-| ![랜딩](docs/screenshots/landing.png) | ![학과 탐색](docs/screenshots/explore.png) |
+| ![랜딩](screenshots/landing.png) | ![학과 탐색](screenshots/explore.png) |
 | **랜딩** — 문제 한 줄과 트랙 프리뷰, CTA 두 개 | **학과 탐색** — 34개 학과 카드 · 검색·학제 필터 · 상세에서 바로 로드맵 생성 |
 
 ## 문제
@@ -263,11 +263,11 @@ uv run python build_report.py         # 트랙 B 진단 → data/reports/*.json
 
 ## AI 코딩 에이전트 활용
 
-위임한 작업과 검증 과정은 [`docs/AI_USAGE.md`](docs/AI_USAGE.md)에, 전체 활용 구성은 [개발 보고서](docs/REPORT.md) §3에 기록했다.
+위임한 작업과 검증 과정은 [`docs/AI_USAGE.md`](AI_USAGE.md)에, 전체 활용 구성은 [개발 보고서](REPORT.md) §3에 기록했다.
 
 **개발 전 과정을 Claude Code(CLI) 페어 프로그래밍으로 진행했다** — 20시간 단일 장기 세션(컨텍스트 요약 지속)으로 기획→설계→구현→검증→문서까지.
 
-세 사람이 각자 Claude Code 세션을 돌렸고, 폴더 소유권이 그대로 에이전트 경계였다. 아래는 세 세션 합산 구성이다 (파트별 상세: [P2](docs/REPORT_P2_server.md) · [P3](docs/REPORT_P3_web.md)).
+세 사람이 각자 Claude Code 세션을 돌렸고, 폴더 소유권이 그대로 에이전트 경계였다. 아래는 세 세션 합산 구성이다 (파트별 상세: [P2](REPORT_P2_server.md) · [P3](REPORT_P3_web.md)).
 
 | 구성 | 사용 | 용도 |
 |---|---|---|
@@ -318,4 +318,4 @@ uv run python build_report.py         # 트랙 B 진단 → data/reports/*.json
 
 ---
 
-<sub>설계: [docs/DESIGN.md](docs/DESIGN.md) · 회의록: [docs/MINUTES_2026-08-06_kickoff.md](docs/MINUTES_2026-08-06_kickoff.md) · 운영 플레이북: [docs/PLAYBOOK.md](docs/PLAYBOOK.md)</sub>
+<sub>설계: [docs/DESIGN.md](DESIGN.md) · 회의록: [docs/MINUTES_2026-08-06_kickoff.md](MINUTES_2026-08-06_kickoff.md) · 운영 플레이북: [docs/PLAYBOOK.md](PLAYBOOK.md)</sub>

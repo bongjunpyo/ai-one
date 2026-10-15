@@ -31,7 +31,7 @@ def generate_roadmap(spec, generate_fn, max_attempts=MAX_ATTEMPTS):
     """상한을 넘겨도 예외를 던지지 않는다.
 
     부분 로드맵 + 미달 사유를 정상 응답으로 돌려줘야 화면이 "여기까지 충족,
-    이것이 부족"을 그릴 수 있다 (docs/DESIGN.md §5).
+    이것이 부족"을 그릴 수 있다 (docs/hackathon/DESIGN.md §5).
     """
     feedback = None
     for attempt in range(1, max_attempts + 1):

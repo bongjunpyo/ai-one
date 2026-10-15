@@ -203,7 +203,7 @@ def test_모르는_학제는_죽지_않고_3년제로_본다():
     assert result["passed"] is True
 
 
-# --- 동결 계약 (docs/DESIGN.md §5) ---
+# --- 동결 계약 (docs/hackathon/DESIGN.md §5) ---
 
 
 def test_동결_스펙의_validation_필드를_그대로_낸다():

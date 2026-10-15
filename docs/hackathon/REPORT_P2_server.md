@@ -387,14 +387,14 @@ PR 리뷰가 형식이 아니었다는 증거:
 
 | 문서 | 내용 |
 |---|---|
-| [`README.md`](../README.md) | 프로젝트 개요, 데이터 아키텍처, CRUD, 실행 |
+| [`README.md`](README.md) | 프로젝트 개요, 데이터 아키텍처, CRUD, 실행 |
 | [`docs/DESIGN.md`](DESIGN.md) | 설계서 — 진실 원천. API 계약 동결 |
 | [`docs/AI_USAGE.md`](AI_USAGE.md) | AI 위임·검증 기록, 실패 사례 6건 |
 | [`docs/REPORT.md`](REPORT.md) | 개발 보고서 총론 (P1) |
 | [`docs/REPORT_P2_server.md`](REPORT_P2_server.md) | 이 문서 — `server/` 파트 (P2) |
-| [`CLAUDE.md`](../CLAUDE.md) | 에이전트 실행 규칙 — 범위·소유권·컷 규칙 |
-| [`server/API.md`](../server/API.md) | 엔드포인트 12종, 에러 코드 12종, 동결 스펙과의 차이 |
-| [`server/FEATURES.md`](../server/FEATURES.md) | 기능·설계 결정·만들지 않은 것 |
+| [`CLAUDE.md`](CLAUDE.md) | 에이전트 실행 규칙 — 범위·소유권·컷 규칙 |
+| [`server/API.md`](../../server/API.md) | 엔드포인트 12종, 에러 코드 12종, 동결 스펙과의 차이 |
+| [`server/FEATURES.md`](../../server/FEATURES.md) | 기능·설계 결정·만들지 않은 것 |
 | [`docs/frontend/`](frontend/) | 화면 설계·계약·구현 계획 |
 
 ### 5.5 시간 관리 — 컷 규칙을 미리 정했다
