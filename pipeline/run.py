@@ -3,16 +3,19 @@
     uv run python -m pipeline.run mjc-board --year-from 2024 --year-to 2026
     uv run python -m pipeline.run mjc-curricula
     uv run python -m pipeline.run mjc-faculty
-    DATA_GO_KR_KEY=... uv run python -m pipeline.run qnet-list
-    DATA_GO_KR_KEY=... uv run python -m pipeline.run qnet-schedule --year 2027
+    uv run python -m pipeline.run qnet-list
+    uv run python -m pipeline.run qnet-info
+    uv run python -m pipeline.run qnet-schedule --year 2027
 """
 
 import argparse
 import json
+import time
 from pathlib import Path
 
 from pipeline.certs import build_index
-from pipeline.profiles import cert_report, link_profiles
+from pipeline.env import load_env
+from pipeline.profiles import cert_report, link_profiles, referenced_certs
 from pipeline.sources import mjc_board, mjc_faculty, qnet
 from pipeline.sources.mjc_curricula import build_curriculum
 
@@ -58,6 +61,31 @@ def step_qnet_list(a) -> None:
     print(f"Q-Net 종목 {len(certs)}개 저장")
 
 
+def step_qnet_info(a) -> None:
+    certs = json.loads((Path(a.dict) / "certifications_qnet.json").read_text(encoding="utf-8"))
+    info, aliases, failed = {}, [], []
+    for c in certs:
+        if c["source"] != "qnet_tech":
+            continue
+        try:
+            t = qnet.parse_trade_info(qnet.fetch(qnet.INFO_URL, {"jmCd": c["qnet_jmcd"]},
+                                                 ROOT / "data/raw/qnet/info", f"info_{c['qnet_jmcd']}"))
+        except qnet.QnetError as e:
+            failed.append({"cert_id": c["cert_id"], "error": str(e)})
+            continue
+        finally:
+            time.sleep(qnet.INFO_DELAY)
+        info[c["cert_id"]] = {k: t[k] for k in ("name", "related_depts", "subjects", "old_names")}
+        if t["old_names"]:
+            aliases.append({"cert_id": c["cert_id"], "aliases": t["old_names"], "basis": "qnet_info_text"})
+    _dump(Path(a.out) / "qnet_info.json", info)
+    _dump(Path(a.dict) / "certifications_qnet_aliases.json", aliases)
+    if failed:
+        _dump(Path(a.out) / "qnet_info_failed.json", failed)
+    n = sum(1 for v in info.values() if v["subjects"]["written"] or v["subjects"]["practical"])
+    print(f"종목 {len(info)}개 · 시험과목 추출 {n} · 옛 이름 발견 {len(aliases)} · 실패 {len(failed)}")
+
+
 def step_qnet_schedule(a) -> None:
     rounds, page = [], 1
     while True:
@@ -99,6 +127,23 @@ def step_mjc_curricula(a) -> None:
           f"이슈 있는 파일 {sum(1 for f in files if f['issues'])}")
 
 
+def step_qnet_schedule_certs(a) -> None:
+    """학과 페이지가 안내하는 Q-Net 종목만 종목코드로 일정 조회 (기능사는 종목마다 회차가 다르다)."""
+    index = build_index(load_cert_dict(Path(a.dict)))
+    profiles = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(Path(a.depts).glob("[A-Z]*.json"))]
+    jmcd = {c["cert_id"]: c["qnet_jmcd"] for c in json.loads(
+        (Path(a.dict) / "certifications_qnet.json").read_text(encoding="utf-8"))}
+    by_cert = {}
+    for cid in referenced_certs(profiles, index, prefix="qnet-"):
+        params = {"numOfRows": PAGE, "pageNo": 1, "dataFormat": "xml", "implYy": a.year, "jmCd": jmcd[cid]}
+        by_cert[cid] = qnet.parse_schedule(
+            qnet.fetch(qnet.SCHEDULE_URL, params, ROOT / "data/raw/qnet/schedule", f"schedule_{a.year}_{jmcd[cid]}"))
+        time.sleep(qnet.INFO_DELAY)
+    _dump(Path(a.out) / f"qnet_schedule_{a.year}_by_cert.json", by_cert)
+    print(f"{a.year}년 종목 {len(by_cert)}개 · 회차 {sum(map(len, by_cert.values()))}건 · "
+          f"일정 없음 {sum(1 for v in by_cert.values() if not v)}")
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="pipeline.run")
     sub = p.add_subparsers(dest="step", required=True)
@@ -110,6 +155,14 @@ def main(argv: list[str] | None = None) -> None:
     f.add_argument("--dict", default=str(ROOT / "data/dict"))
     q = sub.add_parser("qnet-list", help="Q-Net 국가자격 종목 목록 → data/dict/certifications_qnet.json")
     q.add_argument("--dict", default=str(ROOT / "data/dict"))
+    i = sub.add_parser("qnet-info", help="Q-Net 종목별 자격정보 → data/exam/qnet_info.json + 옛 이름 별칭")
+    i.add_argument("--dict", default=str(ROOT / "data/dict"))
+    i.add_argument("--out", default=str(ROOT / "data/exam"))
+    sc = sub.add_parser("qnet-schedule-certs", help="학과 안내 Q-Net 종목별 시험일정 → data/exam/qnet_schedule_{연도}_by_cert.json")
+    sc.add_argument("--year", type=int, required=True)
+    sc.add_argument("--dict", default=str(ROOT / "data/dict"))
+    sc.add_argument("--depts", default=str(ROOT / "data/depts/mjc"))
+    sc.add_argument("--out", default=str(ROOT / "data/exam"))
     s = sub.add_parser("qnet-schedule", help="Q-Net 시험일정 → data/exam/")
     s.add_argument("--year", type=int, required=True)
     s.add_argument("--qualgb", default="T", choices=["T", "C", "W", "S"])
@@ -123,7 +176,8 @@ def main(argv: list[str] | None = None) -> None:
     c.add_argument("--units", default=str(ROOT / "data/schools/mjc_units.json"))
     c.add_argument("--out", default=str(ROOT / "data/curricula/mjc"))
     a = p.parse_args(argv)
-    {"mjc-board": step_mjc_board, "mjc-curricula": step_mjc_curricula, "mjc-faculty": step_mjc_faculty, "qnet-list": step_qnet_list, "qnet-schedule": step_qnet_schedule}[a.step](a)
+    load_env(ROOT / ".env")
+    {"mjc-board": step_mjc_board, "mjc-curricula": step_mjc_curricula, "mjc-faculty": step_mjc_faculty, "qnet-list": step_qnet_list, "qnet-info": step_qnet_info, "qnet-schedule-certs": step_qnet_schedule_certs, "qnet-schedule": step_qnet_schedule}[a.step](a)
 
 
 if __name__ == "__main__":

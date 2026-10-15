@@ -1,0 +1,1628 @@
+[
+  {
+    "impl_year": 2026,
+    "impl_seq": 107,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제107회)",
+    "written_reg": null,
+    "written_exam": null,
+    "written_pass": null,
+    "practical_reg": [
+      "2026-11-27",
+      "2026-11-27"
+    ],
+    "practical_exam": [
+      "2026-12-07",
+      "2026-12-16"
+    ],
+    "practical_pass": "2026-12-22"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 106,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제106회)",
+    "written_reg": null,
+    "written_exam": null,
+    "written_pass": null,
+    "practical_reg": [
+      "2026-10-02",
+      "2026-10-02"
+    ],
+    "practical_exam": [
+      "2026-10-12",
+      "2026-10-23"
+    ],
+    "practical_pass": "2026-10-29"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 105,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제105회)",
+    "written_reg": null,
+    "written_exam": null,
+    "written_pass": null,
+    "practical_reg": [
+      "2026-08-07",
+      "2026-08-07"
+    ],
+    "practical_exam": [
+      "2026-08-18",
+      "2026-08-28"
+    ],
+    "practical_pass": "2026-09-03"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 104,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제104회)",
+    "written_reg": null,
+    "written_exam": null,
+    "written_pass": null,
+    "practical_reg": [
+      "2026-06-26",
+      "2026-06-26"
+    ],
+    "practical_exam": [
+      "2026-07-06",
+      "2026-07-16"
+    ],
+    "practical_pass": "2026-07-23"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 103,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제103회)",
+    "written_reg": null,
+    "written_exam": null,
+    "written_pass": null,
+    "practical_reg": [
+      "2026-04-30",
+      "2026-04-30"
+    ],
+    "practical_exam": [
+      "2026-05-11",
+      "2026-05-22"
+    ],
+    "practical_pass": "2026-05-28"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 102,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제102회)",
+    "written_reg": null,
+    "written_exam": null,
+    "written_pass": null,
+    "practical_reg": [
+      "2026-02-20",
+      "2026-02-20"
+    ],
+    "practical_exam": [
+      "2026-03-03",
+      "2026-03-13"
+    ],
+    "practical_pass": "2026-03-19"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 101,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제101회)",
+    "written_reg": null,
+    "written_exam": null,
+    "written_pass": null,
+    "practical_reg": [
+      "2026-01-23",
+      "2026-01-23"
+    ],
+    "practical_exam": [
+      "2026-02-02",
+      "2026-02-10"
+    ],
+    "practical_pass": "2026-02-19"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 0,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제0회)",
+    "written_reg": null,
+    "written_exam": null,
+    "written_pass": null,
+    "practical_reg": [
+      "2026-05-11",
+      "2026-05-14"
+    ],
+    "practical_exam": [
+      "2026-06-13",
+      "2026-06-24"
+    ],
+    "practical_pass": "2026-07-10"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 41,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제41회)",
+    "written_reg": [
+      "2026-12-15",
+      "2026-12-16"
+    ],
+    "written_exam": [
+      "2026-12-21",
+      "2026-12-23"
+    ],
+    "written_pass": "2026-12-21",
+    "practical_reg": null,
+    "practical_exam": null,
+    "practical_pass": null
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 40,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제40회)",
+    "written_reg": [
+      "2026-12-08",
+      "2026-12-09"
+    ],
+    "written_exam": [
+      "2026-12-14",
+      "2026-12-18"
+    ],
+    "written_pass": "2026-12-14",
+    "practical_reg": null,
+    "practical_exam": null,
+    "practical_pass": null
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 39,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제39회)",
+    "written_reg": [
+      "2026-12-01",
+      "2026-12-02"
+    ],
+    "written_exam": [
+      "2026-12-07",
+      "2026-12-11"
+    ],
+    "written_pass": "2026-12-07",
+    "practical_reg": null,
+    "practical_exam": null,
+    "practical_pass": null
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 38,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제38회)",
+    "written_reg": [
+      "2026-11-24",
+      "2026-11-25"
+    ],
+    "written_exam": [
+      "2026-11-30",
+      "2026-12-04"
+    ],
+    "written_pass": "2026-11-30",
+    "practical_reg": null,
+    "practical_exam": null,
+    "practical_pass": null
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 37,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제37회)",
+    "written_reg": [
+      "2026-11-17",
+      "2026-11-18"
+    ],
+    "written_exam": [
+      "2026-11-23",
+      "2026-11-27"
+    ],
+    "written_pass": "2026-11-23",
+    "practical_reg": null,
+    "practical_exam": null,
+    "practical_pass": null
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 36,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제36회)",
+    "written_reg": [
+      "2026-11-10",
+      "2026-11-11"
+    ],
+    "written_exam": [
+      "2026-11-16",
+      "2026-11-20"
+    ],
+    "written_pass": "2026-11-16",
+    "practical_reg": null,
+    "practical_exam": null,
+    "practical_pass": null
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 35,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제35회)",
+    "written_reg": [
+      "2026-11-03",
+      "2026-11-04"
+    ],
+    "written_exam": [
+      "2026-11-09",
+      "2026-11-13"
+    ],
+    "written_pass": "2026-11-09",
+    "practical_reg": null,
+    "practical_exam": null,
+    "practical_pass": null
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 34,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제34회)",
+    "written_reg": [
+      "2026-10-27",
+      "2026-10-28"
+    ],
+    "written_exam": [
+      "2026-11-02",
+      "2026-11-06"
+    ],
+    "written_pass": "2026-11-02",
+    "practical_reg": null,
+    "practical_exam": null,
+    "practical_pass": null
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 33,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제33회)",
+    "written_reg": [
+      "2026-10-20",
+      "2026-10-21"
+    ],
+    "written_exam": [
+      "2026-10-26",
+      "2026-10-30"
+    ],
+    "written_pass": "2026-10-26",
+    "practical_reg": null,
+    "practical_exam": null,
+    "practical_pass": null
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 32,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제32회)",
+    "written_reg": [
+      "2026-10-13",
+      "2026-10-13"
+    ],
+    "written_exam": [
+      "2026-10-19",
+      "2026-10-23"
+    ],
+    "written_pass": "2026-10-19",
+    "practical_reg": null,
+    "practical_exam": null,
+    "practical_pass": null
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 31,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제31회)",
+    "written_reg": [
+      "2026-10-06",
+      "2026-10-07"
+    ],
+    "written_exam": [
+      "2026-10-12",
+      "2026-10-16"
+    ],
+    "written_pass": "2026-10-12",
+    "practical_reg": null,
+    "practical_exam": null,
+    "practical_pass": null
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 30,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제30회)",
+    "written_reg": [
+      "2026-09-30",
+      "2026-10-01"
+    ],
+    "written_exam": [
+      "2026-10-06",
+      "2026-10-08"
+    ],
+    "written_pass": "2026-10-06",
+    "practical_reg": null,
+    "practical_exam": null,
+    "practical_pass": null
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 4,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제4회)",
+    "written_reg": [
+      "2026-09-10",
+      "2026-09-11"
+    ],
+    "written_exam": [
+      "2026-09-16",
+      "2026-09-21"
+    ],
+    "written_pass": "2026-10-07",
+    "practical_reg": [
+      "2026-10-12",
+      "2026-11-09"
+    ],
+    "practical_exam": [
+      "2026-11-14",
+      "2026-12-02"
+    ],
+    "practical_pass": "2026-12-11"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 29,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제29회)",
+    "written_reg": [
+      "2026-09-08",
+      "2026-09-09"
+    ],
+    "written_exam": [
+      "2026-09-14",
+      "2026-09-18"
+    ],
+    "written_pass": "2026-09-14",
+    "practical_reg": null,
+    "practical_exam": null,
+    "practical_pass": null
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 28,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제28회)",
+    "written_reg": [
+      "2026-09-01",
+      "2026-09-02"
+    ],
+    "written_exam": [
+      "2026-09-07",
+      "2026-09-11"
+    ],
+    "written_pass": "2026-09-07",
+    "practical_reg": null,
+    "practical_exam": null,
+    "practical_pass": null
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 27,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제27회)",
+    "written_reg": [
+      "2026-08-25",
+      "2026-08-26"
+    ],
+    "written_exam": [
+      "2026-08-31",
+      "2026-09-04"
+    ],
+    "written_pass": "2026-08-31",
+    "practical_reg": null,
+    "practical_exam": null,
+    "practical_pass": null
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 4,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제4회)",
+    "written_reg": [
+      "2026-08-24",
+      "2026-08-27"
+    ],
+    "written_exam": [
+      "2026-09-16",
+      "2026-09-21"
+    ],
+    "written_pass": "2026-10-07",
+    "practical_reg": [
+      "2026-10-12",
+      "2026-11-09"
+    ],
+    "practical_exam": [
+      "2026-11-14",
+      "2026-12-02"
+    ],
+    "practical_pass": "2026-12-11"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 140,
+    "qualgb": "T",
+    "description": "국가기술자격 기술사 (2026년도 제140회)",
+    "written_reg": [
+      "2026-08-16",
+      "2026-08-17"
+    ],
+    "written_exam": [
+      "2026-08-22",
+      "2026-08-22"
+    ],
+    "written_pass": "2026-10-07",
+    "practical_reg": [
+      "2026-08-31",
+      "2026-11-09"
+    ],
+    "practical_exam": [
+      "2026-11-14",
+      "2026-11-28"
+    ],
+    "practical_pass": "2026-12-11"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 26,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제26회)",
+    "written_reg": [
+      "2026-08-12",
+      "2026-08-13"
+    ],
+    "written_exam": [
+      "2026-08-18",
+      "2026-08-21"
+    ],
+    "written_pass": "2026-08-18",
+    "practical_reg": null,
+    "practical_exam": null,
+    "practical_pass": null
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 25,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제25회)",
+    "written_reg": [
+      "2026-08-04",
+      "2026-08-05"
+    ],
+    "written_exam": [
+      "2026-08-10",
+      "2026-08-14"
+    ],
+    "written_pass": "2026-08-10",
+    "practical_reg": null,
+    "practical_exam": null,
+    "practical_pass": null
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 3,
+    "qualgb": "T",
+    "description": "국가기술자격 기사 (2026년도 제3회)",
+    "written_reg": [
+      "2026-08-01",
+      "2026-08-02"
+    ],
+    "written_exam": [
+      "2026-08-07",
+      "2026-09-01"
+    ],
+    "written_pass": "2026-09-09",
+    "practical_reg": [
+      "2026-09-21",
+      "2026-10-19"
+    ],
+    "practical_exam": [
+      "2026-10-24",
+      "2026-11-13"
+    ],
+    "practical_pass": "2026-12-11"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 201,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제201회)",
+    "written_reg": [
+      "2026-07-28",
+      "2026-07-29"
+    ],
+    "written_exam": [
+      "2026-08-22",
+      "2026-08-22"
+    ],
+    "written_pass": "2026-09-02",
+    "practical_reg": [
+      "2026-09-17",
+      "2026-09-18"
+    ],
+    "practical_exam": [
+      "2026-10-03",
+      "2026-10-03"
+    ],
+    "practical_pass": "2026-10-15"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 24,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제24회)",
+    "written_reg": [
+      "2026-07-28",
+      "2026-07-29"
+    ],
+    "written_exam": [
+      "2026-08-03",
+      "2026-08-07"
+    ],
+    "written_pass": "2026-08-03",
+    "practical_reg": [
+      "2026-11-26",
+      "2026-11-27"
+    ],
+    "practical_exam": [
+      "2026-12-07",
+      "2026-12-16"
+    ],
+    "practical_pass": "2026-12-22"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 23,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제23회)",
+    "written_reg": [
+      "2026-07-21",
+      "2026-07-22"
+    ],
+    "written_exam": [
+      "2026-07-27",
+      "2026-07-31"
+    ],
+    "written_pass": "2026-07-27",
+    "practical_reg": [
+      "2026-11-12",
+      "2026-11-13"
+    ],
+    "practical_exam": [
+      "2026-11-23",
+      "2026-12-04"
+    ],
+    "practical_pass": "2026-12-10"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 3,
+    "qualgb": "T",
+    "description": "국가기술자격 기사 (2026년도 제3회)",
+    "written_reg": [
+      "2026-07-20",
+      "2026-07-23"
+    ],
+    "written_exam": [
+      "2026-08-07",
+      "2026-09-01"
+    ],
+    "written_pass": "2026-09-09",
+    "practical_reg": [
+      "2026-09-21",
+      "2026-10-19"
+    ],
+    "practical_exam": [
+      "2026-10-24",
+      "2026-11-13"
+    ],
+    "practical_pass": "2026-12-11"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 22,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제22회)",
+    "written_reg": [
+      "2026-07-14",
+      "2026-07-15"
+    ],
+    "written_exam": [
+      "2026-07-20",
+      "2026-07-24"
+    ],
+    "written_pass": "2026-07-20",
+    "practical_reg": [
+      "2026-10-29",
+      "2026-10-30"
+    ],
+    "practical_exam": [
+      "2026-11-09",
+      "2026-11-20"
+    ],
+    "practical_pass": "2026-11-26"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 140,
+    "qualgb": "T",
+    "description": "국가기술자격 기술사 (2026년도 제140회)",
+    "written_reg": [
+      "2026-07-13",
+      "2026-07-16"
+    ],
+    "written_exam": [
+      "2026-08-22",
+      "2026-08-22"
+    ],
+    "written_pass": "2026-10-07",
+    "practical_reg": [
+      "2026-08-31",
+      "2026-11-09"
+    ],
+    "practical_exam": [
+      "2026-11-14",
+      "2026-11-28"
+    ],
+    "practical_pass": "2026-12-11"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 21,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제21회)",
+    "written_reg": [
+      "2026-06-23",
+      "2026-06-24"
+    ],
+    "written_exam": [
+      "2026-06-29",
+      "2026-07-03"
+    ],
+    "written_pass": "2026-06-29",
+    "practical_reg": [
+      "2026-10-15",
+      "2026-10-16"
+    ],
+    "practical_exam": [
+      "2026-10-26",
+      "2026-11-06"
+    ],
+    "practical_pass": "2026-11-12"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 80,
+    "qualgb": "T",
+    "description": "국가기술자격 기능장 (2026년도 제80회)",
+    "written_reg": [
+      "2026-06-21",
+      "2026-06-22"
+    ],
+    "written_exam": [
+      "2026-06-27",
+      "2026-06-27"
+    ],
+    "written_pass": "2026-07-15",
+    "practical_reg": [
+      "2026-07-27",
+      "2026-08-24"
+    ],
+    "practical_exam": [
+      "2026-08-29",
+      "2026-09-16"
+    ],
+    "practical_pass": "2026-10-02"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 3,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제3회)",
+    "written_reg": [
+      "2026-06-21",
+      "2026-06-22"
+    ],
+    "written_exam": [
+      "2026-06-27",
+      "2026-07-02"
+    ],
+    "written_pass": "2026-07-15",
+    "practical_reg": [
+      "2026-07-27",
+      "2026-08-24"
+    ],
+    "practical_exam": [
+      "2026-08-29",
+      "2026-09-16"
+    ],
+    "practical_pass": "2026-10-02"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 20,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제20회)",
+    "written_reg": [
+      "2026-06-16",
+      "2026-06-17"
+    ],
+    "written_exam": [
+      "2026-06-22",
+      "2026-06-26"
+    ],
+    "written_pass": "2026-06-22",
+    "practical_reg": [
+      "2026-10-01",
+      "2026-10-02"
+    ],
+    "practical_exam": [
+      "2026-10-12",
+      "2026-10-23"
+    ],
+    "practical_pass": "2026-10-29"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 19,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제19회)",
+    "written_reg": [
+      "2026-06-09",
+      "2026-06-10"
+    ],
+    "written_exam": [
+      "2026-06-15",
+      "2026-06-19"
+    ],
+    "written_pass": "2026-06-15",
+    "practical_reg": [
+      "2026-09-17",
+      "2026-09-18"
+    ],
+    "practical_exam": [
+      "2026-09-30",
+      "2026-10-08"
+    ],
+    "practical_pass": "2026-10-15"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 80,
+    "qualgb": "T",
+    "description": "국가기술자격 기능장 (2026년도 제80회)",
+    "written_reg": [
+      "2026-06-08",
+      "2026-06-11"
+    ],
+    "written_exam": [
+      "2026-06-27",
+      "2026-06-27"
+    ],
+    "written_pass": "2026-07-15",
+    "practical_reg": [
+      "2026-07-27",
+      "2026-08-24"
+    ],
+    "practical_exam": [
+      "2026-08-29",
+      "2026-09-16"
+    ],
+    "practical_pass": "2026-10-02"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 3,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제3회)",
+    "written_reg": [
+      "2026-06-08",
+      "2026-06-11"
+    ],
+    "written_exam": [
+      "2026-06-27",
+      "2026-07-02"
+    ],
+    "written_pass": "2026-07-15",
+    "practical_reg": [
+      "2026-07-27",
+      "2026-08-24"
+    ],
+    "practical_exam": [
+      "2026-08-29",
+      "2026-09-16"
+    ],
+    "practical_pass": "2026-10-02"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 18,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제18회)",
+    "written_reg": [
+      "2026-06-02",
+      "2026-06-03"
+    ],
+    "written_exam": [
+      "2026-06-08",
+      "2026-06-12"
+    ],
+    "written_pass": "2026-06-08",
+    "practical_reg": [
+      "2026-09-03",
+      "2026-09-04"
+    ],
+    "practical_exam": [
+      "2026-09-14",
+      "2026-09-21"
+    ],
+    "practical_pass": "2026-10-01"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 17,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제17회)",
+    "written_reg": [
+      "2026-05-26",
+      "2026-05-27"
+    ],
+    "written_exam": [
+      "2026-06-01",
+      "2026-06-05"
+    ],
+    "written_pass": "2026-06-01",
+    "practical_reg": [
+      "2026-08-20",
+      "2026-08-21"
+    ],
+    "practical_exam": [
+      "2026-08-31",
+      "2026-09-11"
+    ],
+    "practical_pass": "2026-09-17"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 16,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제16회)",
+    "written_reg": [
+      "2026-05-12",
+      "2026-05-13"
+    ],
+    "written_exam": [
+      "2026-05-18",
+      "2026-05-22"
+    ],
+    "written_pass": "2026-05-18",
+    "practical_reg": [
+      "2026-08-06",
+      "2026-08-07"
+    ],
+    "practical_exam": [
+      "2026-08-18",
+      "2026-08-28"
+    ],
+    "practical_pass": "2026-09-03"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 139,
+    "qualgb": "T",
+    "description": "국가기술자격 기술사 (2026년도 제139회)",
+    "written_reg": [
+      "2026-05-10",
+      "2026-05-11"
+    ],
+    "written_exam": [
+      "2026-05-16",
+      "2026-05-16"
+    ],
+    "written_pass": "2026-06-24",
+    "practical_reg": [
+      "2026-06-08",
+      "2026-07-27"
+    ],
+    "practical_exam": [
+      "2026-08-01",
+      "2026-08-15"
+    ],
+    "practical_pass": "2026-08-28"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 15,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제15회)",
+    "written_reg": [
+      "2026-05-06",
+      "2026-05-07"
+    ],
+    "written_exam": [
+      "2026-05-11",
+      "2026-05-15"
+    ],
+    "written_pass": "2026-05-11",
+    "practical_reg": [
+      "2026-07-23",
+      "2026-07-24"
+    ],
+    "practical_exam": [
+      "2026-08-03",
+      "2026-08-14"
+    ],
+    "practical_pass": "2026-08-20"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 2,
+    "qualgb": "T",
+    "description": "국가기술자격 기사 (2026년도 제2회)",
+    "written_reg": [
+      "2026-05-03",
+      "2026-05-04"
+    ],
+    "written_exam": [
+      "2026-05-09",
+      "2026-05-29"
+    ],
+    "written_pass": "2026-06-10",
+    "practical_reg": [
+      "2026-06-22",
+      "2026-07-13"
+    ],
+    "practical_exam": [
+      "2026-07-18",
+      "2026-08-05"
+    ],
+    "practical_pass": "2026-09-04"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 14,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제14회)",
+    "written_reg": [
+      "2026-04-21",
+      "2026-04-22"
+    ],
+    "written_exam": [
+      "2026-04-27",
+      "2026-04-30"
+    ],
+    "written_pass": "2026-04-27",
+    "practical_reg": [
+      "2026-07-09",
+      "2026-07-10"
+    ],
+    "practical_exam": [
+      "2026-07-20",
+      "2026-07-31"
+    ],
+    "practical_pass": "2026-08-06"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 2,
+    "qualgb": "T",
+    "description": "국가기술자격 기사 (2026년도 제2회)",
+    "written_reg": [
+      "2026-04-20",
+      "2026-04-23"
+    ],
+    "written_exam": [
+      "2026-05-09",
+      "2026-05-29"
+    ],
+    "written_pass": "2026-06-10",
+    "practical_reg": [
+      "2026-06-22",
+      "2026-07-13"
+    ],
+    "practical_exam": [
+      "2026-07-18",
+      "2026-08-05"
+    ],
+    "practical_pass": "2026-09-04"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 13,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제13회)",
+    "written_reg": [
+      "2026-04-14",
+      "2026-04-15"
+    ],
+    "written_exam": [
+      "2026-04-20",
+      "2026-04-24"
+    ],
+    "written_pass": "2026-04-20",
+    "practical_reg": [
+      "2026-06-25",
+      "2026-06-26"
+    ],
+    "practical_exam": [
+      "2026-07-06",
+      "2026-07-16"
+    ],
+    "practical_pass": "2026-07-23"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 139,
+    "qualgb": "T",
+    "description": "국가기술자격 기술사 (2026년도 제139회)",
+    "written_reg": [
+      "2026-04-13",
+      "2026-04-16"
+    ],
+    "written_exam": [
+      "2026-05-16",
+      "2026-05-16"
+    ],
+    "written_pass": "2026-06-24",
+    "practical_reg": [
+      "2026-06-08",
+      "2026-07-27"
+    ],
+    "practical_exam": [
+      "2026-08-01",
+      "2026-08-15"
+    ],
+    "practical_pass": "2026-08-28"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 12,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제12회)",
+    "written_reg": [
+      "2026-04-07",
+      "2026-04-08"
+    ],
+    "written_exam": [
+      "2026-04-13",
+      "2026-04-17"
+    ],
+    "written_pass": "2026-04-13",
+    "practical_reg": [
+      "2026-06-11",
+      "2026-06-12"
+    ],
+    "practical_exam": [
+      "2026-06-22",
+      "2026-07-03"
+    ],
+    "practical_pass": "2026-07-09"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 11,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제11회)",
+    "written_reg": [
+      "2026-03-31",
+      "2026-04-01"
+    ],
+    "written_exam": [
+      "2026-04-06",
+      "2026-04-10"
+    ],
+    "written_pass": "2026-04-06",
+    "practical_reg": [
+      "2026-05-28",
+      "2026-05-29"
+    ],
+    "practical_exam": [
+      "2026-06-08",
+      "2026-06-19"
+    ],
+    "practical_pass": "2026-06-25"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 2,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제2회)",
+    "written_reg": [
+      "2026-03-29",
+      "2026-03-30"
+    ],
+    "written_exam": [
+      "2026-04-04",
+      "2026-04-09"
+    ],
+    "written_pass": "2026-04-22",
+    "practical_reg": [
+      "2026-04-27",
+      "2026-05-25"
+    ],
+    "practical_exam": [
+      "2026-05-30",
+      "2026-06-14"
+    ],
+    "practical_pass": "2026-06-26"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 10,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제10회)",
+    "written_reg": [
+      "2026-03-24",
+      "2026-03-25"
+    ],
+    "written_exam": [
+      "2026-03-30",
+      "2026-04-03"
+    ],
+    "written_pass": "2026-03-30",
+    "practical_reg": [
+      "2026-05-14",
+      "2026-05-15"
+    ],
+    "practical_exam": [
+      "2026-05-26",
+      "2026-06-05"
+    ],
+    "practical_pass": "2026-06-11"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 9,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제9회)",
+    "written_reg": [
+      "2026-03-17",
+      "2026-03-19"
+    ],
+    "written_exam": [
+      "2026-03-23",
+      "2026-03-27"
+    ],
+    "written_pass": "2026-03-23",
+    "practical_reg": [
+      "2026-04-29",
+      "2026-04-30"
+    ],
+    "practical_exam": [
+      "2026-05-11",
+      "2026-05-22"
+    ],
+    "practical_pass": "2026-05-28"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 2,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제2회)",
+    "written_reg": [
+      "2026-03-16",
+      "2026-03-20"
+    ],
+    "written_exam": [
+      "2026-04-04",
+      "2026-04-09"
+    ],
+    "written_pass": "2026-04-22",
+    "practical_reg": [
+      "2026-04-27",
+      "2026-05-25"
+    ],
+    "practical_exam": [
+      "2026-05-30",
+      "2026-06-14"
+    ],
+    "practical_pass": "2026-06-26"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 8,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제8회)",
+    "written_reg": [
+      "2026-03-10",
+      "2026-03-11"
+    ],
+    "written_exam": [
+      "2026-03-16",
+      "2026-03-20"
+    ],
+    "written_pass": "2026-03-16",
+    "practical_reg": [
+      "2026-04-16",
+      "2026-04-17"
+    ],
+    "practical_exam": [
+      "2026-04-27",
+      "2026-05-08"
+    ],
+    "practical_pass": "2026-05-14"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 7,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제7회)",
+    "written_reg": [
+      "2026-03-03",
+      "2026-03-04"
+    ],
+    "written_exam": [
+      "2026-03-09",
+      "2026-03-13"
+    ],
+    "written_pass": "2026-03-09",
+    "practical_reg": [
+      "2026-04-02",
+      "2026-04-03"
+    ],
+    "practical_exam": [
+      "2026-04-13",
+      "2026-04-24"
+    ],
+    "practical_pass": "2026-04-29"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 6,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제6회)",
+    "written_reg": [
+      "2026-02-25",
+      "2026-02-26"
+    ],
+    "written_exam": [
+      "2026-03-03",
+      "2026-03-06"
+    ],
+    "written_pass": "2026-03-03",
+    "practical_reg": [
+      "2026-03-19",
+      "2026-03-20"
+    ],
+    "practical_exam": [
+      "2026-03-30",
+      "2026-04-10"
+    ],
+    "practical_pass": "2026-04-16"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 5,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제5회)",
+    "written_reg": [
+      "2026-02-03",
+      "2026-02-04"
+    ],
+    "written_exam": [
+      "2026-02-09",
+      "2026-02-13"
+    ],
+    "written_pass": "2026-02-09",
+    "practical_reg": [
+      "2026-03-05",
+      "2026-03-06"
+    ],
+    "practical_exam": [
+      "2026-03-16",
+      "2026-03-27"
+    ],
+    "practical_pass": "2026-04-02"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 138,
+    "qualgb": "T",
+    "description": "국가기술자격 기술사 (2026년도 제138회)",
+    "written_reg": [
+      "2026-02-01",
+      "2026-02-02"
+    ],
+    "written_exam": [
+      "2026-02-07",
+      "2026-02-07"
+    ],
+    "written_pass": "2026-03-25",
+    "practical_reg": [
+      "2026-03-03",
+      "2026-04-27"
+    ],
+    "practical_exam": [
+      "2026-05-02",
+      "2026-05-16"
+    ],
+    "practical_pass": "2026-05-29"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 4,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제4회)",
+    "written_reg": [
+      "2026-01-27",
+      "2026-01-28"
+    ],
+    "written_exam": [
+      "2026-02-02",
+      "2026-02-06"
+    ],
+    "written_pass": "2026-02-02",
+    "practical_reg": [
+      "2026-02-19",
+      "2026-02-20"
+    ],
+    "practical_exam": [
+      "2026-03-03",
+      "2026-03-13"
+    ],
+    "practical_pass": "2026-03-19"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 1,
+    "qualgb": "T",
+    "description": "국가기술자격 기사 (2026년도 제1회)",
+    "written_reg": [
+      "2026-01-24",
+      "2026-01-25"
+    ],
+    "written_exam": [
+      "2026-01-30",
+      "2026-03-03"
+    ],
+    "written_pass": "2026-03-11",
+    "practical_reg": [
+      "2026-03-23",
+      "2026-04-13"
+    ],
+    "practical_exam": [
+      "2026-04-18",
+      "2026-05-06"
+    ],
+    "practical_pass": "2026-06-05"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 3,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제3회)",
+    "written_reg": [
+      "2026-01-20",
+      "2026-01-21"
+    ],
+    "written_exam": [
+      "2026-01-26",
+      "2026-01-30"
+    ],
+    "written_pass": "2026-01-26",
+    "practical_reg": [
+      "2026-02-05",
+      "2026-02-06"
+    ],
+    "practical_exam": [
+      "2026-02-23",
+      "2026-02-27"
+    ],
+    "practical_pass": "2026-03-05"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 79,
+    "qualgb": "T",
+    "description": "국가기술자격 기능장 (2026년도 제79회)",
+    "written_reg": [
+      "2026-01-18",
+      "2026-01-19"
+    ],
+    "written_exam": [
+      "2026-01-24",
+      "2026-01-24"
+    ],
+    "written_pass": "2026-01-30",
+    "practical_reg": [
+      "2026-02-02",
+      "2026-03-09"
+    ],
+    "practical_exam": [
+      "2026-03-14",
+      "2026-04-01"
+    ],
+    "practical_pass": "2026-04-10"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 1,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제1회)",
+    "written_reg": [
+      "2026-01-14",
+      "2026-01-15"
+    ],
+    "written_exam": [
+      "2026-01-20",
+      "2026-01-24"
+    ],
+    "written_pass": "2026-01-30",
+    "practical_reg": [
+      "2026-02-02",
+      "2026-03-09"
+    ],
+    "practical_exam": [
+      "2026-03-14",
+      "2026-04-05"
+    ],
+    "practical_pass": "2026-04-10"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 2,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제2회)",
+    "written_reg": [
+      "2026-01-13",
+      "2026-01-14"
+    ],
+    "written_exam": [
+      "2026-01-19",
+      "2026-01-23"
+    ],
+    "written_pass": "2026-01-19",
+    "practical_reg": [
+      "2026-01-22",
+      "2026-01-23"
+    ],
+    "practical_exam": [
+      "2026-02-02",
+      "2026-02-10"
+    ],
+    "practical_pass": "2026-02-19"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 1,
+    "qualgb": "T",
+    "description": "국가기술자격 기사 (2026년도 제1회)",
+    "written_reg": [
+      "2026-01-12",
+      "2026-01-15"
+    ],
+    "written_exam": [
+      "2026-01-30",
+      "2026-03-03"
+    ],
+    "written_pass": "2026-03-11",
+    "practical_reg": [
+      "2026-03-23",
+      "2026-04-13"
+    ],
+    "practical_exam": [
+      "2026-04-18",
+      "2026-05-06"
+    ],
+    "practical_pass": "2026-06-05"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 138,
+    "qualgb": "T",
+    "description": "국가기술자격 기술사 (2026년도 제138회)",
+    "written_reg": [
+      "2026-01-06",
+      "2026-01-09"
+    ],
+    "written_exam": [
+      "2026-02-07",
+      "2026-02-07"
+    ],
+    "written_pass": "2026-03-25",
+    "practical_reg": [
+      "2026-03-03",
+      "2026-04-27"
+    ],
+    "practical_exam": [
+      "2026-05-02",
+      "2026-05-16"
+    ],
+    "practical_pass": "2026-05-29"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 79,
+    "qualgb": "T",
+    "description": "국가기술자격 기능장 (2026년도 제79회)",
+    "written_reg": [
+      "2026-01-06",
+      "2026-01-09"
+    ],
+    "written_exam": [
+      "2026-01-24",
+      "2026-01-24"
+    ],
+    "written_pass": "2026-01-30",
+    "practical_reg": [
+      "2026-02-02",
+      "2026-03-09"
+    ],
+    "practical_exam": [
+      "2026-03-14",
+      "2026-04-01"
+    ],
+    "practical_pass": "2026-04-10"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 1,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제1회)",
+    "written_reg": [
+      "2026-01-06",
+      "2026-01-07"
+    ],
+    "written_exam": [
+      "2026-01-12",
+      "2026-01-16"
+    ],
+    "written_pass": "2026-01-12",
+    "practical_reg": [
+      "2026-01-08",
+      "2026-01-09"
+    ],
+    "practical_exam": [
+      "2026-01-19",
+      "2026-01-30"
+    ],
+    "practical_pass": "2026-02-05"
+  },
+  {
+    "impl_year": 2026,
+    "impl_seq": 1,
+    "qualgb": "T",
+    "description": "국가기술자격 기능사 (2026년도 제1회)",
+    "written_reg": [
+      "2026-01-06",
+      "2026-01-09"
+    ],
+    "written_exam": [
+      "2026-01-20",
+      "2026-01-24"
+    ],
+    "written_pass": "2026-01-30",
+    "practical_reg": [
+      "2026-02-02",
+      "2026-03-09"
+    ],
+    "practical_exam": [
+      "2026-03-14",
+      "2026-04-05"
+    ],
+    "practical_pass": "2026-04-10"
+  }
+]

@@ -59,3 +59,47 @@ def test_mjc_faculty_step(tmp_path, monkeypatch):
     assert (raw / "A08.html").exists()
     links = json.loads((out / "_links.json").read_text(encoding="utf-8"))
     assert links == {"mjc-adv-itc": "A08"}
+
+
+def test_qnet_info_step(tmp_path, monkeypatch):
+    from pathlib import Path
+    from pipeline.sources import qnet
+    fix = Path(__file__).parent / "fixtures"
+    dicts = tmp_path / "dict"; dicts.mkdir()
+    _write(dicts / "certifications_qnet.json", [
+        {"cert_id": "qnet-7796", "name": "컴퓨터그래픽기능사", "qnet_jmcd": "7796", "source": "qnet_tech"},
+        {"cert_id": "qnet-9999", "name": "예시전문자격", "qnet_jmcd": "9999", "source": "qnet_prof"}])
+    calls = []
+    monkeypatch.setattr(qnet, "fetch", lambda url, params, raw, tag: calls.append(params["jmCd"]) or
+                        (fix / f"qnet_trade_{params['jmCd']}.xml").read_text(encoding="utf-8"))
+    monkeypatch.setattr(qnet, "INFO_DELAY", 0)
+    out = tmp_path / "exam"
+
+    main(["qnet-info", "--dict", str(dicts), "--out", str(out)])
+
+    assert calls == ["7796"]                                      # 기술자격만
+    info = json.loads((out / "qnet_info.json").read_text(encoding="utf-8"))
+    assert info["qnet-7796"]["subjects"]["written"] == ["시각디자인일반", "컴퓨터그래픽"]
+    aliases = json.loads((dicts / "certifications_qnet_aliases.json").read_text(encoding="utf-8"))
+    assert aliases == [{"cert_id": "qnet-7796", "aliases": ["컴퓨터그래픽스운용기능사"], "basis": "qnet_info_text"}]
+
+
+def test_qnet_schedule_certs_step(tmp_path, monkeypatch):
+    from pathlib import Path
+    from pipeline.sources import qnet
+    fix = Path(__file__).parent / "fixtures"
+    dicts = tmp_path / "dict"; dicts.mkdir()
+    _write(dicts / "certifications_qnet.json", [{"cert_id": "qnet-2290", "name": "정보처리산업기사", "qnet_jmcd": "2290"}])
+    depts = tmp_path / "depts"; depts.mkdir()
+    _write(depts / "A08.json", {"code": "A08", "certificates": ["정보처리 산업기사", "모름"]})
+    seen = []
+    monkeypatch.setattr(qnet, "fetch", lambda url, params, raw, tag: seen.append(params["jmCd"]) or
+                        (fix / "qnet_schedule.xml").read_text(encoding="utf-8"))
+    monkeypatch.setattr(qnet, "INFO_DELAY", 0)
+    out = tmp_path / "exam"
+
+    main(["qnet-schedule-certs", "--year", "2027", "--dict", str(dicts), "--depts", str(depts), "--out", str(out)])
+
+    assert seen == ["2290"]
+    by_cert = json.loads((out / "qnet_schedule_2027_by_cert.json").read_text(encoding="utf-8"))
+    assert by_cert["qnet-2290"][0]["written_reg"] == ["2027-01-13", "2027-01-16"]

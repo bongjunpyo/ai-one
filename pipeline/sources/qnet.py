@@ -4,7 +4,10 @@
 응답 원문은 data/raw/qnet/ 에 그대로 남긴다(재처리·출처 추적용).
 """
 
+import html
 import os
+import re
+import time
 import urllib.parse
 import urllib.request
 from datetime import date
@@ -14,18 +17,25 @@ from defusedxml import ElementTree as ET  # 외부 응답 XML — XXE·엔티티
 
 LIST_URL = "http://openapi.q-net.or.kr/api/service/rest/InquiryListNationalQualifcationSVC/getList"
 SCHEDULE_URL = "https://apis.data.go.kr/B490007/qualExamSchd/getQualExamSchdList"
+INFO_URL = "http://openapi.q-net.or.kr/api/service/rest/InquiryInformationTradeNTQSVC/getList"
+INFO_DELAY = 0.5  # 초
 SOURCE_BY_QUALGB = {"T": "qnet_tech", "S": "qnet_prof"}
 
 
+RETRYABLE = {"99"}  # 99 = 공단 서버 일시 연결 실패(실측). 22 = 일일 한도 초과 → 재시도 안 함
+
+
 class QnetError(RuntimeError):
-    pass
+    def __init__(self, msg: str, code: str | None = None):
+        super().__init__(msg)
+        self.retryable = code in RETRYABLE
 
 
 def _items(xml_text: str) -> list[dict]:
     root = ET.fromstring(xml_text)
     code = root.findtext("header/resultCode")
     if code not in (None, "00"):
-        raise QnetError(f"resultCode {code}: {root.findtext('header/resultMsg')}")
+        raise QnetError(f"resultCode {code}: {root.findtext('header/resultMsg')}", code)
     return [{ch.tag: (ch.text or "").strip() or None for ch in it} for it in root.iter("item")]
 
 
@@ -41,6 +51,22 @@ def _range(start: str | None, end: str | None) -> list[str] | None:
     return [_ymd(start), _ymd(end or start)] if start else None
 
 
+def _grade(it: dict) -> str | None:
+    """응시자격 규칙에 쓰는 등급. seriescd 03은 기사·산업기사·서비스 1·2급이 섞여 있어 이름으로 가른다."""
+    if it["qualgbcd"] != "T":
+        return None
+    name, cd = it["jmfldnm"], it["seriescd"]
+    if cd == "01":
+        return "기술사"
+    if cd == "02":
+        return "기능장"
+    if cd == "04":
+        return "기능사"
+    if "산업기사" in name:
+        return "산업기사"
+    return "기사" if "기사" in name else "서비스"
+
+
 def parse_qual_list(xml_text: str) -> list[dict]:
     return [
         {
@@ -50,6 +76,7 @@ def parse_qual_list(xml_text: str) -> list[dict]:
             "kind": "exam",
             "qnet_jmcd": it["jmcd"],
             "series": it["seriesnm"],
+            "grade": _grade(it),
             "oblig_fld": it.get("obligfldcd"),
             "md_oblig_fld": it.get("mdobligfldcd"),
         }
@@ -75,14 +102,53 @@ def parse_schedule(xml_text: str) -> list[dict]:
     ]
 
 
+def _clean(s: str | None) -> str:
+    return " ".join(html.unescape(s or "").replace("\r", " ").split())
+
+
+def _subject_list(s: str) -> list[str]:
+    parts = re.split(r"\d+\.\s*", s) if re.search(r"\d+\.", s) else s.split(",")
+    return [p.strip(" -") for p in parts if p.strip(" -")]
+
+
+def parse_trade_info(xml_text: str) -> dict:
+    """종목별 자격정보(출제경향·출제기준·취득방법) → 시험과목·관련학과·옛 종목명.
+
+    옛 이름: 본문 첫머리의 `{종목명} 출제경향` 표기가 현재 종목명과 다르면 같은 종목코드의 이전 이름이다.
+    """
+    items = _items(xml_text)
+    name = items[0]["jmfldnm"] if items else None
+    infos = {it["infogb"]: _clean(it["contents"]) for it in items}
+    old = []
+    for text in infos.values():
+        m = re.match(r"(\S+)\s+(출제경향|출제기준|취득방법)", text)
+        if m and m.group(1) != name and m.group(1) not in old:
+            old.append(m.group(1))
+    how = infos.get("취득방법", "")
+    rel = re.search(r"관련학과\s*:\s*(.*?)\s*시험과목", how)
+    subj = re.search(r"시험과목\s*(.*?)\s*검정방법", how)
+    subjects = {"written": [], "practical": []}
+    if subj:
+        w = re.search(r"필기\s*:?\s*(.*?)\s*(?:-\s*실기|$)", subj.group(1))
+        p = re.search(r"실기\s*:?\s*(.*)$", subj.group(1))
+        subjects = {"written": _subject_list(w.group(1)) if w else [],
+                    "practical": _subject_list(p.group(1)) if p else []}
+    return {"name": name, "infos": infos, "related_depts": rel.group(1) if rel else None,
+            "subjects": subjects, "old_names": old}
+
+
 def fetch(url: str, params: dict, raw_dir: Path, tag: str) -> str:
     """API를 1회 호출하고 원문을 저장한다. 키는 환경변수 DATA_GO_KR_KEY (공공데이터포털 발급)."""
     key = os.environ.get("DATA_GO_KR_KEY")
     if not key:
         raise QnetError("DATA_GO_KR_KEY 환경변수가 없습니다 (공공데이터포털 인증키)")
     query = urllib.parse.urlencode({"serviceKey": key, **params})
-    with urllib.request.urlopen(f"{url}?{query}", timeout=30) as resp:
-        text = resp.read().decode("utf-8")
+    for attempt in range(3):
+        with urllib.request.urlopen(f"{url}?{query}", timeout=30) as resp:
+            text = resp.read().decode("utf-8")
+        if not any(f"<resultCode>{c}</resultCode>" in text for c in RETRYABLE):
+            break
+        time.sleep(2 * (attempt + 1))
     raw_dir.mkdir(parents=True, exist_ok=True)
     (raw_dir / f"{tag}_{date.today():%Y%m%d}.xml").write_text(text, encoding="utf-8")
     return text

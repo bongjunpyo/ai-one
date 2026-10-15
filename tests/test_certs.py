@@ -32,3 +32,8 @@ def test_alias_collision_is_rejected():
     bad = DICT + [{"cert_id": "x", "name": "토익", "aliases": []}]
     with pytest.raises(ValueError):
         build_index(bad)
+
+
+def test_alias_only_entry_extends_existing_cert():
+    idx = build_index(DICT + [{"cert_id": "qnet-1321", "aliases": ["정보처리 산업기사(구)"]}])
+    assert resolve("정보처리 산업기사(구)", idx) == "qnet-1321"

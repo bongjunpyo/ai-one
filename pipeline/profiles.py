@@ -44,3 +44,9 @@ def cert_report(profiles: list[dict], index: dict[str, str]) -> dict:
         "unresolved_top": [{"raw": s, "pages": n}
                            for s, n in sorted(unresolved.items(), key=lambda p: (-p[1], p[0]))[:50]],
     }
+
+
+def referenced_certs(profiles: list[dict], index: dict[str, str], prefix: str = "") -> list[str]:
+    """학과 페이지들이 안내하는 자격 중 사전으로 해석된 cert_id (중복 제거·정렬)."""
+    ids = {c for p in profiles for s in p.get("certificates", []) if (c := resolve(s, index))}
+    return sorted(i for i in ids if i.startswith(prefix))
