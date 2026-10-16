@@ -150,11 +150,15 @@ def step_qnet_schedule_certs(a) -> None:
 def step_links(a) -> None:
     """과목 ↔ 시험과목 연결. 학과가 안내하는 자격증의 시험과목만, 그 학과(모든 입학년도) 과목과 맞춘다."""
     index = build_index(load_cert_dict(Path(a.dict)))
+    desc_file = Path(a.descriptions) / "mjc_moe.json"
+    descs = json.loads(desc_file.read_text(encoding="utf-8"))["courses"] if desc_file.exists() else {}
     courses: dict[str, dict] = {}
     for f in sorted(Path(a.curricula).glob("*/*/*.json")):
         cur = json.loads(f.read_text(encoding="utf-8"))
         for co in cur["courses"]:
-            courses.setdefault(cur["dept_id"], {})[co["course_id"]] = {"course_id": co["course_id"], "name": co["name"]}
+            courses.setdefault(cur["dept_id"], {})[co["course_id"]] = {
+                "course_id": co["course_id"], "name": co["name"],
+                "description": (descs.get(co["course_id"]) or {}).get("description")}
     links_map = json.loads((Path(a.depts) / "_links.json").read_text(encoding="utf-8"))
     profiles = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in Path(a.depts).glob("[A-Z][0-9][0-9].json")}
     dept_certs = {d: {cid for s in profiles[code].get("certificates", []) for cid in resolve_many(s, index)}
@@ -173,6 +177,27 @@ def step_links(a) -> None:
     _dump(Path(a.out) / "_report.json", report)
     print(f"연결 {report['links']}건 (핵심 {report['core_links']}) · 학과×자격증 {report['pairs']}쌍 중 연결 있음 "
           f"{report['pairs_with_any_link']} · 너무 넓어 뺀 시험과목 {len(dropped)}")
+
+
+def step_moe_descriptions(a) -> None:
+    """교육부 교육과정 XLSX(사람이 내려받음) → 명지 과목 설명 data/descriptions/mjc_moe.json"""
+    from openpyxl import load_workbook
+
+    from pipeline.sources.moe import match_moe
+    ws = load_workbook(a.xlsx, read_only=True).worksheets[0]
+    it = ws.iter_rows(values_only=True)
+    header = next(r for r in it if r and r[0] == "조사년도")      # 위쪽 안내문 행 건너뜀
+    rows = [dict(zip(header, r)) for r in it]
+    courses: dict[str, set] = {}
+    for f in Path(a.curricula).glob("*/*/*.json"):
+        cur = json.loads(f.read_text(encoding="utf-8"))
+        courses.setdefault(cur["dept_id"], set()).update(c["course_id"] for c in cur["courses"])
+    out, rep = match_moe(rows, json.loads(Path(a.units).read_text(encoding="utf-8")), courses)
+    _dump(Path(a.out) / "mjc_moe.json", {"source": {"dataset": "data.go.kr 15152063", "file": Path(a.xlsx).name},
+                                         "courses": out})
+    _dump(Path(a.out) / "_report_moe.json", rep)
+    print(f"명지 행 {rep['rows']} · 설명 붙음 {rep['matched']} · 설명 없음 {rep['no_description']} · "
+          f"과목 못 찾음 {rep['course_not_found']} · 학과 못 찾음 {rep['unit_not_found']}")
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -203,6 +228,12 @@ def main(argv: list[str] | None = None) -> None:
     lk.add_argument("--dict", default=str(ROOT / "data/dict"))
     lk.add_argument("--exam", default=str(ROOT / "data/exam"))
     lk.add_argument("--out", default=str(ROOT / "data/links"))
+    lk.add_argument("--descriptions", default=str(ROOT / "data/descriptions"))
+    mo = sub.add_parser("moe-descriptions", help="교육부 교육과정 XLSX → 과목 설명 data/descriptions/")
+    mo.add_argument("--xlsx", required=True)
+    mo.add_argument("--curricula", default=str(ROOT / "data/curricula/mjc"))
+    mo.add_argument("--units", default=str(ROOT / "data/schools/mjc_units.json"))
+    mo.add_argument("--out", default=str(ROOT / "data/descriptions"))
     s = sub.add_parser("qnet-schedule", help="Q-Net 시험일정 → data/exam/")
     s.add_argument("--year", type=int, required=True)
     s.add_argument("--qualgb", default="T", choices=["T", "C", "W", "S"])
@@ -217,7 +248,7 @@ def main(argv: list[str] | None = None) -> None:
     c.add_argument("--out", default=str(ROOT / "data/curricula/mjc"))
     a = p.parse_args(argv)
     load_env(ROOT / ".env")
-    {"mjc-board": step_mjc_board, "mjc-curricula": step_mjc_curricula, "mjc-faculty": step_mjc_faculty, "links": step_links, "qnet-list": step_qnet_list, "qnet-info": step_qnet_info, "qnet-schedule-certs": step_qnet_schedule_certs, "qnet-schedule": step_qnet_schedule}[a.step](a)
+    {"mjc-board": step_mjc_board, "mjc-curricula": step_mjc_curricula, "mjc-faculty": step_mjc_faculty, "links": step_links, "moe-descriptions": step_moe_descriptions, "qnet-list": step_qnet_list, "qnet-info": step_qnet_info, "qnet-schedule-certs": step_qnet_schedule_certs, "qnet-schedule": step_qnet_schedule}[a.step](a)
 
 
 if __name__ == "__main__":

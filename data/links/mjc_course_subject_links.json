@@ -210,6 +210,19 @@
   {
     "course_id": "mjc-adv-cse-시스템프로그래밍",
     "cert_id": "qnet-2290",
+    "subject": "written:1",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "운영체제"
+    ],
+    "dept_id": "mjc-adv-cse"
+  },
+  {
+    "course_id": "mjc-adv-cse-시스템프로그래밍",
+    "cert_id": "qnet-2290",
     "subject": "written:2",
     "subject_name": "프로그래밍언어 활용",
     "strength": "support",
@@ -859,6 +872,32 @@
     "dept_id": "mjc-adv-jijuk"
   },
   {
+    "course_id": "mjc-adv-jijuk-지적문제탐구",
+    "cert_id": "qnet-1390",
+    "subject": "written:1",
+    "subject_name": "지적측량",
+    "strength": "support",
+    "basis": "keyword_auto_description",
+    "confidence": "estimated",
+    "matched": [
+      "지적측량"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-지적문제탐구",
+    "cert_id": "qnet-2340",
+    "subject": "written:1",
+    "subject_name": "지적측량",
+    "strength": "support",
+    "basis": "keyword_auto_description",
+    "confidence": "estimated",
+    "matched": [
+      "지적측량"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
     "course_id": "mjc-adv-jijuk-지적학세미나",
     "cert_id": "qnet-1390",
     "subject": "written:4",
@@ -899,6 +938,19 @@
   },
   {
     "course_id": "mjc-adv-jijuk-측량문제탐구",
+    "cert_id": "qnet-1390",
+    "subject": "practical:1",
+    "subject_name": "기초측량 및 세부측량",
+    "strength": "support",
+    "basis": "keyword_auto_description",
+    "confidence": "estimated",
+    "matched": [
+      "기초측량"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-측량문제탐구",
     "cert_id": "qnet-2330",
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보 실무",
@@ -907,6 +959,33 @@
     "confidence": "estimated",
     "matched": [
       "측량"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-측량문제탐구",
+    "cert_id": "qnet-2340",
+    "subject": "practical:1",
+    "subject_name": "기초측량 및 세부측량",
+    "strength": "support",
+    "basis": "keyword_auto_description",
+    "confidence": "estimated",
+    "matched": [
+      "기초측량"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-측량및공간정보학",
+    "cert_id": "qnet-1380",
+    "subject": "written:3",
+    "subject_name": "사진측량 및 원격탐사",
+    "strength": "support",
+    "basis": "keyword_auto_description",
+    "confidence": "estimated",
+    "matched": [
+      "사진측량",
+      "원격탐사"
     ],
     "dept_id": "mjc-adv-jijuk"
   },
@@ -926,6 +1005,20 @@
   {
     "course_id": "mjc-adv-jijuk-측량및공간정보학",
     "cert_id": "qnet-2330",
+    "subject": "written:2",
+    "subject_name": "사진측량 및 원격탐사",
+    "strength": "support",
+    "basis": "keyword_auto_description",
+    "confidence": "estimated",
+    "matched": [
+      "사진측량",
+      "원격탐사"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-측량및공간정보학",
+    "cert_id": "qnet-2330",
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보 실무",
     "strength": "support",
@@ -935,6 +1028,32 @@
       "측량"
     ],
     "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-토지정보관리론",
+    "cert_id": "qnet-2330",
+    "subject": "written:3",
+    "subject_name": "지리정보시스템(GIS) 및 위성측위시스템(GNSS)",
+    "strength": "support",
+    "basis": "keyword_auto_description",
+    "confidence": "estimated",
+    "matched": [
+      "gis"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-medinfo-보건의료데이터사이언스",
+    "cert_id": "qnet-2290",
+    "subject": "written:1",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "정보보호"
+    ],
+    "dept_id": "mjc-adv-medinfo"
   },
   {
     "course_id": "mjc-adv-mjcd-3d영상그래픽1",
@@ -1537,6 +1656,19 @@
   {
     "course_id": "mjc-civil-철근콘크리트공학1",
     "cert_id": "qnet-2048",
+    "subject": "written:3",
+    "subject_name": "콘크리트의 시공",
+    "strength": "support",
+    "basis": "keyword_auto",
+    "confidence": "estimated",
+    "matched": [
+      "콘크리트"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-철근콘크리트공학1",
+    "cert_id": "qnet-2048",
     "subject": "written:4",
     "subject_name": "콘크리트 구조 및 유지관리",
     "strength": "support",
@@ -1570,6 +1702,19 @@
     "confidence": "estimated",
     "matched": [
       "콘크리트공학"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-철근콘크리트공학2",
+    "cert_id": "qnet-2048",
+    "subject": "written:3",
+    "subject_name": "콘크리트의 시공",
+    "strength": "support",
+    "basis": "keyword_auto",
+    "confidence": "estimated",
+    "matched": [
+      "콘크리트"
     ],
     "dept_id": "mjc-civil"
   },
@@ -1913,6 +2058,85 @@
     "dept_id": "mjc-con-ai-bigdata"
   },
   {
+    "course_id": "mjc-con-ai-bigdata-알고리즘",
+    "cert_id": "qnet-2290",
+    "subject": "practical:1",
+    "subject_name": "정보처리 실무",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "프로그래밍언어"
+    ],
+    "dept_id": "mjc-con-ai-bigdata"
+  },
+  {
+    "course_id": "mjc-con-ai-bigdata-융복합학문의이해",
+    "cert_id": "qnet-2290",
+    "subject": "written:2",
+    "subject_name": "프로그래밍언어 활용",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "객체지향"
+    ],
+    "dept_id": "mjc-con-ai-bigdata"
+  },
+  {
+    "course_id": "mjc-con-ai-bigdata-융복합학문의이해",
+    "cert_id": "qnet-2290",
+    "subject": "practical:1",
+    "subject_name": "정보처리 실무",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "객체지향"
+    ],
+    "dept_id": "mjc-con-ai-bigdata"
+  },
+  {
+    "course_id": "mjc-con-ai-bigdata-인공지능",
+    "cert_id": "qnet-2290",
+    "subject": "written:2",
+    "subject_name": "프로그래밍언어 활용",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "알고리즘"
+    ],
+    "dept_id": "mjc-con-ai-bigdata"
+  },
+  {
+    "course_id": "mjc-con-ai-bigdata-인공지능진로의실제",
+    "cert_id": "qnet-2290",
+    "subject": "written:2",
+    "subject_name": "프로그래밍언어 활용",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "객체지향",
+      "프로그래밍"
+    ],
+    "dept_id": "mjc-con-ai-bigdata"
+  },
+  {
+    "course_id": "mjc-con-ai-bigdata-인공지능진로의실제",
+    "cert_id": "qnet-2290",
+    "subject": "practical:1",
+    "subject_name": "정보처리 실무",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "객체지향"
+    ],
+    "dept_id": "mjc-con-ai-bigdata"
+  },
+  {
     "course_id": "mjc-con-ai-bigdata-자료구조",
     "cert_id": "qnet-2290",
     "subject": "written:2",
@@ -1922,6 +2146,45 @@
     "confidence": "estimated",
     "matched": [
       "자료구조"
+    ],
+    "dept_id": "mjc-con-ai-bigdata"
+  },
+  {
+    "course_id": "mjc-con-ai-bigdata-자료구조",
+    "cert_id": "qnet-2290",
+    "subject": "written:3",
+    "subject_name": "데이터베이스 활용",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "데이터분석"
+    ],
+    "dept_id": "mjc-con-ai-bigdata"
+  },
+  {
+    "course_id": "mjc-con-ai-bigdata-캡스톤디자인1",
+    "cert_id": "qnet-2290",
+    "subject": "written:3",
+    "subject_name": "데이터베이스 활용",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "빅데이터"
+    ],
+    "dept_id": "mjc-con-ai-bigdata"
+  },
+  {
+    "course_id": "mjc-con-ai-bigdata-컴퓨터비전",
+    "cert_id": "qnet-2290",
+    "subject": "written:3",
+    "subject_name": "데이터베이스 활용",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "빅데이터"
     ],
     "dept_id": "mjc-con-ai-bigdata"
   },
@@ -1978,6 +2241,32 @@
     "dept_id": "mjc-con-ai-content"
   },
   {
+    "course_id": "mjc-con-ai-content-디지털그래픽기초",
+    "cert_id": "qnet-9545",
+    "subject": "written:2",
+    "subject_name": "멀티미디어 기획 및 디자인",
+    "strength": "support",
+    "basis": "keyword_auto_description",
+    "confidence": "estimated",
+    "matched": [
+      "디자인"
+    ],
+    "dept_id": "mjc-con-ai-content"
+  },
+  {
+    "course_id": "mjc-con-ai-content-디지털마케팅이해",
+    "cert_id": "qnet-9545",
+    "subject": "written:2",
+    "subject_name": "멀티미디어 기획 및 디자인",
+    "strength": "support",
+    "basis": "keyword_auto_description",
+    "confidence": "estimated",
+    "matched": [
+      "디자인"
+    ],
+    "dept_id": "mjc-con-ai-content"
+  },
+  {
     "course_id": "mjc-con-ai-content-마케팅캠페인켑스톤디자인",
     "cert_id": "qnet-9545",
     "subject": "written:2",
@@ -2000,6 +2289,19 @@
     "confidence": "estimated",
     "matched": [
       "기획"
+    ],
+    "dept_id": "mjc-con-ai-content"
+  },
+  {
+    "course_id": "mjc-con-ai-content-생성형ai프롬프트실습",
+    "cert_id": "qnet-9545",
+    "subject": "written:2",
+    "subject_name": "멀티미디어 기획 및 디자인",
+    "strength": "support",
+    "basis": "keyword_auto_description",
+    "confidence": "estimated",
+    "matched": [
+      "디자인"
     ],
     "dept_id": "mjc-con-ai-content"
   },
@@ -2056,6 +2358,110 @@
     "dept_id": "mjc-con-ai-service"
   },
   {
+    "course_id": "mjc-con-spa-skincare-기초메디컬스킨케어",
+    "cert_id": "qnet-7937",
+    "subject": "written:3",
+    "subject_name": "화장품 분류 포함)등에 관한 사항",
+    "strength": "support",
+    "basis": "keyword_auto_description",
+    "confidence": "estimated",
+    "matched": [
+      "화장품"
+    ],
+    "dept_id": "mjc-con-spa-skincare"
+  },
+  {
+    "course_id": "mjc-con-spa-skincare-기초메디컬스킨케어",
+    "cert_id": "qnet-7957",
+    "subject": "written:3",
+    "subject_name": "화장품 분류 포함) 등에 관한 사항",
+    "strength": "support",
+    "basis": "keyword_auto_description",
+    "confidence": "estimated",
+    "matched": [
+      "화장품"
+    ],
+    "dept_id": "mjc-con-spa-skincare"
+  },
+  {
+    "course_id": "mjc-con-spa-skincare-기초메디컬스킨케어",
+    "cert_id": "qnet-7967",
+    "subject": "written:3",
+    "subject_name": "화장품 분류 포함)",
+    "strength": "support",
+    "basis": "keyword_auto_description",
+    "confidence": "estimated",
+    "matched": [
+      "화장품"
+    ],
+    "dept_id": "mjc-con-spa-skincare"
+  },
+  {
+    "course_id": "mjc-con-spa-skincare-문제성피부관리실습",
+    "cert_id": "qnet-7937",
+    "subject": "written:2",
+    "subject_name": "피부의 이해",
+    "strength": "support",
+    "basis": "keyword_auto",
+    "confidence": "estimated",
+    "matched": [
+      "피부"
+    ],
+    "dept_id": "mjc-con-spa-skincare"
+  },
+  {
+    "course_id": "mjc-con-spa-skincare-문제성피부관리실습",
+    "cert_id": "qnet-7957",
+    "subject": "written:2",
+    "subject_name": "피부의 이해",
+    "strength": "support",
+    "basis": "keyword_auto",
+    "confidence": "estimated",
+    "matched": [
+      "피부"
+    ],
+    "dept_id": "mjc-con-spa-skincare"
+  },
+  {
+    "course_id": "mjc-con-spa-skincare-문제성피부관리실습",
+    "cert_id": "qnet-7967",
+    "subject": "written:2",
+    "subject_name": "피부의 이해",
+    "strength": "support",
+    "basis": "keyword_auto",
+    "confidence": "estimated",
+    "matched": [
+      "피부"
+    ],
+    "dept_id": "mjc-con-spa-skincare"
+  },
+  {
+    "course_id": "mjc-con-spa-skincare-뷰티메이크업",
+    "cert_id": "qnet-7937",
+    "subject": "written:3",
+    "subject_name": "화장품 분류 포함)등에 관한 사항",
+    "strength": "support",
+    "basis": "keyword_auto_description",
+    "confidence": "estimated",
+    "matched": [
+      "화장품"
+    ],
+    "dept_id": "mjc-con-spa-skincare"
+  },
+  {
+    "course_id": "mjc-con-spa-skincare-뷰티메이크업",
+    "cert_id": "qnet-7957",
+    "subject": "written:3",
+    "subject_name": "화장품 분류 포함) 등에 관한 사항",
+    "strength": "support",
+    "basis": "keyword_auto_description",
+    "confidence": "estimated",
+    "matched": [
+      "화장품"
+    ],
+    "dept_id": "mjc-con-spa-skincare"
+  },
+  {
     "course_id": "mjc-con-spa-skincare-뷰티메이크업",
     "cert_id": "qnet-7967",
     "subject": "written:1",
@@ -2065,6 +2471,19 @@
     "confidence": "estimated",
     "matched": [
       "메이크업"
+    ],
+    "dept_id": "mjc-con-spa-skincare"
+  },
+  {
+    "course_id": "mjc-con-spa-skincare-뷰티메이크업",
+    "cert_id": "qnet-7967",
+    "subject": "written:3",
+    "subject_name": "화장품 분류 포함)",
+    "strength": "support",
+    "basis": "keyword_auto_description",
+    "confidence": "estimated",
+    "matched": [
+      "화장품"
     ],
     "dept_id": "mjc-con-spa-skincare"
   },
@@ -2082,6 +2501,32 @@
     "dept_id": "mjc-con-spa-skincare"
   },
   {
+    "course_id": "mjc-con-spa-skincare-풋테라피",
+    "cert_id": "qnet-7947",
+    "subject": "written:2",
+    "subject_name": "피부학. 해부생리학",
+    "strength": "support",
+    "basis": "keyword_auto_description",
+    "confidence": "estimated",
+    "matched": [
+      "해부생리학"
+    ],
+    "dept_id": "mjc-con-spa-skincare"
+  },
+  {
+    "course_id": "mjc-con-spa-skincare-피부미용학",
+    "cert_id": "qnet-7937",
+    "subject": "written:2",
+    "subject_name": "피부의 이해",
+    "strength": "support",
+    "basis": "keyword_auto",
+    "confidence": "estimated",
+    "matched": [
+      "피부"
+    ],
+    "dept_id": "mjc-con-spa-skincare"
+  },
+  {
     "course_id": "mjc-con-spa-skincare-피부미용학",
     "cert_id": "qnet-7947",
     "subject": "written:1",
@@ -2091,6 +2536,32 @@
     "confidence": "estimated",
     "matched": [
       "피부미용학"
+    ],
+    "dept_id": "mjc-con-spa-skincare"
+  },
+  {
+    "course_id": "mjc-con-spa-skincare-피부미용학",
+    "cert_id": "qnet-7957",
+    "subject": "written:2",
+    "subject_name": "피부의 이해",
+    "strength": "support",
+    "basis": "keyword_auto",
+    "confidence": "estimated",
+    "matched": [
+      "피부"
+    ],
+    "dept_id": "mjc-con-spa-skincare"
+  },
+  {
+    "course_id": "mjc-con-spa-skincare-피부미용학",
+    "cert_id": "qnet-7967",
+    "subject": "written:2",
+    "subject_name": "피부의 이해",
+    "strength": "support",
+    "basis": "keyword_auto",
+    "confidence": "estimated",
+    "matched": [
+      "피부"
     ],
     "dept_id": "mjc-con-spa-skincare"
   },
@@ -2329,6 +2800,32 @@
     "dept_id": "mjc-cse"
   },
   {
+    "course_id": "mjc-cse-객체지향언어실습",
+    "cert_id": "qnet-7798",
+    "subject": "written:1",
+    "subject_name": "웹페이지구현",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "UI"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-객체지향언어실습",
+    "cert_id": "qnet-7798",
+    "subject": "written:2",
+    "subject_name": "웹페이지제작",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "UI"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
     "course_id": "mjc-cse-네트워크프로그래밍",
     "cert_id": "qnet-2290",
     "subject": "written:1",
@@ -2446,6 +2943,19 @@
     "dept_id": "mjc-cse"
   },
   {
+    "course_id": "mjc-cse-보안코딩",
+    "cert_id": "qnet-2290",
+    "subject": "written:2",
+    "subject_name": "프로그래밍언어 활용",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "프로그래밍"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
     "course_id": "mjc-cse-보안코딩실습",
     "cert_id": "qnet-2290",
     "subject": "written:1",
@@ -2455,6 +2965,32 @@
     "confidence": "estimated",
     "matched": [
       "보안"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-보안코딩실습",
+    "cert_id": "qnet-2290",
+    "subject": "written:2",
+    "subject_name": "프로그래밍언어 활용",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "객체지향"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-보안코딩실습",
+    "cert_id": "qnet-2290",
+    "subject": "practical:1",
+    "subject_name": "정보처리 실무",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "객체지향"
     ],
     "dept_id": "mjc-cse"
   },
@@ -2512,6 +3048,32 @@
   },
   {
     "course_id": "mjc-cse-웹프로그래밍",
+    "cert_id": "qnet-2290",
+    "subject": "written:3",
+    "subject_name": "데이터베이스 활용",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "데이터베이스"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-웹프로그래밍",
+    "cert_id": "qnet-2290",
+    "subject": "practical:1",
+    "subject_name": "정보처리 실무",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "데이터베이스"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-웹프로그래밍",
     "cert_id": "qnet-7798",
     "subject": "written:1",
     "subject_name": "웹페이지구현",
@@ -2550,6 +3112,32 @@
     "dept_id": "mjc-cse"
   },
   {
+    "course_id": "mjc-cse-이산수학",
+    "cert_id": "qnet-2290",
+    "subject": "written:1",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "보안"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-이산수학",
+    "cert_id": "qnet-2290",
+    "subject": "written:2",
+    "subject_name": "프로그래밍언어 활용",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "프로그래밍"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
     "course_id": "mjc-cse-인공지능과데이터분석",
     "cert_id": "qnet-2290",
     "subject": "written:3",
@@ -2559,6 +3147,46 @@
     "confidence": "estimated",
     "matched": [
       "데이터분석"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-인공지능코딩기초",
+    "cert_id": "qnet-2290",
+    "subject": "written:2",
+    "subject_name": "프로그래밍언어 활용",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "프로그래밍언어",
+      "프로그래밍"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-인공지능코딩기초",
+    "cert_id": "qnet-2290",
+    "subject": "written:3",
+    "subject_name": "데이터베이스 활용",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "빅데이터"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-인공지능코딩기초",
+    "cert_id": "qnet-2290",
+    "subject": "practical:1",
+    "subject_name": "정보처리 실무",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "프로그래밍언어"
     ],
     "dept_id": "mjc-cse"
   },
@@ -2657,6 +3285,19 @@
   },
   {
     "course_id": "mjc-cse-프론트엔드개발기초",
+    "cert_id": "qnet-2290",
+    "subject": "written:2",
+    "subject_name": "프로그래밍언어 활용",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "프로그래밍"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-프론트엔드개발기초",
     "cert_id": "qnet-7798",
     "subject": "written:1",
     "subject_name": "웹페이지구현",
@@ -2665,6 +3306,19 @@
     "confidence": "estimated",
     "matched": [
       "프론트엔드"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-프론트엔드개발기초",
+    "cert_id": "qnet-7798",
+    "subject": "written:2",
+    "subject_name": "웹페이지제작",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "웹프로그래밍"
     ],
     "dept_id": "mjc-cse"
   },
@@ -2822,6 +3476,19 @@
     "confidence": "estimated",
     "matched": [
       "응용측량"
+    ],
+    "dept_id": "mjc-droneinfo"
+  },
+  {
+    "course_id": "mjc-droneinfo-응용측량",
+    "cert_id": "qnet-1380",
+    "subject": "written:3",
+    "subject_name": "사진측량 및 원격탐사",
+    "strength": "support",
+    "basis": "keyword_auto_description",
+    "confidence": "estimated",
+    "matched": [
+      "사진측량"
     ],
     "dept_id": "mjc-droneinfo"
   },
@@ -4705,6 +5372,32 @@
     "dept_id": "mjc-jijuk"
   },
   {
+    "course_id": "mjc-jijuk-gps",
+    "cert_id": "qnet-1390",
+    "subject": "written:1",
+    "subject_name": "지적측량",
+    "strength": "support",
+    "basis": "keyword_auto_description",
+    "confidence": "estimated",
+    "matched": [
+      "지적측량"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-gps",
+    "cert_id": "qnet-2340",
+    "subject": "written:1",
+    "subject_name": "지적측량",
+    "strength": "support",
+    "basis": "keyword_auto_description",
+    "confidence": "estimated",
+    "matched": [
+      "지적측량"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
     "course_id": "mjc-jijuk-기초측량및실습",
     "cert_id": "qnet-1380",
     "subject": "practical:1",
@@ -6552,6 +7245,32 @@
     "dept_id": "mjc-swcontent"
   },
   {
+    "course_id": "mjc-swcontent-ai강화학습",
+    "cert_id": "qnet-1320",
+    "subject": "written:2",
+    "subject_name": "소프트웨어개발",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "프로그래밍"
+    ],
+    "dept_id": "mjc-swcontent"
+  },
+  {
+    "course_id": "mjc-swcontent-ai강화학습",
+    "cert_id": "qnet-1320",
+    "subject": "written:4",
+    "subject_name": "프로그래밍언어활용",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "프로그래밍"
+    ],
+    "dept_id": "mjc-swcontent"
+  },
+  {
     "course_id": "mjc-swcontent-ai클라우드",
     "cert_id": "qnet-1320",
     "subject": "written:5",
@@ -6734,6 +7453,19 @@
     "dept_id": "mjc-swcontent"
   },
   {
+    "course_id": "mjc-swcontent-게임개발실습",
+    "cert_id": "qnet-1320",
+    "subject": "written:2",
+    "subject_name": "소프트웨어개발",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "알고리즘"
+    ],
+    "dept_id": "mjc-swcontent"
+  },
+  {
     "course_id": "mjc-swcontent-게임그래픽기초",
     "cert_id": "qnet-7796",
     "subject": "written:2",
@@ -6786,6 +7518,19 @@
     "dept_id": "mjc-swcontent"
   },
   {
+    "course_id": "mjc-swcontent-게임프로그래밍",
+    "cert_id": "qnet-1320",
+    "subject": "practical:1",
+    "subject_name": "정보처리 실무",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "프로그래밍언어"
+    ],
+    "dept_id": "mjc-swcontent"
+  },
+  {
     "course_id": "mjc-swcontent-데이터베이스",
     "cert_id": "qnet-1320",
     "subject": "written:3",
@@ -6827,6 +7572,19 @@
   {
     "course_id": "mjc-swcontent-모바일프로그래밍",
     "cert_id": "qnet-1320",
+    "subject": "written:3",
+    "subject_name": "데이터베이스구축",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "데이터베이스"
+    ],
+    "dept_id": "mjc-swcontent"
+  },
+  {
+    "course_id": "mjc-swcontent-모바일프로그래밍",
+    "cert_id": "qnet-1320",
     "subject": "written:4",
     "subject_name": "프로그래밍언어활용",
     "strength": "support",
@@ -6834,6 +7592,19 @@
     "confidence": "estimated",
     "matched": [
       "프로그래밍"
+    ],
+    "dept_id": "mjc-swcontent"
+  },
+  {
+    "course_id": "mjc-swcontent-모바일프로그래밍",
+    "cert_id": "qnet-1320",
+    "subject": "practical:1",
+    "subject_name": "정보처리 실무",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "데이터베이스"
     ],
     "dept_id": "mjc-swcontent"
   },
@@ -6860,6 +7631,19 @@
     "confidence": "estimated",
     "matched": [
       "프로그래밍"
+    ],
+    "dept_id": "mjc-swcontent"
+  },
+  {
+    "course_id": "mjc-swcontent-백엔드프로그래밍",
+    "cert_id": "qnet-1320",
+    "subject": "written:5",
+    "subject_name": "정보시스템구축관리",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
     ],
     "dept_id": "mjc-swcontent"
   },
@@ -6877,6 +7661,45 @@
     "dept_id": "mjc-swcontent"
   },
   {
+    "course_id": "mjc-swcontent-앱프로젝트",
+    "cert_id": "qnet-1320",
+    "subject": "written:1",
+    "subject_name": "소프트웨어설계",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "UI"
+    ],
+    "dept_id": "mjc-swcontent"
+  },
+  {
+    "course_id": "mjc-swcontent-앱프로젝트",
+    "cert_id": "qnet-1320",
+    "subject": "written:2",
+    "subject_name": "소프트웨어개발",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "프로그래밍"
+    ],
+    "dept_id": "mjc-swcontent"
+  },
+  {
+    "course_id": "mjc-swcontent-앱프로젝트",
+    "cert_id": "qnet-1320",
+    "subject": "written:4",
+    "subject_name": "프로그래밍언어활용",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "프로그래밍"
+    ],
+    "dept_id": "mjc-swcontent"
+  },
+  {
     "course_id": "mjc-swcontent-응용프로그래밍",
     "cert_id": "qnet-1320",
     "subject": "written:2",
@@ -6899,6 +7722,19 @@
     "confidence": "estimated",
     "matched": [
       "프로그래밍"
+    ],
+    "dept_id": "mjc-swcontent"
+  },
+  {
+    "course_id": "mjc-swcontent-응용프로그래밍",
+    "cert_id": "qnet-1320",
+    "subject": "practical:1",
+    "subject_name": "정보처리 실무",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "프로그래밍언어"
     ],
     "dept_id": "mjc-swcontent"
   },
@@ -6938,6 +7774,19 @@
     "confidence": "estimated",
     "matched": [
       "자료구조"
+    ],
+    "dept_id": "mjc-swcontent"
+  },
+  {
+    "course_id": "mjc-swcontent-컴퓨터그래픽스",
+    "cert_id": "qnet-1320",
+    "subject": "written:2",
+    "subject_name": "소프트웨어개발",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "알고리즘"
     ],
     "dept_id": "mjc-swcontent"
   },
@@ -7134,6 +7983,19 @@
     "confidence": "estimated",
     "matched": [
       "프로그래밍"
+    ],
+    "dept_id": "mjc-swcontent"
+  },
+  {
+    "course_id": "mjc-swcontent-프론트엔드프로그래밍",
+    "cert_id": "qnet-1320",
+    "subject": "written:5",
+    "subject_name": "정보시스템구축관리",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
     ],
     "dept_id": "mjc-swcontent"
   },

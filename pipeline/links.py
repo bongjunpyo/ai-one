@@ -14,12 +14,12 @@ from pipeline.normalize import norm
 # 시험과목명에 흔하지만 그것만으로는 과목을 특정하지 못하는 말
 GENERIC = {"활용", "일반", "실무", "기초", "기본", "이론", "개론", "관리", "기술", "기반", "구현", "응용", "작업",
            "운용", "실습", "및", "등", "작성", "제작", "분석", "설계", "계획", "평가", "운영", "법규", "안전관리",
-           "개요", "원리", "실기", "필기", "과목"}
+           "개요", "원리", "실기", "필기", "과목", "전략"}
 MAX_COURSES = 8  # 시험과목 하나에 이보다 많이 걸리면 키워드가 넓다는 신호 (리포트에만 표시)
 
 
 def subject_tokens(name: str) -> list[str]:
-    parts = re.split(r"[\s,·/()]+|및", name)
+    parts = [re.sub(r"(?<=[가-힣])의$", "", p) for p in re.split(r"[\s,·/()]+|및", name)]  # `피부의` → `피부`
     return [norm(p) for p in parts if len(p) >= 2 and p not in GENERIC]
 
 
@@ -39,12 +39,19 @@ def build_links(courses_by_dept: dict, dept_certs: dict, subjects_by_cert: dict,
                     rule = manual.get(cert_id, {}).get(f"{s['phase']}:{s['name']}")
                     if rule and _hits(cn, rule.get("exclude", [])):
                         continue
+                    words = (rule.get("core", []) + rule.get("support", [])) if rule else subject_tokens(s["name"])
                     if rule:
                         core, sup = _hits(cn, rule.get("core", [])), _hits(cn, rule.get("support", []))
                         strength, matched, basis = ("core", core, "keyword_manual") if core else \
                             ("support", sup, "keyword_manual")
                     else:
                         strength, matched, basis = "support", _hits(cn, subject_tokens(s["name"])), "keyword_auto"
+                    if not matched and co.get("description"):
+                        # 과목명엔 없고 과목 설명(교육부 교과목해설)에만 있으면 보조, 근거 종류를 따로 표시
+                        # 설명은 길어서 짧은 말이 우연히 걸린다 → 자동 핵심어는 3글자 이상만
+                        dwords = words if rule else [w for w in words if len(w) >= 3]
+                        strength, matched = "support", _hits(norm(co["description"]), dwords)
+                        basis = f"{'keyword_manual' if rule else 'keyword_auto'}_description"
                     key = (co["course_id"], cert_id, s["phase"], s["ord"])
                     if matched and key not in seen:
                         seen.add(key)
@@ -83,9 +90,9 @@ def drop_overbroad(links: list[dict]) -> tuple[list[dict], list[dict]]:
     from collections import defaultdict
     groups = defaultdict(list)
     for l in links:
-        if l["basis"] == "keyword_auto":
+        if l["basis"].startswith("keyword_auto"):
             groups[(l["dept_id"], l["cert_id"], l["subject"])].append(l)
     broad = {k for k, v in groups.items() if len(v) > MAX_COURSES}
-    kept = [l for l in links if not (l["basis"] == "keyword_auto" and (l["dept_id"], l["cert_id"], l["subject"]) in broad)]
+    kept = [l for l in links if not (l["basis"].startswith("keyword_auto") and (l["dept_id"], l["cert_id"], l["subject"]) in broad)]
     dropped = [{"dept_id": d, "cert_id": c, "subject": s, "courses": len(groups[(d, c, s)])} for d, c, s in sorted(broad)]
     return kept, dropped

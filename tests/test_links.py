@@ -59,3 +59,30 @@ def test_overbroad_auto_subject_dropped_but_reported():
     kept, dropped = drop_overbroad(many + manual)
     assert kept == manual                                   # 수동 사전 연결은 남김
     assert dropped == [{"dept_id": "d", "cert_id": "x", "subject": "written:1", "courses": MAX_COURSES + 1}]
+
+
+def test_description_match_is_support_with_own_basis():
+    courses = {"mjc-itc": [{"course_id": "mjc-itc-시스템보안", "name": "시스템보안",
+                            "description": "운영체제의 접근 통제와 계정 관리를 실습한다."}]}
+    l = _by_course(build_links(courses, DEPT_CERTS, SUBJECTS, MANUAL))[("mjc-itc-시스템보안", "written:1")]
+    assert (l["strength"], l["basis"], l["matched"]) == ("support", "keyword_manual_description", ["운영체제"])
+
+
+def test_name_match_wins_over_description():
+    courses = {"mjc-itc": [{"course_id": "mjc-itc-운영체제", "name": "운영체제", "description": "운영체제 원리"}]}
+    l = _by_course(build_links(courses, DEPT_CERTS, SUBJECTS, MANUAL))[("mjc-itc-운영체제", "written:1")]
+    assert (l["strength"], l["basis"]) == ("core", "keyword_manual")
+
+
+def test_auto_description_ignores_short_tokens():
+    subjects = {"qnet-2290": [{"phase": "written", "ord": 9, "name": "측량 실무"}]}
+    courses = {"mjc-itc": [{"course_id": "mjc-itc-x", "name": "공간정보", "description": "측량 기초를 다룬다"}]}
+    assert build_links(courses, DEPT_CERTS, subjects, {}) == []
+
+
+def test_strategy_is_generic():
+    assert subject_tokens("색채디자인 전략") == ["색채디자인"]
+
+
+def test_trailing_particle_removed():
+    assert subject_tokens("피부의 이해") == ["피부", "이해"]

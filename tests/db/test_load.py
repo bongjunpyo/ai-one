@@ -108,3 +108,12 @@ def test_engine_query_courses_helping_cert(engine):
             ORDER BY co.semester, co.name""")).all()
         assert (1, "운영체제", "정보시스템 기반 기술") in [tuple(r) for r in rows]
         assert (1, "데이터베이스", "데이터베이스 활용") in [tuple(r) for r in rows]
+
+
+def test_course_descriptions_loaded(engine):
+    load_all(engine)
+    with engine.connect() as c:
+        n = c.execute(text("SELECT count(DISTINCT course_id) FROM courses WHERE description IS NOT NULL")).scalar()
+        assert n > 400
+        d = c.execute(text("SELECT description FROM courses WHERE course_id='mjc-cse-운영체제' AND description IS NOT NULL LIMIT 1")).scalar()
+        assert d

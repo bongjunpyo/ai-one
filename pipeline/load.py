@@ -56,6 +56,8 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
     entries = _cert_dict()
     index = build_index(entries)
     qinfo = _json(DATA / "exam" / "qnet_info.json") if (DATA / "exam" / "qnet_info.json").exists() else {}
+    moe = DATA / "descriptions" / f"{school}_moe.json"
+    descs = _json(moe)["courses"] if moe.exists() else {}
     stats: dict[str, int] = {}
 
     with engine.begin() as c:
@@ -103,6 +105,7 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
                 "theory_hours": co.get("theory_hours"), "practice_hours": co.get("practice_hours"),
                 "ncs": co.get("ncs", False), "field_based": co.get("field_based", False),
                 "talent_type": co.get("talent_type"),
+                "description": (descs.get(co["course_id"]) or {}).get("description"),
             } for co in x["courses"]]
             _upsert(c, Course, rows, ["curriculum_id", "course_id"])
             n_courses += len(rows)

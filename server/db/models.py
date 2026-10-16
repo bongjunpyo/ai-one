@@ -89,6 +89,7 @@ class Course(Base):
     ncs: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
     field_based: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
     talent_type: Mapped[str | None] = mapped_column(Text)
+    description: Mapped[str | None] = mapped_column(Text)                          # 교육부 교과목해설 (있으면)
     __table_args__ = (
         CheckConstraint("semester IN (1,2)"),
         CheckConstraint("credits >= 0"),

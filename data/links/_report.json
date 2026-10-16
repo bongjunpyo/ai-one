@@ -1,14 +1,20 @@
 {
   "pairs": 194,
-  "pairs_with_any_link": 104,
-  "links": 551,
+  "pairs_with_any_link": 105,
+  "links": 617,
   "core_links": 94,
   "overmatched_subjects": [
     {
       "dept_id": "mjc-cse",
       "cert_id": "qnet-2290",
       "subject": "written:1",
-      "courses": 14
+      "courses": 15
+    },
+    {
+      "dept_id": "mjc-cse",
+      "cert_id": "qnet-2290",
+      "subject": "written:2",
+      "courses": 13
     },
     {
       "dept_id": "mjc-itc",
@@ -44,13 +50,13 @@
       "dept_id": "mjc-swcontent",
       "cert_id": "qnet-1320",
       "subject": "written:2",
-      "courses": 15
+      "courses": 19
     },
     {
       "dept_id": "mjc-swcontent",
       "cert_id": "qnet-1320",
       "subject": "written:4",
-      "courses": 13
+      "courses": 15
     }
   ],
   "by_pair": [
@@ -316,13 +322,13 @@
       "dept_id": "mjc-adv-jijuk",
       "cert_id": "qnet-1380",
       "subjects": 6,
-      "covered": 1
+      "covered": 2
     },
     {
       "dept_id": "mjc-adv-jijuk",
       "cert_id": "qnet-1390",
       "subjects": 6,
-      "covered": 1
+      "covered": 3
     },
     {
       "dept_id": "mjc-adv-jijuk",
@@ -334,13 +340,13 @@
       "dept_id": "mjc-adv-jijuk",
       "cert_id": "qnet-2330",
       "subjects": 5,
-      "covered": 2
+      "covered": 3
     },
     {
       "dept_id": "mjc-adv-jijuk",
       "cert_id": "qnet-2340",
       "subjects": 6,
-      "covered": 1
+      "covered": 3
     },
     {
       "dept_id": "mjc-adv-medinfo",
@@ -352,7 +358,7 @@
       "dept_id": "mjc-adv-medinfo",
       "cert_id": "qnet-2290",
       "subjects": 4,
-      "covered": 0
+      "covered": 1
     },
     {
       "dept_id": "mjc-adv-medinfo",
@@ -550,25 +556,25 @@
       "dept_id": "mjc-con-spa-skincare",
       "cert_id": "qnet-7937",
       "subjects": 4,
-      "covered": 1
+      "covered": 2
     },
     {
       "dept_id": "mjc-con-spa-skincare",
       "cert_id": "qnet-7947",
       "subjects": 8,
-      "covered": 1
+      "covered": 2
     },
     {
       "dept_id": "mjc-con-spa-skincare",
       "cert_id": "qnet-7957",
       "subjects": 4,
-      "covered": 1
+      "covered": 2
     },
     {
       "dept_id": "mjc-con-spa-skincare",
       "cert_id": "qnet-7967",
       "subjects": 5,
-      "covered": 3
+      "covered": 4
     },
     {
       "dept_id": "mjc-cse",
@@ -772,7 +778,7 @@
       "dept_id": "mjc-jijuk",
       "cert_id": "qnet-1390",
       "subjects": 6,
-      "covered": 4
+      "covered": 5
     },
     {
       "dept_id": "mjc-jijuk",
@@ -790,7 +796,7 @@
       "dept_id": "mjc-jijuk",
       "cert_id": "qnet-2340",
       "subjects": 6,
-      "covered": 4
+      "covered": 5
     },
     {
       "dept_id": "mjc-medinfo",
@@ -1224,7 +1230,7 @@
       "dept_id": "mjc-AI미디어디자인학과",
       "cert_id": "qnet-9545",
       "subject": "written:2",
-      "courses": 17
+      "courses": 21
     },
     {
       "dept_id": "mjc-adv-mjcd",
