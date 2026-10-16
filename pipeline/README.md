@@ -12,6 +12,7 @@
 | Q-Net 종목별 일정 | `uv run python -m pipeline.run qnet-schedule-certs --year 2026 [--use-cache]` | 학과 안내 Q-Net 종목만 종목코드로 → `data/exam/qnet_schedule_2026_by_cert.json` (기능사는 종목마다 회차가 다름) |
 | Q-Net 시험일정 | `uv run python -m pipeline.run qnet-schedule --year 2027` | API → `data/exam/qnet_schedule_2027_T.json` |
 
+- **DB 적재**: `docker compose run --rm app python -m pipeline.load` — data/ 파일 → PostgreSQL. 자연키 upsert라 재실행해도 같은 결과, 사용자 데이터(이수·자격 상태·목표 회차)는 유지. 환경 준비는 `docs/dev-setup.md`.
 - 공공데이터포털 인증키: 루트 `.env`에 `DATA_GO_KR_KEY=…` (git 제외). 실행 시 자동으로 읽는다.
 - `--use-cache`(이전 정상 원문 재사용) · `--from-raw`(저장 HTML 재파싱): 파서·사전만 바뀌었을 때 재수집 없이 다시 만든다.
 - 자동 갱신 없음: 사람이 실행한다. 같은 입력이면 같은 출력(멱등).

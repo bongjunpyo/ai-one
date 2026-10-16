@@ -1,0 +1,275 @@
+"""DB 스키마 (설계: docs/research/2026-10-15-data-model-recommend.html §4).
+
+층 구조
+  ① 기준 데이터 — 정본은 Git의 data/ 파일, DB는 적재 사본 (pipeline.load)
+  ② 자격 데이터 — Q-Net API + 수동 사전 적재 사본
+  ③ 사용자 데이터 — DB가 정본. 탈퇴 시 전부 삭제(ON DELETE CASCADE, 결정 41)
+"""
+
+from datetime import date, datetime
+
+from sqlalchemy import (ARRAY, Boolean, CheckConstraint, Date, DateTime, ForeignKey, ForeignKeyConstraint,
+                        Integer, SmallInteger, String, Text, UniqueConstraint, func, text)
+from sqlalchemy.dialects.postgresql import DATERANGE, JSONB
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+# ① 기준 데이터 ---------------------------------------------------------------
+
+class School(Base):
+    __tablename__ = "schools"
+    school_id: Mapped[str] = mapped_column(String(32), primary_key=True)          # 'mjc'
+    name: Mapped[str] = mapped_column(Text)
+    school_type: Mapped[str] = mapped_column(String(32))                           # junior_college
+    email_domains: Mapped[list[str]] = mapped_column(ARRAY(Text), server_default=text("'{}'"))
+    status: Mapped[str] = mapped_column(String(16), server_default="ready")               # ready | preparing
+    __table_args__ = (CheckConstraint("status IN ('ready','preparing')"),)
+
+
+class DeptProfile(Base):
+    """학과 소개 페이지 1개 = 1행 (명지 facultyIntro 코드)."""
+    __tablename__ = "dept_profiles"
+    school_id: Mapped[str] = mapped_column(ForeignKey("schools.school_id"), primary_key=True)
+    code: Mapped[str] = mapped_column(String(16), primary_key=True)               # 'A08'
+    dept_name: Mapped[str] = mapped_column(Text)
+    url: Mapped[str] = mapped_column(Text)
+    careers_text: Mapped[str | None] = mapped_column(Text)
+    talent_types: Mapped[list] = mapped_column(JSONB, server_default=text("'[]'::jsonb"))  # [{name, ncs_job, description}]
+    talent_text: Mapped[str | None] = mapped_column(Text)
+    partners: Mapped[list] = mapped_column(JSONB, server_default=text("'[]'::jsonb"))
+    certificates_note: Mapped[list] = mapped_column(JSONB, server_default=text("'[]'::jsonb"))
+    missing_sections: Mapped[list] = mapped_column(JSONB, server_default=text("'[]'::jsonb"))
+
+
+class Department(Base):
+    """교육과정 단위 학과 (과정별: 일반 mjc-itc · 전공심화 mjc-adv-itc · 계약 mjc-con-…)."""
+    __tablename__ = "departments"
+    dept_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    school_id: Mapped[str] = mapped_column(ForeignKey("schools.school_id"))
+    name: Mapped[str] = mapped_column(Text)
+    program: Mapped[str] = mapped_column(String(16))
+    years: Mapped[int | None] = mapped_column(SmallInteger)
+    profile_code: Mapped[str | None] = mapped_column(String(16))                   # 학과 소개 페이지 (없으면 NULL)
+    __table_args__ = (
+        CheckConstraint("program IN ('regular','advanced','contract')"),
+        ForeignKeyConstraint(["school_id", "profile_code"], ["dept_profiles.school_id", "dept_profiles.code"]),
+    )
+
+
+class Curriculum(Base):
+    """입학년도별 교육과정 버전 = 교과과정표 PDF 1개."""
+    __tablename__ = "curricula"
+    curriculum_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    dept_id: Mapped[str] = mapped_column(ForeignKey("departments.dept_id"))
+    entry_year: Mapped[int] = mapped_column(SmallInteger)
+    source: Mapped[dict] = mapped_column(JSONB)                                    # {title, data_idx, file, sha256}
+    __table_args__ = (UniqueConstraint("dept_id", "entry_year"),)
+
+
+class Course(Base):
+    """과목. course_id는 연도가 달라도 같은 과목명이면 같다 → PK는 (교육과정, course_id)."""
+    __tablename__ = "courses"
+    curriculum_id: Mapped[int] = mapped_column(ForeignKey("curricula.curriculum_id", ondelete="CASCADE"),
+                                               primary_key=True)
+    course_id: Mapped[str] = mapped_column(String(160), primary_key=True)
+    name: Mapped[str] = mapped_column(Text)
+    year: Mapped[int | None] = mapped_column(SmallInteger)
+    semester: Mapped[int | None] = mapped_column(SmallInteger)
+    session: Mapped[str | None] = mapped_column(String(8))                         # summer | winter
+    offered_semesters: Mapped[list[int]] = mapped_column(ARRAY(SmallInteger), server_default=text("'{}'"))
+    credits: Mapped[int | None] = mapped_column(SmallInteger)
+    category: Mapped[str | None] = mapped_column(String(16))
+    teaching: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
+    theory_hours: Mapped[int | None] = mapped_column(SmallInteger)
+    practice_hours: Mapped[int | None] = mapped_column(SmallInteger)
+    ncs: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
+    field_based: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
+    talent_type: Mapped[str | None] = mapped_column(Text)
+    __table_args__ = (
+        CheckConstraint("semester IN (1,2)"),
+        CheckConstraint("credits >= 0"),
+        CheckConstraint("category IN ('전공','교양','일반선택','교직')"),
+    )
+
+
+class GradRule(Base):
+    """졸업요건 (학교·수업연한·입학년도 구간). 판정 항목만 judged에, 나머지는 advisory(안내)."""
+    __tablename__ = "grad_rules"
+    rule_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    school_id: Mapped[str] = mapped_column(ForeignKey("schools.school_id"))
+    years: Mapped[int] = mapped_column(SmallInteger)
+    entry_year_from: Mapped[int] = mapped_column(SmallInteger)
+    entry_year_to: Mapped[int | None] = mapped_column(SmallInteger)
+    major_min: Mapped[int | None] = mapped_column(SmallInteger)
+    liberal_required_min: Mapped[int | None] = mapped_column(SmallInteger)
+    min_semesters: Mapped[int | None] = mapped_column(SmallInteger)
+    judged: Mapped[list[str]] = mapped_column(ARRAY(Text))
+    required_courses: Mapped[list] = mapped_column(JSONB, server_default=text("'[]'::jsonb"))            # 지정 교양필수 (인성채플 등)
+    advisory: Mapped[list] = mapped_column(JSONB, server_default=text("'[]'::jsonb"))
+    source: Mapped[str] = mapped_column(Text)
+    checked_at: Mapped[date] = mapped_column(Date)
+    __table_args__ = (UniqueConstraint("school_id", "years", "entry_year_from"),)
+
+
+# ② 자격 데이터 ---------------------------------------------------------------
+
+class Certification(Base):
+    __tablename__ = "certifications"
+    cert_id: Mapped[str] = mapped_column(String(64), primary_key=True)             # qnet-2290 · lang-toeic · kca-…
+    name: Mapped[str] = mapped_column(Text)
+    source: Mapped[str] = mapped_column(String(32))
+    kind: Mapped[str] = mapped_column(String(16))                                  # exam | coursework | score
+    grade: Mapped[str | None] = mapped_column(String(16))                          # 기능사·산업기사·기사·서비스…
+    qnet_jmcd: Mapped[str | None] = mapped_column(String(8))
+    oblig_fld: Mapped[str | None] = mapped_column(String(8))
+    md_oblig_fld: Mapped[str | None] = mapped_column(String(8))
+    issuer: Mapped[str | None] = mapped_column(Text)
+    issuer_checked: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
+    related_depts: Mapped[str | None] = mapped_column(Text)                        # Q-Net 취득방법 '관련학과'
+    note: Mapped[str | None] = mapped_column(Text)
+    __table_args__ = (CheckConstraint("kind IN ('exam','coursework','score')"),)
+
+
+class CertAlias(Base):
+    __tablename__ = "cert_aliases"
+    alias_norm: Mapped[str] = mapped_column(Text, primary_key=True)
+    cert_id: Mapped[str] = mapped_column(ForeignKey("certifications.cert_id", ondelete="CASCADE"))
+    basis: Mapped[str] = mapped_column(String(32))                                 # manual | qnet_info_text
+
+
+class ExamSubject(Base):
+    __tablename__ = "exam_subjects"
+    subject_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    cert_id: Mapped[str] = mapped_column(ForeignKey("certifications.cert_id", ondelete="CASCADE"))
+    phase: Mapped[str] = mapped_column(String(16))                                 # written | practical | section | required_course
+    ord: Mapped[int] = mapped_column(SmallInteger)
+    name: Mapped[str] = mapped_column(Text)
+    keywords: Mapped[dict] = mapped_column(JSONB, server_default=text("'{}'::jsonb"))                    # {core, support, exclude}
+    source: Mapped[str] = mapped_column(Text)
+    __table_args__ = (UniqueConstraint("cert_id", "phase", "ord"),)
+
+
+class ExamRound(Base):
+    __tablename__ = "exam_rounds"
+    round_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    cert_id: Mapped[str | None] = mapped_column(ForeignKey("certifications.cert_id", ondelete="CASCADE"))
+    qualgb: Mapped[str | None] = mapped_column(String(2))
+    impl_year: Mapped[int] = mapped_column(SmallInteger)
+    impl_seq: Mapped[int] = mapped_column(SmallInteger)
+    description: Mapped[str | None] = mapped_column(Text)
+    written_reg = mapped_column(DATERANGE)
+    written_exam = mapped_column(DATERANGE)
+    written_pass: Mapped[date | None] = mapped_column(Date)
+    practical_reg = mapped_column(DATERANGE)
+    practical_exam = mapped_column(DATERANGE)
+    practical_pass: Mapped[date | None] = mapped_column(Date)
+    source: Mapped[str] = mapped_column(String(32))
+    # 적재 자연키: 같은 회차라도 정기·추가 접수가 따로 오므로 원본 필드로 만든다 → 재적재해도 round_id 유지
+    round_key: Mapped[str] = mapped_column(String(64), unique=True)
+
+
+class DeptProfileCert(Base):
+    """학과 페이지가 안내한 자격 문자열 → cert_id (해석 못 하면 cert_id NULL = 판정 불가)."""
+    __tablename__ = "dept_profile_certs"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    school_id: Mapped[str] = mapped_column(String(32))
+    code: Mapped[str] = mapped_column(String(16))
+    ord: Mapped[int] = mapped_column(SmallInteger)
+    raw: Mapped[str] = mapped_column(Text)
+    cert_id: Mapped[str | None] = mapped_column(ForeignKey("certifications.cert_id"))
+    __table_args__ = (
+        ForeignKeyConstraint(["school_id", "code"], ["dept_profiles.school_id", "dept_profiles.code"],
+                             ondelete="CASCADE"),
+        UniqueConstraint("school_id", "code", "ord", "cert_id"),
+    )
+
+
+class CourseExamSubjectLink(Base):
+    """추천의 심장: 과목 → 시험과목. 이번 단계에선 비어 있고 다음 단계(키워드 사전)에서 채운다."""
+    __tablename__ = "course_exam_subject_links"
+    course_id: Mapped[str] = mapped_column(String(160), primary_key=True)
+    subject_id: Mapped[int] = mapped_column(ForeignKey("exam_subjects.subject_id", ondelete="CASCADE"),
+                                            primary_key=True)
+    strength: Mapped[str] = mapped_column(String(8))                               # core | support
+    basis: Mapped[str] = mapped_column(String(32))
+    evidence: Mapped[dict] = mapped_column(JSONB)
+    confidence: Mapped[str] = mapped_column(String(16))                            # confirmed | estimated
+
+
+# ③ 사용자 데이터 (결정 41: 가입 시 동의, 탈퇴 시 전부 삭제) -----------------------
+
+class User(Base):
+    __tablename__ = "users"
+    user_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    school_id: Mapped[str] = mapped_column(ForeignKey("schools.school_id"))
+    dept_id: Mapped[str] = mapped_column(ForeignKey("departments.dept_id"))
+    email: Mapped[str] = mapped_column(String(255), unique=True)
+    entry_year: Mapped[int] = mapped_column(SmallInteger)
+    cur_year: Mapped[int | None] = mapped_column(SmallInteger)
+    cur_semester: Mapped[int | None] = mapped_column(SmallInteger)
+    target_job: Mapped[str | None] = mapped_column(Text)
+    consent_privacy_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))  # 가입 필수
+    consent_ai_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # FactChat 전송(시연 한정)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class UserCourse(Base):
+    __tablename__ = "user_courses"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.user_id", ondelete="CASCADE"), primary_key=True)
+    course_id: Mapped[str] = mapped_column(String(160), primary_key=True)
+    status: Mapped[str] = mapped_column(String(16))                                # completed | planned
+    taken_year: Mapped[int | None] = mapped_column(SmallInteger)
+    taken_semester: Mapped[int | None] = mapped_column(SmallInteger)
+    __table_args__ = (CheckConstraint("status IN ('completed','planned')"),)
+
+
+class UserCert(Base):
+    __tablename__ = "user_certs"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.user_id", ondelete="CASCADE"), primary_key=True)
+    cert_id: Mapped[str] = mapped_column(ForeignKey("certifications.cert_id"), primary_key=True)
+    status: Mapped[str] = mapped_column(String(16))
+    target_round_id: Mapped[int | None] = mapped_column(ForeignKey("exam_rounds.round_id", ondelete="SET NULL"))
+    acquired_on: Mapped[date | None] = mapped_column(Date)
+    score: Mapped[int | None] = mapped_column(Integer)
+    score_expires_on: Mapped[date | None] = mapped_column(Date)
+    self_reported: Mapped[bool] = mapped_column(Boolean, server_default=text("true"))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    __table_args__ = (
+        CheckConstraint("status IN ('interested','preparing','registered','written_passed','acquired')"),)
+
+
+class UserActivity(Base):
+    __tablename__ = "user_activities"
+    activity_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.user_id", ondelete="CASCADE"), index=True)
+    kind: Mapped[str] = mapped_column(String(16))
+    title: Mapped[str] = mapped_column(Text)
+    organizer: Mapped[str | None] = mapped_column(Text)
+    role: Mapped[str | None] = mapped_column(Text)
+    period = mapped_column(DATERANGE)
+    description: Mapped[str | None] = mapped_column(Text)
+    summary: Mapped[str | None] = mapped_column(Text)
+    summary_source: Mapped[str | None] = mapped_column(String(24))                 # user | ai_edited_confirmed
+    result: Mapped[str | None] = mapped_column(Text)
+    award_name: Mapped[str | None] = mapped_column(Text)
+    award_rank: Mapped[str | None] = mapped_column(Text)
+    link_url: Mapped[str | None] = mapped_column(Text)
+    include_in_portfolio: Mapped[bool] = mapped_column(Boolean, server_default=text("true"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    __table_args__ = (
+        CheckConstraint("kind IN ('external','contest','volunteer','club','intern','campus','other')"),)
+
+
+class PortfolioExport(Base):
+    __tablename__ = "portfolio_exports"
+    export_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.user_id", ondelete="CASCADE"), index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    template_version: Mapped[str] = mapped_column(String(32))
+    snapshot: Mapped[dict] = mapped_column(JSONB)
+    data_as_of: Mapped[dict] = mapped_column(JSONB)
