@@ -6,12 +6,14 @@
 |---|---|---|
 | 명지 교과과정표 수집 | `uv run python -m pipeline.run mjc-board --year-from 2024 --year-to 2026` | 학교 게시판(menu_idx=2207) → `data/raw/mjc/curricula/{연도}/{과정}/*.pdf` + `manifest.json`(sha256). PDF는 git 제외, 재수집 가능 |
 | 명지 교육과정 변환 | `uv run python -m pipeline.run mjc-curricula` | PDF → `data/curricula/mjc/{입학년도}/{regular\|advanced\|contract}/{dept_id}.json` + `_report.json` |
-| 명지 학과 소개 | `uv run python -m pipeline.run mjc-faculty` | 학과 소개 페이지(facultyIntro.do, 코드 A~G×01~15 탐색) → `data/depts/mjc/{코드}.json`(자격증·진로·인재양성유형·참여산업체) + `_links.json`(교육과정 dept_id → 페이지 코드) + `_report.json` |
+| 명지 학과 소개 | `uv run python -m pipeline.run mjc-faculty [--from-raw]` | 학과 소개 페이지(facultyIntro.do, 코드 A~G×01~15 탐색) → `data/depts/mjc/{코드}.json`(자격증·진로·인재양성유형·참여산업체) + `_links.json`(교육과정 dept_id → 페이지 코드) + `_report.json` |
 | Q-Net 종목 목록 | `uv run python -m pipeline.run qnet-list` | API → `data/dict/certifications_qnet.json`, 원문 `data/raw/qnet/` |
-| Q-Net 종목별 자격정보 | `uv run python -m pipeline.run qnet-info` | 기술자격 전 종목 1회씩 → `data/exam/qnet_info.json`(시험과목 필기·실기, 관련학과) + `data/dict/certifications_qnet_aliases.json`(본문에서 찾은 옛 종목명) |
+| Q-Net 종목별 자격정보 | `uv run python -m pipeline.run qnet-info [--use-cache]` | 기술자격 전 종목 1회씩 → `data/exam/qnet_info.json`(시험과목 필기·실기, 관련학과) + `data/dict/certifications_qnet_aliases.json`(본문에서 찾은 옛 종목명) |
+| Q-Net 종목별 일정 | `uv run python -m pipeline.run qnet-schedule-certs --year 2026` | 학과 안내 Q-Net 종목만 종목코드로 → `data/exam/qnet_schedule_2026_by_cert.json` (기능사는 종목마다 회차가 다름) |
 | Q-Net 시험일정 | `uv run python -m pipeline.run qnet-schedule --year 2027` | API → `data/exam/qnet_schedule_2027_T.json` |
 
 - 공공데이터포털 인증키: 루트 `.env`에 `DATA_GO_KR_KEY=…` (git 제외). 실행 시 자동으로 읽는다.
+- `--use-cache`(이전 정상 원문 재사용) · `--from-raw`(저장 HTML 재파싱): 파서·사전만 바뀌었을 때 재수집 없이 다시 만든다.
 - 자동 갱신 없음: 사람이 실행한다. 같은 입력이면 같은 출력(멱등).
 - 자격 사전: `data/dict/certifications.json`(어학·대한상의, 수동) + `certifications_qnet.json`(수집). 별명 충돌은 실행 시 오류.
 - 학과 페이지 연결: 같은 학과(일반·계약) → 전공심화는 같은 슬러그의 일반 학과 → 예외는 `mjc_units.json`의 `profile_overrides`(뷰티 4개 전공 → 뷰티매니지먼트과 등).

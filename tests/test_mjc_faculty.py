@@ -70,3 +70,52 @@ def test_crawl_skips_missing_codes(monkeypatch):
 
 def test_bullet_list_items_kept():
     assert _p("C05")["certificates"] == ["유치원 정교사 2급 자격증", "보육교사 2급 자격증"]
+
+
+def test_load_raw_pages(tmp_path):
+    from pipeline.sources import mjc_faculty
+    (tmp_path / "A08.html").write_text((FIX / "faculty_A08.html").read_text(encoding="utf-8"), encoding="utf-8")
+    pages = mjc_faculty.load_raw(tmp_path)
+    assert [(p["code"], p["dept_name"]) for p in pages] == [("A08", "정보통신공학과")]
+    assert pages[0]["url"].endswith("facultyType=A08&facultyContent=01") and "html" in pages[0]
+
+
+def test_commas_inside_parentheses_not_split():
+    from pipeline.sources.mjc_faculty import _split_list
+    assert _split_list(["드론 조종자 자격증(1종, 2종, 3종, 4종) 조종자, 정보처리기능사"]) == \
+        ["드론 조종자 자격증(1종, 2종, 3종, 4종) 조종자", "정보처리기능사"]
+
+
+def test_colon_inside_parens_is_not_a_prefix():
+    from pipeline.sources.mjc_faculty import _split_list
+    assert _split_list(["초경량무인비행장치(멀티콥터: 1종, 2종) 조종자, 지도제작기능사 등"]) == \
+        ["초경량무인비행장치(멀티콥터: 1종, 2종) 조종자", "지도제작기능사"]
+
+
+def test_category_label_and_period_separated_items():
+    from pipeline.sources.mjc_faculty import _split_list
+    assert _split_list(["(국가자격증) 지도제작기능사", "(민간자격증) 드론교육지도자. 드론항공촬영 전문가, 드론농업방제사 등"]) == \
+        ["지도제작기능사", "드론교육지도자", "드론항공촬영 전문가", "드론농업방제사"]
+
+
+def test_short_latin_fragments_rejoin_previous():
+    from pipeline.sources.mjc_faculty import _split_list
+    assert _split_list(["• 서비스경영자격(SMAT) Module A, B, C", "• CS리더스 관리사 자격증"]) == \
+        ["서비스경영자격(SMAT) Module A, B, C", "CS리더스 관리사 자격증"]
+
+
+def test_label_with_parens_before_colon():
+    from pipeline.sources.mjc_faculty import _split_list
+    assert _split_list(["졸업 시 취득 가능 자격증(교육과정 이수 시) : 토목산업기사"]) == ["토목산업기사"]
+
+
+def test_inline_note_cut():
+    from pipeline.sources.mjc_faculty import _split_list
+    assert _split_list(["GAIQ (Google Analytics)※ 본과 관련 분야의 취업은 포트폴리오가 일반적이다."]) == ["GAIQ (Google Analytics)"]
+
+
+def test_prose_sentences_go_to_note():
+    from pipeline.sources.mjc_faculty import split_certificates
+    items, notes = split_certificates(["통신 분야의 산업기사를 재학 중 혹은 졸업 후에 취득할 수 있습니다, 정보처리산업기사"])
+    assert items == ["정보처리산업기사"]
+    assert notes == ["통신 분야의 산업기사를 재학 중 혹은 졸업 후에 취득할 수 있습니다"]

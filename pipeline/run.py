@@ -38,7 +38,7 @@ def step_mjc_faculty(a) -> None:
     out, raw = Path(a.out), Path(a.raw)
     raw.mkdir(parents=True, exist_ok=True)
     profiles = []
-    for page in mjc_faculty.crawl():
+    for page in (mjc_faculty.load_raw(raw) if a.from_raw else mjc_faculty.crawl()):
         (raw / f"{page['code']}.html").write_text(page.pop("html"), encoding="utf-8")
         _dump(out / f"{page['code']}.json", page)
         profiles.append(page)
@@ -69,7 +69,8 @@ def step_qnet_info(a) -> None:
             continue
         try:
             t = qnet.parse_trade_info(qnet.fetch(qnet.INFO_URL, {"jmCd": c["qnet_jmcd"]},
-                                                 ROOT / "data/raw/qnet/info", f"info_{c['qnet_jmcd']}"))
+                                                 ROOT / "data/raw/qnet/info", f"info_{c['qnet_jmcd']}",
+                                                 use_cache=a.use_cache))
         except qnet.QnetError as e:
             failed.append({"cert_id": c["cert_id"], "error": str(e)})
             continue
@@ -153,11 +154,13 @@ def main(argv: list[str] | None = None) -> None:
     f.add_argument("--curricula", default=str(ROOT / "data/curricula/mjc"))
     f.add_argument("--units", default=str(ROOT / "data/schools/mjc_units.json"))
     f.add_argument("--dict", default=str(ROOT / "data/dict"))
+    f.add_argument("--from-raw", action="store_true", help="저장된 원문 HTML로 재파싱(재수집 안 함)")
     q = sub.add_parser("qnet-list", help="Q-Net 국가자격 종목 목록 → data/dict/certifications_qnet.json")
     q.add_argument("--dict", default=str(ROOT / "data/dict"))
     i = sub.add_parser("qnet-info", help="Q-Net 종목별 자격정보 → data/exam/qnet_info.json + 옛 이름 별칭")
     i.add_argument("--dict", default=str(ROOT / "data/dict"))
     i.add_argument("--out", default=str(ROOT / "data/exam"))
+    i.add_argument("--use-cache", action="store_true", help="이전에 받은 정상 원문 재사용(한도 절약)")
     sc = sub.add_parser("qnet-schedule-certs", help="학과 안내 Q-Net 종목별 시험일정 → data/exam/qnet_schedule_{연도}_by_cert.json")
     sc.add_argument("--year", type=int, required=True)
     sc.add_argument("--dict", default=str(ROOT / "data/dict"))

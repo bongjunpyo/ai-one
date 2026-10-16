@@ -39,14 +39,48 @@ def _find(secs: dict[str, str], key: str) -> str | None:
 _LABEL = re.compile(r"(응시|취득)\s*가능\s*자격증\s*:?$")
 
 
-def _split_list(lines: list[str]) -> list[str]:
-    """줄·쉼표로 나뉜 목록 → 항목[]. `※`/`*` 주석 줄과 `응시가능 자격증` 같은 제목 줄은 버린다."""
+def _split_outside_parens(text: str) -> list[str]:
+    """쉼표로 나누되 괄호 안 쉼표(`조종자(1종, 2종)`)는 나누지 않는다."""
+    parts, depth, cur = [], 0, ""
+    for ch in text:
+        depth += {"(": 1, ")": -1}.get(ch, 0)
+        if ch in ",、" and depth <= 0:
+            parts.append(cur)
+            cur, depth = "", 0
+        else:
+            cur += ch
+    return parts + [cur]
+
+
+def _raw_items(lines: list[str]) -> list[str]:
     lines = [ln for ln in lines if not ln.startswith(("*", "※")) and not _LABEL.search(ln.lstrip("-• "))]
-    text = ", ".join(lines)
-    if (m := re.match(r"[^,:]{0,30}:\s*", text)):
-        text = text[m.end():]
-    items = [re.sub(r"\s+등(\s.*)?$", "", i.strip(" -•")) for i in re.split(r"[,、]", text)]
-    return [i for i in items if i]
+    # 줄마다: `(국가자격증)` 분류 꼬리표, `…자격증(교육과정 이수 시) :` 같은 머리말 제거 (괄호 안 콜론은 남김)
+    lines = [re.sub(r"^\((국가|민간|국가공인|공인)?\s*자격증?\)\s*", "", ln) for ln in lines]
+    lines = [re.sub(r"^[^,:()]{0,40}?자격증\s*\([^)]*\)\s*:\s*", "", ln) for ln in lines]
+    lines = [ln[m.end():] if (m := re.match(r"[^,:()]{0,30}:\s*", ln)) else ln for ln in lines]
+    # 줄 중간의 `※ 주석` 제거, `A. B` 마침표로 이은 항목 분리
+    lines = [re.sub(r"\s*※.*$", "", ln) for ln in lines]
+    text = re.sub(r"\.\s+(?=[가-힣])", ", ", ", ".join(lines))
+    items: list[str] = []
+    for i in _split_outside_parens(text):
+        i = re.sub(r"\s+등(\s.*)?$", "", i.strip(" -•"))
+        if items and re.fullmatch(r"[A-Z0-9]{1,2}", i):  # `Module A, B, C`의 조각
+            items[-1] += f", {i}"
+        elif i:
+            items.append(i)
+    return items
+
+
+def split_certificates(lines: list[str]) -> tuple[list[str], list[str]]:
+    """자격증 목록 → (항목[], 문장 메모[]). `…있습니다`처럼 문장으로 끝나는 것은 항목이 아니다."""
+    items, notes = [], []
+    for i in _raw_items(lines):
+        (notes if re.search(r"(다|다\.)$", i) else items).append(i.rstrip("."))
+    return items, notes
+
+
+def _split_list(lines: list[str]) -> list[str]:
+    return split_certificates(lines)[0]
 
 
 def _talent(fragment: str) -> list[dict]:
@@ -78,7 +112,8 @@ def parse_faculty(page: str) -> dict:
     talent = _talent(found["talent_types"] or "")
     return {
         "dept_name": " ".join(_text(h1.group(1))) if h1 else None,
-        "certificates": _split_list(_text(found["certificates"])) if found["certificates"] else [],
+        "certificates": split_certificates(_text(found["certificates"]))[0] if found["certificates"] else [],
+        "certificates_note": split_certificates(_text(found["certificates"]))[1] if found["certificates"] else [],
         "careers_text": " ".join(ln for ln in _text(found["careers"] or "") if not ln.startswith("※")) or None,
         "talent_types": talent,
         "talent_text": None if talent else (" ".join(_text(found["talent_types"] or "")) or None),
@@ -107,4 +142,17 @@ def crawl(prefixes: str = "ABCDEFG", numbers: range = range(1, 16)) -> list[dict
             info = parse_faculty(page)
             if info["dept_name"]:
                 out.append({"code": code, "url": req.full_url, "html": page, **info})
+    return out
+
+
+def load_raw(raw_dir) -> list[dict]:
+    """이전에 저장한 학과 페이지 원문으로 다시 파싱한다(재수집 없이 파서·사전만 바뀐 경우)."""
+    from pathlib import Path
+
+    out = []
+    for f in sorted(Path(raw_dir).glob("[A-Z][0-9][0-9].html")):
+        page = f.read_text(encoding="utf-8")
+        info = parse_faculty(page)
+        if info["dept_name"]:
+            out.append({"code": f.stem, "url": f"{BASE}?facultyType={f.stem}&facultyContent=01", "html": page, **info})
     return out

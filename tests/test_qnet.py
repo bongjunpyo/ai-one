@@ -77,3 +77,40 @@ def test_transient_error_code_is_retryable():
     with pytest.raises(QnetError) as e:
         parse_schedule('<response><header><resultCode>99</resultCode><resultMsg>x</resultMsg></header></response>')
     assert e.value.retryable
+
+
+def test_fetch_uses_cached_raw_without_network(tmp_path, monkeypatch):
+    from pipeline.sources import qnet
+    ok = (FIX / "qnet_trade_2290.xml").read_text(encoding="utf-8")
+    (tmp_path / "info_2290_20261015.xml").write_text(ok, encoding="utf-8")
+    monkeypatch.setattr(qnet.urllib.request, "urlopen", lambda *a, **k: (_ for _ in ()).throw(AssertionError("network")))
+    assert qnet.fetch(qnet.INFO_URL, {"jmCd": "2290"}, tmp_path, "info_2290", use_cache=True) == ok
+
+
+def test_cached_error_response_is_not_reused(tmp_path, monkeypatch):
+    import io
+    from pipeline.sources import qnet
+    (tmp_path / "info_2290_20261015.xml").write_text((FIX / "qnet_error.xml").read_text(), encoding="utf-8")
+    ok = (FIX / "qnet_trade_2290.xml").read_text(encoding="utf-8")
+    monkeypatch.setenv("DATA_GO_KR_KEY", "k")
+    monkeypatch.setattr(qnet.urllib.request, "urlopen", lambda *a, **k: io.BytesIO(ok.encode()))
+    assert qnet.fetch(qnet.INFO_URL, {"jmCd": "2290"}, tmp_path, "info_2290", use_cache=True) == ok
+
+
+def test_subjects_with_alternate_end_marker():
+    s = _trade("1050")["subjects"]
+    assert s["written"][:2] == ["일반기계공학", "유압기기 및 건설기계안전관리"] and len(s["written"]) == 5
+    assert s["practical"] == ["건설기계정비 작업"]
+
+
+def test_non_name_header_not_taken_as_old_name():
+    xml = ('<response><header><resultCode>00</resultCode></header><body><items><item>'
+           '<contents>- 출제경향 본문</contents><infogb>출제경향</infogb><jmfldnm>수산양식기능사</jmfldnm>'
+           '</item></items></body></response>')
+    assert parse_trade_info(xml)["old_names"] == []
+
+
+def test_empty_response_has_no_info():
+    xml = '<response><header><resultCode>00</resultCode></header><body><items/></body></response>'
+    t = parse_trade_info(xml)
+    assert (t["name"], t["infos"], t["subjects"]) == (None, {}, {"written": [], "practical": []})

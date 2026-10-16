@@ -18,32 +18,12 @@
     "mjc-free-biz"
   ],
   "certificates": {
-    "unique_strings": 310,
-    "resolved": 10,
-    "unresolved": 300,
+    "unique_strings": 301,
+    "resolved": 97,
+    "unresolved": 204,
     "unresolved_top": [
       {
-        "raw": "정보처리산업기사",
-        "pages": 6
-      },
-      {
-        "raw": "컴퓨터그래픽스운용기능사",
-        "pages": 4
-      },
-      {
-        "raw": "건설안전산업기사",
-        "pages": 3
-      },
-      {
         "raw": "네트워크관리사",
-        "pages": 3
-      },
-      {
-        "raw": "멀티미디어콘텐츠제작전문가",
-        "pages": 3
-      },
-      {
-        "raw": "산업안전산업기사",
         "pages": 3
       },
       {
@@ -75,18 +55,6 @@
         "pages": 2
       },
       {
-        "raw": "감정평가사",
-        "pages": 2
-      },
-      {
-        "raw": "공인중개사",
-        "pages": 2
-      },
-      {
-        "raw": "대기환경산업기사",
-        "pages": 2
-      },
-      {
         "raw": "미용사 면허증 발급",
         "pages": 2
       },
@@ -96,18 +64,6 @@
       },
       {
         "raw": "병원코디네이터",
-        "pages": 2
-      },
-      {
-        "raw": "사무자동화산업기사",
-        "pages": 2
-      },
-      {
-        "raw": "산업위생관리산업기사",
-        "pages": 2
-      },
-      {
-        "raw": "웹디자인기능사",
         "pages": 2
       },
       {
@@ -127,27 +83,7 @@
         "pages": 2
       },
       {
-        "raw": "컬러리스트산업기사",
-        "pages": 2
-      },
-      {
-        "raw": "토목산업기사",
-        "pages": 2
-      },
-      {
-        "raw": "(민간자격증) 드론교육지도자. 드론항공촬영 전문가. 드론코딩전문가",
-        "pages": 1
-      },
-      {
         "raw": "1인 미디어크리에이터",
-        "pages": 1
-      },
-      {
-        "raw": "1종",
-        "pages": 1
-      },
-      {
-        "raw": "2027년 이후 청소년지도사 2급 취득)",
         "pages": 1
       },
       {
@@ -160,26 +96,6 @@
       },
       {
         "raw": "2급 전문스포츠지도사",
-        "pages": 1
-      },
-      {
-        "raw": "2종",
-        "pages": 1
-      },
-      {
-        "raw": "3D 프린터개발산업기사",
-        "pages": 1
-      },
-      {
-        "raw": "3D 프린터운용기능사",
-        "pages": 1
-      },
-      {
-        "raw": "3종",
-        "pages": 1
-      },
-      {
-        "raw": "4종) 조종자",
         "pages": 1
       },
       {
@@ -203,23 +119,107 @@
         "pages": 1
       },
       {
-        "raw": "B",
-        "pages": 1
-      },
-      {
-        "raw": "BCT",
-        "pages": 1
-      },
-      {
-        "raw": "C",
-        "pages": 1
-      },
-      {
         "raw": "CPIM",
         "pages": 1
       },
       {
-        "raw": "CPT",
+        "raw": "CRS",
+        "pages": 1
+      },
+      {
+        "raw": "CS리더스 관리사 자격증",
+        "pages": 1
+      },
+      {
+        "raw": "Cisco CCNA",
+        "pages": 1
+      },
+      {
+        "raw": "DCS",
+        "pages": 1
+      },
+      {
+        "raw": "ERP 정보관리사 회계",
+        "pages": 1
+      },
+      {
+        "raw": "ESDP",
+        "pages": 1
+      },
+      {
+        "raw": "ESDP(Embesses S/W Developer Professional)",
+        "pages": 1
+      },
+      {
+        "raw": "FAT",
+        "pages": 1
+      },
+      {
+        "raw": "GAIQ (Google Analytics Individual Qualification)",
+        "pages": 1
+      },
+      {
+        "raw": "GTQ-AI (그래픽기술자격-AI)",
+        "pages": 1
+      },
+      {
+        "raw": "Google UX Design Certificate (Coursera)",
+        "pages": 1
+      },
+      {
+        "raw": "ISO 9000/14000 품질경영진단사/심사원",
+        "pages": 1
+      },
+      {
+        "raw": "ITQ",
+        "pages": 1
+      },
+      {
+        "raw": "ITQ마스터",
+        "pages": 1
+      },
+      {
+        "raw": "JPT 공인외국어 자격증",
+        "pages": 1
+      },
+      {
+        "raw": "MCSE",
+        "pages": 1
+      },
+      {
+        "raw": "MCSE(Microsoft Certified Systems Engineer)",
+        "pages": 1
+      },
+      {
+        "raw": "MOS",
+        "pages": 1
+      },
+      {
+        "raw": "MOS(Microsoft Office Specialist)",
+        "pages": 1
+      },
+      {
+        "raw": "OCP(Oracle Certified Professional)",
+        "pages": 1
+      },
+      {
+        "raw": "OJCP",
+        "pages": 1
+      },
+      {
+        "raw": "PC 정비사",
+        "pages": 1
+      },
+      {
+        "raw": "PC정비사",
+        "pages": 1
+      },
+      {
+        "raw": "PC활용능력시험",
+        "pages": 1
+      },
+      {
+        "raw": "SMAT",
         "pages": 1
       }
     ]

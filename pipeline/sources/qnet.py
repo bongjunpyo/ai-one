@@ -121,12 +121,13 @@ def parse_trade_info(xml_text: str) -> dict:
     infos = {it["infogb"]: _clean(it["contents"]) for it in items}
     old = []
     for text in infos.values():
-        m = re.match(r"(\S+)\s+(출제경향|출제기준|취득방법)", text)
+        # 옛 이름은 한글 종목명이어야 한다(`- 출제경향`처럼 기호로 시작하는 본문은 제외)
+        m = re.match(r"([가-힣A-Za-z0-9()]*[가-힣][가-힣A-Za-z0-9()]*)\s+(출제경향|출제기준|취득방법)", text)
         if m and m.group(1) != name and m.group(1) not in old:
             old.append(m.group(1))
     how = infos.get("취득방법", "")
     rel = re.search(r"관련학과\s*:\s*(.*?)\s*시험과목", how)
-    subj = re.search(r"시험과목\s*(.*?)\s*검정방법", how)
+    subj = re.search(r"시험과목\s*(.*?)\s*(?:검정방법|검정기준|합격기준|$)", how)
     subjects = {"written": [], "practical": []}
     if subj:
         w = re.search(r"필기\s*:?\s*(.*?)\s*(?:-\s*실기|$)", subj.group(1))
@@ -137,8 +138,16 @@ def parse_trade_info(xml_text: str) -> dict:
             "subjects": subjects, "old_names": old}
 
 
-def fetch(url: str, params: dict, raw_dir: Path, tag: str) -> str:
-    """API를 1회 호출하고 원문을 저장한다. 키는 환경변수 DATA_GO_KR_KEY (공공데이터포털 발급)."""
+def fetch(url: str, params: dict, raw_dir: Path, tag: str, use_cache: bool = False) -> str:
+    """API를 1회 호출하고 원문을 저장한다. 키는 환경변수 DATA_GO_KR_KEY (공공데이터포털 발급).
+
+    use_cache: 이전에 저장한 정상 응답(resultCode 00)이 있으면 호출하지 않는다 — 일일 한도 절약.
+    """
+    if use_cache:
+        for f in sorted(raw_dir.glob(f"{tag}_[0-9]*.xml"), reverse=True):
+            text = f.read_text(encoding="utf-8")
+            if "<resultCode>00</resultCode>" in text:
+                return text
     key = os.environ.get("DATA_GO_KR_KEY")
     if not key:
         raise QnetError("DATA_GO_KR_KEY 환경변수가 없습니다 (공공데이터포털 인증키)")

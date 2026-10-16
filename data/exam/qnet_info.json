@@ -1,0 +1,7391 @@
+{
+  "qnet-0752": {
+    "name": "가스기술사",
+    "related_depts": "대학 및 전문대학의 기계공학, 화학공학 가스냉동학, 가스산업학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0080": {
+    "name": "건설기계기술사",
+    "related_depts": "대학의 산업기계공학, 기계설계공학, 기관공학 외 기계분야 학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0740": {
+    "name": "건설안전기술사",
+    "related_depts": "대학과 전문대학의 산업안전공학 및 건설안전공학, 건축공학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0490": {
+    "name": "건축구조기술사",
+    "related_depts": "대학 및 전문대학의 건축공학, 건축설계학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0501": {
+    "name": "건축기계설비기술사",
+    "related_depts": "대학 및 전문대학의 건축공학, 건축설비공학, 전기공학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0510": {
+    "name": "건축시공기술사",
+    "related_depts": "대학 및 전문대학의 건축공학, 전기공학, 건축시공학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0502": {
+    "name": "건축전기설비기술사",
+    "related_depts": "대학의 전기공학, 전기시스템공학, 전기제어공학, 전기전자공학 등 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0511": {
+    "name": "건축품질시험기술사",
+    "related_depts": "대학 및 전문대학의 건축공학, 전기공학, 건축재료공학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0760": {
+    "name": "공장관리기술사",
+    "related_depts": "대학의 산업공학, 산업경영공학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0071": {
+    "name": "공조냉동기계기술사",
+    "related_depts": "대학의 냉동공조공학, 기계공학 등 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0951": {
+    "name": "교통기술사",
+    "related_depts": "대학의 교통공학, 도시공학, 도시계획공학 관련학과 ③",
+    "subjects": {
+      "written": [
+        "교통계획",
+        "교통경제",
+        "교통류이론",
+        "교통조사",
+        "교통운영 및 설계",
+        "교통안전 및 공해",
+        "토지 이용계획 기타 교통공학에 관한 사항. ④"
+      ],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0130": {
+    "name": "금속가공기술사",
+    "related_depts": "대학의 금속공학, 금속재료공학, 재료공학, 재료금속공학, 금형과, 금형설계과, 금속과, 표면처리과 등 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0110": {
+    "name": "금속재료기술사",
+    "related_depts": "대학의 금속공학, 금속재료공학, 재료공학, 재료금속공학 등 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0094": {
+    "name": "금속제련기술사",
+    "related_depts": "대학의 금속공학, 금속재료공학, 재료공학, 재료금속공학 등 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0012": {
+    "name": "금형기술사",
+    "related_depts": "대학의 금속공학, 금속재료공학 등 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0872": {
+    "name": "기계기술사",
+    "related_depts": "대학 및 전문대학의 기계공학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0710": {
+    "name": "기계안전기술사",
+    "related_depts": "대학 및 전문대학의 안전공학, 산업안전공학, 보건안전학 관력학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0891": {
+    "name": "기상예보기술사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "및 면접 : 실황예보",
+        "단기예보",
+        "중?장기예보",
+        "산업기상예보 및 그 응용에 관한 사항 응시자격 - 기사취득후 실무경력 4년",
+        "대학졸업후 실무경력 6년",
+        "관련분야 실무경력 9년 등"
+      ],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0470": {
+    "name": "농어업토목기술사",
+    "related_depts": "대학 및 전문대학에 개설되어 있는 토목공학, 농업토목 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0950": {
+    "name": "농화학기술사",
+    "related_depts": "대학 및 전문대학의 농학관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0920": {
+    "name": "대기관리기술사",
+    "related_depts": "전문대학이나 4년제대학의 대기과학, 대기환경공학 관련학과. ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0420": {
+    "name": "도로및공항기술사",
+    "related_depts": "대학 및 전문대학에 개설되어 있는 토목공학, 건축공학, 교통학, 항공교통학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0650": {
+    "name": "도시계획기술사",
+    "related_depts": "대학 및 전문대학의 도시계획학, 도시 및 지역계획학, 환경공학, 토목공학, 건축공학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0230": {
+    "name": "발송배전기술사",
+    "related_depts": "대학의 전기공학, 전기제어공학 등 전기관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0802": {
+    "name": "비파괴검사기술사",
+    "related_depts": "대학의 금속공학, 금속재료공학, 재료공학, 재료금속공학 등 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0801": {
+    "name": "산림기술사",
+    "related_depts": "대학의 임업관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0270": {
+    "name": "산업계측제어기술사",
+    "related_depts": "대학의 제어계측공학, 전기제어공학, 전자공학 등 관련학과 ③",
+    "subjects": {
+      "written": [
+        "자동제어",
+        "전자기기",
+        "공업계획",
+        "전자측정 및 계장",
+        "기타 계측기기 및 제어기기의 설계",
+        "제조와 관리의 기술에 관한 사항 ④"
+      ],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0060": {
+    "name": "산업기계설비기술사",
+    "related_depts": "대학의 산업기계공학, 기계공학, 기계설계공학 등 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0751": {
+    "name": "산업위생관리기술사",
+    "related_depts": "대학 및 전문대학의 보건관리학, 보건위생학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0460": {
+    "name": "상하수도기술사",
+    "related_depts": "대학 및 전문대학에 개설되어 있는 토목공학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0551": {
+    "name": "섬유기술사",
+    "related_depts": "대학의 섬유, 염색가공 등 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0790": {
+    "name": "세라믹기술사",
+    "related_depts": "대학의 요업공학, 재료공학, 화학공학, 고분자공학, 공업화학, 무기재료공학 등 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0750": {
+    "name": "소방기술사",
+    "related_depts": "대학 및 전문대학의 소방학, 소방안전관리학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0940": {
+    "name": "소음진동기술사",
+    "related_depts": "대학이나 전문대학의 환경공학, 환경시스템공학, 대기소음진동학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0701": {
+    "name": "수산양식기술사",
+    "related_depts": "대학 또는 전문대학의 해양 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0810": {
+    "name": "수산제조기술사",
+    "related_depts": "대학 또는 전문대학의 해양 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0451": {
+    "name": "수자원개발기술사",
+    "related_depts": "대학 및 전문대학에 개설되어 있는 토목공학, 에너지자원공학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0930": {
+    "name": "수질관리기술사",
+    "related_depts": "대학이나 전문대학의 환경공학, 수질폐기물, 환경시스템공학, 환경공업 화학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0841": {
+    "name": "시설원예기술사",
+    "related_depts": "대학의 원예학과, 관상원예학과, 환경원예학과, 원예과학과 등 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0800": {
+    "name": "식품기술사",
+    "related_depts": "대학의 식품공학, 식품가공학 관련학과 ③",
+    "subjects": {
+      "written": [
+        "식품의 생산가공",
+        "식품산업의 계획",
+        "식품의 보존",
+        "저장",
+        "평가 및 검사 등에 관한 사항 ④"
+      ],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0702": {
+    "name": "어업기술사",
+    "related_depts": "대학 또는 전문대학의 해양 관련학과. ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0011": {
+    "name": "용접기술사",
+    "related_depts": "대학의 기계공학, 금속공학 등 관련학과 ③",
+    "subjects": {
+      "written": [
+        "용접법",
+        "용접야금",
+        "용접재료",
+        "용접구조설계",
+        "용접시공관리",
+        "용접관련장치",
+        "안전위생",
+        "용접부검사",
+        "용접에 관한 법규 및 규격",
+        "기계공작법 및 생산관리 에 관한 사항 ④"
+      ],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0561": {
+    "name": "의류기술사",
+    "related_depts": "전문대학 또는 대학의 의류학, 의류직물학 관련학과",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0875": {
+    "name": "인간공학기술사",
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0938": {
+    "name": "자연환경관리기술사",
+    "related_depts": "대학 및 전문대학에 개설되어 있는 환경 관련 학과 등 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0730": {
+    "name": "전기안전기술사",
+    "related_depts": "대학과 전문대학의 산업안전공학및 전기공학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0250": {
+    "name": "전기응용기술사",
+    "related_depts": "대학의 전기공학, 전기제어공학 등 전기관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0432": {
+    "name": "전기철도기술사",
+    "related_depts": "대학 및 전문대학의 전기제어공학, 전기전자공학, 전자공학, 철도전기제어과 등 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0301": {
+    "name": "전자응용기술사",
+    "related_depts": "대학의 전기전자공학, 전자공학, 제어계측공학 등 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0601": {
+    "name": "정보관리기술사",
+    "related_depts": "모든 학과 응시가능",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0960": {
+    "name": "제품디자인기술사",
+    "related_depts": "디자인, 산업디자인, 공업디자인 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0670": {
+    "name": "조경기술사",
+    "related_depts": "대학 및 전문대학의 조경학, 원예조경학, 환경조경학, 녹지조경학 관련 학과 등 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0320": {
+    "name": "조선기술사",
+    "related_depts": "대학의 선박해양공학, 조선해양공학과 등 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0840": {
+    "name": "종자기술사",
+    "related_depts": "대학의 농학관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0690": {
+    "name": "지적기술사",
+    "related_depts": "대학 및 전문대학의 지적학, 지적정보학, 도시계획학, 건축공학 관련학과. ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0825": {
+    "name": "지질및지반기술사",
+    "related_depts": "대학의 지질공학, 응용지질, 지구물리, 지구과학 등 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0050": {
+    "name": "차량기술사",
+    "related_depts": "대학의 기계공학, 자동차공학, 자동차기계공학, 기관공학 등 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0430": {
+    "name": "철도기술사",
+    "related_depts": "대학 및 전문대학에 개설되어 있는 토목공학, 철도시설토목학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0261": {
+    "name": "철도신호기술사",
+    "related_depts": "대학 및 전문대학의 전기제어공학, 전기전자공학, 전자공학, 철도전기제어과 등 관련학과 ③",
+    "subjects": {
+      "written": [
+        "철도신호 전기설비의 계획과 설계",
+        "시공",
+        "감리 및 기타 철도신호보안 전기 설비에 관한 사항 ④"
+      ],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0431": {
+    "name": "철도차량기술사",
+    "related_depts": "대학의 기계공학, 기계설계공학, 동력기계공학 등 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0851": {
+    "name": "축산기술사",
+    "related_depts": "대학 및 전문대학의 농학관련학과. ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0680": {
+    "name": "측량및지형공간정보기술사",
+    "related_depts": "대학 및 전문대학의 도시계획학, 지역개발학, 환경공학, 토목 및 건축공학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0622": {
+    "name": "컴퓨터시스템응용기술사",
+    "related_depts": "모든 학과 응시가능",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0400": {
+    "name": "토목구조기술사",
+    "related_depts": "대학 및 전문대학에 개설되어 있는 토목공학, 건축공학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0480": {
+    "name": "토목시공기술사",
+    "related_depts": "대학 및 전문대학에 개설되어 있는 토목공학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0481": {
+    "name": "토목품질시험기술사",
+    "related_depts": "대학 및 전문대학에 개설되어 있는 토목공학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0948": {
+    "name": "토양환경기술사",
+    "related_depts": "대학 및 전문대학에 개설되어 있는 환경 관련 학과 등 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0390": {
+    "name": "토질및기초기술사",
+    "related_depts": "대학 및 전문대학의 토목공학, 지질공학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0970": {
+    "name": "폐기물처리기술사",
+    "related_depts": "대학이나 전문대학의 환경공학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0780": {
+    "name": "포장기술사",
+    "related_depts": "생산관리와 관련학된 학과 ③",
+    "subjects": {
+      "written": [
+        "포장의 계획 및 설계",
+        "포장방법",
+        "포장재료 및 포장설비 기타 포장에 관한 사항 ④"
+      ],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0120": {
+    "name": "표면처리기술사",
+    "related_depts": "대학의 금속공학, 금속재료공학, 재료공학, 재료금속공학 등 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0770": {
+    "name": "품질관리기술사",
+    "related_depts": "대학의 공학계열 학과 ③",
+    "subjects": {
+      "written": [
+        "품질계획 및 설계",
+        "품질관리조작",
+        "통계적 품질관리",
+        "품질원가 관리 및 산업 표준화",
+        "기타 품질관리에 관한 사항. ④"
+      ],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0370": {
+    "name": "항공기관기술사",
+    "related_depts": "한국항공대학이나 4년제 대학의 항공기계공학 관련학과] ③",
+    "subjects": {
+      "written": [
+        "왕복기관",
+        "터어보프롬푸기관",
+        "터어보제트기관",
+        "로케트기관",
+        "기타 동력장치 및 기계장치에 관한 사항 ④"
+      ],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0360": {
+    "name": "항공기체기술사",
+    "related_depts": "한국항공대학이나 대학의 항공기계 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0410": {
+    "name": "항만및해안기술사",
+    "related_depts": "대학 및 전문대학에 개설되어 있는 토목공학, 건축공학, 해양토목 및 항만공학 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0700": {
+    "name": "해양기술사",
+    "related_depts": "대학 또는 전문대학의 해양 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0210": {
+    "name": "화공기술사",
+    "related_depts": "대학의 화학공학, 화학공정 등 관련학과 ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0720": {
+    "name": "화공안전기술사",
+    "related_depts": "대학과 전문대학의 산업안전공학과 및 화학공학 관련학과. ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-0591": {
+    "name": "화약류관리기술사",
+    "related_depts": "대학의 자원공학, 토목공학, 화학공학 등 관련학과. ③",
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-3375": {
+    "name": "가스기능장",
+    "related_depts": "실업계 고등학교 및 전문대학의 기계공학 또는 화학공학 관련학과 ③",
+    "subjects": {
+      "written": [
+        "가스이론",
+        "가스의 제조 및 설비",
+        "가스안전관리 및 공업경영에 관한 사항"
+      ],
+      "practical": [
+        "가스 실무 ④"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3120": {
+    "name": "건설기계정비기능장",
+    "related_depts": "대학 및 전문대학의 자동차정비,기계설계공학 관련학과",
+    "subjects": {
+      "written": [
+        "건설기계정비",
+        "안전관리",
+        "공업경영에 관한 사항"
+      ],
+      "practical": [
+        "건설기계정비 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3611": {
+    "name": "건축목재시공기능장",
+    "related_depts": "공업계 고등학교의 건축 관련학과",
+    "subjects": {
+      "written": [
+        "목공작업 및 재료",
+        "건축시공 등에 관한 사항"
+      ],
+      "practical": [
+        "목재가공 및 시공 관련작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3621": {
+    "name": "건축일반시공기능장",
+    "related_depts": "전문계 고등학교의 건축과",
+    "subjects": {
+      "written": [
+        "조적",
+        "미장",
+        "타일의 시공",
+        "재료",
+        "적산 및 안전관리에 관한 사항 실기 : 조적",
+        "미장",
+        "타일 작업"
+      ],
+      "practical": [
+        "조적",
+        "미장",
+        "타일 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3770": {
+    "name": "귀금속가공기능장",
+    "related_depts": "대학, 전문대학, 특성화고등학교의 금속공예과, 귀금속공예과, 금은세공과 등 관련학과",
+    "subjects": {
+      "written": [
+        "금속공예사",
+        "공예디자인",
+        "색채",
+        "귀금속감정",
+        "귀금속재료",
+        "귀금속가공법",
+        "작업안전 및 보석일반에 관한 사항"
+      ],
+      "practical": [
+        "귀금속가공 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3221": {
+    "name": "금속재료기능장",
+    "related_depts": "교육 및 훈련기관의 금속과, 재료과, 금속재료과, 열처리과, 재료정보과, 재료응용과, 신소재과 등 관련학과 ③ 훈련기관 : 기능대학의 기능장 과정 ④",
+    "subjects": {
+      "written": [
+        "금속열처리",
+        "금속재료시험",
+        "비파괴시험",
+        "금속재료 및 안전관리",
+        "자동생산시스템",
+        "공업경영에 관한 사항"
+      ],
+      "practical": [
+        "금속재료 실무 ⑤"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3061": {
+    "name": "금형기능장",
+    "related_depts": "대학 및 전문대학의 금형 관련학과 훈련기관 : 한국산업인력공단 산하 직업훈련원의 사출금형 및 프레스금형 과정, 공공직업훈련원, 인정직업훈련원의 프레스금형 직업훈련과정, 생산기술 연구원 부설 기술교육센터의 금형과, 정밀측정과 과정",
+    "subjects": {
+      "written": [
+        "금형제작법",
+        "금형설계",
+        "기계재료 및 열처리",
+        "CAD/CAM",
+        "공유압",
+        "치공구",
+        "측정",
+        "공업경영"
+      ],
+      "practical": [
+        "금형제작 실무(작업형)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3021": {
+    "name": "기계가공기능장",
+    "related_depts": "실업계 고등학교의 기계 관련학과",
+    "subjects": {
+      "written": [
+        "절삭기계가공법",
+        "공유압",
+        "치공구",
+        "CAD/CAM",
+        "절삭재료",
+        "자동화 생산시스템",
+        "측정",
+        "공업경영"
+      ],
+      "practical": [
+        "기계가공 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3924": {
+    "name": "미용장",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "미용개론",
+        "공중보건 및 소독",
+        "공중위생법규 등에 관한 사항"
+      ],
+      "practical": [
+        "미용응용실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3081": {
+    "name": "배관기능장",
+    "related_depts": "실업계 고등학교의 배관, 기계 건축 등 관련과 기능대학 산업설비과 (배관전공)",
+    "subjects": {
+      "written": [
+        "배관공작,",
+        "배관재료,",
+        "배관설비제도,",
+        "용접,",
+        "배관시공,",
+        "안전관리 및 배관작업,",
+        "설비자동화시스템,",
+        "CAD,",
+        "공업경영에 관한 사항"
+      ],
+      "practical": [
+        "배관 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-9773": {
+    "name": "산림기능장",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "산림조성",
+        "목재수확",
+        "산지복구",
+        "산림보호",
+        "안전관리"
+      ],
+      "practical": [
+        "산림작업 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3270": {
+    "name": "압연기능장",
+    "related_depts": "교육 및 훈련기관의 금속과, 금속재료과, 재료응용과, 재료정보과, 열처리과, 신소재과 등 ③ 훈련기관 : 기능대학의 기능장 과정 ④",
+    "subjects": {
+      "written": [
+        "압연이론",
+        "압연조업",
+        "금속재료 및 안전관리",
+        "자동생산시스템",
+        "공업경영에 관한 사항"
+      ],
+      "practical": [
+        "압연 실무 ⑤"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3170": {
+    "name": "에너지관리기능장",
+    "related_depts": "공공직업전문학교 및 기능대학의 산업설비과 등",
+    "subjects": {
+      "written": [
+        "보일러구조학",
+        "보일러시공",
+        "보일러취급 및 안전관리",
+        "유체역학 및 열역학",
+        "배관공학",
+        "보일러재료",
+        "에너지이용합리화 관계법규",
+        "공업경영에 관한 사항"
+      ],
+      "practical": [
+        "보일러시공 취급 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3100": {
+    "name": "용접기능장",
+    "related_depts": "실업계고등학교, (전문)대학산업설비(용접), 금속 등 관련학과",
+    "subjects": {
+      "written": [
+        "용접공학",
+        "용접설계시공",
+        "용접재료",
+        "용접자동화",
+        "용접 검사",
+        "공업경영에 관한 사항"
+      ],
+      "practical": [
+        "용접 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3360": {
+    "name": "위험물기능장",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "화재이론",
+        "위험물의 제조소 등의 위험물안전관리 및 공업경영에 관한 사항"
+      ],
+      "practical": [
+        "위험물취급 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3925": {
+    "name": "이용장",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "이용개론",
+        "공중보건학",
+        "소독학",
+        "공중위생법규 등에 관한 사항."
+      ],
+      "practical": [
+        "이용응용실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3110": {
+    "name": "자동차정비기능장",
+    "related_depts": "대학 및 전문대학의 자동차정비, 자동차공학, 자동차시스템 관련학과",
+    "subjects": {
+      "written": [
+        "자동차공학",
+        "자동차전기전자정비",
+        "자동차섀시정비",
+        "자동차엔진정비",
+        "자동차차체정비",
+        "공업경영에 관한 사항"
+      ],
+      "practical": [
+        "자동차정비 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3911": {
+    "name": "잠수기능장",
+    "related_depts": "한국폴리텍대학 강릉캠퍼스 산업잠수과 등 잠수관련학과 훈련기관: 협회((사)한국산업잠수기술인협회) 및 사설 학원",
+    "subjects": {
+      "written": [
+        "해양학 및 물리학",
+        "잠수 생리 및 의학",
+        "잠수장비",
+        "잠수작업",
+        "산업안전에 관한 사항"
+      ],
+      "practical": [
+        "잠수현장관리 감독 및 잠수작업 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3380": {
+    "name": "전기기능장",
+    "related_depts": "전문계 고등학교, 전문대학 이상의 전기과, 전기제어과, 전기설비과 등 관련학과",
+    "subjects": {
+      "written": [
+        "전기이론",
+        "전기기기",
+        "전력전자",
+        "전기설비설계 및 시공",
+        "송ㆍ배전",
+        "디지털 공학",
+        "공업경영에 관한 사항"
+      ],
+      "practical": [
+        "전기에 관한 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3410": {
+    "name": "전자기능장",
+    "related_depts": "실업계 고등학교의 전자과, 전자제어과, 전자기계과, 전자응용과, 제어계측과 등 관련학과",
+    "subjects": {
+      "written": [
+        "전자기기",
+        "전자응용",
+        "제어시스템",
+        "전자공학",
+        "마이크로프로세서응용",
+        "공업경영"
+      ],
+      "practical": [
+        "전자기기 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3240": {
+    "name": "제강기능장",
+    "related_depts": "교육 및 훈련기관의 금속과, 재료과, 금속재료과, 재료정보과, 재료응용과, 신소재과 등",
+    "subjects": {
+      "written": [
+        "제강이론,",
+        "제강조업,",
+        "금속재료 및 안전관리,",
+        "자동생산시스템,",
+        "공업경영"
+      ],
+      "practical": [
+        "제강 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3923": {
+    "name": "제과기능장",
+    "related_depts": "산업수요맞춤형고등학교, 특성화고등학교 등 제과제빵 관련 학과 대학 및 전문대학 관련학과(제과제빵과, 조리학과 등)",
+    "subjects": {
+      "written": [
+        "제과제빵이론",
+        "재료과학",
+        "식품위생학",
+        "영양학 및 기타 제과 제빵에 관한 사항"
+      ],
+      "practical": [
+        "복합형(필답형 20점",
+        "작업형 80점)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3230": {
+    "name": "제선기능장",
+    "related_depts": "교육 및 훈련기관의 금속과, 재료과, 금속재료과, 재료정보과, 재료응용과, 신소재과 등",
+    "subjects": {
+      "written": [
+        "제선이론,",
+        "제선조업,",
+        "금속재료 및 안전관리,",
+        "자동생산시스템,",
+        "공업경영"
+      ],
+      "practical": [
+        "제선 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3922": {
+    "name": "조리기능장",
+    "related_depts": "대학 및 전문대학의 (외식/호텔/관광)조리학과, 식품영양학과, 가정학과, 고등학교 조리과 등 3.",
+    "subjects": {
+      "written": [
+        "공중보건,",
+        "식품위생 및 관련법규",
+        "식품학,",
+        "조리이론 및 급식관리"
+      ],
+      "practical": [
+        "조리작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3200": {
+    "name": "주조기능장",
+    "related_depts": "교육 및 훈련기관의 금속과, 재료과, 금속재료과, 재료정보과, 재료응용과, 신소재과 등 ③ 훈련기관 : 기능대학의 기능장 과정 ④",
+    "subjects": {
+      "written": [
+        "주조",
+        "금속재료 및 안전관리",
+        "자동생산시스템",
+        "공업경영에 관한 사항"
+      ],
+      "practical": [
+        "주조 실무 ⑤"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3150": {
+    "name": "철도차량정비기능장",
+    "related_depts": "대학 및 전문대학의 철도, 철도시스템, 철도차량, 철도공학관련학과",
+    "subjects": {
+      "written": [
+        "철도차량공학",
+        "동력차기관정비",
+        "동력차전기전자정비",
+        "객화차정비",
+        "공업경영에 관한 사항"
+      ],
+      "practical": [
+        "철도차량 정비 및 검사 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3095": {
+    "name": "판금제관기능장",
+    "related_depts": "실업계고등학교, (전문)대학 기계, 금형 등 관련학과",
+    "subjects": {
+      "written": [
+        "판금제관공작법",
+        "판금제관제도",
+        "판금제관재료",
+        "철골구조, 공업경영에 관한 사항"
+      ],
+      "practical": [
+        "판금제관 실무(8시간 정도",
+        "100점)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3210": {
+    "name": "표면처리기능장",
+    "related_depts": "교육 및 훈련기관의 금속과, 재료과, 금속재료과, 재료정보과, 재료응용과, 신소재과 등",
+    "subjects": {
+      "written": [
+        "전기화학,",
+        "표면처리,",
+        "금속재료 및 안전관리,",
+        "자동생산시스템, 공업경영"
+      ],
+      "practical": [
+        "표면처리 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-3643": {
+    "name": "한복기능장",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "시험 : 한복 디자인 기획 및 제작",
+        "생산품질관리"
+      ],
+      "practical": [
+        "시험 : 한복 디자인 기획 및 제작 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2177": {
+    "name": "3D프린터개발산업기사",
+    "related_depts": "전문대학 및 대학의 3D프린터 관련학과",
+    "subjects": {
+      "written": [
+        "3D프린터 회로 및 기구",
+        "3D프린터 장치",
+        "3D프린터 프로그램",
+        "3D프린터 품질보증 및 안전관리"
+      ],
+      "practical": [
+        "3D프린터 개발실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2142": {
+    "name": "가구제작산업기사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "가구기획설계",
+        "가구재료",
+        "가구제작 실기 : 가구제작실무"
+      ],
+      "practical": [
+        "가구제작실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1471": {
+    "name": "가스기사",
+    "related_depts": "대학과 전문대학의 화학공학, 가스냉동학, 가스산업학 관련학과",
+    "subjects": {
+      "written": [
+        "가스유체역학",
+        "연소공학",
+        "가스설비",
+        "가스안전관리",
+        "가스계측"
+      ],
+      "practical": [
+        "가스 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2471": {
+    "name": "가스산업기사",
+    "related_depts": "대학과 전문대학의 화학공학, 가스냉동학, 가스산업학 관련학과",
+    "subjects": {
+      "written": [
+        "연소공학",
+        "가스설비",
+        "가스안전관리",
+        "가스계측"
+      ],
+      "practical": [
+        "가스실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2044": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-1040": {
+    "name": "건설기계설비기사",
+    "related_depts": "대학의 산업기계공학, 기계설계공학, 기관공학 외 기계분야 학과",
+    "subjects": {
+      "written": [
+        "재료역학",
+        "기계열역학",
+        "기계유체역학",
+        "유체기계 및 유압기기",
+        "건설기계일반 및플랜트배관"
+      ],
+      "practical": [
+        "건설기계설계 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2040": {
+    "name": "건설기계설비산업기사",
+    "related_depts": "전문대학 및 대학의 산업기계공학, 기계설계공학, 기관공학, 기계 관련학과",
+    "subjects": {
+      "written": [
+        "기계제작법",
+        "재료역학",
+        "기계설계 및 기계재료",
+        "유압기기 및 건설기계일반"
+      ],
+      "practical": [
+        "건설기계설계 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1050": {
+    "name": "건설기계정비기사",
+    "related_depts": "대학의 산업기계공학, 기계설계공학, 기관공학 외 기계분야 학과",
+    "subjects": {
+      "written": [
+        "일반기계공학",
+        "유압기기 및 건설기계안전관리",
+        "내연기관",
+        "건설기계정비",
+        "기계열역학"
+      ],
+      "practical": [
+        "건설기계정비 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2050": {
+    "name": "건설기계정비산업기사",
+    "related_depts": "전문대학 및 대학의 산업기계공학, 기관공학 및 관련학과",
+    "subjects": {
+      "written": [
+        "건설기계정비",
+        "내연기관",
+        "유압기기 및 건설기계안전관리",
+        "일반기계공학"
+      ],
+      "practical": [
+        "건설기계정비 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1440": {
+    "name": "건설안전기사",
+    "related_depts": "대학과 전문대학의 산업안전공학, 건설안전공학, 토목공학 건축공학 관련학과",
+    "subjects": {
+      "written": [
+        "산업재해 예방 및 안전보건교육",
+        "인간공학 및위험성 평가·관리",
+        "건설재료",
+        "건설시공",
+        "건설공사 안전관리"
+      ],
+      "practical": [
+        "건설안전실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2390": {
+    "name": "건설안전산업기사",
+    "related_depts": "대학과 전문대학의 산업안전공학, 건설안전공학, 토목공학 건축공학 관련학과",
+    "subjects": {
+      "written": [
+        "산업재해 예방 및 안전보건교육",
+        "인간공학 및위험성 평가·관리",
+        "건설재료 및 시공",
+        "건설공사 안전관리"
+      ],
+      "practical": [
+        "건설안전실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1750": {
+    "name": "건설재료시험기사",
+    "related_depts": "대학 및 전문대학에 개설되어 있는 토목공학, 건축공학 관련학과",
+    "subjects": {
+      "written": [
+        "콘크리트공학",
+        "건설시공 및 관리",
+        "건설재료 및 시험",
+        "토질 및 기초"
+      ],
+      "practical": [
+        "토질 및 건설재료 시험"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2600": {
+    "name": "건설재료시험산업기사",
+    "related_depts": "대학 및 전문대학에 개설되어 있는 토목공학, 건축공학 관련학과",
+    "subjects": {
+      "written": [
+        "콘크리트공학",
+        "건설재료 및 시험",
+        "건설시공학",
+        "토질 및 기초"
+      ],
+      "practical": [
+        "토질 및 건설재료 시험"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1630": {
+    "name": "건축기사",
+    "related_depts": "대학이나 전문대학의 건축, 건축공학, 건축설비, 실내건축 관련학과",
+    "subjects": {
+      "written": [
+        "건축계획",
+        "건축시공",
+        "건축구조",
+        "건축설비",
+        "건축관계법규"
+      ],
+      "practical": [
+        "건축시공 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2253": {
+    "name": "건축목공산업기사",
+    "related_depts": "공업계 고등학교의 건축 관련학과",
+    "subjects": {
+      "written": [
+        "건축목공시공계획,",
+        "목공 구조물 시공,",
+        "목공 마감 시공"
+      ],
+      "practical": [
+        "건축목공작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2530": {
+    "name": "건축산업기사",
+    "related_depts": "대학이나 전문대학의 건축 관련학과",
+    "subjects": {
+      "written": [
+        "건축계획",
+        "건축시공",
+        "건축구조",
+        "건축설비",
+        "건축관계법규"
+      ],
+      "practical": [
+        "건축시공실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1632": {
+    "name": "건축설비기사",
+    "related_depts": "대학 및 전문대학의 건축공학, 건축설비공학, 기계공학 관련학과",
+    "subjects": {
+      "written": [
+        "건축설비계획",
+        "건축설비설계",
+        "전기설비 및 소방시설 일반",
+        "건축설비 관련법규 실기 : 건축설비설계 및 시공 실무"
+      ],
+      "practical": [
+        "건축설비설계 및 시공 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2531": {
+    "name": "건축설비산업기사",
+    "related_depts": "대학 및 전문대학의 건축공학, 건축설비공학, 전기공학 관련학과 훈련기관 : 생산기술연구원부설 기술교육센터의 공조냉동과 과정",
+    "subjects": {
+      "written": [
+        "건축설비계획",
+        "건축설비설계",
+        "건축설비관련법규 실기 : 건축설비설계 및 시공 실무"
+      ],
+      "practical": [
+        "건축설비설계 및 시공 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2251": {
+    "name": "건축일반시공산업기사",
+    "related_depts": "전문대학의 건축시공학 관련학과 및 전문계 고등학교의 건축과",
+    "subjects": {
+      "written": [
+        "건축일반시공계획",
+        "조적미장시공",
+        "타일석공시공"
+      ],
+      "practical": [
+        "건축일반시공 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2331": {
+    "name": "공간정보융합산업기사",
+    "related_depts": "전문대학 및 대학의 공간정보공학, 토목/지적 및 측량, 소프트웨어공학, GIS등 관련학과",
+    "subjects": {
+      "written": [
+        "공간정보분석",
+        "공간정보서비스프로그래밍",
+        "공간정보 융합콘텐츠 개발"
+      ],
+      "practical": [
+        "공간정보융합서비스 및 콘텐츠 개발 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-9777": {
+    "name": "공공조달관리사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "공공조달과 법제도 이해(30문항)",
+        "공공조달계획 수립 및 분석(20문항)",
+        "공공계약관리(30문항)"
+      ],
+      "practical": [
+        "공공조달 관리실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1730": {
+    "name": "공조냉동기계기사",
+    "related_depts": "대학의 냉동공조공학, 기계공학 등 관련학과",
+    "subjects": {
+      "written": [
+        "에너지관리",
+        "공조냉동설계",
+        "시운전 및 안전관리",
+        "유지보수 공사관리"
+      ],
+      "practical": [
+        "냉동 및 냉난방설계"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2590": {
+    "name": "공조냉동기계산업기사",
+    "related_depts": "전문대학 및 대학의 냉동공조공학, 기계공학, 산업설비 등관련 학과",
+    "subjects": {
+      "written": [
+        "공기조화설비",
+        "냉동냉장설비",
+        "공조냉동설치운영"
+      ],
+      "practical": [
+        "공조냉동기계 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2108": {
+    "name": "광학기기산업기사",
+    "related_depts": "전문대학 및 대학의 전기전자공학 관련학과",
+    "subjects": {
+      "written": [
+        "광학일반,",
+        "광학기기,",
+        "광전자기초,",
+        "광기구"
+      ],
+      "practical": [
+        "광학기기 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1513": {
+    "name": "광학기사",
+    "related_depts": "대학의 광학공학, 광전자공학, 광전자물리, 물리학 등 관련학과",
+    "subjects": {
+      "written": [
+        "기하광학 및 광학기기",
+        "파동광학",
+        "광학계측과 광학평가",
+        "레이저 및 광전자"
+      ],
+      "practical": [
+        "광학실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1751": {
+    "name": "교통기사",
+    "related_depts": "대학의 교통공학, 도시공학, 도시계획공학 관련학과",
+    "subjects": {
+      "written": [
+        "교통계획",
+        "교통공학",
+        "교통시설",
+        "도시계획개론",
+        "교통관계법규",
+        "교통안전"
+      ],
+      "practical": [
+        "교통운영 및 관리"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2751": {
+    "name": "교통산업기사",
+    "related_depts": "전문대학 및 대학의 관련 학과 (응시자격 관련 학과 해당 여부 또는산업기사 응시 자격에 관한 경력 기간 등을확인 후, 응시하시기를 권장합니다.)",
+    "subjects": {
+      "written": [
+        "교통운영",
+        "교통계획",
+        "교통안전",
+        "교통시설"
+      ],
+      "practical": [
+        "교통운영 및 관리 ※ [2021년이후 변경사항] 필기시험 시험과목 개편(5과목→4과목) 현 행 → 변 경 ('",
+        "1이후)",
+        "교통조사",
+        "교통운영",
+        "교통계획",
+        "교통안전",
+        "교통시설",
+        "교통운영",
+        "교통계획",
+        "교통안전",
+        "교통시설 ※ [2026년 시험 시행 일정 관련] 필기시험 격년 시행(단, 실기시험은 매년 시행) - 필기시험 : 미시행 - 실기시험 : 시행 (단, 2026년부터 시행 회차가 조정됩니다. 시행회차 : 2025년 기사 제3회 ⇒ 2026년 기사 제2회)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-9105": {
+    "name": "국제의료관광코디네이터",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "보건의료관광행정",
+        "보건의료서비스지원관리",
+        "보건의료관광마케팅",
+        "관광서비스지원관리",
+        "의학용어 및 질환의 이해"
+      ],
+      "practical": [
+        "보건의료관광실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1051": {
+    "name": "궤도장비정비기사",
+    "related_depts": "대학의 특수장비과",
+    "subjects": {
+      "written": [
+        "궤도장비정비",
+        "유압일반",
+        "기계열역학",
+        "내연기관",
+        "일반기계공학"
+      ],
+      "practical": [
+        "궤도장비 정비작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2051": {
+    "name": "궤도장비정비산업기사",
+    "related_depts": "대학의 특수장비과",
+    "subjects": {
+      "written": [
+        "궤도장비정비",
+        "유압일반",
+        "내연기관",
+        "일반기계공학"
+      ],
+      "practical": [
+        "궤도장비정비작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2760": {
+    "name": "귀금속가공산업기사",
+    "related_depts": "대학 및 전문대학의 금속공예과, 귀금속공예과, 귀금속디자인과, 금은세공과 등",
+    "subjects": {
+      "written": [
+        "귀금속 디자인",
+        "귀금속 및 보석 재료",
+        "귀금속 가공",
+        "귀금속 주조"
+      ],
+      "practical": [
+        "귀금속공예 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1027": {
+    "name": "그린전동자동차기사",
+    "related_depts": "대학의 그린카 학과, 하이브리드시스템 학과, 하이브리드 자동차과, 자동차공학, 기계공학 관련학과",
+    "subjects": {
+      "written": [
+        "그린전동자동차공학",
+        "그린전동자동차 전동기와 제어기",
+        "그린전동자동차 배터리",
+        "그린전동자동차 구동성능",
+        "그린전동자동차 측정과 시험평가"
+      ],
+      "practical": [
+        "그린전동자동차 사양설계 및 성능평가"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1104": {
+    "name": "금속재료기사",
+    "related_depts": "대학 및 전문대학의 금속재료공학, 신소재공학, 첨단소재공학 관련학과",
+    "subjects": {
+      "written": [
+        "금속조직학",
+        "금속재료학",
+        "야금공학",
+        "금속가공학",
+        "표면공학"
+      ],
+      "practical": [
+        "금속재료 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2101": {
+    "name": "금속재료산업기사",
+    "related_depts": "전문대학, 기능대학 및 대학의 금속과, 재료과, 금형과, 금형설계과, 재료정보과, 재료응용과, 열처리과, 신소재과등 관련학과",
+    "subjects": {
+      "written": [
+        "금속재료",
+        "금속조직",
+        "금속열처리",
+        "재료시험"
+      ],
+      "practical": [
+        "금속재료 관련 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2031": {
+    "name": "기계설계산업기사",
+    "related_depts": "전문대학 및 대학의 기계공학, 자동화기계, 자동화시스템, CAD전공, CAM전공 등 관련학과",
+    "subjects": {
+      "written": [
+        "기계제도",
+        "기계요소설계",
+        "기계재료 및 측정"
+      ],
+      "practical": [
+        "기계설계실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2011": {
+    "name": "기계조립산업기사",
+    "related_depts": "전문대학 및 대학 기계공학,기계가공전공 등 관련학과",
+    "subjects": {
+      "written": [
+        "기계·공구 조립",
+        "치공구 조립",
+        "전기장치 조립"
+      ],
+      "practical": [
+        "기계조립작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1601": {
+    "name": "기상감정기사",
+    "related_depts": "대학의 천문학과, 천문대기학과, 기상학과, 대기과학과, 천문기상학과나 물리학계열 학과",
+    "subjects": {
+      "written": [
+        "일반기상학",
+        "기상관측법",
+        "일기해석",
+        "기상통계",
+        "감정일반"
+      ],
+      "practical": [
+        "기상감정 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1600": {
+    "name": "기상기사",
+    "related_depts": "대학의 천문학과, 천문대기학과, 기상학과, 대기과학과, 천문기상학과나 물리학계열 학과",
+    "subjects": {
+      "written": [
+        "기상관측법",
+        "대기물리학",
+        "대기운동학",
+        "기후학",
+        "일기분석 및 예보론"
+      ],
+      "practical": [
+        "일기분석 및 예보실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1582": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-2582": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-1023": {
+    "name": "농업기계기사",
+    "related_depts": "대학의 농업기계공학, 농업공학, 기계공학, 기계설계공학 등 관련학과",
+    "subjects": {
+      "written": [
+        "재료역학",
+        "기계열역학",
+        "기계유체역학",
+        "농업동력학",
+        "농업기계학"
+      ],
+      "practical": [
+        "농업기계설계"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2027": {
+    "name": "농업기계산업기사",
+    "related_depts": "전문대학 및 대학의 기계공학, 동력기계 등 관련학과",
+    "subjects": {
+      "written": [
+        "농업기계공작법",
+        "농업기계요소",
+        "농업기계학",
+        "농업동력학"
+      ],
+      "practical": [
+        "농업기계정비작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1442": {
+    "name": "농작업안전보건기사",
+    "related_depts": "대학 및 전문대학의 농업 및 안전·보건 관련학과",
+    "subjects": {
+      "written": [
+        "농작업과 안전보건교육",
+        "농작업 안전관리",
+        "농작업 보건관리",
+        "농작업 안전생활"
+      ],
+      "practical": [
+        "농작업안전보건실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1617": {
+    "name": "누설비파괴검사기사",
+    "related_depts": "대학의 물리, 기계, 화공, 전자, 전기, 금속, 재료, 에너지, 조선 관련학과",
+    "subjects": {
+      "written": [
+        "비파괴검사일반",
+        "금속재료 및 용접",
+        "누설비파괴검사",
+        "누설비파괴검사표준"
+      ],
+      "practical": [
+        "누설비파괴검사 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1661": {
+    "name": "대기환경기사",
+    "related_depts": "전문대학 및 4년제대학의 대기과학, 대기환경공학 관련학과",
+    "subjects": {
+      "written": [
+        "대기환경관리",
+        "연소공학",
+        "대기오염방지기술",
+        "대기오염공정시험기준"
+      ],
+      "practical": [
+        "대기오염관리 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2571": {
+    "name": "대기환경산업기사",
+    "related_depts": "대학이나 전문대학의 대기과학, 대기환경공학 관련학과 훈련기관 : 사회교육원의 환경관리 과정",
+    "subjects": {
+      "written": [
+        "대기환경관리",
+        "대기오염방지기술",
+        "대기오염공정시험기준"
+      ],
+      "practical": [
+        "대기오염관리 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1350": {
+    "name": "도시계획기사",
+    "related_depts": "대학 및 전문대학의 도시계획학, 도시공학, 도시 및 지역계획학, 환경공학, 토목공학, 건축공학 관련학과",
+    "subjects": {
+      "written": [
+        "도시계획론",
+        "도시설계 및 단지계획",
+        "도시개발론",
+        "국토 및 지역계획",
+        "도시계획관계법규"
+      ],
+      "practical": [
+        "도시계획 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2391": {
+    "name": "디지털인쇄산업기사",
+    "related_depts": "전문대학 및 대학의 인쇄, 출판편집, 전자출판 등 관련학과",
+    "subjects": {
+      "written": [
+        "프리프레스,",
+        "프레스,",
+        "인쇄물 후가공"
+      ],
+      "practical": [
+        "디지털 인쇄작업 실무"
+      ]
+    },
+    "old_names": [
+      "인쇄산업기사"
+    ]
+  },
+  "qnet-1177": {
+    "name": "로봇기구개발기사",
+    "related_depts": "로봇공학과, 메카트로닉스공학과, 기계공학과등 관련학과",
+    "subjects": {
+      "written": [
+        "로봇기구사양설계,",
+        "로봇기구설계,",
+        "로봇기구해석,",
+        "로봇통합 및 시험"
+      ],
+      "practical": [
+        "로봇기구개발 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1178": {
+    "name": "로봇소프트웨어개발기사",
+    "related_depts": "로봇공학과, 메카트로닉스공학과, 전기전자공학과, 정보통신공학과등 관련학과",
+    "subjects": {
+      "written": [
+        "로봇운영소프트웨어,",
+        "로봇소프트웨어구조설계,",
+        "모션소프트웨어,",
+        "지능소프트웨어"
+      ],
+      "practical": [
+        "로봇소프트웨어 개발실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1179": {
+    "name": "로봇하드웨어개발기사",
+    "related_depts": "로봇제어과, 로봇시스템공학과등 로봇하드웨어설계관련 학과",
+    "subjects": {
+      "written": [
+        "로봇드라이버설계",
+        "로봇제어부설계",
+        "로봇 센서 및 신호처리",
+        "로봇시스템 통합 및 시험평가"
+      ],
+      "practical": [
+        "로봇하드웨어 개발 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-9545": {
+    "name": "멀티미디어콘텐츠제작전문가",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "멀티미디어개론",
+        "멀티미디어 기획 및 디자인",
+        "멀티미디어 저작",
+        "멀티미디어 제작 기술"
+      ],
+      "practical": [
+        "멀티미디어콘텐츠제작 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2060": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-1800": {
+    "name": "바이오화학제품제조기사",
+    "related_depts": "대학의 생물공학, 생명공학, 유전공학, 바이오공학등 관련학과",
+    "subjects": {
+      "written": [
+        "배양준비",
+        "배양생산",
+        "분리·정제",
+        "전환·중합",
+        "바이오화학제품품질관리"
+      ],
+      "practical": [
+        "생물공정 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2570": {
+    "name": "바이오화학제품제조산업기사",
+    "related_depts": "대학 및 전문대학의 생명공학, 바이오공학 관련학과",
+    "subjects": {
+      "written": [
+        "배양준비",
+        "배양 및 회수",
+        "바이오화학제품 품질관리",
+        "바이오화학제품환경·시설관리"
+      ],
+      "practical": [
+        "바이오화학제품 미생물 배양 및 분석실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2175": {
+    "name": "반도체커스텀레이아웃산업기사",
+    "related_depts": "반도체 레이아웃 설계학과",
+    "subjects": {
+      "written": [
+        "반도체공학",
+        "반도체회로설계",
+        "집적회로 설계"
+      ],
+      "practical": [
+        "반도체설계 실무(직접회로 레이아웃 설계 및 검증)"
+      ]
+    },
+    "old_names": [
+      "반도체설계산업기사"
+    ]
+  },
+  "qnet-1611": {
+    "name": "방사선비파괴검사기사",
+    "related_depts": "대학, 전문대학의 물리, 기계, 화공, 재료, 금속, 에너지, 원자력, 조선, 전기, 전자 관련 학과",
+    "subjects": {
+      "written": [
+        "비파괴검사일반",
+        "금속재료 및 용접",
+        "방사선비파괴검사",
+        "방사선비파괴검사표준"
+      ],
+      "practical": [
+        "방사선비파괴검사 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2611": {
+    "name": "방사선비파괴검사산업기사",
+    "related_depts": "대학, 전문대학의 물리, 기계, 화공, 재료, 금속, 에너지, 원자력, 조선, 전기, 전자 관련 학과",
+    "subjects": {
+      "written": [
+        "비파괴검사일반 및 방사선비파괴검사표준",
+        "금속재료 및 용접",
+        "방사선비파괴검사"
+      ],
+      "practical": [
+        "방사선비파괴검사 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2630": {
+    "name": "방수산업기사",
+    "related_depts": "전문대학의 건축시공학 관련학과 및 전문계 고등학교의 건축과",
+    "subjects": {
+      "written": [
+        "방수시공일반",
+        "시멘트 모르타르계 방수",
+        "시트 및 도막방수"
+      ],
+      "practical": [
+        "방수시공 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1443": {
+    "name": "방재기사",
+    "related_depts": "대학 및 전문대학의 방재 관련 학과",
+    "subjects": {
+      "written": [
+        "재난관리",
+        "방재시설",
+        "재해분석",
+        "재해대책",
+        "방재사업"
+      ],
+      "practical": [
+        "방재실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2041": {
+    "name": "배관산업기사",
+    "related_depts": "전문대학의 건축설비, 기계설비 등 관련과 기능대학 산업설비과 (배관전공)",
+    "subjects": {
+      "written": [
+        "산업설비제도 및 적산",
+        "배관설비공학",
+        "배관설비재료 및 시공",
+        "용접일반 및 안전관리"
+      ],
+      "practical": [
+        "배관설비 작업."
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1641": {
+    "name": "버섯산업기사",
+    "related_depts": "전문계 대학교의 농학과, 임학과 등",
+    "subjects": {
+      "written": [
+        "버섯종균,",
+        "버섯배지,",
+        "버섯생육환경,",
+        "버섯병해충"
+      ],
+      "practical": [
+        "버섯실무작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2980": {
+    "name": "보석감정산업기사",
+    "related_depts": "대학 및 전문대학의 보석감정, 보석공학 등 관련학과",
+    "subjects": {
+      "written": [
+        "보석 특성",
+        "보석 감별",
+        "다이아몬드 감정",
+        "보석 가공"
+      ],
+      "practical": [
+        "보석 감별 및 다이아몬드 감정 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2880": {
+    "name": "보석디자인산업기사",
+    "related_depts": "대학 및 전문대학의 금속공예과, 귀금속공예과, 귀금속디자인과, 금은세공과 등",
+    "subjects": {
+      "written": [
+        "주얼리 디자인 기획",
+        "주얼리 디자인 개발",
+        "주얼리 디자인 그래픽스",
+        "주얼리 머천다이징"
+      ],
+      "practical": [
+        "주얼리 디자인 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2975": {
+    "name": "복어조리산업기사",
+    "related_depts": "대학 및 전문대학의 (외식/호텔/관광)조리학과, 식품영양학과, 가정학과, 고등학교 조리과 등 3.",
+    "subjects": {
+      "written": [
+        "위생 및 안전관리",
+        "식재료관리 및 외식경영",
+        "복어조리"
+      ],
+      "practical": [
+        "조리작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2193": {
+    "name": "사무자동화산업기사",
+    "related_depts": "모든 학과 응시 가능",
+    "subjects": {
+      "written": [
+        "사무자동화시스템",
+        "프로그래밍일반",
+        "네트워크 일반"
+      ],
+      "practical": [
+        "사무자동화 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1024": {
+    "name": "사출금형기사",
+    "related_depts": "대학의금형 관련학과",
+    "subjects": {
+      "written": [
+        "사출금형설계",
+        "기계가공",
+        "정밀측정",
+        "금속재료"
+      ],
+      "practical": [
+        "사출금형 설계 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2028": {
+    "name": "사출금형산업기사",
+    "related_depts": "한국폴리텍 및 전문대학, 대학의 금형공학과, 금형 등 관련학과 훈련기관 : 대한상의 직업교육훈련사업단 및 생산기술연구원부설 기술교육센터에 개설되어 있는 금형과 2년과정",
+    "subjects": {
+      "written": [
+        "사출금형설계",
+        "사출금형제작",
+        "사출금형측정 및 재료"
+      ],
+      "practical": [
+        "사출금형실무(작업형)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-9520": {
+    "name": "사회조사분석사1급",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "고급조사방법론Ⅰ(30문제)",
+        "고급조사방법론Ⅱ(30문제)",
+        "고급통계처리 및 분석(40문제)"
+      ],
+      "practical": [
+        "사회조사 분석 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-9521": {
+    "name": "사회조사분석사2급",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "조사방법과 설계(30문제),",
+        "조사관리와 자료처리(30문제),",
+        "통계분석과 활용(40문제)"
+      ],
+      "practical": [
+        "사회조사실무 (설문작성",
+        "단순통계처리 및 분석)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1564": {
+    "name": "산림기사",
+    "related_depts": "대학의 임학과, 산림자원학과 등 산림관련학과",
+    "subjects": {
+      "written": [
+        "산림조성",
+        "산림보호",
+        "산림경영",
+        "사방·산지복구",
+        "산림기반시설"
+      ],
+      "practical": [
+        "산림경영 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2481": {
+    "name": "산림산업기사",
+    "related_depts": "대학 및 전문대학의 임업 관련 학과",
+    "subjects": {
+      "written": [
+        "산림조성",
+        "산림보호",
+        "산림경영",
+        "산림토목"
+      ],
+      "practical": [
+        "산림사업실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1431": {
+    "name": "산업안전기사",
+    "related_depts": "대학 및 전문대학의 안전공학, 산업안전공학, 보건안전학 관련학과",
+    "subjects": {
+      "written": [
+        "산업재해 예방 및 안전보건교육",
+        "인간공학 및 위험성 평가·관리",
+        "기계·기구 및 설비 안전 관리",
+        "전기설비 안전 관리",
+        "화학설비 안전 관리",
+        "건설공사 안전 관리"
+      ],
+      "practical": [
+        "산업안전관리실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2381": {
+    "name": "산업안전산업기사",
+    "related_depts": "대학 및 전문대학의 안전공학, 산업안전공학, 보건안전학 관련학과",
+    "subjects": {
+      "written": [
+        "산업재해 예방 및 안전보건교육",
+        "인간공학 및 위험성 평가·관리",
+        "기계·기구 및 설비 안전 관리",
+        "전기 및 화학설비 안전 관리",
+        "건설공사 안전 관리"
+      ],
+      "practical": [
+        "산업안전관리실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1472": {
+    "name": "산업위생관리기사",
+    "related_depts": "대학 및 전문대학의 보건관리학, 보건위생학 관련학과",
+    "subjects": {
+      "written": [
+        "산업위생학개론",
+        "작업위생측정 및 평가",
+        "작업환경관리대책",
+        "물리적유해인자관리",
+        "산업독성학"
+      ],
+      "practical": [
+        "작업환경관리 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2472": {
+    "name": "산업위생관리산업기사",
+    "related_depts": "대학 및 전문대학의 보건관리학, 보건위생학 관련학과",
+    "subjects": {
+      "written": [
+        "산업위생학 개론",
+        "작업환경측정 및 평가",
+        "작업환경관리",
+        "산업환기"
+      ],
+      "practical": [
+        "작업환경관리 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1989": {
+    "name": "생물분류기사(동물)",
+    "related_depts": "4년제 대학에 개설되어 있는 생물학과(부), 생물교육학과, 응용생물학과, 농생물학과 등 관련학과",
+    "subjects": {
+      "written": [
+        "계통분류학",
+        "환경생태학",
+        "형태학",
+        "보존 및 자원생물학",
+        "자연환경관계법규"
+      ],
+      "practical": [
+        "동물분류에 관한 사항"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1988": {
+    "name": "생물분류기사(식물)",
+    "related_depts": "4년제 대학에 개설되어 있는 생물학과(부), 생물교육학과, 응용생물학과, 농생물학과 등 관련학과",
+    "subjects": {
+      "written": [
+        "계통분류학",
+        "환경생태학",
+        "형태학",
+        "보존 및 자원생물학",
+        "자연환경관계법규"
+      ],
+      "practical": [
+        "식물분류에 관한 사항"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1837": {
+    "name": "설비보전기사",
+    "related_depts": "대학 및 전문대학의 기계 관련학과",
+    "subjects": {
+      "written": [
+        "공유압 및 자동제어",
+        "용접 및 안전관리",
+        "기계설비 일반",
+        "설비진단 및 관리"
+      ],
+      "practical": [
+        "설비보전 심화 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2035": {
+    "name": "설비보전산업기사",
+    "related_depts": "전문대학의 기계 관련학과",
+    "subjects": {
+      "written": [
+        "공유압 및 자동제어",
+        "설비진단 및 관리",
+        "기계보전, 용접 및 안전"
+      ],
+      "practical": [
+        "설비보전 응용 실무"
+      ]
+    },
+    "old_names": [
+      "기계정비산업기사"
+    ]
+  },
+  "qnet-1297": {
+    "name": "섬유기사",
+    "related_depts": "대학의섬유공학 관련 학과",
+    "subjects": {
+      "written": [
+        "(4과목) :",
+        "섬유소재",
+        "섬유생산",
+        "염색가공",
+        "섬유시험"
+      ],
+      "practical": [
+        "섬유생산 및 염색가공 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2264": {
+    "name": "섬유디자인산업기사",
+    "related_depts": "대학 및 전문대학의디자인, 섬유디자인 관련학과",
+    "subjects": {
+      "written": [
+        "디자인개론",
+        "색채학",
+        "섬유재료학",
+        "날염학"
+      ],
+      "practical": [
+        "섬유디자인 실무 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2277": {
+    "name": "섬유산업기사",
+    "related_depts": "전문대학 및 대학의 섬유공학 관련 학과",
+    "subjects": {
+      "written": [
+        "(3과목) :",
+        "섬유소재",
+        "섬유생산",
+        "염색가공"
+      ],
+      "practical": [
+        "섬유생산 및 염색가공실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1900": {
+    "name": "소방설비기사(기계분야)",
+    "related_depts": "대학 및 전문대학의 소방학, 건축설비공학, 기계설비학, 가스냉동학, 공조냉동학 관련학과",
+    "subjects": {
+      "written": [
+        "소방원론",
+        "소방유체역학",
+        "소방관계법규",
+        "소방기계시설의 구조 및 원리"
+      ],
+      "practical": [
+        "소방기계시설 설계 및 시공실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1910": {
+    "name": "소방설비기사(전기분야)",
+    "related_depts": "대학 및 전문대학의 소방학, 건축설비공학, 기계설비학, 가스냉동학, 공조냉동학 관련학과",
+    "subjects": {
+      "written": [
+        "소방원론",
+        "소방전기일반",
+        "소방관계법규",
+        "소방전기시설의 구조 및 원리"
+      ],
+      "practical": [
+        "소방전기시설 설계 및 시공실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2900": {
+    "name": "소방설비산업기사(기계분야)",
+    "related_depts": "대학 및 전문대학의 소방학, 건축설비공학, 기계설비학, 가스냉동학, 공조냉동학 관련학과",
+    "subjects": {
+      "written": [
+        "소방원론",
+        "소방유체역학",
+        "소방관계법규",
+        "소방기계시설의 구조 및 원리"
+      ],
+      "practical": [
+        "소방기계시설 설계 및 시공 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2910": {
+    "name": "소방설비산업기사(전기분야)",
+    "related_depts": "대학 및 전문대학의 소방학, 건축설비공학, 기계설비학, 가스냉동학, 공조냉동학 관련학과",
+    "subjects": {
+      "written": [
+        "소방원론",
+        "소방전기일반",
+        "소방관계법규",
+        "소방전기시설의 구조 및 원리"
+      ],
+      "practical": [
+        "소방전기시설설계 및 시공 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-9537": {
+    "name": "소비자전문상담사1급",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "소비자법과 정책,",
+        "소비자상담론,",
+        "소비자 정보관리 및 조사분석"
+      ],
+      "practical": [
+        "고급 소비자 상담 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-9538": {
+    "name": "소비자전문상담사2급",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "소비자 상담 및 피해구제,",
+        "소비자관련법,",
+        "소비자교육 및 정보제공,",
+        "소비자상담론"
+      ],
+      "practical": [
+        "소비자 상담 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1663": {
+    "name": "소음진동기사",
+    "related_depts": "대학이나 전문대학의 환경공학, 환경시스템공학, 대기소음진동학 관련학과",
+    "subjects": {
+      "written": [
+        "소음진동계획",
+        "소음 측정 및 분석",
+        "진동 측정 및 분석",
+        "소음진동 평가 및 대책"
+      ],
+      "practical": [
+        "소음진동방지 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2573": {
+    "name": "소음진동산업기사",
+    "related_depts": "대학이나 전문대학의 환경공학, 환경시스템공학, 대기소음진동학 관련학과",
+    "subjects": {
+      "written": [
+        "소음·진동 계획",
+        "소음·진동측정 및 평가",
+        "소음·진동 관계 법규"
+      ],
+      "practical": [
+        "소음·진동 측정 및 평가실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1625": {
+    "name": "수산양식기사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "어류양식학",
+        "무척추동물양식학",
+        "해조류양식학",
+        "양식장환경",
+        "수산질병학"
+      ],
+      "practical": [
+        "수산양식실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2520": {
+    "name": "수산양식산업기사",
+    "related_depts": "수산전문대 등 전문대학과 대학의 양식학과 및 수산증식과, 해양자원 육성공학과, 수족 병리학과, 수산자원학과, 자원육성학과, 증식학과, 수산생명의학과, 해양생명양식학과, 해양생명개발학과 등",
+    "subjects": {
+      "written": [
+        "어류양식",
+        "무척추동물양식",
+        "해조류양식",
+        "수산생물",
+        "수질분석 및 양식생물 질병"
+      ],
+      "practical": [
+        "수산양식실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1540": {
+    "name": "수산제조기사",
+    "related_depts": "대학 및전문대학, 수산계 고등학교 등의 식품공학과, 수산가공, 식품가공 관련학과",
+    "subjects": {
+      "written": [
+        "식품안전",
+        "수산화학",
+        "수산가공학",
+        "냉동냉장학"
+      ],
+      "practical": [
+        "수산식품제조실무 관련"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1662": {
+    "name": "수질환경기사",
+    "related_depts": "대학 및 전문대학의 환경공학,환경시스템공학, 환경공업 화학 관련학과",
+    "subjects": {
+      "written": [
+        "수질오염개론",
+        "상하수도계획",
+        "수질오염방지기술",
+        "수질오염 공정시험 기준"
+      ],
+      "practical": [
+        "수질오염방지 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2572": {
+    "name": "수질환경산업기사",
+    "related_depts": "대학 및 전문대학의 환경공학,환경시스템공학, 환경공업 화학 관련학과 훈련학과 : 시회교육원의 환경관리 과정.",
+    "subjects": {
+      "written": [
+        "수질오염개론,",
+        "수질오염방지기술,",
+        "수질오염 공정시험 기준"
+      ],
+      "practical": [
+        "수질오염방지 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-9772": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-9546": {
+    "name": "스포츠경영관리사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "스포츠산업",
+        "스포츠경영",
+        "스포츠마케팅",
+        "스포츠시설"
+      ],
+      "practical": [
+        "스포츠마케팅 및 스포츠시설경영 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1555": {
+    "name": "승강기기사",
+    "related_depts": "대학의 기계공학, 전기공학 등 관련학과",
+    "subjects": {
+      "written": [
+        "승강기개론",
+        "승강기설계",
+        "일반기계공학",
+        "전기제어공학"
+      ],
+      "practical": [
+        "승강기 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2395": {
+    "name": "승강기산업기사",
+    "related_depts": "전문대학 및 대학의 기계공학, 전기공학 등 관련학과",
+    "subjects": {
+      "written": [
+        "승강기개론",
+        "승강기설계",
+        "일반기계공학",
+        "전기제어공학"
+      ],
+      "practical": [
+        "승강기 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1790": {
+    "name": "시각디자인기사",
+    "related_depts": "시각디자인과, 시각미디어, 시각전달디자인, 시각정보디자인 등",
+    "subjects": {
+      "written": [
+        "시각디자인 기획",
+        "시각디자인 전략",
+        "시각디자인 제작",
+        "시각디자인 관리"
+      ],
+      "practical": [
+        "시각디자인 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2434": {
+    "name": "시각디자인산업기사",
+    "related_depts": "시각디자인과, 시각미디어, 시각전달디자인, 시각정보디자인, 영상디자인 관련학과 등",
+    "subjects": {
+      "written": [
+        "시각디자인 조사·분석",
+        "시각디자인 기획 구상",
+        "시각디자인 제작"
+      ],
+      "practical": [
+        "시각디자인 제작 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1780": {
+    "name": "시설원예기사",
+    "related_depts": "대학의 원예학과, 관상원예학과, 환경원예학과, 원예과학과 등",
+    "subjects": {
+      "written": [
+        "원예학개론,",
+        "시설원예학,",
+        "재배원론,",
+        "작물생리학,",
+        "수경재배학"
+      ],
+      "practical": [
+        "시설원예 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1562": {
+    "name": "식물보호기사",
+    "related_depts": "대학 및 전문대학의 원예학과, 화훼원예과, 농(업)생물학과, 자원식물학과, 농화학과 등",
+    "subjects": {
+      "written": [
+        "식물병리학",
+        "농림해충학",
+        "재배원론",
+        "농약학",
+        "잡초방제학"
+      ],
+      "practical": [
+        "식물보호실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2562": {
+    "name": "식물보호산업기사",
+    "related_depts": "대학 및 전문대학의 원예과, 화훼원예과, 농(업)생물학과, 농화학과 등",
+    "subjects": {
+      "written": [
+        "식물병리학",
+        "농림해충학",
+        "농약학",
+        "잡초방제학"
+      ],
+      "practical": [
+        "식물보호실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1541": {
+    "name": "식육가공기사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "식품위생학",
+        "식육과학",
+        "식품가공학",
+        "축산식품 관련 법규",
+        "제품저장 및 유통학"
+      ],
+      "practical": [
+        "식육가공실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2450": {
+    "name": "식품산업기사",
+    "related_depts": "전문대학 및 대학의 식품공학, 식품가공학 관련학과",
+    "subjects": {
+      "written": [
+        "식품가공",
+        "식품화학",
+        "식품미생물 및 안전"
+      ],
+      "practical": [
+        "식품품질관리 실무(작업형",
+        "4시간 정도)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1530": {
+    "name": "식품안전기사",
+    "related_depts": "전문대학 및 대학의 식품공학, 식품가공학 관련학과",
+    "subjects": {
+      "written": [
+        "식품안전",
+        "식품화학",
+        "식품가공·공정공학",
+        "식품 미생물 및 생화학"
+      ],
+      "practical": [
+        "식품안전관리 실무"
+      ]
+    },
+    "old_names": [
+      "식품기사"
+    ]
+  },
+  "qnet-2302": {
+    "name": "신발산업기사",
+    "related_depts": "전문대학 및 대학의신발 관련 학과",
+    "subjects": {
+      "written": [
+        "(3과목) :",
+        "신발 기획 및 디자인",
+        "신발 설계",
+        "신발견본 개발"
+      ],
+      "practical": [
+        "신발개발 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1114": {
+    "name": "신재생에너지발전설비기사(태양광)",
+    "related_depts": "대학의 신재생에너지 등 관련 학과",
+    "subjects": {
+      "written": [
+        "태양광발전 기획",
+        "태양광발전 설계",
+        "태양광발전 시공",
+        "태양광발전 운영"
+      ],
+      "practical": [
+        "태양광발전설비 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2114": {
+    "name": "신재생에너지발전설비산업기사(태양광)",
+    "related_depts": "대학의 신재생에너지 등 관련 학과",
+    "subjects": {
+      "written": [
+        "태양광발전사전검토",
+        "태양광발전시스템 구성·선정",
+        "태양광발전 시공",
+        "태양광발전유지·관리"
+      ],
+      "practical": [
+        "태양광발전설비 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1282": {
+    "name": "실내건축기사",
+    "related_depts": "전문대학 이상의 실내건축, 실내디자인 건축설계디자인공학, 건축설계학 관련학과",
+    "subjects": {
+      "written": [
+        "실내디자인계획",
+        "실내디자인 색채 및 사용자 행태분석",
+        "실내디자인 시공 및 재료",
+        "실내디자인환경"
+      ],
+      "practical": [
+        "실내디자인 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2282": {
+    "name": "실내건축산업기사",
+    "related_depts": "전문대학 이상의 실내건축, 실내디자인 건축설계디자인공학, 건축설계학 관련학과",
+    "subjects": {
+      "written": [
+        "실내디자인계획",
+        "실내디자인 시공 및 재료",
+        "실내디자인환경"
+      ],
+      "practical": [
+        "실내디자인실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2972": {
+    "name": "양식조리산업기사",
+    "related_depts": "대학 및 전문대학의 (외식/호텔/관광)조리학과, 식품영양학과, 가정학과, 고등학교 조리과 등 3.",
+    "subjects": {
+      "written": [
+        "위생 및 안전관리",
+        "식재료관리 및 외식경영",
+        "양식조리"
+      ],
+      "practical": [
+        "조리작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2631": {
+    "name": "어로산업기사",
+    "related_depts": "수산계 전문대학 또는 대학의 어업학과, 어업공학과, 해양생물학과, 수산개발과 등",
+    "subjects": {
+      "written": [
+        "어구학",
+        "어업기기학",
+        "어장학",
+        "어법학"
+      ],
+      "practical": [
+        "어로실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1626": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-1633": {
+    "name": "어업생산관리기사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "어구학",
+        "어법학",
+        "수산자원학 및 어업관리학",
+        "어업어장정보론",
+        "해양수산법규"
+      ],
+      "practical": [
+        "해양생산 및 자원관리 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1340": {
+    "name": "에너지관리기사",
+    "related_depts": "대학의 기계공학과, 기계설계공학과, 건축설비공학과, 에너지공학과 등",
+    "subjects": {
+      "written": [
+        "연소공학",
+        "열역학",
+        "계측방법",
+        "열설비재료 및 관계법규",
+        "열설비설계"
+      ],
+      "practical": [
+        "열관리 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2960": {
+    "name": "에너지관리산업기사",
+    "related_depts": "전문대학 및 대학의 기계공학 및 화학공학 관련학과",
+    "subjects": {
+      "written": [
+        "열 및 연소설비",
+        "열설비설치",
+        "열설비운전",
+        "열설비안전관리 및 검사기준"
+      ],
+      "practical": [
+        "열설비취급 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1028": {
+    "name": "온실가스관리기사",
+    "related_depts": "대학 및 전문대학의 환경공학, 관련 학과",
+    "subjects": {
+      "written": [
+        "기후변화의 이해",
+        "온실가스 배출원 파악",
+        "온실가스 산정과 데이터 품질관리",
+        "온실가스 감축 관리",
+        "온실가스 관련 법규"
+      ],
+      "practical": [
+        "온실가스관리 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1615": {
+    "name": "와전류비파괴검사기사",
+    "related_depts": "대학의 물리, 기계, 화공, 전자, 전기, 금속, 재료, 에너지, 조선 관련학과",
+    "subjects": {
+      "written": [
+        "비파괴검사일반",
+        "금속재료 및 용접",
+        "와전류비파괴검사",
+        "와전류비파괴검사표준"
+      ],
+      "practical": [
+        "와전류비파괴검사 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1022": {
+    "name": "용접기사",
+    "related_depts": "대학의 기계공학, 금속공학 등 관련학과",
+    "subjects": {
+      "written": [
+        "기계제작법",
+        "용접야금",
+        "용접설계·시공 및 재료역학",
+        "용접일반 및 안전관리"
+      ],
+      "practical": [
+        "용접실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2026": {
+    "name": "용접산업기사",
+    "related_depts": "전문대학 및 대학의 기계공학, 금속공학 등 관련학과",
+    "subjects": {
+      "written": [
+        "용접야금 및 용접설비제도",
+        "용접구조설계",
+        "용접일반 및 안전관리"
+      ],
+      "practical": [
+        "용접 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2121": {
+    "name": "위험물산업기사",
+    "related_depts": "전문대학 및 대학의 화학공업, 화학공학 등 관련학과",
+    "subjects": {
+      "written": [
+        "물질의 물리화학적 성질",
+        "화재예방과 소화방법",
+        "위험물의 성질 및취급"
+      ],
+      "practical": [
+        "위험물 취급 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1592": {
+    "name": "유기농업기사",
+    "related_depts": "대학의 농학과, 식물자원학과, 농화학과, 생물자원학과 등",
+    "subjects": {
+      "written": [
+        "재배원론",
+        "토양비옥도 및 관리",
+        "유기농업개론",
+        "유기식품 가공.유통론",
+        "유기농업관련 규정"
+      ],
+      "practical": [
+        "유기농업생산",
+        "품질인증",
+        "기술지도 관련업무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2592": {
+    "name": "유기농업산업기사",
+    "related_depts": "대학의 농학과, 식물자원학과,농화학과, 생물자원학과 등",
+    "subjects": {
+      "written": [
+        "재배",
+        "토양특성및 관리",
+        "유기농업 이해"
+      ],
+      "practical": [
+        "유기농업실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1550": {
+    "name": "응용지질기사",
+    "related_depts": "대학의 지질공학, 응용지질, 지구물리, 지구과학 등 관련학과",
+    "subjects": {
+      "written": [
+        "암석학 및 광물학",
+        "구조지질학",
+        "탐사공학",
+        "지질공학",
+        "광상학"
+      ],
+      "practical": [
+        "응용지질 조사평가 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1176": {
+    "name": "의공기사",
+    "related_depts": "의공학과, 의료공학과, 의용생체공학과, 의공(의료기기)관련 학과 등",
+    "subjects": {
+      "written": [
+        "의료기기 기초의학",
+        "의료기기 공학",
+        "의료기기 구조원리",
+        "의료기기 인허가",
+        "의료기기 관리"
+      ],
+      "practical": [
+        "의공 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2176": {
+    "name": "의공산업기사",
+    "related_depts": "의공학과, 의료공학과, 의용생체공학과, 의공(의료기기) 관련 학과 등",
+    "subjects": {
+      "written": [
+        "의료기기 기초의학",
+        "의료기기 공학",
+        "의료기기 인허가",
+        "의료기기 유지보수"
+      ],
+      "practical": [
+        "의공 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1301": {
+    "name": "의류기사",
+    "related_depts": "전문대학 또는 대학의 의류학, 의류직물학 관련학과",
+    "subjects": {
+      "written": [
+        "(5과목)",
+        "패션소재",
+        "패션상품생산기획",
+        "의류패턴제작",
+        "의류생산공정관리",
+        "의류품질관리"
+      ],
+      "practical": [
+        "의류 설계 및 제작 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-9547": {
+    "name": "이러닝운영관리사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "이러닝운영계획수립(30문항)",
+        "이러닝 활동 지원(30문항)",
+        "이러닝 운영 관리(20문항)"
+      ],
+      "practical": [
+        "이러닝 운영 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1875": {
+    "name": "인간공학기사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "인간공학개론",
+        "작업생리학",
+        "산업심리학 및 관계법규",
+        "근골격계질환 예방을 위한 작업관리"
+      ],
+      "practical": [
+        "인간공학실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1391": {
+    "name": "인쇄설계기사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "인쇄물 기획",
+        "인쇄물 생산관리",
+        "인쇄 제작",
+        "인쇄 품질관리"
+      ],
+      "practical": [
+        "인쇄설계 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1021": {
+    "name": "일반기계기사",
+    "related_depts": "대학의 기계공학, 기계금형공학, 기계생산공학, 기계설계공학 등 관련학과",
+    "subjects": {
+      "written": [
+        "기계제도 및 설계",
+        "기계재료 및 제작",
+        "구조 해석",
+        "열·유체 해석"
+      ],
+      "practical": [
+        "기계설계 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2973": {
+    "name": "일식조리산업기사",
+    "related_depts": "대학 및 전문대학의 (외식/호텔/관광)조리학과, 식품영양학과, 가정학과, 고등학교 조리과 등 3.",
+    "subjects": {
+      "written": [
+        "위생 및 안전관리",
+        "식재료관리 및 외식경영",
+        "일식조리"
+      ],
+      "practical": [
+        "조리작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1121": {
+    "name": "임베디드기사",
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-1590": {
+    "name": "임산가공기사",
+    "related_depts": "대학 및 전문대학의 임산공학과, 산림자원학과, 임학 관련학과 등",
+    "subjects": {
+      "written": [
+        "임산제조관리",
+        "목재과학",
+        "목재가공",
+        "종이제조"
+      ],
+      "practical": [
+        "임산가공 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-9539": {
+    "name": "임상심리사1급",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "심리연구방법론",
+        "고급이상심리학",
+        "고급심리검사",
+        "고급임상심리학",
+        "고급심리치료"
+      ],
+      "practical": [
+        "고급임상실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-9540": {
+    "name": "임상심리사2급",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "심리학개론",
+        "이상심리학",
+        "심리검사",
+        "임상심리학",
+        "심리상담"
+      ],
+      "practical": [
+        "임상실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1570": {
+    "name": "임업종묘기사",
+    "related_depts": "대학 및 전문대학의 임학, 원예, 산림 관련 학과",
+    "subjects": {
+      "written": [
+        "조림학",
+        "임목육종학",
+        "산림보호학",
+        "토양학 및 비료학"
+      ],
+      "practical": [
+        "임업종묘실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1613": {
+    "name": "자기비파괴검사기사",
+    "related_depts": "노동부고시 참조",
+    "subjects": {
+      "written": [
+        "비파괴검사일반",
+        "금속재료 및 용접",
+        "자기비파괴검사",
+        "자기비파괴검사표준"
+      ],
+      "practical": [
+        "자기탐상시험"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2613": {
+    "name": "자기비파괴검사산업기사",
+    "related_depts": "전문대학 및 대학의 물리, 기계, 화공, 재료, 전자, 전기, 금속, 에너지, 조선 관련학과",
+    "subjects": {
+      "written": [
+        "비파괴검사일반 및 자기비파괴검사표준",
+        "금속재료 및 용접",
+        "자기비파괴검사"
+      ],
+      "practical": [
+        "자기비파괴검사 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1070": {
+    "name": "자동차정비기사",
+    "related_depts": "대학의 자동차학과, 자동차공학, 자동차정비 관련학과",
+    "subjects": {
+      "written": [
+        "일반기계 및 열역학",
+        "자동차엔진",
+        "자동차섀시",
+        "자동차전기",
+        "자동차검사"
+      ],
+      "practical": [
+        "자동차정비 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2070": {
+    "name": "자동차정비산업기사",
+    "related_depts": "대학 및 전문대학의 자동차과, 자동차공학관련학과",
+    "subjects": {
+      "written": [
+        "자동차 엔진정비",
+        "자동차 섀시정비",
+        "자동차 전기·전자장치정비",
+        "친환경 자동차정비"
+      ],
+      "practical": [
+        "자동차정비 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2034": {
+    "name": "자동화설비산업기사",
+    "related_depts": "전문대학의 메카트로닉스공학, 기계공학, 기계시스템공학 등 관련학과",
+    "subjects": {
+      "written": [
+        "자동제어",
+        "기계요소설계",
+        "공유압"
+      ],
+      "practical": [
+        "생산자동화 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1938": {
+    "name": "자연생태복원기사",
+    "related_depts": "대학 환경생태 관련 학과 (생물환경학과, 환경녹지학과, 환경조경학과, 환경생물학과, 생물학과, 생물학전공, 조경학과, 농생물학과, 산림자원학과 등)",
+    "subjects": {
+      "written": [
+        "생태환경조사분석",
+        "생태복원계획",
+        "생태복원설계·시공",
+        "생태복원 사후관리"
+      ],
+      "practical": [
+        "환경생태실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2938": {
+    "name": "자연생태복원산업기사",
+    "related_depts": "대학의 환경생태 관련 학과 (환경위생학과, 환경공업과, 환경조경과, 토목환경과, 환경시스템공학과, 환경관리과, 산업환경공학과, 환경학과, 식량환경학과, 환경과학과, 환경원예학과, 청정환경과, 환경과 등)",
+    "subjects": {
+      "written": [
+        "생태환경 조사",
+        "생태복원 설계",
+        "생태복원 시공",
+        "생태복원 사후관리"
+      ],
+      "practical": [
+        "환경생태실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2521": {
+    "name": "잠수산업기사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "잠수물리 및 해양학",
+        "잠수의학 및 생리학",
+        "잠수장비",
+        "잠수작업"
+      ],
+      "practical": [
+        "잠수현장관리 및 잠수작업."
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1160": {
+    "name": "전기공사기사",
+    "related_depts": "대학의 전기공학, 전기시스템공학, 전기제어공학 등 전기관련학과",
+    "subjects": {
+      "written": [
+        "전기응용 및 공사재료",
+        "전력공학",
+        "전기기기",
+        "회로이론 및 제어공학",
+        "전기설비기술기준"
+      ],
+      "practical": [
+        "전기설비 견적 및 시공"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2150": {
+    "name": "전기공사산업기사",
+    "related_depts": "전문대학 및 대학의 전기공학, 전기제어공학, 전기전자과, 전기설비과, 전기통신과 등 관련학과",
+    "subjects": {
+      "written": [
+        "전기응용",
+        "전력공학",
+        "전기기기",
+        "회로이론",
+        "전기설비기술기준"
+      ],
+      "practical": [
+        "전기설비 견적 및 시공"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2151": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-1150": {
+    "name": "전기기사",
+    "related_depts": "대학의 전기공학, 전기제어공학, 전기전자공학 등 관련학과",
+    "subjects": {
+      "written": [
+        "전기자기학",
+        "전력공학",
+        "전기기기",
+        "회로이론 및 제어공학",
+        "전기설비기술기준"
+      ],
+      "practical": [
+        "전기설비설계 및 관리"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2140": {
+    "name": "전기산업기사",
+    "related_depts": "대학의 전기공학, 전기제어공학, 전기전자공학 등 관련학과",
+    "subjects": {
+      "written": [
+        "전기자기학",
+        "전력공학",
+        "전기기기",
+        "회로이론",
+        "전기설비기술기준"
+      ],
+      "practical": [
+        "전기설비설계 및 관리"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1741": {
+    "name": "전기철도기사",
+    "related_depts": "대학 및 전문대학의 전기과, 전기제어공학, 전기전자공학, 전자공학, 철도전기제어과 등 관련학과",
+    "subjects": {
+      "written": [
+        "전기철도공학",
+        "전기철도 구조물공학",
+        "전기자기학",
+        "전력공학"
+      ],
+      "practical": [
+        "전기철도 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2036": {
+    "name": "전기철도산업기사",
+    "related_depts": "대학 및 전문대학의 전기과, 전기제어공학, 전기전자공학, 전자공학, 철도전기제어과 등 관련학과",
+    "subjects": {
+      "written": [
+        "전기자기학",
+        "전력공학",
+        "전기철도공학",
+        "전기철도구조물공학"
+      ],
+      "practical": [
+        "전기철도 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1170": {
+    "name": "전자기사",
+    "related_depts": "대학의 전자공학, 전자물리학, 전자계산학, 전자전기공학 등 관련학과",
+    "subjects": {
+      "written": [
+        "전기자기학",
+        "디지털응용회로",
+        "전자회로설계",
+        "전자회로검증"
+      ],
+      "practical": [
+        "전자회로설계실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2170": {
+    "name": "전자산업기사",
+    "related_depts": "전자공학과, 전자제어공학과, 전자시스템학과등 전자회로관련 학과",
+    "subjects": {
+      "written": [
+        "디지털응용회로",
+        "전자회로설계",
+        "전자회로구현설계",
+        "전자회로측정"
+      ],
+      "practical": [
+        "전자회로 구현 및 검증 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2172": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-2104": {
+    "name": "정밀측정산업기사",
+    "related_depts": "전문대학 및 대학의 기계공학, 정밀공학, 금속공학 등 관련학과",
+    "subjects": {
+      "written": [
+        "정밀계측",
+        "재료시험법",
+        "도면해독",
+        "정밀가공학"
+      ],
+      "practical": [
+        "정밀측정 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1125": {
+    "name": "정밀화학기사",
+    "related_depts": "대학의 화학과, 화학공학, 공업화학과 정밀화학과 등 관련학과",
+    "subjects": {
+      "written": [
+        "공업합성,",
+        "반응운전.",
+        "단위공정관리,",
+        "정밀화학제품관리"
+      ],
+      "practical": [
+        "정밀화학제품 제조관리실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1320": {
+    "name": "정보처리기사",
+    "related_depts": "모든 학과 응시가능",
+    "subjects": {
+      "written": [
+        "소프트웨어설계",
+        "소프트웨어개발",
+        "데이터베이스구축",
+        "프로그래밍언어활용",
+        "정보시스템구축관리"
+      ],
+      "practical": [
+        "정보처리 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2290": {
+    "name": "정보처리산업기사",
+    "related_depts": "모든학과 응시가능",
+    "subjects": {
+      "written": [
+        "정보시스템 기반 기술",
+        "프로그래밍언어 활용",
+        "데이터베이스 활용"
+      ],
+      "practical": [
+        "정보처리 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-4223": {
+    "name": "제과산업기사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "위생안전관리",
+        "제과점 관리",
+        "과자류제품제조(출제기준 상세 참고)"
+      ],
+      "practical": [
+        "과자류 제조실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-4224": {
+    "name": "제빵산업기사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "위생안전관리",
+        "제과점 관리",
+        "빵류제품제조(출제기준 상세 참고)"
+      ],
+      "practical": [
+        "빵류 제조실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1810": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-1512": {
+    "name": "제품디자인기사",
+    "related_depts": "대학 및 전문대학의 디자인, 산업디자인, 공업디자인, 공예디자인 관련학과 훈련기관 : 사회교육원의 산업디자인과정이나 사설디자인학원의 제품디자인 과정",
+    "subjects": {
+      "written": [
+        "제품디자인",
+        "인간공학",
+        "디자인 재료 및 모형 제작관리",
+        "제품 마케팅 전략"
+      ],
+      "practical": [
+        "제품디자인계획 및 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2432": {
+    "name": "제품디자인산업기사",
+    "related_depts": "대학 및 전문대학의 디자인, 산업디자인, 공업디자인, 공예디자인등",
+    "subjects": {
+      "written": [
+        "제품디자인",
+        "인간공학",
+        "디자인 재료 및 모형 제작관리"
+      ],
+      "practical": [
+        "제품디자인 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1370": {
+    "name": "조경기사",
+    "related_depts": "대학 및 전문대학의 조경학, 원예조경학, 환경조경학, 녹지조경학 관련학과",
+    "subjects": {
+      "written": [
+        "조경사",
+        "조경계획",
+        "조경설계",
+        "조경식재",
+        "조경시공구조학",
+        "조경관리론"
+      ],
+      "practical": [
+        "조경설계 및 시공 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2320": {
+    "name": "조경산업기사",
+    "related_depts": "전문대학의 조경학, 원예조경학, 환경조경학, 녹지조경학 관련학과",
+    "subjects": {
+      "written": [
+        "조경계획 및 설계",
+        "조경식재시공",
+        "조경시설물시공",
+        "조경관리"
+      ],
+      "practical": [
+        "조경설계 및 시공 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2220": {
+    "name": "조선산업기사",
+    "related_depts": "대학의 선박해양공학, 조선공학 관련학과",
+    "subjects": {
+      "written": [
+        "선박기본 설계",
+        "선체 설계",
+        "의장 설계"
+      ],
+      "practical": [
+        "선박설계실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1221": {
+    "name": "조선선체기사",
+    "related_depts": "대학의 선박해양공학, 조선해양공학 관련학과",
+    "subjects": {
+      "written": [
+        "선박기본설계",
+        "선형설계 및 계산",
+        "선체구조 설계",
+        "선체해석"
+      ],
+      "practical": [
+        "선체설계 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1222": {
+    "name": "조선의장기사",
+    "related_depts": "대학의 선박해양공학, 조선해양공학 관련학과",
+    "subjects": {
+      "written": [
+        "선박기본설계",
+        "철의장 설계",
+        "기장 및 선박배관설계",
+        "선실 및 전장설계"
+      ],
+      "practical": [
+        "선박의장설계 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1560": {
+    "name": "종자기사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "종자생산학",
+        "식물육종학",
+        "재배원론",
+        "식물보호학",
+        "종자관련법규"
+      ],
+      "practical": [
+        "종자생산관리 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2470": {
+    "name": "종자산업기사",
+    "related_depts": "전문대학 및 대학의 농학, 원예 관련학과",
+    "subjects": {
+      "written": [
+        "종자생산과 법규",
+        "육종",
+        "재배",
+        "작물보호"
+      ],
+      "practical": [
+        "종자생산 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2105": {
+    "name": "주조산업기사",
+    "related_depts": "전문대학, 기능대학 및 대학의 금속과, 재료과, 재료정보과, 재료응용과, 열처리과, 신소재과 등",
+    "subjects": {
+      "written": [
+        "금속재료",
+        "원형설계",
+        "일반주조",
+        "특수주조"
+      ],
+      "practical": [
+        "주조관련 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2974": {
+    "name": "중식조리산업기사",
+    "related_depts": "대학 및 전문대학의 (외식/호텔/관광)조리학과, 식품영양학과, 가정학과, 고등학교 조리과 등 3.",
+    "subjects": {
+      "written": [
+        "위생 및 안전관리",
+        "식재료관리 및 외식경영",
+        "중식조리"
+      ],
+      "practical": [
+        "조리작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1390": {
+    "name": "지적기사",
+    "related_depts": "대학 및 전문대학의 지적관련 학과",
+    "subjects": {
+      "written": [
+        "지적측량",
+        "응용측량",
+        "토지정보체계론",
+        "지적학",
+        "지적관계법규"
+      ],
+      "practical": [
+        "기초측량 및 세부측량"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2340": {
+    "name": "지적산업기사",
+    "related_depts": "대학 및 전문대학의 지적관련 학과",
+    "subjects": {
+      "written": [
+        "지적측량",
+        "응용측량",
+        "토지정보체계론",
+        "지적학",
+        "지적관계법규"
+      ],
+      "practical": [
+        "기초측량 및 세부측량"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-9510": {
+    "name": "직업상담사1급",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "직업심리 및 전직지원",
+        "심층직업상담 및 슈퍼비전",
+        "직업정보가공",
+        "노동시장분석",
+        "고용노동관계법규(Ⅱ)"
+      ],
+      "practical": [
+        "직업상담 및 전직지원 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-9511": {
+    "name": "직업상담사2급",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "직업심리",
+        "직업상담 및 취업지원",
+        "직업정보",
+        "노동시장",
+        "고용노동관계법규(Ⅰ)"
+      ],
+      "practical": [
+        "직업상담 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2042": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-2043": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-1740": {
+    "name": "철도신호기사",
+    "related_depts": "대학 및 전문대학의 전기제어공학, 전기전자공학, 전자공학, 철도전기제어과 등 관련학과",
+    "subjects": {
+      "written": [
+        "전자공학",
+        "회로이론 및 제어공학",
+        "신호기기",
+        "신호공학"
+      ],
+      "practical": [
+        "철도신호 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2160": {
+    "name": "철도신호산업기사",
+    "related_depts": "대학 및 전문대학의 전기제어공학, 전기전자공학, 전자공학, 철도전기제어과 등 관련학과",
+    "subjects": {
+      "written": [
+        "전자공학",
+        "신호기기",
+        "신호공학",
+        "회로이론"
+      ],
+      "practical": [
+        "철도신호 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2045": {
+    "name": "철도운송산업기사",
+    "related_depts": "대학 및 전문대학의철도경영학 관련학과",
+    "subjects": {
+      "written": [
+        "여객운송",
+        "화물운송",
+        "열차운전"
+      ],
+      "practical": [
+        "열차조성실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1030": {
+    "name": "철도차량기사",
+    "related_depts": "대학 및 전문대학의 철도, 철도시스템, 철도차량, 철도공학 관련학과",
+    "subjects": {
+      "written": [
+        "철도차량설계",
+        "철도차량구조",
+        "철도차량제어",
+        "철도차량 검사 및 시험"
+      ],
+      "practical": [
+        "철도차량 설계 및 검사 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2030": {
+    "name": "철도차량산업기사",
+    "related_depts": "대학 및 전문대학의 철도, 철도시스템, 철도차량, 철도공학 관련학과",
+    "subjects": {
+      "written": [
+        "재료역학",
+        "내연기관",
+        "철도차량공학"
+      ],
+      "practical": [
+        "철도차량 기계설계 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1760": {
+    "name": "철도토목기사",
+    "related_depts": "대학 및 전문대학에 개설되어 있는 토목공학, 철도시설토목학, 철도보선 관련학과",
+    "subjects": {
+      "written": [
+        "철도공학",
+        "측량학",
+        "응용역학",
+        "철도보선관계법규"
+      ],
+      "practical": [
+        "철도보선설계 및 시공실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1612": {
+    "name": "초음파비파괴검사기사",
+    "related_depts": "대학의 금속, 물리, 기계, 화공, 재료, 전자, 전기, 에너지, 조선 관련학과",
+    "subjects": {
+      "written": [
+        "비파괴검사일반",
+        "금속재료 및 용접",
+        "초음파비파괴검사",
+        "초음파비파괴검사표준"
+      ],
+      "practical": [
+        "초음파비파괴검사 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2612": {
+    "name": "초음파비파괴검사산업기사",
+    "related_depts": "전문대학 및 대학의 물리, 기계, 화공, 재료, 전자, 전기, 금속, 에너지, 조선 관련학과",
+    "subjects": {
+      "written": [
+        "비파괴검사일반 및 초음파비파괴검사표준",
+        "금속재료 및 용접",
+        "초음파비파괴검사"
+      ],
+      "practical": [
+        "초음비파괴검사 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1581": {
+    "name": "축산기사",
+    "related_depts": "대학 및 전문대학의 축산(학)과, 축산경영학과, 축산개발과 영양학과, 유가공학과등",
+    "subjects": {
+      "written": [
+        "가축육종",
+        "가축번식생리",
+        "대가축생산관리",
+        "중소가축생산관리",
+        "사료생산 및 관리"
+      ],
+      "practical": [
+        "축산실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2491": {
+    "name": "축산산업기사",
+    "related_depts": "대학 및 전문대학의 축산(학)과, 축산경영학과, 축산개발과 사료영양학과 등",
+    "subjects": {
+      "written": [
+        "가축번식육종",
+        "대가축생산관리",
+        "중소가축생산관리",
+        "사료생산 및 관리"
+      ],
+      "practical": [
+        "축산실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1380": {
+    "name": "측량및지형공간정보기사",
+    "related_depts": "대학 및 전문대학의 토목 및 건축공학 등 관련학과",
+    "subjects": {
+      "written": [
+        "측지학 및 위성측위시스템(GNSS)",
+        "응용측량",
+        "사진측량 및 원격탐사",
+        "지리정보시스템",
+        "측량학"
+      ],
+      "practical": [
+        "측량및지형공간정보실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2330": {
+    "name": "측량및지형공간정보산업기사",
+    "related_depts": "대학 및 전문대학의 토목 및 건축공학 관련학과",
+    "subjects": {
+      "written": [
+        "응용측량",
+        "사진측량 및 원격탐사",
+        "지리정보시스템(GIS) 및 위성측위시스템(GNSS)",
+        "측량학"
+      ],
+      "practical": [
+        "측량및지형공간정보 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1614": {
+    "name": "침투비파괴검사기사",
+    "related_depts": "대학의 물리, 기계, 화공, 재료, 전자, 전기, 금속, 에너지, 조선 관련학과",
+    "subjects": {
+      "written": [
+        "비파괴검사일반",
+        "금속재료 및 용접",
+        "침투비파괴검사",
+        "침투비파괴검사표준"
+      ],
+      "practical": [
+        "침투비파괴검사 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2614": {
+    "name": "침투비파괴검사산업기사",
+    "related_depts": "전문대학 및 대학의 물리, 기계, 화공, 재료, 전자, 전기, 금속, 에너지, 조선 관련학과",
+    "subjects": {
+      "written": [
+        "비파괴검사일반 및 침투비파괴검사표준",
+        "금속재료 및 용접",
+        "침투비파괴검사"
+      ],
+      "practical": [
+        "침투비파괴검사 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-9535": {
+    "name": "컨벤션기획사1급",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "컨벤션기획실무론(40문제)",
+        "재무회계론(30문제)",
+        "컨벤션마케팅(30문제)"
+      ],
+      "practical": [
+        "컨벤션 실무(컨벤션기획 및 실무제안서 작성",
+        "영어프리젠테이션)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-9536": {
+    "name": "컨벤션기획사2급",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "컨벤션 기획(30문제)",
+        "컨벤션 운영(30문제)",
+        "부대행사 기획·운영(20문제)"
+      ],
+      "practical": [
+        "컨벤션 실무(컨벤션기획 및 실무제안서 작성",
+        "영어서신 작성)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1982": {
+    "name": "컬러리스트기사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "색채디자인 계획",
+        "색채디자인전략",
+        "조색 및 색채관리",
+        "색채디자인 제작"
+      ],
+      "practical": [
+        "색채기획 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2982": {
+    "name": "컬러리스트산업기사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "색채디자인 계획",
+        "색채디자인 전략",
+        "조색 및 색채관리",
+        "색채디자인 제작"
+      ],
+      "practical": [
+        "색채기획 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1998": {
+    "name": "컴퓨터시스템기사",
+    "related_depts": "모든 학과 응시 가능",
+    "subjects": {
+      "written": [
+        "운영체제 및 시스템 소프트웨어",
+        "컴퓨터 구조",
+        "컴퓨터 프로그래밍",
+        "디지털 회로 및 데이터 통신"
+      ],
+      "practical": [
+        "컴퓨터시스템 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2025": {
+    "name": "컴퓨터응용가공산업기사",
+    "related_depts": "전문대학 및 대학의 기계공학, 기계가공, CAM전공 등 관련학과",
+    "subjects": {
+      "written": [
+        "도면해독 및 측정",
+        "CAM프로그래밍",
+        "컴퓨터수치제어(CNC) 절삭가공"
+      ],
+      "practical": [
+        "컴퓨터응용가공 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1048": {
+    "name": "콘크리트기사",
+    "related_depts": "대학 및 전문대학에 개설되어 있는 토목, 건축 관련학과 등",
+    "subjects": {
+      "written": [
+        "콘크리트재료 및 배합",
+        "콘크리트제조, 시험 및 품질관리",
+        "콘크리트의 시공",
+        "콘크리트구조 및 유지관리"
+      ],
+      "practical": [
+        "콘크리트 일반 및 시험"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2048": {
+    "name": "콘크리트산업기사",
+    "related_depts": "대학 및 전문대학에 개설되어 있는 토목, 건축 관련학과 등",
+    "subjects": {
+      "written": [
+        "콘크리트재료 및 배합",
+        "콘크리트제조, 시험 및 품질관리",
+        "콘크리트의 시공",
+        "콘크리트 구조 및 유지관리"
+      ],
+      "practical": [
+        "콘크리트 일반 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-9541": {
+    "name": "텔레마케팅관리사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "고객관리",
+        "시장환경조사",
+        "마케팅관리",
+        "조직운영 및 성과관리"
+      ],
+      "practical": [
+        "비대면매체 고객관리실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1250": {
+    "name": "토목기사",
+    "related_depts": "대학 및 전문대학에 개설되어 있는 토목공학, 농업토목, 해양토목 관련학과",
+    "subjects": {
+      "written": [
+        "응용역학",
+        "측량학",
+        "수리학 및 수문학",
+        "철근콘크리트 및 강구조",
+        "토질 및 기초",
+        "상하수도공학"
+      ],
+      "practical": [
+        "토목설계 및 시공 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2240": {
+    "name": "토목산업기사",
+    "related_depts": "대학 및 전문대학에 개설되어 있는 토목공학, 농업토목, 해양토목 관련학과",
+    "subjects": {
+      "written": [
+        "구조설계",
+        "측량 및 토질",
+        "수자원설계"
+      ],
+      "practical": [
+        "토목설계 및 시공실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1948": {
+    "name": "토양환경기사",
+    "related_depts": "대학 및 전문대학의 환경공학, 환경시스템공학, 환경공업 화학 관련학과",
+    "subjects": {
+      "written": [
+        "토양학개론",
+        "토양 및 지하수 오염조사기술",
+        "토양 및 지하수 오염정화 기술",
+        "토양 및 지하수 환경관계법규"
+      ],
+      "practical": [
+        "토양오염조사 및 정화실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2012": {
+    "name": "판금제관산업기사",
+    "related_depts": "전문대학 및 대학기계 관련학과",
+    "subjects": {
+      "written": [
+        "판금제관재료, 공구 및 기계",
+        "판금제관공작법",
+        "기계제도 및 용접일반"
+      ],
+      "practical": [
+        "판금제관 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2301": {
+    "name": "패션디자인산업기사",
+    "related_depts": "전문대학의 의상디자인, 패션디자인 관련학과",
+    "subjects": {
+      "written": [
+        "(4과목) :",
+        "패션트렌드 분석",
+        "패션상품 디자인기획",
+        "샘플패턴 제작",
+        "시제품 개발"
+      ],
+      "practical": [
+        "패션디자인 및 패턴제작 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2085": {
+    "name": "패션머천다이징산업기사",
+    "related_depts": "대학 및 전문대학의 패션마케팅 관련학과",
+    "subjects": {
+      "written": [
+        "패션 정보 분석",
+        "패션 상품 기획",
+        "패션상품 개발기획",
+        "패션상품 판매전략"
+      ],
+      "practical": [
+        "패션머천다이징 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1950": {
+    "name": "폐기물처리기사",
+    "related_depts": "대학이나 전문대학의 환경공학, 관련학과",
+    "subjects": {
+      "written": [
+        "폐기물개론",
+        "폐기물 재활용 및 자원화 기술",
+        "폐기물 처분 기술",
+        "폐기물공정 시험기준"
+      ],
+      "practical": [
+        "폐기물처리 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2950": {
+    "name": "폐기물처리산업기사",
+    "related_depts": "대학 및 전문대학의 환경공학, 관련학과 훈련기관 : 사회교육원의 환경관리 과정",
+    "subjects": {
+      "written": [
+        "폐기물 개론",
+        "폐기물 처리 기술",
+        "폐기물공정 시험기준"
+      ],
+      "practical": [
+        "폐기물처리 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1511": {
+    "name": "포장기사",
+    "related_depts": "대학의 포장 등 관련학과",
+    "subjects": {
+      "written": [
+        "포장일반",
+        "물류관리 및 유통시험",
+        "포장재료 및 시험",
+        "포장기법"
+      ],
+      "practical": [
+        "포장실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2431": {
+    "name": "포장산업기사",
+    "related_depts": "전문대학 및 대학의 포장 등 관련학과",
+    "subjects": {
+      "written": [
+        "포장일반",
+        "포장재료 및 시험",
+        "포장기법"
+      ],
+      "practical": [
+        "포장실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2106": {
+    "name": "표면처리산업기사",
+    "related_depts": "전문대학, 기능대학, 대학의 재료, 신소재, 표면처리과 등 관련학과",
+    "subjects": {
+      "written": [
+        "표면처리",
+        "특수표면 및 환경안전관리",
+        "금속재료 및 재료시험"
+      ],
+      "practical": [
+        "표면처리 작업 및 품질관리 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1500": {
+    "name": "품질경영기사",
+    "related_depts": "대학의 산업공학,산업경영공학, 산업기술경영 등 관련학과",
+    "subjects": {
+      "written": [
+        "실험계획법",
+        "통계적품질관리",
+        "생산시스템",
+        "신뢰성관리",
+        "품질경영"
+      ],
+      "practical": [
+        "품질경영 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2420": {
+    "name": "품질경영산업기사",
+    "related_depts": "대학 및 전문대학의 산업공학,산업경영공학, 산업기술경영 등 관련학과",
+    "subjects": {
+      "written": [
+        "실험계획법",
+        "통계적품질관리",
+        "생산시스템",
+        "품질경영"
+      ],
+      "practical": [
+        "품질경영 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1025": {
+    "name": "프레스금형기사",
+    "related_depts": "대학의금형 관련학과",
+    "subjects": {
+      "written": [
+        "프레스금형 설계",
+        "기계가공",
+        "정밀측정",
+        "금속재료"
+      ],
+      "practical": [
+        "프레스금형 설계 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2029": {
+    "name": "프레스금형산업기사",
+    "related_depts": "전문대학 및 대학의 금속공학, 금속재료공학, 금형 등 관련학과 훈련기관 : 생산기술연구원 부설 기술교육센터의 금형과 2년 과정",
+    "subjects": {
+      "written": [
+        "프레스금형설계",
+        "프레스금형제작",
+        "프레스금형 측정 및 재료"
+      ],
+      "practical": [
+        "프레스금형실무(작업형)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2551": {
+    "name": "피아노조율산업기사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "피아노구조 및 조율법",
+        "음향학 및 정음",
+        "피아노조정 및 수리"
+      ],
+      "practical": [
+        "피아노조율 및 조정작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2268": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-2971": {
+    "name": "한식조리산업기사",
+    "related_depts": "대학 및 전문대학의 (외식/호텔/관광)조리학과, 식품영양학과, 가정학과, 고등학교 조리과 등 3.",
+    "subjects": {
+      "written": [
+        "위생 및 안전관리",
+        "식재료관리 및 외식경영",
+        "한식조리"
+      ],
+      "practical": [
+        "조리작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1240": {
+    "name": "항공기사",
+    "related_depts": "대학의 항공기계공학, 항공통신정보공학, 항공전자공학 관련학과",
+    "subjects": {
+      "written": [
+        "항공역학",
+        "항공기 엔진",
+        "항공기 구조",
+        "항공 제어 및 시스템"
+      ],
+      "practical": [
+        "항공기설계 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2230": {
+    "name": "항공산업기사",
+    "related_depts": "전문대학 이상의 항공기계공학, 항공전자공학, 항공통신공학 관련학과",
+    "subjects": {
+      "written": [
+        "항공역학",
+        "항공기엔진",
+        "항공기 기체",
+        "항공기 계통"
+      ],
+      "practical": [
+        "항공정비 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1351": {
+    "name": "항로표지기사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "항로표지일반",
+        "전기, 전자기초",
+        "광파, 음파 표지",
+        "전파표지 및 시스템 이용"
+      ],
+      "practical": [
+        "항로표지 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2351": {
+    "name": "항로표지산업기사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "항로표지일반",
+        "전기, 전자기초",
+        "광파, 음파 표지",
+        "전파표지 및 시스템 이용"
+      ],
+      "practical": [
+        "항로표지 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1403": {
+    "name": "해양공학기사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "해양학개론",
+        "해양수리학",
+        "해양구조공학",
+        "측량학",
+        "재료공학"
+      ],
+      "practical": [
+        "해양공학 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1402": {
+    "name": "해양자원개발기사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "해양학개론",
+        "지질해양학",
+        "해양자원학학",
+        "탐사공학",
+        "해양계측학"
+      ],
+      "practical": [
+        "해양공학 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2350": {
+    "name": "해양조사산업기사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "물리해양학",
+        "화학해양학",
+        "생물해양학",
+        "지질해양학"
+      ],
+      "practical": [
+        "해양조사 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1401": {
+    "name": "해양환경기사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "해양학개론",
+        "해양생태학",
+        "해양계측학",
+        "해수의 수질분석",
+        "해양관련법규"
+      ],
+      "practical": [
+        "해양연안오염 방지 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1110": {
+    "name": "화공기사",
+    "related_depts": "대학의 화학과, 화학공학, 공업화학 등 관련학과",
+    "subjects": {
+      "written": [
+        "공업합성,",
+        "단위공정관리,",
+        "반응운전,",
+        "화공계측제어"
+      ],
+      "practical": [
+        "화학장치운전 및 화학제품제 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1140": {
+    "name": "화약류관리기사",
+    "related_depts": "대학의 토목학, 자원공학, 화학공학 등 관련학과",
+    "subjects": {
+      "written": [
+        "화약류 일반",
+        "발파 설계 및 작업",
+        "암반 굴착 및 시공",
+        "화약류 안전관리 관계 법규"
+      ],
+      "practical": [
+        "화약류 취급 및 발파 작업실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2130": {
+    "name": "화약류관리산업기사",
+    "related_depts": "전문대학 및 대학의 자원공학, 화학공학, 토목공학 등 관련학과",
+    "subjects": {
+      "written": [
+        "화약류 일반",
+        "발파 설계 및 작업",
+        "화약류 안전관리 관계 법규"
+      ],
+      "practical": [
+        "화약류 취급 및 발파 작업 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1130": {
+    "name": "화약류제조기사",
+    "related_depts": "대학의 화학공학, 공업화학 등 관련학과",
+    "subjects": {
+      "written": [
+        "공업합성",
+        "단위공정관리",
+        "화약류제조",
+        "화약류 안전관리 관계 법규"
+      ],
+      "practical": [
+        "화약류제조 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2120": {
+    "name": "화약류제조산업기사",
+    "related_depts": "전문대학 및 대학의 화학공학, 공업화학 등 관련학과",
+    "subjects": {
+      "written": [
+        "화학공업양론및 단위조작",
+        "화약류제조",
+        "화약류안전관리관계법규"
+      ],
+      "practical": [
+        "화약류제조 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1441": {
+    "name": "화재감식평가기사",
+    "related_depts": "대학의 소방행정, 소방방재학과 등 관련학과",
+    "subjects": {
+      "written": [
+        "화재조사론,",
+        "화재감식론,",
+        "증거물관리 및 법과학,",
+        "화재조사보고 및 피해평가,",
+        "화재조사관계법규"
+      ],
+      "practical": [
+        "화재감식 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2441": {
+    "name": "화재감식평가산업기사",
+    "related_depts": "대학의 소방행정, 소방방재학과 등 관련학과",
+    "subjects": {
+      "written": [
+        "화재조사론,",
+        "화재감식론,",
+        "증거물관리 및 법과학,",
+        "화재조사관계법규 및 피해평가"
+      ],
+      "practical": [
+        "화재감식 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1563": {
+    "name": "화학분석기사",
+    "related_depts": "대학의 화학과, 화학공학 등 관련학과",
+    "subjects": {
+      "written": [
+        "화학분석의 이해와 환경·안전관리",
+        "분석계획 수립과 분석화학기초",
+        "화학물질 특성분석",
+        "화학물질 구조분석 및표면 분석"
+      ],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-1576": {
+    "name": "화훼장식기사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "화훼재료 및 형태학",
+        "화훼품질유지 및 관리론",
+        "화훼장식학",
+        "화훼장식 디자인 및 제작론",
+        "화훼유통 및 경영론"
+      ],
+      "practical": [
+        "시험 : 화훼장식 디자인 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-2625": {
+    "name": "화훼장식산업기사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "화훼장식기획 및 매장관리",
+        "화훼장식 상품제작",
+        "화훼디자인"
+      ],
+      "practical": [
+        "화훼장식 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-1029": {
+    "name": "환경위해관리기사",
+    "related_depts": "대학 및 전문대학의 환경, 화학 관련학과",
+    "subjects": {
+      "written": [
+        "유해성 확인 및 독성평가",
+        "유해화학물질안전관리,",
+        "노출평가,",
+        "위해성평가,",
+        "위해도 결정 및 관리"
+      ],
+      "practical": [
+        "위해성 관리실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7785": {
+    "name": "3D프린터운용기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "데이터 생성,",
+        "3D프린터 설정,",
+        "제품출력 및 안전관리"
+      ],
+      "practical": [
+        "3D프린팅 운용실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7140": {
+    "name": "가구제작기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "가구제도",
+        "가구재료",
+        "가구공작"
+      ],
+      "practical": [
+        "가구제작작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6335": {
+    "name": "가스기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "가스안전관리",
+        "가스장치 및 기기",
+        "가스일반"
+      ],
+      "practical": [
+        "가스 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6224": {
+    "name": "가스텅스텐아크용접기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "아크용접",
+        "용접안전",
+        "용접재료",
+        "도면해독",
+        "가스절단",
+        "기타용접"
+      ],
+      "practical": [
+        "가스텅스텐아크용접실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7170": {
+    "name": "거푸집기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": [
+        "거푸집작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6298": {
+    "name": "건설기계정비기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "건설기계점검 및 정비",
+        "안전관리"
+      ],
+      "practical": [
+        "건설기계정비작업(작업형)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7132": {
+    "name": "건설재료시험기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "건설재료",
+        "건설재료시험",
+        "토질"
+      ],
+      "practical": [
+        "토질 및 건설재료 시험"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7150": {
+    "name": "건축도장기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": [
+        "건축도장 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7130": {
+    "name": "건축목공기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": [
+        "건축목공작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6981": {
+    "name": "공간정보융합기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "공간정보 자료수집 및가공",
+        "분석"
+      ],
+      "practical": [
+        "공간정보융합 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-8070": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-6320": {
+    "name": "공조냉동기계기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "공조냉동",
+        "자동제어 및 안전관리"
+      ],
+      "practical": [
+        "공조냉동기계 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7385": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-7371": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-7372": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-7862": {
+    "name": "굴착기운전기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "굴착기 조종",
+        "점검 및 안전관리"
+      ],
+      "practical": [
+        "굴착기 조정 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6051": {
+    "name": "궤도장비정비기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "궤도장비정비,",
+        "공유압일반,",
+        "일반기계공학 및 안전"
+      ],
+      "practical": [
+        "궤도장비정비작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7460": {
+    "name": "귀금속가공기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "귀금속재료",
+        "귀금속가공",
+        "작업안전",
+        "제품관리"
+      ],
+      "practical": [
+        "귀금속 가공 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7450": {
+    "name": "금속도장기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "금속도장재료",
+        "금속도장 작업 및 안전",
+        "색채 및 조색"
+      ],
+      "practical": [
+        "금속도장 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6490": {
+    "name": "금속재료시험기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "금속재료",
+        "금속제도",
+        "재료시험"
+      ],
+      "practical": [
+        "재료시험 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7102": {
+    "name": "금속재창호기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": [
+        "금속재창호 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6105": {
+    "name": "금형기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "금형설계 및 제작"
+      ],
+      "practical": [
+        "금형제작실무(작업형)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6042": {
+    "name": "기계가공조립기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "도면해독",
+        "기계가공",
+        "측정 및 조립"
+      ],
+      "practical": [
+        "기계조립 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7861": {
+    "name": "기중기운전기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "건설기계기관",
+        "전기, 섀시, 기중기작업장치",
+        "유압일반",
+        "건설기계관리법규 및 도로통행방법",
+        "안전관리"
+      ],
+      "practical": [
+        "기중기운전작업 및 도로주행"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7931": {
+    "name": "남성복기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "의복재료",
+        "의복디자인",
+        "남성복 패턴",
+        "남성복 생산"
+      ],
+      "practical": [
+        "남성복 패턴 및 봉제작업 실무"
+      ]
+    },
+    "old_names": [
+      "양복기능사"
+    ]
+  },
+  "qnet-6301": {
+    "name": "농기계운전기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "농업기계운전",
+        "농업기계전기",
+        "농업기계안전관리"
+      ],
+      "practical": [
+        "농업기계운전 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6300": {
+    "name": "농업기계정비기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "농기계정비",
+        "농기계전기",
+        "농기계안전관리"
+      ],
+      "practical": [
+        "농기계정비 작업"
+      ]
+    },
+    "old_names": [
+      "농기계정비기능사"
+    ]
+  },
+  "qnet-7180": {
+    "name": "도배기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": [
+        "도배작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7890": {
+    "name": "도자공예기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "도자공예"
+      ],
+      "practical": [
+        "도자공예실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7660": {
+    "name": "도화기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "시험 없음)"
+      ],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-7992": {
+    "name": "떡제조기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "떡제조 및 위생관리 실기 : 떡제조 실무"
+      ],
+      "practical": [
+        "떡제조 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7866": {
+    "name": "로더운전기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "건설기계기관",
+        "전기및작업장치",
+        "유압일반",
+        "건설기계관리법규 및 도로통행방법",
+        "안전관리"
+      ],
+      "practical": [
+        "로더운전작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7871": {
+    "name": "롤러운전기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "건설기계기관",
+        "전기, 섀시, 롤러작업장치",
+        "유압일반",
+        "건설기계관리법규",
+        "안전관리"
+      ],
+      "practical": [
+        "롤러운전 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6903": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-7872": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-7480": {
+    "name": "목공예기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "공예디자인",
+        "목공예재료",
+        "목공예"
+      ],
+      "practical": [
+        "목공예작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7645": {
+    "name": "목재가공기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "목재생산",
+        "가공 및 품질관리"
+      ],
+      "practical": [
+        "목재가공 실무 (세부내용 공개문제 참고)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7101": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-7643": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-7957": {
+    "name": "미용사(네일)",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "네일화장품 적용 및 네일미용관리(공중위생관리학",
+        "피부의 이해",
+        "화장품 분류 포함) 등에 관한 사항"
+      ],
+      "practical": [
+        "네일미용실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7967": {
+    "name": "미용사(메이크업)",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "이미지 연풀 및 메이크업 디자인(공중위생관리학",
+        "피부의 이해",
+        "화장품 분류 포함)",
+        "등에 관한 사항"
+      ],
+      "practical": [
+        "메이크업 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7937": {
+    "name": "미용사(일반)",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "헤어스타일연출 및 두피모발관리(공중위생관리학",
+        "피부의 이해",
+        "화장품 분류 포함)등에 관한 사항"
+      ],
+      "practical": [
+        "미용실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7947": {
+    "name": "미용사(피부)",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "피부미용학",
+        "피부학. 해부생리학",
+        "피부미용기기학",
+        "공중위생관리학(공중보건학",
+        "소독",
+        "공중위생법규)",
+        "화장품학등에 관한 사항"
+      ],
+      "practical": [
+        "피부미용실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7110": {
+    "name": "미장기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "시험 없음)"
+      ],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-9775": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-6033": {
+    "name": "반도체설비보전기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "시험 :반도체설비보전",
+        "운영 및 요소기술"
+      ],
+      "practical": [
+        "시험 : 반도체장비 설비보전실무(작업형)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7471": {
+    "name": "방사선비파괴검사기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "비파괴검사총론",
+        "방사선비파괴검사",
+        "방사선비파괴검사표준",
+        "금속재료 및 용접"
+      ],
+      "practical": [
+        "방사선비파괴검사 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7030": {
+    "name": "방수기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": [
+        "방수작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6213": {
+    "name": "배관기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "배관시공 및 안전관리",
+        "배관공작 및 재료",
+        "배관제도"
+      ],
+      "practical": [
+        "종합응용배관작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7631": {
+    "name": "버섯종균기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "종균제조",
+        "버섯재배"
+      ],
+      "practical": [
+        "버섯종균 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7889": {
+    "name": "보석가공기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "보석일반 및 감별",
+        "보석가공",
+        "다이아몬드감정"
+      ],
+      "practical": [
+        "보석가공 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7980": {
+    "name": "보석감정사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "보석일반 및 감별",
+        "보석가공",
+        "다이아몬드감정"
+      ],
+      "practical": [
+        "보석감정 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7914": {
+    "name": "복어조리기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "복어 재료관리",
+        "음식조리 및 위생관리"
+      ],
+      "practical": [
+        "조리작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-9776": {
+    "name": "봉제기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "해당 없음(실기시험만 시행)"
+      ],
+      "practical": [
+        "시험만 시행) - 실기 : 봉제 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7863": {
+    "name": "불도저운전기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "건설기계기관",
+        "전기, 섀시, 불도저작업장치",
+        "유압일반",
+        "건설기계관리법규 및 도로통행방법",
+        "안전관리"
+      ],
+      "practical": [
+        "불도저 운전 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7120": {
+    "name": "비계기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": [
+        "비계시공작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7795": {
+    "name": "사진기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "사진일반",
+        "사진재료 및 현상",
+        "사진기계 및 촬영"
+      ],
+      "practical": [
+        "디지털 사진 촬영 및 사진제작"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-8090": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-7632": {
+    "name": "산림기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "조림 및 육림기술",
+        "산림보호",
+        "임업기계일반"
+      ],
+      "practical": [
+        "산림작업 (세부내용 공개문제 참고)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6990": {
+    "name": "석공기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "시험 없음)"
+      ],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-6792": {
+    "name": "석공예기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "공예디자인",
+        "석공예재료",
+        "석공예"
+      ],
+      "practical": [
+        "석공예작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6960": {
+    "name": "선박기관정비기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "선박기관정비",
+        "선박전장정비",
+        "선박배관정비",
+        "안전보건환경관리"
+      ],
+      "practical": [
+        "선박기관정비 실무"
+      ]
+    },
+    "old_names": [
+      "동력기계정비기능사"
+    ]
+  },
+  "qnet-6920": {
+    "name": "선체건조기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "조선공학일반",
+        "선박건조",
+        "선박구조 및 조선제도"
+      ],
+      "practical": [
+        "선체건조작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6910": {
+    "name": "선체설계기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "조선일반",
+        "선박건조",
+        "선박구조 및 조선제조"
+      ],
+      "practical": [
+        "선체설계 실무"
+      ]
+    },
+    "old_names": [
+      "전산응용조선제도기능사"
+    ]
+  },
+  "qnet-6837": {
+    "name": "설비보전기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "기계구동장치",
+        "공유압장치",
+        "전기전자장치",
+        "용접 및 안전관리"
+      ],
+      "practical": [
+        "설비보전 기본 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7960": {
+    "name": "세탁기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "세탁대상",
+        "세탁방법",
+        "세탁관리"
+      ],
+      "practical": [
+        "세탁 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7700": {
+    "name": "수산양식기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "수산양식",
+        "수산생물",
+        "양식장 수질관리 및 양식생물 질병"
+      ],
+      "practical": [
+        "수산양식실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-9771": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-7940": {
+    "name": "승강기기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "승강기설치",
+        "유지관리",
+        "안전관리"
+      ],
+      "practical": [
+        "승강기 설치 및 유지관리 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7482": {
+    "name": "식육처리기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "식육학개론",
+        "식육위생학",
+        "식육가공 및 저장"
+      ],
+      "practical": [
+        "식육의 부위별 골발 및 정형작업."
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7591": {
+    "name": "식품가공기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "식품화학,",
+        "식품위생,",
+        "식품가공"
+      ],
+      "practical": [
+        "식품가공 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7904": {
+    "name": "신발제조기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "신발재료",
+        "신발제조",
+        "신발제품검사"
+      ],
+      "practical": [
+        "신발제작 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7114": {
+    "name": "신재생에너지발전설비기능사(태양광)",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "태양광발전구성",
+        "시공",
+        "운영및보수"
+      ],
+      "practical": [
+        "태양광발전 설비 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7152": {
+    "name": "실내건축기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "실내디자인",
+        "실내환경",
+        "실내건축재료",
+        "건축일반"
+      ],
+      "practical": [
+        "실내건축 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7873": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-6543": {
+    "name": "압연기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "열간압연",
+        "냉간압연",
+        "금속제도",
+        "금속재료"
+      ],
+      "practical": [
+        "압연작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7911": {
+    "name": "양식조리기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "양식 재료관리",
+        "음식조리 및 위생관리"
+      ],
+      "practical": [
+        "조리작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7930": {
+    "name": "양화장치운전기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "양화기초지식",
+        "양화장구",
+        "양화장치",
+        "항만영어",
+        "안전관리(양화)"
+      ],
+      "practical": [
+        "양화장치운전 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7761": {
+    "name": "에너지관리기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "열설비 설치",
+        "운전 및 관리"
+      ],
+      "practical": [
+        "열설비취급실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7932": {
+    "name": "여성복기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "의복재료",
+        "의복디자인",
+        "여성복 패턴",
+        "여성복 생산"
+      ],
+      "practical": [
+        "여성복 패턴 및 봉제작업 실무"
+      ]
+    },
+    "old_names": [
+      "양장기능사"
+    ]
+  },
+  "qnet-6420": {
+    "name": "열처리기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "금속재료일반",
+        "금속제도",
+        "금속열처리"
+      ],
+      "practical": [
+        "금속열처리 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7302": {
+    "name": "염색기능사(날염)",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "섬유원료",
+        "침염",
+        "날염"
+      ],
+      "practical": [
+        "날염 작업(작업형)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7301": {
+    "name": "염색기능사(침염)",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "섬유원료",
+        "침염",
+        "날염"
+      ],
+      "practical": [
+        "침염 작업(작업형)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7161": {
+    "name": "온수온돌기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": [
+        "온수온돌작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7901": {
+    "name": "원예기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-7798": {
+    "name": "웹디자인개발기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "웹페이지구현",
+        "웹페이지제작"
+      ],
+      "practical": [
+        "웹디자인 실무작업"
+      ]
+    },
+    "old_names": [
+      "웹디자인기능사"
+    ]
+  },
+  "qnet-6697": {
+    "name": "위험물기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "화재예방과 소화방법",
+        "위험물의 화학적 성질 및 취급"
+      ],
+      "practical": [
+        "위험물 취급 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6592": {
+    "name": "유기농업기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "유기작물재배",
+        "토양관리",
+        "유기농업일반"
+      ],
+      "practical": [
+        "유기농산물 재배 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7151": {
+    "name": "유리시공기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": [
+        "유리시공 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6176": {
+    "name": "의료전자기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "의용공학이론",
+        "의료기초공학",
+        "의료기기운용"
+      ],
+      "practical": [
+        "의공 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-9774": {
+    "name": "이륜자동차정비기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-6225": {
+    "name": "이산화탄소가스아크용접기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "아크용접",
+        "용접안전",
+        "용접재료",
+        "도면해독",
+        "가스절단",
+        "기타용접"
+      ],
+      "practical": [
+        "이산화탄소가스아크용접실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7908": {
+    "name": "이용사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "이용이론",
+        "공중보건학",
+        "소독학",
+        "피부학",
+        "공중위생법규"
+      ],
+      "practical": [
+        "이용작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7524": {
+    "name": "인쇄기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "인쇄준비,",
+        "인쇄작업"
+      ],
+      "practical": [
+        "인쇄작업(오프셋",
+        "스크린 선택) 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7912": {
+    "name": "일식조리기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "일식 재료관리",
+        "음식조리 및 위생관리"
+      ],
+      "practical": [
+        "조리작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6801": {
+    "name": "임베디드기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "전자회로 설계",
+        "디지털 논리회로",
+        "프로그램 구현"
+      ],
+      "practical": [
+        "회로 및 프로그램 구현 실무"
+      ]
+    },
+    "old_names": [
+      "전자계산기기능사"
+    ]
+  },
+  "qnet-7630": {
+    "name": "임업종묘기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "조림",
+        "산림보호",
+        "토양비료"
+      ],
+      "practical": [
+        "임업종묘 생산작업 (세부내용 공개문제 참고)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7473": {
+    "name": "자기비파괴검사기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "비파괴검사총론",
+        "자기비파괴검사",
+        "자기비파괴검사표준",
+        "금속재료 및 용접"
+      ],
+      "practical": [
+        "자기비파괴검사 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6836": {
+    "name": "자동차보수도장기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "자동차보수도장",
+        "색채",
+        "도장장비 및 안전"
+      ],
+      "practical": [
+        "자동차 보수도장실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6281": {
+    "name": "자동차정비기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "자동차 엔진",
+        "섀시",
+        "전기·전자장치 정비및 안전관리"
+      ],
+      "practical": [
+        "자동차정비 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6285": {
+    "name": "자동차차체수리기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "차체구조",
+        "차체수리",
+        "차체장비"
+      ],
+      "practical": [
+        "자동차 차체수리작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6415": {
+    "name": "자동화설비기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "자동화요소제어기술"
+      ],
+      "practical": [
+        "생산자동화실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7612": {
+    "name": "잠수기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "잠수물리",
+        "잠수위생",
+        "잠수장비",
+        "잠수작업"
+      ],
+      "practical": [
+        "잠수작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7780": {
+    "name": "전기기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "전기이론",
+        "전기기기",
+        "전기설비"
+      ],
+      "practical": [
+        "전기설비작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7061": {
+    "name": "전산응용건축제도기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "건축계획 및 설계도면 작성 실기 : 전산응용건축제도실무"
+      ],
+      "practical": [
+        "전산응용건축제도실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6151": {
+    "name": "전산응용기계제도기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "기계설계제도"
+      ],
+      "practical": [
+        "기계설계제도실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7072": {
+    "name": "전산응용토목제도기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "토목제도(CAD)",
+        "철근콘크리트",
+        "토목일반구조"
+      ],
+      "practical": [
+        "전산응용 토목제도 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6790": {
+    "name": "전자기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "전자회로 설계,",
+        "전자회로 성능구현 및 검증"
+      ],
+      "practical": [
+        "전자회로 제작 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6791": {
+    "name": "전자출판기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "편집",
+        "편집디자인",
+        "출판물제작"
+      ],
+      "practical": [
+        "전산편집 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6785": {
+    "name": "전자캐드기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "전기전자공학",
+        "전자계산기일반",
+        "전자제도(CAD) 이론"
+      ],
+      "practical": [
+        "전자제도(CAD) 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6120": {
+    "name": "정밀측정기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "정밀측정",
+        "도면해독",
+        "기계가공"
+      ],
+      "practical": [
+        "정밀측정 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6892": {
+    "name": "정보기기운용기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "네트워크 구성",
+        "정보기기 유지보수",
+        "정보기기 설치운영"
+      ],
+      "practical": [
+        "네트워크 운용실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6515": {
+    "name": "제강기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "금속재료",
+        "금속제도",
+        "전로제강",
+        "전기로제강",
+        "연속주조"
+      ],
+      "practical": [
+        "제강 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7892": {
+    "name": "제과기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "과자류 재료",
+        "제조 및 위생관리(출제기준 상세 참고)"
+      ],
+      "practical": [
+        "제과 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7893": {
+    "name": "제빵기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "빵류 재료",
+        "제조 및 위생관리(출제기준 상세 참고)"
+      ],
+      "practical": [
+        "제빵 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6500": {
+    "name": "제선기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "금속재료",
+        "금속제도",
+        "소결 및 코크스 제조",
+        "고로작업"
+      ],
+      "practical": [
+        "제선실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6793": {
+    "name": "제품응용모델링기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "제품디자인",
+        "3D 모델링",
+        "디자인 재료",
+        "모형 제작"
+      ],
+      "practical": [
+        "제품응용모델링 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7900": {
+    "name": "조경기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "조경일반",
+        "조경재료",
+        "조경시공및관리"
+      ],
+      "practical": [
+        "1일차: 1차 실기시험(1과제: 도면설계작업",
+        "2과제: 수목영상감별) 2일차: 2차 실기시험(3과제: 조경시공 실무작업 2개 과정)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7070": {
+    "name": "조적기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "시험 없음)"
+      ],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-7916": {
+    "name": "조주기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "음료특성",
+        "칵테일 조주 및 영업장 관리(바텐더 외국어사용포함)등에 관한 사항"
+      ],
+      "practical": [
+        "바텐더 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7620": {
+    "name": "종자기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-6461": {
+    "name": "주조기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "금속재료일반",
+        "금속제도",
+        "주조작업일반"
+      ],
+      "practical": [
+        "주조 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7913": {
+    "name": "중식조리기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "중식 재료관리",
+        "음식조리 및 위생관리"
+      ],
+      "practical": [
+        "조리작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7875": {
+    "name": "지게차운전기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "지게차 주행",
+        "화물 적재",
+        "운반",
+        "하역",
+        "안전관리"
+      ],
+      "practical": [
+        "지게차운전 작업 및 도로주행"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7680": {
+    "name": "지도제작기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "시험 없음)"
+      ],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-7650": {
+    "name": "지적기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "지적일반",
+        "지적측량",
+        "지적공부정리"
+      ],
+      "practical": [
+        "지적공부정리 및 지적측량"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7483": {
+    "name": "천공기운전기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "건설기계기관",
+        "전기, 섀시, 천공기작업장치",
+        "유압일반",
+        "건설기계관리법규",
+        "안전관리"
+      ],
+      "practical": [
+        "천공기운전 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7864": {
+    "name": "천장크레인운전기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "천장크레인 기계장치",
+        "천장크레인 운전",
+        "천장크레인 일반",
+        "천장크레인 전기장치"
+      ],
+      "practical": [
+        "천장크레인운전 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7080": {
+    "name": "철근기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": [
+        "철근 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6772": {
+    "name": "철도전기신호기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "전기기초",
+        "전기철도시공유지보수",
+        "점검",
+        "철도신호제어시공유지보수"
+      ],
+      "practical": [
+        "전기철도작업 및 철도신호제어 실무(작업형)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6352": {
+    "name": "철도차량정비기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "철도차량일반",
+        "안전사항"
+      ],
+      "practical": [
+        "철도차량 정비 및 검사 작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7010": {
+    "name": "철도토목기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "철도궤도 부설 및 유지관리"
+      ],
+      "practical": [
+        "철도궤도 관리 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7472": {
+    "name": "초음파비파괴검사기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "비파괴검사총론",
+        "초음파비파괴검사",
+        "초음파비파괴검사표준",
+        "금속재료 및 용접"
+      ],
+      "practical": [
+        "초음파비파괴검사 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6381": {
+    "name": "축로기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "금속재료일반",
+        "금속제도",
+        "축로법",
+        "금속제련"
+      ],
+      "practical": [
+        "축로작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7481": {
+    "name": "축산기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "가축생산기술",
+        "사료생산 및 이용"
+      ],
+      "practical": [
+        "축산실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6980": {
+    "name": "측량기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "측량학",
+        "응용측량"
+      ],
+      "practical": [
+        "측량작업 검벙방법 - 필기 : 객관식 4지 택일형 60문항(60분) - 실기 : 작업형(1시간 30분 정도",
+        "100점)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7474": {
+    "name": "침투비파괴검사기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "비파괴검사총론",
+        "침투비파괴검사",
+        "침투비파괴검사표준",
+        "금속재료 및 용접"
+      ],
+      "practical": [
+        "침투비파기검사 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7835": {
+    "name": "컨테이너크레인운전기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "컨테이너크레인 일반 및 기계장치",
+        "전기 및 시스템",
+        "유압시스템",
+        "컨테이너터미널 실무",
+        "안전관리 및 관련 법규"
+      ],
+      "practical": [
+        "컨테이너크레인 운전실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7796": {
+    "name": "컴퓨터그래픽기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "시각디자인일반",
+        "컴퓨터그래픽"
+      ],
+      "practical": [
+        "컴퓨터그래픽윤용 실무"
+      ]
+    },
+    "old_names": [
+      "컴퓨터그래픽스운용기능사"
+    ]
+  },
+  "qnet-6032": {
+    "name": "컴퓨터응용밀링기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "도면해독",
+        "측정",
+        "밀링가공"
+      ],
+      "practical": [
+        "컴퓨터응용밀링작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6012": {
+    "name": "컴퓨터응용선반기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "도면해독",
+        "측정",
+        "선반가공"
+      ],
+      "practical": [
+        "컴퓨터응용선반가공 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7020": {
+    "name": "콘크리트기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "콘크리트재료",
+        "콘크리트시공",
+        "콘크리트 재료시험"
+      ],
+      "practical": [
+        "콘크리트 시공작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7834": {
+    "name": "타워크레인운전기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "타워크레인 구조 및 기능일반",
+        "양중작업 일반",
+        "타워크레인 설치.해체 일반"
+      ],
+      "practical": [
+        "타워크레인운전 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7210": {
+    "name": "타일기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": [
+        "타일작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6175": {
+    "name": "판금제관기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "작업용 공구 기계 및 안전",
+        "판금제관재료",
+        "기계제도(비절삭부분)",
+        "판금제관공작법"
+      ],
+      "practical": [
+        "판금.제관 작업(작업형)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7646": {
+    "name": "펄프종이제조기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "종이생산",
+        "가공 및 품질관리"
+      ],
+      "practical": [
+        "종이제조 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6835": {
+    "name": "표면실장장비기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "SMT 개론",
+        "전자기초",
+        "공압기초"
+      ],
+      "practical": [
+        "SMD 장비 프로그램 작성 및 SMT 실무작업"
+      ]
+    },
+    "old_names": [
+      "전자부품장착기능사"
+    ]
+  },
+  "qnet-6480": {
+    "name": "표면처리기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "표면처리 및 환경안전관리"
+      ],
+      "practical": [
+        "표면처리 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-8080": {
+    "name": null,
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-6921": {
+    "name": "프로그래밍기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "프로그래밍 언어",
+        "응용SW기초기술",
+        "SQL 활용",
+        "정보시스템 기초기술"
+      ],
+      "practical": [
+        "기초프로그래밍 실무"
+      ]
+    },
+    "old_names": [
+      "정보처리기능사"
+    ]
+  },
+  "qnet-7103": {
+    "name": "플라스틱창호기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "창호시공도면파악,",
+        "창호시공현장안전,",
+        "부재가공 및 제작,",
+        "창호설치"
+      ],
+      "practical": [
+        "플라스틱창호 제작(시험시간 : 2시간 정도)"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6223": {
+    "name": "피복아크용접기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "아크용접",
+        "용접안전",
+        "용접재료",
+        "도면해독",
+        "가스절단",
+        "기타용접"
+      ],
+      "practical": [
+        "피복아크용접실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7917": {
+    "name": "피아노조율기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "악기의 구조",
+        "음향학 및 조율",
+        "피아노조정 및 수리"
+      ],
+      "practical": [
+        "피아노조율 및 조정작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7723": {
+    "name": "한복기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "한복 디자인 자료수집",
+        "한복제작",
+        "상품판매관리"
+      ],
+      "practical": [
+        "한복 제작 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7910": {
+    "name": "한식조리기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "한식 재료관리",
+        "음식조리 및 위생관리"
+      ],
+      "practical": [
+        "조리작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6288": {
+    "name": "항공기정비기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "항공기 일반",
+        "기체 정비",
+        "기관 정비"
+      ],
+      "practical": [
+        "항공기 정비 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7670": {
+    "name": "항공사진기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "시험 없음)"
+      ],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-6289": {
+    "name": "항공전기·전자정비기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "항공기 일반",
+        "항공전기·전자 계통 정비",
+        "통신항법 계기 정비"
+      ],
+      "practical": [
+        "항공전기·전자 정비 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6351": {
+    "name": "항로표지기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "항로표지 전원관리",
+        "고정 및 부표항로표지",
+        "항로표지시스템의 운영"
+      ],
+      "practical": [
+        "항로표지 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7970": {
+    "name": "화약취급기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "화약",
+        "발파작업 및 화약류 안전관리관계 법규"
+      ],
+      "practical": [
+        "화약취급 및 발파 작업 실무"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-6560": {
+    "name": "화학분석기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "일반화학",
+        "분석화학",
+        "기기분석"
+      ],
+      "practical": [
+        "화학분석작업"
+      ]
+    },
+    "old_names": []
+  },
+  "qnet-7625": {
+    "name": "화훼장식기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [],
+      "practical": []
+    },
+    "old_names": []
+  },
+  "qnet-7918": {
+    "name": "환경기능사",
+    "related_depts": null,
+    "subjects": {
+      "written": [
+        "대기오염방지",
+        "폐수처리",
+        "폐기물처리",
+        "소음,진동방지"
+      ],
+      "practical": [
+        "환경오염공정 시험방법 실무"
+      ]
+    },
+    "old_names": []
+  }
+}

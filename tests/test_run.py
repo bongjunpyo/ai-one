@@ -70,7 +70,7 @@ def test_qnet_info_step(tmp_path, monkeypatch):
         {"cert_id": "qnet-7796", "name": "컴퓨터그래픽기능사", "qnet_jmcd": "7796", "source": "qnet_tech"},
         {"cert_id": "qnet-9999", "name": "예시전문자격", "qnet_jmcd": "9999", "source": "qnet_prof"}])
     calls = []
-    monkeypatch.setattr(qnet, "fetch", lambda url, params, raw, tag: calls.append(params["jmCd"]) or
+    monkeypatch.setattr(qnet, "fetch", lambda url, params, raw, tag, **kw: calls.append(params["jmCd"]) or
                         (fix / f"qnet_trade_{params['jmCd']}.xml").read_text(encoding="utf-8"))
     monkeypatch.setattr(qnet, "INFO_DELAY", 0)
     out = tmp_path / "exam"
@@ -93,7 +93,7 @@ def test_qnet_schedule_certs_step(tmp_path, monkeypatch):
     depts = tmp_path / "depts"; depts.mkdir()
     _write(depts / "A08.json", {"code": "A08", "certificates": ["정보처리 산업기사", "모름"]})
     seen = []
-    monkeypatch.setattr(qnet, "fetch", lambda url, params, raw, tag: seen.append(params["jmCd"]) or
+    monkeypatch.setattr(qnet, "fetch", lambda url, params, raw, tag, **kw: seen.append(params["jmCd"]) or
                         (fix / "qnet_schedule.xml").read_text(encoding="utf-8"))
     monkeypatch.setattr(qnet, "INFO_DELAY", 0)
     out = tmp_path / "exam"

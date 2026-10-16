@@ -7,9 +7,7 @@
     "TOEIC SPEAKING",
     "HSK",
     "JPT 공인외국어 자격증",
-    "서비스경영자격(SMAT) Module A",
-    "B",
-    "C",
+    "서비스경영자격(SMAT) Module A, B, C",
     "CS리더스 관리사 자격증",
     "항공예약자격증",
     "항공발권자격증",
@@ -20,6 +18,7 @@
     "MOS",
     "ITQ"
   ],
+  "certificates_note": [],
   "careers_text": null,
   "talent_types": [
     {
