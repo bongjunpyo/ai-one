@@ -138,7 +138,8 @@ def step_qnet_schedule_certs(a) -> None:
     for cid in referenced_certs(profiles, index, prefix="qnet-"):
         params = {"numOfRows": PAGE, "pageNo": 1, "dataFormat": "xml", "implYy": a.year, "jmCd": jmcd[cid]}
         by_cert[cid] = qnet.parse_schedule(
-            qnet.fetch(qnet.SCHEDULE_URL, params, ROOT / "data/raw/qnet/schedule", f"schedule_{a.year}_{jmcd[cid]}"))
+            qnet.fetch(qnet.SCHEDULE_URL, params, ROOT / "data/raw/qnet/schedule", f"schedule_{a.year}_{jmcd[cid]}",
+                       use_cache=a.use_cache))
         time.sleep(qnet.INFO_DELAY)
     _dump(Path(a.out) / f"qnet_schedule_{a.year}_by_cert.json", by_cert)
     print(f"{a.year}년 종목 {len(by_cert)}개 · 회차 {sum(map(len, by_cert.values()))}건 · "
@@ -166,6 +167,7 @@ def main(argv: list[str] | None = None) -> None:
     sc.add_argument("--dict", default=str(ROOT / "data/dict"))
     sc.add_argument("--depts", default=str(ROOT / "data/depts/mjc"))
     sc.add_argument("--out", default=str(ROOT / "data/exam"))
+    sc.add_argument("--use-cache", action="store_true", help="이전에 받은 정상 원문 재사용(한도 절약)")
     s = sub.add_parser("qnet-schedule", help="Q-Net 시험일정 → data/exam/")
     s.add_argument("--year", type=int, required=True)
     s.add_argument("--qualgb", default="T", choices=["T", "C", "W", "S"])

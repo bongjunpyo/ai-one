@@ -1,12 +1,567 @@
 [
-  {"cert_id": "lang-toeic", "name": "TOEIC", "aliases": ["토익"], "source": "language", "kind": "score", "issuer": "ETS / 한국TOEIC위원회"},
-  {"cert_id": "lang-toeic-speaking", "name": "TOEIC Speaking", "aliases": ["토익스피킹", "TOEIC SPEAKING"], "source": "language", "kind": "score", "issuer": "ETS / 한국TOEIC위원회"},
-  {"cert_id": "lang-toefl", "name": "TOEFL", "aliases": ["토플"], "source": "language", "kind": "score", "issuer": "ETS"},
-  {"cert_id": "lang-opic", "name": "OPIc", "aliases": ["오픽"], "source": "language", "kind": "score", "issuer": "ACTFL / 멀티캠퍼스"},
-  {"cert_id": "lang-jlpt", "name": "JLPT", "aliases": ["일본어능력시험"], "source": "language", "kind": "score", "issuer": "일본국제교육지원협회"},
-  {"cert_id": "lang-hsk", "name": "HSK", "aliases": ["중국어능력시험", "한어수평고시"], "source": "language", "kind": "score", "issuer": "중국 교육부 중외어언교류합작중심"},
-  {"cert_id": "lang-hskk", "name": "HSKK", "aliases": ["중국어말하기시험"], "source": "language", "kind": "score", "issuer": "중국 교육부 중외어언교류합작중심"},
-  {"cert_id": "korcham-computer", "name": "컴퓨터활용능력", "aliases": [], "source": "korcham", "kind": "exam", "issuer": "대한상공회의소"},
-  {"cert_id": "korcham-wordproc", "name": "워드프로세서", "aliases": [], "source": "korcham", "kind": "exam", "issuer": "대한상공회의소"},
-  {"cert_id": "korcham-accounting", "name": "전산회계운용사", "aliases": [], "source": "korcham", "kind": "exam", "issuer": "대한상공회의소"}
+  {
+    "cert_id": "lang-toeic",
+    "name": "TOEIC",
+    "aliases": [
+      "토익"
+    ],
+    "source": "language",
+    "kind": "score",
+    "issuer": "ETS / 한국TOEIC위원회",
+    "issuer_checked": true
+  },
+  {
+    "cert_id": "lang-toeic-speaking",
+    "name": "TOEIC Speaking",
+    "aliases": [
+      "토익스피킹",
+      "TOEIC SPEAKING"
+    ],
+    "source": "language",
+    "kind": "score",
+    "issuer": "ETS / 한국TOEIC위원회",
+    "issuer_checked": true
+  },
+  {
+    "cert_id": "lang-toefl",
+    "name": "TOEFL",
+    "aliases": [
+      "토플"
+    ],
+    "source": "language",
+    "kind": "score",
+    "issuer": "ETS",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "lang-opic",
+    "name": "OPIc",
+    "aliases": [
+      "오픽"
+    ],
+    "source": "language",
+    "kind": "score",
+    "issuer": "ACTFL / 멀티캠퍼스",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "lang-jlpt",
+    "name": "JLPT",
+    "aliases": [
+      "일본어능력시험"
+    ],
+    "source": "language",
+    "kind": "score",
+    "issuer": "일본국제교육지원협회",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "lang-hsk",
+    "name": "HSK",
+    "aliases": [
+      "중국어능력시험",
+      "한어수평고시"
+    ],
+    "source": "language",
+    "kind": "score",
+    "issuer": "중국 교육부 중외어언교류합작중심",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "lang-hskk",
+    "name": "HSKK",
+    "aliases": [
+      "중국어말하기시험"
+    ],
+    "source": "language",
+    "kind": "score",
+    "issuer": "중국 교육부 중외어언교류합작중심",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "korcham-computer",
+    "name": "컴퓨터활용능력",
+    "aliases": [],
+    "source": "korcham",
+    "kind": "exam",
+    "issuer": "대한상공회의소",
+    "issuer_checked": true
+  },
+  {
+    "cert_id": "korcham-wordproc",
+    "name": "워드프로세서",
+    "aliases": [],
+    "source": "korcham",
+    "kind": "exam",
+    "issuer": "대한상공회의소",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "korcham-accounting",
+    "name": "전산회계운용사",
+    "aliases": [],
+    "source": "korcham",
+    "kind": "exam",
+    "issuer": "대한상공회의소",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "kca-infocomm-industrial",
+    "name": "정보통신산업기사",
+    "aliases": [],
+    "source": "national_other",
+    "kind": "exam",
+    "issuer": "한국방송통신전파진흥원(KCA)",
+    "issuer_checked": false,
+    "note": "통신 7개 종목 산업인력공단→KCA 이관(2011 보도). 공식 공고 확인 전"
+  },
+  {
+    "cert_id": "kca-infosec-industrial",
+    "name": "정보보안산업기사",
+    "aliases": [],
+    "source": "national_other",
+    "kind": "exam",
+    "issuer": "한국방송통신전파진흥원(KCA)",
+    "issuer_checked": true,
+    "note": "2022년 KISA→KCA 검정 이관(hellot·보안뉴스)"
+  },
+  {
+    "cert_id": "korcham-ecommerce",
+    "name": "전자상거래관리사",
+    "aliases": [],
+    "source": "korcham",
+    "kind": "exam",
+    "issuer": "대한상공회의소",
+    "issuer_checked": false,
+    "note": "대한상의 운영 확인, 자격 구분(국가기술/민간) 미확인"
+  },
+  {
+    "cert_id": "korcham-distribution",
+    "name": "유통관리사",
+    "aliases": [],
+    "source": "korcham",
+    "kind": "exam",
+    "issuer": "대한상공회의소",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "icqa-network",
+    "name": "네트워크관리사",
+    "aliases": [],
+    "source": "private_certified",
+    "kind": "exam",
+    "issuer": "한국정보통신자격협회",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "icqa-pc",
+    "name": "PC정비사",
+    "aliases": [],
+    "source": "private_certified",
+    "kind": "exam",
+    "issuer": "한국정보통신자격협회",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "samil-fin",
+    "name": "재경관리사",
+    "aliases": [],
+    "source": "private_certified",
+    "kind": "exam",
+    "issuer": "삼일회계법인",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "kacpta-accounting",
+    "name": "전산회계",
+    "aliases": [
+      "전산회계1급",
+      "전산회계2급"
+    ],
+    "source": "private_certified",
+    "kind": "exam",
+    "issuer": "한국세무사회",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "kicpa-fat",
+    "name": "FAT",
+    "aliases": [
+      "FAT 회계실무"
+    ],
+    "source": "private_certified",
+    "kind": "exam",
+    "issuer": "한국공인회계사회",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "kpc-erp",
+    "name": "ERP 정보관리사",
+    "aliases": [
+      "ERP 정보관리사 회계",
+      "ERP정보관리사"
+    ],
+    "source": "private_certified",
+    "kind": "exam",
+    "issuer": "한국생산성본부",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "kpc-itq",
+    "name": "ITQ",
+    "aliases": [
+      "ITQ마스터",
+      "정보기술자격"
+    ],
+    "source": "private_certified",
+    "kind": "exam",
+    "issuer": "한국생산성본부",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "kpc-gtq-ai",
+    "name": "GTQ-AI",
+    "aliases": [
+      "그래픽기술자격-AI"
+    ],
+    "source": "private",
+    "kind": "exam",
+    "issuer": null,
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "kpc-smat",
+    "name": "SMAT",
+    "aliases": [
+      "서비스경영자격",
+      "서비스경영자격(SMAT) Module A, B, C"
+    ],
+    "source": "private_certified",
+    "kind": "exam",
+    "issuer": "한국생산성본부",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "kspo-sports-instructor-2",
+    "name": "생활스포츠지도사 2급",
+    "aliases": [
+      "2급 생활스포츠지도사"
+    ],
+    "source": "national_other",
+    "kind": "exam",
+    "issuer": "국민체육진흥공단",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "kspo-elite-instructor-2",
+    "name": "전문스포츠지도사 2급",
+    "aliases": [
+      "2급 전문스포츠지도사"
+    ],
+    "source": "national_other",
+    "kind": "exam",
+    "issuer": "국민체육진흥공단",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "kspo-disabled-instructor-2",
+    "name": "장애인스포츠지도사 2급",
+    "aliases": [
+      "2급 장애인스포츠지도사"
+    ],
+    "source": "national_other",
+    "kind": "exam",
+    "issuer": "국민체육진흥공단",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "lang-jpt",
+    "name": "JPT",
+    "aliases": [
+      "JPT 공인외국어 자격증",
+      "JPT 일본어능력시험"
+    ],
+    "source": "language",
+    "kind": "score",
+    "issuer": null,
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "vendor-cisco-ccna",
+    "name": "CCNA",
+    "aliases": [
+      "Cisco CCNA"
+    ],
+    "source": "vendor",
+    "kind": "exam",
+    "issuer": "Cisco",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "vendor-cisco-ccnp",
+    "name": "CCNP",
+    "aliases": [],
+    "source": "vendor",
+    "kind": "exam",
+    "issuer": "Cisco",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "vendor-cisco-ccie",
+    "name": "CCIE",
+    "aliases": [],
+    "source": "vendor",
+    "kind": "exam",
+    "issuer": "Cisco",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "vendor-oracle-java",
+    "name": "OCJP",
+    "aliases": [
+      "OJCP",
+      "Oracle Certified Java Programmer"
+    ],
+    "source": "vendor",
+    "kind": "exam",
+    "issuer": "Oracle",
+    "issuer_checked": false,
+    "note": "현행 명칭은 Oracle Certified Professional Java SE 계열"
+  },
+  {
+    "cert_id": "vendor-oracle-ocp",
+    "name": "OCP",
+    "aliases": [
+      "Oracle Certified Professional"
+    ],
+    "source": "vendor",
+    "kind": "exam",
+    "issuer": "Oracle",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "vendor-ms-mos",
+    "name": "MOS",
+    "aliases": [
+      "Microsoft Office Specialist"
+    ],
+    "source": "vendor",
+    "kind": "exam",
+    "issuer": "Microsoft",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "vendor-ms-mcse",
+    "name": "MCSE",
+    "aliases": [
+      "Microsoft Certified Systems Engineer"
+    ],
+    "source": "vendor",
+    "kind": "exam",
+    "issuer": "Microsoft",
+    "issuer_checked": false,
+    "note": "신규 취득 종료 여부 확인 필요"
+  },
+  {
+    "cert_id": "vendor-aws",
+    "name": "AWS Cloud",
+    "aliases": [
+      "AWS Certified Cloud Practitioner"
+    ],
+    "source": "vendor",
+    "kind": "exam",
+    "issuer": "Amazon Web Services",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "vendor-unity",
+    "name": "Unity Certification",
+    "aliases": [],
+    "source": "vendor",
+    "kind": "exam",
+    "issuer": "Unity Technologies",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "vendor-google-gaiq",
+    "name": "GAIQ",
+    "aliases": [
+      "Google Analytics Individual Qualification"
+    ],
+    "source": "vendor",
+    "kind": "exam",
+    "issuer": "Google",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "vendor-adobe-acp",
+    "name": "ACP",
+    "aliases": [
+      "Adobe Certified Professional"
+    ],
+    "source": "vendor",
+    "kind": "exam",
+    "issuer": "Adobe",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "vendor-apics-cpim",
+    "name": "CPIM",
+    "aliases": [],
+    "source": "vendor",
+    "kind": "exam",
+    "issuer": "ASCM(APICS)",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "kt-aice",
+    "name": "AICE Basic",
+    "aliases": [
+      "AICE"
+    ],
+    "source": "private",
+    "kind": "exam",
+    "issuer": null,
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "private-esdp",
+    "name": "ESDP",
+    "aliases": [
+      "Embesses S/W Developer Professional"
+    ],
+    "source": "private",
+    "kind": "exam",
+    "issuer": null,
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "private-hospital-coord",
+    "name": "병원코디네이터",
+    "aliases": [],
+    "source": "private",
+    "kind": "exam",
+    "issuer": null,
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "private-translator",
+    "name": "번역사",
+    "aliases": [],
+    "source": "private",
+    "kind": "exam",
+    "issuer": null,
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "mohw-social-worker-2",
+    "name": "사회복지사 2급",
+    "aliases": [],
+    "source": "national_other",
+    "kind": "coursework",
+    "issuer": "보건복지부(발급: 한국사회복지사협회)",
+    "issuer_checked": false,
+    "note": "법정 교과목 이수형 — 과목 목록 원문 확인 필요(조사 문서 §3.3)"
+  },
+  {
+    "cert_id": "mohw-childcare-teacher-2",
+    "name": "보육교사 2급",
+    "aliases": [],
+    "source": "national_other",
+    "kind": "coursework",
+    "issuer": "보건복지부(한국보육진흥원)",
+    "issuer_checked": false,
+    "note": "17과목 51학점+보육실습(2차 자료) — 원문 확인 필요"
+  },
+  {
+    "cert_id": "moe-kindergarten-teacher-2",
+    "name": "유치원 정교사 2급",
+    "aliases": [],
+    "source": "national_other",
+    "kind": "coursework",
+    "issuer": "교육부",
+    "issuer_checked": false,
+    "note": "교원자격(교직과정 이수)"
+  },
+  {
+    "cert_id": "moe-lifelong-educator-2",
+    "name": "평생교육사 2급",
+    "aliases": [],
+    "source": "national_other",
+    "kind": "coursework",
+    "issuer": "교육부(국가평생교육진흥원)",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "mogef-family-counselor",
+    "name": "건강가정사",
+    "aliases": [],
+    "source": "national_other",
+    "kind": "coursework",
+    "issuer": "여성가족부",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "kdca-health-educator",
+    "name": "보건교육사",
+    "aliases": [],
+    "source": "national_other",
+    "kind": "exam",
+    "issuer": null,
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "mfds-cosmetic-manager",
+    "name": "맞춤형화장품조제관리사",
+    "aliases": [],
+    "source": "national_other",
+    "kind": "exam",
+    "issuer": "식품의약품안전처",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "kca-line-industrial",
+    "name": "통신선로산업기사",
+    "aliases": [],
+    "source": "national_other",
+    "kind": "exam",
+    "issuer": "한국방송통신전파진흥원(KCA)",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "kca-radio-industrial",
+    "name": "무선설비산업기사",
+    "aliases": [],
+    "source": "national_other",
+    "kind": "exam",
+    "issuer": "한국방송통신전파진흥원(KCA)",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "kca-radioelec-industrial",
+    "name": "전파전자통신산업기사",
+    "aliases": [],
+    "source": "national_other",
+    "kind": "exam",
+    "issuer": "한국방송통신전파진흥원(KCA)",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "kca-aero-radio",
+    "name": "항공무선통신사",
+    "aliases": [],
+    "source": "national_other",
+    "kind": "exam",
+    "issuer": "한국방송통신전파진흥원(KCA)",
+    "issuer_checked": false
+  },
+  {
+    "cert_id": "kait-linux",
+    "name": "리눅스마스터",
+    "aliases": [],
+    "source": "private_certified",
+    "kind": "exam",
+    "issuer": "한국정보통신진흥협회(KAIT)",
+    "issuer_checked": false
+  }
 ]

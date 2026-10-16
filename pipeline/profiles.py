@@ -6,7 +6,7 @@
 
 from collections import Counter
 
-from pipeline.certs import resolve
+from pipeline.certs import resolve_many
 from pipeline.sources.mjc_curricula import dept_id_for
 
 CONTRACT_PREFIX = "F"  # 학과 페이지 코드 F계열 = 조기취업형 계약학과
@@ -36,7 +36,7 @@ def link_profiles(dept_ids: list[str], profiles: list[dict], units: dict, school
 
 def cert_report(profiles: list[dict], index: dict[str, str]) -> dict:
     strings = Counter(s for p in profiles for s in set(p.get("certificates", [])))
-    unresolved = {s: n for s, n in strings.items() if resolve(s, index) is None}
+    unresolved = {s: n for s, n in strings.items() if not resolve_many(s, index)}
     return {
         "unique_strings": len(strings),
         "resolved": len(strings) - len(unresolved),
@@ -48,5 +48,5 @@ def cert_report(profiles: list[dict], index: dict[str, str]) -> dict:
 
 def referenced_certs(profiles: list[dict], index: dict[str, str], prefix: str = "") -> list[str]:
     """학과 페이지들이 안내하는 자격 중 사전으로 해석된 cert_id (중복 제거·정렬)."""
-    ids = {c for p in profiles for s in p.get("certificates", []) if (c := resolve(s, index))}
+    ids = {c for p in profiles for s in p.get("certificates", []) for c in resolve_many(s, index)}
     return sorted(i for i in ids if i.startswith(prefix))

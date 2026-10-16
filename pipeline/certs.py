@@ -3,6 +3,8 @@
 사전에 없으면 None — 지어내지 않고 "판정 불가"로 집계한다.
 """
 
+import re
+
 from pipeline.normalize import norm, split_aliases
 
 
@@ -26,3 +28,40 @@ def resolve(raw: str, index: dict[str, str]) -> str | None:
         if k in index:
             return index[k]
     return None
+
+
+_GRADE_TAIL = re.compile(r"(산업기사|기능사|기사)$")
+_NOISE = re.compile(r"\s*(국가기술\s*자격증|국가\s*자격증|자격증|자격\s*이수|자격인증서)$")
+
+
+def _variants(raw: str) -> list[str]:
+    """한 표기에서 나올 수 있는 자격명들: `A/B`, `컬러리스트산업기사/기사`, `전기(산업)기사`, 꼬리말 `자격증`."""
+    parts, prev = [], None
+    for p in (x.strip() for x in raw.split("/")):
+        if prev and p in ("산업기사", "기능사", "기사"):
+            p = _GRADE_TAIL.sub("", prev) + p
+        prev = p
+        parts += [p.replace("(산업)기사", "기사"), p.replace("(산업)기사", "산업기사")] if "(산업)기사" in p else [p]
+    return [_NOISE.sub("", p) for p in parts if p]
+
+
+def resolve_many(raw: str, index: dict[str, str]) -> list[str]:
+    """표기 하나 → cert_id[] (결정론 규칙만). 규칙: 정확·별칭 → 등급 위치(`X 3급`↔`3급 X`) → 분야 종목(`X(기계분야)`)."""
+    hits: set[str] = set()
+    for v in _variants(raw):
+        if (h := resolve(v, index)):
+            hits.add(h)
+            continue
+        main, _ = split_aliases(v)
+        cands = [main]
+        if (m := re.fullmatch(r"(.+?)(\d급)", main)):
+            cands.append(m.group(2) + m.group(1))
+        exact = next((index[c] for c in cands if c in index), None)
+        if exact:
+            hits.add(exact)
+            continue
+        for c in cands:
+            if (fields := [cid for k, cid in index.items() if k.startswith(c + "(")]):
+                hits.update(fields)
+                break
+    return sorted(hits)

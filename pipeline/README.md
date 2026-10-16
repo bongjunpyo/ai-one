@@ -9,13 +9,14 @@
 | 명지 학과 소개 | `uv run python -m pipeline.run mjc-faculty [--from-raw]` | 학과 소개 페이지(facultyIntro.do, 코드 A~G×01~15 탐색) → `data/depts/mjc/{코드}.json`(자격증·진로·인재양성유형·참여산업체) + `_links.json`(교육과정 dept_id → 페이지 코드) + `_report.json` |
 | Q-Net 종목 목록 | `uv run python -m pipeline.run qnet-list` | API → `data/dict/certifications_qnet.json`, 원문 `data/raw/qnet/` |
 | Q-Net 종목별 자격정보 | `uv run python -m pipeline.run qnet-info [--use-cache]` | 기술자격 전 종목 1회씩 → `data/exam/qnet_info.json`(시험과목 필기·실기, 관련학과) + `data/dict/certifications_qnet_aliases.json`(본문에서 찾은 옛 종목명) |
-| Q-Net 종목별 일정 | `uv run python -m pipeline.run qnet-schedule-certs --year 2026` | 학과 안내 Q-Net 종목만 종목코드로 → `data/exam/qnet_schedule_2026_by_cert.json` (기능사는 종목마다 회차가 다름) |
+| Q-Net 종목별 일정 | `uv run python -m pipeline.run qnet-schedule-certs --year 2026 [--use-cache]` | 학과 안내 Q-Net 종목만 종목코드로 → `data/exam/qnet_schedule_2026_by_cert.json` (기능사는 종목마다 회차가 다름) |
 | Q-Net 시험일정 | `uv run python -m pipeline.run qnet-schedule --year 2027` | API → `data/exam/qnet_schedule_2027_T.json` |
 
 - 공공데이터포털 인증키: 루트 `.env`에 `DATA_GO_KR_KEY=…` (git 제외). 실행 시 자동으로 읽는다.
 - `--use-cache`(이전 정상 원문 재사용) · `--from-raw`(저장 HTML 재파싱): 파서·사전만 바뀌었을 때 재수집 없이 다시 만든다.
 - 자동 갱신 없음: 사람이 실행한다. 같은 입력이면 같은 출력(멱등).
-- 자격 사전: `data/dict/certifications.json`(어학·대한상의, 수동) + `certifications_qnet.json`(수집). 별명 충돌은 실행 시 오류.
+- 자격 사전: `certifications.json`(수동 — Q-Net 밖 국가·민간·벤더·어학, `issuer_checked`로 시행기관 확인 여부 표시) + `certifications_qnet.json`(수집) + `certifications_qnet_aliases.json`(공단 본문에서 찾은 옛 이름). 별명 충돌은 실행 시 오류.
+- 해석 규칙(`resolve_many`): 정확·별칭 → `A/B`·`X(산업)기사` 분리 → 꼬리말(`자격증`·`자격 이수`) 제거 → 등급 위치(`X 3급`↔`3급 X`) → 분야 종목(`X(기계분야)`). 못 찾으면 판정 불가.
 - 학과 페이지 연결: 같은 학과(일반·계약) → 전공심화는 같은 슬러그의 일반 학과 → 예외는 `mjc_units.json`의 `profile_overrides`(뷰티 4개 전공 → 뷰티매니지먼트과 등).
 - 학과 코드: `data/schools/mjc_units.json` — 과정별 `{슬러그: [제목·표기들]}`. 이름이 바뀐 학과는 같은 슬러그에 묶는다(과목 ID가 연도를 넘어 이어짐).
 - 학기 표기: `1학기(하계)`→ semester 1 + session summer, `1,2학기`→ semester 1 + offered_semesters [1,2]. 이수구분 `전공(교직)과정`→ 전공 + teaching.

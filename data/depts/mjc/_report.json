@@ -19,87 +19,15 @@
   ],
   "certificates": {
     "unique_strings": 301,
-    "resolved": 97,
-    "unresolved": 204,
+    "resolved": 171,
+    "unresolved": 130,
     "unresolved_top": [
-      {
-        "raw": "네트워크관리사",
-        "pages": 3
-      },
-      {
-        "raw": "전자상거래관리사",
-        "pages": 3
-      },
-      {
-        "raw": "정보통신산업기사",
-        "pages": 3
-      },
-      {
-        "raw": "CCIE",
-        "pages": 2
-      },
-      {
-        "raw": "CCNA",
-        "pages": 2
-      },
-      {
-        "raw": "CCNP",
-        "pages": 2
-      },
-      {
-        "raw": "OCJP(Oracle Certified Java Programmer)",
-        "pages": 2
-      },
-      {
-        "raw": "Unity Certification",
-        "pages": 2
-      },
       {
         "raw": "미용사 면허증 발급",
         "pages": 2
       },
       {
-        "raw": "번역사",
-        "pages": 2
-      },
-      {
-        "raw": "병원코디네이터",
-        "pages": 2
-      },
-      {
-        "raw": "유통관리사",
-        "pages": 2
-      },
-      {
-        "raw": "재경관리사",
-        "pages": 2
-      },
-      {
-        "raw": "전산회계",
-        "pages": 2
-      },
-      {
-        "raw": "정보보안산업기사",
-        "pages": 2
-      },
-      {
         "raw": "1인 미디어크리에이터",
-        "pages": 1
-      },
-      {
-        "raw": "2급 생활스포츠지도사",
-        "pages": 1
-      },
-      {
-        "raw": "2급 장애인스포츠지도사",
-        "pages": 1
-      },
-      {
-        "raw": "2급 전문스포츠지도사",
-        "pages": 1
-      },
-      {
-        "raw": "ACP (Adobe Certified Professional)",
         "pages": 1
       },
       {
@@ -111,18 +39,6 @@
         "pages": 1
       },
       {
-        "raw": "AICE Basic",
-        "pages": 1
-      },
-      {
-        "raw": "AWS Cloud",
-        "pages": 1
-      },
-      {
-        "raw": "CPIM",
-        "pages": 1
-      },
-      {
         "raw": "CRS",
         "pages": 1
       },
@@ -131,35 +47,7 @@
         "pages": 1
       },
       {
-        "raw": "Cisco CCNA",
-        "pages": 1
-      },
-      {
         "raw": "DCS",
-        "pages": 1
-      },
-      {
-        "raw": "ERP 정보관리사 회계",
-        "pages": 1
-      },
-      {
-        "raw": "ESDP",
-        "pages": 1
-      },
-      {
-        "raw": "ESDP(Embesses S/W Developer Professional)",
-        "pages": 1
-      },
-      {
-        "raw": "FAT",
-        "pages": 1
-      },
-      {
-        "raw": "GAIQ (Google Analytics Individual Qualification)",
-        "pages": 1
-      },
-      {
-        "raw": "GTQ-AI (그래픽기술자격-AI)",
         "pages": 1
       },
       {
@@ -171,47 +59,7 @@
         "pages": 1
       },
       {
-        "raw": "ITQ",
-        "pages": 1
-      },
-      {
-        "raw": "ITQ마스터",
-        "pages": 1
-      },
-      {
         "raw": "JPT 공인외국어 자격증",
-        "pages": 1
-      },
-      {
-        "raw": "MCSE",
-        "pages": 1
-      },
-      {
-        "raw": "MCSE(Microsoft Certified Systems Engineer)",
-        "pages": 1
-      },
-      {
-        "raw": "MOS",
-        "pages": 1
-      },
-      {
-        "raw": "MOS(Microsoft Office Specialist)",
-        "pages": 1
-      },
-      {
-        "raw": "OCP(Oracle Certified Professional)",
-        "pages": 1
-      },
-      {
-        "raw": "OJCP",
-        "pages": 1
-      },
-      {
-        "raw": "PC 정비사",
-        "pages": 1
-      },
-      {
-        "raw": "PC정비사",
         "pages": 1
       },
       {
@@ -219,7 +67,159 @@
         "pages": 1
       },
       {
-        "raw": "SMAT",
+        "raw": "TAT",
+        "pages": 1
+      },
+      {
+        "raw": "UX디자인전문가",
+        "pages": 1
+      },
+      {
+        "raw": "개인정보관리사(CPPG)",
+        "pages": 1
+      },
+      {
+        "raw": "건강보험사",
+        "pages": 1
+      },
+      {
+        "raw": "건강운동관리사",
+        "pages": 1
+      },
+      {
+        "raw": "건설재료기사",
+        "pages": 1
+      },
+      {
+        "raw": "검색광고마케터",
+        "pages": 1
+      },
+      {
+        "raw": "검색광고마케터 1급",
+        "pages": 1
+      },
+      {
+        "raw": "게임그래픽전문가",
+        "pages": 1
+      },
+      {
+        "raw": "게임기획전문가",
+        "pages": 1
+      },
+      {
+        "raw": "게임프로그래밍전문가",
+        "pages": 1
+      },
+      {
+        "raw": "공인행정관리사",
+        "pages": 1
+      },
+      {
+        "raw": "공인회계사",
+        "pages": 1
+      },
+      {
+        "raw": "관관통역안내원",
+        "pages": 1
+      },
+      {
+        "raw": "관광통역안내원",
+        "pages": 1
+      },
+      {
+        "raw": "국가피부미용관리사",
+        "pages": 1
+      },
+      {
+        "raw": "국제공인정보시스템보안전문가(CISSP)",
+        "pages": 1
+      },
+      {
+        "raw": "권리분석사",
+        "pages": 1
+      },
+      {
+        "raw": "그 외 체육관련 자격증",
+        "pages": 1
+      },
+      {
+        "raw": "그래픽기술자격증(포토샵GTQ,GTQi)",
+        "pages": 1
+      },
+      {
+        "raw": "금융자산관리사",
+        "pages": 1
+      },
+      {
+        "raw": "기업회계",
+        "pages": 1
+      },
+      {
+        "raw": "네일 자격증",
+        "pages": 1
+      },
+      {
+        "raw": "네일아트 국가기술 자격증",
+        "pages": 1
+      },
+      {
+        "raw": "네일아티스트자격증",
+        "pages": 1
+      },
+      {
+        "raw": "노인스포츠지도사",
+        "pages": 1
+      },
+      {
+        "raw": "다이어트관리 전문가",
+        "pages": 1
+      },
+      {
+        "raw": "독서지도사 자격인증서",
+        "pages": 1
+      },
+      {
+        "raw": "두피전문가",
+        "pages": 1
+      },
+      {
+        "raw": "드론관제사",
+        "pages": 1
+      },
+      {
+        "raw": "드론교육지도자",
+        "pages": 1
+      },
+      {
+        "raw": "드론농업방제사",
+        "pages": 1
+      },
+      {
+        "raw": "드론원격운용조종사",
+        "pages": 1
+      },
+      {
+        "raw": "드론제작정비사",
+        "pages": 1
+      },
+      {
+        "raw": "드론코딩전문가",
+        "pages": 1
+      },
+      {
+        "raw": "드론항공촬영 전문가",
+        "pages": 1
+      },
+      {
+        "raw": "디지털 영상 편집자",
+        "pages": 1
+      },
+      {
+        "raw": "라이브커머스 전문가",
+        "pages": 1
+      },
+      {
+        "raw": "메디컬스킨케어매니져",
         "pages": 1
       }
     ]
