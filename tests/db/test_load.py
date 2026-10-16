@@ -70,3 +70,41 @@ def test_key_query_course_to_next_round(engine):
             SELECT min(upper(written_reg) - 1) FROM exam_rounds
             WHERE cert_id='qnet-2290' AND lower(written_exam) >= DATE '2026-04-01'""")).scalar()
         assert str(close) == "2026-04-23"
+
+
+def test_course_subject_links_loaded(engine):
+    stats = load_all(engine)
+    assert stats["course_subject_links"] > 0
+    with engine.connect() as c:
+        row = c.execute(text("""
+            SELECT s.name, l.strength, l.confidence FROM course_exam_subject_links l
+            JOIN exam_subjects s USING (subject_id)
+            WHERE l.course_id='mjc-itc-운영체제' AND s.cert_id='qnet-2290'""")).one()
+        assert tuple(row) == ("정보시스템 기반 기술", "core", "estimated")
+
+
+def test_reload_keeps_human_confirmed_links(engine):
+    load_all(engine)
+    with engine.begin() as c:
+        sid = c.execute(text("SELECT subject_id FROM exam_subjects WHERE cert_id='qnet-2290' AND phase='written' AND ord=1")).scalar()
+        c.execute(text("INSERT INTO course_exam_subject_links (course_id, subject_id, strength, basis, evidence, confidence) "
+                       "VALUES ('mjc-itc-캡스톤디자인', :s, 'support', 'human', '{}', 'confirmed')"), {"s": sid})
+    load_all(engine)
+    with engine.connect() as c:
+        assert c.execute(text("SELECT count(*) FROM course_exam_subject_links WHERE basis='human'")).scalar() == 1
+
+
+def test_engine_query_courses_helping_cert(engine):
+    """대표 질의: 정보통신 2026 입학 2학년 과목 중 정보처리산업기사 필기에 '핵심'으로 도움 되는 것."""
+    load_all(engine)
+    with engine.connect() as c:
+        rows = c.execute(text("""
+            SELECT co.semester, co.name, s.name FROM courses co
+            JOIN curricula cu USING (curriculum_id)
+            JOIN course_exam_subject_links l ON l.course_id = co.course_id
+            JOIN exam_subjects s ON s.subject_id = l.subject_id
+            WHERE cu.dept_id='mjc-itc' AND cu.entry_year=2026 AND co.year=2
+              AND s.cert_id='qnet-2290' AND s.phase='written' AND l.strength='core'
+            ORDER BY co.semester, co.name""")).all()
+        assert (1, "운영체제", "정보시스템 기반 기술") in [tuple(r) for r in rows]
+        assert (1, "데이터베이스", "데이터베이스 활용") in [tuple(r) for r in rows]

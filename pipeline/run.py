@@ -13,7 +13,8 @@ import json
 import time
 from pathlib import Path
 
-from pipeline.certs import build_index
+from pipeline.certs import build_index, resolve_many
+from pipeline.links import build_links, drop_overbroad, link_report
 from pipeline.env import load_env
 from pipeline.profiles import cert_report, link_profiles, referenced_certs
 from pipeline.sources import mjc_board, mjc_faculty, qnet
@@ -146,6 +147,34 @@ def step_qnet_schedule_certs(a) -> None:
           f"일정 없음 {sum(1 for v in by_cert.values() if not v)}")
 
 
+def step_links(a) -> None:
+    """과목 ↔ 시험과목 연결. 학과가 안내하는 자격증의 시험과목만, 그 학과(모든 입학년도) 과목과 맞춘다."""
+    index = build_index(load_cert_dict(Path(a.dict)))
+    courses: dict[str, dict] = {}
+    for f in sorted(Path(a.curricula).glob("*/*/*.json")):
+        cur = json.loads(f.read_text(encoding="utf-8"))
+        for co in cur["courses"]:
+            courses.setdefault(cur["dept_id"], {})[co["course_id"]] = {"course_id": co["course_id"], "name": co["name"]}
+    links_map = json.loads((Path(a.depts) / "_links.json").read_text(encoding="utf-8"))
+    profiles = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in Path(a.depts).glob("[A-Z][0-9][0-9].json")}
+    dept_certs = {d: {cid for s in profiles[code].get("certificates", []) for cid in resolve_many(s, index)}
+                  for d, code in links_map.items() if code in profiles}
+    info = json.loads((Path(a.exam) / "qnet_info.json").read_text(encoding="utf-8"))
+    subjects = {cid: [{"phase": ph, "ord": i, "name": n} for ph in ("written", "practical")
+                      for i, n in enumerate(v["subjects"][ph], 1)] for cid, v in info.items()}
+    kw = Path(a.dict) / "subject_keywords.json"
+    manual = json.loads(kw.read_text(encoding="utf-8")) if kw.exists() else {}
+    manual = {k: v for k, v in manual.items() if not k.startswith("_")}
+    links = build_links({d: sorted(v.values(), key=lambda x: x["course_id"]) for d, v in courses.items()},
+                        dept_certs, subjects, manual)
+    links, dropped = drop_overbroad(links)
+    _dump(Path(a.out) / "mjc_course_subject_links.json", links)
+    report = {**link_report(links, dept_certs, subjects), "dropped_overbroad": dropped}
+    _dump(Path(a.out) / "_report.json", report)
+    print(f"연결 {report['links']}건 (핵심 {report['core_links']}) · 학과×자격증 {report['pairs']}쌍 중 연결 있음 "
+          f"{report['pairs_with_any_link']} · 너무 넓어 뺀 시험과목 {len(dropped)}")
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="pipeline.run")
     sub = p.add_subparsers(dest="step", required=True)
@@ -168,6 +197,12 @@ def main(argv: list[str] | None = None) -> None:
     sc.add_argument("--depts", default=str(ROOT / "data/depts/mjc"))
     sc.add_argument("--out", default=str(ROOT / "data/exam"))
     sc.add_argument("--use-cache", action="store_true", help="이전에 받은 정상 원문 재사용(한도 절약)")
+    lk = sub.add_parser("links", help="과목 ↔ 시험과목 연결 → data/links/mjc_course_subject_links.json")
+    lk.add_argument("--curricula", default=str(ROOT / "data/curricula/mjc"))
+    lk.add_argument("--depts", default=str(ROOT / "data/depts/mjc"))
+    lk.add_argument("--dict", default=str(ROOT / "data/dict"))
+    lk.add_argument("--exam", default=str(ROOT / "data/exam"))
+    lk.add_argument("--out", default=str(ROOT / "data/links"))
     s = sub.add_parser("qnet-schedule", help="Q-Net 시험일정 → data/exam/")
     s.add_argument("--year", type=int, required=True)
     s.add_argument("--qualgb", default="T", choices=["T", "C", "W", "S"])
@@ -182,7 +217,7 @@ def main(argv: list[str] | None = None) -> None:
     c.add_argument("--out", default=str(ROOT / "data/curricula/mjc"))
     a = p.parse_args(argv)
     load_env(ROOT / ".env")
-    {"mjc-board": step_mjc_board, "mjc-curricula": step_mjc_curricula, "mjc-faculty": step_mjc_faculty, "qnet-list": step_qnet_list, "qnet-info": step_qnet_info, "qnet-schedule-certs": step_qnet_schedule_certs, "qnet-schedule": step_qnet_schedule}[a.step](a)
+    {"mjc-board": step_mjc_board, "mjc-curricula": step_mjc_curricula, "mjc-faculty": step_mjc_faculty, "links": step_links, "qnet-list": step_qnet_list, "qnet-info": step_qnet_info, "qnet-schedule-certs": step_qnet_schedule_certs, "qnet-schedule": step_qnet_schedule}[a.step](a)
 
 
 if __name__ == "__main__":

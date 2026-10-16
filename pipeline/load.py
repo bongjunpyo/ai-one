@@ -19,8 +19,8 @@ from sqlalchemy.dialects.postgresql import insert
 from pipeline.certs import build_index, resolve_many
 from pipeline.env import load_env
 from pipeline.normalize import norm
-from server.db.models import (CertAlias, Certification, Course, Curriculum, Department, DeptProfile,
-                              DeptProfileCert, ExamRound, ExamSubject, GradRule, School)
+from server.db.models import (CertAlias, Certification, Course, CourseExamSubjectLink, Curriculum, Department,
+                              DeptProfile, DeptProfileCert, ExamRound, ExamSubject, GradRule, School)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -155,6 +155,26 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
         if rows:
             c.execute(insert(DeptProfileCert).values(rows))
         stats["dept_profile_certs"] = len(rows)
+
+        # 과목 ↔ 시험과목 (키워드 규칙 결과만 지우고 다시 — 사람이 확인한 연결(basis='human')은 유지)
+        links_file = DATA / "links" / f"{school}_course_subject_links.json"
+        links = _json(links_file) if links_file.exists() else []
+        sid = {(cid, ph, o): s for cid, ph, o, s in c.execute(
+            ExamSubject.__table__.select().with_only_columns(
+                ExamSubject.cert_id, ExamSubject.phase, ExamSubject.ord, ExamSubject.subject_id))}
+        c.execute(delete(CourseExamSubjectLink).where(CourseExamSubjectLink.basis.like("keyword%")))
+        human = {(r.course_id, r.subject_id) for r in c.execute(CourseExamSubjectLink.__table__.select())}
+        rows = {}
+        for l in links:
+            ph, o = l["subject"].split(":")
+            s = sid.get((l["cert_id"], ph, int(o)))
+            if s and (l["course_id"], s) not in human:
+                rows[(l["course_id"], s)] = {
+                    "course_id": l["course_id"], "subject_id": s, "strength": l["strength"], "basis": l["basis"],
+                    "evidence": {"matched": l["matched"], "dept_id": l["dept_id"]}, "confidence": l["confidence"]}
+        if rows:
+            c.execute(insert(CourseExamSubjectLink).values(list(rows.values())))
+        stats["course_subject_links"] = len(rows)
     return stats
 
 

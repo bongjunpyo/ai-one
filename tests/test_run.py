@@ -103,3 +103,29 @@ def test_qnet_schedule_certs_step(tmp_path, monkeypatch):
     assert seen == ["2290"]
     by_cert = json.loads((out / "qnet_schedule_2027_by_cert.json").read_text(encoding="utf-8"))
     assert by_cert["qnet-2290"][0]["written_reg"] == ["2027-01-13", "2027-01-16"]
+
+
+def test_links_step(tmp_path):
+    cur = tmp_path / "cur" / "2026" / "regular"; cur.mkdir(parents=True)
+    _write(cur / "mjc-itc.json", {"dept_id": "mjc-itc", "entry_year": 2026, "courses": [
+        {"course_id": "mjc-itc-데이터베이스", "name": "데이터베이스"}, {"course_id": "mjc-itc-운영체제", "name": "운영체제"}]})
+    depts = tmp_path / "depts"; depts.mkdir()
+    _write(depts / "A08.json", {"code": "A08", "certificates": ["정보처리 산업기사"]})
+    _write(depts / "_links.json", {"mjc-itc": "A08"})
+    dicts = tmp_path / "dict"; dicts.mkdir()
+    _write(dicts / "certifications_qnet.json", [{"cert_id": "qnet-2290", "name": "정보처리산업기사"}])
+    _write(dicts / "subject_keywords.json", {"qnet-2290": {
+        "written:정보시스템 기반 기술": {"core": ["운영체제"], "support": [], "exclude": []}}})
+    exam = tmp_path / "exam"; exam.mkdir()
+    _write(exam / "qnet_info.json", {"qnet-2290": {"subjects": {
+        "written": ["정보시스템 기반 기술", "프로그래밍언어 활용", "데이터베이스 활용"], "practical": []}}})
+    out = tmp_path / "links"
+
+    main(["links", "--curricula", str(tmp_path / "cur"), "--depts", str(depts), "--dict", str(dicts),
+          "--exam", str(exam), "--out", str(out)])
+
+    links = json.loads((out / "mjc_course_subject_links.json").read_text(encoding="utf-8"))
+    assert {(l["course_id"], l["subject"], l["strength"]) for l in links} == {
+        ("mjc-itc-운영체제", "written:1", "core"), ("mjc-itc-데이터베이스", "written:3", "support")}
+    rep = json.loads((out / "_report.json").read_text(encoding="utf-8"))
+    assert rep["by_pair"] == [{"dept_id": "mjc-itc", "cert_id": "qnet-2290", "subjects": 3, "covered": 2}]

@@ -1,0 +1,1260 @@
+{
+  "pairs": 194,
+  "pairs_with_any_link": 104,
+  "links": 551,
+  "core_links": 94,
+  "overmatched_subjects": [
+    {
+      "dept_id": "mjc-cse",
+      "cert_id": "qnet-2290",
+      "subject": "written:1",
+      "courses": 14
+    },
+    {
+      "dept_id": "mjc-itc",
+      "cert_id": "qnet-2290",
+      "subject": "written:1",
+      "courses": 10
+    },
+    {
+      "dept_id": "mjc-itc",
+      "cert_id": "qnet-6921",
+      "subject": "written:4",
+      "courses": 10
+    },
+    {
+      "dept_id": "mjc-itc",
+      "cert_id": "qnet-2290",
+      "subject": "written:2",
+      "courses": 11
+    },
+    {
+      "dept_id": "mjc-itc",
+      "cert_id": "qnet-6921",
+      "subject": "written:1",
+      "courses": 11
+    },
+    {
+      "dept_id": "mjc-mjcs",
+      "cert_id": "qnet-2290",
+      "subject": "written:2",
+      "courses": 12
+    },
+    {
+      "dept_id": "mjc-swcontent",
+      "cert_id": "qnet-1320",
+      "subject": "written:2",
+      "courses": 15
+    },
+    {
+      "dept_id": "mjc-swcontent",
+      "cert_id": "qnet-1320",
+      "subject": "written:4",
+      "courses": 13
+    }
+  ],
+  "by_pair": [
+    {
+      "dept_id": "mjc-AI미디어디자인학과",
+      "cert_id": "qnet-1982",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-AI미디어디자인학과",
+      "cert_id": "qnet-2982",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-AI미디어디자인학과",
+      "cert_id": "qnet-9545",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-beauty",
+      "cert_id": "qnet-2982",
+      "subjects": 5,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-adv-cee",
+      "cert_id": "qnet-2170",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-cee",
+      "cert_id": "qnet-2175",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-cee",
+      "cert_id": "qnet-2290",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-adv-civil",
+      "cert_id": "qnet-2048",
+      "subjects": 5,
+      "covered": 2
+    },
+    {
+      "dept_id": "mjc-adv-civil",
+      "cert_id": "qnet-2240",
+      "subjects": 4,
+      "covered": 3
+    },
+    {
+      "dept_id": "mjc-adv-civil",
+      "cert_id": "qnet-2390",
+      "subjects": 5,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-adv-civil",
+      "cert_id": "qnet-2600",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-cse",
+      "cert_id": "qnet-2290",
+      "subjects": 4,
+      "covered": 2
+    },
+    {
+      "dept_id": "mjc-adv-cse",
+      "cert_id": "qnet-7798",
+      "subjects": 3,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-droneinfo",
+      "cert_id": "qnet-1380",
+      "subjects": 6,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-droneinfo",
+      "cert_id": "qnet-7680",
+      "subjects": 1,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-electrical",
+      "cert_id": "qnet-1114",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-electrical",
+      "cert_id": "qnet-1150",
+      "subjects": 6,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-adv-electrical",
+      "cert_id": "qnet-1160",
+      "subjects": 6,
+      "covered": 2
+    },
+    {
+      "dept_id": "mjc-adv-electrical",
+      "cert_id": "qnet-1431",
+      "subjects": 7,
+      "covered": 4
+    },
+    {
+      "dept_id": "mjc-adv-electrical",
+      "cert_id": "qnet-1740",
+      "subjects": 5,
+      "covered": 2
+    },
+    {
+      "dept_id": "mjc-adv-electrical",
+      "cert_id": "qnet-1741",
+      "subjects": 5,
+      "covered": 2
+    },
+    {
+      "dept_id": "mjc-adv-electrical",
+      "cert_id": "qnet-1900",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-electrical",
+      "cert_id": "qnet-1910",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-electrical",
+      "cert_id": "qnet-2036",
+      "subjects": 5,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-adv-electrical",
+      "cert_id": "qnet-2114",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-electrical",
+      "cert_id": "qnet-2140",
+      "subjects": 6,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-electrical",
+      "cert_id": "qnet-2150",
+      "subjects": 6,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-adv-electrical",
+      "cert_id": "qnet-2160",
+      "subjects": 5,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-adv-electrical",
+      "cert_id": "qnet-2381",
+      "subjects": 6,
+      "covered": 3
+    },
+    {
+      "dept_id": "mjc-adv-electrical",
+      "cert_id": "qnet-2900",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-electrical",
+      "cert_id": "qnet-2910",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-idm",
+      "cert_id": "qnet-2193",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-idm",
+      "cert_id": "qnet-2290",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-adv-idm",
+      "cert_id": "qnet-2381",
+      "subjects": 6,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-iid",
+      "cert_id": "qnet-2282",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-iid",
+      "cert_id": "qnet-2432",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-adv-iid",
+      "cert_id": "qnet-2982",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-iid",
+      "cert_id": "qnet-7061",
+      "subjects": 2,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-iid",
+      "cert_id": "qnet-7796",
+      "subjects": 3,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-adv-itc",
+      "cert_id": "qnet-2290",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-adv-itc",
+      "cert_id": "qnet-6921",
+      "subjects": 5,
+      "covered": 2
+    },
+    {
+      "dept_id": "mjc-adv-jijuk",
+      "cert_id": "qnet-1320",
+      "subjects": 6,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-jijuk",
+      "cert_id": "qnet-1350",
+      "subjects": 6,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-jijuk",
+      "cert_id": "qnet-1380",
+      "subjects": 6,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-adv-jijuk",
+      "cert_id": "qnet-1390",
+      "subjects": 6,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-adv-jijuk",
+      "cert_id": "qnet-2290",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-jijuk",
+      "cert_id": "qnet-2330",
+      "subjects": 5,
+      "covered": 2
+    },
+    {
+      "dept_id": "mjc-adv-jijuk",
+      "cert_id": "qnet-2340",
+      "subjects": 6,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-adv-medinfo",
+      "cert_id": "qnet-2193",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-medinfo",
+      "cert_id": "qnet-2290",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-medinfo",
+      "cert_id": "qnet-2381",
+      "subjects": 6,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-medinfo",
+      "cert_id": "qnet-2472",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-medinfo",
+      "cert_id": "qnet-2571",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-medinfo",
+      "cert_id": "qnet-9105",
+      "subjects": 6,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-medinfo-care",
+      "cert_id": "qnet-2193",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-medinfo-care",
+      "cert_id": "qnet-2290",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-medinfo-care",
+      "cert_id": "qnet-2381",
+      "subjects": 6,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-medinfo-care",
+      "cert_id": "qnet-2472",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-medinfo-care",
+      "cert_id": "qnet-2571",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-medinfo-care",
+      "cert_id": "qnet-9105",
+      "subjects": 6,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-mjcd",
+      "cert_id": "qnet-2434",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-mjcd",
+      "cert_id": "qnet-2982",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-mjcd",
+      "cert_id": "qnet-6791",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-mjcd",
+      "cert_id": "qnet-7796",
+      "subjects": 3,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-adv-mjcd",
+      "cert_id": "qnet-7798",
+      "subjects": 3,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-mjcd",
+      "cert_id": "qnet-9545",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-mjcs",
+      "cert_id": "qnet-2290",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-adv-sls",
+      "cert_id": "qnet-9546",
+      "subjects": 5,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-adv-swcontent",
+      "cert_id": "qnet-1320",
+      "subjects": 6,
+      "covered": 5
+    },
+    {
+      "dept_id": "mjc-adv-swcontent",
+      "cert_id": "qnet-7796",
+      "subjects": 3,
+      "covered": 2
+    },
+    {
+      "dept_id": "mjc-cee",
+      "cert_id": "qnet-2170",
+      "subjects": 5,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-cee",
+      "cert_id": "qnet-2175",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-cee",
+      "cert_id": "qnet-2290",
+      "subjects": 4,
+      "covered": 4
+    },
+    {
+      "dept_id": "mjc-civil",
+      "cert_id": "qnet-2048",
+      "subjects": 5,
+      "covered": 4
+    },
+    {
+      "dept_id": "mjc-civil",
+      "cert_id": "qnet-2240",
+      "subjects": 4,
+      "covered": 2
+    },
+    {
+      "dept_id": "mjc-civil",
+      "cert_id": "qnet-2390",
+      "subjects": 5,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-civil",
+      "cert_id": "qnet-2600",
+      "subjects": 5,
+      "covered": 4
+    },
+    {
+      "dept_id": "mjc-con-ai-bigdata",
+      "cert_id": "qnet-2290",
+      "subjects": 4,
+      "covered": 3
+    },
+    {
+      "dept_id": "mjc-con-ai-content",
+      "cert_id": "qnet-9545",
+      "subjects": 5,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-con-ai-music-content",
+      "cert_id": "qnet-7796",
+      "subjects": 3,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-con-ai-music-content",
+      "cert_id": "qnet-9545",
+      "subjects": 5,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-con-ai-service",
+      "cert_id": "qnet-6921",
+      "subjects": 5,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-con-spa-skincare",
+      "cert_id": "qnet-7937",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-con-spa-skincare",
+      "cert_id": "qnet-7947",
+      "subjects": 8,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-con-spa-skincare",
+      "cert_id": "qnet-7957",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-con-spa-skincare",
+      "cert_id": "qnet-7967",
+      "subjects": 5,
+      "covered": 3
+    },
+    {
+      "dept_id": "mjc-cse",
+      "cert_id": "qnet-2290",
+      "subjects": 4,
+      "covered": 4
+    },
+    {
+      "dept_id": "mjc-cse",
+      "cert_id": "qnet-7798",
+      "subjects": 3,
+      "covered": 3
+    },
+    {
+      "dept_id": "mjc-droneinfo",
+      "cert_id": "qnet-1380",
+      "subjects": 6,
+      "covered": 5
+    },
+    {
+      "dept_id": "mjc-droneinfo",
+      "cert_id": "qnet-7680",
+      "subjects": 1,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-electrical",
+      "cert_id": "qnet-1114",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-electrical",
+      "cert_id": "qnet-1150",
+      "subjects": 6,
+      "covered": 5
+    },
+    {
+      "dept_id": "mjc-electrical",
+      "cert_id": "qnet-1160",
+      "subjects": 6,
+      "covered": 4
+    },
+    {
+      "dept_id": "mjc-electrical",
+      "cert_id": "qnet-1431",
+      "subjects": 7,
+      "covered": 2
+    },
+    {
+      "dept_id": "mjc-electrical",
+      "cert_id": "qnet-1740",
+      "subjects": 5,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-electrical",
+      "cert_id": "qnet-1741",
+      "subjects": 5,
+      "covered": 2
+    },
+    {
+      "dept_id": "mjc-electrical",
+      "cert_id": "qnet-1900",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-electrical",
+      "cert_id": "qnet-1910",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-electrical",
+      "cert_id": "qnet-2036",
+      "subjects": 5,
+      "covered": 2
+    },
+    {
+      "dept_id": "mjc-electrical",
+      "cert_id": "qnet-2114",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-electrical",
+      "cert_id": "qnet-2140",
+      "subjects": 6,
+      "covered": 5
+    },
+    {
+      "dept_id": "mjc-electrical",
+      "cert_id": "qnet-2150",
+      "subjects": 6,
+      "covered": 4
+    },
+    {
+      "dept_id": "mjc-electrical",
+      "cert_id": "qnet-2160",
+      "subjects": 5,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-electrical",
+      "cert_id": "qnet-2381",
+      "subjects": 6,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-electrical",
+      "cert_id": "qnet-2900",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-electrical",
+      "cert_id": "qnet-2910",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-idm",
+      "cert_id": "qnet-2193",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-idm",
+      "cert_id": "qnet-2290",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-idm",
+      "cert_id": "qnet-2381",
+      "subjects": 6,
+      "covered": 4
+    },
+    {
+      "dept_id": "mjc-iid",
+      "cert_id": "qnet-2282",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-iid",
+      "cert_id": "qnet-2432",
+      "subjects": 4,
+      "covered": 3
+    },
+    {
+      "dept_id": "mjc-iid",
+      "cert_id": "qnet-2982",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-iid",
+      "cert_id": "qnet-7061",
+      "subjects": 2,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-iid",
+      "cert_id": "qnet-7796",
+      "subjects": 3,
+      "covered": 3
+    },
+    {
+      "dept_id": "mjc-itc",
+      "cert_id": "qnet-2290",
+      "subjects": 4,
+      "covered": 4
+    },
+    {
+      "dept_id": "mjc-itc",
+      "cert_id": "qnet-6921",
+      "subjects": 5,
+      "covered": 5
+    },
+    {
+      "dept_id": "mjc-jijuk",
+      "cert_id": "qnet-1320",
+      "subjects": 6,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-jijuk",
+      "cert_id": "qnet-1350",
+      "subjects": 6,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-jijuk",
+      "cert_id": "qnet-1380",
+      "subjects": 6,
+      "covered": 4
+    },
+    {
+      "dept_id": "mjc-jijuk",
+      "cert_id": "qnet-1390",
+      "subjects": 6,
+      "covered": 4
+    },
+    {
+      "dept_id": "mjc-jijuk",
+      "cert_id": "qnet-2290",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-jijuk",
+      "cert_id": "qnet-2330",
+      "subjects": 5,
+      "covered": 4
+    },
+    {
+      "dept_id": "mjc-jijuk",
+      "cert_id": "qnet-2340",
+      "subjects": 6,
+      "covered": 4
+    },
+    {
+      "dept_id": "mjc-medinfo",
+      "cert_id": "qnet-2193",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-medinfo",
+      "cert_id": "qnet-2290",
+      "subjects": 4,
+      "covered": 3
+    },
+    {
+      "dept_id": "mjc-medinfo",
+      "cert_id": "qnet-2381",
+      "subjects": 6,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-medinfo",
+      "cert_id": "qnet-2472",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-medinfo",
+      "cert_id": "qnet-2571",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-medinfo",
+      "cert_id": "qnet-9105",
+      "subjects": 6,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2011",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2025",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2026",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2027",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2028",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2029",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2031",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2034",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2035",
+      "subjects": 4,
+      "covered": 2
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2040",
+      "subjects": 5,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2050",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2051",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2070",
+      "subjects": 5,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2101",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2104",
+      "subjects": 5,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2106",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2114",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2177",
+      "subjects": 5,
+      "covered": 2
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2381",
+      "subjects": 6,
+      "covered": 2
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2390",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2395",
+      "subjects": 5,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2471",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2472",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2571",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2572",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2573",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2590",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2900",
+      "subjects": 5,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2950",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2960",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-6012",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-6032",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-6042",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-6051",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-6105",
+      "subjects": 2,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-6120",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-6151",
+      "subjects": 2,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-6223",
+      "subjects": 7,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-6225",
+      "subjects": 7,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-6281",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-6285",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-6298",
+      "subjects": 3,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-6300",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-6320",
+      "subjects": 3,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-6415",
+      "subjects": 2,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-6837",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-6960",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-7114",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-7761",
+      "subjects": 3,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-7785",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-7940",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mjcd",
+      "cert_id": "qnet-2434",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-mjcd",
+      "cert_id": "qnet-2982",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mjcd",
+      "cert_id": "qnet-6791",
+      "subjects": 4,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mjcd",
+      "cert_id": "qnet-7796",
+      "subjects": 3,
+      "covered": 3
+    },
+    {
+      "dept_id": "mjc-mjcd",
+      "cert_id": "qnet-7798",
+      "subjects": 3,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mjcd",
+      "cert_id": "qnet-9545",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-mjcs",
+      "cert_id": "qnet-2290",
+      "subjects": 4,
+      "covered": 4
+    },
+    {
+      "dept_id": "mjc-sls",
+      "cert_id": "qnet-9546",
+      "subjects": 5,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-swcontent",
+      "cert_id": "qnet-1320",
+      "subjects": 6,
+      "covered": 6
+    },
+    {
+      "dept_id": "mjc-swcontent",
+      "cert_id": "qnet-7796",
+      "subjects": 3,
+      "covered": 3
+    },
+    {
+      "dept_id": "mjc-뷰티매니지먼트과메이크업네일전공",
+      "cert_id": "qnet-2982",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공",
+      "cert_id": "qnet-2982",
+      "subjects": 5,
+      "covered": 3
+    },
+    {
+      "dept_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메",
+      "cert_id": "qnet-2982",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-뷰티매니지먼트과헤어디자인전공",
+      "cert_id": "qnet-2982",
+      "subjects": 5,
+      "covered": 0
+    }
+  ],
+  "dropped_overbroad": [
+    {
+      "dept_id": "mjc-AI미디어디자인학과",
+      "cert_id": "qnet-9545",
+      "subject": "written:2",
+      "courses": 17
+    },
+    {
+      "dept_id": "mjc-adv-mjcd",
+      "cert_id": "qnet-9545",
+      "subject": "written:2",
+      "courses": 11
+    },
+    {
+      "dept_id": "mjc-electrical",
+      "cert_id": "qnet-2381",
+      "subject": "written:4",
+      "courses": 9
+    },
+    {
+      "dept_id": "mjc-iid",
+      "cert_id": "qnet-2432",
+      "subject": "written:3",
+      "courses": 32
+    },
+    {
+      "dept_id": "mjc-mee",
+      "cert_id": "qnet-2381",
+      "subject": "written:3",
+      "courses": 12
+    },
+    {
+      "dept_id": "mjc-mjcd",
+      "cert_id": "qnet-9545",
+      "subject": "written:2",
+      "courses": 24
+    }
+  ]
+}
