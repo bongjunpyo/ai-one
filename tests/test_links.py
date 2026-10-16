@@ -86,3 +86,31 @@ def test_strategy_is_generic():
 
 def test_trailing_particle_removed():
     assert subject_tokens("피부의 이해") == ["피부", "이해"]
+
+
+SUBJ_T = {"qnet-2290": [{"phase": "written", "ord": 1, "name": "정보시스템 기반 기술", "terms": ["형상관리", "프로토콜"]}]}
+
+
+def test_criteria_term_in_course_name():
+    courses = {"mjc-itc": [{"course_id": "mjc-itc-통신프로토콜", "name": "통신프로토콜"}]}
+    l = build_links(courses, DEPT_CERTS, SUBJ_T, {})[0]
+    assert (l["strength"], l["basis"], l["matched"]) == ("support", "criteria_term", ["프로토콜"])
+
+
+def test_criteria_term_in_description():
+    courses = {"mjc-itc": [{"course_id": "mjc-itc-x", "name": "소프트웨어실무", "description": "Git 기반 형상관리를 실습한다"}]}
+    l = build_links(courses, DEPT_CERTS, SUBJ_T, {})[0]
+    assert (l["basis"], l["matched"]) == ("criteria_term_description", ["형상관리"])
+
+
+def test_keyword_link_gets_criteria_corroboration():
+    subj = {"qnet-2290": [{"phase": "written", "ord": 1, "name": "정보시스템 기반 기술", "terms": ["운영체제"]}]}
+    courses = {"mjc-itc": [{"course_id": "mjc-itc-운영체제", "name": "운영체제"}]}
+    l = build_links(courses, DEPT_CERTS, subj, MANUAL)[0]
+    assert (l["basis"], l["criteria_matched"]) == ("keyword_manual", ["운영체제"])
+
+
+def test_combined_group_terms_only_corroborate():
+    subj = {"qnet-2290": [{"phase": "written", "ord": 2, "name": "SQL 활용", "terms": ["네트워크"], "combined": True}]}
+    courses = {"mjc-itc": [{"course_id": "mjc-itc-네트워크1", "name": "네트워크I"}]}
+    assert build_links(courses, DEPT_CERTS, subj, {}) == []          # 통합 필기 용어로는 새 연결을 만들지 않음

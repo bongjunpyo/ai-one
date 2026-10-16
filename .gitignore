@@ -10,3 +10,5 @@ data/raw/mjc/curricula/**/*.xlsx
 data/raw/mjc/faculty/*.html
 data/raw/qnet/info/
 data/raw/qnet/schedule/
+data/raw/qnet/criteria/
+.playwright-mcp/

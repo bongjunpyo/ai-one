@@ -36,7 +36,10 @@
     "matched": [
       "네트워크"
     ],
-    "dept_id": "mjc-adv-cee"
+    "dept_id": "mjc-adv-cee",
+    "criteria_matched": [
+      "네트워크"
+    ]
   },
   {
     "course_id": "mjc-adv-cee-임베디드운영체제",
@@ -49,7 +52,10 @@
     "matched": [
       "운영체제"
     ],
-    "dept_id": "mjc-adv-cee"
+    "dept_id": "mjc-adv-cee",
+    "criteria_matched": [
+      "운영체제"
+    ]
   },
   {
     "course_id": "mjc-adv-civil-3차원측량및실습",
@@ -192,7 +198,10 @@
     "matched": [
       "네트워크"
     ],
-    "dept_id": "mjc-adv-cse"
+    "dept_id": "mjc-adv-cse",
+    "criteria_matched": [
+      "네트워크"
+    ]
   },
   {
     "course_id": "mjc-adv-cse-시스템보안실무",
@@ -843,7 +852,10 @@
     "matched": [
       "자료구조"
     ],
-    "dept_id": "mjc-adv-itc"
+    "dept_id": "mjc-adv-itc",
+    "criteria_matched": [
+      "자료구조"
+    ]
   },
   {
     "course_id": "mjc-adv-jijuk-gis실습",
@@ -1041,6 +1053,19 @@
       "gis"
     ],
     "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-medinfo-보건교육방법론",
+    "cert_id": "qnet-2381",
+    "subject": "written:1",
+    "subject_name": "산업재해 예방 및 안전보건교육",
+    "strength": "support",
+    "basis": "criteria_term",
+    "confidence": "estimated",
+    "matched": [
+      "교육방법"
+    ],
+    "dept_id": "mjc-adv-medinfo"
   },
   {
     "course_id": "mjc-adv-medinfo-보건의료데이터사이언스",
@@ -1300,7 +1325,10 @@
     "matched": [
       "알고리즘"
     ],
-    "dept_id": "mjc-adv-swcontent"
+    "dept_id": "mjc-adv-swcontent",
+    "criteria_matched": [
+      "알고리즘"
+    ]
   },
   {
     "course_id": "mjc-adv-swcontent-클라우드컴퓨팅",
@@ -1338,6 +1366,19 @@
     "confidence": "estimated",
     "matched": [
       "프로그래밍언어"
+    ],
+    "dept_id": "mjc-adv-swcontent"
+  },
+  {
+    "course_id": "mjc-adv-swcontent-프로그래밍언어심화",
+    "cert_id": "qnet-1320",
+    "subject": "written:5",
+    "subject_name": "정보시스템구축관리",
+    "strength": "support",
+    "basis": "criteria_term",
+    "confidence": "estimated",
+    "matched": [
+      "로그"
     ],
     "dept_id": "mjc-adv-swcontent"
   },
@@ -1391,7 +1432,10 @@
     "matched": [
       "네트워크"
     ],
-    "dept_id": "mjc-cee"
+    "dept_id": "mjc-cee",
+    "criteria_matched": [
+      "네트워크"
+    ]
   },
   {
     "course_id": "mjc-cee-데이터베이스",
@@ -1404,7 +1448,10 @@
     "matched": [
       "데이터베이스"
     ],
-    "dept_id": "mjc-cee"
+    "dept_id": "mjc-cee",
+    "criteria_matched": [
+      "데이터베이스"
+    ]
   },
   {
     "course_id": "mjc-cee-데이터베이스",
@@ -2016,7 +2063,10 @@
     "matched": [
       "데이터베이스"
     ],
-    "dept_id": "mjc-con-ai-bigdata"
+    "dept_id": "mjc-con-ai-bigdata",
+    "criteria_matched": [
+      "데이터베이스"
+    ]
   },
   {
     "course_id": "mjc-con-ai-bigdata-데이터베이스",
@@ -2073,6 +2123,19 @@
   {
     "course_id": "mjc-con-ai-bigdata-융복합학문의이해",
     "cert_id": "qnet-2290",
+    "subject": "written:1",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "support",
+    "basis": "criteria_term_description",
+    "confidence": "estimated",
+    "matched": [
+      "객체지향"
+    ],
+    "dept_id": "mjc-con-ai-bigdata"
+  },
+  {
+    "course_id": "mjc-con-ai-bigdata-융복합학문의이해",
+    "cert_id": "qnet-2290",
     "subject": "written:2",
     "subject_name": "프로그래밍언어 활용",
     "strength": "support",
@@ -2097,6 +2160,19 @@
     "dept_id": "mjc-con-ai-bigdata"
   },
   {
+    "course_id": "mjc-con-ai-bigdata-인간과컴퓨터상호작용",
+    "cert_id": "qnet-2290",
+    "subject": "written:2",
+    "subject_name": "프로그래밍언어 활용",
+    "strength": "support",
+    "basis": "criteria_term_description",
+    "confidence": "estimated",
+    "matched": [
+      "인터페이스"
+    ],
+    "dept_id": "mjc-con-ai-bigdata"
+  },
+  {
     "course_id": "mjc-con-ai-bigdata-인공지능",
     "cert_id": "qnet-2290",
     "subject": "written:2",
@@ -2106,6 +2182,19 @@
     "confidence": "estimated",
     "matched": [
       "알고리즘"
+    ],
+    "dept_id": "mjc-con-ai-bigdata"
+  },
+  {
+    "course_id": "mjc-con-ai-bigdata-인공지능진로의실제",
+    "cert_id": "qnet-2290",
+    "subject": "written:1",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "support",
+    "basis": "criteria_term_description",
+    "confidence": "estimated",
+    "matched": [
+      "객체지향"
     ],
     "dept_id": "mjc-con-ai-bigdata"
   },
@@ -2750,6 +2839,19 @@
   {
     "course_id": "mjc-cse-객체지향언어",
     "cert_id": "qnet-2290",
+    "subject": "written:1",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "support",
+    "basis": "criteria_term",
+    "confidence": "estimated",
+    "matched": [
+      "객체지향"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-객체지향언어",
+    "cert_id": "qnet-2290",
     "subject": "written:2",
     "subject_name": "프로그래밍언어 활용",
     "strength": "core",
@@ -2767,6 +2869,19 @@
     "subject_name": "정보처리 실무",
     "strength": "support",
     "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "객체지향"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-객체지향언어실습",
+    "cert_id": "qnet-2290",
+    "subject": "written:1",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "support",
+    "basis": "criteria_term",
     "confidence": "estimated",
     "matched": [
       "객체지향"
@@ -2836,7 +2951,10 @@
     "matched": [
       "네트워크"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "criteria_matched": [
+      "네트워크"
+    ]
   },
   {
     "course_id": "mjc-cse-네트워크프로그래밍",
@@ -2862,7 +2980,10 @@
     "matched": [
       "데이터베이스"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "criteria_matched": [
+      "데이터베이스"
+    ]
   },
   {
     "course_id": "mjc-cse-데이터베이스",
@@ -2956,6 +3077,19 @@
     "dept_id": "mjc-cse"
   },
   {
+    "course_id": "mjc-cse-보안코딩",
+    "cert_id": "qnet-2290",
+    "subject": "practical:1",
+    "subject_name": "정보처리 실무",
+    "strength": "support",
+    "basis": "criteria_term_description",
+    "confidence": "estimated",
+    "matched": [
+      "개발환경구축"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
     "course_id": "mjc-cse-보안코딩실습",
     "cert_id": "qnet-2290",
     "subject": "written:1",
@@ -3031,7 +3165,10 @@
     "matched": [
       "운영체제"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "criteria_matched": [
+      "운영체제"
+    ]
   },
   {
     "course_id": "mjc-cse-웹프로그래밍",
@@ -3201,6 +3338,22 @@
     "matched": [
       "보안"
     ],
+    "dept_id": "mjc-cse",
+    "criteria_matched": [
+      "인터넷"
+    ]
+  },
+  {
+    "course_id": "mjc-cse-인터넷프로그래밍",
+    "cert_id": "qnet-2290",
+    "subject": "written:1",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "support",
+    "basis": "criteria_term",
+    "confidence": "estimated",
+    "matched": [
+      "인터넷"
+    ],
     "dept_id": "mjc-cse"
   },
   {
@@ -3241,7 +3394,12 @@
       "네트워크",
       "프로토콜"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "criteria_matched": [
+      "네트워크",
+      "인터넷",
+      "프로토콜"
+    ]
   },
   {
     "course_id": "mjc-cse-정보보호개론",
@@ -3281,7 +3439,11 @@
       "네트워크",
       "프로토콜"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "criteria_matched": [
+      "네트워크",
+      "프로토콜"
+    ]
   },
   {
     "course_id": "mjc-cse-프론트엔드개발기초",
@@ -3545,12 +3707,38 @@
     "dept_id": "mjc-droneinfo"
   },
   {
+    "course_id": "mjc-electrical-시퀀스제어",
+    "cert_id": "qnet-1150",
+    "subject": "written:4",
+    "subject_name": "회로이론 및 제어공학",
+    "strength": "support",
+    "basis": "criteria_term",
+    "confidence": "estimated",
+    "matched": [
+      "시퀀스제어"
+    ],
+    "dept_id": "mjc-electrical"
+  },
+  {
     "course_id": "mjc-electrical-전기기기",
     "cert_id": "qnet-1150",
     "subject": "written:3",
     "subject_name": "전기기기",
     "strength": "support",
     "basis": "keyword_auto",
+    "confidence": "estimated",
+    "matched": [
+      "전기기기"
+    ],
+    "dept_id": "mjc-electrical"
+  },
+  {
+    "course_id": "mjc-electrical-전기기기",
+    "cert_id": "qnet-1150",
+    "subject": "written:5",
+    "subject_name": "전기설비기술기준",
+    "strength": "support",
+    "basis": "criteria_term",
     "confidence": "estimated",
     "matched": [
       "전기기기"
@@ -3603,6 +3791,19 @@
     "subject_name": "전기기기",
     "strength": "support",
     "basis": "keyword_auto",
+    "confidence": "estimated",
+    "matched": [
+      "전기기기"
+    ],
+    "dept_id": "mjc-electrical"
+  },
+  {
+    "course_id": "mjc-electrical-전기기기실습",
+    "cert_id": "qnet-1150",
+    "subject": "written:5",
+    "subject_name": "전기설비기술기준",
+    "strength": "support",
+    "basis": "criteria_term",
     "confidence": "estimated",
     "matched": [
       "전기기기"
@@ -4776,6 +4977,19 @@
   {
     "course_id": "mjc-itc-객체지향언어",
     "cert_id": "qnet-2290",
+    "subject": "written:1",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "support",
+    "basis": "criteria_term",
+    "confidence": "estimated",
+    "matched": [
+      "객체지향"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-객체지향언어",
+    "cert_id": "qnet-2290",
     "subject": "written:2",
     "subject_name": "프로그래밍언어 활용",
     "strength": "core",
@@ -4806,6 +5020,19 @@
     "subject_name": "프로그래밍 언어",
     "strength": "core",
     "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "객체지향"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-객체지향언어실습",
+    "cert_id": "qnet-2290",
+    "subject": "written:1",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "support",
+    "basis": "criteria_term",
     "confidence": "estimated",
     "matched": [
       "객체지향"
@@ -4862,7 +5089,10 @@
     "matched": [
       "네트워크"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "criteria_matched": [
+      "네트워크"
+    ]
   },
   {
     "course_id": "mjc-itc-네트워크1",
@@ -4875,7 +5105,10 @@
     "matched": [
       "네트워크"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "criteria_matched": [
+      "네트워크"
+    ]
   },
   {
     "course_id": "mjc-itc-네트워크1",
@@ -4888,7 +5121,10 @@
     "matched": [
       "네트워크"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "criteria_matched": [
+      "네트워크"
+    ]
   },
   {
     "course_id": "mjc-itc-네트워크2",
@@ -4901,7 +5137,10 @@
     "matched": [
       "네트워크"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "criteria_matched": [
+      "네트워크"
+    ]
   },
   {
     "course_id": "mjc-itc-네트워크2",
@@ -4914,7 +5153,10 @@
     "matched": [
       "네트워크"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "criteria_matched": [
+      "네트워크"
+    ]
   },
   {
     "course_id": "mjc-itc-네트워크2",
@@ -4927,7 +5169,10 @@
     "matched": [
       "네트워크"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "criteria_matched": [
+      "네트워크"
+    ]
   },
   {
     "course_id": "mjc-itc-데이터베이스",
@@ -4940,7 +5185,10 @@
     "matched": [
       "데이터베이스"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "criteria_matched": [
+      "데이터베이스"
+    ]
   },
   {
     "course_id": "mjc-itc-데이터베이스",
@@ -4966,7 +5214,10 @@
     "matched": [
       "데이터베이스"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "criteria_matched": [
+      "데이터베이스"
+    ]
   },
   {
     "course_id": "mjc-itc-데이터통신",
@@ -5031,7 +5282,10 @@
     "matched": [
       "네트워크"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "criteria_matched": [
+      "네트워크"
+    ]
   },
   {
     "course_id": "mjc-itc-무선네트워크",
@@ -5044,7 +5298,10 @@
     "matched": [
       "네트워크"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "criteria_matched": [
+      "네트워크"
+    ]
   },
   {
     "course_id": "mjc-itc-무선네트워크",
@@ -5057,7 +5314,10 @@
     "matched": [
       "네트워크"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "criteria_matched": [
+      "네트워크"
+    ]
   },
   {
     "course_id": "mjc-itc-시스템프로그래밍",
@@ -5096,7 +5356,10 @@
     "matched": [
       "운영체제"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "criteria_matched": [
+      "운영체제"
+    ]
   },
   {
     "course_id": "mjc-itc-운영체제",
@@ -5109,7 +5372,10 @@
     "matched": [
       "운영체제"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "criteria_matched": [
+      "운영체제"
+    ]
   },
   {
     "course_id": "mjc-itc-운영체제",
@@ -5122,7 +5388,10 @@
     "matched": [
       "운영체제"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "criteria_matched": [
+      "운영체제"
+    ]
   },
   {
     "course_id": "mjc-itc-웹프로그래밍실습",
@@ -5147,6 +5416,19 @@
     "confidence": "estimated",
     "matched": [
       "프로그래밍"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-인터넷프로그래밍",
+    "cert_id": "qnet-2290",
+    "subject": "written:1",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "support",
+    "basis": "criteria_term",
+    "confidence": "estimated",
+    "matched": [
+      "인터넷"
     ],
     "dept_id": "mjc-itc"
   },
@@ -5317,7 +5599,10 @@
     "matched": [
       "네트워크"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "criteria_matched": [
+      "네트워크"
+    ]
   },
   {
     "course_id": "mjc-itc-홈네트워크",
@@ -5330,7 +5615,10 @@
     "matched": [
       "네트워크"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "criteria_matched": [
+      "네트워크"
+    ]
   },
   {
     "course_id": "mjc-itc-홈네트워크",
@@ -5343,7 +5631,10 @@
     "matched": [
       "네트워크"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "criteria_matched": [
+      "네트워크"
+    ]
   },
   {
     "course_id": "mjc-jijuk-ai지적학",
@@ -5824,7 +6115,10 @@
     "matched": [
       "데이터베이스"
     ],
-    "dept_id": "mjc-medinfo"
+    "dept_id": "mjc-medinfo",
+    "criteria_matched": [
+      "데이터베이스"
+    ]
   },
   {
     "course_id": "mjc-medinfo-보건의료데이터베이스",
@@ -5875,6 +6169,19 @@
     "confidence": "estimated",
     "matched": [
       "의학용어"
+    ],
+    "dept_id": "mjc-medinfo"
+  },
+  {
+    "course_id": "mjc-medinfo-인터넷과의료정보",
+    "cert_id": "qnet-2290",
+    "subject": "written:1",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "support",
+    "basis": "criteria_term",
+    "confidence": "estimated",
+    "matched": [
+      "인터넷"
     ],
     "dept_id": "mjc-medinfo"
   },
@@ -6440,6 +6747,19 @@
   {
     "course_id": "mjc-mee-승강기유지및안전관리",
     "cert_id": "qnet-2381",
+    "subject": "written:1",
+    "subject_name": "산업재해 예방 및 안전보건교육",
+    "strength": "support",
+    "basis": "criteria_term",
+    "confidence": "estimated",
+    "matched": [
+      "안전관리"
+    ],
+    "dept_id": "mjc-mee"
+  },
+  {
+    "course_id": "mjc-mee-승강기유지및안전관리",
+    "cert_id": "qnet-2381",
     "subject": "written:4",
     "subject_name": "전기 및 화학설비 안전 관리",
     "strength": "support",
@@ -6763,6 +7083,19 @@
     "dept_id": "mjc-mjcd"
   },
   {
+    "course_id": "mjc-mjcd-레이아웃디자인",
+    "cert_id": "qnet-2982",
+    "subject": "written:4",
+    "subject_name": "색채디자인 제작",
+    "strength": "support",
+    "basis": "criteria_term",
+    "confidence": "estimated",
+    "matched": [
+      "레이아웃디자인"
+    ],
+    "dept_id": "mjc-mjcd"
+  },
+  {
     "course_id": "mjc-mjcd-영상디자인기초",
     "cert_id": "qnet-7796",
     "subject": "written:1",
@@ -6843,6 +7176,19 @@
   {
     "course_id": "mjc-mjcs-객체지향언어",
     "cert_id": "qnet-2290",
+    "subject": "written:1",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "support",
+    "basis": "criteria_term",
+    "confidence": "estimated",
+    "matched": [
+      "객체지향"
+    ],
+    "dept_id": "mjc-mjcs"
+  },
+  {
+    "course_id": "mjc-mjcs-객체지향언어",
+    "cert_id": "qnet-2290",
     "subject": "written:2",
     "subject_name": "프로그래밍언어 활용",
     "strength": "core",
@@ -6869,6 +7215,19 @@
   {
     "course_id": "mjc-mjcs-객체지향언어실습",
     "cert_id": "qnet-2290",
+    "subject": "written:1",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "support",
+    "basis": "criteria_term",
+    "confidence": "estimated",
+    "matched": [
+      "객체지향"
+    ],
+    "dept_id": "mjc-mjcs"
+  },
+  {
+    "course_id": "mjc-mjcs-객체지향언어실습",
+    "cert_id": "qnet-2290",
     "subject": "written:2",
     "subject_name": "프로그래밍언어 활용",
     "strength": "core",
@@ -6903,7 +7262,10 @@
     "matched": [
       "데이터베이스"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "criteria_matched": [
+      "데이터베이스"
+    ]
   },
   {
     "course_id": "mjc-mjcs-데이터베이스",
@@ -6929,7 +7291,10 @@
     "matched": [
       "데이터베이스"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "criteria_matched": [
+      "데이터베이스"
+    ]
   },
   {
     "course_id": "mjc-mjcs-데이터베이스응용",
@@ -7007,7 +7372,10 @@
     "matched": [
       "운영체제"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "criteria_matched": [
+      "운영체제"
+    ]
   },
   {
     "course_id": "mjc-mjcs-웹프로그래밍",
@@ -7032,6 +7400,32 @@
     "confidence": "estimated",
     "matched": [
       "프로그래밍"
+    ],
+    "dept_id": "mjc-mjcs"
+  },
+  {
+    "course_id": "mjc-mjcs-인터넷콘텐츠",
+    "cert_id": "qnet-2290",
+    "subject": "written:1",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "support",
+    "basis": "criteria_term",
+    "confidence": "estimated",
+    "matched": [
+      "인터넷"
+    ],
+    "dept_id": "mjc-mjcs"
+  },
+  {
+    "course_id": "mjc-mjcs-인터넷프로그래밍",
+    "cert_id": "qnet-2290",
+    "subject": "written:1",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "support",
+    "basis": "criteria_term",
+    "confidence": "estimated",
+    "matched": [
+      "인터넷"
     ],
     "dept_id": "mjc-mjcs"
   },
@@ -7320,7 +7714,10 @@
     "matched": [
       "UI"
     ],
-    "dept_id": "mjc-swcontent"
+    "dept_id": "mjc-swcontent",
+    "criteria_matched": [
+      "ui"
+    ]
   },
   {
     "course_id": "mjc-swcontent-uiux디자인",
@@ -7333,7 +7730,10 @@
     "matched": [
       "UI"
     ],
-    "dept_id": "mjc-swcontent"
+    "dept_id": "mjc-swcontent",
+    "criteria_matched": [
+      "ui"
+    ]
   },
   {
     "course_id": "mjc-swcontent-가상현실그래픽실습",
@@ -7359,7 +7759,10 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-swcontent"
+    "dept_id": "mjc-swcontent",
+    "criteria_matched": [
+      "객체지향"
+    ]
   },
   {
     "course_id": "mjc-swcontent-객체지향프로그래밍",
@@ -7411,7 +7814,10 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-swcontent"
+    "dept_id": "mjc-swcontent",
+    "criteria_matched": [
+      "객체지향"
+    ]
   },
   {
     "course_id": "mjc-swcontent-객체지향프로그래밍심화",
@@ -7611,6 +8017,19 @@
   {
     "course_id": "mjc-swcontent-백엔드프로그래밍",
     "cert_id": "qnet-1320",
+    "subject": "written:1",
+    "subject_name": "소프트웨어설계",
+    "strength": "support",
+    "basis": "criteria_term_description",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-swcontent"
+  },
+  {
+    "course_id": "mjc-swcontent-백엔드프로그래밍",
+    "cert_id": "qnet-1320",
     "subject": "written:2",
     "subject_name": "소프트웨어개발",
     "strength": "support",
@@ -7645,7 +8064,10 @@
     "matched": [
       "네트워크"
     ],
-    "dept_id": "mjc-swcontent"
+    "dept_id": "mjc-swcontent",
+    "criteria_matched": [
+      "로그"
+    ]
   },
   {
     "course_id": "mjc-swcontent-알고리즘",
@@ -7658,7 +8080,10 @@
     "matched": [
       "알고리즘"
     ],
-    "dept_id": "mjc-swcontent"
+    "dept_id": "mjc-swcontent",
+    "criteria_matched": [
+      "알고리즘"
+    ]
   },
   {
     "course_id": "mjc-swcontent-앱프로젝트",
@@ -7775,7 +8200,10 @@
     "matched": [
       "자료구조"
     ],
-    "dept_id": "mjc-swcontent"
+    "dept_id": "mjc-swcontent",
+    "criteria_matched": [
+      "자료구조"
+    ]
   },
   {
     "course_id": "mjc-swcontent-컴퓨터그래픽스",
@@ -7963,6 +8391,19 @@
   {
     "course_id": "mjc-swcontent-프론트엔드프로그래밍",
     "cert_id": "qnet-1320",
+    "subject": "written:1",
+    "subject_name": "소프트웨어설계",
+    "strength": "support",
+    "basis": "criteria_term_description",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-swcontent"
+  },
+  {
+    "course_id": "mjc-swcontent-프론트엔드프로그래밍",
+    "cert_id": "qnet-1320",
     "subject": "written:2",
     "subject_name": "소프트웨어개발",
     "strength": "support",
@@ -7997,7 +8438,10 @@
     "matched": [
       "네트워크"
     ],
-    "dept_id": "mjc-swcontent"
+    "dept_id": "mjc-swcontent",
+    "criteria_matched": [
+      "로그"
+    ]
   },
   {
     "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-색채디자인",

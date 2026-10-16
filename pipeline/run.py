@@ -166,6 +166,14 @@ def step_links(a) -> None:
     info = json.loads((Path(a.exam) / "qnet_info.json").read_text(encoding="utf-8"))
     subjects = {cid: [{"phase": ph, "ord": i, "name": n} for ph in ("written", "practical")
                       for i, n in enumerate(v["subjects"][ph], 1)] for cid, v in info.items()}
+    crit_file = Path(a.exam) / "qnet_criteria.json"
+    if crit_file.exists():
+        from datetime import date
+
+        from pipeline.sources.criteria import attach_terms, current_version
+        for cid, versions in json.loads(crit_file.read_text(encoding="utf-8")).items():
+            if cid in subjects and (v := current_version(versions, a.today or date.today().isoformat())):
+                subjects[cid] = attach_terms(subjects[cid], v)
     kw = Path(a.dict) / "subject_keywords.json"
     manual = json.loads(kw.read_text(encoding="utf-8")) if kw.exists() else {}
     manual = {k: v for k, v in manual.items() if not k.startswith("_")}
@@ -200,6 +208,26 @@ def step_moe_descriptions(a) -> None:
           f"과목 못 찾음 {rep['course_not_found']} · 학과 못 찾음 {rep['unit_not_found']}")
 
 
+def step_qnet_criteria(a) -> None:
+    """Q-Net 출제기준 PDF(뷰어에서 저장) → data/exam/qnet_criteria.json {cert_id: [버전…]}"""
+    from pipeline.sources.criteria import parse_criteria
+    names = {c["name"]: c["cert_id"] for c in json.loads(
+        (Path(a.dict) / "certifications_qnet.json").read_text(encoding="utf-8"))}
+    out: dict[str, list] = {}
+    unknown = []
+    for f in sorted(Path(a.raw).glob("*.pdf")):
+        c = parse_criteria(f)
+        cid = names.get(c.get("name"))
+        if not cid:
+            unknown.append(f.name)
+            continue
+        out.setdefault(cid, []).append({"period": c["period"], "file": f.name,
+                                        "written": c["written"], "practical": c["practical"]})
+    _dump(Path(a.out) / "qnet_criteria.json", out)
+    n = sum(len(g["items"]) for vs in out.values() for v in vs for ph in ("written", "practical") for g in v[ph])
+    print(f"출제기준 {sum(map(len, out.values()))}개 버전 · 자격 {len(out)} · 항목 {n} · 이름 못 찾음 {unknown}")
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="pipeline.run")
     sub = p.add_subparsers(dest="step", required=True)
@@ -229,11 +257,16 @@ def main(argv: list[str] | None = None) -> None:
     lk.add_argument("--exam", default=str(ROOT / "data/exam"))
     lk.add_argument("--out", default=str(ROOT / "data/links"))
     lk.add_argument("--descriptions", default=str(ROOT / "data/descriptions"))
+    lk.add_argument("--today", help="출제기준 버전 선택 기준일 (기본: 오늘)")
     mo = sub.add_parser("moe-descriptions", help="교육부 교육과정 XLSX → 과목 설명 data/descriptions/")
     mo.add_argument("--xlsx", required=True)
     mo.add_argument("--curricula", default=str(ROOT / "data/curricula/mjc"))
     mo.add_argument("--units", default=str(ROOT / "data/schools/mjc_units.json"))
     mo.add_argument("--out", default=str(ROOT / "data/descriptions"))
+    cr = sub.add_parser("qnet-criteria", help="출제기준 PDF → data/exam/qnet_criteria.json")
+    cr.add_argument("--raw", default=str(ROOT / "data/raw/qnet/criteria"))
+    cr.add_argument("--dict", default=str(ROOT / "data/dict"))
+    cr.add_argument("--out", default=str(ROOT / "data/exam"))
     s = sub.add_parser("qnet-schedule", help="Q-Net 시험일정 → data/exam/")
     s.add_argument("--year", type=int, required=True)
     s.add_argument("--qualgb", default="T", choices=["T", "C", "W", "S"])
@@ -248,7 +281,7 @@ def main(argv: list[str] | None = None) -> None:
     c.add_argument("--out", default=str(ROOT / "data/curricula/mjc"))
     a = p.parse_args(argv)
     load_env(ROOT / ".env")
-    {"mjc-board": step_mjc_board, "mjc-curricula": step_mjc_curricula, "mjc-faculty": step_mjc_faculty, "links": step_links, "moe-descriptions": step_moe_descriptions, "qnet-list": step_qnet_list, "qnet-info": step_qnet_info, "qnet-schedule-certs": step_qnet_schedule_certs, "qnet-schedule": step_qnet_schedule}[a.step](a)
+    {"mjc-board": step_mjc_board, "mjc-curricula": step_mjc_curricula, "mjc-faculty": step_mjc_faculty, "links": step_links, "moe-descriptions": step_moe_descriptions, "qnet-criteria": step_qnet_criteria, "qnet-list": step_qnet_list, "qnet-info": step_qnet_info, "qnet-schedule-certs": step_qnet_schedule_certs, "qnet-schedule": step_qnet_schedule}[a.step](a)
 
 
 if __name__ == "__main__":

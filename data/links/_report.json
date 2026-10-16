@@ -1,14 +1,14 @@
 {
   "pairs": 194,
-  "pairs_with_any_link": 105,
-  "links": 617,
+  "pairs_with_any_link": 107,
+  "links": 641,
   "core_links": 94,
   "overmatched_subjects": [
     {
       "dept_id": "mjc-cse",
       "cert_id": "qnet-2290",
       "subject": "written:1",
-      "courses": 15
+      "courses": 18
     },
     {
       "dept_id": "mjc-cse",
@@ -20,7 +20,7 @@
       "dept_id": "mjc-itc",
       "cert_id": "qnet-2290",
       "subject": "written:1",
-      "courses": 10
+      "courses": 13
     },
     {
       "dept_id": "mjc-itc",
@@ -37,6 +37,12 @@
     {
       "dept_id": "mjc-itc",
       "cert_id": "qnet-6921",
+      "subject": "written:1",
+      "courses": 11
+    },
+    {
+      "dept_id": "mjc-mjcs",
+      "cert_id": "qnet-2290",
       "subject": "written:1",
       "courses": 11
     },
@@ -364,7 +370,7 @@
       "dept_id": "mjc-adv-medinfo",
       "cert_id": "qnet-2381",
       "subjects": 6,
-      "covered": 0
+      "covered": 1
     },
     {
       "dept_id": "mjc-adv-medinfo",
@@ -526,7 +532,7 @@
       "dept_id": "mjc-con-ai-bigdata",
       "cert_id": "qnet-2290",
       "subjects": 4,
-      "covered": 3
+      "covered": 4
     },
     {
       "dept_id": "mjc-con-ai-content",
@@ -610,7 +616,7 @@
       "dept_id": "mjc-electrical",
       "cert_id": "qnet-1150",
       "subjects": 6,
-      "covered": 5
+      "covered": 6
     },
     {
       "dept_id": "mjc-electrical",
@@ -808,7 +814,7 @@
       "dept_id": "mjc-medinfo",
       "cert_id": "qnet-2290",
       "subjects": 4,
-      "covered": 3
+      "covered": 4
     },
     {
       "dept_id": "mjc-medinfo",
@@ -946,7 +952,7 @@
       "dept_id": "mjc-mee",
       "cert_id": "qnet-2381",
       "subjects": 6,
-      "covered": 2
+      "covered": 3
     },
     {
       "dept_id": "mjc-mee",
@@ -1150,7 +1156,7 @@
       "dept_id": "mjc-mjcd",
       "cert_id": "qnet-2982",
       "subjects": 5,
-      "covered": 0
+      "covered": 1
     },
     {
       "dept_id": "mjc-mjcd",
@@ -1261,6 +1267,12 @@
       "cert_id": "qnet-9545",
       "subject": "written:2",
       "courses": 24
+    },
+    {
+      "dept_id": "mjc-swcontent",
+      "cert_id": "qnet-1320",
+      "subject": "written:5",
+      "courses": 11
     }
   ]
 }

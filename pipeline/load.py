@@ -174,7 +174,9 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
             if s and (l["course_id"], s) not in human:
                 rows[(l["course_id"], s)] = {
                     "course_id": l["course_id"], "subject_id": s, "strength": l["strength"], "basis": l["basis"],
-                    "evidence": {"matched": l["matched"], "dept_id": l["dept_id"]}, "confidence": l["confidence"]}
+                    "evidence": {"matched": l["matched"], "dept_id": l["dept_id"],
+                                 **({"criteria_matched": l["criteria_matched"]} if l.get("criteria_matched") else {})},
+                    "confidence": l["confidence"]}
         if rows:
             c.execute(insert(CourseExamSubjectLink).values(list(rows.values())))
         stats["course_subject_links"] = len(rows)

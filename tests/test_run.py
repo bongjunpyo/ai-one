@@ -129,3 +129,19 @@ def test_links_step(tmp_path):
         ("mjc-itc-운영체제", "written:1", "core"), ("mjc-itc-데이터베이스", "written:3", "support")}
     rep = json.loads((out / "_report.json").read_text(encoding="utf-8"))
     assert rep["by_pair"] == [{"dept_id": "mjc-itc", "cert_id": "qnet-2290", "subjects": 3, "covered": 2}]
+
+
+def test_qnet_criteria_step(tmp_path):
+    import shutil
+    from pathlib import Path
+    raw = tmp_path / "criteria"; raw.mkdir()
+    shutil.copy(Path(__file__).parent / "fixtures/qnet_criteria_2290.pdf", raw / "정보처리산업기사_2025-2027.pdf")
+    dicts = tmp_path / "dict"; dicts.mkdir()
+    _write(dicts / "certifications_qnet.json", [{"cert_id": "qnet-2290", "name": "정보처리산업기사"}])
+    out = tmp_path / "exam"
+
+    main(["qnet-criteria", "--raw", str(raw), "--dict", str(dicts), "--out", str(out)])
+
+    c = json.loads((out / "qnet_criteria.json").read_text(encoding="utf-8"))
+    v = c["qnet-2290"][0]
+    assert v["period"] == ["2025-01-01", "2027-12-31"] and len(v["written"]) == 3

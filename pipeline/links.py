@@ -52,13 +52,25 @@ def build_links(courses_by_dept: dict, dept_certs: dict, subjects_by_cert: dict,
                         dwords = words if rule else [w for w in words if len(w) >= 3]
                         strength, matched = "support", _hits(norm(co["description"]), dwords)
                         basis = f"{'keyword_manual' if rule else 'keyword_auto'}_description"
+                    # 출제기준 용어(세부·세세항목): 키워드 연결이 있으면 교차 확인 근거, 없으면 단독 근거(보조)
+                    terms = s.get("terms", [])
+                    crit = _hits(cn, terms)
+                    # 통합 필기(기능사 `A,B`)의 용어는 어느 시험과목 내용인지 알 수 없다 → 교차 확인에만 쓴다
+                    if not matched and terms and not s.get("combined"):
+                        if crit:
+                            strength, matched, basis = "support", crit, "criteria_term"
+                        elif co.get("description"):
+                            dterms = [w for w in terms if len(w) >= 3]
+                            strength, matched = "support", _hits(norm(co["description"]), dterms)
+                            basis = "criteria_term_description"
                     key = (co["course_id"], cert_id, s["phase"], s["ord"])
                     if matched and key not in seen:
                         seen.add(key)
                         out.append({"course_id": co["course_id"], "cert_id": cert_id,
                                     "subject": f"{s['phase']}:{s['ord']}", "subject_name": s["name"],
                                     "strength": strength, "basis": basis, "confidence": "estimated",
-                                    "matched": matched, "dept_id": dept_id})
+                                    "matched": matched, "dept_id": dept_id,
+                                    **({"criteria_matched": crit} if crit and basis.startswith("keyword") else {})})
     return out
 
 
@@ -90,9 +102,9 @@ def drop_overbroad(links: list[dict]) -> tuple[list[dict], list[dict]]:
     from collections import defaultdict
     groups = defaultdict(list)
     for l in links:
-        if l["basis"].startswith("keyword_auto"):
+        if l["basis"].startswith(("keyword_auto", "criteria_term")):
             groups[(l["dept_id"], l["cert_id"], l["subject"])].append(l)
     broad = {k for k, v in groups.items() if len(v) > MAX_COURSES}
-    kept = [l for l in links if not (l["basis"].startswith("keyword_auto") and (l["dept_id"], l["cert_id"], l["subject"]) in broad)]
+    kept = [l for l in links if not (l["basis"].startswith(("keyword_auto", "criteria_term")) and (l["dept_id"], l["cert_id"], l["subject"]) in broad)]
     dropped = [{"dept_id": d, "cert_id": c, "subject": s, "courses": len(groups[(d, c, s)])} for d, c, s in sorted(broad)]
     return kept, dropped

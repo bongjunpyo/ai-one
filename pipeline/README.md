@@ -11,7 +11,8 @@
 | Q-Net 종목별 자격정보 | `uv run python -m pipeline.run qnet-info [--use-cache]` | 기술자격 전 종목 1회씩 → `data/exam/qnet_info.json`(시험과목 필기·실기, 관련학과) + `data/dict/certifications_qnet_aliases.json`(본문에서 찾은 옛 종목명) |
 | Q-Net 종목별 일정 | `uv run python -m pipeline.run qnet-schedule-certs --year 2026 [--use-cache]` | 학과 안내 Q-Net 종목만 종목코드로 → `data/exam/qnet_schedule_2026_by_cert.json` (기능사는 종목마다 회차가 다름) |
 | 교육부 과목 설명 | `uv run python -m pipeline.run moe-descriptions --xlsx <교육과정_전문대학(날짜).xlsx>` | data.go.kr 15152063(사람이 내려받음, 반기) → `data/descriptions/mjc_moe.json`(교과목해설 498과목) |
-| 과목 ↔ 시험과목 연결 | `uv run python -m pipeline.run links` | 교육과정 + 학과 안내 자격 + 시험과목 → `data/links/mjc_course_subject_links.json` + `_report.json`. 규칙: 수동 키워드(`data/dict/subject_keywords.json`, core/support/exclude) → 없으면 시험과목 핵심어 자동 일치(보조). 그 자격을 안내하는 학과 과목만, 한 학과 8개 초과로 걸리는 자동 연결은 제외. 과목명에 없고 과목 설명에만 있으면 보조(`*_description`, 자동 핵심어는 3글자 이상). 전부 '추정' |
+| Q-Net 출제기준 | (사람이 Q-Net 자료실 뷰어에서 PDF 저장 → `data/raw/qnet/criteria/`) `uv run python -m pipeline.run qnet-criteria` | → `data/exam/qnet_criteria.json` (필기·실기 > 주요항목 > 세부항목 > 세세항목, 적용기간별 버전) |
+| 과목 ↔ 시험과목 연결 | `uv run python -m pipeline.run links` | 교육과정 + 학과 안내 자격 + 시험과목 → `data/links/mjc_course_subject_links.json` + `_report.json`. 규칙: 수동 키워드(`data/dict/subject_keywords.json`, core/support/exclude) → 없으면 시험과목 핵심어 자동 일치(보조). 그 자격을 안내하는 학과 과목만, 한 학과 8개 초과로 걸리는 자동 연결은 제외. 출제기준 용어(오늘 적용 버전의 세부·세세항목)가 과목명·설명에 있으면 보조(`criteria_term*`), 키워드 연결엔 교차 확인(`criteria_matched`) — 기능사 통합 필기 용어는 교차 확인에만. 과목명에 없고 과목 설명에만 있으면 보조(`*_description`, 자동 핵심어는 3글자 이상). 전부 '추정' |
 | Q-Net 시험일정 | `uv run python -m pipeline.run qnet-schedule --year 2027` | API → `data/exam/qnet_schedule_2027_T.json` |
 
 - **DB 적재**: `docker compose run --rm app python -m pipeline.load` — data/ 파일 → PostgreSQL. 자연키 upsert라 재실행해도 같은 결과, 사용자 데이터(이수·자격 상태·목표 회차)는 유지. 환경 준비는 `docs/dev-setup.md`.
