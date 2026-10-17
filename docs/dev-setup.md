@@ -22,6 +22,7 @@ docker compose run --rm app python -m pipeline.load   # data/ 파일 → DB 적�
 |---|---|
 | 테스트 전체 (DB 포함) | `docker compose run --rm app pytest -q` |
 | 스키마 변경 반영 | `docker compose run --rm app alembic upgrade head` |
+| 의존성 변경 반영 (`pyproject.toml`·`uv.lock`을 pull로 받았을 때) | `docker compose build app` |
 | 데이터 다시 적재 (사용자 데이터 유지) | `docker compose run --rm app python -m pipeline.load` |
 | DB 직접 보기 (psql) | `docker compose exec db psql -U aione -d aione` |
 | DB 툴(DBeaver 등) 접속 | host `localhost` · port `5435` · db `aione` · user/pw `aione` / `aione` |
