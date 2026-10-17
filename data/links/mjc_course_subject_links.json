@@ -39,6 +39,32 @@
   },
   {
     "course_id": "mjc-adv-cee-iot네트워크",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:3",
+    "subject_name": "정보통신",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-adv-cee"
+  },
+  {
+    "course_id": "mjc-adv-cee-iot네트워크",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "practical:1",
+    "subject_name": "정보통신실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-adv-cee"
+  },
+  {
+    "course_id": "mjc-adv-cee-iot네트워크",
     "cert_id": "qnet-2290",
     "subject": "written:1",
     "subject_name": "정보시스템 기반 기술",
@@ -61,6 +87,22 @@
   },
   {
     "course_id": "mjc-adv-cee-임베디드운영체제",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:4",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "운영체제"
+    ],
+    "dept_id": "mjc-adv-cee",
+    "criteria_matched": [
+      "운영체제"
+    ]
+  },
+  {
+    "course_id": "mjc-adv-cee-임베디드운영체제",
     "cert_id": "qnet-2290",
     "subject": "written:1",
     "subject_name": "정보시스템 기반 기술",
@@ -80,6 +122,19 @@
       "talent_mapped": false,
       "subclass": []
     }
+  },
+  {
+    "course_id": "mjc-adv-cee-임베디드프로세서제어",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:4",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "support",
+    "basis": "criteria_term",
+    "confidence": "estimated",
+    "matched": [
+      "프로세서"
+    ],
+    "dept_id": "mjc-adv-cee"
   },
   {
     "course_id": "mjc-adv-civil-3차원측량및실습",
@@ -271,6 +326,48 @@
   },
   {
     "course_id": "mjc-adv-cse-네트워크보안실무",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:3",
+    "subject_name": "정보통신",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-adv-cse"
+  },
+  {
+    "course_id": "mjc-adv-cse-네트워크보안실무",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:4",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크보안"
+    ],
+    "dept_id": "mjc-adv-cse",
+    "criteria_matched": [
+      "네트워크보안"
+    ]
+  },
+  {
+    "course_id": "mjc-adv-cse-네트워크보안실무",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "practical:1",
+    "subject_name": "정보통신실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-adv-cse"
+  },
+  {
+    "course_id": "mjc-adv-cse-네트워크보안실무",
     "cert_id": "qnet-2290",
     "subject": "written:1",
     "subject_name": "정보시스템 기반 기술",
@@ -321,6 +418,19 @@
   },
   {
     "course_id": "mjc-adv-cse-시스템보안실무",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:4",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "시스템보안"
+    ],
+    "dept_id": "mjc-adv-cse"
+  },
+  {
+    "course_id": "mjc-adv-cse-시스템보안실무",
     "cert_id": "qnet-2290",
     "subject": "written:1",
     "subject_name": "정보시스템 기반 기술",
@@ -363,6 +473,19 @@
     "confidence": "estimated",
     "matched": [
       "운영체제"
+    ],
+    "dept_id": "mjc-adv-cse"
+  },
+  {
+    "course_id": "mjc-adv-cse-시스템프로그래밍",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:4",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "시스템프로그래밍"
     ],
     "dept_id": "mjc-adv-cse"
   },
@@ -2094,6 +2217,32 @@
   },
   {
     "course_id": "mjc-cee-네트워크",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:3",
+    "subject_name": "정보통신",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-cee"
+  },
+  {
+    "course_id": "mjc-cee-네트워크",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "practical:1",
+    "subject_name": "정보통신실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-cee"
+  },
+  {
+    "course_id": "mjc-cee-네트워크",
     "cert_id": "qnet-2290",
     "subject": "written:1",
     "subject_name": "정보시스템 기반 기술",
@@ -2159,6 +2308,32 @@
   },
   {
     "course_id": "mjc-cee-데이터통신",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:1",
+    "subject_name": "정보전송일반",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "데이터통신"
+    ],
+    "dept_id": "mjc-cee"
+  },
+  {
+    "course_id": "mjc-cee-데이터통신",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:3",
+    "subject_name": "정보통신",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "데이터통신"
+    ],
+    "dept_id": "mjc-cee"
+  },
+  {
+    "course_id": "mjc-cee-데이터통신",
     "cert_id": "qnet-2290",
     "subject": "written:1",
     "subject_name": "정보시스템 기반 기술",
@@ -2175,6 +2350,19 @@
       "talent_mapped": false,
       "subclass": []
     }
+  },
+  {
+    "course_id": "mjc-cee-디지털공학",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:1",
+    "subject_name": "정보전송일반",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "디지털공학"
+    ],
+    "dept_id": "mjc-cee"
   },
   {
     "course_id": "mjc-cee-마이크로콘트롤러프로그래밍",
@@ -2194,6 +2382,19 @@
       "talent_mapped": true,
       "subclass": []
     }
+  },
+  {
+    "course_id": "mjc-cee-마이크로프로세서",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:4",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "support",
+    "basis": "criteria_term",
+    "confidence": "estimated",
+    "matched": [
+      "프로세서"
+    ],
+    "dept_id": "mjc-cee"
   },
   {
     "course_id": "mjc-cee-반도체공학",
@@ -2325,6 +2526,19 @@
       "talent_mapped": true,
       "subclass": []
     }
+  },
+  {
+    "course_id": "mjc-cee-컴퓨터구조",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:4",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "컴퓨터구조"
+    ],
+    "dept_id": "mjc-cee"
   },
   {
     "course_id": "mjc-cee-컴퓨터구조",
@@ -2870,6 +3084,22 @@
   },
   {
     "course_id": "mjc-con-ai-bigdata-빅데이터개론하계",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:4",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "빅데이터"
+    ],
+    "dept_id": "mjc-con-ai-bigdata",
+    "criteria_matched": [
+      "빅데이터"
+    ]
+  },
+  {
+    "course_id": "mjc-con-ai-bigdata-빅데이터개론하계",
     "cert_id": "qnet-2290",
     "subject": "written:3",
     "subject_name": "데이터베이스 활용",
@@ -3150,6 +3380,19 @@
   },
   {
     "course_id": "mjc-con-ai-bigdata-캡스톤디자인1",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:4",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "빅데이터"
+    ],
+    "dept_id": "mjc-con-ai-bigdata"
+  },
+  {
+    "course_id": "mjc-con-ai-bigdata-캡스톤디자인1",
     "cert_id": "qnet-2290",
     "subject": "written:3",
     "subject_name": "데이터베이스 활용",
@@ -3168,6 +3411,19 @@
         "20010205"
       ]
     }
+  },
+  {
+    "course_id": "mjc-con-ai-bigdata-컴퓨터비전",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:4",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "빅데이터"
+    ],
+    "dept_id": "mjc-con-ai-bigdata"
   },
   {
     "course_id": "mjc-con-ai-bigdata-컴퓨터비전",
@@ -4068,6 +4324,32 @@
   },
   {
     "course_id": "mjc-cse-ai사이버보안",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:3",
+    "subject_name": "정보통신",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-ai사이버보안",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "practical:1",
+    "subject_name": "정보통신실무",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-ai사이버보안",
     "cert_id": "qnet-2290",
     "subject": "written:1",
     "subject_name": "정보시스템 기반 기술",
@@ -4092,6 +4374,19 @@
     "cert_id": "icqa-network",
     "subject": "written:3",
     "subject_name": "NOS",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "시스템보안"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-it융합비즈니스보안",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:4",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
     "strength": "support",
     "basis": "keyword_manual_description",
     "confidence": "estimated",
@@ -4327,6 +4622,45 @@
   },
   {
     "course_id": "mjc-cse-네트워크프로그래밍",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:3",
+    "subject_name": "정보통신",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-네트워크프로그래밍",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:4",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "support",
+    "basis": "criteria_term_description",
+    "confidence": "estimated",
+    "matched": [
+      "클라이언트서버모델"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-네트워크프로그래밍",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "practical:1",
+    "subject_name": "정보통신실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-네트워크프로그래밍",
     "cert_id": "qnet-2290",
     "subject": "written:1",
     "subject_name": "정보시스템 기반 기술",
@@ -4451,6 +4785,32 @@
     "subject": "written:4",
     "subject_name": "네트워크 운용기기",
     "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "데이터통신"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-데이터통신",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:1",
+    "subject_name": "정보전송일반",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "데이터통신"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-데이터통신",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:3",
+    "subject_name": "정보통신",
+    "strength": "core",
     "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
@@ -4715,6 +5075,19 @@
   },
   {
     "course_id": "mjc-cse-시스템보안",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:4",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "시스템보안"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-시스템보안",
     "cert_id": "qnet-2290",
     "subject": "written:1",
     "subject_name": "정보시스템 기반 기술",
@@ -4780,6 +5153,22 @@
       "운영체제"
     ],
     "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-운영체제",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:4",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "운영체제"
+    ],
+    "dept_id": "mjc-cse",
+    "criteria_matched": [
+      "운영체제"
+    ]
   },
   {
     "course_id": "mjc-cse-운영체제",
@@ -4966,6 +5355,19 @@
   },
   {
     "course_id": "mjc-cse-인공지능과데이터분석",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:4",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "빅데이터"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-인공지능과데이터분석",
     "cert_id": "qnet-2290",
     "subject": "written:3",
     "subject_name": "데이터베이스 활용",
@@ -4984,6 +5386,19 @@
         "20010202"
       ]
     }
+  },
+  {
+    "course_id": "mjc-cse-인공지능코딩기초",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:4",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "빅데이터"
+    ],
+    "dept_id": "mjc-cse"
   },
   {
     "course_id": "mjc-cse-인공지능코딩기초",
@@ -5081,6 +5496,19 @@
     "confidence": "estimated",
     "matched": [
       "tcpip"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-인터넷보안",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:3",
+    "subject_name": "정보통신",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "프로토콜"
     ],
     "dept_id": "mjc-cse"
   },
@@ -5227,6 +5655,33 @@
   },
   {
     "course_id": "mjc-cse-인터넷프로토콜과네트워크",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:3",
+    "subject_name": "정보통신",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크",
+      "프로토콜"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-인터넷프로토콜과네트워크",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "practical:1",
+    "subject_name": "정보통신실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-인터넷프로토콜과네트워크",
     "cert_id": "qnet-2290",
     "subject": "written:1",
     "subject_name": "정보시스템 기반 기술",
@@ -5258,6 +5713,19 @@
     "subject": "written:1",
     "subject_name": "네트워크일반",
     "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "전파통신"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-전파통신",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:1",
+    "subject_name": "정보전송일반",
+    "strength": "core",
     "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
@@ -5324,6 +5792,46 @@
     "cert_id": "icqa-network",
     "subject": "practical:1",
     "subject_name": "실기",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-정보보호개론",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:3",
+    "subject_name": "정보통신",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크",
+      "프로토콜"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-정보보호개론",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:4",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "정보보호"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-정보보호개론",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "practical:1",
+    "subject_name": "정보통신실무",
     "strength": "support",
     "basis": "keyword_manual_description",
     "confidence": "estimated",
@@ -5407,6 +5915,58 @@
   },
   {
     "course_id": "mjc-cse-정보통신개론",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:1",
+    "subject_name": "정보전송일반",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "정보통신개론"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-정보통신개론",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:2",
+    "subject_name": "정보통신설비",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "정보통신개론"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-정보통신개론",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:3",
+    "subject_name": "정보통신",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "정보통신개론"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-정보통신개론",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "practical:1",
+    "subject_name": "정보통신실무",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-정보통신개론",
     "cert_id": "qnet-2290",
     "subject": "written:1",
     "subject_name": "정보시스템 기반 기술",
@@ -5476,6 +6036,36 @@
     "cert_id": "icqa-network",
     "subject": "practical:1",
     "subject_name": "실기",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-cse"
+  },
+  {
+    "course_id": "mjc-cse-통신프로토콜과네트워크",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:3",
+    "subject_name": "정보통신",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크",
+      "프로토콜"
+    ],
+    "dept_id": "mjc-cse",
+    "criteria_matched": [
+      "통신프로토콜"
+    ]
+  },
+  {
+    "course_id": "mjc-cse-통신프로토콜과네트워크",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "practical:1",
+    "subject_name": "정보통신실무",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -7202,6 +7792,32 @@
     }
   },
   {
+    "course_id": "mjc-itc-aiot",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:2",
+    "subject_name": "정보통신설비",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "AIoT"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-ai전자계산기구조",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:4",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "전자계산기구조"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
     "course_id": "mjc-itc-ai전자계산기구조",
     "cert_id": "qnet-2290",
     "subject": "written:1",
@@ -7675,6 +8291,32 @@
   },
   {
     "course_id": "mjc-itc-네트워크1",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:3",
+    "subject_name": "정보통신",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-네트워크1",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "practical:1",
+    "subject_name": "정보통신실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-네트워크1",
     "cert_id": "qnet-2290",
     "subject": "written:1",
     "subject_name": "정보시스템 기반 기술",
@@ -7789,6 +8431,32 @@
     "cert_id": "icqa-network",
     "subject": "practical:1",
     "subject_name": "실기",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-네트워크2",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:3",
+    "subject_name": "정보통신",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-네트워크2",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "practical:1",
+    "subject_name": "정보통신실무",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -7979,6 +8647,32 @@
   },
   {
     "course_id": "mjc-itc-데이터통신",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:1",
+    "subject_name": "정보전송일반",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "데이터통신"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-데이터통신",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:3",
+    "subject_name": "정보통신",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "데이터통신"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-데이터통신",
     "cert_id": "qnet-2290",
     "subject": "written:1",
     "subject_name": "정보시스템 기반 기술",
@@ -8018,6 +8712,19 @@
         "20010205"
       ]
     }
+  },
+  {
+    "course_id": "mjc-itc-디지털공학개론",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:1",
+    "subject_name": "정보전송일반",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "디지털공학"
+    ],
+    "dept_id": "mjc-itc"
   },
   {
     "course_id": "mjc-itc-모바일프로그래밍",
@@ -8105,6 +8812,45 @@
     "cert_id": "icqa-network",
     "subject": "practical:1",
     "subject_name": "실기",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-무선네트워크",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:2",
+    "subject_name": "정보통신설비",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "무선네트워크"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-무선네트워크",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:3",
+    "subject_name": "정보통신",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-무선네트워크",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "practical:1",
+    "subject_name": "정보통신실무",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -8213,6 +8959,19 @@
   },
   {
     "course_id": "mjc-itc-시스템프로그래밍",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:4",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "시스템프로그래밍"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-시스템프로그래밍",
     "cert_id": "qnet-2290",
     "subject": "written:2",
     "subject_name": "프로그래밍언어 활용",
@@ -8304,6 +9063,22 @@
       "운영체제"
     ],
     "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-운영체제",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:4",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "운영체제"
+    ],
+    "dept_id": "mjc-itc",
+    "criteria_matched": [
+      "운영체제"
+    ]
   },
   {
     "course_id": "mjc-itc-운영체제",
@@ -8484,6 +9259,19 @@
   },
   {
     "course_id": "mjc-itc-전자계산기구조",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:4",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "전자계산기구조"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-전자계산기구조",
     "cert_id": "qnet-2290",
     "subject": "written:1",
     "subject_name": "정보시스템 기반 기술",
@@ -8529,6 +9317,45 @@
     "cert_id": "icqa-network",
     "subject": "written:1",
     "subject_name": "네트워크일반",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "정보통신개론"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-정보통신개론",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:1",
+    "subject_name": "정보전송일반",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "정보통신개론"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-정보통신개론",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:2",
+    "subject_name": "정보통신설비",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "정보통신개론"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-정보통신개론",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:3",
+    "subject_name": "정보통신",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -8589,6 +9416,58 @@
     "confidence": "estimated",
     "matched": [
       "정보통신기기"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-정보통신기기실습",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:2",
+    "subject_name": "정보통신설비",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "정보통신기기"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-정보통신기기실습",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "practical:1",
+    "subject_name": "정보통신실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "정보통신기기"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-정보통신회로",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:1",
+    "subject_name": "정보전송일반",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "정보통신회로"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-컴퓨터구조실습",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:4",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "컴퓨터구조"
     ],
     "dept_id": "mjc-itc"
   },
@@ -8766,6 +9645,46 @@
     "confidence": "estimated",
     "matched": [
       "네트워크"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-홈네트워크",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:2",
+    "subject_name": "정보통신설비",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "홈네트워크"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-홈네트워크",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "written:3",
+    "subject_name": "정보통신",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-itc"
+  },
+  {
+    "course_id": "mjc-itc-홈네트워크",
+    "cert_id": "kca-infocomm-industrial",
+    "subject": "practical:1",
+    "subject_name": "정보통신실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크",
+      "홈네트워크"
     ],
     "dept_id": "mjc-itc"
   },

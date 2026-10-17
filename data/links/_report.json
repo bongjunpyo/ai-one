@@ -1,8 +1,8 @@
 {
-  "pairs": 205,
-  "pairs_with_any_link": 113,
-  "links": 720,
-  "core_links": 124,
+  "pairs": 212,
+  "pairs_with_any_link": 119,
+  "links": 789,
+  "core_links": 153,
   "overmatched_subjects": [
     {
       "dept_id": "mjc-cse",
@@ -98,6 +98,12 @@
     },
     {
       "dept_id": "mjc-adv-cee",
+      "cert_id": "kca-infocomm-industrial",
+      "subjects": 5,
+      "covered": 3
+    },
+    {
+      "dept_id": "mjc-adv-cee",
       "cert_id": "qnet-2170",
       "subjects": 5,
       "covered": 0
@@ -143,6 +149,12 @@
       "cert_id": "icqa-network",
       "subjects": 5,
       "covered": 5
+    },
+    {
+      "dept_id": "mjc-adv-cse",
+      "cert_id": "kca-infocomm-industrial",
+      "subjects": 5,
+      "covered": 3
     },
     {
       "dept_id": "mjc-adv-cse",
@@ -322,6 +334,12 @@
       "dept_id": "mjc-adv-itc",
       "cert_id": "kait-linux",
       "subjects": 3,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-itc",
+      "cert_id": "kca-infocomm-industrial",
+      "subjects": 5,
       "covered": 0
     },
     {
@@ -518,6 +536,12 @@
     },
     {
       "dept_id": "mjc-cee",
+      "cert_id": "kca-infocomm-industrial",
+      "subjects": 5,
+      "covered": 4
+    },
+    {
+      "dept_id": "mjc-cee",
       "cert_id": "qnet-2170",
       "subjects": 5,
       "covered": 1
@@ -569,6 +593,12 @@
       "cert_id": "kait-linux",
       "subjects": 3,
       "covered": 0
+    },
+    {
+      "dept_id": "mjc-con-ai-bigdata",
+      "cert_id": "kca-infocomm-industrial",
+      "subjects": 5,
+      "covered": 1
     },
     {
       "dept_id": "mjc-con-ai-bigdata",
@@ -633,6 +663,12 @@
     {
       "dept_id": "mjc-cse",
       "cert_id": "icqa-network",
+      "subjects": 5,
+      "covered": 5
+    },
+    {
+      "dept_id": "mjc-cse",
+      "cert_id": "kca-infocomm-industrial",
       "subjects": 5,
       "covered": 5
     },
@@ -815,6 +851,12 @@
       "cert_id": "kait-linux",
       "subjects": 3,
       "covered": 2
+    },
+    {
+      "dept_id": "mjc-itc",
+      "cert_id": "kca-infocomm-industrial",
+      "subjects": 5,
+      "covered": 5
     },
     {
       "dept_id": "mjc-itc",
@@ -1348,7 +1390,7 @@
     }
   ],
   "ncs": {
-    "links": 720,
+    "links": 789,
     "ncs_target": 428,
     "unit_match": 32,
     "unit_match_description": 15,

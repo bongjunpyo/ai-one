@@ -112,8 +112,8 @@
     "source": "national_other",
     "kind": "exam",
     "issuer": "한국방송통신전파진흥원(KCA)",
-    "issuer_checked": false,
-    "note": "통신 7개 종목 산업인력공단→KCA 이관(2011 보도). 공식 공고 확인 전"
+    "issuer_checked": true,
+    "note": "KCA 출제기준(2026~2028) 문서로 시행기관 확인(2026-10-18)"
   },
   {
     "cert_id": "kca-infosec-industrial",
