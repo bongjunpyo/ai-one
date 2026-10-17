@@ -10,7 +10,13 @@
     "matched": [
       "조색"
     ],
-    "dept_id": "mjc-adv-beauty"
+    "dept_id": "mjc-adv-beauty",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-beauty-헤어컬러조색실습캡스톤디자인",
@@ -23,7 +29,13 @@
     "matched": [
       "조색"
     ],
-    "dept_id": "mjc-adv-beauty"
+    "dept_id": "mjc-adv-beauty",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-cee-iot네트워크",
@@ -39,7 +51,13 @@
     "dept_id": "mjc-adv-cee",
     "criteria_matched": [
       "네트워크"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-cee-임베디드운영체제",
@@ -55,7 +73,13 @@
     "dept_id": "mjc-adv-cee",
     "criteria_matched": [
       "운영체제"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-civil-3차원측량및실습",
@@ -172,7 +196,13 @@
     "matched": [
       "시공"
     ],
-    "dept_id": "mjc-adv-civil"
+    "dept_id": "mjc-adv-civil",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-civil-측량설계실무",
@@ -201,7 +231,15 @@
     "dept_id": "mjc-adv-cse",
     "criteria_matched": [
       "네트워크"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-cse-시스템보안실무",
@@ -214,7 +252,15 @@
     "matched": [
       "보안"
     ],
-    "dept_id": "mjc-adv-cse"
+    "dept_id": "mjc-adv-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-cse-시스템프로그래밍",
@@ -227,7 +273,15 @@
     "matched": [
       "운영체제"
     ],
-    "dept_id": "mjc-adv-cse"
+    "dept_id": "mjc-adv-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-cse-시스템프로그래밍",
@@ -240,7 +294,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-adv-cse"
+    "dept_id": "mjc-adv-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-cse-자료구조",
@@ -253,7 +315,15 @@
     "matched": [
       "자료구조"
     ],
-    "dept_id": "mjc-adv-cse"
+    "dept_id": "mjc-adv-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전기설비시스템응용1",
@@ -279,7 +349,13 @@
     "matched": [
       "설비"
     ],
-    "dept_id": "mjc-adv-electrical"
+    "dept_id": "mjc-adv-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전기설비시스템응용1",
@@ -292,7 +368,13 @@
     "matched": [
       "전기설비"
     ],
-    "dept_id": "mjc-adv-electrical"
+    "dept_id": "mjc-adv-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전기설비시스템응용1",
@@ -305,7 +387,13 @@
     "matched": [
       "전기설비"
     ],
-    "dept_id": "mjc-adv-electrical"
+    "dept_id": "mjc-adv-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전기설비시스템응용1",
@@ -318,7 +406,13 @@
     "matched": [
       "설비"
     ],
-    "dept_id": "mjc-adv-electrical"
+    "dept_id": "mjc-adv-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전기설비시스템응용1",
@@ -331,7 +425,13 @@
     "matched": [
       "전기"
     ],
-    "dept_id": "mjc-adv-electrical"
+    "dept_id": "mjc-adv-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전기설비시스템응용2",
@@ -357,7 +457,13 @@
     "matched": [
       "설비"
     ],
-    "dept_id": "mjc-adv-electrical"
+    "dept_id": "mjc-adv-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전기설비시스템응용2",
@@ -370,7 +476,13 @@
     "matched": [
       "전기설비"
     ],
-    "dept_id": "mjc-adv-electrical"
+    "dept_id": "mjc-adv-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전기설비시스템응용2",
@@ -383,7 +495,13 @@
     "matched": [
       "전기설비"
     ],
-    "dept_id": "mjc-adv-electrical"
+    "dept_id": "mjc-adv-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전기설비시스템응용2",
@@ -396,7 +514,13 @@
     "matched": [
       "설비"
     ],
-    "dept_id": "mjc-adv-electrical"
+    "dept_id": "mjc-adv-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전기설비시스템응용2",
@@ -409,7 +533,13 @@
     "matched": [
       "전기"
     ],
-    "dept_id": "mjc-adv-electrical"
+    "dept_id": "mjc-adv-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전기소방설비",
@@ -422,7 +552,15 @@
     "matched": [
       "설비"
     ],
-    "dept_id": "mjc-adv-electrical"
+    "dept_id": "mjc-adv-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "23060102"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전기소방설비",
@@ -435,7 +573,15 @@
     "matched": [
       "설비"
     ],
-    "dept_id": "mjc-adv-electrical"
+    "dept_id": "mjc-adv-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "23060102"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전기소방설비",
@@ -448,7 +594,15 @@
     "matched": [
       "전기"
     ],
-    "dept_id": "mjc-adv-electrical"
+    "dept_id": "mjc-adv-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "23060102"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전기안전공학",
@@ -461,7 +615,15 @@
     "matched": [
       "안전"
     ],
-    "dept_id": "mjc-adv-electrical"
+    "dept_id": "mjc-adv-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "23060102"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전기안전공학",
@@ -474,7 +636,15 @@
     "matched": [
       "안전"
     ],
-    "dept_id": "mjc-adv-electrical"
+    "dept_id": "mjc-adv-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "23060102"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전기안전공학",
@@ -487,7 +657,15 @@
     "matched": [
       "안전"
     ],
-    "dept_id": "mjc-adv-electrical"
+    "dept_id": "mjc-adv-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "23060102"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전기안전공학",
@@ -500,7 +678,15 @@
     "matched": [
       "안전"
     ],
-    "dept_id": "mjc-adv-electrical"
+    "dept_id": "mjc-adv-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "23060102"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전기안전공학",
@@ -513,7 +699,15 @@
     "matched": [
       "안전"
     ],
-    "dept_id": "mjc-adv-electrical"
+    "dept_id": "mjc-adv-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "23060102"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전기안전공학",
@@ -527,7 +721,15 @@
       "전기",
       "안전"
     ],
-    "dept_id": "mjc-adv-electrical"
+    "dept_id": "mjc-adv-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "23060102"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전기안전공학",
@@ -540,7 +742,15 @@
     "matched": [
       "안전"
     ],
-    "dept_id": "mjc-adv-electrical"
+    "dept_id": "mjc-adv-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "23060102"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전기자동차공학",
@@ -553,7 +763,13 @@
     "matched": [
       "전기"
     ],
-    "dept_id": "mjc-adv-electrical"
+    "dept_id": "mjc-adv-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전기철도응용",
@@ -605,7 +821,15 @@
     "matched": [
       "전기"
     ],
-    "dept_id": "mjc-adv-electrical"
+    "dept_id": "mjc-adv-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "23060102"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-electrical-전력전자공학",
@@ -683,7 +907,13 @@
     "matched": [
       "데이터분석"
     ],
-    "dept_id": "mjc-adv-idm"
+    "dept_id": "mjc-adv-idm",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-iid-감성콘텐츠디자인",
@@ -696,7 +926,16 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-adv-iid"
+    "dept_id": "mjc-adv-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020102",
+        "08020110"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-iid-감성콘텐츠디자인",
@@ -709,7 +948,13 @@
     "matched": [
       "콘텐츠디자인"
     ],
-    "dept_id": "mjc-adv-iid"
+    "dept_id": "mjc-adv-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-iid-공간디자인실습",
@@ -722,7 +967,16 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-adv-iid"
+    "dept_id": "mjc-adv-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020102",
+        "08020110"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-iid-디자인스튜디오1",
@@ -735,7 +989,16 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-adv-iid"
+    "dept_id": "mjc-adv-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020102",
+        "08020110"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-iid-디자인스튜디오ii캡스톤디자인",
@@ -748,7 +1011,16 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-adv-iid"
+    "dept_id": "mjc-adv-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020102",
+        "08020110"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-iid-디자인창업",
@@ -761,7 +1033,16 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-adv-iid"
+    "dept_id": "mjc-adv-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020102",
+        "08020110"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-iid-시스템디자인1",
@@ -774,7 +1055,16 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-adv-iid"
+    "dept_id": "mjc-adv-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020102",
+        "08020110"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-iid-시스템디자인ii캡스톤디자인",
@@ -787,7 +1077,16 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-adv-iid"
+    "dept_id": "mjc-adv-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020102",
+        "08020110"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-iid-융합디자인세미나",
@@ -800,7 +1099,16 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-adv-iid"
+    "dept_id": "mjc-adv-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020102",
+        "08020110"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-itc-스마트로봇프로그래밍",
@@ -813,7 +1121,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-adv-itc"
+    "dept_id": "mjc-adv-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-itc-스마트로봇프로그래밍",
@@ -826,7 +1142,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-adv-itc"
+    "dept_id": "mjc-adv-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-itc-자료구조",
@@ -839,7 +1163,15 @@
     "matched": [
       "자료구조"
     ],
-    "dept_id": "mjc-adv-itc"
+    "dept_id": "mjc-adv-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-itc-자료구조",
@@ -855,7 +1187,15 @@
     "dept_id": "mjc-adv-itc",
     "criteria_matched": [
       "자료구조"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-jijuk-gis실습",
@@ -868,7 +1208,17 @@
     "matched": [
       "gis"
     ],
-    "dept_id": "mjc-adv-jijuk"
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-jijuk-gis프로젝트",
@@ -881,7 +1231,17 @@
     "matched": [
       "gis"
     ],
-    "dept_id": "mjc-adv-jijuk"
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-jijuk-지적문제탐구",
@@ -907,7 +1267,19 @@
     "matched": [
       "지적측량"
     ],
-    "dept_id": "mjc-adv-jijuk"
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "공간정보 분석"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-jijuk-지적학세미나",
@@ -933,7 +1305,19 @@
     "matched": [
       "지적학"
     ],
-    "dept_id": "mjc-adv-jijuk"
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "지적공부 관리"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-jijuk-측량문제탐구",
@@ -972,7 +1356,17 @@
     "matched": [
       "측량"
     ],
-    "dept_id": "mjc-adv-jijuk"
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-jijuk-측량문제탐구",
@@ -985,7 +1379,19 @@
     "matched": [
       "기초측량"
     ],
-    "dept_id": "mjc-adv-jijuk"
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "공간정보 분석"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-jijuk-측량및공간정보학",
@@ -1026,7 +1432,19 @@
       "사진측량",
       "원격탐사"
     ],
-    "dept_id": "mjc-adv-jijuk"
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "항공사진측량"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-jijuk-측량및공간정보학",
@@ -1039,7 +1457,19 @@
     "matched": [
       "측량"
     ],
-    "dept_id": "mjc-adv-jijuk"
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "항공사진측량"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-jijuk-토지정보관리론",
@@ -1052,7 +1482,17 @@
     "matched": [
       "gis"
     ],
-    "dept_id": "mjc-adv-jijuk"
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-medinfo-보건교육방법론",
@@ -1065,7 +1505,13 @@
     "matched": [
       "교육방법"
     ],
-    "dept_id": "mjc-adv-medinfo"
+    "dept_id": "mjc-adv-medinfo",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-medinfo-보건의료데이터사이언스",
@@ -1078,7 +1524,13 @@
     "matched": [
       "정보보호"
     ],
-    "dept_id": "mjc-adv-medinfo"
+    "dept_id": "mjc-adv-medinfo",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-mjcd-3d영상그래픽1",
@@ -1091,7 +1543,13 @@
     "matched": [
       "그래픽"
     ],
-    "dept_id": "mjc-adv-mjcd"
+    "dept_id": "mjc-adv-mjcd",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-mjcd-3d영상그래픽2",
@@ -1104,7 +1562,13 @@
     "matched": [
       "그래픽"
     ],
-    "dept_id": "mjc-adv-mjcd"
+    "dept_id": "mjc-adv-mjcd",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-mjcd-ai3d영상그래픽1",
@@ -1117,7 +1581,13 @@
     "matched": [
       "그래픽"
     ],
-    "dept_id": "mjc-adv-mjcd"
+    "dept_id": "mjc-adv-mjcd",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-mjcd-ai3d영상그래픽2",
@@ -1130,7 +1600,13 @@
     "matched": [
       "그래픽"
     ],
-    "dept_id": "mjc-adv-mjcd"
+    "dept_id": "mjc-adv-mjcd",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-mjcs-게임프로그래밍응용",
@@ -1143,7 +1619,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-adv-mjcs"
+    "dept_id": "mjc-adv-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-mjcs-고급컴퓨터프로그래밍",
@@ -1156,7 +1640,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-adv-mjcs"
+    "dept_id": "mjc-adv-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-mjcs-스마트앱프로그래밍",
@@ -1169,7 +1661,18 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-adv-mjcs"
+    "dept_id": "mjc-adv-mjcs",
+    "ncs": {
+      "units": [
+        "앱프로그래밍"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08030209",
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-mjcs-알고리즘",
@@ -1182,7 +1685,15 @@
     "matched": [
       "알고리즘"
     ],
-    "dept_id": "mjc-adv-mjcs"
+    "dept_id": "mjc-adv-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-mjcs-웹프로그래밍응용",
@@ -1195,7 +1706,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-adv-mjcs"
+    "dept_id": "mjc-adv-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-sls-스포츠시설론",
@@ -1221,7 +1740,13 @@
     "matched": [
       "3D그래픽"
     ],
-    "dept_id": "mjc-adv-swcontent"
+    "dept_id": "mjc-adv-swcontent",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-swcontent-3d그래픽제작실무",
@@ -1234,7 +1759,13 @@
     "matched": [
       "그래픽"
     ],
-    "dept_id": "mjc-adv-swcontent"
+    "dept_id": "mjc-adv-swcontent",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-swcontent-3d그래픽제작심화",
@@ -1247,7 +1778,13 @@
     "matched": [
       "3D그래픽"
     ],
-    "dept_id": "mjc-adv-swcontent"
+    "dept_id": "mjc-adv-swcontent",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-swcontent-3d그래픽제작심화",
@@ -1260,7 +1797,13 @@
     "matched": [
       "그래픽"
     ],
-    "dept_id": "mjc-adv-swcontent"
+    "dept_id": "mjc-adv-swcontent",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-swcontent-가상현실게임그래픽실무",
@@ -1273,7 +1816,13 @@
     "matched": [
       "게임그래픽"
     ],
-    "dept_id": "mjc-adv-swcontent"
+    "dept_id": "mjc-adv-swcontent",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-swcontent-가상현실게임그래픽실무",
@@ -1286,7 +1835,13 @@
     "matched": [
       "그래픽"
     ],
-    "dept_id": "mjc-adv-swcontent"
+    "dept_id": "mjc-adv-swcontent",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-adv-swcontent-데이터베이스",
@@ -1406,7 +1961,13 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-cee"
+    "dept_id": "mjc-cee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-cee-c프로그래밍연습",
@@ -1419,7 +1980,13 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-cee"
+    "dept_id": "mjc-cee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-cee-네트워크",
@@ -1435,7 +2002,15 @@
     "dept_id": "mjc-cee",
     "criteria_matched": [
       "네트워크"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cee-데이터베이스",
@@ -1451,7 +2026,13 @@
     "dept_id": "mjc-cee",
     "criteria_matched": [
       "데이터베이스"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-cee-데이터베이스",
@@ -1464,7 +2045,13 @@
     "matched": [
       "데이터베이스"
     ],
-    "dept_id": "mjc-cee"
+    "dept_id": "mjc-cee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-cee-데이터통신",
@@ -1477,7 +2064,13 @@
     "matched": [
       "데이터통신"
     ],
-    "dept_id": "mjc-cee"
+    "dept_id": "mjc-cee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-cee-마이크로콘트롤러프로그래밍",
@@ -1490,7 +2083,13 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-cee"
+    "dept_id": "mjc-cee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-cee-반도체공학",
@@ -1516,7 +2115,13 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-cee"
+    "dept_id": "mjc-cee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-cee-인공지능프로그래밍",
@@ -1529,7 +2134,13 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-cee"
+    "dept_id": "mjc-cee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-cee-자바프로그래밍",
@@ -1542,7 +2153,13 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-cee"
+    "dept_id": "mjc-cee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-cee-자바프로그래밍1",
@@ -1555,7 +2172,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-cee"
+    "dept_id": "mjc-cee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cee-자바프로그래밍2",
@@ -1568,7 +2193,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-cee"
+    "dept_id": "mjc-cee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cee-전자회로및실험",
@@ -1581,7 +2214,13 @@
     "matched": [
       "전자회로"
     ],
-    "dept_id": "mjc-cee"
+    "dept_id": "mjc-cee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-cee-컴퓨터구조",
@@ -1594,7 +2233,13 @@
     "matched": [
       "컴퓨터구조"
     ],
-    "dept_id": "mjc-cee"
+    "dept_id": "mjc-cee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-civil-ai기반토목설계",
@@ -1841,7 +2486,13 @@
     "matched": [
       "시공"
     ],
-    "dept_id": "mjc-civil"
+    "dept_id": "mjc-civil",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-civil-토질시험",
@@ -2037,7 +2688,15 @@
     "matched": [
       "C언어"
     ],
-    "dept_id": "mjc-con-ai-bigdata"
+    "dept_id": "mjc-con-ai-bigdata",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-bigdata-c언어1",
@@ -2050,7 +2709,15 @@
     "matched": [
       "C언어"
     ],
-    "dept_id": "mjc-con-ai-bigdata"
+    "dept_id": "mjc-con-ai-bigdata",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-bigdata-데이터베이스",
@@ -2066,7 +2733,15 @@
     "dept_id": "mjc-con-ai-bigdata",
     "criteria_matched": [
       "데이터베이스"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-bigdata-데이터베이스",
@@ -2079,7 +2754,15 @@
     "matched": [
       "데이터베이스"
     ],
-    "dept_id": "mjc-con-ai-bigdata"
+    "dept_id": "mjc-con-ai-bigdata",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-bigdata-빅데이터개론하계",
@@ -2092,7 +2775,15 @@
     "matched": [
       "빅데이터"
     ],
-    "dept_id": "mjc-con-ai-bigdata"
+    "dept_id": "mjc-con-ai-bigdata",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-bigdata-알고리즘",
@@ -2105,7 +2796,18 @@
     "matched": [
       "알고리즘"
     ],
-    "dept_id": "mjc-con-ai-bigdata"
+    "dept_id": "mjc-con-ai-bigdata",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "프로그래밍 언어 응용",
+        "프로그래밍 언어 활용"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-bigdata-알고리즘",
@@ -2118,7 +2820,18 @@
     "matched": [
       "프로그래밍언어"
     ],
-    "dept_id": "mjc-con-ai-bigdata"
+    "dept_id": "mjc-con-ai-bigdata",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "프로그래밍 언어 응용",
+        "프로그래밍 언어 활용"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-bigdata-융복합학문의이해",
@@ -2131,7 +2844,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-con-ai-bigdata"
+    "dept_id": "mjc-con-ai-bigdata",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-bigdata-융복합학문의이해",
@@ -2144,7 +2865,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-con-ai-bigdata"
+    "dept_id": "mjc-con-ai-bigdata",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-bigdata-융복합학문의이해",
@@ -2157,7 +2886,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-con-ai-bigdata"
+    "dept_id": "mjc-con-ai-bigdata",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-bigdata-인간과컴퓨터상호작용",
@@ -2170,7 +2907,15 @@
     "matched": [
       "인터페이스"
     ],
-    "dept_id": "mjc-con-ai-bigdata"
+    "dept_id": "mjc-con-ai-bigdata",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-bigdata-인공지능",
@@ -2183,7 +2928,15 @@
     "matched": [
       "알고리즘"
     ],
-    "dept_id": "mjc-con-ai-bigdata"
+    "dept_id": "mjc-con-ai-bigdata",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-bigdata-인공지능진로의실제",
@@ -2196,7 +2949,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-con-ai-bigdata"
+    "dept_id": "mjc-con-ai-bigdata",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-bigdata-인공지능진로의실제",
@@ -2210,7 +2971,15 @@
       "객체지향",
       "프로그래밍"
     ],
-    "dept_id": "mjc-con-ai-bigdata"
+    "dept_id": "mjc-con-ai-bigdata",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-bigdata-인공지능진로의실제",
@@ -2223,7 +2992,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-con-ai-bigdata"
+    "dept_id": "mjc-con-ai-bigdata",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-bigdata-자료구조",
@@ -2236,7 +3013,15 @@
     "matched": [
       "자료구조"
     ],
-    "dept_id": "mjc-con-ai-bigdata"
+    "dept_id": "mjc-con-ai-bigdata",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-bigdata-자료구조",
@@ -2249,7 +3034,15 @@
     "matched": [
       "데이터분석"
     ],
-    "dept_id": "mjc-con-ai-bigdata"
+    "dept_id": "mjc-con-ai-bigdata",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-bigdata-캡스톤디자인1",
@@ -2262,7 +3055,15 @@
     "matched": [
       "빅데이터"
     ],
-    "dept_id": "mjc-con-ai-bigdata"
+    "dept_id": "mjc-con-ai-bigdata",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-bigdata-컴퓨터비전",
@@ -2275,7 +3076,15 @@
     "matched": [
       "빅데이터"
     ],
-    "dept_id": "mjc-con-ai-bigdata"
+    "dept_id": "mjc-con-ai-bigdata",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-bigdata-파이썬프로그래밍",
@@ -2288,7 +3097,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-con-ai-bigdata"
+    "dept_id": "mjc-con-ai-bigdata",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-content-ai마케팅전략기획실습",
@@ -2301,7 +3118,13 @@
     "matched": [
       "기획"
     ],
-    "dept_id": "mjc-con-ai-content"
+    "dept_id": "mjc-con-ai-content",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-ai-content-ai영상콘텐츠디자인실습동계",
@@ -2314,7 +3137,16 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-con-ai-content"
+    "dept_id": "mjc-con-ai-content",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020104",
+        "08030401"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-content-ai이미지콘텐츠디자인",
@@ -2327,7 +3159,16 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-con-ai-content"
+    "dept_id": "mjc-con-ai-content",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020104",
+        "08030401"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-content-디지털그래픽기초",
@@ -2340,7 +3181,16 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-con-ai-content"
+    "dept_id": "mjc-con-ai-content",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020104",
+        "08030401"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-content-디지털마케팅이해",
@@ -2353,7 +3203,13 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-con-ai-content"
+    "dept_id": "mjc-con-ai-content",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-ai-content-마케팅캠페인켑스톤디자인",
@@ -2366,7 +3222,13 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-con-ai-content"
+    "dept_id": "mjc-con-ai-content",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-ai-content-브랜드콘텐츠기획실습",
@@ -2379,7 +3241,13 @@
     "matched": [
       "기획"
     ],
-    "dept_id": "mjc-con-ai-content"
+    "dept_id": "mjc-con-ai-content",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-ai-content-생성형ai프롬프트실습",
@@ -2392,7 +3260,16 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-con-ai-content"
+    "dept_id": "mjc-con-ai-content",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020104",
+        "08030401"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-ai-music-content-ai콘텐츠기획",
@@ -2405,7 +3282,13 @@
     "matched": [
       "기획"
     ],
-    "dept_id": "mjc-con-ai-music-content"
+    "dept_id": "mjc-con-ai-music-content",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-ai-music-content-사운드디자인",
@@ -2418,7 +3301,13 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-con-ai-music-content"
+    "dept_id": "mjc-con-ai-music-content",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-ai-music-content-콘텐츠기획",
@@ -2431,7 +3320,13 @@
     "matched": [
       "기획"
     ],
-    "dept_id": "mjc-con-ai-music-content"
+    "dept_id": "mjc-con-ai-music-content",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-ai-service-파이썬프로그래밍",
@@ -2444,7 +3339,13 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-con-ai-service"
+    "dept_id": "mjc-con-ai-service",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-기초메디컬스킨케어",
@@ -2457,7 +3358,13 @@
     "matched": [
       "화장품"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-기초메디컬스킨케어",
@@ -2470,7 +3377,13 @@
     "matched": [
       "화장품"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-기초메디컬스킨케어",
@@ -2483,7 +3396,13 @@
     "matched": [
       "화장품"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-문제성피부관리실습",
@@ -2496,7 +3415,13 @@
     "matched": [
       "피부"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-문제성피부관리실습",
@@ -2509,7 +3434,13 @@
     "matched": [
       "피부"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-문제성피부관리실습",
@@ -2522,7 +3453,13 @@
     "matched": [
       "피부"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-뷰티메이크업",
@@ -2535,7 +3472,15 @@
     "matched": [
       "화장품"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "베이스 메이크업"
+      ],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-뷰티메이크업",
@@ -2548,7 +3493,13 @@
     "matched": [
       "화장품"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-뷰티메이크업",
@@ -2561,7 +3512,17 @@
     "matched": [
       "메이크업"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [
+        "응용 메이크업"
+      ],
+      "units_description": [
+        "베이스 메이크업"
+      ],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-뷰티메이크업",
@@ -2574,7 +3535,17 @@
     "matched": [
       "화장품"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [
+        "응용 메이크업"
+      ],
+      "units_description": [
+        "베이스 메이크업"
+      ],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-뷰티메이크업",
@@ -2587,7 +3558,17 @@
     "matched": [
       "메이크업"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [
+        "응용 메이크업"
+      ],
+      "units_description": [
+        "베이스 메이크업"
+      ],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-풋테라피",
@@ -2600,7 +3581,15 @@
     "matched": [
       "해부생리학"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "12010102"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-피부미용학",
@@ -2613,7 +3602,13 @@
     "matched": [
       "피부"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-피부미용학",
@@ -2626,7 +3621,15 @@
     "matched": [
       "피부미용학"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "12010102"
+      ]
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-피부미용학",
@@ -2639,7 +3642,13 @@
     "matched": [
       "피부"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-피부미용학",
@@ -2652,7 +3661,13 @@
     "matched": [
       "피부"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-화장품기초이론",
@@ -2665,7 +3680,13 @@
     "matched": [
       "화장품"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-화장품기초이론",
@@ -2678,7 +3699,13 @@
     "matched": [
       "화장품"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-화장품기초이론",
@@ -2691,7 +3718,13 @@
     "matched": [
       "화장품"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-화장품마케팅",
@@ -2704,7 +3737,13 @@
     "matched": [
       "화장품"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-화장품마케팅",
@@ -2717,7 +3756,13 @@
     "matched": [
       "화장품"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-화장품마케팅",
@@ -2730,7 +3775,13 @@
     "matched": [
       "화장품"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-화장품마케팅동계",
@@ -2743,7 +3794,13 @@
     "matched": [
       "화장품"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-화장품마케팅동계",
@@ -2756,7 +3813,13 @@
     "matched": [
       "화장품"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-화장품마케팅동계",
@@ -2769,7 +3832,13 @@
     "matched": [
       "화장품"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-화장품블렌딩실습",
@@ -2782,7 +3851,13 @@
     "matched": [
       "화장품"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-화장품블렌딩실습",
@@ -2795,7 +3870,13 @@
     "matched": [
       "화장품"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-con-spa-skincare-화장품블렌딩실습",
@@ -2808,7 +3889,13 @@
     "matched": [
       "화장품"
     ],
-    "dept_id": "mjc-con-spa-skincare"
+    "dept_id": "mjc-con-spa-skincare",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-cse-ai사이버보안",
@@ -2821,7 +3908,15 @@
     "matched": [
       "보안"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-it융합비즈니스보안",
@@ -2834,7 +3929,16 @@
     "matched": [
       "보안"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202",
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-객체지향언어",
@@ -2847,7 +3951,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-객체지향언어",
@@ -2860,7 +3972,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-객체지향언어",
@@ -2873,7 +3993,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-객체지향언어실습",
@@ -2886,7 +4014,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-객체지향언어실습",
@@ -2899,7 +4035,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-객체지향언어실습",
@@ -2912,7 +4056,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-객체지향언어실습",
@@ -2925,7 +4077,13 @@
     "matched": [
       "UI"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-cse-객체지향언어실습",
@@ -2938,7 +4096,13 @@
     "matched": [
       "UI"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-cse-네트워크프로그래밍",
@@ -2954,7 +4118,17 @@
     "dept_id": "mjc-cse",
     "criteria_matched": [
       "네트워크"
-    ]
+    ],
+    "ncs": {
+      "units": [
+        "네트워크 프로그래밍 구현"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-네트워크프로그래밍",
@@ -2967,7 +4141,17 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [
+        "네트워크 프로그래밍 구현"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-데이터베이스",
@@ -2983,7 +4167,15 @@
     "dept_id": "mjc-cse",
     "criteria_matched": [
       "데이터베이스"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-데이터베이스",
@@ -2996,7 +4188,15 @@
     "matched": [
       "데이터베이스"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-데이터통신",
@@ -3009,7 +4209,15 @@
     "matched": [
       "데이터통신"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-모바일프로그래밍1",
@@ -3022,7 +4230,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-모바일프로그래밍2",
@@ -3035,7 +4251,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-보안시스템운영및실습",
@@ -3048,7 +4272,15 @@
     "matched": [
       "보안"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-보안코딩",
@@ -3061,7 +4293,16 @@
     "matched": [
       "보안"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202",
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-보안코딩",
@@ -3074,7 +4315,16 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202",
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-보안코딩",
@@ -3087,7 +4337,16 @@
     "matched": [
       "개발환경구축"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202",
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-보안코딩실습",
@@ -3100,7 +4359,16 @@
     "matched": [
       "보안"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202",
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-보안코딩실습",
@@ -3113,7 +4381,16 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202",
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-보안코딩실습",
@@ -3126,7 +4403,16 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202",
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-시스템보안",
@@ -3139,7 +4425,15 @@
     "matched": [
       "보안"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-알고리즘과데이터구조",
@@ -3152,7 +4446,15 @@
     "matched": [
       "알고리즘"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-운영체제",
@@ -3168,7 +4470,16 @@
     "dept_id": "mjc-cse",
     "criteria_matched": [
       "운영체제"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202",
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-웹프로그래밍",
@@ -3181,7 +4492,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-웹프로그래밍",
@@ -3194,7 +4513,15 @@
     "matched": [
       "데이터베이스"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-웹프로그래밍",
@@ -3207,7 +4534,15 @@
     "matched": [
       "데이터베이스"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-웹프로그래밍",
@@ -3220,7 +4555,13 @@
     "matched": [
       "웹프로그래밍"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-cse-웹프로그래밍",
@@ -3233,7 +4574,13 @@
     "matched": [
       "웹프로그래밍"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-cse-웹프로그래밍",
@@ -3246,7 +4593,13 @@
     "matched": [
       "웹프로그래밍"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-cse-이산수학",
@@ -3259,7 +4612,13 @@
     "matched": [
       "보안"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-cse-이산수학",
@@ -3272,7 +4631,13 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-cse-인공지능과데이터분석",
@@ -3285,7 +4650,15 @@
     "matched": [
       "데이터분석"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-인공지능코딩기초",
@@ -3299,7 +4672,18 @@
       "프로그래밍언어",
       "프로그래밍"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "프로그래밍 언어 응용",
+        "프로그래밍 언어 활용"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-인공지능코딩기초",
@@ -3312,7 +4696,18 @@
     "matched": [
       "빅데이터"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "프로그래밍 언어 응용",
+        "프로그래밍 언어 활용"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-인공지능코딩기초",
@@ -3325,7 +4720,18 @@
     "matched": [
       "프로그래밍언어"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "프로그래밍 언어 응용",
+        "프로그래밍 언어 활용"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-인터넷보안",
@@ -3341,7 +4747,15 @@
     "dept_id": "mjc-cse",
     "criteria_matched": [
       "인터넷"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-인터넷프로그래밍",
@@ -3354,7 +4768,15 @@
     "matched": [
       "인터넷"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-인터넷프로그래밍",
@@ -3367,7 +4789,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-인터넷프로그래밍",
@@ -3380,7 +4810,13 @@
     "matched": [
       "인터넷프로그래밍"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-cse-인터넷프로토콜과네트워크",
@@ -3399,7 +4835,15 @@
       "네트워크",
       "인터넷",
       "프로토콜"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-정보보호개론",
@@ -3412,7 +4856,15 @@
     "matched": [
       "정보보호"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-정보통신개론",
@@ -3425,7 +4877,16 @@
     "matched": [
       "정보통신개론"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202",
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-통신프로토콜과네트워크",
@@ -3443,7 +4904,15 @@
     "criteria_matched": [
       "네트워크",
       "프로토콜"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-프론트엔드개발기초",
@@ -3456,7 +4925,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-cse-프론트엔드개발기초",
@@ -3469,7 +4946,13 @@
     "matched": [
       "프론트엔드"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-cse-프론트엔드개발기초",
@@ -3482,7 +4965,13 @@
     "matched": [
       "웹프로그래밍"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-cse-프론트엔드개발기초",
@@ -3495,7 +4984,13 @@
     "matched": [
       "프론트엔드"
     ],
-    "dept_id": "mjc-cse"
+    "dept_id": "mjc-cse",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-droneinfo-gis및gnss",
@@ -3782,7 +5277,17 @@
     "matched": [
       "전기기기"
     ],
-    "dept_id": "mjc-electrical"
+    "dept_id": "mjc-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "19010701",
+        "19010702",
+        "19010703"
+      ]
+    }
   },
   {
     "course_id": "mjc-electrical-전기기기실습",
@@ -3847,7 +5352,17 @@
     "matched": [
       "전기기기"
     ],
-    "dept_id": "mjc-electrical"
+    "dept_id": "mjc-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "19010701",
+        "19010702",
+        "19010703"
+      ]
+    }
   },
   {
     "course_id": "mjc-electrical-전기설비설계실습",
@@ -3886,7 +5401,13 @@
     "matched": [
       "설비"
     ],
-    "dept_id": "mjc-electrical"
+    "dept_id": "mjc-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-electrical-전기설비설계실습",
@@ -3899,7 +5420,13 @@
     "matched": [
       "전기설비"
     ],
-    "dept_id": "mjc-electrical"
+    "dept_id": "mjc-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-electrical-전기설비설계실습",
@@ -3925,7 +5452,13 @@
     "matched": [
       "전기설비"
     ],
-    "dept_id": "mjc-electrical"
+    "dept_id": "mjc-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-electrical-전기설비설계실습",
@@ -3938,7 +5471,13 @@
     "matched": [
       "설비"
     ],
-    "dept_id": "mjc-electrical"
+    "dept_id": "mjc-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-electrical-전기자기학1",
@@ -4120,7 +5659,17 @@
     "matched": [
       "전력공학"
     ],
-    "dept_id": "mjc-electrical"
+    "dept_id": "mjc-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "19010701",
+        "19010702",
+        "19010703"
+      ]
+    }
   },
   {
     "course_id": "mjc-electrical-전력공학2",
@@ -4198,7 +5747,17 @@
     "matched": [
       "전력공학"
     ],
-    "dept_id": "mjc-electrical"
+    "dept_id": "mjc-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "19010701",
+        "19010702",
+        "19010703"
+      ]
+    }
   },
   {
     "course_id": "mjc-electrical-회로이론1",
@@ -4263,7 +5822,17 @@
     "matched": [
       "회로이론"
     ],
-    "dept_id": "mjc-electrical"
+    "dept_id": "mjc-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "19010701",
+        "19010702",
+        "19010703"
+      ]
+    }
   },
   {
     "course_id": "mjc-electrical-회로이론1",
@@ -4341,7 +5910,17 @@
     "matched": [
       "회로이론"
     ],
-    "dept_id": "mjc-electrical"
+    "dept_id": "mjc-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "19010701",
+        "19010702",
+        "19010703"
+      ]
+    }
   },
   {
     "course_id": "mjc-electrical-회로이론2",
@@ -4419,7 +5998,17 @@
     "matched": [
       "회로이론"
     ],
-    "dept_id": "mjc-electrical"
+    "dept_id": "mjc-electrical",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "19010701",
+        "19010702",
+        "19010703"
+      ]
+    }
   },
   {
     "course_id": "mjc-electrical-회로이론실습",
@@ -4445,7 +6034,13 @@
     "matched": [
       "데이터분석"
     ],
-    "dept_id": "mjc-idm"
+    "dept_id": "mjc-idm",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-idm-설비관리",
@@ -4458,7 +6053,13 @@
     "matched": [
       "설비"
     ],
-    "dept_id": "mjc-idm"
+    "dept_id": "mjc-idm",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-idm-안전경영",
@@ -4471,7 +6072,13 @@
     "matched": [
       "안전"
     ],
-    "dept_id": "mjc-idm"
+    "dept_id": "mjc-idm",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-idm-안전경영",
@@ -4484,7 +6091,13 @@
     "matched": [
       "안전"
     ],
-    "dept_id": "mjc-idm"
+    "dept_id": "mjc-idm",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-idm-안전경영",
@@ -4497,7 +6110,13 @@
     "matched": [
       "안전"
     ],
-    "dept_id": "mjc-idm"
+    "dept_id": "mjc-idm",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-idm-인간공학",
@@ -4510,7 +6129,13 @@
     "matched": [
       "인간공학"
     ],
-    "dept_id": "mjc-idm"
+    "dept_id": "mjc-idm",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-iid-2d컴퓨터그래픽",
@@ -4523,7 +6148,13 @@
     "matched": [
       "컴퓨터그래픽"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-iid-2d컴퓨터그래픽",
@@ -4537,7 +6168,13 @@
       "컴퓨터그래픽",
       "그래픽"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-iid-3d컴퓨터그래픽1",
@@ -4550,7 +6187,13 @@
     "matched": [
       "컴퓨터그래픽"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-iid-3d컴퓨터그래픽1",
@@ -4564,7 +6207,13 @@
       "컴퓨터그래픽",
       "그래픽"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-iid-3d컴퓨터그래픽2",
@@ -4577,7 +6226,13 @@
     "matched": [
       "컴퓨터그래픽"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-iid-3d컴퓨터그래픽2",
@@ -4591,7 +6246,13 @@
       "컴퓨터그래픽",
       "그래픽"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-iid-3d컴퓨터그래픽3",
@@ -4604,7 +6265,13 @@
     "matched": [
       "컴퓨터그래픽"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-iid-3d컴퓨터그래픽3",
@@ -4618,7 +6285,13 @@
       "컴퓨터그래픽",
       "그래픽"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-iid-3d컴퓨터그래픽l",
@@ -4631,7 +6304,13 @@
     "matched": [
       "컴퓨터그래픽"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-iid-3d컴퓨터그래픽l",
@@ -4645,7 +6324,13 @@
       "컴퓨터그래픽",
       "그래픽"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-iid-3d컴퓨터그래픽lll",
@@ -4658,7 +6343,13 @@
     "matched": [
       "컴퓨터그래픽"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-iid-3d컴퓨터그래픽lll",
@@ -4672,7 +6363,13 @@
       "컴퓨터그래픽",
       "그래픽"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-iid-그래픽디자인",
@@ -4685,7 +6382,13 @@
     "matched": [
       "그래픽디자인"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-iid-그래픽디자인",
@@ -4698,7 +6401,13 @@
     "matched": [
       "그래픽"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-iid-디지털콘텐츠디자인",
@@ -4711,7 +6420,13 @@
     "matched": [
       "콘텐츠디자인"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-iid-실내디자인실습ii캡스톤디자인",
@@ -4724,7 +6439,16 @@
     "matched": [
       "실내디자인"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020107",
+        "14030104"
+      ]
+    }
   },
   {
     "course_id": "mjc-iid-실내디자인실습i캡스톤디자인",
@@ -4737,7 +6461,16 @@
     "matched": [
       "실내디자인"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020107",
+        "14030104"
+      ]
+    }
   },
   {
     "course_id": "mjc-iid-인간공학",
@@ -4750,7 +6483,16 @@
     "matched": [
       "인간공학"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020102",
+        "08020110"
+      ]
+    }
   },
   {
     "course_id": "mjc-iid-재료와시공",
@@ -4764,7 +6506,16 @@
       "시공",
       "재료"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020107",
+        "14030104"
+      ]
+    }
   },
   {
     "course_id": "mjc-iid-제품디자인ii캡스톤디자인",
@@ -4777,7 +6528,16 @@
     "matched": [
       "제품디자인"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020102",
+        "08020110"
+      ]
+    }
   },
   {
     "course_id": "mjc-iid-제품디자인ii캡스톤디자인",
@@ -4790,7 +6550,16 @@
     "matched": [
       "제품디자인"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020102",
+        "08020110"
+      ]
+    }
   },
   {
     "course_id": "mjc-iid-제품디자인i캡스톤디자인",
@@ -4803,7 +6572,16 @@
     "matched": [
       "제품디자인"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020102",
+        "08020110"
+      ]
+    }
   },
   {
     "course_id": "mjc-iid-제품디자인i캡스톤디자인",
@@ -4816,7 +6594,16 @@
     "matched": [
       "제품디자인"
     ],
-    "dept_id": "mjc-iid"
+    "dept_id": "mjc-iid",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020102",
+        "08020110"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-ai전자계산기구조",
@@ -4829,7 +6616,15 @@
     "matched": [
       "전자계산기구조"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-ai전자계산기구조",
@@ -4842,7 +6637,15 @@
     "matched": [
       "전자계산기구조"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-c언어1",
@@ -4855,7 +6658,15 @@
     "matched": [
       "C언어"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-c언어1",
@@ -4868,7 +6679,15 @@
     "matched": [
       "C언어"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-c언어1",
@@ -4881,7 +6700,15 @@
     "matched": [
       "C언어"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-c언어1",
@@ -4894,7 +6721,15 @@
     "matched": [
       "C언어"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-ios프로그래밍",
@@ -4907,7 +6742,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-ios프로그래밍",
@@ -4920,7 +6763,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-ios프로그래밍고급",
@@ -4933,7 +6784,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-ios프로그래밍고급",
@@ -4946,7 +6805,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-ios프로그래밍응용",
@@ -4959,7 +6826,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-ios프로그래밍응용",
@@ -4972,7 +6847,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-객체지향언어",
@@ -4985,7 +6868,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-객체지향언어",
@@ -4998,7 +6889,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-객체지향언어",
@@ -5011,7 +6910,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-객체지향언어",
@@ -5024,7 +6931,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-객체지향언어실습",
@@ -5037,7 +6952,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-객체지향언어실습",
@@ -5050,7 +6973,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-객체지향언어실습",
@@ -5063,7 +6994,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-객체지향언어실습",
@@ -5076,7 +7015,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-네트워크1",
@@ -5092,7 +7039,15 @@
     "dept_id": "mjc-itc",
     "criteria_matched": [
       "네트워크"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-네트워크1",
@@ -5108,7 +7063,15 @@
     "dept_id": "mjc-itc",
     "criteria_matched": [
       "네트워크"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-네트워크1",
@@ -5124,7 +7087,15 @@
     "dept_id": "mjc-itc",
     "criteria_matched": [
       "네트워크"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-네트워크2",
@@ -5140,7 +7111,15 @@
     "dept_id": "mjc-itc",
     "criteria_matched": [
       "네트워크"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-네트워크2",
@@ -5156,7 +7135,15 @@
     "dept_id": "mjc-itc",
     "criteria_matched": [
       "네트워크"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-네트워크2",
@@ -5172,7 +7159,15 @@
     "dept_id": "mjc-itc",
     "criteria_matched": [
       "네트워크"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-데이터베이스",
@@ -5188,7 +7183,15 @@
     "dept_id": "mjc-itc",
     "criteria_matched": [
       "데이터베이스"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-데이터베이스",
@@ -5201,7 +7204,15 @@
     "matched": [
       "데이터베이스"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-데이터베이스",
@@ -5217,7 +7228,15 @@
     "dept_id": "mjc-itc",
     "criteria_matched": [
       "데이터베이스"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-데이터통신",
@@ -5230,7 +7249,15 @@
     "matched": [
       "데이터통신"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-데이터통신",
@@ -5243,7 +7270,15 @@
     "matched": [
       "데이터통신"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-모바일프로그래밍",
@@ -5256,7 +7291,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-모바일프로그래밍",
@@ -5269,7 +7312,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-무선네트워크",
@@ -5285,7 +7336,15 @@
     "dept_id": "mjc-itc",
     "criteria_matched": [
       "네트워크"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-무선네트워크",
@@ -5301,7 +7360,15 @@
     "dept_id": "mjc-itc",
     "criteria_matched": [
       "네트워크"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-무선네트워크",
@@ -5317,7 +7384,15 @@
     "dept_id": "mjc-itc",
     "criteria_matched": [
       "네트워크"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-시스템프로그래밍",
@@ -5330,7 +7405,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-시스템프로그래밍",
@@ -5343,7 +7426,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-운영체제",
@@ -5359,7 +7450,15 @@
     "dept_id": "mjc-itc",
     "criteria_matched": [
       "운영체제"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-운영체제",
@@ -5375,7 +7474,15 @@
     "dept_id": "mjc-itc",
     "criteria_matched": [
       "운영체제"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-운영체제",
@@ -5391,7 +7498,15 @@
     "dept_id": "mjc-itc",
     "criteria_matched": [
       "운영체제"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-웹프로그래밍실습",
@@ -5404,7 +7519,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-웹프로그래밍실습",
@@ -5417,7 +7540,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-인터넷프로그래밍",
@@ -5430,7 +7561,15 @@
     "matched": [
       "인터넷"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-인터넷프로그래밍",
@@ -5443,7 +7582,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-인터넷프로그래밍",
@@ -5456,7 +7603,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-전자계산기구조",
@@ -5469,7 +7624,15 @@
     "matched": [
       "전자계산기구조"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-전자계산기구조",
@@ -5482,7 +7645,15 @@
     "matched": [
       "전자계산기구조"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-정보통신개론",
@@ -5495,7 +7666,15 @@
     "matched": [
       "정보통신개론"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-정보통신개론",
@@ -5508,7 +7687,15 @@
     "matched": [
       "정보통신개론"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-컴퓨터구조실습",
@@ -5521,7 +7708,15 @@
     "matched": [
       "컴퓨터구조"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-컴퓨터구조실습",
@@ -5534,7 +7729,15 @@
     "matched": [
       "컴퓨터구조"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-프로그래밍언어실습",
@@ -5547,7 +7750,18 @@
     "matched": [
       "프로그래밍언어"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [
+        "프로그래밍 언어 응용",
+        "프로그래밍 언어 활용"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-프로그래밍언어실습",
@@ -5560,7 +7774,18 @@
     "matched": [
       "프로그래밍언어"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [
+        "프로그래밍 언어 응용",
+        "프로그래밍 언어 활용"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-프로그래밍언어실습",
@@ -5573,7 +7798,18 @@
     "matched": [
       "프로그래밍언어"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [
+        "프로그래밍 언어 응용",
+        "프로그래밍 언어 활용"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-프로그래밍언어실습",
@@ -5586,7 +7822,18 @@
     "matched": [
       "프로그래밍언어"
     ],
-    "dept_id": "mjc-itc"
+    "dept_id": "mjc-itc",
+    "ncs": {
+      "units": [
+        "프로그래밍 언어 응용",
+        "프로그래밍 언어 활용"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-홈네트워크",
@@ -5602,7 +7849,15 @@
     "dept_id": "mjc-itc",
     "criteria_matched": [
       "네트워크"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-홈네트워크",
@@ -5618,7 +7873,15 @@
     "dept_id": "mjc-itc",
     "criteria_matched": [
       "네트워크"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-itc-홈네트워크",
@@ -5634,7 +7897,15 @@
     "dept_id": "mjc-itc",
     "criteria_matched": [
       "네트워크"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010205"
+      ]
+    }
   },
   {
     "course_id": "mjc-jijuk-ai지적학",
@@ -5660,7 +7931,20 @@
     "matched": [
       "지적학"
     ],
-    "dept_id": "mjc-jijuk"
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "공간정보 분석",
+        "지적공부 관리"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-jijuk-gps",
@@ -5686,7 +7970,19 @@
     "matched": [
       "지적측량"
     ],
-    "dept_id": "mjc-jijuk"
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "공간정보 분석"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-jijuk-기초측량및실습",
@@ -5725,7 +8021,17 @@
     "matched": [
       "측량"
     ],
-    "dept_id": "mjc-jijuk"
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-jijuk-기초측량및실습",
@@ -5738,7 +8044,20 @@
     "matched": [
       "기초측량"
     ],
-    "dept_id": "mjc-jijuk"
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "공간정보 분석",
+        "지적공부 관리"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-jijuk-도시계획1",
@@ -5855,7 +8174,17 @@
     "matched": [
       "사진측량"
     ],
-    "dept_id": "mjc-jijuk"
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-jijuk-사진측량및드론영상지도제작",
@@ -5868,7 +8197,17 @@
     "matched": [
       "측량"
     ],
-    "dept_id": "mjc-jijuk"
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-jijuk-응용측량및실습",
@@ -5920,7 +8259,17 @@
     "matched": [
       "응용측량"
     ],
-    "dept_id": "mjc-jijuk"
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-jijuk-응용측량및실습",
@@ -5933,7 +8282,17 @@
     "matched": [
       "측량"
     ],
-    "dept_id": "mjc-jijuk"
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-jijuk-응용측량및실습",
@@ -5946,7 +8305,20 @@
     "matched": [
       "응용측량"
     ],
-    "dept_id": "mjc-jijuk"
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "공간정보 분석",
+        "지적공부 관리"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-jijuk-지리정보시스템",
@@ -5972,7 +8344,17 @@
     "matched": [
       "지리정보시스템"
     ],
-    "dept_id": "mjc-jijuk"
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-jijuk-지적도근측량및실습",
@@ -5998,7 +8380,17 @@
     "matched": [
       "측량"
     ],
-    "dept_id": "mjc-jijuk"
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-jijuk-지적삼각측량및실습",
@@ -6024,7 +8416,17 @@
     "matched": [
       "측량"
     ],
-    "dept_id": "mjc-jijuk"
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-jijuk-지적학",
@@ -6050,7 +8452,17 @@
     "matched": [
       "지적학"
     ],
-    "dept_id": "mjc-jijuk"
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-jijuk-지적확정측량",
@@ -6076,7 +8488,17 @@
     "matched": [
       "측량"
     ],
-    "dept_id": "mjc-jijuk"
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-jijuk-토지정보체계론",
@@ -6102,7 +8524,17 @@
     "matched": [
       "토지정보체계론"
     ],
-    "dept_id": "mjc-jijuk"
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-medinfo-보건의료데이터베이스",
@@ -6118,7 +8550,13 @@
     "dept_id": "mjc-medinfo",
     "criteria_matched": [
       "데이터베이스"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-medinfo-보건의료데이터베이스",
@@ -6131,7 +8569,13 @@
     "matched": [
       "데이터베이스"
     ],
-    "dept_id": "mjc-medinfo"
+    "dept_id": "mjc-medinfo",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-medinfo-의학용어",
@@ -6183,7 +8627,13 @@
     "matched": [
       "인터넷"
     ],
-    "dept_id": "mjc-medinfo"
+    "dept_id": "mjc-medinfo",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-medinfo-프로그래밍언어",
@@ -6196,7 +8646,16 @@
     "matched": [
       "프로그래밍언어"
     ],
-    "dept_id": "mjc-medinfo"
+    "dept_id": "mjc-medinfo",
+    "ncs": {
+      "units": [
+        "프로그래밍 언어 응용",
+        "프로그래밍 언어 활용"
+      ],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-medinfo-프로그래밍언어",
@@ -6209,7 +8668,16 @@
     "matched": [
       "프로그래밍언어"
     ],
-    "dept_id": "mjc-medinfo"
+    "dept_id": "mjc-medinfo",
+    "ncs": {
+      "units": [
+        "프로그래밍 언어 응용",
+        "프로그래밍 언어 활용"
+      ],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-aidx기계설비실습",
@@ -6222,7 +8690,16 @@
     "matched": [
       "기계"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15030102",
+        "15030103"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-aidx기계설비실습",
@@ -6248,7 +8725,13 @@
     "matched": [
       "장치"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-기계공학기초",
@@ -6261,7 +8744,13 @@
     "matched": [
       "기계"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-기계도면해독",
@@ -6274,7 +8763,15 @@
     "matched": [
       "기계"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [
+        "도면해독"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-기계도면해독",
@@ -6287,7 +8784,17 @@
     "matched": [
       "도면해독"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [
+        "도면해독"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15010201"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-기계도면해독",
@@ -6300,7 +8807,17 @@
     "matched": [
       "도면해독"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [
+        "도면해독"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15010201"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-기계도면해독",
@@ -6313,7 +8830,17 @@
     "matched": [
       "도면해독"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [
+        "도면해독"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15010201"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-기계도면해독",
@@ -6326,7 +8853,17 @@
     "matched": [
       "도면해독"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [
+        "도면해독"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15010201"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-기계도면해독",
@@ -6339,7 +8876,15 @@
     "matched": [
       "도면해독"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [
+        "도면해독"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-기계도면해독",
@@ -6352,7 +8897,17 @@
     "matched": [
       "도면해독"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [
+        "도면해독"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15010201"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-기계도면해독",
@@ -6365,7 +8920,13 @@
     "matched": [
       "도면해독"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-기계도면해독",
@@ -6378,7 +8939,13 @@
     "matched": [
       "도면해독"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-기계디자인씽킹",
@@ -6391,7 +8958,13 @@
     "matched": [
       "기계"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-기계설비",
@@ -6404,7 +8977,15 @@
     "matched": [
       "기계"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15030101"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-기계설비",
@@ -6430,7 +9011,13 @@
     "matched": [
       "기계"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-기계정비실습",
@@ -6443,7 +9030,13 @@
     "matched": [
       "정비"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-기계정비실습",
@@ -6456,7 +9049,13 @@
     "matched": [
       "정비"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-기계제도실습",
@@ -6469,7 +9068,13 @@
     "matched": [
       "기계"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-기계제도실습",
@@ -6482,7 +9087,18 @@
     "matched": [
       "기계제도"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15010201",
+        "15010202",
+        "15010203",
+        "15010204"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-기계제작실습",
@@ -6495,7 +9111,16 @@
     "matched": [
       "기계"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15030102",
+        "15030103"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-도면해독실습",
@@ -6508,7 +9133,17 @@
     "matched": [
       "도면해독"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [
+        "도면해독"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15010201"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-도면해독실습",
@@ -6521,7 +9156,17 @@
     "matched": [
       "도면해독"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [
+        "도면해독"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15010201"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-도면해독실습",
@@ -6534,7 +9179,17 @@
     "matched": [
       "도면해독"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [
+        "도면해독"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15010201"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-도면해독실습",
@@ -6547,7 +9202,17 @@
     "matched": [
       "도면해독"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [
+        "도면해독"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15010201"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-도면해독실습",
@@ -6560,7 +9225,15 @@
     "matched": [
       "도면해독"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [
+        "도면해독"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-도면해독실습",
@@ -6573,7 +9246,17 @@
     "matched": [
       "도면해독"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [
+        "도면해독"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15010201"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-도면해독실습",
@@ -6586,7 +9269,13 @@
     "matched": [
       "도면해독"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-도면해독실습",
@@ -6599,7 +9288,13 @@
     "matched": [
       "도면해독"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-스마트설비실무실습",
@@ -6625,7 +9320,13 @@
     "matched": [
       "기구"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-승강기구및실습사회맞춤형",
@@ -6638,7 +9339,15 @@
     "matched": [
       "승강기"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15050107"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-승강기구및실습사회맞춤형",
@@ -6651,7 +9360,15 @@
     "matched": [
       "승강기"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15050107"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-승강기구조및실습사회맞춤형",
@@ -6664,7 +9381,13 @@
     "matched": [
       "기구"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-승강기구조및실습사회맞춤형",
@@ -6677,7 +9400,15 @@
     "matched": [
       "승강기"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15050107"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-승강기구조및실습사회맞춤형",
@@ -6690,7 +9421,13 @@
     "matched": [
       "구조"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-승강기구조및실습사회맞춤형",
@@ -6703,7 +9440,16 @@
     "matched": [
       "승강기"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15050101",
+        "15050107"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-승강기기초",
@@ -6716,7 +9462,15 @@
     "matched": [
       "승강기"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15050107"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-승강기기초",
@@ -6729,7 +9483,15 @@
     "matched": [
       "승강기"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15050107"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-승강기유지및안전관리",
@@ -6742,7 +9504,13 @@
     "matched": [
       "안전"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-승강기유지및안전관리",
@@ -6755,7 +9523,13 @@
     "matched": [
       "안전관리"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-승강기유지및안전관리",
@@ -6768,7 +9542,13 @@
     "matched": [
       "안전"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-승강기유지및안전관리",
@@ -6781,7 +9561,13 @@
     "matched": [
       "안전"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-승강기유지및안전관리",
@@ -6794,7 +9580,15 @@
     "matched": [
       "승강기"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15050107"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-승강기유지및안전관리",
@@ -6820,7 +9614,15 @@
     "matched": [
       "승강기"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15050107"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-승강기자동제어실습",
@@ -6833,7 +9635,15 @@
     "matched": [
       "자동제어"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15030101"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-승강기자동제어실습",
@@ -6846,7 +9656,16 @@
     "matched": [
       "자동제어"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15030101",
+        "15050104"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-승강기자동제어실습",
@@ -6859,7 +9678,15 @@
     "matched": [
       "승강기"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15050107"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-승강기자동제어실습",
@@ -6872,7 +9699,17 @@
     "matched": [
       "자동제어"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15050201",
+        "15050202",
+        "15050203"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-승강기자동제어실습",
@@ -6885,7 +9722,16 @@
     "matched": [
       "승강기"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15050101",
+        "15050107"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-승강기자동제어실습사회맞춤형",
@@ -6898,7 +9744,13 @@
     "matched": [
       "자동제어"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-승강기자동제어실습사회맞춤형",
@@ -6911,7 +9763,13 @@
     "matched": [
       "자동제어"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-승강기자동제어실습사회맞춤형",
@@ -6924,7 +9782,15 @@
     "matched": [
       "승강기"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15050107"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-승강기자동제어실습사회맞춤형",
@@ -6937,7 +9803,13 @@
     "matched": [
       "자동제어"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-승강기자동제어실습사회맞춤형",
@@ -6950,7 +9822,15 @@
     "matched": [
       "승강기"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "15050107"
+      ]
+    }
   },
   {
     "course_id": "mjc-mee-재료역학",
@@ -6963,7 +9843,13 @@
     "matched": [
       "재료"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-재료역학",
@@ -6976,7 +9862,13 @@
     "matched": [
       "재료"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-재료역학",
@@ -7002,7 +9894,13 @@
     "matched": [
       "전기"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-전기전자제어공학실습",
@@ -7015,7 +9913,13 @@
     "matched": [
       "전기"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mee-전기전자제어공학실습",
@@ -7028,7 +9932,13 @@
     "matched": [
       "전기"
     ],
-    "dept_id": "mjc-mee"
+    "dept_id": "mjc-mee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mjcd-ux기획",
@@ -7041,7 +9951,13 @@
     "matched": [
       "기획"
     ],
-    "dept_id": "mjc-mjcd"
+    "dept_id": "mjc-mjcd",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mjcd-그래픽디자인",
@@ -7054,7 +9970,15 @@
     "matched": [
       "그래픽디자인"
     ],
-    "dept_id": "mjc-mjcd"
+    "dept_id": "mjc-mjcd",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020101"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcd-그래픽디자인",
@@ -7067,7 +9991,15 @@
     "matched": [
       "그래픽"
     ],
-    "dept_id": "mjc-mjcd"
+    "dept_id": "mjc-mjcd",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020101"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcd-기초모션그래픽",
@@ -7080,7 +10012,13 @@
     "matched": [
       "그래픽"
     ],
-    "dept_id": "mjc-mjcd"
+    "dept_id": "mjc-mjcd",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mjcd-레이아웃디자인",
@@ -7093,7 +10031,15 @@
     "matched": [
       "레이아웃디자인"
     ],
-    "dept_id": "mjc-mjcd"
+    "dept_id": "mjc-mjcd",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020101"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcd-영상디자인기초",
@@ -7106,7 +10052,15 @@
     "matched": [
       "디자인기초"
     ],
-    "dept_id": "mjc-mjcd"
+    "dept_id": "mjc-mjcd",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020101"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcd-웹콘텐츠디자인",
@@ -7119,7 +10073,15 @@
     "matched": [
       "콘텐츠디자인"
     ],
-    "dept_id": "mjc-mjcd"
+    "dept_id": "mjc-mjcd",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020101"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcd-콘텐츠디자인",
@@ -7132,7 +10094,13 @@
     "matched": [
       "콘텐츠디자인"
     ],
-    "dept_id": "mjc-mjcd"
+    "dept_id": "mjc-mjcd",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-mjcd-콘텐츠디자인산학인턴십",
@@ -7145,7 +10113,15 @@
     "matched": [
       "콘텐츠디자인"
     ],
-    "dept_id": "mjc-mjcd"
+    "dept_id": "mjc-mjcd",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08020101"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-ai기반클라우드컴퓨팅",
@@ -7158,7 +10134,15 @@
     "matched": [
       "클라우드"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-uxui프로그래밍",
@@ -7171,7 +10155,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-객체지향언어",
@@ -7184,7 +10176,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-객체지향언어",
@@ -7197,7 +10197,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-객체지향언어",
@@ -7210,7 +10218,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-객체지향언어실습",
@@ -7223,7 +10239,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-객체지향언어실습",
@@ -7236,7 +10260,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-객체지향언어실습",
@@ -7249,7 +10281,15 @@
     "matched": [
       "객체지향"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-데이터베이스",
@@ -7265,7 +10305,15 @@
     "dept_id": "mjc-mjcs",
     "criteria_matched": [
       "데이터베이스"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-데이터베이스",
@@ -7278,7 +10326,15 @@
     "matched": [
       "데이터베이스"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-데이터베이스응용",
@@ -7294,7 +10350,15 @@
     "dept_id": "mjc-mjcs",
     "criteria_matched": [
       "데이터베이스"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-데이터베이스응용",
@@ -7307,7 +10371,15 @@
     "matched": [
       "데이터베이스"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-데이터통신",
@@ -7320,7 +10392,15 @@
     "matched": [
       "데이터통신"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-모바일프로그래밍",
@@ -7333,7 +10413,16 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08030209",
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-모바일프로그래밍응용",
@@ -7346,7 +10435,16 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "08030209",
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-서버시스템관리",
@@ -7359,7 +10457,15 @@
     "matched": [
       "서버시스템"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-운영체제",
@@ -7375,7 +10481,15 @@
     "dept_id": "mjc-mjcs",
     "criteria_matched": [
       "운영체제"
-    ]
+    ],
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-웹프로그래밍",
@@ -7388,7 +10502,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-웹프로그래밍실습",
@@ -7401,7 +10523,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-인터넷콘텐츠",
@@ -7414,7 +10544,15 @@
     "matched": [
       "인터넷"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-인터넷프로그래밍",
@@ -7427,7 +10565,15 @@
     "matched": [
       "인터넷"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-인터넷프로그래밍",
@@ -7440,7 +10586,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-자료구조",
@@ -7453,7 +10607,15 @@
     "matched": [
       "자료구조"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-컴퓨터과학개론",
@@ -7466,7 +10628,15 @@
     "matched": [
       "컴퓨터과학개론"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-컴퓨터보안",
@@ -7479,7 +10649,15 @@
     "matched": [
       "보안"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-컴퓨터아키텍쳐",
@@ -7492,7 +10670,15 @@
     "matched": [
       "컴퓨터아키텍쳐"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-클라이언트서버프로그래밍",
@@ -7505,7 +10691,15 @@
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-프로그래밍언어실습1",
@@ -7518,7 +10712,18 @@
     "matched": [
       "프로그래밍언어"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [
+        "프로그래밍 언어 응용",
+        "프로그래밍 언어 활용"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-프로그래밍언어실습1",
@@ -7531,7 +10736,18 @@
     "matched": [
       "프로그래밍언어"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [
+        "프로그래밍 언어 응용",
+        "프로그래밍 언어 활용"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-프로그래밍언어실습2",
@@ -7544,7 +10760,18 @@
     "matched": [
       "프로그래밍언어"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [
+        "프로그래밍 언어 응용",
+        "프로그래밍 언어 활용"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-mjcs-프로그래밍언어실습2",
@@ -7557,7 +10784,18 @@
     "matched": [
       "프로그래밍언어"
     ],
-    "dept_id": "mjc-mjcs"
+    "dept_id": "mjc-mjcs",
+    "ncs": {
+      "units": [
+        "프로그래밍 언어 응용",
+        "프로그래밍 언어 활용"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
   },
   {
     "course_id": "mjc-sls-ai스포츠경영과창업",
@@ -7596,7 +10834,13 @@
     "matched": [
       "게임그래픽"
     ],
-    "dept_id": "mjc-swcontent"
+    "dept_id": "mjc-swcontent",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-swcontent-3d게임그래픽",
@@ -7609,7 +10853,13 @@
     "matched": [
       "그래픽"
     ],
-    "dept_id": "mjc-swcontent"
+    "dept_id": "mjc-swcontent",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-swcontent-3d그래픽디자인",
@@ -7623,7 +10873,13 @@
       "그래픽디자인",
       "3D그래픽"
     ],
-    "dept_id": "mjc-swcontent"
+    "dept_id": "mjc-swcontent",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-swcontent-3d그래픽디자인",
@@ -7636,7 +10892,13 @@
     "matched": [
       "그래픽"
     ],
-    "dept_id": "mjc-swcontent"
+    "dept_id": "mjc-swcontent",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-swcontent-ai강화학습",
@@ -7746,7 +11008,13 @@
     "matched": [
       "그래픽"
     ],
-    "dept_id": "mjc-swcontent"
+    "dept_id": "mjc-swcontent",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-swcontent-객체지향프로그래밍",
@@ -7882,7 +11150,13 @@
     "matched": [
       "게임그래픽"
     ],
-    "dept_id": "mjc-swcontent"
+    "dept_id": "mjc-swcontent",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-swcontent-게임그래픽기초",
@@ -7895,7 +11169,13 @@
     "matched": [
       "그래픽"
     ],
-    "dept_id": "mjc-swcontent"
+    "dept_id": "mjc-swcontent",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-swcontent-게임프로그래밍",
@@ -8229,7 +11509,13 @@
     "matched": [
       "컴퓨터그래픽"
     ],
-    "dept_id": "mjc-swcontent"
+    "dept_id": "mjc-swcontent",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-swcontent-컴퓨터그래픽스",
@@ -8243,7 +11529,13 @@
       "컴퓨터그래픽",
       "그래픽"
     ],
-    "dept_id": "mjc-swcontent"
+    "dept_id": "mjc-swcontent",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-swcontent-콘텐츠디자인",
@@ -8256,7 +11548,13 @@
     "matched": [
       "콘텐츠디자인"
     ],
-    "dept_id": "mjc-swcontent"
+    "dept_id": "mjc-swcontent",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-swcontent-프로그래밍기초",
@@ -8454,7 +11752,15 @@
     "matched": [
       "색채디자인"
     ],
-    "dept_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공"
+    "dept_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공",
+    "ncs": {
+      "units": [
+        "색채 디자인"
+      ],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-색채디자인",
@@ -8467,7 +11773,15 @@
     "matched": [
       "색채디자인"
     ],
-    "dept_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공"
+    "dept_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공",
+    "ncs": {
+      "units": [
+        "색채 디자인"
+      ],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   },
   {
     "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-색채디자인",
@@ -8480,6 +11794,14 @@
     "matched": [
       "색채디자인"
     ],
-    "dept_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공"
+    "dept_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공",
+    "ncs": {
+      "units": [
+        "색채 디자인"
+      ],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
   }
 ]

@@ -1274,5 +1274,14 @@
       "subject": "written:5",
       "courses": 11
     }
-  ]
+  ],
+  "ncs": {
+    "links": 641,
+    "ncs_target": 428,
+    "unit_match": 32,
+    "unit_match_description": 15,
+    "talent_mapped": 392,
+    "subclass_agree": 266,
+    "subclass_disagree": 126
+  }
 }

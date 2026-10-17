@@ -175,7 +175,8 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
                 rows[(l["course_id"], s)] = {
                     "course_id": l["course_id"], "subject_id": s, "strength": l["strength"], "basis": l["basis"],
                     "evidence": {"matched": l["matched"], "dept_id": l["dept_id"],
-                                 **({"criteria_matched": l["criteria_matched"]} if l.get("criteria_matched") else {})},
+                                 **({"criteria_matched": l["criteria_matched"]} if l.get("criteria_matched") else {}),
+                                 **({"ncs": l["ncs"]} if l.get("ncs") else {})},
                     "confidence": l["confidence"]}
         if rows:
             c.execute(insert(CourseExamSubjectLink).values(list(rows.values())))

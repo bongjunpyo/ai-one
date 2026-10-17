@@ -6,6 +6,7 @@
     uv run python -m pipeline.run qnet-list
     uv run python -m pipeline.run qnet-info
     uv run python -m pipeline.run qnet-schedule --year 2027
+    uv run python -m pipeline.run ncs      # data/raw/ncs/의 CSV 두 개(사람이 받음) → 교차 확인 근거
 """
 
 import argparse
@@ -157,7 +158,7 @@ def step_links(a) -> None:
         cur = json.loads(f.read_text(encoding="utf-8"))
         for co in cur["courses"]:
             courses.setdefault(cur["dept_id"], {})[co["course_id"]] = {
-                "course_id": co["course_id"], "name": co["name"],
+                "course_id": co["course_id"], "name": co["name"], "talent_type": co.get("talent_type"),
                 "description": (descs.get(co["course_id"]) or {}).get("description")}
     links_map = json.loads((Path(a.depts) / "_links.json").read_text(encoding="utf-8"))
     profiles = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in Path(a.depts).glob("[A-Z][0-9][0-9].json")}
@@ -180,11 +181,37 @@ def step_links(a) -> None:
     links = build_links({d: sorted(v.values(), key=lambda x: x["course_id"]) for d, v in courses.items()},
                         dept_certs, subjects, manual)
     links, dropped = drop_overbroad(links)
+    ncs_file, ncs = Path(a.exam) / "ncs_cert_units.json", {}
+    if ncs_file.exists():
+        from pipeline.sources.ncs import annotate_links, ncs_report
+        talent = json.loads((Path(a.dict) / "talent_ncs.json").read_text(encoding="utf-8"))
+        flat = {cid: c for v in courses.values() for cid, c in v.items()}
+        links = annotate_links(links, flat, json.loads(ncs_file.read_text(encoding="utf-8"))["certs"], talent)
+        ncs = ncs_report(links)
     _dump(Path(a.out) / "mjc_course_subject_links.json", links)
-    report = {**link_report(links, dept_certs, subjects), "dropped_overbroad": dropped}
+    report = {**link_report(links, dept_certs, subjects), "dropped_overbroad": dropped, "ncs": ncs}
     _dump(Path(a.out) / "_report.json", report)
     print(f"연결 {report['links']}건 (핵심 {report['core_links']}) · 학과×자격증 {report['pairs']}쌍 중 연결 있음 "
           f"{report['pairs_with_any_link']} · 너무 넓어 뺀 시험과목 {len(dropped)}")
+    if ncs:
+        print(f"NCS 대상 {ncs['ncs_target']} · 능력단위 일치 {ncs['unit_match']} (설명만 {ncs['unit_match_description']}) · "
+              f"세분류 일치 {ncs['subclass_agree']} · 불일치 {ncs['subclass_disagree']} · 유형 사전 없음 "
+              f"{ncs['ncs_target'] - ncs['talent_mapped']}")
+
+
+def step_ncs(a) -> None:
+    """NCS 능력단위↔자격종목(15157045) + 분류(15153998) CSV → data/exam/ncs_cert_units.json {cert_id: [능력단위…]}"""
+    from pipeline.sources.ncs import build_cert_units, read_classes, read_csv
+    raw = Path(a.raw)
+    units_csv = next(raw.glob("*NCS능력단위별_자격종목조회*.csv"))
+    class_csv = next(raw.glob("*NCS*분류*.csv"))
+    index = build_index(load_cert_dict(Path(a.dict)))
+    units, rep = build_cert_units(read_csv(units_csv), read_classes(class_csv), lambda n: resolve_many(n, index))
+    _dump(Path(a.out) / "ncs_cert_units.json", {"source": {"units": "data.go.kr 15157045 " + units_csv.name,
+                                                           "classes": "data.go.kr 15153998 " + class_csv.name},
+                                                "certs": units})
+    _dump(Path(a.out) / "_report_ncs.json", rep)
+    print(f"NCS 자격 {rep['certs']} · 능력단위 {rep['units']} · 자격 이름 못 찾음 {len(rep['unresolved_certs'])}")
 
 
 def step_moe_descriptions(a) -> None:
@@ -267,6 +294,10 @@ def main(argv: list[str] | None = None) -> None:
     cr.add_argument("--raw", default=str(ROOT / "data/raw/qnet/criteria"))
     cr.add_argument("--dict", default=str(ROOT / "data/dict"))
     cr.add_argument("--out", default=str(ROOT / "data/exam"))
+    n = sub.add_parser("ncs", help="NCS 능력단위↔자격종목 CSV → data/exam/ncs_cert_units.json")
+    n.add_argument("--raw", default=str(ROOT / "data/raw/ncs"))
+    n.add_argument("--dict", default=str(ROOT / "data/dict"))
+    n.add_argument("--out", default=str(ROOT / "data/exam"))
     s = sub.add_parser("qnet-schedule", help="Q-Net 시험일정 → data/exam/")
     s.add_argument("--year", type=int, required=True)
     s.add_argument("--qualgb", default="T", choices=["T", "C", "W", "S"])
@@ -281,7 +312,7 @@ def main(argv: list[str] | None = None) -> None:
     c.add_argument("--out", default=str(ROOT / "data/curricula/mjc"))
     a = p.parse_args(argv)
     load_env(ROOT / ".env")
-    {"mjc-board": step_mjc_board, "mjc-curricula": step_mjc_curricula, "mjc-faculty": step_mjc_faculty, "links": step_links, "moe-descriptions": step_moe_descriptions, "qnet-criteria": step_qnet_criteria, "qnet-list": step_qnet_list, "qnet-info": step_qnet_info, "qnet-schedule-certs": step_qnet_schedule_certs, "qnet-schedule": step_qnet_schedule}[a.step](a)
+    {"mjc-board": step_mjc_board, "mjc-curricula": step_mjc_curricula, "mjc-faculty": step_mjc_faculty, "links": step_links, "ncs": step_ncs, "moe-descriptions": step_moe_descriptions, "qnet-criteria": step_qnet_criteria, "qnet-list": step_qnet_list, "qnet-info": step_qnet_info, "qnet-schedule-certs": step_qnet_schedule_certs, "qnet-schedule": step_qnet_schedule}[a.step](a)
 
 
 if __name__ == "__main__":

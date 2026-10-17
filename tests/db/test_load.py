@@ -117,3 +117,13 @@ def test_course_descriptions_loaded(engine):
         assert n > 400
         d = c.execute(text("SELECT description FROM courses WHERE course_id='mjc-cse-운영체제' AND description IS NOT NULL LIMIT 1")).scalar()
         assert d
+
+
+def test_ncs_evidence_loaded(engine):
+    """정보처리산업기사는 과정평가형 → NCS 교차 확인 근거가 evidence에 실린다."""
+    load_all(engine)
+    with engine.connect() as c:
+        ev = c.execute(text("""
+            SELECT l.evidence FROM course_exam_subject_links l JOIN exam_subjects s USING (subject_id)
+            WHERE l.course_id='mjc-itc-운영체제' AND s.cert_id='qnet-2290' AND s.phase='written' AND s.ord=1""")).scalar()
+        assert ev["ncs"]["talent_mapped"] is True and ev["ncs"]["subclass"]

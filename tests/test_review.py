@@ -29,3 +29,14 @@ def test_recall_uses_missing_courses():
 def test_by_dept_breakdown():
     verdicts = [{"dept_id": "d", "course_id": "d-a", "cert_id": "c", "subject": "written:1", "verdict": "O"}]
     assert score(LINKS, verdicts, [], COURSE_NAMES)["by_dept"]["d"]["precision"] == 1.0
+
+
+def test_ncs_cell_text():
+    from pipeline.review import ncs_cell
+    assert ncs_cell({}) == "대상 아님"
+    assert ncs_cell({"ncs": {"units": ["프로그래밍 언어 활용"], "units_description": [], "talent_mapped": True,
+                             "subclass": ["20010202"]}}) == "능력단위: 프로그래밍 언어 활용 / 세분류 일치"
+    assert ncs_cell({"ncs": {"units": [], "units_description": ["네트워크 프로그래밍 구현"], "talent_mapped": True,
+                             "subclass": []}}) == "설명에 능력단위: 네트워크 프로그래밍 구현 / 세분류 불일치"
+    assert ncs_cell({"ncs": {"units": [], "units_description": [], "talent_mapped": False, "subclass": []}}) \
+        == "유형 사전 없음"

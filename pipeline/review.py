@@ -20,9 +20,23 @@ from pipeline.normalize import norm
 
 ROOT = Path(__file__).resolve().parent.parent
 REVIEW_COLS = ["dept_id", "학과", "학년", "학기", "과목", "자격증", "구분", "시험과목", "우리판정", "근거키워드",
-               "정답(O/X/?)", "메모", "course_id", "cert_id", "subject"]
+               "NCS근거", "정답(O/X/?)", "메모", "course_id", "cert_id", "subject"]
 MISSING_COLS = ["dept_id", "학과", "자격증", "구분", "시험과목", "현재 연결된 과목", "추가로 도움 되는 과목(쉼표)",
                 "cert_id", "subject"]
+
+
+def ncs_cell(link: dict) -> str:
+    """NCS 교차 확인 근거를 사람이 읽는 한 줄로."""
+    e = link.get("ncs")
+    if not e:
+        return "대상 아님"
+    parts = []
+    if e["units"]:
+        parts.append("능력단위: " + ", ".join(e["units"]))
+    elif e["units_description"]:
+        parts.append("설명에 능력단위: " + ", ".join(e["units_description"]))
+    parts.append(("세분류 일치" if e["subclass"] else "세분류 불일치") if e["talent_mapped"] else "유형 사전 없음")
+    return " / ".join(parts)
 
 
 def _ratio(a: int, b: int) -> float | None:
@@ -99,10 +113,10 @@ def make(depts: list[str], out: Path) -> Path:
         ph = l["subject"].split(":")[0]
         ws.append([l["dept_id"], co["dept_name"], co["year"], co["semester"], co["name"], certs.get(l["cert_id"]),
                    phase_ko[ph], l["subject_name"], "핵심" if l["strength"] == "core" else "보조",
-                   ", ".join(l["matched"]), "", "", l["course_id"], l["cert_id"], l["subject"]])
+                   ", ".join(l["matched"]), ncs_cell(l), "", "", l["course_id"], l["cert_id"], l["subject"]])
     dv = DataValidation(type="list", formula1='"O,X,?"', allow_blank=True)
     ws.add_data_validation(dv)
-    dv.add(f"K2:K{ws.max_row}")
+    dv.add(f"L2:L{ws.max_row}")
 
     ms = wb.create_sheet("빠진연결")
     ms.append(MISSING_COLS)
@@ -130,6 +144,7 @@ def make(depts: list[str], out: Path) -> Path:
             cell.font, cell.fill = Font(bold=True), head
         sheet.freeze_panes = "A2"
     ws.column_dimensions["E"].width = ws.column_dimensions["H"].width = 24
+    ws.column_dimensions["K"].width = 36
     ms.column_dimensions["F"].width = ms.column_dimensions["G"].width = 40
     out.parent.mkdir(parents=True, exist_ok=True)
     wb.save(out)
