@@ -9,9 +9,7 @@ from pathlib import Path
 from pipeline.sources.criteria import _phrase_term
 
 PHASES = ("written", "practical")
-_SKIP = {"기타"}
-# 일반어를 빼고 나면 이 말만 남는 항목은 과목을 특정하지 못한다 (`시스템 운영 관리` → `시스템`)
-_BROAD = {"시스템", "소프트웨어", "인터넷", "네트워크", "관리"}
+_SKIP = {"기타"}   # 길이·넓은 말 기준은 links.CRIT_MIN·CRIT_BROAD 한 곳에서 (Q-Net 출제기준 용어와 같은 규칙)
 
 
 def exam_subjects(info: dict, manual: dict) -> dict:
@@ -33,7 +31,7 @@ def manual_terms(manual: dict) -> dict:
         for ph in PHASES:
             for i, s in enumerate(v.get(ph, []), 1):
                 terms = [_phrase_term(x) for x in s.get("items", []) if x not in _SKIP]
-                out[(cid, ph, i)] = [t for t in dict.fromkeys(terms) if len(t) >= 2 and t not in _BROAD]
+                out[(cid, ph, i)] = [t for t in dict.fromkeys(terms) if len(t) >= 2]
     return out
 
 

@@ -1,7 +1,7 @@
 {
   "pairs": 212,
-  "pairs_with_any_link": 119,
-  "links": 789,
+  "pairs_with_any_link": 120,
+  "links": 781,
   "core_links": 153,
   "overmatched_subjects": [
     {
@@ -14,7 +14,7 @@
       "dept_id": "mjc-cse",
       "cert_id": "qnet-2290",
       "subject": "written:1",
-      "courses": 18
+      "courses": 17
     },
     {
       "dept_id": "mjc-cse",
@@ -26,7 +26,7 @@
       "dept_id": "mjc-itc",
       "cert_id": "qnet-2290",
       "subject": "written:1",
-      "courses": 13
+      "courses": 12
     },
     {
       "dept_id": "mjc-itc",
@@ -50,7 +50,7 @@
       "dept_id": "mjc-mjcs",
       "cert_id": "qnet-2290",
       "subject": "written:1",
-      "courses": 11
+      "courses": 9
     },
     {
       "dept_id": "mjc-mjcs",
@@ -616,7 +616,7 @@
       "dept_id": "mjc-con-ai-music-content",
       "cert_id": "qnet-7796",
       "subjects": 3,
-      "covered": 0
+      "covered": 1
     },
     {
       "dept_id": "mjc-con-ai-music-content",
@@ -922,7 +922,7 @@
       "dept_id": "mjc-medinfo",
       "cert_id": "qnet-2290",
       "subjects": 4,
-      "covered": 4
+      "covered": 3
     },
     {
       "dept_id": "mjc-medinfo",
@@ -1060,7 +1060,7 @@
       "dept_id": "mjc-mee",
       "cert_id": "qnet-2381",
       "subjects": 6,
-      "covered": 3
+      "covered": 2
     },
     {
       "dept_id": "mjc-mee",
@@ -1381,21 +1381,75 @@
       "cert_id": "qnet-9545",
       "subject": "written:2",
       "courses": 24
-    },
-    {
-      "dept_id": "mjc-swcontent",
-      "cert_id": "qnet-1320",
-      "subject": "written:5",
-      "courses": 11
     }
   ],
   "ncs": {
-    "links": 789,
-    "ncs_target": 428,
+    "links": 781,
+    "ncs_target": 423,
     "unit_match": 32,
     "unit_match_description": 15,
-    "talent_mapped": 392,
-    "subclass_agree": 266,
-    "subclass_disagree": 126
+    "talent_mapped": 387,
+    "subclass_agree": 262,
+    "subclass_disagree": 125
+  },
+  "criteria_today": "2026-10-18",
+  "criteria_versions": {
+    "qnet-1150": {
+      "file": "전기기사_2024-2026.pdf",
+      "period": [
+        "2024-01-01",
+        "2026-12-31"
+      ]
+    },
+    "qnet-1320": {
+      "file": "정보처리기사_2026-2026.pdf",
+      "period": [
+        "2026-01-01",
+        "2026-12-31"
+      ]
+    },
+    "qnet-2290": {
+      "file": "정보처리산업기사_2025-2027.pdf",
+      "period": [
+        "2025-01-01",
+        "2027-12-31"
+      ]
+    },
+    "qnet-2381": {
+      "file": "산업안전산업기사_2025-2026.pdf",
+      "period": [
+        "2025-01-01",
+        "2026-12-31"
+      ]
+    },
+    "qnet-2982": {
+      "file": "컬러리스트산업기사_2026-2029.pdf",
+      "period": [
+        "2026-01-01",
+        "2029-12-31"
+      ]
+    },
+    "qnet-6921": {
+      "file": "프로그래밍기능사_2026-2026.pdf",
+      "period": [
+        "2026-01-01",
+        "2026-12-31"
+      ]
+    },
+    "qnet-7796": {
+      "file": "컴퓨터그래픽기능사_2025-2027.pdf",
+      "period": [
+        "2025-01-01",
+        "2027-12-31"
+      ]
+    }
+  },
+  "criteria_unmatched_groups": {
+    "qnet-2381": [
+      [
+        "practical",
+        "산업안전 실무"
+      ]
+    ]
   }
 }

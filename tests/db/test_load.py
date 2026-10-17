@@ -53,9 +53,9 @@ def test_exam_subjects_and_rounds_for_info_processing(engine):
         subj = c.execute(text("SELECT name FROM exam_subjects WHERE cert_id='qnet-2290' AND phase='written' "
                               "ORDER BY ord")).scalars().all()
         assert subj == ["정보시스템 기반 기술", "프로그래밍언어 활용", "데이터베이스 활용"]
-        n = c.execute(text("SELECT count(*) FROM exam_rounds WHERE cert_id='qnet-2290' AND impl_year=2026 "
-                           "AND written_reg IS NOT NULL")).scalar()
-        assert n == 6
+        rows = c.execute(text("SELECT impl_seq, written_reg_extra IS NOT NULL FROM exam_rounds "
+                              "WHERE cert_id='qnet-2290' AND impl_year=2026 ORDER BY impl_seq")).all()
+        assert [tuple(r) for r in rows] == [(1, True), (2, True), (3, True)]   # 회차당 한 행 + 빈자리 추가접수
 
 
 def test_key_query_course_to_next_round(engine):
@@ -89,9 +89,29 @@ def test_reload_keeps_human_confirmed_links(engine):
         sid = c.execute(text("SELECT subject_id FROM exam_subjects WHERE cert_id='qnet-2290' AND phase='written' AND ord=1")).scalar()
         c.execute(text("INSERT INTO course_exam_subject_links (course_id, subject_id, strength, basis, evidence, confidence) "
                        "VALUES ('mjc-itc-캡스톤디자인', :s, 'support', 'human', '{}', 'confirmed')"), {"s": sid})
+        # 규칙도 만드는 쌍(운영체제 → 정보시스템 기반 기술, 규칙은 핵심)을 사람이 '보조'로 확정 → 사람 판정이 이긴다
+        c.execute(text("UPDATE course_exam_subject_links SET strength='support', basis='human', evidence='{}', "
+                       "confidence='confirmed' WHERE course_id='mjc-itc-운영체제' AND subject_id=:s"), {"s": sid})
     load_all(engine)
     with engine.connect() as c:
-        assert c.execute(text("SELECT count(*) FROM course_exam_subject_links WHERE basis='human'")).scalar() == 1
+        assert c.execute(text("SELECT count(*) FROM course_exam_subject_links WHERE basis='human'")).scalar() == 2
+        row = c.execute(text("SELECT strength, basis, confidence FROM course_exam_subject_links "
+                             "WHERE course_id='mjc-itc-운영체제' AND subject_id=:s"), {"s": sid}).one()
+        assert tuple(row) == ("support", "human", "confirmed")
+
+
+def test_reload_replaces_every_rule_link(engine):
+    """규칙 연결은 basis 종류와 상관없이 매번 파일 그대로: 파일에 없는 것은 지우고, 근거는 새로 쓴다."""
+    load_all(engine)
+    with engine.begin() as c:
+        sid = c.execute(text("SELECT subject_id FROM exam_subjects WHERE cert_id='qnet-2290' AND phase='written' AND ord=1")).scalar()
+        c.execute(text("INSERT INTO course_exam_subject_links (course_id, subject_id, strength, basis, evidence, confidence) "
+                       "VALUES ('mjc-itc-캡스톤디자인', :s, 'support', 'criteria_term', '{}', 'estimated')"), {"s": sid})
+        c.execute(text("UPDATE course_exam_subject_links SET evidence='{}' WHERE basis <> 'human'"))
+    load_all(engine)
+    with engine.connect() as c:
+        assert c.execute(text("SELECT count(*) FROM course_exam_subject_links WHERE course_id='mjc-itc-캡스톤디자인'")).scalar() == 0
+        assert c.execute(text("SELECT count(*) FROM course_exam_subject_links WHERE evidence = '{}'::jsonb")).scalar() == 0
 
 
 def test_engine_query_courses_helping_cert(engine):
@@ -127,3 +147,29 @@ def test_ncs_evidence_loaded(engine):
             SELECT l.evidence FROM course_exam_subject_links l JOIN exam_subjects s USING (subject_id)
             WHERE l.course_id='mjc-itc-운영체제' AND s.cert_id='qnet-2290' AND s.phase='written' AND s.ord=1""")).scalar()
         assert ev["ncs"]["talent_mapped"] is True and ev["ncs"]["subclass"]
+
+
+def test_reload_prunes_reference_rows_gone_from_files(engine):
+    """파일에서 사라진 시험과목·회차는 지운다. 사람 확인 연결이 걸린 시험과목만 남기고 보고한다."""
+    load_all(engine)
+    with engine.begin() as c:
+        c.execute(text("INSERT INTO exam_subjects (cert_id, phase, ord, name, source) "
+                       "VALUES ('qnet-2290','written',9,'옛 과목','x'), ('qnet-2290','written',8,'사람 확인 과목','x')"))
+        keep = c.execute(text("SELECT subject_id FROM exam_subjects WHERE cert_id='qnet-2290' AND ord=8")).scalar()
+        c.execute(text("INSERT INTO course_exam_subject_links (course_id, subject_id, strength, basis, evidence, confidence) "
+                       "VALUES ('mjc-itc-운영체제', :s, 'support', 'human', '{}', 'confirmed')"), {"s": keep})
+        c.execute(text("INSERT INTO exam_rounds (cert_id, qualgb, impl_year, impl_seq, source, round_key) "
+                       "VALUES ('qnet-2290','T',2026,99,'qnet_api','stale-key')"))
+    stats = load_all(engine)
+    with engine.connect() as c:
+        assert c.execute(text("SELECT count(*) FROM exam_subjects WHERE cert_id='qnet-2290' AND ord=9")).scalar() == 0
+        assert c.execute(text("SELECT count(*) FROM exam_subjects WHERE subject_id=:s"), {"s": keep}).scalar() == 1
+        assert c.execute(text("SELECT count(*) FROM exam_rounds WHERE round_key='stale-key'")).scalar() == 0
+    assert stats["stale_subjects_kept_for_human_links"] == 1
+
+
+def test_cert_rounds_unique_per_cert_and_seq(engine):
+    load_all(engine)
+    with engine.connect() as c:
+        assert c.execute(text("""SELECT count(*) FROM (SELECT 1 FROM exam_rounds WHERE cert_id IS NOT NULL
+                                 GROUP BY cert_id, qualgb, impl_year, impl_seq, description HAVING count(*) > 1) d""")).scalar() == 0

@@ -96,17 +96,30 @@ def current_version(versions: list[dict], today: str) -> dict | None:
     return future[0] if future else (max(versions, key=lambda v: v["period"][1]) if versions else None)
 
 
-def attach_terms(subjects: list[dict], version: dict) -> list[dict]:
-    """시험과목(Q-Net 취득방법) ← 출제기준 용어. 통합 필기(`A,B`)는 구성 시험과목 모두에 붙이고 combined로 표시."""
+def same_subject(a: str, b: str) -> bool:
+    """시험과목 이름이 같은가: norm이 같거나, 6글자 이상·같은 길이에 한 글자만 다르면(원문 오타) 같다.
+    예) Q-Net 취득방법 `컴퓨터그래픽윤용 실무` ↔ 출제기준 `컴퓨터그래픽운용 실무`. 짧은 이름은 정확히 같아야 한다."""
     from pipeline.normalize import norm
 
+    x, y = norm(a), norm(b)
+    return x == y or (len(x) == len(y) >= 6 and sum(p != q for p, q in zip(x, y)) == 1)
+
+
+def attach_terms(subjects: list[dict], version: dict) -> list[dict]:
+    """시험과목(Q-Net 취득방법) ← 출제기준 용어. 통합 필기(`A,B`)는 구성 시험과목 모두에 붙이고 combined로 표시."""
     out = []
     for s in subjects:
         terms, combined = [], False
         for group in version.get(s["phase"], []):
             names = split_group(group["name"])
-            if norm(s["name"]) in {norm(n) for n in names}:
+            if any(same_subject(s["name"], n) for n in names):
                 terms += criteria_terms(group["items"], practical=s["phase"] == "practical")
                 combined = combined or len(names) > 1
         out.append({**s, "terms": sorted(set(terms)), "combined": combined})
     return out
+
+
+def unmatched_groups(subjects: list[dict], version: dict) -> list[tuple[str, str]]:
+    """어느 시험과목에도 붙지 못한 출제기준 과목 묶음 → 리포트 (조용히 버리지 않는다)."""
+    return [(ph, g["name"]) for ph in ("written", "practical") for g in version.get(ph, [])
+            if not any(same_subject(s["name"], n) for s in subjects if s["phase"] == ph for n in split_group(g["name"]))]

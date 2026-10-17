@@ -5,6 +5,7 @@
   2. 사전이 없는 시험과목: 시험과목명의 핵심어(일반어 제외)가 과목명에 들어 있으면 → 보조
   - 그 자격증을 안내하는 학과의 과목만 연결한다(다른 학과 과목에 같은 단어가 있어도 연결하지 않음)
   - exclude 단어가 과목명에 있으면 연결하지 않는다
+  3. 출제기준(Q-Net)·수동 출제항목 용어: 3글자 이상만. 넓은 말(CRIT_BROAD)은 교차 확인에만 쓴다
 """
 
 import re
@@ -16,6 +17,9 @@ GENERIC = {"활용", "일반", "실무", "기초", "기본", "이론", "개론",
            "운용", "실습", "및", "등", "작성", "제작", "분석", "설계", "계획", "평가", "운영", "법규", "안전관리",
            "개요", "원리", "실기", "필기", "과목", "전략"}
 MAX_COURSES = 8  # 시험과목 하나에 이보다 많이 걸리면 키워드가 넓다는 신호 (리포트에만 표시)
+CRIT_MIN = 3     # 출제항목 용어 최소 길이: 두 글자는 다른 단어 속에서 우연히 걸린다 (`로그` ⊂ `프로그래밍`)
+# 홀로는 과목을 특정하지 못하는 말: 새 연결의 근거로는 안 쓰고, 이미 있는 키워드 연결의 교차 확인에만 쓴다
+CRIT_BROAD = {"인터넷", "네트워크", "시스템", "소프트웨어", "관리", "안전관리"}
 
 
 def subject_tokens(name: str) -> list[str]:
@@ -52,16 +56,16 @@ def build_links(courses_by_dept: dict, dept_certs: dict, subjects_by_cert: dict,
                         dwords = words if rule else [w for w in words if len(w) >= 3]
                         strength, matched = "support", _hits(norm(co["description"]), dwords)
                         basis = f"{'keyword_manual' if rule else 'keyword_auto'}_description"
-                    # 출제기준 용어(세부·세세항목): 키워드 연결이 있으면 교차 확인 근거, 없으면 단독 근거(보조)
-                    terms = s.get("terms", [])
+                    # 출제기준·수동 출제항목 용어: 키워드 연결이 있으면 교차 확인 근거, 없으면 단독 근거(보조)
+                    terms = [t for t in s.get("terms", []) if len(t) >= CRIT_MIN]
                     crit = _hits(cn, terms)
+                    own = [t for t in terms if t not in CRIT_BROAD]      # 홀로 연결을 만들 수 있는 용어
                     # 통합 필기(기능사 `A,B`)의 용어는 어느 시험과목 내용인지 알 수 없다 → 교차 확인에만 쓴다
-                    if not matched and terms and not s.get("combined"):
-                        if crit:
-                            strength, matched, basis = "support", crit, "criteria_term"
+                    if not matched and own and not s.get("combined"):
+                        if name_hits := _hits(cn, own):
+                            strength, matched, basis = "support", name_hits, "criteria_term"
                         elif co.get("description"):
-                            dterms = [w for w in terms if len(w) >= 3]
-                            strength, matched = "support", _hits(norm(co["description"]), dterms)
+                            strength, matched = "support", _hits(norm(co["description"]), own)
                             basis = "criteria_term_description"
                     key = (co["course_id"], cert_id, s["phase"], s["ord"])
                     if matched and key not in seen:

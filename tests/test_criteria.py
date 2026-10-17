@@ -71,3 +71,25 @@ def test_attach_terms_including_combined_group():
     out = attach_terms(subjects, version)
     assert out[0]["terms"] == out[1]["terms"] == ["sql", "조인"] and out[0]["combined"] is True
     assert out[2]["terms"] == ["디버깅"] and out[2]["combined"] is False
+
+
+def test_attach_terms_tolerates_one_character_typo():
+    """Q-Net 취득방법 `컴퓨터그래픽윤용 실무`(오타) ↔ 출제기준 `컴퓨터그래픽운용 실무`: 같은 길이에 한 글자만 다르면 같은 과목."""
+    subjects = [{"phase": "practical", "ord": 1, "name": "컴퓨터그래픽윤용 실무"}]
+    version = {"written": [], "practical": [{"name": "컴퓨터그래픽운용 실무", "items": [
+        {"major": "x", "detail": "레이아웃 디자인", "subdetail": ""}]}]}
+    assert attach_terms(subjects, version)[0]["terms"] == ["레이아웃디자인"]
+
+
+def test_unmatched_groups_reported():
+    from pipeline.sources.criteria import unmatched_groups
+    subjects = [{"phase": "practical", "ord": 1, "name": "산업안전 실무"}]
+    version = {"written": [], "practical": [{"name": "산업안전관리실무", "items": []}]}
+    assert unmatched_groups(subjects, version) == [("practical", "산업안전관리실무")]
+
+
+def test_short_names_need_exact_match():
+    """짧은 이름은 한 글자 차이도 다른 과목이다 (`전기기기` ≠ `전자기기`)."""
+    subjects = [{"phase": "written", "ord": 1, "name": "전자기기"}]
+    version = {"written": [{"name": "전기기기", "items": [{"major": "x", "detail": "변압기", "subdetail": ""}]}], "practical": []}
+    assert attach_terms(subjects, version)[0]["terms"] == []

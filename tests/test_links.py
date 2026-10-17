@@ -114,3 +114,24 @@ def test_combined_group_terms_only_corroborate():
     subj = {"qnet-2290": [{"phase": "written", "ord": 2, "name": "SQL 활용", "terms": ["네트워크"], "combined": True}]}
     courses = {"mjc-itc": [{"course_id": "mjc-itc-네트워크1", "name": "네트워크I"}]}
     assert build_links(courses, DEPT_CERTS, subj, {}) == []          # 통합 필기 용어로는 새 연결을 만들지 않음
+
+
+def test_short_criteria_term_neither_links_nor_corroborates():
+    """두 글자 용어는 다른 단어 속에서 우연히 걸린다: `로그` ⊂ `프로그래밍`."""
+    subj = {"qnet-2290": [{"phase": "written", "ord": 1, "name": "정보시스템 기반 기술", "terms": ["로그", "운영체제"]}]}
+    courses = {"mjc-itc": [{"course_id": "mjc-itc-p", "name": "프로그래밍언어심화"},
+                           {"course_id": "mjc-itc-운영체제", "name": "운영체제"}]}
+    links = _by_course(build_links(courses, DEPT_CERTS, subj, MANUAL))
+    assert ("mjc-itc-p", "written:1") not in links
+    assert links[("mjc-itc-운영체제", "written:1")]["criteria_matched"] == ["운영체제"]
+
+
+def test_broad_criteria_term_only_corroborates():
+    """`인터넷` 같은 넓은 말 하나로는 새 연결을 만들지 않지만, 키워드 연결의 교차 확인 근거는 된다."""
+    subj = {"qnet-2290": [{"phase": "written", "ord": 1, "name": "정보시스템 기반 기술", "terms": ["인터넷", "네트워크"]}]}
+    courses = {"mjc-itc": [{"course_id": "mjc-itc-i", "name": "인터넷콘텐츠"},
+                           {"course_id": "mjc-itc-n", "name": "네트워크I"}]}
+    manual = {"qnet-2290": {"written:정보시스템 기반 기술": {"core": ["네트워크"], "support": [], "exclude": []}}}
+    links = _by_course(build_links(courses, DEPT_CERTS, subj, manual))
+    assert ("mjc-itc-i", "written:1") not in links
+    assert links[("mjc-itc-n", "written:1")]["criteria_matched"] == ["네트워크"]

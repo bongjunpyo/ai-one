@@ -20,6 +20,11 @@ def test_manual_terms_from_items():
     assert t[("icqa-network", "practical", 1)] == ["네트워크설계구축"]
 
 
-def test_manual_terms_drop_too_broad_single_words():
+def test_manual_broad_item_does_not_create_link():
+    """`시스템 운영 관리` → `시스템`: 넓은 말이라 새 연결 근거가 못 된다 (기준은 links.CRIT_BROAD 한 곳)."""
+    from pipeline.links import build_links
     m = {"x": {"source": {"url": "u"}, "written": [{"name": "NOS", "items": ["시스템 운영 관리", "Linux 명령어"]}]}}
-    assert manual_terms(m)[("x", "written", 1)] == ["linux명령어"]   # '시스템'만 남는 항목은 근거가 못 된다
+    terms = manual_terms(m)[("x", "written", 1)]
+    assert terms == ["시스템", "linux명령어"]
+    subj = {"x": [{"phase": "written", "ord": 1, "name": "NOS", "terms": terms, "combined": False}]}
+    assert build_links({"d": [{"course_id": "d-s", "name": "시스템프로그래밍"}]}, {"d": {"x"}}, subj, {}) == []

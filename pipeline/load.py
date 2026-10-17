@@ -6,14 +6,13 @@
 - 학과 페이지 자격 해석(dept_profile_certs)만 학과별로 지우고 다시 넣는다 (외부 참조 없음)
 """
 
-import hashlib
 import json
 import os
 from datetime import date
 from pathlib import Path
 
 from psycopg.types.range import Range
-from sqlalchemy import Engine, create_engine, delete
+from sqlalchemy import Engine, create_engine, delete, select
 from sqlalchemy.dialects.postgresql import insert
 
 from pipeline.certs import build_index, resolve_many
@@ -126,28 +125,48 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
         _upsert(c, CertAlias, list(aliases.values()), ["alias_norm"])
         from pipeline import subjects as exam
         allsub, _ = exam.load(DATA / "exam")
-        _upsert(c, ExamSubject, [{
-            "cert_id": cid, "phase": phase, "ord": i, "name": name, "source": v["source"],
-        } for cid, v in allsub.items() if cid in {e["cert_id"] for e in named} for phase in ("written", "practical")
-            for i, name in enumerate(v[phase], 1)], ["cert_id", "phase", "ord"])
+        named_ids = {e["cert_id"] for e in named}
+        subj_rows = [{"cert_id": cid, "phase": phase, "ord": i, "name": name, "source": v["source"]}
+                     for cid, v in allsub.items() if cid in named_ids for phase in ("written", "practical")
+                     for i, name in enumerate(v[phase], 1)]
+        _upsert(c, ExamSubject, subj_rows, ["cert_id", "phase", "ord"])
+        # 파일에서 사라진 시험과목(과목 수가 줄었거나 이름 파싱이 바뀜)은 지운다 — 사람 확인 연결이 걸린 것만 남기고 보고
+        want = {(r["cert_id"], r["phase"], r["ord"]) for r in subj_rows}
+        human_sids = set(c.execute(select(CourseExamSubjectLink.subject_id)
+                                   .where(CourseExamSubjectLink.basis == "human")).scalars())
+        stale = [sid for sid, cid, ph, o in c.execute(
+            select(ExamSubject.subject_id, ExamSubject.cert_id, ExamSubject.phase, ExamSubject.ord)
+            .where(ExamSubject.phase.in_(("written", "practical")))) if (cid, ph, o) not in want]
+        drop = [sid for sid in stale if sid not in human_sids]
+        if drop:
+            c.execute(delete(ExamSubject).where(ExamSubject.subject_id.in_(drop)))
+        stats["exam_subjects"] = len(subj_rows)
+        stats["stale_subjects_removed"] = len(drop)
+        stats["stale_subjects_kept_for_human_links"] = len(stale) - len(drop)
 
-        # 시험 회차 (종목별 + 등급 단위)
-        rounds = []
+        # 시험 회차 (종목별 + 등급 단위). 정기·빈자리 추가접수 두 행은 한 회차로 합친다 (pipeline.rounds)
+        from pipeline.rounds import merge_extra_registration, round_key
+        rounds: dict[str, dict] = {}
         for f in sorted((DATA / "exam").glob("qnet_schedule_*.json")):
             data = _json(f)
-            pairs = ([(cid, r) for cid, rs in data.items() for r in rs] if isinstance(data, dict)
-                     else [(None, r) for r in data])
-            for cid, r in pairs:
-                key = json.dumps([cid, r], ensure_ascii=False, sort_keys=True)
-                rounds.append({
-                    "round_key": hashlib.sha256(key.encode()).hexdigest()[:40], "cert_id": cid,
-                    "qualgb": r.get("qualgb"), "impl_year": r["impl_year"], "impl_seq": r["impl_seq"],
-                    "description": r.get("description"), "written_reg": _range(r["written_reg"]),
-                    "written_exam": _range(r["written_exam"]), "written_pass": _d(r["written_pass"]),
-                    "practical_reg": _range(r["practical_reg"]), "practical_exam": _range(r["practical_exam"]),
-                    "practical_pass": _d(r["practical_pass"]), "source": "qnet_api",
-                })
-        _upsert(c, ExamRound, list({r["round_key"]: r for r in rounds}.values()), ["round_key"])
+            for cid, rs in (data.items() if isinstance(data, dict) else [(None, data)]):
+                for r in merge_extra_registration(rs):
+                    key = round_key(cid, r)
+                    rounds[key] = {
+                        "round_key": key, "cert_id": cid,
+                        "qualgb": r.get("qualgb"), "impl_year": r["impl_year"], "impl_seq": r["impl_seq"],
+                        "description": r.get("description"), "written_reg": _range(r["written_reg"]),
+                        "written_reg_extra": _range(r["written_reg_extra"]),
+                        "written_exam": _range(r["written_exam"]), "written_pass": _d(r["written_pass"]),
+                        "practical_reg": _range(r["practical_reg"]), "practical_exam": _range(r["practical_exam"]),
+                        "practical_pass": _d(r["practical_pass"]), "source": "qnet_api",
+                    }
+        _upsert(c, ExamRound, list(rounds.values()), ["round_key"])
+        years = {r["impl_year"] for r in rounds.values()}
+        if years:   # 적재한 연도에서 파일에 없는 회차는 지운다 (user_certs.target_round_id는 SET NULL)
+            gone = c.execute(delete(ExamRound).where(ExamRound.source == "qnet_api", ExamRound.impl_year.in_(years),
+                                                     ExamRound.round_key.not_in(list(rounds))))
+            stats["stale_rounds_removed"] = gone.rowcount
         stats["exam_rounds"] = len(rounds)
 
         # 학과 페이지 자격 문자열 해석 (학과별로 지우고 다시)
@@ -161,19 +180,27 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
             c.execute(insert(DeptProfileCert).values(rows))
         stats["dept_profile_certs"] = len(rows)
 
-        # 과목 ↔ 시험과목 (키워드 규칙 결과만 지우고 다시 — 사람이 확인한 연결(basis='human')은 유지)
+        # 과목 ↔ 시험과목: 규칙 결과(basis 종류와 무관)는 이 학교 것만 지우고 파일 그대로 다시 — 사람 확인(basis='human')만 유지
         links_file = DATA / "links" / f"{school}_course_subject_links.json"
         links = _json(links_file) if links_file.exists() else []
         sid = {(cid, ph, o): s for cid, ph, o, s in c.execute(
             ExamSubject.__table__.select().with_only_columns(
                 ExamSubject.cert_id, ExamSubject.phase, ExamSubject.ord, ExamSubject.subject_id))}
-        c.execute(delete(CourseExamSubjectLink).where(CourseExamSubjectLink.basis.like("keyword%")))
-        human = {(r.course_id, r.subject_id) for r in c.execute(CourseExamSubjectLink.__table__.select())}
-        rows = {}
+        school_courses = (Course.__table__.select().with_only_columns(Course.course_id)
+                          .join(Curriculum.__table__).join(Department.__table__)
+                          .where(Department.school_id == school))
+        c.execute(delete(CourseExamSubjectLink).where(CourseExamSubjectLink.basis != "human",
+                                                      CourseExamSubjectLink.course_id.in_(school_courses)))
+        human = {(r.course_id, r.subject_id) for r in c.execute(
+            CourseExamSubjectLink.__table__.select().where(CourseExamSubjectLink.basis == "human"))}
+        rows, no_subject = {}, 0
         for l in links:
             ph, o = l["subject"].split(":")
             s = sid.get((l["cert_id"], ph, int(o)))
-            if s and (l["course_id"], s) not in human:
+            if s is None:
+                no_subject += 1
+                continue
+            if (l["course_id"], s) not in human:
                 rows[(l["course_id"], s)] = {
                     "course_id": l["course_id"], "subject_id": s, "strength": l["strength"], "basis": l["basis"],
                     "evidence": {"matched": l["matched"], "dept_id": l["dept_id"],
@@ -183,6 +210,9 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
         if rows:
             c.execute(insert(CourseExamSubjectLink).values(list(rows.values())))
         stats["course_subject_links"] = len(rows)
+        stats["human_links"] = len(human)
+        if no_subject:
+            stats["links_without_subject"] = no_subject     # 시험과목 표에 없는 연결 (파일과 DB가 어긋남)
     return stats
 
 

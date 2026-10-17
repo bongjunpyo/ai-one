@@ -148,9 +148,17 @@ def step_qnet_schedule_certs(a) -> None:
           f"일정 없음 {sum(1 for v in by_cert.values() if not v)}")
 
 
+def load_dept_certs(dict_dir: Path, depts_dir: Path) -> dict[str, set[str]]:
+    """교육과정 학과 → 그 학과 소개 페이지가 안내하는 자격 cert_id 집합 (links·review 공용)."""
+    index = build_index(load_cert_dict(dict_dir))
+    links_map = json.loads((depts_dir / "_links.json").read_text(encoding="utf-8"))
+    profiles = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in depts_dir.glob("[A-Z][0-9][0-9].json")}
+    return {d: {cid for s in profiles[code].get("certificates", []) for cid in resolve_many(s, index)}
+            for d, code in links_map.items() if code in profiles}
+
+
 def link_inputs(a) -> dict:
     """links·embed 공용 입력: 과목(학과별), 학과 안내 자격, 시험과목(+출제기준 용어), 출제기준 현재 버전, 수동 사전."""
-    index = build_index(load_cert_dict(Path(a.dict)))
     desc_file = Path(a.descriptions) / "mjc_moe.json"
     descs = json.loads(desc_file.read_text(encoding="utf-8"))["courses"] if desc_file.exists() else {}
     courses: dict[str, dict] = {}
@@ -160,10 +168,7 @@ def link_inputs(a) -> dict:
             courses.setdefault(cur["dept_id"], {})[co["course_id"]] = {
                 "course_id": co["course_id"], "name": co["name"], "talent_type": co.get("talent_type"),
                 "description": (descs.get(co["course_id"]) or {}).get("description")}
-    links_map = json.loads((Path(a.depts) / "_links.json").read_text(encoding="utf-8"))
-    profiles = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in Path(a.depts).glob("[A-Z][0-9][0-9].json")}
-    dept_certs = {d: {cid for s in profiles[code].get("certificates", []) for cid in resolve_many(s, index)}
-                  for d, code in links_map.items() if code in profiles}
+    dept_certs = load_dept_certs(Path(a.dict), Path(a.depts))
     from pipeline import subjects as exam
     allsub, manual_subj = exam.load(Path(a.exam))
     subjects = {cid: [{"phase": ph, "ord": i, "name": n} for ph in ("written", "practical")
@@ -173,19 +178,23 @@ def link_inputs(a) -> dict:
             if (s["phase"], s["ord"]) == (ph, i):
                 s.update(terms=terms, combined=False)
     criteria: dict[str, dict] = {}
+    unmatched: dict[str, list] = {}
+    from datetime import date
+    today = a.today or date.today().isoformat()      # 출제기준 버전 선택 기준일 → 리포트에 남긴다 (날짜가 바뀌면 결과도 바뀜)
     crit_file = Path(a.exam) / "qnet_criteria.json"
     if crit_file.exists():
-        from datetime import date
-
-        from pipeline.sources.criteria import attach_terms, current_version
+        from pipeline.sources.criteria import attach_terms, current_version, unmatched_groups
         for cid, versions in json.loads(crit_file.read_text(encoding="utf-8")).items():
-            if cid in subjects and (v := current_version(versions, a.today or date.today().isoformat())):
+            if cid in subjects and (v := current_version(versions, today)):
                 subjects[cid] = attach_terms(subjects[cid], v)
                 criteria[cid] = v
+                if miss := unmatched_groups(subjects[cid], v):
+                    unmatched[cid] = miss
     kw = Path(a.dict) / "subject_keywords.json"
     manual = json.loads(kw.read_text(encoding="utf-8")) if kw.exists() else {}
     manual = {k: v for k, v in manual.items() if not k.startswith("_")}
-    return {"courses": courses, "dept_certs": dept_certs, "subjects": subjects, "criteria": criteria, "manual": manual}
+    return {"courses": courses, "dept_certs": dept_certs, "subjects": subjects, "criteria": criteria, "manual": manual,
+            "criteria_today": today, "criteria_unmatched": unmatched}
 
 
 def step_links(a) -> None:
@@ -203,7 +212,11 @@ def step_links(a) -> None:
         links = annotate_links(links, flat, json.loads(ncs_file.read_text(encoding="utf-8"))["certs"], talent)
         ncs = ncs_report(links)
     _dump(Path(a.out) / "mjc_course_subject_links.json", links)
-    report = {**link_report(links, dept_certs, subjects), "dropped_overbroad": dropped, "ncs": ncs}
+    report = {**link_report(links, dept_certs, subjects), "dropped_overbroad": dropped, "ncs": ncs,
+              "criteria_today": inp["criteria_today"],
+              "criteria_versions": {cid: {"file": v.get("file"), "period": v.get("period")}
+                                    for cid, v in sorted(inp["criteria"].items())},
+              "criteria_unmatched_groups": inp["criteria_unmatched"]}
     _dump(Path(a.out) / "_report.json", report)
     print(f"연결 {report['links']}건 (핵심 {report['core_links']}) · 학과×자격증 {report['pairs']}쌍 중 연결 있음 "
           f"{report['pairs_with_any_link']} · 너무 넓어 뺀 시험과목 {len(dropped)}")
@@ -217,8 +230,13 @@ def step_ncs(a) -> None:
     """NCS 능력단위↔자격종목(15157045) + 분류(15153998) CSV → data/exam/ncs_cert_units.json {cert_id: [능력단위…]}"""
     from pipeline.sources.ncs import build_cert_units, read_classes, read_csv
     raw = Path(a.raw)
-    units_csv = next(raw.glob("*NCS능력단위별_자격종목조회*.csv"))
-    class_csv = next(raw.glob("*NCS*분류*.csv"))
+    def newest(pattern: str) -> Path:     # 파일명 끝 날짜(_YYYYMMDD)가 가장 늦은 것. 없으면 무엇을 받아야 하는지 알린다
+        found = sorted(raw.glob(pattern))
+        if not found:
+            raise SystemExit(f"{raw}에 {pattern} 파일이 없습니다 (data.go.kr 15157045·15153998 CSV)")
+        return found[-1]
+    units_csv = newest("*NCS능력단위별_자격종목조회*.csv")
+    class_csv = newest("*NCS*분류*.csv")
     index = build_index(load_cert_dict(Path(a.dict)))
     units, rep = build_cert_units(read_csv(units_csv), read_classes(class_csv), lambda n: resolve_many(n, index))
     _dump(Path(a.out) / "ncs_cert_units.json", {"source": {"units": "data.go.kr 15157045 " + units_csv.name,

@@ -163,13 +163,14 @@ class ExamRound(Base):
     impl_seq: Mapped[int] = mapped_column(SmallInteger)
     description: Mapped[str | None] = mapped_column(Text)
     written_reg = mapped_column(DATERANGE)
+    written_reg_extra = mapped_column(DATERANGE)                                   # 빈자리 추가접수 (Q-Net 두 번째 행)
     written_exam = mapped_column(DATERANGE)
     written_pass: Mapped[date | None] = mapped_column(Date)
     practical_reg = mapped_column(DATERANGE)
     practical_exam = mapped_column(DATERANGE)
     practical_pass: Mapped[date | None] = mapped_column(Date)
     source: Mapped[str] = mapped_column(String(32))
-    # 적재 자연키: 같은 회차라도 정기·추가 접수가 따로 오므로 원본 필드로 만든다 → 재적재해도 round_id 유지
+    # 적재 자연키 (pipeline.rounds.round_key): 종목 회차는 종목·구분·연도·회차·설명 → 날짜가 정정돼도 round_id 유지
     round_key: Mapped[str] = mapped_column(String(64), unique=True)
 
 
@@ -190,7 +191,7 @@ class DeptProfileCert(Base):
 
 
 class CourseExamSubjectLink(Base):
-    """추천의 심장: 과목 → 시험과목. 이번 단계에선 비어 있고 다음 단계(키워드 사전)에서 채운다."""
+    """추천의 심장: 과목 → 시험과목. 규칙 결과(estimated)는 적재마다 파일 그대로 다시 쓰고, basis='human'만 유지한다."""
     __tablename__ = "course_exam_subject_links"
     course_id: Mapped[str] = mapped_column(String(160), primary_key=True)
     subject_id: Mapped[int] = mapped_column(ForeignKey("exam_subjects.subject_id", ondelete="CASCADE"),
