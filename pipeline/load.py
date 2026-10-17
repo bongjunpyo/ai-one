@@ -124,10 +124,12 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
         aliases = {norm(a): {"alias_norm": norm(a), "cert_id": e["cert_id"], "basis": e.get("basis", "manual")}
                    for e in entries for a in e.get("aliases", [])}
         _upsert(c, CertAlias, list(aliases.values()), ["alias_norm"])
+        from pipeline import subjects as exam
+        allsub, _ = exam.load(DATA / "exam")
         _upsert(c, ExamSubject, [{
-            "cert_id": cid, "phase": phase, "ord": i, "name": name, "source": "qnet_info:취득방법",
-        } for cid, v in qinfo.items() for phase in ("written", "practical")
-            for i, name in enumerate(v["subjects"][phase], 1)], ["cert_id", "phase", "ord"])
+            "cert_id": cid, "phase": phase, "ord": i, "name": name, "source": v["source"],
+        } for cid, v in allsub.items() if cid in {e["cert_id"] for e in named} for phase in ("written", "practical")
+            for i, name in enumerate(v[phase], 1)], ["cert_id", "phase", "ord"])
 
         # 시험 회차 (종목별 + 등급 단위)
         rounds = []

@@ -1,6 +1,6 @@
 """과목 ↔ 시험과목 연결 검토표 (평가 지표 M4: 정밀도·재현율).
 
-    uv run python -m pipeline.review make  --depts mjc-itc mjc-mjcs mjc-electrical
+    uv run python -m pipeline.review make  --depts mjc-itc mjc-adv-itc
     uv run python -m pipeline.review score data/eval/link_review_2026-10-16.xlsx
 
 시트
@@ -90,7 +90,8 @@ def _load_context(depts: list[str]):
         for co in cur["courses"]:
             courses[co["course_id"]] = {**co, "dept_name": cur["dept_name"], "entry_year": cur["entry_year"]}
             names[cur["dept_id"]][co["name"]] = co["course_id"]
-    info = json.loads((ROOT / "data/exam/qnet_info.json").read_text(encoding="utf-8"))
+    from pipeline import subjects as exam
+    info, _ = exam.load(ROOT / "data/exam")
     certs = {c["cert_id"]: c["name"] for f in (ROOT / "data/dict").glob("certifications*.json")
              for c in json.loads(f.read_text(encoding="utf-8")) if c.get("name")}
     return links, courses, names, info, certs
@@ -126,7 +127,7 @@ def make(depts: list[str], out: Path) -> Path:
     pairs = sorted({(l["dept_id"], l["cert_id"]) for l in links})
     for d, cid in pairs:
         for ph in ("written", "practical"):
-            for i, sname in enumerate(info.get(cid, {}).get("subjects", {}).get(ph, []), 1):
+            for i, sname in enumerate(info.get(cid, {}).get(ph, []), 1):
                 key = (d, cid, f"{ph}:{i}")
                 ms.append([d, next(c["dept_name"] for c in courses.values() if c["course_id"].startswith(d + "-")),
                            certs.get(cid), phase_ko[ph], sname, ", ".join(sorted(set(linked.get(key, [])))), "",
@@ -173,7 +174,7 @@ def main(argv=None) -> None:
     p = argparse.ArgumentParser(prog="pipeline.review")
     sub = p.add_subparsers(dest="cmd", required=True)
     m = sub.add_parser("make")
-    m.add_argument("--depts", nargs="+", default=["mjc-itc", "mjc-mjcs", "mjc-electrical"])
+    m.add_argument("--depts", nargs="+", default=["mjc-itc", "mjc-adv-itc"])   # 검토자(봉준표)가 아는 정보통신만
     m.add_argument("--out", default=str(ROOT / f"data/eval/link_review_{date.today()}.xlsx"))
     s = sub.add_parser("score")
     s.add_argument("path")

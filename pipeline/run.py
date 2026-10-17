@@ -164,9 +164,14 @@ def link_inputs(a) -> dict:
     profiles = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in Path(a.depts).glob("[A-Z][0-9][0-9].json")}
     dept_certs = {d: {cid for s in profiles[code].get("certificates", []) for cid in resolve_many(s, index)}
                   for d, code in links_map.items() if code in profiles}
-    info = json.loads((Path(a.exam) / "qnet_info.json").read_text(encoding="utf-8"))
+    from pipeline import subjects as exam
+    allsub, manual_subj = exam.load(Path(a.exam))
     subjects = {cid: [{"phase": ph, "ord": i, "name": n} for ph in ("written", "practical")
-                      for i, n in enumerate(v["subjects"][ph], 1)] for cid, v in info.items()}
+                      for i, n in enumerate(v[ph], 1)] for cid, v in allsub.items()}
+    for (cid, ph, i), terms in exam.manual_terms(manual_subj).items():   # Q-Net 밖 자격: 공식 출제항목을 용어로
+        for s in subjects[cid]:
+            if (s["phase"], s["ord"]) == (ph, i):
+                s.update(terms=terms, combined=False)
     criteria: dict[str, dict] = {}
     crit_file = Path(a.exam) / "qnet_criteria.json"
     if crit_file.exists():

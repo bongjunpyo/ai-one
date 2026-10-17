@@ -1,9 +1,15 @@
 {
-  "pairs": 194,
-  "pairs_with_any_link": 107,
-  "links": 641,
-  "core_links": 94,
+  "pairs": 205,
+  "pairs_with_any_link": 113,
+  "links": 720,
+  "core_links": 124,
   "overmatched_subjects": [
+    {
+      "dept_id": "mjc-cse",
+      "cert_id": "icqa-network",
+      "subject": "practical:1",
+      "courses": 9
+    },
     {
       "dept_id": "mjc-cse",
       "cert_id": "qnet-2290",
@@ -131,6 +137,12 @@
       "cert_id": "qnet-2600",
       "subjects": 5,
       "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-cse",
+      "cert_id": "icqa-network",
+      "subjects": 5,
+      "covered": 5
     },
     {
       "dept_id": "mjc-adv-cse",
@@ -302,6 +314,18 @@
     },
     {
       "dept_id": "mjc-adv-itc",
+      "cert_id": "icqa-network",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-itc",
+      "cert_id": "kait-linux",
+      "subjects": 3,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-itc",
       "cert_id": "qnet-2290",
       "subjects": 4,
       "covered": 1
@@ -464,6 +488,12 @@
     },
     {
       "dept_id": "mjc-adv-mjcs",
+      "cert_id": "icqa-network",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-mjcs",
       "cert_id": "qnet-2290",
       "subjects": 4,
       "covered": 1
@@ -530,6 +560,18 @@
     },
     {
       "dept_id": "mjc-con-ai-bigdata",
+      "cert_id": "icqa-network",
+      "subjects": 5,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-con-ai-bigdata",
+      "cert_id": "kait-linux",
+      "subjects": 3,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-con-ai-bigdata",
       "cert_id": "qnet-2290",
       "subjects": 4,
       "covered": 4
@@ -549,6 +591,12 @@
     {
       "dept_id": "mjc-con-ai-music-content",
       "cert_id": "qnet-9545",
+      "subjects": 5,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-con-ai-service",
+      "cert_id": "icqa-network",
       "subjects": 5,
       "covered": 1
     },
@@ -581,6 +629,12 @@
       "cert_id": "qnet-7967",
       "subjects": 5,
       "covered": 4
+    },
+    {
+      "dept_id": "mjc-cse",
+      "cert_id": "icqa-network",
+      "subjects": 5,
+      "covered": 5
     },
     {
       "dept_id": "mjc-cse",
@@ -749,6 +803,18 @@
       "cert_id": "qnet-7796",
       "subjects": 3,
       "covered": 3
+    },
+    {
+      "dept_id": "mjc-itc",
+      "cert_id": "icqa-network",
+      "subjects": 5,
+      "covered": 5
+    },
+    {
+      "dept_id": "mjc-itc",
+      "cert_id": "kait-linux",
+      "subjects": 3,
+      "covered": 2
     },
     {
       "dept_id": "mjc-itc",
@@ -1184,6 +1250,12 @@
     },
     {
       "dept_id": "mjc-mjcs",
+      "cert_id": "icqa-network",
+      "subjects": 5,
+      "covered": 5
+    },
+    {
+      "dept_id": "mjc-mjcs",
       "cert_id": "qnet-2290",
       "subjects": 4,
       "covered": 4
@@ -1276,7 +1348,7 @@
     }
   ],
   "ncs": {
-    "links": 641,
+    "links": 720,
     "ncs_target": 428,
     "unit_match": 32,
     "unit_match_description": 15,
