@@ -13,3 +13,4 @@ data/raw/qnet/schedule/
 data/raw/qnet/criteria/
 .playwright-mcp/
 data/raw/ncs/
+data/embeddings/

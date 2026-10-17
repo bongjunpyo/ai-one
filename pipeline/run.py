@@ -148,8 +148,8 @@ def step_qnet_schedule_certs(a) -> None:
           f"일정 없음 {sum(1 for v in by_cert.values() if not v)}")
 
 
-def step_links(a) -> None:
-    """과목 ↔ 시험과목 연결. 학과가 안내하는 자격증의 시험과목만, 그 학과(모든 입학년도) 과목과 맞춘다."""
+def link_inputs(a) -> dict:
+    """links·embed 공용 입력: 과목(학과별), 학과 안내 자격, 시험과목(+출제기준 용어), 출제기준 현재 버전, 수동 사전."""
     index = build_index(load_cert_dict(Path(a.dict)))
     desc_file = Path(a.descriptions) / "mjc_moe.json"
     descs = json.loads(desc_file.read_text(encoding="utf-8"))["courses"] if desc_file.exists() else {}
@@ -167,6 +167,7 @@ def step_links(a) -> None:
     info = json.loads((Path(a.exam) / "qnet_info.json").read_text(encoding="utf-8"))
     subjects = {cid: [{"phase": ph, "ord": i, "name": n} for ph in ("written", "practical")
                       for i, n in enumerate(v["subjects"][ph], 1)] for cid, v in info.items()}
+    criteria: dict[str, dict] = {}
     crit_file = Path(a.exam) / "qnet_criteria.json"
     if crit_file.exists():
         from datetime import date
@@ -175,9 +176,17 @@ def step_links(a) -> None:
         for cid, versions in json.loads(crit_file.read_text(encoding="utf-8")).items():
             if cid in subjects and (v := current_version(versions, a.today or date.today().isoformat())):
                 subjects[cid] = attach_terms(subjects[cid], v)
+                criteria[cid] = v
     kw = Path(a.dict) / "subject_keywords.json"
     manual = json.loads(kw.read_text(encoding="utf-8")) if kw.exists() else {}
     manual = {k: v for k, v in manual.items() if not k.startswith("_")}
+    return {"courses": courses, "dept_certs": dept_certs, "subjects": subjects, "criteria": criteria, "manual": manual}
+
+
+def step_links(a) -> None:
+    """과목 ↔ 시험과목 연결. 학과가 안내하는 자격증의 시험과목만, 그 학과(모든 입학년도) 과목과 맞춘다."""
+    inp = link_inputs(a)
+    courses, dept_certs, subjects, manual = inp["courses"], inp["dept_certs"], inp["subjects"], inp["manual"]
     links = build_links({d: sorted(v.values(), key=lambda x: x["course_id"]) for d, v in courses.items()},
                         dept_certs, subjects, manual)
     links, dropped = drop_overbroad(links)
