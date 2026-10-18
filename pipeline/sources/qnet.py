@@ -22,19 +22,27 @@ INFO_DELAY = 0.5  # 초
 SOURCE_BY_QUALGB = {"T": "qnet_tech", "S": "qnet_prof"}
 
 
-RETRYABLE = {"99"}  # 99 = 공단 서버 일시 연결 실패(실측). 22 = 일일 한도 초과 → 재시도 안 함
+RETRYABLE = {"99"}  # 99 = 공단 서버 일시 연결 실패(실측)
+# 키·한도 문제(공공데이터포털 공통 코드: 20 접근 거부 · 22 일일 한도 초과 · 30 미등록 키 · 31 기한 만료 …) —
+# 다음 호출도 똑같이 실패하므로 단계를 멈춘다
+FATAL = {"20", "21", "22", "30", "31", "32", "33"}
 
 
 class QnetError(RuntimeError):
-    def __init__(self, msg: str, code: str | None = None):
+    def __init__(self, msg: str, code: str | None = None, fatal: bool = False):
         super().__init__(msg)
         self.retryable = code in RETRYABLE
+        self.fatal = fatal or code in FATAL
 
 
 def _items(xml_text: str) -> list[dict]:
     root = ET.fromstring(xml_text)
     code = root.findtext("header/resultCode")
-    if code not in (None, "00"):
+    if code is None:   # 게이트웨이 오류(키 없음·만료·한도)는 resultCode 없이 cmmMsgHeader로 온다 — 빈 결과가 아니다
+        h = root.find("cmmMsgHeader")
+        reason, msg = (h.findtext("returnReasonCode"), h.findtext("errMsg")) if h is not None else (None, root.tag)
+        raise QnetError(f"공공데이터포털 {reason}: {msg}", fatal=True)
+    if code != "00":
         raise QnetError(f"resultCode {code}: {root.findtext('header/resultMsg')}", code)
     return [{ch.tag: (ch.text or "").strip() or None for ch in it} for it in root.iter("item")]
 
@@ -201,5 +209,6 @@ def fetch(url: str, params: dict, raw_dir: Path, tag: str, use_cache: bool = Fal
             break
         time.sleep(2 * (attempt + 1))
     raw_dir.mkdir(parents=True, exist_ok=True)
-    (raw_dir / f"{tag}_{date.today():%Y%m%d}.xml").write_text(text, encoding="utf-8")
+    suffix = "" if "<resultCode>00</resultCode>" in text else "_error"   # 오류 응답이 같은 날 받은 정상 원문을 덮지 않게
+    (raw_dir / f"{tag}_{date.today():%Y%m%d}{suffix}.xml").write_text(text, encoding="utf-8")
     return text

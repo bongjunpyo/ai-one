@@ -145,3 +145,98 @@ def test_qnet_criteria_step(tmp_path):
     c = json.loads((out / "qnet_criteria.json").read_text(encoding="utf-8"))
     v = c["qnet-2290"][0]
     assert v["period"] == ["2025-01-01", "2027-12-31"] and len(v["written"]) == 3
+
+
+def _info_setup(tmp_path, monkeypatch, respond):
+    from pathlib import Path
+    from pipeline.sources import qnet
+    dicts = tmp_path / "dict"; dicts.mkdir()
+    _write(dicts / "certifications_qnet.json", [
+        {"cert_id": "qnet-7796", "name": "컴퓨터그래픽기능사", "qnet_jmcd": "7796", "source": "qnet_tech"},
+        {"cert_id": "qnet-7798", "name": "웹디자인개발기능사", "qnet_jmcd": "7798", "source": "qnet_tech"}])
+    prev_alias = [{"cert_id": "qnet-7798", "aliases": ["웹디자인기능사"], "basis": "qnet_info_text"}]
+    _write(dicts / "certifications_qnet_aliases.json", prev_alias)
+    out = tmp_path / "exam"; out.mkdir()
+    prev = {"qnet-7798": {"name": "웹디자인개발기능사", "related_depts": None, "old_names": ["웹디자인기능사"],
+                          "subjects": {"written": ["웹페이지구현"], "practical": ["웹디자인 실무작업"]}}}
+    _write(out / "qnet_info.json", prev)
+    calls = []
+    fix = Path(__file__).parent / "fixtures"
+
+    def fetch(url, params, raw, tag, **kw):
+        calls.append(params["jmCd"])
+        return respond(params["jmCd"], fix)
+    monkeypatch.setattr(qnet, "fetch", fetch)
+    monkeypatch.setattr(qnet, "INFO_DELAY", 0)
+    return dicts, out, prev, prev_alias, calls
+
+
+def test_qnet_info_keeps_previous_entry_when_one_cert_fails(tmp_path, monkeypatch):
+    # 한 종목 호출이 실패해도 그 종목의 이전 값은 남긴다 — 지우면 다음 적재에서 시험과목·연결이 사라진다
+    from pipeline.sources import qnet
+
+    def respond(j, fix):
+        if j == "7798":
+            raise qnet.QnetError("resultCode 99: 공단 서버 연결 실패", "99")
+        return (fix / f"qnet_trade_{j}.xml").read_text(encoding="utf-8")
+    dicts, out, prev, prev_alias, calls = _info_setup(tmp_path, monkeypatch, respond)
+
+    main(["qnet-info", "--dict", str(dicts), "--out", str(out)])
+
+    info = json.loads((out / "qnet_info.json").read_text(encoding="utf-8"))
+    assert set(info) == {"qnet-7796", "qnet-7798"} and info["qnet-7798"] == prev["qnet-7798"]
+    aliases = json.loads((dicts / "certifications_qnet_aliases.json").read_text(encoding="utf-8"))
+    assert prev_alias[0] in aliases
+    failed = json.loads((out / "qnet_info_failed.json").read_text(encoding="utf-8"))
+    assert [(f["cert_id"], f["kept_previous"]) for f in failed] == [("qnet-7798", True)]
+
+
+def test_qnet_info_stops_on_key_or_limit_error_without_writing(tmp_path, monkeypatch):
+    import pytest
+    dicts, out, prev, prev_alias, calls = _info_setup(
+        tmp_path, monkeypatch, lambda j, fix: (fix / "qnet_gateway_error.xml").read_text(encoding="utf-8"))
+    before = (out / "qnet_info.json").read_text(encoding="utf-8")
+
+    with pytest.raises(SystemExit, match="20"):
+        main(["qnet-info", "--dict", str(dicts), "--out", str(out)])
+
+    assert calls == ["7796"]                                       # 다음 종목도 똑같이 실패하므로 바로 멈춘다
+    assert (out / "qnet_info.json").read_text(encoding="utf-8") == before
+
+
+def test_qnet_info_clears_old_failure_report(tmp_path, monkeypatch):
+    dicts, out, *_ = _info_setup(tmp_path, monkeypatch,
+                                 lambda j, fix: (fix / f"qnet_trade_{j}.xml").read_text(encoding="utf-8"))
+    (out / "qnet_info_failed.json").write_text("[]", encoding="utf-8")
+    main(["qnet-info", "--dict", str(dicts), "--out", str(out)])
+    assert not (out / "qnet_info_failed.json").exists()
+
+
+def _curricula_setup(tmp_path, entries):
+    import shutil
+    from pathlib import Path
+    raw = tmp_path / "raw"; (raw / "2026/regular").mkdir(parents=True)
+    for i, _ in enumerate(entries, 1):
+        shutil.copy(Path(__file__).parent / "fixtures/mjc/2026_regular_정보통신공학과.pdf",
+                    raw / f"2026/regular/정보통신공학과_BF{i}.pdf")
+    _write(raw / "manifest.json", [
+        {"year": 2026, "program": "regular", "unit": u, "title": "t", "data_idx": f"BD{i}",
+         "file": f"2026/regular/정보통신공학과_BF{i}.pdf", "sha256": str(i)} for i, u in enumerate(entries, 1)])
+    units = tmp_path / "units.json"
+    _write(units, {"regular": {"itc": ["정보통신공학과", "정보통신과"]}, "advanced": {}, "contract": {}})
+    return raw, units, tmp_path / "cur"
+
+
+def test_mjc_curricula_removes_outputs_no_longer_produced(tmp_path):
+    raw, units, out = _curricula_setup(tmp_path, ["정보통신공학과"])
+    (out / "2025/regular").mkdir(parents=True)
+    _write(out / "2025/regular/mjc-old.json", {"courses": []})      # 이전 실행에서 만든, 지금은 원본이 없는 학과
+    main(["mjc-curricula", "--raw", str(raw), "--units", str(units), "--out", str(out)])
+    assert sorted(p.relative_to(out).as_posix() for p in out.glob("*/*/*.json")) == ["2026/regular/mjc-itc.json"]
+
+
+def test_mjc_curricula_refuses_two_sources_for_one_output(tmp_path):
+    import pytest
+    raw, units, out = _curricula_setup(tmp_path, ["정보통신공학과", "정보통신과"])   # 같은 학과로 해석되는 두 PDF
+    with pytest.raises(SystemExit, match="mjc-itc"):
+        main(["mjc-curricula", "--raw", str(raw), "--units", str(units), "--out", str(out)])

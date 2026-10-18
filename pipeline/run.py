@@ -65,26 +65,39 @@ def step_qnet_list(a) -> None:
 
 def step_qnet_info(a) -> None:
     certs = json.loads((Path(a.dict) / "certifications_qnet.json").read_text(encoding="utf-8"))
+    info_f, alias_f = Path(a.out) / "qnet_info.json", Path(a.dict) / "certifications_qnet_aliases.json"
+    failed_f = Path(a.out) / "qnet_info_failed.json"
+    prev = json.loads(info_f.read_text(encoding="utf-8")) if info_f.exists() else {}
+    prev_alias = {x["cert_id"]: x for x in json.loads(alias_f.read_text(encoding="utf-8"))} if alias_f.exists() else {}
     info, aliases, failed = {}, [], []
     for c in certs:
         if c["source"] != "qnet_tech":
             continue
+        cid = c["cert_id"]
         try:
             t = qnet.parse_trade_info(qnet.fetch(qnet.INFO_URL, {"jmCd": c["qnet_jmcd"]},
                                                  ROOT / "data/raw/qnet/info", f"info_{c['qnet_jmcd']}",
                                                  use_cache=a.use_cache))
         except qnet.QnetError as e:
-            failed.append({"cert_id": c["cert_id"], "error": str(e)})
+            if e.fatal:     # 키·한도 문제 — 아무것도 쓰지 않고 멈춘다(이전 산출물 그대로, 받은 원문은 캐시로 남음)
+                raise
+            # 이 종목만 실패: 이전 값을 남긴다. 지우면 다음 적재에서 시험과목·연결이 사라진다
+            failed.append({"cert_id": cid, "error": str(e), "kept_previous": cid in prev})
+            if cid in prev:
+                info[cid] = prev[cid]
+                aliases += [prev_alias[cid]] if cid in prev_alias else []
             continue
         finally:
             time.sleep(qnet.INFO_DELAY)
-        info[c["cert_id"]] = {k: t[k] for k in ("name", "related_depts", "subjects", "old_names")}
+        info[cid] = {k: t[k] for k in ("name", "related_depts", "subjects", "old_names")}
         if t["old_names"]:
-            aliases.append({"cert_id": c["cert_id"], "aliases": t["old_names"], "basis": "qnet_info_text"})
-    _dump(Path(a.out) / "qnet_info.json", info)
-    _dump(Path(a.dict) / "certifications_qnet_aliases.json", aliases)
+            aliases.append({"cert_id": cid, "aliases": t["old_names"], "basis": "qnet_info_text"})
+    _dump(info_f, info)
+    _dump(alias_f, aliases)
     if failed:
-        _dump(Path(a.out) / "qnet_info_failed.json", failed)
+        _dump(failed_f, failed)
+    else:
+        failed_f.unlink(missing_ok=True)
     n = sum(1 for v in info.values() if v["subjects"]["written"] or v["subjects"]["practical"])
     print(f"종목 {len(info)}개 · 시험과목 추출 {n} · 옛 이름 발견 {len(aliases)} · 실패 {len(failed)}")
 
@@ -112,7 +125,7 @@ def step_mjc_board(a) -> None:
 def step_mjc_curricula(a) -> None:
     raw, out = Path(a.raw), Path(a.out)
     units = json.loads(Path(a.units).read_text(encoding="utf-8"))
-    files, skipped = [], []
+    files, skipped, written = [], [], {}
     for e in json.loads((raw / "manifest.json").read_text(encoding="utf-8")):
         if not e["file"].lower().endswith(".pdf"):
             skipped.append({"file": e["file"], "reason": "not pdf"})
@@ -121,10 +134,18 @@ def step_mjc_curricula(a) -> None:
         if not cur["courses"]:
             skipped.append({"file": e["file"], "reason": "; ".join(issues)})
             continue
-        _dump(out / str(e["year"]) / e["program"] / f"{cur['dept_id']}.json", cur)
+        target = out / str(e["year"]) / e["program"] / f"{cur['dept_id']}.json"
+        if target in written:   # 두 교과과정표가 한 파일로 — 뒤 것이 앞 것을 조용히 덮지 않게
+            raise SystemExit(f"{written[target]} · {e['file']} 둘 다 {e['year']}/{e['program']}/{cur['dept_id']}로 "
+                             f"변환됩니다 — mjc_units.json 확인")
+        written[target] = e["file"]
+        _dump(target, cur)
         files.append({"file": e["file"], "dept_id": cur["dept_id"], "entry_year": e["year"],
                       "program": e["program"], "courses": len(cur["courses"]),
                       "credits": sum(c["credits"] or 0 for c in cur["courses"]), "issues": issues})
+    for f in out.glob("*/*/*.json"):   # 원본 목록에 없는 학과 파일(학과명 변경·삭제)은 지운다 — 출력 = 원본 목록
+        if f not in written and not f.name.startswith("_"):
+            f.unlink()
     _dump(out / "_report.json", {"parsed": len(files), "skipped": skipped, "files": files})
     print(f"교육과정 {len(files)}개 변환 · 건너뜀 {len(skipped)} · "
           f"이슈 있는 파일 {sum(1 for f in files if f['issues'])}")
@@ -344,7 +365,11 @@ def main(argv: list[str] | None = None) -> None:
     c.add_argument("--out", default=str(ROOT / "data/curricula/mjc"))
     a = p.parse_args(argv)
     load_env(ROOT / ".env")
-    {"mjc-board": step_mjc_board, "mjc-curricula": step_mjc_curricula, "mjc-faculty": step_mjc_faculty, "links": step_links, "ncs": step_ncs, "moe-descriptions": step_moe_descriptions, "qnet-criteria": step_qnet_criteria, "qnet-list": step_qnet_list, "qnet-info": step_qnet_info, "qnet-schedule-certs": step_qnet_schedule_certs, "qnet-schedule": step_qnet_schedule}[a.step](a)
+    step = {"mjc-board": step_mjc_board, "mjc-curricula": step_mjc_curricula, "mjc-faculty": step_mjc_faculty, "links": step_links, "ncs": step_ncs, "moe-descriptions": step_moe_descriptions, "qnet-criteria": step_qnet_criteria, "qnet-list": step_qnet_list, "qnet-info": step_qnet_info, "qnet-schedule-certs": step_qnet_schedule_certs, "qnet-schedule": step_qnet_schedule}[a.step]
+    try:
+        step(a)
+    except qnet.QnetError as e:
+        raise SystemExit(f"Q-Net 오류 — 이번 단계 산출물은 쓰지 않았습니다: {e}") from e
 
 
 if __name__ == "__main__":

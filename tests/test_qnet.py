@@ -167,3 +167,38 @@ def _how(text):
 ])
 def test_subjects_real_variants(how, written, practical):
     assert _how(how) == {"written": written, "practical": practical}
+
+
+# 실제 응답(2026-10-18, apis.data.go.kr에 키 없이 호출)
+GATEWAY_ERROR = (FIX / "qnet_gateway_error.xml").read_text(encoding="utf-8")
+
+
+def test_gateway_error_is_not_an_empty_result():
+    # 공공데이터포털 게이트웨이 오류(키 없음·만료·한도 초과)는 resultCode 없이 온다.
+    # 빈 결과로 읽으면 일정 파일이 []로 덮이고, 다음 적재에서 그 연도 회차가 지워진다
+    with pytest.raises(QnetError, match="20") as e:
+        parse_schedule(GATEWAY_ERROR)
+    assert e.value.fatal and not e.value.retryable
+
+
+def test_key_or_limit_error_is_fatal_but_transient_is_not():
+    with pytest.raises(QnetError) as e:
+        parse_schedule((FIX / "qnet_error.xml").read_text())       # resultCode 22 — 일일 한도
+    assert e.value.fatal
+    with pytest.raises(QnetError) as e:
+        parse_schedule('<response><header><resultCode>99</resultCode><resultMsg>x</resultMsg></header></response>')
+    assert not e.value.fatal
+
+
+def test_error_response_does_not_replace_saved_raw(tmp_path, monkeypatch):
+    import io
+    from datetime import date
+    from pipeline.sources import qnet
+    ok = (FIX / "qnet_trade_2290.xml").read_text(encoding="utf-8")
+    saved = tmp_path / f"info_2290_{date.today():%Y%m%d}.xml"
+    saved.write_text(ok, encoding="utf-8")
+    monkeypatch.setenv("DATA_GO_KR_KEY", "k")
+    monkeypatch.setattr(qnet.urllib.request, "urlopen", lambda *a, **k: io.BytesIO(GATEWAY_ERROR.encode()))
+    assert qnet.fetch(qnet.INFO_URL, {"jmCd": "2290"}, tmp_path, "info_2290") == GATEWAY_ERROR
+    assert saved.read_text(encoding="utf-8") == ok                 # 같은 날 받은 정상 원문은 그대로
+    assert (tmp_path / f"info_2290_{date.today():%Y%m%d}_error.xml").read_text(encoding="utf-8") == GATEWAY_ERROR

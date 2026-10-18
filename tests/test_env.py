@@ -21,3 +21,11 @@ def test_existing_environment_wins(tmp_path, monkeypatch):
 
 def test_missing_file_is_fine(tmp_path):
     load_env(tmp_path / "none.env")
+
+
+def test_bom_from_windows_editor(tmp_path, monkeypatch):
+    monkeypatch.delenv("DATA_GO_KR_KEY", raising=False)
+    f = tmp_path / ".env"
+    f.write_text("DATA_GO_KR_KEY=abc\n", encoding="utf-8-sig")
+    load_env(f)
+    assert os.environ["DATA_GO_KR_KEY"] == "abc"
