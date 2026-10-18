@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API 명세 초안</title>
+<style>
+  :root { --ink:#1f2328; --muted:#59636e; --line:#d0d7de; --bg:#ffffff; --soft:#f6f8fa;
+          --ok:#1a7f37; --ok-bg:#dafbe1; --draft:#9a6700; --draft-bg:#fff8c5;
+          --todo:#cf222e; --todo-bg:#ffebe9; --fact:#0969da; --fact-bg:#ddf4ff;
+          --purple:#8250df; --purple-bg:#fbefff; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --ink:#e6edf3; --muted:#9198a1; --line:#3d444d; --bg:#0d1117; --soft:#161b22;
+          --ok:#3fb950; --ok-bg:#12261e; --draft:#d29922; --draft-bg:#272115; --todo:#f85149; --todo-bg:#2d1517;
+          --fact:#4493f8; --fact-bg:#121d2f; --purple:#ab7df8; --purple-bg:#1f1630; }
+  }
+  :root[data-theme="dark"] { --ink:#e6edf3; --muted:#9198a1; --line:#3d444d; --bg:#0d1117; --soft:#161b22;
+          --ok:#3fb950; --ok-bg:#12261e; --draft:#d29922; --draft-bg:#272115; --todo:#f85149; --todo-bg:#2d1517;
+          --fact:#4493f8; --fact-bg:#121d2f; --purple:#ab7df8; --purple-bg:#1f1630; }
+  * { box-sizing:border-box; }
+  body { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+         color:var(--ink); background:var(--bg); line-height:1.65; max-width:1040px; margin:0 auto; padding:32px 16px 80px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  h2 { font-size:20px; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:16px; margin:26px 0 8px; }
+  p, li { font-size:15px; }
+  .meta { color:var(--muted); font-size:14px; margin-bottom:18px; }
+  .badge { display:inline-block; font-size:12px; font-weight:600; padding:1px 8px; border-radius:999px; white-space:nowrap; }
+  .ok { background:var(--ok-bg); color:var(--ok); }
+  .draft { background:var(--draft-bg); color:var(--draft); }
+  .todo { background:var(--todo-bg); color:var(--todo); }
+  .fact { background:var(--fact-bg); color:var(--fact); }
+  .pur { background:var(--purple-bg); color:var(--purple); }
+  .tbl { overflow-x:auto; margin:12px 0 18px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); font-weight:600; white-space:nowrap; }
+  td.m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12.5px; white-space:nowrap; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12.5px;
+         background:var(--soft); padding:1px 5px; border-radius:4px; word-break:break-all; }
+  pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12.5px; line-height:1.5;
+        background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:12px 14px; overflow-x:auto; }
+  .box { border:1px solid var(--line); border-left:4px solid var(--fact); background:var(--soft); padding:12px 16px; border-radius:6px; margin:14px 0; font-size:14px; }
+  .box.warn { border-left-color:var(--draft); }
+  .box.danger { border-left-color:var(--todo); }
+  .toc { background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:12px 20px; font-size:14px; }
+  .toc ol { margin:6px 0; padding-left:20px; }
+  .small { font-size:13px; color:var(--muted); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin:16px 0; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:12px 14px; background:var(--soft); }
+  .card .n { font-size:24px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .card .l { font-size:13px; color:var(--muted); }
+  .GET { color:var(--fact); font-weight:700; } .POST { color:var(--ok); font-weight:700; }
+  .PUT, .PATCH { color:var(--draft); font-weight:700; } .DELETE { color:var(--todo); font-weight:700; }
+</style>
+</head>
+<body>
+<p class="meta">작성 2026-10-18 · 브랜치 <code>docs/api-spec</code> · 기준: <code>feat/data-pipeline</code>(PR #10) <code>server/db/models.py</code> 17개 표 · Figma 화면 01~05 · 기계용 명세 <a href="openapi.yaml"><code>openapi.yaml</code></a> (OpenAPI 3.1, Redocly lint 통과)</p>
+<h1>API 명세 초안 — 로그인 · 로드맵 · 자격증 · 캘린더</h1>
+<p>Figma 5개 화면(로그인 전/후 헤더, 학과→직무 로드맵, 자격증, 캘린더)을 움직이는 API와, 데이터 모델 문서 §10의 대조 목록(이수 체크·자격증 상태·대외활동·포트폴리오 PDF·탈퇴)을 정리한 초안입니다. 경로·필드는 FastAPI 구현 때 이 문서와 <code>openapi.yaml</code>을 같이 고칩니다. 판정·계산은 계속 코드가 하고, 과목↔시험과목 연결은 <span class="badge draft">추정</span>/<span class="badge ok">확정</span>을 응답에 그대로 내려줍니다.</p>
+
+<div class="cards">
+  <div class="card"><div class="n">22</div><div class="l">1부 엔드포인트 (화면 01~05)</div></div>
+  <div class="card"><div class="n">15</div><div class="l">2부 엔드포인트 (대조 목록, 화면 없음)</div></div>
+  <div class="card"><div class="n">3 + 1</div><div class="l">새 표 3 · 칼럼 추가 1 (§6)</div></div>
+  <div class="card"><div class="n">7</div><div class="l">명세 결정 A1~A7 (답변 받음)</div></div>
+  <div class="card"><div class="n">10</div><div class="l">기본값 B1~B10 (이의 없으면 확정)</div></div>
+</div>
+
+<div class="toc"><b>목차</b>
+<ol>
+  <li><a href="#screens">화면 ↔ API</a></li>
+  <li><a href="#common">공통 규칙</a></li>
+  <li><a href="#decisions">명세 결정과 기본값</a></li>
+  <li><a href="#list">엔드포인트 목록</a></li>
+  <li><a href="#examples">주요 응답 예시</a></li>
+  <li><a href="#schema">DB 스키마 변경 요청</a></li>
+  <li><a href="#crosscheck">데이터 모델 문서 §10 대조</a></li>
+  <li><a href="#open">확인 필요 · 미정</a></li>
+</ol></div>
+
+<!-- ───────────────────────── 1 -->
+<h2 id="screens">1. 화면 ↔ API</h2>
+<p class="small">화면 번호는 Figma 파일의 Screens 페이지 프레임 이름입니다. 가입·비밀번호 찾기 화면은 Figma에 아직 없습니다(§8).</p>
+<div class="tbl"><table>
+<tr><th>화면</th><th>사용자 동작</th><th>API</th></tr>
+<tr><td>01 홈·로그아웃</td><td>앱 진입 (소개 페이지)</td><td><span class="GET">GET</span> <code>/me</code> → 401이면 로그아웃 헤더(로고 + 로그인 버튼). 소개 본문은 정적</td></tr>
+<tr><td>01b 로그인 모달</td><td>ID(학교 이메일) · PWD 입력 → 로그인</td><td><span class="POST">POST</span> <code>/auth/login</code></td></tr>
+<tr><td>(가입 — Figma 미제작)</td><td>"회원가입하러가기" → 이메일 → 인증번호 → 비밀번호·학과·입학년도·동의</td><td><span class="POST">POST</span> <code>/auth/email/code</code> → <code>/auth/email/verify</code>(학과·입학년도 목록 같이 옴) → <code>/auth/signup</code>(바로 로그인)</td></tr>
+<tr><td>02 홈·로그인</td><td>헤더: 로드맵·자격증·캘린더 탭, 마이페이지, 로그아웃</td><td><span class="GET">GET</span> <code>/me</code> · 로그아웃 <span class="POST">POST</span> <code>/auth/logout</code></td></tr>
+<tr><td rowspan="4">03a/03b 로드맵</td><td>진입 — 내 학과·내 직무가 미리 선택됨</td><td><span class="GET">GET</span> <code>/me</code> · <span class="GET">GET</span> <code>/depts</code> · <span class="GET">GET</span> <code>/depts/{dept_id}/jobs</code></td></tr>
+<tr><td>학과 선택 → 직무 선택</td><td><span class="GET">GET</span> <code>/depts/{dept_id}/jobs</code> → <span class="GET">GET</span> <code>/depts/{dept_id}/roadmap?job=</code></td></tr>
+<tr><td>학기 칩(1-1 … 3-2 / 2-2) 클릭 → 아래 과목 목록</td><td>호출 없음. roadmap 응답의 <code>terms[i].courses</code></td></tr>
+<tr><td>"내 직무로 저장"</td><td><span class="PATCH">PATCH</span> <code>/me</code> <code>{target_job}</code></td></tr>
+<tr><td rowspan="3">04 자격증</td><td>학과·직무 선택 (03과 같음)</td><td><span class="GET">GET</span> <code>/depts/{dept_id}/certs?job=</code> → 자격증 카드</td></tr>
+<tr><td>카드 클릭 → 응시 요건 · 과목 · 접수일자</td><td><span class="GET">GET</span> <code>/certs/{cert_id}?dept_id=&amp;job=</code></td></tr>
+<tr><td>"캘린더에 추가"</td><td><span class="POST">POST</span> <code>/me/events</code> <code>{kind:"cert", cert_id, round_id, round_phase}</code></td></tr>
+<tr><td rowspan="3">05 캘린더</td><td>월 이동</td><td><span class="GET">GET</span> <code>/me/events?from=&amp;to=</code> → <code>events</code> + 날짜별 <code>days[].level</code>(색 진하기 0~4)</td></tr>
+<tr><td>일정 추가 — 자격증: 자격증 고르기 → 회차 고르기 / 프로젝트: 기간·마감일</td><td><span class="GET">GET</span> <code>/certs?q=</code> · <span class="GET">GET</span> <code>/certs/{cert_id}/rounds?upcoming=true</code> → <span class="POST">POST</span> <code>/me/events</code></td></tr>
+<tr><td>일정 수정·삭제</td><td><span class="PATCH">PATCH</span> / <span class="DELETE">DELETE</span> <code>/me/events/{event_id}</code></td></tr>
+</table></div>
+
+<!-- ───────────────────────── 2 -->
+<h2 id="common">2. 공통 규칙</h2>
+<div class="tbl"><table>
+<tr><th>항목</th><th>규칙</th></tr>
+<tr><td>기본 경로</td><td><code>/api/v1</code>. JSON(UTF-8). 포트폴리오만 <code>application/pdf</code></td></tr>
+<tr><td>인증</td><td>httpOnly 쿠키 두 개 — <code>access_token</code>(15분) · <code>refresh_token</code>(14일, 쓸 때마다 새로 발급). Secure · SameSite=Lax. 프론트는 같은 출처로 부르고(개발은 Vite 프록시) <code>fetch(…, {credentials:"include"})</code>. 토큰을 JS에서 만질 일 없음</td></tr>
+<tr><td>401 처리</td><td><code>TOKEN_EXPIRED</code> → <code>POST /auth/refresh</code> 한 번 → 원래 요청 재시도. refresh도 401이면 소개 페이지 + 로그인 모달. <code>UNAUTHENTICATED</code>는 바로 로그인 모달</td></tr>
+<tr><td>게스트 모드</td><td>없음(v2 결정 9). 로그인 없이 되는 건 <code>/auth/*</code>(로그아웃 제외)뿐</td></tr>
+<tr><td>학교 섞임 방지</td><td>학교는 항상 세션의 <code>school_id</code>. 요청에 학교 값을 받지 않음. 다른 학교 <code>dept_id</code>·다른 사람 <code>event_id</code>는 404(존재 여부도 숨김)</td></tr>
+<tr><td>날짜 · 기간</td><td>날짜 <code>YYYY-MM-DD</code>. 기간은 <code>{"start","end"}</code>이고 <b>end 포함</b>. DB <code>daterange</code>는 <code>[start, end+1)</code>이라 변환은 서버가 함</td></tr>
+<tr><td>빈 값</td><td>필드는 빼지 않고 <code>null</code>로 줌(스키마의 required 목록 = 항상 오는 키). 목록은 빈 배열</td></tr>
+<tr><td>목록 크기</td><td>페이지네이션 없음 — 학과 수십, 학과 과목 수십, 자격 수십 규모. 캘린더만 최대 92일</td></tr>
+</table></div>
+
+<h3>오류 형식</h3>
+<pre>{
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "입력값을 확인해 주세요.",          // 화면에 그대로 띄워도 되는 문장
+    "fields": { "period.end": "종료일이 시작일보다 빠릅니다." },   // 폼 필드별 (있을 때만)
+    "details": { "retry_after": 42 }                // 코드별 추가 정보 (있을 때만)
+  }
+}</pre>
+<p class="small">FastAPI 기본 <code>{"detail": …}</code>과 모양이 달라서 예외 핸들러 하나(HTTPException·RequestValidationError → 위 형식)가 필요합니다.</p>
+<div class="tbl"><table>
+<tr><th>HTTP</th><th>code</th><th>뜻</th></tr>
+<tr><td>400</td><td class="m">VALIDATION_FAILED</td><td>형식·범위 오류 (fields에 필드별 이유)</td></tr>
+<tr><td>400</td><td class="m">SCHOOL_NOT_SUPPORTED · INVALID_EMAIL</td><td>등록 안 된 학교 도메인 · 이메일 형식</td></tr>
+<tr><td>400</td><td class="m">CODE_INVALID</td><td>인증번호 틀림 (<code>details.attempts_left</code>)</td></tr>
+<tr><td>400</td><td class="m">WEAK_PASSWORD · CONSENT_REQUIRED</td><td>비밀번호 규칙(8~64자, 영문+숫자) · 개인정보 동의 안 함</td></tr>
+<tr><td>400</td><td class="m">INVALID_DEPT · INVALID_JOB · INVALID_ENTRY_YEAR</td><td>세션 학교에 없는 학과 · 그 학과에 없는 직무 · 교육과정 없는 연도</td></tr>
+<tr><td>400</td><td class="m">INVALID_CERT · INVALID_ROUND · DATE_OUTSIDE_ROUND</td><td>캘린더: 없는 자격 · 그 자격의 회차가 아님 · 응시일이 회차 시험기간 밖</td></tr>
+<tr><td>400</td><td class="m">RANGE_TOO_LONG · UNKNOWN_COURSE</td><td>캘린더 조회 92일 초과 · 없는 course_id</td></tr>
+<tr><td>401</td><td class="m">UNAUTHENTICATED · TOKEN_EXPIRED · REFRESH_INVALID</td><td>쿠키 없음 · access 만료 · refresh 만료/폐기</td></tr>
+<tr><td>401</td><td class="m">INVALID_CREDENTIALS · VERIFY_TOKEN_INVALID</td><td>이메일·비밀번호 틀림(어느 쪽인지 안 알려 줌) · 인증 토큰 만료/위조</td></tr>
+<tr><td>403</td><td class="m">SCHOOL_PREPARING</td><td>schools.status = preparing (배화·숭의 등)</td></tr>
+<tr><td>404</td><td class="m">NOT_FOUND</td><td>없거나 내 것이 아님</td></tr>
+<tr><td>409</td><td class="m">EMAIL_TAKEN</td><td>이미 가입한 이메일</td></tr>
+<tr><td>410</td><td class="m">CODE_EXPIRED</td><td>인증번호 10분 지남</td></tr>
+<tr><td>422</td><td class="m">AI_UNSAFE_OUTPUT</td><td>AI 결과에 원문에 없는 사실이 생김(2부)</td></tr>
+<tr><td>429</td><td class="m">RESEND_TOO_SOON · CODE_LOCKED · LOGIN_LOCKED</td><td>재발송 60초 전 · 인증번호 5회 실패 15분 잠금 · 로그인 5회 실패 15분 잠금 (<code>details.retry_after</code>)</td></tr>
+<tr><td>503</td><td class="m">AI_DISABLED · AI_FAILED</td><td>FactChat 키 없음/AI 동의 안 함 · 호출 실패 → AI 없이 진행(결정 42)</td></tr>
+</table></div>
+
+<!-- ───────────────────────── 3 -->
+<h2 id="decisions">3. 명세 결정과 기본값</h2>
+<h3>명세 결정 A1~A7 (2026-10-18 답변으로 정함)</h3>
+<div class="tbl"><table>
+<tr><th>#</th><th>주제</th><th>결정</th><th>영향</th></tr>
+<tr><td>A1</td><td>로그인 방식</td><td><b>학교 이메일 + 비밀번호.</b> 6자리 인증번호는 가입·비밀번호 재설정 때만</td><td><span class="badge todo">v2 결정 9 수정</span> "인증번호로 로그인" → "인증번호로 가입 확인". Figma 로그인 모달(ID/PWD) 그대로. <code>users.password_hash</code> 추가(§6). 팀 공유 필요</td></tr>
+<tr><td>A2</td><td>직무</td><td><b>직무 = 학과 인재양성유형</b> (<code>courses.talent_type</code>). <code>job_key</code> = 공백 뺀 이름</td><td>결정 39("학과 직무 목록에서 직접 선택") 구체화. jobs·dept_jobs 표 없이 됨. 정보통신공학과는 2개</td></tr>
+<tr><td>A3</td><td>로드맵 직무 필터</td><td>학과 과목 <b>전부</b> 보여 주고 직무 과목에 <code>job_match: true</code></td><td>졸업 학점은 학과 과목 전체로 채우므로 정보가 빠지지 않음. 학기 칩에 <code>job_credits</code></td></tr>
+<tr><td>A4</td><td>범위</td><td>5개 화면 상세 + §10 대조 목록은 2부(형태 초안)</td><td>2부는 화면이 생기면 다시 다듬음</td></tr>
+<tr><td>A5</td><td>학과 선택</td><td>기본값 = 내 학과·내 직무. 다른 학과로 바꿔 <b>구경만</b>(저장 안 함). 직무만 "내 직무로 저장"</td><td>학과·입학년도 변경(전과)은 마이페이지 설정의 <code>PATCH /me</code></td></tr>
+<tr><td>A6</td><td>자격증 목록</td><td>학과가 안내한 자격 <b>전부</b>, 직무 관련도순. 이름을 해석 못 한 자격(예 ESDP)도 "상세 정보 준비 중" 카드로</td><td>정렬 = 선택 직무 과목과 연결된 수 ↓ → 학과 과목 연결 수 ↓ → 상세 있음 ↓ → 이름</td></tr>
+<tr><td>A7</td><td>캘린더 응시일</td><td><b>Q-Net 회차 선택 + 직접 입력.</b> 회차를 고르면 응시일 자동, 회차 없는 자격(민간·어학)은 날짜 직접</td><td>자격증 카드의 "캘린더에 추가"도 같은 API</td></tr>
+</table></div>
+
+<h3>기본값 B1~B10 (명세 작성 중 정함 — 이의 있으면 말해 주세요)</h3>
+<div class="tbl"><table>
+<tr><th>#</th><th>내용</th><th>이유</th></tr>
+<tr><td>B1</td><td><b>응시 요건은 안내</b>(판정 아님): 등급별 공통 경로 문구 + Q-Net '관련학과' 원문(<code>related_depts</code>). <code>judged: false</code></td><td>종목별 응시자격 표(eligibility_paths)가 아직 없음. 학생별 "언제부터 응시 가능"은 엔진 D(<code>/me/recommendations</code>)에서</td></tr>
+<tr><td>B2</td><td>인증 세부: access 15분 / refresh 14일 회전, 로그인 5회 실패 15분 잠금, 비밀번호 재설정·변경 시 다른 기기 로그아웃, 비밀번호 해시는 argon2id</td><td>v2 §10 세션 규칙 계승</td></tr>
+<tr><td>B3</td><td><b>색 진하기</b> = 그날을 기간(공부기간·프로젝트 기간)으로 덮는 일정 수 <code>load</code>, <code>level = min(load, 4)</code>. 응시일·마감일은 진하기에 안 넣고 마커(<code>key_dates</code>)</td><td>Figma CalendarDay Heat 0~4와 1:1. 규칙을 서버 한 곳에 둬서 테스트 가능</td></tr>
+<tr><td>B4</td><td>로드맵은 학기 전부를 한 번에 응답, 학기 칩 클릭은 호출 없음</td><td>학과당 과목 수십 개라 작음. 칩 누를 때마다 기다리지 않음</td></tr>
+<tr><td>B5</td><td>교육과정 연도(<code>entry_year</code>) 기본값: 내 학과면 내 입학년도, 아니면 최신. 그 연도가 없으면 가장 가까운 이전 연도. 응답에 실제 쓴 연도 + 고를 수 있는 연도 목록</td><td>교육과정은 입학년도별(2024~2026)</td></tr>
+<tr><td>B6</td><td>학기 칩 범위 = <code>departments.years</code> (3년제 3-2, 2년제 2-2, 전공심화 1년 1-2). 과목 없는 학기도 빈 칩</td><td>Figma 03a(3년제)·03b(2년제)</td></tr>
+<tr><td>B7</td><td>가입 폼의 학과·입학년도 목록은 <code>/auth/email/verify</code> 응답에 포함</td><td>로그인 전엔 <code>/depts</code>를 막아 두기 위해(게스트 모드 없음)</td></tr>
+<tr><td>B8</td><td>직무 목록은 교과과정표의 talent_type에서 만들고, 학과 소개 페이지에 같은 이름(공백 무시)이 있으면 표시 이름·NCS 직무·설명을 붙임</td><td>학과 소개 페이지가 없는 학과도 직무가 나옴. 페이지 표기("시스템 응용 SW개발 엔지니어")와 교과과정표 표기("시스템응용SW개발엔지니어")가 공백만 다름</td></tr>
+<tr><td>B9</td><td>캘린더 일정의 종류(cert/project)는 수정 불가(지우고 새로). 회차를 고른 자격증 일정의 응시일은 그 회차 시험기간 안이어야 함</td><td>Q-Net CBT 회차는 시험이 기간(예 08-07~09-01)이라 실제 날짜를 사용자가 고를 수 있게</td></tr>
+<tr><td>B10</td><td>캘린더 자격증 일정과 내 자격증 상태(<code>user_certs</code>)는 <b>자동 연동 안 함</b></td><td>캘린더에 넣었다고 "준비 중"으로 바꾸면 사용자가 모르는 변경. 연동은 §8에서 결정</td></tr>
+</table></div>
+
+<!-- ───────────────────────── 4 -->
+<h2 id="list">4. 엔드포인트 목록</h2>
+<p class="small">자물쇠 = 로그인 필요. 요청·응답 스키마 전체는 <a href="openapi.yaml">openapi.yaml</a> (Swagger Editor나 <code>npx @redocly/cli preview-docs docs/api/openapi.yaml</code>로 열람).</p>
+<h3>1부 — 화면 01~05</h3>
+<div class="tbl"><table>
+<tr><th>메서드</th><th>경로</th><th>하는 일</th><th>화면</th><th>🔒</th></tr>
+<tr><td class="m POST">POST</td><td class="m">/auth/email/code</td><td>학교 이메일로 인증번호 (signup · reset_password)</td><td>가입</td><td></td></tr>
+<tr><td class="m POST">POST</td><td class="m">/auth/email/verify</td><td>인증번호 확인 → verify_token (+ 학과·입학년도 목록)</td><td>가입</td><td></td></tr>
+<tr><td class="m POST">POST</td><td class="m">/auth/signup</td><td>가입 + 바로 로그인 (동의 필수)</td><td>가입</td><td></td></tr>
+<tr><td class="m POST">POST</td><td class="m">/auth/login</td><td>이메일 + 비밀번호 로그인</td><td>01b</td><td></td></tr>
+<tr><td class="m POST">POST</td><td class="m">/auth/refresh</td><td>access 갱신</td><td>공통</td><td></td></tr>
+<tr><td class="m POST">POST</td><td class="m">/auth/logout</td><td>로그아웃</td><td>02</td><td>🔒</td></tr>
+<tr><td class="m POST">POST</td><td class="m">/auth/password/reset</td><td>비밀번호 재설정</td><td>(비번 찾기)</td><td></td></tr>
+<tr><td class="m GET">GET</td><td class="m">/me</td><td>내 정보 (헤더 상태 · 기본 학과·직무)</td><td>01·02·03·04</td><td>🔒</td></tr>
+<tr><td class="m PATCH">PATCH</td><td class="m">/me</td><td>내 정보 수정 (직무 저장 · 학과 변경 · 학년)</td><td>03 · 마이페이지</td><td>🔒</td></tr>
+<tr><td class="m DELETE">DELETE</td><td class="m">/me</td><td>탈퇴 (비밀번호 확인 → 전부 삭제)</td><td>마이페이지</td><td>🔒</td></tr>
+<tr><td class="m PUT">PUT</td><td class="m">/me/password</td><td>비밀번호 변경</td><td>마이페이지</td><td>🔒</td></tr>
+<tr><td class="m GET">GET</td><td class="m">/depts</td><td>학과 목록</td><td>03·04</td><td>🔒</td></tr>
+<tr><td class="m GET">GET</td><td class="m">/depts/{dept_id}/jobs</td><td>학과의 직무(인재양성유형)</td><td>03·04</td><td>🔒</td></tr>
+<tr><td class="m GET">GET</td><td class="m">/depts/{dept_id}/roadmap</td><td>학기별 과목 + 직무 강조 + 자격 연결</td><td>03</td><td>🔒</td></tr>
+<tr><td class="m GET">GET</td><td class="m">/depts/{dept_id}/certs</td><td>학과 안내 자격 카드 (직무 관련도순)</td><td>04</td><td>🔒</td></tr>
+<tr><td class="m GET">GET</td><td class="m">/certs?q=</td><td>자격증 이름 검색 (최대 20)</td><td>05</td><td>🔒</td></tr>
+<tr><td class="m GET">GET</td><td class="m">/certs/{cert_id}</td><td>자격증 상세: 응시 요건 · 시험과목(+연결 과목) · 회차</td><td>04</td><td>🔒</td></tr>
+<tr><td class="m GET">GET</td><td class="m">/certs/{cert_id}/rounds</td><td>시험 회차 (접수·시험·발표일)</td><td>04·05</td><td>🔒</td></tr>
+<tr><td class="m GET">GET</td><td class="m">/me/events?from&amp;to</td><td>내 일정 + 날짜별 진하기</td><td>05</td><td>🔒</td></tr>
+<tr><td class="m POST">POST</td><td class="m">/me/events</td><td>일정 추가 (cert · project)</td><td>04·05</td><td>🔒</td></tr>
+<tr><td class="m PATCH">PATCH</td><td class="m">/me/events/{event_id}</td><td>일정 수정</td><td>05</td><td>🔒</td></tr>
+<tr><td class="m DELETE">DELETE</td><td class="m">/me/events/{event_id}</td><td>일정 삭제</td><td>05</td><td>🔒</td></tr>
+</table></div>
+
+<h3>2부 — 대조 목록 <span class="badge draft">화면 없음 · 형태 초안</span></h3>
+<div class="tbl"><table>
+<tr><th>메서드</th><th>경로</th><th>하는 일</th><th>근거</th></tr>
+<tr><td class="m GET">GET</td><td class="m">/me/courses</td><td>내 이수·계획 과목</td><td>user_courses</td></tr>
+<tr><td class="m PUT">PUT</td><td class="m">/me/courses</td><td>통째로 교체 (course_id 배열만)</td><td>해커톤 규칙 유지</td></tr>
+<tr><td class="m GET">GET</td><td class="m">/me/progress</td><td>졸업요건 진행률 (판정 항목만 ✓)</td><td>데이터 모델 Q1</td></tr>
+<tr><td class="m GET">GET</td><td class="m">/me/recommendations</td><td>학기별 과목→시험과목 + 첫 응시 가능 회차</td><td>Q2 + 엔진 D</td></tr>
+<tr><td class="m GET">GET</td><td class="m">/me/todo</td><td>접수 중·임박 회차, 7일 안 마감</td><td>Q4</td></tr>
+<tr><td class="m GET">GET</td><td class="m">/me/certs</td><td>내 자격증 상태</td><td>user_certs</td></tr>
+<tr><td class="m PUT">PUT</td><td class="m">/me/certs/{cert_id}</td><td>상태 저장 (관심→준비→접수→필기합격→취득)</td><td>user_certs</td></tr>
+<tr><td class="m DELETE">DELETE</td><td class="m">/me/certs/{cert_id}</td><td>상태 삭제</td><td></td></tr>
+<tr><td class="m GET">GET</td><td class="m">/me/activities</td><td>대외활동 목록</td><td>user_activities</td></tr>
+<tr><td class="m POST">POST</td><td class="m">/me/activities</td><td>추가</td><td></td></tr>
+<tr><td class="m PATCH">PATCH</td><td class="m">/me/activities/{id}</td><td>수정 (AI 다듬기 승인 포함)</td><td></td></tr>
+<tr><td class="m DELETE">DELETE</td><td class="m">/me/activities/{id}</td><td>삭제</td><td></td></tr>
+<tr><td class="m POST">POST</td><td class="m">/me/activities/draft</td><td>AI ② 메모 → 폼 초안 (저장 안 함)</td><td>FactChat, 시연 한정</td></tr>
+<tr><td class="m POST">POST</td><td class="m">/me/activities/{id}/polish</td><td>AI ③ 설명 → 1~2문장 (저장 안 함)</td><td>FactChat, 시연 한정</td></tr>
+<tr><td class="m POST">POST</td><td class="m">/me/portfolio.pdf</td><td>포트폴리오 PDF (스냅샷만 저장)</td><td>결정 40</td></tr>
+</table></div>
+<p class="small">FastAPI 라우트 순서 주의: <code>/me/activities/draft</code>를 <code>/me/activities/{activity_id}</code>보다 먼저 등록(메서드가 달라 충돌은 없지만 읽기 쉽게).</p>
+
+<!-- ───────────────────────── 5 -->
+<h2 id="examples">5. 주요 응답 예시</h2>
+<p class="small">값은 <code>feat/data-pipeline</code> 데이터(2026 정보통신공학과, Q-Net 2026 일정)에서 가져왔고, 기준일은 2026-10-18입니다. 배열은 일부만 적었습니다.</p>
+
+<h3>GET /depts/mjc-itc/jobs</h3>
+<pre>{
+  "dept_id": "mjc-itc", "entry_year": 2026,
+  "items": [
+    { "job_key": "시스템응용SW개발엔지니어", "name": "시스템 응용 SW개발 엔지니어",
+      "ncs_job": "응용소프트웨어 엔지니어링", "description": "컴퓨터 프로그래밍 언어로 …",
+      "course_count": 14, "credits": 42 },
+    { "job_key": "시스템관리·운용엔지니어", "name": "시스템 관리·운용 엔지니어",
+      "ncs_job": "임베디드SW엔지니어링", "description": "하드웨어 플랫폼에 대한 이해를 바탕으로 …",
+      "course_count": 12, "credits": 36 }
+  ]
+}</pre>
+
+<h3>GET /depts/mjc-itc/roadmap?job=시스템응용SW개발엔지니어</h3>
+<pre>{
+  "dept": { "dept_id": "mjc-itc", "name": "정보통신공학과", "program": "regular", "years": 3,
+            "has_profile": true, "entry_years": [2024, 2025, 2026] },
+  "entry_year": 2026, "available_entry_years": [2024, 2025, 2026],
+  "job": { "job_key": "시스템응용SW개발엔지니어", "name": "시스템 응용 SW개발 엔지니어", … },
+  "terms": [
+    { "term": "1-1", "year": 1, "semester": 1, "credits": 12, "job_credits": 6, "courses": [ … ] },
+    { "term": "1-2", "year": 1, "semester": 2, "credits": 15, "job_credits": 6,
+      "courses": [
+        { "course_id": "mjc-itc-c언어1", "name": "C언어I", "credits": 3, "category": "전공",
+          "session": null, "theory_hours": 0, "practice_hours": 3, "ncs": true, "field_based": false,
+          "talent_type": "시스템응용SW개발엔지니어", "job_match": true,
+          "description": null, "my_status": "completed",
+          "helps": [
+            { "cert_id": "qnet-2290", "cert_name": "정보처리산업기사", "phase": "written",
+              "subject_name": "프로그래밍언어 활용", "strength": "core", "confidence": "estimated" },
+            { "cert_id": "qnet-2290", "cert_name": "정보처리산업기사", "phase": "practical",
+              "subject_name": "정보처리 실무", "strength": "support", "confidence": "estimated" }
+          ] },
+        { "course_id": "mjc-itc-데이터통신", "name": "데이터통신", "talent_type": "시스템관리·운용엔지니어",
+          "job_match": false, … }
+      ] },
+    …,
+    { "term": "3-2", "year": 3, "semester": 2, … }
+  ],
+  "unscheduled": [],
+  "data_as_of": { "curriculum_title": "2026학년도 교과과정표_정보통신공학과" }
+}</pre>
+
+<h3>GET /depts/mjc-itc/certs?job=시스템응용SW개발엔지니어</h3>
+<pre>{
+  "dept_id": "mjc-itc", "entry_year": 2026, "job": { … }, "note": null,
+  "items": [
+    { "cert_id": "qnet-2290", "raw_name": "정보처리 산업기사", "name": "정보처리산업기사",
+      "grade": "산업기사", "kind": "exam", "source": "qnet_tech", "has_detail": true,
+      "relevance": { "linked_subjects": 4, "linked_courses": 11, "job_linked_courses": 8 },
+      "next_round": { "round_id": 412, "label": "국가기술자격 기사 (2026년도 제3회)", "phase": "practical",
+                      "reg":  { "start": "2026-09-21", "end": "2026-10-19" },
+                      "exam": { "start": "2026-10-24", "end": "2026-11-13" } } },
+    …,
+    { "cert_id": null, "raw_name": "ESDP", "name": "ESDP", "grade": null, "kind": null, "source": null,
+      "has_detail": false,
+      "relevance": { "linked_subjects": 0, "linked_courses": 0, "job_linked_courses": 0 },
+      "next_round": null }
+  ]
+}</pre>
+<p class="small">relevance 숫자는 예시입니다. round_id는 DB 대리키라 실제 값과 다릅니다.</p>
+
+<h3>GET /certs/qnet-2290?dept_id=mjc-itc&amp;job=시스템응용SW개발엔지니어 — 카드 클릭</h3>
+<pre>{
+  "cert_id": "qnet-2290", "name": "정보처리산업기사", "grade": "산업기사", "kind": "exam",
+  "source": "qnet_tech", "issuer": null, "issuer_checked": true, "aliases": [],
+  "eligibility": {                                         ← 응시 요건 (안내)
+    "summary": "관련학과 전문대학 졸업(예정)자부터 응시 가능 — 3년제는 3학년, 2년제는 2학년 필기시험일부터",
+    "paths": [
+      { "label": "관련학과 전문대학 졸업자 또는 졸업예정자", "judgeable": true },
+      { "label": "기능사 취득 후 동일·유사 직무분야 실무 1년", "judgeable": false },
+      { "label": "동일·유사 직무분야 실무 2년", "judgeable": false }
+    ],
+    "related_depts_text": "모든학과 응시가능",
+    "judged": false,
+    "source": "Q-Net 응시자격 안내(등급별) · Q-Net 종목별 자격정보"
+  },
+  "subjects": {                                            ← 과목
+    "written": [
+      { "subject_id": 51, "ord": 1, "name": "정보시스템 기반 기술",
+        "linked_courses": [ { "course_id": "mjc-itc-ai전자계산기구조", "name": "AI전자계산기구조",
+                              "year": 1, "semester": 2, "strength": "core", "confidence": "estimated",
+                              "job_match": false } ] },
+      { "subject_id": 52, "ord": 2, "name": "프로그래밍언어 활용", "linked_courses": [ … ] },
+      { "subject_id": 53, "ord": 3, "name": "데이터베이스 활용", "linked_courses": [ … ] }
+    ],
+    "practical": [ { "subject_id": 54, "ord": 1, "name": "정보처리 실무", "linked_courses": [ … ] } ],
+    "other": []
+  },
+  "rounds": [                                              ← 접수일자
+    { "round_id": 411, "impl_year": 2026, "impl_seq": 2, "label": "국가기술자격 기사 (2026년도 제2회)",
+      "written_reg": { "start": "2026-04-20", "end": "2026-04-23" },
+      "written_reg_extra": { "start": "2026-05-03", "end": "2026-05-04" },
+      "written_exam": { "start": "2026-05-09", "end": "2026-05-29" }, "written_pass": "2026-06-10",
+      "practical_reg": { … }, "practical_exam": { … }, "practical_pass": "…", "status": "closed" },
+    { "round_id": 412, "impl_year": 2026, "impl_seq": 3, "label": "국가기술자격 기사 (2026년도 제3회)",
+      "written_reg": { "start": "2026-07-20", "end": "2026-07-23" },
+      "written_reg_extra": { "start": "2026-08-01", "end": "2026-08-02" },
+      "written_exam": { "start": "2026-08-07", "end": "2026-09-01" }, "written_pass": "2026-09-09",
+      "practical_reg": { "start": "2026-09-21", "end": "2026-10-19" },
+      "practical_exam": { "start": "2026-10-24", "end": "2026-11-13" }, "practical_pass": "2026-12-11",
+      "status": "open" }
+  ],
+  "data_as_of": { "schedule_years": [2026], "note": "2027년 일정은 Q-Net 공고 전" }
+}</pre>
+<p class="small">정보처리산업기사는 Q-Net에 "기사" 등급 회차로 나옵니다(기사·산업기사 공통 회차). 2026-3회는 정기 접수와 빈자리 추가접수가 두 행이라 적재 때 한 회차로 합쳐진 것(<code>written_reg_extra</code>)입니다.</p>
+
+<h3>POST /me/events — 자격증 일정 (회차 선택)</h3>
+<pre>요청
+{ "kind": "cert", "cert_id": "qnet-2290", "round_id": 412, "round_phase": "practical",
+  "period": { "start": "2026-10-19", "end": "2026-11-13" }, "memo": "실기 기출 3회독" }
+
+응답 201  (key_date를 안 보내서 실기 시험 시작일로 채움)
+{ "event_id": 7, "kind": "cert", "title": "정보처리산업기사 준비",
+  "cert": { "cert_id": "qnet-2290", "name": "정보처리산업기사", "grade": "산업기사", "kind": "exam", "source": "qnet_tech" },
+  "round": { "round_id": 412, "label": "국가기술자격 기사 (2026년도 제3회)", "phase": "practical" },
+  "period": { "start": "2026-10-19", "end": "2026-11-13" }, "key_date": "2026-10-24",
+  "memo": "실기 기출 3회독", "created_at": "…", "updated_at": "…" }</pre>
+<pre>프로젝트 일정
+{ "kind": "project", "title": "캡스톤디자인 중간발표",
+  "period": { "start": "2026-10-20", "end": "2026-11-06" }, "key_date": "2026-11-06" }</pre>
+
+<h3>GET /me/events?from=2026-10-26&amp;to=2026-12-06 — 진하기</h3>
+<pre>{
+  "from": "2026-10-26", "to": "2026-12-06",
+  "events": [ { "event_id": 7, … }, { "event_id": 8, "kind": "project", … } ],
+  "days": [
+    { "date": "2026-10-26", "load": 2, "level": 2, "key_dates": 0 },
+    …,
+    { "date": "2026-11-06", "load": 2, "level": 2, "key_dates": 1 },
+    { "date": "2026-11-07", "load": 1, "level": 1, "key_dates": 0 },
+    …
+  ]
+}</pre>
+
+<!-- ───────────────────────── 6 -->
+<h2 id="schema">6. DB 스키마 변경 요청 <span class="badge todo">봉준표 확인</span></h2>
+<p>지금 17개 표로 되는 것: 학과·직무(talent_type)·로드맵·자격증 목록·상세·회차·2부 전부. 아래는 <b>로그인(A1)과 캘린더</b> 때문에 필요한 것입니다. Alembic 0004 한 개로 제안합니다.</p>
+<pre>-- 1) 비밀번호 (A1)
+ALTER TABLE users ADD COLUMN password_hash text NOT NULL;          -- argon2id. 기존 행 없음(사용자 데이터 아직 0)
+
+-- 2) 인증번호 (가입·비밀번호 재설정). 가입 전이라 users와 FK 없음, 만료 행은 주기적으로 삭제
+CREATE TABLE email_verifications (
+  email        text NOT NULL,
+  purpose      text NOT NULL CHECK (purpose IN ('signup','reset_password')),
+  code_hash    text NOT NULL,
+  expires_at   timestamptz NOT NULL,                 -- 발급 + 10분
+  attempts     smallint NOT NULL DEFAULT 0,          -- 5회 → locked_until
+  resend_at    timestamptz NOT NULL,                 -- 발급 + 60초
+  locked_until timestamptz,
+  verified_at  timestamptz,
+  PRIMARY KEY (email, purpose)
+);
+
+-- 3) refresh 토큰 (회전·로그아웃·다른 기기 로그아웃). 탈퇴 시 CASCADE (결정 41)
+CREATE TABLE auth_refresh_tokens (
+  token_id    bigserial PRIMARY KEY,
+  user_id     int NOT NULL REFERENCES users ON DELETE CASCADE,
+  token_hash  text NOT NULL UNIQUE,
+  expires_at  timestamptz NOT NULL,
+  revoked_at  timestamptz,
+  created_at  timestamptz NOT NULL DEFAULT now()
+);
+
+-- 4) 캘린더 일정 (화면 05)
+CREATE TABLE user_events (
+  event_id    serial PRIMARY KEY,
+  user_id     int NOT NULL REFERENCES users ON DELETE CASCADE,
+  kind        varchar(16) NOT NULL CHECK (kind IN ('cert','project')),
+  title       text NOT NULL,
+  cert_id     varchar(64) REFERENCES certifications ON DELETE SET NULL,
+  round_id    int REFERENCES exam_rounds ON DELETE SET NULL,   -- 회차가 재적재로 지워져도 key_date는 남음
+  round_phase varchar(16) CHECK (round_phase IN ('written','practical')),
+  period      daterange,                                       -- 공부기간 / 프로젝트 기간
+  key_date    date,                                            -- 응시일 / 마감일
+  memo        text,
+  created_at  timestamptz NOT NULL DEFAULT now(),
+  updated_at  timestamptz NOT NULL DEFAULT now(),
+  CHECK (period IS NOT NULL OR key_date IS NOT NULL),
+  CHECK (kind = 'cert' OR (cert_id IS NULL AND round_id IS NULL))
+);
+CREATE INDEX ON user_events (user_id);
+CREATE INDEX ON user_events USING gist (period);</pre>
+<div class="box"><b>바꾸지 않는 것</b><br>
+<code>users.target_job</code>(text)은 그대로 두고 <code>job_key</code>(공백 뺀 인재양성유형)를 저장합니다. 데이터 모델 초안의 jobs · dept_jobs · job_certs 표는 A2로 필요 없어졌습니다.<br>
+<code>users.email</code>이 로그인 ID입니다. 지금은 대소문자 구분 unique라, 저장할 때 소문자로 바꾸는 규칙을 서버에 둡니다.</div>
+
+<h3>응답 필드 ← DB</h3>
+<div class="tbl"><table>
+<tr><th>응답</th><th>표 · 칼럼</th><th>메모</th></tr>
+<tr><td>Dept</td><td>departments + curricula(entry_year 목록) + profile_code</td><td><code>has_profile</code> = profile_code IS NOT NULL</td></tr>
+<tr><td>Job</td><td>courses.talent_type (해당 curriculum) + dept_profiles.talent_types</td><td>공백 제거 후 같은 이름끼리 합침</td></tr>
+<tr><td>RoadmapCourse.helps</td><td>course_exam_subject_links ⨝ exam_subjects ⨝ certifications</td><td>links.course_id는 교육과정 연도와 무관한 id → 같은 이름 과목은 연도 상관없이 같은 연결</td></tr>
+<tr><td>RoadmapCourse.my_status</td><td>user_courses</td><td>내 학과일 때만</td></tr>
+<tr><td>CertCard</td><td>dept_profile_certs(raw, cert_id) ⨝ certifications</td><td>relevance = 그 학과 과목과의 links 집계</td></tr>
+<tr><td>CertDetail.eligibility</td><td>certifications.grade(등급 공통 문구, 서버 상수) + related_depts</td><td>B1</td></tr>
+<tr><td>CertDetail.subjects</td><td>exam_subjects (phase, ord)</td><td>linked_courses는 dept_id의 교육과정 과목만</td></tr>
+<tr><td>Round</td><td>exam_rounds — cert_id 지정 + cert_id NULL인 등급 공통(qualgb·등급 일치)</td><td>status는 오늘 기준 계산</td></tr>
+<tr><td>Event · DayLoad</td><td>user_events</td><td>DayLoad는 서버 계산(B3)</td></tr>
+</table></div>
+
+<!-- ───────────────────────── 7 -->
+<h2 id="crosscheck">7. 데이터 모델 문서 §10 대조</h2>
+<p class="small">데이터 모델 문서(2026-10-15) §10의 "명세 대조용 엔드포인트 목록"과 이 명세를 비교했습니다.</p>
+<div class="tbl"><table>
+<tr><th>§10 목록</th><th>이 명세</th><th>차이</th></tr>
+<tr><td class="m">GET /me/progress</td><td class="m">GET /me/progress</td><td><span class="badge ok">같음</span></td></tr>
+<tr><td class="m">GET /recommendations</td><td class="m">GET /me/recommendations</td><td><span class="badge draft">경로 변경</span> 내 데이터 기반이라 <code>/me</code> 아래. <code>?job=</code>으로 다른 직무 미리보기</td></tr>
+<tr><td class="m">GET /certs/{id}/rounds</td><td class="m">GET /certs/{cert_id}/rounds</td><td><span class="badge ok">같음</span> (<code>?upcoming=true</code> 추가)</td></tr>
+<tr><td class="m">GET /me/todo</td><td class="m">GET /me/todo</td><td><span class="badge ok">같음</span> 캘린더 마감도 포함</td></tr>
+<tr><td class="m">PUT /me/courses</td><td class="m">PUT /me/courses</td><td><span class="badge ok">같음</span> (+ GET)</td></tr>
+<tr><td class="m">PUT /me/certs/{id}</td><td class="m">PUT /me/certs/{cert_id}</td><td><span class="badge ok">같음</span> (+ GET 목록, DELETE)</td></tr>
+<tr><td class="m">CRUD /me/activities</td><td class="m">GET · POST · PATCH · DELETE</td><td><span class="badge ok">같음</span></td></tr>
+<tr><td class="m">POST /me/activities/draft</td><td class="m">POST /me/activities/draft</td><td><span class="badge ok">같음</span></td></tr>
+<tr><td class="m">POST /me/activities/{id}/polish</td><td class="m">POST /me/activities/{activity_id}/polish</td><td><span class="badge ok">같음</span></td></tr>
+<tr><td class="m">POST /me/portfolio.pdf</td><td class="m">POST /me/portfolio.pdf</td><td><span class="badge ok">같음</span></td></tr>
+<tr><td class="m">DELETE /me</td><td class="m">DELETE /me</td><td><span class="badge draft">추가</span> 비밀번호 확인 필수</td></tr>
+</table></div>
+
+<!-- ───────────────────────── 8 -->
+<h2 id="open">8. 확인 필요 · 미정</h2>
+<div class="tbl"><table>
+<tr><th>항목</th><th>누가</th><th>왜</th></tr>
+<tr><td>A1(비밀번호 로그인)으로 v2 결정 9 수정 — 팀 확정</td><td>팀</td><td>"로그인할 때마다 인증번호"에서 바뀜. §6 스키마 변경과 한 쌍</td></tr>
+<tr><td>§6 스키마 변경 (password_hash · email_verifications · auth_refresh_tokens · user_events)</td><td>봉준표</td><td>Alembic 0004</td></tr>
+<tr><td>가입 · 비밀번호 찾기 화면 Figma 제작</td><td>이동제</td><td>로그인 모달의 "회원가입하러가기" 다음 화면이 없음. 단계: 이메일 → 인증번호 → 비밀번호·학과·입학년도·학년·동의</td></tr>
+<tr><td>캘린더 화면(05) Figma 마무리</td><td>이동제</td><td>05는 Figma MCP 호출 한도로 미완. 일정 추가 모달(종류 · 자격증 고르기 · 회차 · 기간 · 응시일/마감일)도 필요</td></tr>
+<tr><td>02 홈(로그인 후) 본문</td><td>팀</td><td>지금은 헤더만 정해짐. <code>/me/todo</code>(접수 임박·마감)를 홈에 둘지</td></tr>
+<tr><td>B10 캘린더 자격증 일정 ↔ 내 자격증 상태 연동</td><td>팀</td><td>연동하면 일정 추가 시 "준비 중"으로 자동 저장(포트폴리오·추천에 반영)</td></tr>
+<tr><td>학과 안내 자격 중 해석 못 한 것</td><td>봉준표</td><td>학과 자격 문자열 301종 중 171종만 cert_id로 해석 → 나머지는 "상세 정보 준비 중" 카드(A6)</td></tr>
+<tr><td>학과 소개 페이지 없는 학과</td><td>—</td><td>자유전공 3개 · 전공심화 엔터비즈니스는 자격증 목록이 빈 배열 + note</td></tr>
+<tr><td>교양 필수(인성채플 · 성경과삶)를 로드맵에 넣을지</td><td>팀</td><td>교과과정표가 전공 중심이라 로드맵에 교양이 거의 없음. grad_rules.required_courses로 학기 배치할 수 있음</td></tr>
+<tr><td>계절학기 과목 표시</td><td>이동제</td><td><code>session</code>(summer/winter) 값이 있는 과목을 학기 칩 안에 둘지 따로 둘지</td></tr>
+<tr><td>인증 메일 발송 수단</td><td>봉준표</td><td>SMTP(학교 계정?) 또는 메일 서비스. 해커톤 <code>mailer.py</code> 재사용 여부</td></tr>
+<tr><td>2027 시험 일정</td><td>—</td><td>Q-Net 공고 전. 2026-3회 이후 필기 회차 없음 → 카드 next_round가 실기만 나오거나 null</td></tr>
+</table></div>
+</body>
+</html>

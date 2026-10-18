@@ -1,0 +1,1386 @@
+openapi: 3.1.0
+info:
+  title: AI:ON 로드맵 API
+  version: 0.1.0-draft
+  description: |
+    명지전문대 학과 → 직무 → 학기별 로드맵 → 자격증 → 캘린더 서비스의 API 명세 초안 (2026-10-18).
+    사람이 읽는 설명·결정·미정 사항은 같은 폴더의 index.html을 본다.
+
+    공통 규칙
+    - 모든 경로는 `/api/v1` 아래. 요청·응답은 JSON(UTF-8). 포트폴리오만 PDF.
+    - 인증은 httpOnly 쿠키(`access_token` 15분, `refresh_token` 14일). 401 `TOKEN_EXPIRED`면 `POST /auth/refresh` 후 재시도.
+    - 게스트 모드 없음(v2 결정 9). `/auth/*` 일부를 뺀 모든 경로는 로그인 필요.
+    - 학교 섞임 방지: 학교는 항상 세션의 school_id로 정한다. 다른 학교의 dept_id·cert 경로는 404.
+    - 날짜는 `YYYY-MM-DD`. 기간은 `{start, end}`이고 **end 포함**(DB daterange `[start, end+1)`로 변환은 서버가 한다).
+    - 오류 형식은 `Error` 스키마 하나. `error.code`로 분기하고 `message`는 화면에 그대로 띄울 수 있는 한국어 문장.
+    - "추정" 표시: 과목↔시험과목 연결은 `confidence: estimated`(규칙)과 `confirmed`(사람 확인)로 구분해 내려준다.
+servers:
+  - url: /api/v1
+tags:
+  - name: auth
+    description: 로그인·가입·비밀번호 (화면 01b 로그인 모달 · 가입 화면)
+  - name: me
+    description: 내 정보·탈퇴 (헤더, 마이페이지)
+  - name: catalog
+    description: 학과·직무·로드맵·자격증 (화면 03 로드맵, 04 자격증)
+  - name: calendar
+    description: 내 일정 (화면 05 캘린더)
+  - name: progress
+    description: 2부 — 이수 체크·진행률·추천·할 일 (화면 없음, 데이터 모델 문서 §10 대조 목록)
+  - name: my-certs
+    description: 2부 — 내 자격증 상태 (화면 없음)
+  - name: activities
+    description: 2부 — 대외활동·공모전 (화면 없음)
+  - name: portfolio
+    description: 2부 — 포트폴리오 PDF (화면 없음)
+
+security:
+  - cookieAuth: []
+
+paths:
+  # ───────────────────────── auth ─────────────────────────
+  /auth/email/code:
+    post:
+      operationId: sendEmailCode
+      tags: [auth]
+      summary: 학교 이메일로 6자리 인증번호 보내기
+      description: |
+        가입(`signup`)과 비밀번호 재설정(`reset_password`)에 쓴다. 이메일 도메인으로 학교를 판별한다(schools.email_domains).
+        코드 유효 10분, 재발송 60초 뒤, 5회 틀리면 15분 잠금(v2 §10).
+        `reset_password`는 가입 여부와 상관없이 같은 응답을 준다(계정 존재 노출 방지).
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, purpose]
+              properties:
+                email: { type: string, format: email, example: hong@mjc.ac.kr }
+                purpose: { type: string, enum: [signup, reset_password] }
+      responses:
+        '200':
+          description: 발송함
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [school, expires_in, resend_after]
+                properties:
+                  school: { $ref: '#/components/schemas/SchoolBrief' }
+                  expires_in: { type: integer, description: 초, example: 600 }
+                  resend_after: { type: integer, description: 초, example: 60 }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403':
+          description: '`SCHOOL_PREPARING` — 등록됐지만 준비 중인 학교'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '409':
+          description: '`EMAIL_TAKEN` — 이미 가입한 이메일(signup일 때만)'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '429': { $ref: '#/components/responses/TooMany' }
+
+  /auth/email/verify:
+    post:
+      operationId: verifyEmailCode
+      tags: [auth]
+      summary: 인증번호 확인 → verify_token 발급
+      description: |
+        성공하면 30분짜리 `verify_token`을 준다. 가입 폼(비밀번호·학과·입학년도)과 비밀번호 재설정에 그대로 넘긴다.
+        `purpose=signup`이면 가입 폼에 필요한 학과 목록과 입학년도 목록을 같이 준다(로그인 전이라 `/depts`를 못 부르므로).
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, purpose, code]
+              properties:
+                email: { type: string, format: email }
+                purpose: { type: string, enum: [signup, reset_password] }
+                code: { type: string, pattern: '^[0-9]{6}$', example: '482913' }
+      responses:
+        '200':
+          description: 확인됨
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [verify_token, expires_in, school]
+                properties:
+                  verify_token: { type: string }
+                  expires_in: { type: integer, example: 1800 }
+                  school: { $ref: '#/components/schemas/SchoolBrief' }
+                  departments:
+                    type: array
+                    description: signup일 때만
+                    items: { $ref: '#/components/schemas/Dept' }
+                  entry_years:
+                    type: array
+                    description: signup일 때만. 교육과정이 있는 입학년도
+                    items: { type: integer }
+                    example: [2024, 2025, 2026]
+        '400':
+          description: '`CODE_INVALID` (details.attempts_left 포함) · `VALIDATION_FAILED`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '410':
+          description: '`CODE_EXPIRED`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '429': { $ref: '#/components/responses/TooMany' }
+
+  /auth/signup:
+    post:
+      operationId: signup
+      tags: [auth]
+      summary: 가입 (성공 시 바로 로그인)
+      description: |
+        개인정보 수집 동의는 필수(결정 41 → users.consent_privacy_at). AI 전송 동의는 선택(consent_ai_at, 시연 한정 기능).
+        비밀번호 규칙: 8~64자, 영문과 숫자 포함.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [verify_token, password, dept_id, entry_year, consent_privacy]
+              properties:
+                verify_token: { type: string }
+                password: { type: string, minLength: 8, maxLength: 64, format: password }
+                dept_id: { type: string, example: mjc-itc }
+                entry_year: { type: integer, example: 2026 }
+                cur_year: { type: [integer, 'null'], minimum: 1, maximum: 4, example: 1 }
+                cur_semester: { type: [integer, 'null'], enum: [1, 2, null], example: 2 }
+                consent_privacy: { type: boolean, const: true }
+                consent_ai: { type: boolean, default: false }
+      responses:
+        '201':
+          description: 가입·로그인됨. Set-Cookie로 access_token·refresh_token
+          headers:
+            Set-Cookie: { $ref: '#/components/headers/SetCookie' }
+          content: { application/json: { schema: { $ref: '#/components/schemas/Me' } } }
+        '400':
+          description: '`WEAK_PASSWORD` · `CONSENT_REQUIRED` · `INVALID_DEPT` · `VALIDATION_FAILED`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '401':
+          description: '`VERIFY_TOKEN_INVALID` — 만료·위조·다른 목적의 토큰'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '409':
+          description: '`EMAIL_TAKEN`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: 이메일 + 비밀번호 로그인 (Figma 01b 로그인 모달의 ID/PWD)
+      description: 5회 실패하면 15분 잠금. 틀린 이메일과 틀린 비밀번호는 같은 오류로 답한다.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, format: password }
+      responses:
+        '200':
+          description: 로그인됨
+          headers:
+            Set-Cookie: { $ref: '#/components/headers/SetCookie' }
+          content: { application/json: { schema: { $ref: '#/components/schemas/Me' } } }
+        '401':
+          description: '`INVALID_CREDENTIALS`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '429': { $ref: '#/components/responses/TooMany' }
+
+  /auth/refresh:
+    post:
+      operationId: refreshToken
+      tags: [auth]
+      summary: access_token 갱신 (refresh_token 쿠키 사용, 회전)
+      security: []
+      responses:
+        '204':
+          description: 새 쿠키 발급
+          headers:
+            Set-Cookie: { $ref: '#/components/headers/SetCookie' }
+        '401':
+          description: '`REFRESH_INVALID` — 로그인 화면(소개 페이지 + 로그인 모달)으로'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: 로그아웃 (refresh_token 폐기, 쿠키 삭제)
+      responses:
+        '204': { description: 로그아웃됨 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /auth/password/reset:
+    post:
+      operationId: resetPassword
+      tags: [auth]
+      summary: 비밀번호 재설정 (purpose=reset_password verify_token)
+      description: 성공하면 그 사용자의 refresh_token을 전부 폐기한다(다른 기기 로그아웃).
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [verify_token, new_password]
+              properties:
+                verify_token: { type: string }
+                new_password: { type: string, minLength: 8, maxLength: 64, format: password }
+      responses:
+        '204': { description: 변경됨 }
+        '400':
+          description: '`WEAK_PASSWORD`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '401':
+          description: '`VERIFY_TOKEN_INVALID`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+
+  # ───────────────────────── me ─────────────────────────
+  /me:
+    get:
+      operationId: getMe
+      tags: [me]
+      summary: 내 정보 (헤더 로그인 상태 판단 · 로드맵/자격증 화면 기본 선택값)
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Me' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    patch:
+      operationId: updateMe
+      tags: [me]
+      summary: 내 정보 수정 (보낸 필드만)
+      description: |
+        로드맵·자격증 화면에서 학과를 바꿔 구경하는 것은 저장하지 않는다(명세 결정 A5). 저장은 이 API로만:
+        "내 직무로 저장" 버튼 → `target_job`. 학과·입학년도 변경(전과 등)은 마이페이지 설정에서.
+        학과를 바꾸면 새 학과에 없는 `target_job`은 null이 된다.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              minProperties: 1
+              properties:
+                dept_id: { type: string }
+                entry_year: { type: integer }
+                cur_year: { type: [integer, 'null'], minimum: 1, maximum: 4 }
+                cur_semester: { type: [integer, 'null'], enum: [1, 2, null] }
+                target_job: { type: [string, 'null'], description: 'job_key (GET /depts/{dept_id}/jobs)' }
+                consent_ai: { type: boolean }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Me' } } } }
+        '400':
+          description: '`INVALID_DEPT` · `INVALID_JOB` · `INVALID_ENTRY_YEAR` · `VALIDATION_FAILED`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    delete:
+      operationId: deleteMe
+      tags: [me]
+      summary: 탈퇴 — 내 데이터 전부 삭제 (결정 41, ON DELETE CASCADE)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [password]
+              properties:
+                password: { type: string, format: password }
+      responses:
+        '204': { description: 삭제됨. 쿠키도 지움 }
+        '401':
+          description: '`INVALID_CREDENTIALS` · `UNAUTHENTICATED`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+
+  /me/password:
+    put:
+      operationId: changePassword
+      tags: [me]
+      summary: 비밀번호 변경 (로그인 상태)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [current_password, new_password]
+              properties:
+                current_password: { type: string, format: password }
+                new_password: { type: string, minLength: 8, maxLength: 64, format: password }
+      responses:
+        '204': { description: 변경됨 }
+        '400':
+          description: '`WEAK_PASSWORD`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '401':
+          description: '`INVALID_CREDENTIALS`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+
+  # ───────────────────────── catalog ─────────────────────────
+  /depts:
+    get:
+      operationId: listDepts
+      tags: [catalog]
+      summary: 학과 목록 (학과 선택 드롭다운)
+      description: 세션 학교의 학과만. 같은 학과라도 과정(일반·전공심화·계약)별로 따로 나온다(departments 표 그대로).
+      parameters:
+        - name: program
+          in: query
+          schema: { type: string, enum: [regular, advanced, contract] }
+          description: 없으면 전부
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/Dept' } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /depts/{dept_id}/jobs:
+    get:
+      operationId: listDeptJobs
+      tags: [catalog]
+      summary: 학과의 직무 목록 (직무 선택 드롭다운) — 직무 = 학과 인재양성유형
+      description: |
+        명세 결정 A2: 직무 = 교과과정표의 인재양성유형(courses.talent_type).
+        목록은 그 학과 과목에 붙은 talent_type에서 만들고(공백 제거한 이름 = job_key),
+        학과 소개 페이지(dept_profiles.talent_types)에 같은 이름이 있으면 표시 이름·NCS 직무·설명을 붙인다.
+        정렬은 과목 학점 합계 내림차순 → 이름순.
+      parameters:
+        - $ref: '#/components/parameters/DeptId'
+        - $ref: '#/components/parameters/EntryYear'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [dept_id, entry_year, items]
+                properties:
+                  dept_id: { type: string }
+                  entry_year: { type: integer }
+                  items: { type: array, items: { $ref: '#/components/schemas/Job' } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /depts/{dept_id}/roadmap:
+    get:
+      operationId: getRoadmap
+      tags: [catalog]
+      summary: 학기별 로드맵 (1-1 … 3-2 칩 + 선택 학기의 과목)
+      description: |
+        학기 칩 전부와 학기별 과목을 한 번에 준다(학과당 과목 수십 개라 작음). 학기 칩을 누르면 클라이언트가 그 학기 `courses`만 보여 준다.
+        학기 범위는 departments.years로 정한다(3년제 1-1~3-2, 2년제 1-1~2-2, 전공심화 1년 1-1~1-2). 과목이 없는 학기도 빈 배열로 나온다.
+        명세 결정 A3: 학과 과목 전부를 주고, `job`을 주면 그 직무 과목에 `job_match: true`.
+        `my_status`는 조회한 학과가 내 학과일 때만 채운다(user_courses).
+      parameters:
+        - $ref: '#/components/parameters/DeptId'
+        - $ref: '#/components/parameters/EntryYear'
+        - $ref: '#/components/parameters/JobKey'
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Roadmap' } } } }
+        '400':
+          description: '`INVALID_JOB` — 이 학과에 없는 job_key'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /depts/{dept_id}/certs:
+    get:
+      operationId: listDeptCerts
+      tags: [catalog]
+      summary: 학과 안내 자격증 카드 목록 (직무 관련도순)
+      description: |
+        명세 결정 A6: 학과 소개 페이지가 안내한 자격 전부(dept_profile_certs). 이름을 cert_id로 해석하지 못한 것(예 ESDP)도
+        `cert_id: null, has_detail: false`로 나온다 → 카드에 "상세 정보 준비 중".
+        정렬: job을 주면 job_linked_courses ↓ → linked_courses ↓ → has_detail ↓ → 이름. 없으면 linked_courses ↓ → has_detail ↓ → 이름.
+        학과 소개 페이지가 없는 학과(departments.profile_code NULL)는 빈 목록 + `note`.
+      parameters:
+        - $ref: '#/components/parameters/DeptId'
+        - $ref: '#/components/parameters/EntryYear'
+        - $ref: '#/components/parameters/JobKey'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [dept_id, entry_year, job, items]
+                properties:
+                  dept_id: { type: string }
+                  entry_year: { type: integer }
+                  job: { oneOf: [ { $ref: '#/components/schemas/Job' }, { type: 'null' } ] }
+                  note: { type: [string, 'null'], example: null }
+                  items: { type: array, items: { $ref: '#/components/schemas/CertCard' } }
+        '400':
+          description: '`INVALID_JOB`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /certs:
+    get:
+      operationId: searchCerts
+      tags: [catalog]
+      summary: 자격증 이름 검색 (캘린더 "자격증 일정 추가"의 자격증 고르기)
+      description: certifications.name과 cert_aliases(옛 이름·별칭)를 정규화 후 부분 일치. 최대 20개.
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 50 }
+          example: 정보처리
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, maxItems: 20, items: { $ref: '#/components/schemas/CertBrief' } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /certs/{cert_id}:
+    get:
+      operationId: getCert
+      tags: [catalog]
+      summary: 자격증 상세 — 응시 요건 · 시험과목 · 접수일자 (자격증 카드 클릭)
+      description: |
+        `dept_id`를 주면 시험과목마다 그 학과의 연결 과목(`linked_courses`)을 붙인다. `job`을 더 주면 과목에 `job_match`.
+        응시 요건은 판정이 아니라 안내다(명세 기본값 B1): 등급별 공통 경로 문구 + Q-Net '관련학과' 원문.
+      parameters:
+        - $ref: '#/components/parameters/CertId'
+        - name: dept_id
+          in: query
+          schema: { type: string }
+        - $ref: '#/components/parameters/EntryYear'
+        - $ref: '#/components/parameters/JobKey'
+        - name: year
+          in: query
+          schema: { type: integer }
+          description: 시험 회차 연도. 없으면 올해 + 내년(있으면)
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CertDetail' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /certs/{cert_id}/rounds:
+    get:
+      operationId: listCertRounds
+      tags: [catalog]
+      summary: 자격증 시험 회차 (캘린더 회차 선택 · 접수일자)
+      description: |
+        종목 지정 회차(exam_rounds.cert_id) + 등급 공통 회차(cert_id NULL, 같은 qualgb·등급)를 합쳐 시험 시작일 순으로 준다.
+        Q-Net 밖 자격(어학·민간)은 빈 목록 → 캘린더에서 날짜 직접 입력.
+      parameters:
+        - $ref: '#/components/parameters/CertId'
+        - name: year
+          in: query
+          schema: { type: integer }
+        - name: upcoming
+          in: query
+          schema: { type: boolean, default: false }
+          description: true면 접수 마감이 오늘 이후인 회차만
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [cert_id, items]
+                properties:
+                  cert_id: { type: string }
+                  items: { type: array, items: { $ref: '#/components/schemas/Round' } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  # ───────────────────────── calendar ─────────────────────────
+  /me/events:
+    get:
+      operationId: listEvents
+      tags: [calendar]
+      summary: 기간 안의 내 일정 + 날짜별 겹침 단계(색 진하기)
+      description: |
+        `period`나 `key_date`가 [from, to]에 걸치는 일정을 준다. 월 화면은 앞뒤 주까지 포함해 6주(42일)를 요청하면 된다.
+        `days`는 from~to 모든 날짜를 빠짐없이 준다. 겹침 규칙(명세 기본값 B3):
+        - load = 그날을 `period`로 덮는 일정 수 (공부기간·프로젝트 기간)
+        - level = min(load, 4) → Figma CalendarDay Heat 0~4
+        - 응시일·마감일(`key_date`)은 load에 넣지 않고 `key_dates`로 따로 센다 → 날짜 칸 마커
+      parameters:
+        - name: from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+          example: '2026-10-26'
+        - name: to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+          description: 포함. from부터 최대 92일
+          example: '2026-12-06'
+        - name: kind
+          in: query
+          schema: { type: string, enum: [cert, project] }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [from, to, events, days]
+                properties:
+                  from: { type: string, format: date }
+                  to: { type: string, format: date }
+                  events: { type: array, items: { $ref: '#/components/schemas/Event' } }
+                  days: { type: array, items: { $ref: '#/components/schemas/DayLoad' } }
+        '400':
+          description: '`RANGE_TOO_LONG` · `VALIDATION_FAILED`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      operationId: createEvent
+      tags: [calendar]
+      summary: 일정 추가 (자격증 / 프로젝트)
+      description: |
+        - 자격증(`cert`): `period` = 공부기간, `key_date` = 응시일. 자격증은 `cert_id`(목록에서 고름) 또는 `title`(직접 입력) 중 하나 이상.
+          `round_id` + `round_phase`를 주면 `key_date`를 안 보내도 그 회차 시험 시작일로 채운다. 보내면 시험 기간 안이어야 한다(CBT 상시 회차 대비).
+        - 프로젝트(`project`): `title` 필수. `period` = 프로젝트 기간, `key_date` = 마감일.
+        - 둘 다 `period`와 `key_date` 중 하나 이상 필요. `period.end ≥ period.start`.
+        자격증 카드의 "캘린더에 추가"도 이 API를 쓴다(`cert_id`, `round_id` 채워서).
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/EventInput' } } }
+      responses:
+        '201': { description: 만듦, content: { application/json: { schema: { $ref: '#/components/schemas/Event' } } } }
+        '400':
+          description: '`VALIDATION_FAILED` (fields에 이유) · `INVALID_CERT` · `INVALID_ROUND` · `DATE_OUTSIDE_ROUND`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /me/events/{event_id}:
+    parameters:
+      - name: event_id
+        in: path
+        required: true
+        schema: { type: integer }
+    patch:
+      operationId: updateEvent
+      tags: [calendar]
+      summary: 일정 수정 (보낸 필드만, null이면 지움)
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/EventPatch' } } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Event' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      operationId: deleteEvent
+      tags: [calendar]
+      summary: 일정 삭제
+      responses:
+        '204': { description: 삭제됨 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  # ───────────────────────── 2부: progress ─────────────────────────
+  /me/courses:
+    get:
+      operationId: listMyCourses
+      tags: [progress]
+      summary: 내 이수·계획 과목
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/UserCourse' } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    put:
+      operationId: replaceMyCourses
+      tags: [progress]
+      summary: 내 이수·계획 과목 통째로 교체 (course_id 배열만, 과목명 문자열 금지 — 해커톤 규칙 유지)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [items]
+              properties:
+                items: { type: array, maxItems: 300, items: { $ref: '#/components/schemas/UserCourse' } }
+      responses:
+        '200':
+          description: 저장 후 목록
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/UserCourse' } }
+        '400':
+          description: '`UNKNOWN_COURSE` (details.course_ids) · `VALIDATION_FAILED`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /me/progress:
+    get:
+      operationId: getProgress
+      tags: [progress]
+      summary: 졸업요건 진행률 (판정 항목만 ✓, 나머지는 안내) — 데이터 모델 문서 Q1
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Progress' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /me/recommendations:
+    get:
+      operationId: getRecommendations
+      tags: [progress]
+      summary: 학기별 "이 과목 → 이 자격증의 이 시험과목" + 자격증별 첫 응시 가능 회차 — Q2 + 엔진 D (형태 초안)
+      description: 엔진(봉준표) 구현에 맞춰 바뀔 수 있다. reason_codes는 코드 템플릿 문장으로 서버가 `reason_text`를 만든다.
+      parameters:
+        - $ref: '#/components/parameters/JobKey'
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Recommendations' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /me/todo:
+    get:
+      operationId: getTodo
+      tags: [progress]
+      summary: 할 일 — 관심·준비 중 자격증의 접수 중/임박 회차, 7일 안 일정 마감 — Q4 (형태 초안)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/TodoItem' } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  # ───────────────────────── 2부: my-certs ─────────────────────────
+  /me/certs:
+    get:
+      operationId: listMyCerts
+      tags: [my-certs]
+      summary: 내 자격증 상태 목록
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/UserCert' } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /me/certs/{cert_id}:
+    parameters:
+      - $ref: '#/components/parameters/CertId'
+    put:
+      operationId: putMyCert
+      tags: [my-certs]
+      summary: 내 자격증 상태 저장 (없으면 만들고 있으면 덮어씀)
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/UserCertInput' } } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/UserCert' } } } }
+        '400':
+          description: '`INVALID_ROUND` · `VALIDATION_FAILED`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      operationId: deleteMyCert
+      tags: [my-certs]
+      summary: 내 자격증 상태 삭제
+      responses:
+        '204': { description: 삭제됨 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  # ───────────────────────── 2부: activities ─────────────────────────
+  /me/activities:
+    get:
+      operationId: listActivities
+      tags: [activities]
+      summary: 대외활동·공모전 목록 (최근 기간순)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/Activity' } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      operationId: createActivity
+      tags: [activities]
+      summary: 대외활동 추가
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ActivityInput' } } }
+      responses:
+        '201': { description: 만듦, content: { application/json: { schema: { $ref: '#/components/schemas/Activity' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /me/activities/{activity_id}:
+    parameters:
+      - name: activity_id
+        in: path
+        required: true
+        schema: { type: integer }
+    patch:
+      operationId: updateActivity
+      tags: [activities]
+      summary: 대외활동 수정 (AI 다듬기 승인도 여기서 summary + summary_source='ai_edited_confirmed')
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ActivityInput' } } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Activity' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      operationId: deleteActivity
+      tags: [activities]
+      summary: 대외활동 삭제
+      responses:
+        '204': { description: 삭제됨 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /me/activities/draft:
+    post:
+      operationId: draftActivity
+      tags: [activities]
+      summary: AI ② — 활동 메모를 폼 초안으로 정리 (저장 안 함, 사용자가 확인 후 POST)
+      description: FactChat 키가 없거나 consent_ai가 false면 503 `AI_DISABLED` → 빈 폼으로 진행(결정 42).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text: { type: string, maxLength: 1000, example: '2026 OO공모전 팀장, 장려상' }
+      responses:
+        '200': { description: 초안, content: { application/json: { schema: { $ref: '#/components/schemas/ActivityInput' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '503':
+          description: '`AI_DISABLED` · `AI_FAILED`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+
+  /me/activities/{activity_id}/polish:
+    post:
+      operationId: polishActivity
+      tags: [activities]
+      summary: AI ③ — 활동 설명을 1~2문장 요약으로 다듬기 (저장 안 함)
+      description: 원문에 없는 숫자·고유명사·수상명이 생기면 서버가 버리고 422 `AI_UNSAFE_OUTPUT`.
+      parameters:
+        - name: activity_id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: 다듬은 문장
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [summary_draft, original]
+                properties:
+                  summary_draft: { type: string }
+                  original: { type: string }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422':
+          description: '`AI_UNSAFE_OUTPUT`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '503':
+          description: '`AI_DISABLED` · `AI_FAILED`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+
+  # ───────────────────────── 2부: portfolio ─────────────────────────
+  /me/portfolio.pdf:
+    post:
+      operationId: exportPortfolioPdf
+      tags: [portfolio]
+      summary: 포트폴리오 PDF 생성·다운로드 (결정 40). 파일은 보관하지 않고 스냅샷만 portfolio_exports에 저장
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                display_name: { type: string, maxLength: 40, description: PDF에만 찍는 이름. 서버에 저장 안 함 }
+                sections:
+                  type: array
+                  items: { type: string, enum: [profile, courses, certs, activities, roadmap] }
+                  default: [profile, courses, certs, activities, roadmap]
+      responses:
+        '200':
+          description: PDF
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: access_token
+      description: httpOnly · Secure · SameSite=Lax. 프론트는 같은 출처(개발은 Vite 프록시)로 부르고 fetch에 credentials 포함.
+
+  headers:
+    SetCookie:
+      description: 'access_token(Max-Age=900, Path=/api) · refresh_token(Max-Age=1209600, Path=/api/v1/auth)'
+      schema: { type: string }
+
+  parameters:
+    DeptId:
+      name: dept_id
+      in: path
+      required: true
+      schema: { type: string }
+      example: mjc-itc
+    CertId:
+      name: cert_id
+      in: path
+      required: true
+      schema: { type: string }
+      example: qnet-2290
+    EntryYear:
+      name: entry_year
+      in: query
+      schema: { type: integer }
+      description: 교육과정 버전(입학년도). 없으면 내 학과면 내 입학년도, 아니면 가장 최근 연도. 그 연도가 없으면 가장 가까운 이전 연도
+    JobKey:
+      name: job
+      in: query
+      schema: { type: string }
+      description: 'job_key (GET /depts/{dept_id}/jobs). 예: 시스템응용SW개발엔지니어'
+
+  responses:
+    BadRequest:
+      description: '`VALIDATION_FAILED` 등'
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Unauthorized:
+      description: '`UNAUTHENTICATED` (쿠키 없음) · `TOKEN_EXPIRED` (refresh 후 재시도)'
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    NotFound:
+      description: '`NOT_FOUND` — 없거나 다른 학교·다른 사용자의 것'
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    TooMany:
+      description: '`RESEND_TOO_SOON` · `CODE_LOCKED` · `LOGIN_LOCKED` (details.retry_after 초)'
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string, example: VALIDATION_FAILED }
+            message: { type: string, example: 입력값을 확인해 주세요. }
+            fields:
+              type: object
+              additionalProperties: { type: string }
+              description: 필드별 오류 문장 (폼 아래 표시)
+              example: { period.end: 종료일이 시작일보다 빠릅니다. }
+            details:
+              type: object
+              additionalProperties: true
+              example: { retry_after: 42 }
+
+    DateRange:
+      type: object
+      required: [start, end]
+      description: 양 끝 포함
+      properties:
+        start: { type: string, format: date }
+        end: { type: string, format: date }
+
+    SchoolBrief:
+      type: object
+      required: [school_id, name]
+      properties:
+        school_id: { type: string, example: mjc }
+        name: { type: string, example: 명지전문대학 }
+
+    Dept:
+      type: object
+      required: [dept_id, name, program, years, has_profile, entry_years]
+      properties:
+        dept_id: { type: string, example: mjc-itc }
+        name: { type: string, example: 정보통신공학과 }
+        program: { type: string, enum: [regular, advanced, contract], description: '일반 · 전공심화 · 계약학과' }
+        years: { type: integer, description: 수업연한 → 학기 칩 범위, example: 3 }
+        has_profile: { type: boolean, description: '학과 소개 페이지 연결 여부(false면 자격증·직무 설명이 비어 있을 수 있음)' }
+        entry_years: { type: array, items: { type: integer }, example: [2024, 2025, 2026] }
+
+    Job:
+      type: object
+      required: [job_key, name, course_count, credits]
+      properties:
+        job_key: { type: string, description: 'courses.talent_type에서 공백 제거', example: 시스템응용SW개발엔지니어 }
+        name: { type: string, description: '표시 이름(학과 소개 페이지 표기 우선)', example: 시스템 응용 SW개발 엔지니어 }
+        ncs_job: { type: [string, 'null'], example: 응용소프트웨어 엔지니어링 }
+        description: { type: [string, 'null'] }
+        course_count: { type: integer, example: 14 }
+        credits: { type: integer, example: 42 }
+
+    Me:
+      type: object
+      required: [user_id, email, school, dept, entry_year, cur_year, cur_semester, target_job, consent_ai, created_at]
+      properties:
+        user_id: { type: integer }
+        email: { type: string, format: email }
+        school: { $ref: '#/components/schemas/SchoolBrief' }
+        dept: { $ref: '#/components/schemas/Dept' }
+        entry_year: { type: integer }
+        cur_year: { type: [integer, 'null'] }
+        cur_semester: { type: [integer, 'null'] }
+        target_job: { oneOf: [ { $ref: '#/components/schemas/Job' }, { type: 'null' } ] }
+        consent_ai: { type: boolean }
+        created_at: { type: string, format: date-time }
+
+    CourseHelp:
+      type: object
+      description: 과목 → 자격증 시험과목 연결 1건 (course_exam_subject_links)
+      required: [cert_id, cert_name, phase, subject_name, strength, confidence]
+      properties:
+        cert_id: { type: string, example: qnet-2290 }
+        cert_name: { type: string, example: 정보처리산업기사 }
+        phase: { type: string, enum: [written, practical, section, required_course] }
+        subject_name: { type: string, example: 프로그래밍언어 활용 }
+        strength: { type: string, enum: [core, support], description: '핵심 · 보조' }
+        confidence: { type: string, enum: [estimated, confirmed], description: '추정(규칙) · 확정(사람 확인)' }
+
+    RoadmapCourse:
+      type: object
+      required: [course_id, name, credits, category, session, talent_type, job_match, helps]
+      properties:
+        course_id: { type: string, example: mjc-itc-인터넷프로그래밍 }
+        name: { type: string, example: 인터넷프로그래밍 }
+        credits: { type: [integer, 'null'], example: 3 }
+        category: { type: [string, 'null'], enum: [전공, 교양, 일반선택, 교직, null] }
+        session: { type: [string, 'null'], enum: [summer, winter, null], description: 계절학기면 값 }
+        theory_hours: { type: [integer, 'null'] }
+        practice_hours: { type: [integer, 'null'] }
+        ncs: { type: boolean }
+        field_based: { type: boolean, description: 현장실습형 }
+        talent_type: { type: [string, 'null'], description: 인재양성유형 원문 }
+        job_match: { type: boolean, description: 'job 파라미터의 직무 과목이면 true(job 없으면 항상 false)' }
+        description: { type: [string, 'null'], description: 교육부 교과목해설(있을 때만) }
+        my_status: { type: [string, 'null'], enum: [completed, planned, null] }
+        helps: { type: array, items: { $ref: '#/components/schemas/CourseHelp' } }
+
+    Term:
+      type: object
+      required: [term, year, semester, credits, job_credits, courses]
+      properties:
+        term: { type: string, example: 1-2 }
+        year: { type: integer }
+        semester: { type: integer, enum: [1, 2] }
+        credits: { type: integer, description: 학기 학점 합 }
+        job_credits: { type: integer, description: 선택 직무 과목 학점 합 }
+        courses: { type: array, items: { $ref: '#/components/schemas/RoadmapCourse' } }
+
+    Roadmap:
+      type: object
+      required: [dept, entry_year, available_entry_years, job, terms, unscheduled, data_as_of]
+      properties:
+        dept: { $ref: '#/components/schemas/Dept' }
+        entry_year: { type: integer, description: 실제로 쓴 교육과정 연도 }
+        available_entry_years: { type: array, items: { type: integer } }
+        job: { oneOf: [ { $ref: '#/components/schemas/Job' }, { type: 'null' } ] }
+        terms: { type: array, items: { $ref: '#/components/schemas/Term' } }
+        unscheduled:
+          type: array
+          description: 학년·학기 없는 과목(교과과정표에 빈칸)
+          items: { $ref: '#/components/schemas/RoadmapCourse' }
+        data_as_of:
+          type: object
+          properties:
+            curriculum_title: { type: string, example: 2026학년도 교과과정표_정보통신공학과 }
+
+    RoundBrief:
+      type: object
+      required: [round_id, label, phase, reg, exam]
+      properties:
+        round_id: { type: integer }
+        label: { type: string, example: 국가기술자격 기사 (2026년도 제3회) }
+        phase: { type: string, enum: [written, practical] }
+        reg: { $ref: '#/components/schemas/DateRange' }
+        exam: { oneOf: [ { $ref: '#/components/schemas/DateRange' }, { type: 'null' } ] }
+
+    CertBrief:
+      type: object
+      required: [cert_id, name, grade, kind, source]
+      properties:
+        cert_id: { type: string, example: qnet-2290 }
+        name: { type: string, example: 정보처리산업기사 }
+        grade: { type: [string, 'null'], example: 산업기사 }
+        kind: { type: string, enum: [exam, coursework, score], description: '시험형 · 이수형 · 점수형' }
+        source: { type: string, example: qnet_tech }
+
+    CertCard:
+      type: object
+      required: [cert_id, raw_name, name, has_detail, relevance, next_round]
+      properties:
+        cert_id: { type: [string, 'null'], description: 해석 못 한 학과 안내 문자열이면 null }
+        raw_name: { type: string, description: 학과 페이지 표기 원문, example: 정보처리 산업기사 }
+        name: { type: string, description: '정식 이름(없으면 raw_name)', example: 정보처리산업기사 }
+        grade: { type: [string, 'null'] }
+        kind: { type: [string, 'null'], enum: [exam, coursework, score, null] }
+        source: { type: [string, 'null'] }
+        has_detail: { type: boolean, description: '시험과목 또는 회차 정보가 있으면 true' }
+        relevance:
+          type: object
+          required: [linked_subjects, linked_courses, job_linked_courses]
+          properties:
+            linked_subjects: { type: integer, description: 이 학과 과목과 연결된 시험과목 수 }
+            linked_courses: { type: integer, description: 연결된 이 학과 과목 수 }
+            job_linked_courses: { type: integer, description: 그중 선택 직무 과목 수(job 없으면 0) }
+        next_round:
+          description: 접수 마감이 오늘 이후인 가장 이른 회차(없으면 null)
+          oneOf: [ { $ref: '#/components/schemas/RoundBrief' }, { type: 'null' } ]
+
+    Eligibility:
+      type: object
+      description: 판정이 아닌 안내(명세 기본값 B1). 학생별 응시 가능 시점 계산은 /me/recommendations(엔진 D)에서
+      required: [summary, paths, related_depts_text, judged, source]
+      properties:
+        summary: { type: string, example: '관련학과 전문대학 졸업(예정)자부터 응시 가능 — 3년제는 3학년, 2년제는 2학년 필기시험일부터' }
+        paths:
+          type: array
+          description: 등급별 공통 응시 경로
+          items:
+            type: object
+            required: [label, judgeable]
+            properties:
+              label: { type: string, example: 관련학과 전문대학 졸업자 또는 졸업예정자 }
+              judgeable: { type: boolean, description: '서비스 데이터로 판정 가능한 경로인지(실무경력 등은 false)' }
+        related_depts_text: { type: [string, 'null'], description: Q-Net 자격정보 '관련학과' 원문 }
+        judged: { type: boolean, const: false }
+        source: { type: string, example: 'Q-Net 응시자격 안내(등급별) · Q-Net 종목별 자격정보' }
+
+    LinkedCourse:
+      type: object
+      required: [course_id, name, year, semester, strength, confidence, job_match]
+      properties:
+        course_id: { type: string }
+        name: { type: string }
+        year: { type: [integer, 'null'] }
+        semester: { type: [integer, 'null'] }
+        strength: { type: string, enum: [core, support] }
+        confidence: { type: string, enum: [estimated, confirmed] }
+        job_match: { type: boolean }
+
+    ExamSubject:
+      type: object
+      required: [subject_id, ord, name, linked_courses]
+      properties:
+        subject_id: { type: integer }
+        ord: { type: integer }
+        name: { type: string, example: 데이터베이스 실무 }
+        linked_courses:
+          type: array
+          description: dept_id를 줬을 때만 채움
+          items: { $ref: '#/components/schemas/LinkedCourse' }
+
+    Round:
+      type: object
+      required: [round_id, impl_year, impl_seq, label, status]
+      properties:
+        round_id: { type: integer }
+        impl_year: { type: integer, example: 2026 }
+        impl_seq: { type: integer, example: 3 }
+        label: { type: string, example: 국가기술자격 기사 (2026년도 제3회) }
+        written_reg: { oneOf: [ { $ref: '#/components/schemas/DateRange' }, { type: 'null' } ] }
+        written_reg_extra: { oneOf: [ { $ref: '#/components/schemas/DateRange' }, { type: 'null' } ], description: 빈자리 추가접수 }
+        written_exam: { oneOf: [ { $ref: '#/components/schemas/DateRange' }, { type: 'null' } ] }
+        written_pass: { type: [string, 'null'], format: date }
+        practical_reg: { oneOf: [ { $ref: '#/components/schemas/DateRange' }, { type: 'null' } ] }
+        practical_exam: { oneOf: [ { $ref: '#/components/schemas/DateRange' }, { type: 'null' } ] }
+        practical_pass: { type: [string, 'null'], format: date }
+        status:
+          type: string
+          enum: [upcoming, open, closed]
+          description: '오늘 기준 필기 접수(없으면 실기 접수) 상태: 접수 전 · 접수 중 · 마감'
+
+    CertDetail:
+      type: object
+      required: [cert_id, name, grade, kind, source, issuer, eligibility, subjects, rounds, data_as_of]
+      properties:
+        cert_id: { type: string }
+        name: { type: string }
+        grade: { type: [string, 'null'] }
+        kind: { type: string, enum: [exam, coursework, score] }
+        source: { type: string }
+        issuer: { type: [string, 'null'], description: '발급기관. Q-Net 종목은 비어 있을 수 있음', example: 한국산업인력공단 }
+        issuer_checked: { type: boolean }
+        aliases: { type: array, items: { type: string }, example: [정보처리기능사] }
+        eligibility: { $ref: '#/components/schemas/Eligibility' }
+        subjects:
+          type: object
+          required: [written, practical]
+          description: 시험과목이 없으면 빈 배열(민간·해외 자격 대부분)
+          properties:
+            written: { type: array, items: { $ref: '#/components/schemas/ExamSubject' } }
+            practical: { type: array, items: { $ref: '#/components/schemas/ExamSubject' } }
+            other: { type: array, items: { $ref: '#/components/schemas/ExamSubject' }, description: 'section(어학 영역) · required_course(이수형 법정과목)' }
+        rounds: { type: array, items: { $ref: '#/components/schemas/Round' } }
+        data_as_of:
+          type: object
+          properties:
+            schedule_years: { type: array, items: { type: integer }, example: [2026] }
+            note: { type: [string, 'null'], example: 2027년 일정은 Q-Net 공고 전 }
+
+    Event:
+      type: object
+      required: [event_id, kind, title, cert, round, period, key_date, memo, created_at, updated_at]
+      properties:
+        event_id: { type: integer }
+        kind: { type: string, enum: [cert, project] }
+        title: { type: string, example: 정보처리산업기사 필기 준비 }
+        cert: { oneOf: [ { $ref: '#/components/schemas/CertBrief' }, { type: 'null' } ] }
+        round:
+          oneOf:
+            - type: object
+              required: [round_id, label, phase]
+              properties:
+                round_id: { type: integer }
+                label: { type: string }
+                phase: { type: string, enum: [written, practical] }
+            - type: 'null'
+        period:
+          description: 'cert = 공부기간, project = 프로젝트 기간'
+          oneOf: [ { $ref: '#/components/schemas/DateRange' }, { type: 'null' } ]
+        key_date: { type: [string, 'null'], format: date, description: 'cert = 응시일, project = 마감일' }
+        memo: { type: [string, 'null'], maxLength: 500 }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+
+    EventInput:
+      type: object
+      required: [kind]
+      properties:
+        kind: { type: string, enum: [cert, project] }
+        title: { type: string, maxLength: 60, description: 'project는 필수. cert는 없으면 "{자격증명} 준비"' }
+        cert_id: { type: [string, 'null'], description: kind=cert일 때만 }
+        round_id: { type: [integer, 'null'], description: kind=cert일 때만 }
+        round_phase: { type: [string, 'null'], enum: [written, practical, null], description: round_id가 있으면 필수 }
+        period: { oneOf: [ { $ref: '#/components/schemas/DateRange' }, { type: 'null' } ] }
+        key_date: { type: [string, 'null'], format: date }
+        memo: { type: [string, 'null'], maxLength: 500 }
+      example:
+        kind: cert
+        cert_id: qnet-2290
+        round_id: 412
+        round_phase: written
+        period: { start: '2026-10-26', end: '2026-11-20' }
+        memo: 필기 기출 3회독
+
+    EventPatch:
+      type: object
+      minProperties: 1
+      description: kind는 바꿀 수 없음(지우고 새로 만든다)
+      properties:
+        title: { type: string, maxLength: 60 }
+        cert_id: { type: [string, 'null'] }
+        round_id: { type: [integer, 'null'] }
+        round_phase: { type: [string, 'null'], enum: [written, practical, null] }
+        period: { oneOf: [ { $ref: '#/components/schemas/DateRange' }, { type: 'null' } ] }
+        key_date: { type: [string, 'null'], format: date }
+        memo: { type: [string, 'null'], maxLength: 500 }
+
+    DayLoad:
+      type: object
+      required: [date, load, level, key_dates]
+      properties:
+        date: { type: string, format: date }
+        load: { type: integer, description: 그날을 period로 덮는 일정 수 }
+        level: { type: integer, minimum: 0, maximum: 4, description: 'min(load, 4) → 색 진하기' }
+        key_dates: { type: integer, description: 그날이 응시일·마감일인 일정 수 }
+
+    UserCourse:
+      type: object
+      required: [course_id, status]
+      properties:
+        course_id: { type: string }
+        status: { type: string, enum: [completed, planned] }
+        taken_year: { type: [integer, 'null'] }
+        taken_semester: { type: [integer, 'null'], enum: [1, 2, null] }
+
+    Progress:
+      type: object
+      required: [rule, items, advisory]
+      properties:
+        rule:
+          type: object
+          properties:
+            years: { type: integer }
+            entry_year_from: { type: integer }
+            source: { type: string }
+            checked_at: { type: string, format: date }
+        items:
+          type: array
+          description: 판정 항목(grad_rules.judged)만
+          items:
+            type: object
+            required: [key, label, required, done, ok]
+            properties:
+              key: { type: string, example: major_min }
+              label: { type: string, example: 전공 학점 }
+              required: { type: integer, example: 66 }
+              done: { type: integer, example: 24 }
+              ok: { type: boolean }
+        advisory:
+          type: array
+          description: 판정하지 않는 안내 항목(총 졸업학점 등)
+          items:
+            type: object
+            properties:
+              label: { type: string }
+              note: { type: string }
+
+    Recommendations:
+      type: object
+      required: [terms, certs]
+      properties:
+        terms:
+          type: array
+          items:
+            type: object
+            properties:
+              term: { type: string, example: 2-1 }
+              courses:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    course_id: { type: string }
+                    name: { type: string }
+                    state: { type: string, enum: [completed, planned_in_roadmap, outside_roadmap, passed] }
+                    helps: { type: array, items: { $ref: '#/components/schemas/CourseHelp' } }
+        certs:
+          type: array
+          items:
+            type: object
+            properties:
+              cert: { $ref: '#/components/schemas/CertBrief' }
+              status: { type: [string, 'null'], description: user_certs.status }
+              ready_term: { type: [string, 'null'], description: 핵심 연결 과목을 다 듣는 학기, example: 2-2 }
+              first_round: { oneOf: [ { $ref: '#/components/schemas/RoundBrief' }, { type: 'null' } ] }
+              reason_codes: { type: array, items: { type: string }, example: [ELIG_FINAL_YEAR, CORE_DONE_AFTER] }
+              reason_text: { type: string }
+
+    TodoItem:
+      type: object
+      required: [kind, title, due]
+      properties:
+        kind: { type: string, enum: [registration_open, registration_soon, event_deadline] }
+        title: { type: string, example: 정보처리산업기사 필기 접수 마감 }
+        due: { type: string, format: date }
+        cert_id: { type: [string, 'null'] }
+        round_id: { type: [integer, 'null'] }
+        event_id: { type: [integer, 'null'] }
+
+    UserCert:
+      type: object
+      required: [cert, status, target_round, acquired_on, score, score_expires_on, self_reported, updated_at]
+      properties:
+        cert: { $ref: '#/components/schemas/CertBrief' }
+        status: { type: string, enum: [interested, preparing, registered, written_passed, acquired] }
+        target_round: { oneOf: [ { $ref: '#/components/schemas/RoundBrief' }, { type: 'null' } ] }
+        acquired_on: { type: [string, 'null'], format: date }
+        score: { type: [integer, 'null'] }
+        score_expires_on: { type: [string, 'null'], format: date }
+        self_reported: { type: boolean, description: '증빙 확인 기능 전까지 항상 true("자기 기재")' }
+        updated_at: { type: string, format: date-time }
+
+    UserCertInput:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [interested, preparing, registered, written_passed, acquired] }
+        target_round_id: { type: [integer, 'null'] }
+        acquired_on: { type: [string, 'null'], format: date }
+        score: { type: [integer, 'null'] }
+        score_expires_on: { type: [string, 'null'], format: date }
+
+    Activity:
+      allOf:
+        - $ref: '#/components/schemas/ActivityInput'
+        - type: object
+          required: [activity_id, created_at, updated_at]
+          properties:
+            activity_id: { type: integer }
+            created_at: { type: string, format: date-time }
+            updated_at: { type: string, format: date-time }
+
+    ActivityInput:
+      type: object
+      properties:
+        kind: { type: string, enum: [external, contest, volunteer, club, intern, campus, other] }
+        title: { type: string, maxLength: 100 }
+        organizer: { type: [string, 'null'] }
+        role: { type: [string, 'null'] }
+        period: { oneOf: [ { $ref: '#/components/schemas/DateRange' }, { type: 'null' } ] }
+        description: { type: [string, 'null'], maxLength: 2000 }
+        summary: { type: [string, 'null'] }
+        summary_source: { type: [string, 'null'], enum: [user, ai_edited_confirmed, null] }
+        result: { type: [string, 'null'] }
+        award_name: { type: [string, 'null'] }
+        award_rank: { type: [string, 'null'] }
+        link_url: { type: [string, 'null'], format: uri }
+        include_in_portfolio: { type: boolean, default: true }
