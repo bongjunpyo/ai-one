@@ -119,3 +119,47 @@ def test_prose_sentences_go_to_note():
     items, notes = split_certificates(["통신 분야의 산업기사를 재학 중 혹은 졸업 후에 취득할 수 있습니다, 정보처리산업기사"])
     assert items == ["정보처리산업기사"]
     assert notes == ["통신 분야의 산업기사를 재학 중 혹은 졸업 후에 취득할 수 있습니다"]
+
+
+def test_page_ends_at_tab_bar():
+    # 마지막 절 뒤 탭(교수진소개)·학과 목록·주소 꼬리말은 절 내용이 아니다 (실제 페이지 구조)
+    html = ('<h1 class="section_tit">X과</h1>'
+            '<h2 class="tiH2_type">교육활동 및 진로</h2><p class="conPara_type01">빅데이터 전문기업</p>'
+            '<h2 class="tiH2_type">참여산업체(변경 가능)</h2><p class="conPara_type01">㈜가나, 하이온넷㈜</p>'
+            '<h3 class="tit_2"><a href="#">교수진소개</a></h3><ul><li>교과안내</li><li>컴퓨터공학과</li></ul>'
+            '<p>우)03656 서울특별시 서대문구 가좌로 134 Copyright 2014 MYONGJI College</p>')
+    d = parse_faculty(html)
+    assert d["partners"] == ["㈜가나", "하이온넷㈜"]
+    assert d["careers_text"] == "빅데이터 전문기업"
+
+
+def test_last_section_careers_ends_at_tab_bar():
+    html = ('<h1 class="section_tit">X과</h1>'
+            '<h2 class="tiH2_type">교육활동 및 진로</h2><p class="conPara_type01">방송국, 화장품 회사</p>'
+            '<h3 class="tit_2"><a href="#">교수진소개</a></h3><p>하단 정보 대학정보공시</p>')
+    assert parse_faculty(html)["careers_text"] == "방송국, 화장품 회사"
+
+
+def test_list_inside_prose_paragraph():
+    # 전자공학과(A06) 원문 — 문장으로 쓴 안내: 나열(`종류로는 A, B 등`)만 항목, 문장은 메모
+    from pipeline.sources.mjc_faculty import split_certificates
+    para = ("한국산업인력공단의 국가기술자격 검정시험을 통하여 전자, 정보처리, 통신 분야의 산업기사 국가기술자격증을 "
+            "재학 중 혹은 졸업 후에 취득할 수 있습니다. 자격증의 종류로는 사무자동화산업기사, 전자산업기사, 정보처리산업기사, "
+            "정보통신산업기사, 반도체커스텀레이아웃산업기사, 무선설비산업기사, 전파전자통신산업기사, 통신선로산업기사 등 컴퓨터, "
+            "정보통신 분야와 전자기기 및 이를 응용한 정보기술 분야에 관련된 산업기사가 있습니다. 아울러 컴퓨터 네트워크 분야의 "
+            "국제공인자격인 CCNA/P(Cisco Certified Network Associate/Professional) 취득이 가능합니다.")
+    items, notes = split_certificates([para])
+    assert items == ["사무자동화산업기사", "전자산업기사", "정보처리산업기사", "정보통신산업기사",
+                     "반도체커스텀레이아웃산업기사", "무선설비산업기사", "전파전자통신산업기사", "통신선로산업기사"]
+    assert len(notes) == 3 and notes[0].startswith("한국산업인력공단의") and notes[0].endswith("취득할 수 있습니다")
+
+
+def test_bracketed_notice_after_list_is_a_note():
+    # 보건의료정보과(D09) 원문 — 목록 뒤 `[유의사항: …바랍니다. - …]`는 메모, 앞 목록은 그대로
+    from pipeline.sources.mjc_faculty import split_certificates
+    line = ("보건교육사, 병원행정사, 정보처리산업기사, 사무자동화산업기사, 컴퓨터/전산/인터넷 관련 자격증 등 [ 유의사항 : "
+            "국시원에서 실시하고 있는 보건의료정보관리사 의 경우 2022년 3월 입학(편입)생까지 응시자격 이 주어지게 되며 "
+            "이후 2022년 2학기 편입생 과 2023년 신입생부터는 응시자격이 제한 됨을 유의 하시기 바랍니다. - 국시원 별도 안내 없음 ]")
+    items, notes = split_certificates([line])
+    assert items == ["보건교육사", "병원행정사", "정보처리산업기사", "사무자동화산업기사", "컴퓨터/전산/인터넷 관련 자격증"]
+    assert len(notes) == 1 and notes[0].startswith("유의사항 : 국시원에서") and notes[0].endswith("별도 안내 없음")

@@ -68,6 +68,25 @@
   },
   {
     "course_id": "mjc-adv-cee-iot네트워크",
+    "cert_id": "qnet-2193",
+    "subject": "written:3",
+    "subject_name": "네트워크 일반",
+    "strength": "support",
+    "basis": "keyword_auto",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-adv-cee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": []
+    }
+  },
+  {
+    "course_id": "mjc-adv-cee-iot네트워크",
     "cert_id": "qnet-2290",
     "subject": "written:1",
     "subject_name": "정보시스템 기반 기술",
@@ -2245,6 +2264,27 @@
   },
   {
     "course_id": "mjc-cee-네트워크",
+    "cert_id": "qnet-2193",
+    "subject": "written:3",
+    "subject_name": "네트워크 일반",
+    "strength": "support",
+    "basis": "keyword_auto",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-cee",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "20010202"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-cee-네트워크",
     "cert_id": "qnet-2290",
     "subject": "written:1",
     "subject_name": "정보시스템 기반 기술",
@@ -3742,229 +3782,6 @@
     }
   },
   {
-    "course_id": "mjc-con-spa-skincare-기초메디컬스킨케어",
-    "cert_id": "qnet-7937",
-    "subject": "written:3",
-    "subject_name": "화장품 분류 포함)등에 관한 사항",
-    "strength": "support",
-    "basis": "keyword_auto_description",
-    "confidence": "estimated",
-    "matched": [
-      "화장품"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-기초메디컬스킨케어",
-    "cert_id": "qnet-7957",
-    "subject": "written:3",
-    "subject_name": "화장품 분류 포함) 등에 관한 사항",
-    "strength": "support",
-    "basis": "keyword_auto_description",
-    "confidence": "estimated",
-    "matched": [
-      "화장품"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-기초메디컬스킨케어",
-    "cert_id": "qnet-7967",
-    "subject": "written:3",
-    "subject_name": "화장품 분류 포함)",
-    "strength": "support",
-    "basis": "keyword_auto_description",
-    "confidence": "estimated",
-    "matched": [
-      "화장품"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-문제성피부관리실습",
-    "cert_id": "qnet-7937",
-    "subject": "written:2",
-    "subject_name": "피부의 이해",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "피부"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-문제성피부관리실습",
-    "cert_id": "qnet-7957",
-    "subject": "written:2",
-    "subject_name": "피부의 이해",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "피부"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-문제성피부관리실습",
-    "cert_id": "qnet-7967",
-    "subject": "written:2",
-    "subject_name": "피부의 이해",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "피부"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-뷰티메이크업",
-    "cert_id": "qnet-7937",
-    "subject": "written:3",
-    "subject_name": "화장품 분류 포함)등에 관한 사항",
-    "strength": "support",
-    "basis": "keyword_auto_description",
-    "confidence": "estimated",
-    "matched": [
-      "화장품"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [
-        "베이스 메이크업"
-      ],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-뷰티메이크업",
-    "cert_id": "qnet-7957",
-    "subject": "written:3",
-    "subject_name": "화장품 분류 포함) 등에 관한 사항",
-    "strength": "support",
-    "basis": "keyword_auto_description",
-    "confidence": "estimated",
-    "matched": [
-      "화장품"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-뷰티메이크업",
-    "cert_id": "qnet-7967",
-    "subject": "written:1",
-    "subject_name": "이미지 연풀 및 메이크업 디자인(공중위생관리학",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "메이크업"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [
-        "응용 메이크업"
-      ],
-      "units_description": [
-        "베이스 메이크업"
-      ],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-뷰티메이크업",
-    "cert_id": "qnet-7967",
-    "subject": "written:3",
-    "subject_name": "화장품 분류 포함)",
-    "strength": "support",
-    "basis": "keyword_auto_description",
-    "confidence": "estimated",
-    "matched": [
-      "화장품"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [
-        "응용 메이크업"
-      ],
-      "units_description": [
-        "베이스 메이크업"
-      ],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-뷰티메이크업",
-    "cert_id": "qnet-7967",
-    "subject": "practical:1",
-    "subject_name": "메이크업 실무",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "메이크업"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [
-        "응용 메이크업"
-      ],
-      "units_description": [
-        "베이스 메이크업"
-      ],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
     "course_id": "mjc-con-spa-skincare-풋테라피",
     "cert_id": "qnet-7947",
     "subject": "written:2",
@@ -3987,25 +3804,6 @@
   },
   {
     "course_id": "mjc-con-spa-skincare-피부미용학",
-    "cert_id": "qnet-7937",
-    "subject": "written:2",
-    "subject_name": "피부의 이해",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "피부"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-피부미용학",
     "cert_id": "qnet-7947",
     "subject": "written:1",
     "subject_name": "피부미용학",
@@ -4023,272 +3821,6 @@
       "subclass": [
         "12010102"
       ]
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-피부미용학",
-    "cert_id": "qnet-7957",
-    "subject": "written:2",
-    "subject_name": "피부의 이해",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "피부"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-피부미용학",
-    "cert_id": "qnet-7967",
-    "subject": "written:2",
-    "subject_name": "피부의 이해",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "피부"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-화장품기초이론",
-    "cert_id": "qnet-7937",
-    "subject": "written:3",
-    "subject_name": "화장품 분류 포함)등에 관한 사항",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "화장품"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-화장품기초이론",
-    "cert_id": "qnet-7957",
-    "subject": "written:3",
-    "subject_name": "화장품 분류 포함) 등에 관한 사항",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "화장품"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-화장품기초이론",
-    "cert_id": "qnet-7967",
-    "subject": "written:3",
-    "subject_name": "화장품 분류 포함)",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "화장품"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-화장품마케팅",
-    "cert_id": "qnet-7937",
-    "subject": "written:3",
-    "subject_name": "화장품 분류 포함)등에 관한 사항",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "화장품"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-화장품마케팅",
-    "cert_id": "qnet-7957",
-    "subject": "written:3",
-    "subject_name": "화장품 분류 포함) 등에 관한 사항",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "화장품"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-화장품마케팅",
-    "cert_id": "qnet-7967",
-    "subject": "written:3",
-    "subject_name": "화장품 분류 포함)",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "화장품"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-화장품마케팅동계",
-    "cert_id": "qnet-7937",
-    "subject": "written:3",
-    "subject_name": "화장품 분류 포함)등에 관한 사항",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "화장품"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-화장품마케팅동계",
-    "cert_id": "qnet-7957",
-    "subject": "written:3",
-    "subject_name": "화장품 분류 포함) 등에 관한 사항",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "화장품"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-화장품마케팅동계",
-    "cert_id": "qnet-7967",
-    "subject": "written:3",
-    "subject_name": "화장품 분류 포함)",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "화장품"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-화장품블렌딩실습",
-    "cert_id": "qnet-7937",
-    "subject": "written:3",
-    "subject_name": "화장품 분류 포함)등에 관한 사항",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "화장품"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-화장품블렌딩실습",
-    "cert_id": "qnet-7957",
-    "subject": "written:3",
-    "subject_name": "화장품 분류 포함) 등에 관한 사항",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "화장품"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-con-spa-skincare-화장품블렌딩실습",
-    "cert_id": "qnet-7967",
-    "subject": "written:3",
-    "subject_name": "화장품 분류 포함)",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "화장품"
-    ],
-    "dept_id": "mjc-con-spa-skincare",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
     }
   },
   {

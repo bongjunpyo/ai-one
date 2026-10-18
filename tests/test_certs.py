@@ -1,3 +1,5 @@
+import pytest
+
 from pipeline.certs import build_index, resolve
 
 DICT = [
@@ -72,3 +74,39 @@ def test_trailing_noise_words():
 
 def test_unknown_stays_empty():
     assert resolve_many("관관통역안내원", IDX2) == []
+
+
+IDX3 = build_index([
+    {"cert_id": "q-b-hair", "name": "미용사(일반)"}, {"cert_id": "q-b-skin", "name": "미용사(피부)"},
+    {"cert_id": "q-b-nail", "name": "미용사(네일)"}, {"cert_id": "q-b-make", "name": "미용사(메이크업)"},
+    {"cert_id": "m-cos", "name": "맞춤형화장품조제관리사"},
+    {"cert_id": "q-fm", "name": "소방설비기사(기계분야)"}, {"cert_id": "q-fe", "name": "소방설비기사(전기분야)"},
+    {"cert_id": "q-re", "name": "신재생에너지발전설비기사(태양광)"},
+    {"cert_id": "q-bio-a", "name": "생물분류기사(동물)"}, {"cert_id": "q-bio-p", "name": "생물분류기사(식물)"},
+    {"cert_id": "q-tc", "name": "기술지도사(기술혁신관리)"}, {"cert_id": "q-ti", "name": "기술지도사(정보기술관리)"},
+])
+
+
+@pytest.mark.parametrize("raw, ids", [
+    ("소방설비기사(전기)", ["q-fe"]),
+    ("생물분류기사(동물분야)", ["q-bio-a"]),
+    ("미용사(네일아트)", ["q-b-nail"]),
+    ("신재생에너지발전설비기사(풍력)", []),     # 없는 분야 → 있는 분야로 바꾸지 않는다
+    ("기술지도사(경영)", []),
+])
+def test_field_qualifier_must_match(raw, ids):
+    assert resolve_many(raw, IDX3) == ids
+
+
+def test_bare_name_still_expands_to_every_field():
+    assert resolve_many("미용사", IDX3) == ["q-b-hair", "q-b-make", "q-b-nail", "q-b-skin"]
+
+
+def test_missing_comma_between_two_names():
+    # 학과 페이지(F05) 원문 그대로 — 쉼표가 빠져 두 자격이 한 항목
+    assert resolve_many("미용사(피부)국가자격증 국가공인맞춤형화장품조제관리사", IDX3) == ["m-cos", "q-b-skin"]
+
+
+def test_grade_after_noise_word_is_not_a_second_name():
+    idx = build_index([{"cert_id": "w1", "name": "왁싱전문가 1급"}, {"cert_id": "w", "name": "왁싱전문가"}])
+    assert resolve_many("왁싱전문가 자격증 1급", idx) != ["w"]

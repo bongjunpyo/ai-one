@@ -106,9 +106,56 @@ def _clean(s: str | None) -> str:
     return " ".join(html.unescape(s or "").replace("\r", " ").split())
 
 
+# 시험과목 본문이 끝나는 표시: 안내문(※), 응시자격, 검정방법(원문 오타 `검벙방법` 포함), 검정기준, 합격기준
+_SUBJ_END = re.compile(r"\s*(?:※|응시자격|검[정벙]\s*방법|검정기준|합격기준)")
+# 구분 표시: `필기 :` · `실기시험 :` · `필기(4과목) :` · `필기 및 면접 :` · `- 필기 1. …`(콜론 없이 번호).
+# 앞은 줄머리·`-`·공백, 뒤는 콜론이나 번호 — `(실기시험만 시행)`·`(필기시험 없음)`처럼 괄호 안 단어는 표시가 아니다
+_PHASE = re.compile(r"(?:^|(?<=[-\s]))(필기(?:\s*및\s*면접)?|실기|면접)(?:시험)?(?:\s*\(\d+\s*과목\))?\s*(?::|(?=\d+\.))")
+_NO_SUBJECT = re.compile(r"^(?:해당\s*없음|없음)")
+_TAIL = re.compile(r"^등\s*에?\s*관한\s*사항$")   # `…포함),등에 관한 사항` — 앞 과목의 꼬리
+
+
+def _split_top(s: str) -> list[str]:
+    """괄호 밖 쉼표에서만 나눈다: `A(x, y)등에 관한 사항, B` → [`A(x, y)등에 관한 사항`, `B`]."""
+    out, depth, cur = [], 0, []
+    for ch in s:
+        depth += (ch in "([") - (ch in ")]" and depth > 0)
+        if ch == "," and depth == 0:
+            out.append("".join(cur))
+            cur = []
+        else:
+            cur.append(ch)
+    out.append("".join(cur))
+    return out
+
+
 def _subject_list(s: str) -> list[str]:
-    parts = re.split(r"\d+\.\s*", s) if re.search(r"\d+\.", s) else s.split(",")
-    return [p.strip(" -") for p in parts if p.strip(" -")]
+    s = s.strip(" -:")
+    if not s or _NO_SUBJECT.match(s):
+        return []
+    parts = re.split(r"\d+\.\s*", s) if re.search(r"(?:^|\s)\d+\.", s) else _split_top(s)
+    out: list[str] = []
+    for x in parts:
+        p = x.strip(" -,") if x.rstrip().endswith(")") else x.strip(" -,.")
+        if p and _TAIL.match(p) and out:
+            out[-1] += p
+        elif p:
+            out.append(p)
+    return out
+
+
+def _exam_subjects(section: str) -> dict:
+    """`시험과목` 뒤 본문 → {written, practical}. 필기·실기 표시마다 끊고, 같은 표시가 또 나오면 첫 번째만."""
+    section = _SUBJ_END.split(section, maxsplit=1)[0]
+    marks = list(_PHASE.finditer(section))
+    got: dict[str, str] = {}
+    for m, nxt in zip(marks, [*marks[1:], None]):
+        phase = "practical" if m.group(1) == "실기" else "written" if m.group(1).startswith("필기") else None
+        if phase and phase not in got:     # 면접 단독은 과목이 아니라 구간 끝으로만 쓴다
+            got[phase] = section[m.end():nxt.start() if nxt else len(section)]
+    if not marks and "필기시험 없음" in section:   # `: 석재붙임(건식, 습식)(필기시험 없음)` — 적힌 과목은 실기
+        got["practical"] = re.sub(r"\(?\s*필기시험\s*없음\s*\)?", "", section)
+    return {ph: _subject_list(got.get(ph, "")) for ph in ("written", "practical")}
 
 
 def parse_trade_info(xml_text: str) -> dict:
@@ -127,13 +174,8 @@ def parse_trade_info(xml_text: str) -> dict:
             old.append(m.group(1))
     how = infos.get("취득방법", "")
     rel = re.search(r"관련학과\s*:\s*(.*?)\s*시험과목", how)
-    subj = re.search(r"시험과목\s*(.*?)\s*(?:검정방법|검정기준|합격기준|$)", how)
-    subjects = {"written": [], "practical": []}
-    if subj:
-        w = re.search(r"필기\s*:?\s*(.*?)\s*(?:-\s*실기|$)", subj.group(1))
-        p = re.search(r"실기\s*:?\s*(.*)$", subj.group(1))
-        subjects = {"written": _subject_list(w.group(1)) if w else [],
-                    "practical": _subject_list(p.group(1)) if p else []}
+    subj = re.search(r"시험과목\s*(.*)", how)
+    subjects = _exam_subjects(subj.group(1)) if subj else {"written": [], "practical": []}
     return {"name": name, "infos": infos, "related_depts": rel.group(1) if rel else None,
             "subjects": subjects, "old_names": old}
 

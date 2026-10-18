@@ -1,7 +1,7 @@
 {
-  "pairs": 212,
-  "pairs_with_any_link": 120,
-  "links": 781,
+  "pairs": 211,
+  "pairs_with_any_link": 119,
+  "links": 757,
   "core_links": 153,
   "overmatched_subjects": [
     {
@@ -113,6 +113,12 @@
       "cert_id": "qnet-2175",
       "subjects": 4,
       "covered": 0
+    },
+    {
+      "dept_id": "mjc-adv-cee",
+      "cert_id": "qnet-2193",
+      "subjects": 4,
+      "covered": 1
     },
     {
       "dept_id": "mjc-adv-cee",
@@ -554,6 +560,12 @@
     },
     {
       "dept_id": "mjc-cee",
+      "cert_id": "qnet-2193",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-cee",
       "cert_id": "qnet-2290",
       "subjects": 4,
       "covered": 4
@@ -638,27 +650,9 @@
     },
     {
       "dept_id": "mjc-con-spa-skincare",
-      "cert_id": "qnet-7937",
-      "subjects": 4,
-      "covered": 2
-    },
-    {
-      "dept_id": "mjc-con-spa-skincare",
       "cert_id": "qnet-7947",
-      "subjects": 8,
+      "subjects": 6,
       "covered": 2
-    },
-    {
-      "dept_id": "mjc-con-spa-skincare",
-      "cert_id": "qnet-7957",
-      "subjects": 4,
-      "covered": 2
-    },
-    {
-      "dept_id": "mjc-con-spa-skincare",
-      "cert_id": "qnet-7967",
-      "subjects": 5,
-      "covered": 4
     },
     {
       "dept_id": "mjc-cse",
@@ -1384,13 +1378,13 @@
     }
   ],
   "ncs": {
-    "links": 781,
-    "ncs_target": 423,
-    "unit_match": 32,
-    "unit_match_description": 15,
-    "talent_mapped": 387,
-    "subclass_agree": 262,
-    "subclass_disagree": 125
+    "links": 757,
+    "ncs_target": 399,
+    "unit_match": 29,
+    "unit_match_description": 14,
+    "talent_mapped": 363,
+    "subclass_agree": 263,
+    "subclass_disagree": 100
   },
   "criteria_today": "2026-10-18",
   "criteria_versions": {

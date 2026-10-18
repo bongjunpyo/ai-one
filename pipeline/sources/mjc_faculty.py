@@ -37,6 +37,8 @@ def _find(secs: dict[str, str], key: str) -> str | None:
 
 
 _LABEL = re.compile(r"(응시|취득)\s*가능\s*자격증\s*:?$")
+_SENTENCE_END = re.compile(r"(?<=다)\.(?:\s+|$)")             # `…있습니다. 자격증의 종류로는 …`
+_ENUM = re.compile(r"(?:으로는|로는)\s+(.+?)\s+등(?:\s|$)")   # 문장 속 나열: `종류로는 A, B, C 등 …`
 
 
 def _split_outside_parens(text: str) -> list[str]:
@@ -52,17 +54,32 @@ def _split_outside_parens(text: str) -> list[str]:
     return parts + [cur]
 
 
-def _raw_items(lines: list[str]) -> list[str]:
+def _raw_items(lines: list[str]) -> tuple[list[str], list[str]]:
+    """→ (항목 후보[], 메모[]). 메모: 대괄호 안내(`[유의사항: …]`)와 `…다.`로 끝나는 문장."""
     lines = [ln for ln in lines if not ln.startswith(("*", "※")) and not _LABEL.search(ln.lstrip("-• "))]
     # 줄마다: `(국가자격증)` 분류 꼬리표, `…자격증(교육과정 이수 시) :` 같은 머리말 제거 (괄호 안 콜론은 남김)
     lines = [re.sub(r"^\((국가|민간|국가공인|공인)?\s*자격증?\)\s*", "", ln) for ln in lines]
     lines = [re.sub(r"^[^,:()]{0,40}?자격증\s*\([^)]*\)\s*:\s*", "", ln) for ln in lines]
     lines = [ln[m.end():] if (m := re.match(r"[^,:()]{0,30}:\s*", ln)) else ln for ln in lines]
-    # 줄 중간의 `※ 주석` 제거, `A. B` 마침표로 이은 항목 분리
+    # 줄 중간의 `※ 주석` 제거, 대괄호 안내는 메모로
     lines = [re.sub(r"\s*※.*$", "", ln) for ln in lines]
-    text = re.sub(r"\.\s+(?=[가-힣])", ", ", ", ".join(lines))
+    notes = [n.strip() for ln in lines for n in re.findall(r"\[([^\]]*)\]", ln)]
+    lines = [re.sub(r"\s*\[[^\]]*\]", "", ln) for ln in lines]
     items: list[str] = []
-    for i in _split_outside_parens(text):
+    for sent in _SENTENCE_END.split(", ".join(lines)):
+        if sent.rstrip(" .").endswith("다"):   # 문장 → 메모. 그 안의 나열(`종류로는 A, B 등`)만 항목
+            enum = _ENUM.search(sent)
+            items += _split_outside_parens(enum.group(1)) if enum else []
+            notes.append(sent.rstrip(" ."))
+            continue
+        items += _items_of(sent)
+    return [i.strip() for i in items if i.strip()], notes
+
+
+def _items_of(text: str) -> list[str]:
+    """`A, B. C 등` → [A, B, C] — 마침표로 이은 항목도 나눈다."""
+    items: list[str] = []
+    for i in _split_outside_parens(re.sub(r"\.\s+(?=[가-힣])", ", ", text)):
         i = re.sub(r"\s+등(\s.*)?$", "", i.strip(" -•"))
         if items and re.fullmatch(r"[A-Z0-9]{1,2}", i):  # `Module A, B, C`의 조각
             items[-1] += f", {i}"
@@ -73,8 +90,9 @@ def _raw_items(lines: list[str]) -> list[str]:
 
 def split_certificates(lines: list[str]) -> tuple[list[str], list[str]]:
     """자격증 목록 → (항목[], 문장 메모[]). `…있습니다`처럼 문장으로 끝나는 것은 항목이 아니다."""
-    items, notes = [], []
-    for i in _raw_items(lines):
+    raw, notes = _raw_items(lines)
+    items: list[str] = []
+    for i in raw:
         (notes if re.search(r"(다|다\.)$", i) else items).append(i.rstrip("."))
     return items, notes
 
@@ -106,6 +124,7 @@ def _talent(fragment: str) -> list[dict]:
 
 def parse_faculty(page: str) -> dict:
     page = re.sub(r"<!--.*?-->|<(script|style)\b.*?</\1>", "", page, flags=re.S | re.I)
+    page = page.split('<h3 class="tit_2"', 1)[0]   # 본문 끝: 뒤는 탭(교수진소개)·학과 목록·주소 꼬리말
     h1 = re.search(r'<h1 class="section_tit"[^>]*>(.*?)</h1>', page, re.S)
     secs = _sections(page)
     found = {k: _find(secs, k) for k in SECTIONS}
