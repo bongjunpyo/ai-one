@@ -57,7 +57,7 @@ paths:
               type: object
               required: [email, purpose]
               properties:
-                email: { type: string, format: email, example: hong@mjc.ac.kr, description: '학생 메일 도메인은 schools.email_domains(명지: mjc.ac.kr — PR #10 병합 후 채워짐)' }
+                email: { type: string, format: email, example: hong@mjc.ac.kr, description: '학생 메일 도메인은 schools.email_domains(명지: mjc.ac.kr)' }
                 purpose: { type: string, enum: [signup, reset_password] }
       responses:
         '200':
@@ -1101,12 +1101,12 @@ components:
     Eligibility:
       type: object
       description: |
-        판정이 아닌 안내(명세 기본값 B1). 등급(certifications.grade)별 서버 상수(data/exam/qnet_eligibility.json의 Q-Net 「응시자격별 안내」 원문·정의·전문대 학생용 요약·출처·확인일을 옮김 — jp 결정 10-19).
+        판정이 아닌 안내(명세 기본값 B1). 등급(certifications.grade)별로 DB 표 grade_eligibility에서 읽는다(Q-Net 「응시자격별 안내」 원문 paths·definitions · 전문대 학생용 summary · source_url·checked_at). jp 최종 결정 10-19.
         기능사 = 제한 없음 · 산업기사 = 경로 8개 · 기사 = 경로 10개(전문대 졸업(예정)만으로는 응시 불가, 전공심화 학사학위자는 대학졸업자로 봄).
         학생별 응시 가능 시점 계산은 /me/recommendations(엔진 D)에서.
       required: [summary, paths, related_depts_text, judged, source]
       properties:
-        summary: { type: string, description: '등급별 전문대 학생용 요약(등급 상수)', example: '관련학과 전문대학 졸업(예정)자부터 응시 가능 — 3년제는 3학년, 2년제는 2학년 필기시험일부터' }
+        summary: { type: string, description: '등급별 전문대 학생용 요약(grade_eligibility.summary). 기사에는 "전문대 졸업(예정)자만으로는 응시할 수 없다" 포함', example: '관련학과 전문대학 졸업(예정)자부터 응시 가능 — 3년제는 3학년, 2년제는 2학년 필기시험일부터' }
         paths:
           type: array
           description: 등급별 응시 경로 전부(원문 순서)
@@ -1119,16 +1119,16 @@ components:
               judgeable: { type: boolean, description: '서비스 데이터로 판정 가능한 경로인지(실무경력 등은 false)' }
         definitions:
           type: array
-          description: '용어 정의(졸업예정자 = 필기시험일 현재 최종 학년 재학 등). 등급 상수'
+          description: '용어 정의(졸업예정자 = 필기시험일 현재 최종 학년 재학 등). grade_eligibility.definitions'
           items:
             type: object
             required: [term, text]
             properties:
-              term: { type: string, example: 졸업예정자 }
+              term: { type: [string, 'null'], description: '따옴표로 시작하는 용어가 없는 문장은 null', example: 졸업예정자 }
               text: { type: string }
         related_depts_text: { type: [string, 'null'], description: Q-Net 자격정보 '관련학과' 원문 }
         judged: { type: boolean, const: false }
-        source: { type: string, example: 'Q-Net 응시자격 안내(등급별) · Q-Net 종목별 자격정보' }
+        source: { type: string, description: 'grade_eligibility.source_url + checked_at', example: 'https://www.q-net.or.kr/… (확인 2026-10-19)' }
 
     LinkedCourse:
       type: object
