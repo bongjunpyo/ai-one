@@ -90,8 +90,8 @@
   <div class="card"><div class="n">3,707</div><div class="l">과목 (자유전공 제외)</div></div>
   <div class="card"><div class="n">613</div><div class="l">Q-Net 종목</div></div>
   <div class="card"><div class="n">335</div><div class="l">2026 종목별 시험 회차 (106종목)</div></div>
-  <div class="card"><div class="n">757</div><div class="l">과목 ↔ 시험과목 연결</div></div>
-  <div class="card"><div class="n">285</div><div class="l">테스트 통과 (컨테이너)</div></div>
+  <div class="card"><div class="n">711</div><div class="l">과목 ↔ 시험과목 연결</div></div>
+  <div class="card"><div class="n">296</div><div class="l">테스트 통과 (컨테이너)</div></div>
 </div>
 
 <div class="toc"><b>목차</b>
@@ -137,7 +137,7 @@
   <div class="col">
     <h4>핵심 표</h4>
     <div class="node step"><b>links</b>과목 × 학과 안내 자격 × 시험과목 → 규칙 매칭</div>
-    <div class="node out"><b>mjc_course_subject_links.json</b>757건 · 핵심 153 · 보조 604</div>
+    <div class="node out"><b>mjc_course_subject_links.json</b>711건 · 핵심 153 · 보조 558</div>
     <div class="node out"><b>link_review_itc_2026-10-18.xlsx</b>정보통신 사람 검토표 (O/X)</div>
   </div>
   <div class="arrow">→</div>
@@ -157,7 +157,7 @@
 <tr><th>단계</th><th>명령</th><th>입력</th><th>출력</th><th>결과</th></tr>
 <tr><td>교과과정표 수집</td><td><code>pipeline.run mjc-board</code></td><td>명지 교육과정 게시판</td><td><code>data/raw/mjc/curricula/</code> + manifest</td><td>PDF 192</td></tr>
 <tr><td>교과과정표 변환</td><td><code>pipeline.run mjc-curricula</code></td><td>PDF 192</td><td><code>data/curricula/mjc/{연도}/{과정}/</code></td><td>188개 변환(자유전공 4개 제외) · 3,707과목 · 이슈 1건</td></tr>
-<tr><td>학과 소개</td><td><code>pipeline.run mjc-faculty</code></td><td>학과 페이지 38</td><td><code>data/depts/mjc/</code></td><td>교육과정 학과 65 중 64 연결</td></tr>
+<tr><td>학과 소개</td><td><code>pipeline.run mjc-faculty</code></td><td>학과 페이지 38</td><td><code>data/depts/mjc/</code></td><td>교육과정 학과 66 중 65 연결</td></tr>
 <tr><td>Q-Net 종목</td><td><code>pipeline.run qnet-list</code></td><td>Q-Net API</td><td><code>certifications_qnet.json</code></td><td>613종목</td></tr>
 <tr><td>Q-Net 자격정보</td><td><code>pipeline.run qnet-info</code></td><td>Q-Net API</td><td><code>data/exam/qnet_info.json</code></td><td>513종목 · 시험과목 413 · 옛 이름 14</td></tr>
 <tr><td>시험일정 (등급)</td><td><code>pipeline.run qnet-schedule --year 2026</code></td><td>Q-Net API</td><td><code>qnet_schedule_2026_{T,S}.json</code></td><td>T 74 · S 75행 → 회차 T 62 · S 59</td></tr>
@@ -165,11 +165,11 @@
 <tr><td>출제기준</td><td><code>pipeline.run qnet-criteria</code></td><td>출제기준 PDF 11</td><td><code>data/exam/qnet_criteria.json</code></td><td>7종 · 항목 3,916</td></tr>
 <tr><td>교과목해설</td><td><code>pipeline.run moe-descriptions --xlsx …</code></td><td>교육부 XLSX</td><td><code>data/descriptions/mjc_moe.json</code></td><td>명지 1,290행 → 설명 498</td></tr>
 <tr><td>NCS</td><td><code>pipeline.run ncs</code></td><td>NCS CSV 2</td><td><code>data/exam/ncs_cert_units.json</code></td><td>202종목 · 능력단위 5,715</td></tr>
-<tr><td><b>과목↔시험과목</b></td><td><code>pipeline.run links</code></td><td>위 산출물 전부 + 사전</td><td><code>data/links/mjc_course_subject_links.json</code></td><td><b>757건</b></td></tr>
-<tr><td>DB 적재</td><td><code>pipeline.load</code></td><td><code>data/</code></td><td>PostgreSQL</td><td>과목 3,707 · 시험과목 1,920 · 회차 456 · 연결 757 · 사다리 97</td></tr>
+<tr><td><b>과목↔시험과목</b></td><td><code>pipeline.run links</code></td><td>위 산출물 전부 + 사전</td><td><code>data/links/mjc_course_subject_links.json</code></td><td><b>711건</b></td></tr>
+<tr><td>DB 적재</td><td><code>pipeline.load</code></td><td><code>data/</code></td><td>PostgreSQL</td><td>과목 3,707 · 시험과목 1,920 · 회차 456 · 연결 711 · 사다리 97</td></tr>
 <tr><td>검토표</td><td><code>pipeline.review make / score</code></td><td>연결</td><td><code>data/eval/*.xlsx</code></td><td>정보통신 113행 · 표시 전</td></tr>
 </table></div>
-<p class="small">회차: Q-Net은 한 회차를 정기·빈자리 추가접수 두 행으로 줍니다(종목별 254쌍 · 등급 T 12쌍). 한 회차로 합치고 늦은 접수는 <code>written_reg_extra</code>에 둡니다. 등급 S는 API가 모든 칸이 같은 행을 16개 겹쳐 주어 하나로 셉니다. 연결: DB = 파일 = 757건.<br><b>정정:</b> 10-17판의 "DB 617 &lt; 파일 641 — 짝이 맞는 것만 들어가고 같은 쌍은 합친다"는 틀린 설명이었습니다. 실제로는 적재 버그였습니다. 키워드 연결만 지우고 남은 연결을 모두 사람 확인으로 다뤄, 출제기준 연결 24건이 갱신되지 않고 집계에서 빠졌습니다(641 − 617 = 24). 10-18에 고쳤습니다(<code>1900c29</code>).</p>
+<p class="small">회차: Q-Net은 한 회차를 정기·빈자리 추가접수 두 행으로 줍니다(종목별 254쌍 · 등급 T 12쌍). 한 회차로 합치고 늦은 접수는 <code>written_reg_extra</code>에 둡니다. 등급 S는 API가 모든 칸이 같은 행을 16개 겹쳐 주어 하나로 셉니다. 연결: DB = 파일 = 711건.<br><b>정정:</b> 10-17판의 "DB 617 &lt; 파일 641 — 짝이 맞는 것만 들어가고 같은 쌍은 합친다"는 틀린 설명이었습니다. 실제로는 적재 버그였습니다. 키워드 연결만 지우고 남은 연결을 모두 사람 확인으로 다뤄, 출제기준 연결 24건이 갱신되지 않고 집계에서 빠졌습니다(641 − 617 = 24). 10-18에 고쳤습니다(<code>1900c29</code>).</p>
 
 <!-- ───────────────────────── 3 -->
 <h2 id="sources">3. 근거 자료 — 어디서, 어떻게 받았나</h2>
@@ -201,33 +201,33 @@
 <p>먼저 <b>그 자격증을 안내하는 학과의 과목만</b> 후보로 둡니다. 그다음 아래 근거를 차례로 봅니다. 1~4층은 연결을 <b>만드는</b> 근거이고, 출제기준·NCS는 기존 연결을 <b>교차 확인</b>하는 데도 씁니다.</p>
 <div class="layers">
   <div class="layer"><div class="k">1</div><div class="t"><b>수동 키워드 사전</b><div>시험과목별 core 일치 → 핵심, support 일치 → 보조. exclude 단어가 있으면 제외.</div></div><div class="r"><span class="badge pur">연결 생성</span><br>363 + 설명 67</div></div>
-  <div class="layer"><div class="k">2</div><div class="t"><b>시험과목명 핵심어 자동 일치</b><div>사전이 없을 때. 일반어(활용·기초·관리 등) 빼고 과목명에 있으면 보조. 한 학과에서 8개 넘게 걸리면 정보가 없다고 보고 제외(7개 시험과목).</div></div><div class="r"><span class="badge pur">연결 생성</span><br>293 + 설명 14</div></div>
+  <div class="layer"><div class="k">2</div><div class="t"><b>시험과목명 핵심어 자동 일치</b><div>사전이 없을 때. 일반어(활용·기초·관리 등) 빼고 과목명에 있으면 보조. 한 학과에서 8개 넘게 걸리면 정보가 없다고 보고 제외(4개 시험과목). 두 글자 일반어 9개(설비·기구·장치·전기·기계·안전·시험·재료·정비)는 핵심어로 쓰지 않음(10-19 확정).</div></div><div class="r"><span class="badge pur">연결 생성</span><br>247 + 설명 14</div></div>
   <div class="layer"><div class="k">3</div><div class="t"><b>교육부 교과목해설</b><div>과목명엔 없고 과목 설명에만 있으면 보조 (<code>*_description</code>). 자동 핵심어는 3글자 이상만.</div></div><div class="r"><span class="badge pur">연결 생성</span><br>설명 기반 81</div></div>
   <div class="layer"><div class="k">4</div><div class="t"><b>Q-Net 출제기준 세부·세세항목</b><div>오늘 적용 버전 자동 선택. 용어가 과목명·설명에 있으면 보조 (<code>criteria_term*</code>), 이미 있는 키워드 연결엔 <code>criteria_matched</code>로 교차 확인. 기능사 통합 필기 용어는 어느 과목 것인지 몰라 교차 확인에만. 용어는 3글자 이상(「로그」⊂「프로그래밍」 같은 우연 일치 방지), 넓은 말(인터넷·네트워크·시스템 등)은 교차 확인에만. Q-Net 밖 자격(네트워크관리사·리눅스마스터·정보통신산업기사)은 사람이 옮긴 출제항목을 같은 규칙으로 씁니다.</div></div><div class="r"><span class="badge pur">생성</span> 20<br><span class="badge fact">교차 확인</span> 62</div></div>
-  <div class="layer"><div class="k">5</div><div class="t"><b>NCS 능력단위 · 세분류</b><div>과정평가형 자격만. 능력단위명이 과목명에 있으면 <code>units</code>, 인재양성유형의 세분류가 자격의 능력단위 세분류와 겹치면 <code>subclass</code>. 연결을 바꾸지 않음.</div></div><div class="r"><span class="badge fact">교차 확인</span><br>대상 399</div></div>
+  <div class="layer"><div class="k">5</div><div class="t"><b>NCS 능력단위 · 세분류</b><div>과정평가형 자격만. 능력단위명이 과목명에 있으면 <code>units</code>, 인재양성유형의 세분류가 자격의 능력단위 세분류와 겹치면 <code>subclass</code>. 연결을 바꾸지 않음.</div></div><div class="r"><span class="badge fact">교차 확인</span><br>대상 355</div></div>
 </div>
 
-<h3>연결 757건의 근거 구성</h3>
+<h3>연결 711건의 근거 구성</h3>
 <div class="bar" role="img" aria-label="근거별 비율">
-  <span style="width:47.95%;background:#8250df"></span>
-  <span style="width:38.71%;background:#8c959f"></span>
-  <span style="width:10.70%;background:#0969da"></span>
-  <span style="width:2.64%;background:#1a7f37"></span>
+  <span style="width:51.05%;background:#8250df"></span>
+  <span style="width:34.74%;background:#8c959f"></span>
+  <span style="width:11.39%;background:#0969da"></span>
+  <span style="width:2.81%;background:#1a7f37"></span>
 </div>
 <div class="legend">
   <span><i style="background:#8250df"></i>수동 사전 363</span>
-  <span><i style="background:#8c959f"></i>자동 핵심어 293</span>
+  <span><i style="background:#8c959f"></i>자동 핵심어 247</span>
   <span><i style="background:#0969da"></i>설명에서만 81</span>
   <span><i style="background:#1a7f37"></i>출제기준 단독 20</span>
 </div>
 
-<h3>NCS 교차 확인 결과 (대상 399건)</h3>
+<h3>NCS 교차 확인 결과 (대상 355건)</h3>
 <div class="tbl"><table>
 <tr><th>항목</th><th>건수</th><th>뜻</th></tr>
-<tr><td>능력단위가 과목명과 일치</td><td class="num">29</td><td>공식 능력단위를 직접 다루는 과목 (예: 「프로그래밍언어실습」 → 프로그래밍 언어 활용)</td></tr>
+<tr><td>능력단위가 과목명과 일치</td><td class="num">28</td><td>공식 능력단위를 직접 다루는 과목 (예: 「프로그래밍언어실습」 → 프로그래밍 언어 활용)</td></tr>
 <tr><td>설명에서만 능력단위 일치</td><td class="num">14</td><td>과목 설명에 능력단위명이 나옴</td></tr>
-<tr><td><span class="badge ok">세분류 일치</span></td><td class="num">263</td><td>학과가 키우는 직무와 자격의 NCS 직무가 같음</td></tr>
-<tr><td><span class="badge todo">세분류 불일치</span></td><td class="num">100</td><td>의심 후보. 10-18 검증에서 「스파·메디컬스킨케어 → 미용사(일반·네일·메이크업)」 26건이 모두 여기 걸려 있었고, 실제로 자격 이름 해석 오류였습니다(삭제). 남은 예: 「전기설비시스템응용Ⅰ」 → 산업안전기사 「기계·기구 및 설비 안전 관리」(「설비」 한 단어 일치)</td></tr>
+<tr><td><span class="badge ok">세분류 일치</span></td><td class="num">249</td><td>학과가 키우는 직무와 자격의 NCS 직무가 같음</td></tr>
+<tr><td><span class="badge todo">세분류 불일치</span></td><td class="num">70</td><td>의심 후보. 10-18 검증에서 「스파·메디컬스킨케어 → 미용사(일반·네일·메이크업)」 26건이 모두 여기 걸려 있었고, 실제로 자격 이름 해석 오류였습니다(삭제). 또 하나는 「전기설비시스템응용Ⅰ」 → 산업안전기사 「기계·기구 및 설비 안전 관리」처럼 「설비」 한 단어로 걸린 것이었고, 10-19에 두 글자 일반어 9개를 자동 핵심어에서 빼면서 이런 연결이 사라졌습니다(제거 54건, 불일치 100 → 70)</td></tr>
 <tr><td>유형 사전 없음</td><td class="num">36</td><td><code>talent_ncs.json</code>에 아직 없는 유형</td></tr>
 </table></div>
 
@@ -267,6 +267,7 @@
 <tr><td>10-18</td><td>bge-m3 임베딩 실험 (<code>802c630</code>), 네트워크관리사·리눅스마스터·정보통신산업기사 시험과목 (<code>a0de203</code> · <code>30d4779</code>), 정보통신 전용 검토표</td></tr>
 <tr><td>10-18</td><td>검증 1차 (<code>1900c29</code>) · 2차 (<code>9d795c6</code>) · 수집 견고성 (<code>f525450</code>) — <a href="#audit">11절</a>. 연결 757 · 회차 456 · 테스트 246 통과</td></tr>
 <tr><td>10-19</td><td>API 명세(PR #11) 대조 → 결정 반영 — <a href="#api">12절</a></td></tr>
+<tr><td>10-19</td><td>사용자 확정 3건: 두 글자 일반어 9개 자동 핵심어 제외(연결 757 → 703) · 계약학과 스마트건설공학과(F01)와 AI융합서비스학과(F07) 분리(703 → 711, 학과 65 → 66) · 프로그래밍기능사를 정보처리 사다리의 기능사 단계로 확정</td></tr>
 </table></div>
 
 <!-- ───────────────────────── 8 -->
@@ -286,8 +287,7 @@
 <tr><td>검토표 O/X 표시 → 정밀도·재현율 산출, 확정 연결 적재 연동</td><td>봉준표 표시</td></tr>
 <tr><td>FastAPI 엔드포인트</td><td>이동제 API 명세 (10-19)</td></tr>
 <tr><td>수동 키워드 사전 확장 (IT 외 학과)</td><td>—</td></tr>
-<tr><td><code>talent_ncs.json</code> 나머지 유형, 세분류 불일치 100건 확인</td><td>—</td></tr>
-<tr><td>자동 핵심어 2글자 허용 여부 (「설비」·「조색」처럼 넓게 걸림)</td><td>팀 결정</td></tr>
+<tr><td><code>talent_ncs.json</code> 나머지 유형, 세분류 불일치 70건 확인</td><td>—</td></tr>
 <tr><td>2027 시험일정 재수집</td><td>Q-Net 공고 후</td></tr>
 <tr><td>채용공고 (사람인)</td><td>중간발표(11-06) 이후</td></tr>
 </table></div>
@@ -303,7 +303,7 @@
 <!-- ───────────────────────── 10 -->
 <h2 id="embed">10. 임베딩 실험 (bge-m3, 10-18)</h2>
 <p>DB 벡터화가 연결의 근거가 될 수 있는지 보려고, 파일로만 먼저 실험했습니다. 연결 결과는 바꾸지 않았습니다.</p>
-<p class="small">수치는 실험 당시(연결 641건) 기준입니다. 이후 규칙 수정으로 연결이 757건이 됐고, Q-Net 밖 자격(사람이 옮긴 시험과목)은 아직 임베딩 입력에 없습니다. 검토표 O/X가 나온 뒤 다시 돌립니다.</p>
+<p class="small">수치는 실험 당시(연결 641건) 기준입니다. 이후 규칙 수정으로 연결이 757건이 됐다가 10-19 정책 반영(두 글자 일반어 제외·학과 분리)으로 711건이 됐고, Q-Net 밖 자격(사람이 옮긴 시험과목)은 아직 임베딩 입력에 없습니다. 검토표 O/X가 나온 뒤 다시 돌립니다.</p>
 <div class="tbl"><table>
 <tr><th>항목</th><th>내용</th></tr>
 <tr><td>모델·실행</td><td><code>BAAI/bge-m3</code> 로컬(Apple MPS) · 전체 35초 · <b>크레딧 0</b> · 벡터 캐시 9MB(<code>data/embeddings/</code>, git 제외)</td></tr>
@@ -335,7 +335,7 @@
 <tr><td>Q-Net 키·한도 오류(게이트웨이 응답엔 resultCode가 없음)를 빈 결과로 읽음</td><td>일정 파일이 []로 덮이면 다음 적재에서 그 연도 회차와 사용자 목표 회차가 지워질 수 있음</td><td>오류로 멈추고 산출물을 쓰지 않음 · 종목 하나 실패는 이전 값 유지</td></tr>
 <tr><td>수동 시험과목: 원문과 다시 대조</td><td>ICQA 「데이터통신 관련기술」·KCA 「서버구축」 누락</td><td>보완, 원문 사본 sha256 기록</td></tr>
 </table></div>
-<p class="small">회차 580 → 456은 학과가 안내하지 않게 된 미용사 3종(일반·네일·메이크업, 124회차)이 빠진 결과입니다. 남은 결정: 2글자 자동 핵심어 정책, 스마트건설공학과 → AI융합서비스학과 연결.</p>
+<p class="small">회차 580 → 456은 학과가 안내하지 않게 된 미용사 3종(일반·네일·메이크업, 124회차)이 빠진 결과입니다. 10-19 확정: 두 글자 일반어 9개를 자동 핵심어에서 제외(연결 757 → 703), 계약학과 스마트건설공학과(2024·2025 입학, F01)와 AI융합서비스학과(2026 입학, F07)는 과목이 하나도 겹치지 않아 별도 학과로 분리(703 → 711).</p>
 <!-- ───────────────────────── 12 -->
 <h2 id="api">12. 10-19 API 명세 대조와 결정 반영</h2>
 <p>동제의 API 명세(PR #11, 엔드포인트 37개)를 이 레포의 스키마·데이터와 대조했습니다. 응답 예시의 값(정보통신공학과 직무별 14과목/42학점·12과목/36학점, 「C언어I」 연결, 정보처리산업기사 2026 회차)은 DB와 일치했습니다.</p>

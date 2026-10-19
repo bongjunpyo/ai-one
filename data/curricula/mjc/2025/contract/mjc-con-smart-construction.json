@@ -1,6 +1,6 @@
 {
   "school_id": "mjc",
-  "dept_id": "mjc-con-ai-service",
+  "dept_id": "mjc-con-smart-construction",
   "dept_name": "스마트건설공학과",
   "program": "contract",
   "entry_year": 2025,
@@ -28,7 +28,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "스마트건설설계전문가",
-      "course_id": "mjc-con-ai-service-도로공학"
+      "course_id": "mjc-con-smart-construction-도로공학"
     },
     {
       "name": "측량학 및 실습",
@@ -46,7 +46,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "스마트건설설계전문가",
-      "course_id": "mjc-con-ai-service-측량학및실습"
+      "course_id": "mjc-con-smart-construction-측량학및실습"
     },
     {
       "name": "구조역학",
@@ -64,7 +64,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "스마트건설설계전문가",
-      "course_id": "mjc-con-ai-service-구조역학"
+      "course_id": "mjc-con-smart-construction-구조역학"
     },
     {
       "name": "지반공학",
@@ -82,7 +82,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "스마트건설설계전문가",
-      "course_id": "mjc-con-ai-service-지반공학"
+      "course_id": "mjc-con-smart-construction-지반공학"
     },
     {
       "name": "산업실무실습Ⅰ",
@@ -100,7 +100,7 @@
       "ncs": false,
       "field_based": false,
       "talent_type": "스마트건설설계전문가",
-      "course_id": "mjc-con-ai-service-산업실무실습1"
+      "course_id": "mjc-con-smart-construction-산업실무실습1"
     },
     {
       "name": "드론이론 및 원리",
@@ -118,7 +118,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "스마트건설설계전문가",
-      "course_id": "mjc-con-ai-service-드론이론및원리"
+      "course_id": "mjc-con-smart-construction-드론이론및원리"
     },
     {
       "name": "드론사진측량학",
@@ -136,7 +136,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "스마트건설설계전문가",
-      "course_id": "mjc-con-ai-service-드론사진측량학"
+      "course_id": "mjc-con-smart-construction-드론사진측량학"
     },
     {
       "name": "응용측량 및 실습(하계)",
@@ -154,7 +154,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "스마트건설설계전문가",
-      "course_id": "mjc-con-ai-service-응용측량및실습하계"
+      "course_id": "mjc-con-smart-construction-응용측량및실습하계"
     },
     {
       "name": "토목시공학(하계)",
@@ -172,7 +172,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "스마트건설설계전문가",
-      "course_id": "mjc-con-ai-service-토목시공학하계"
+      "course_id": "mjc-con-smart-construction-토목시공학하계"
     },
     {
       "name": "연약지반 개량 및 지반설계 실무",
@@ -190,7 +190,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "스마트건설설계전문가",
-      "course_id": "mjc-con-ai-service-연약지반개량및지반설계실무"
+      "course_id": "mjc-con-smart-construction-연약지반개량및지반설계실무"
     },
     {
       "name": "교량설계실무",
@@ -208,7 +208,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "스마트건설설계전문가",
-      "course_id": "mjc-con-ai-service-교량설계실무"
+      "course_id": "mjc-con-smart-construction-교량설계실무"
     },
     {
       "name": "도로설계실무",
@@ -226,7 +226,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "스마트건설설계전문가",
-      "course_id": "mjc-con-ai-service-도로설계실무"
+      "course_id": "mjc-con-smart-construction-도로설계실무"
     },
     {
       "name": "드론영상 3D해석",
@@ -244,7 +244,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "스마트건설설계전문가",
-      "course_id": "mjc-con-ai-service-드론영상3d해석"
+      "course_id": "mjc-con-smart-construction-드론영상3d해석"
     },
     {
       "name": "터널설계 공학",
@@ -262,7 +262,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "스마트건설설계전문가",
-      "course_id": "mjc-con-ai-service-터널설계공학"
+      "course_id": "mjc-con-smart-construction-터널설계공학"
     },
     {
       "name": "마이다스구조해석실무(동계)",
@@ -280,7 +280,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "스마트건설설계전문가",
-      "course_id": "mjc-con-ai-service-마이다스구조해석실무동계"
+      "course_id": "mjc-con-smart-construction-마이다스구조해석실무동계"
     },
     {
       "name": "마이다스지반해석실무(동계)",
@@ -298,7 +298,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "스마트건설설계전문가",
-      "course_id": "mjc-con-ai-service-마이다스지반해석실무동계"
+      "course_id": "mjc-con-smart-construction-마이다스지반해석실무동계"
     },
     {
       "name": "도로종합설계실무",
@@ -316,7 +316,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "스마트건설설계전문가",
-      "course_id": "mjc-con-ai-service-도로종합설계실무"
+      "course_id": "mjc-con-smart-construction-도로종합설계실무"
     },
     {
       "name": "드론영상 3D모델링설계실무",
@@ -334,7 +334,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "스마트건설설계전문가",
-      "course_id": "mjc-con-ai-service-드론영상3d모델링설계실무"
+      "course_id": "mjc-con-smart-construction-드론영상3d모델링설계실무"
     },
     {
       "name": "터널해석실무",
@@ -352,7 +352,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "스마트건설설계전문가",
-      "course_id": "mjc-con-ai-service-터널해석실무"
+      "course_id": "mjc-con-smart-construction-터널해석실무"
     },
     {
       "name": "BIM설계실무",
@@ -370,7 +370,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "스마트건설설계전문가",
-      "course_id": "mjc-con-ai-service-bim설계실무"
+      "course_id": "mjc-con-smart-construction-bim설계실무"
     },
     {
       "name": "현장직무훈련OJT",
@@ -388,7 +388,7 @@
       "ncs": false,
       "field_based": false,
       "talent_type": "스마트건설설계전문가",
-      "course_id": "mjc-con-ai-service-현장직무훈련ojt"
+      "course_id": "mjc-con-smart-construction-현장직무훈련ojt"
     }
   ]
 }

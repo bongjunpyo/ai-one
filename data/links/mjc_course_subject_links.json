@@ -3351,6 +3351,116 @@
     }
   },
   {
+    "course_id": "mjc-con-smart-construction-기준점측량및실습",
+    "cert_id": "qnet-2240",
+    "subject": "written:2",
+    "subject_name": "측량 및 토질",
+    "strength": "support",
+    "basis": "keyword_auto",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-드론사진측량학",
+    "cert_id": "qnet-1250",
+    "subject": "written:2",
+    "subject_name": "측량학",
+    "strength": "support",
+    "basis": "keyword_auto",
+    "confidence": "estimated",
+    "matched": [
+      "측량학"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-드론사진측량학",
+    "cert_id": "qnet-2240",
+    "subject": "written:2",
+    "subject_name": "측량 및 토질",
+    "strength": "support",
+    "basis": "keyword_auto",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-응용측량및실습하계",
+    "cert_id": "qnet-2240",
+    "subject": "written:2",
+    "subject_name": "측량 및 토질",
+    "strength": "support",
+    "basis": "keyword_auto",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-측량학및실습",
+    "cert_id": "qnet-1250",
+    "subject": "written:2",
+    "subject_name": "측량학",
+    "strength": "support",
+    "basis": "keyword_auto",
+    "confidence": "estimated",
+    "matched": [
+      "측량학"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-측량학및실습",
+    "cert_id": "qnet-2240",
+    "subject": "written:2",
+    "subject_name": "측량 및 토질",
+    "strength": "support",
+    "basis": "keyword_auto",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-토목시공학하계",
+    "cert_id": "qnet-1250",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공 실무",
+    "strength": "support",
+    "basis": "keyword_auto",
+    "confidence": "estimated",
+    "matched": [
+      "시공"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-토목시공학하계",
+    "cert_id": "qnet-2390",
+    "subject": "written:3",
+    "subject_name": "건설재료 및 시공",
+    "strength": "support",
+    "basis": "keyword_auto",
+    "confidence": "estimated",
+    "matched": [
+      "시공"
+    ],
+    "dept_id": "mjc-con-smart-construction",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
+  },
+  {
     "course_id": "mjc-con-spa-skincare-풋테라피",
     "cert_id": "qnet-7947",
     "subject": "written:2",

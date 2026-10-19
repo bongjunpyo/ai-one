@@ -1,7 +1,7 @@
 {
-  "pairs": 211,
-  "pairs_with_any_link": 107,
-  "links": 703,
+  "pairs": 215,
+  "pairs_with_any_link": 110,
+  "links": 711,
   "core_links": 153,
   "overmatched_subjects": [
     {
@@ -645,6 +645,30 @@
     {
       "dept_id": "mjc-con-ai-service",
       "cert_id": "qnet-6921",
+      "subjects": 5,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-con-smart-construction",
+      "cert_id": "qnet-1250",
+      "subjects": 7,
+      "covered": 2
+    },
+    {
+      "dept_id": "mjc-con-smart-construction",
+      "cert_id": "qnet-1440",
+      "subjects": 6,
+      "covered": 0
+    },
+    {
+      "dept_id": "mjc-con-smart-construction",
+      "cert_id": "qnet-2240",
+      "subjects": 4,
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-con-smart-construction",
+      "cert_id": "qnet-2390",
       "subjects": 5,
       "covered": 1
     },
@@ -1366,8 +1390,8 @@
     }
   ],
   "ncs": {
-    "links": 703,
-    "ncs_target": 354,
+    "links": 711,
+    "ncs_target": 355,
     "unit_match": 28,
     "unit_match_description": 14,
     "talent_mapped": 319,
