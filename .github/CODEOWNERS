@@ -1,0 +1,46 @@
+# AI:ON — 코드 소유자
+#
+# 여기 적힌 사람은 해당 경로가 바뀌는 PR에 자동으로 리뷰어로 붙는다.
+# "자기 영역만 만진다"의 두 번째 방어층. 첫 번째는 CLAUDE.md, 세 번째는 브랜치 보호, 네 번째는 .claude/settings.json.
+#
+# 팀원 GitHub 아이디 (2026-10-19 실존·권한 확인)
+#   @bongjunpyo   봉준표 (jp)  admin · 백엔드·데이터·운영 · 팀장 · 머지
+#   @leedj-cmd    이동제 (dj)  write · 프론트·디자인 · 머지 백업
+#
+# 주의 — CODEOWNERS 는 존재하지 않거나 쓰기 권한이 없는 계정을 조용히 무시한다.
+
+# 기본 — 지정되지 않은 모든 것은 팀장
+*                       @bongjunpyo
+
+# 거버넌스 — 팀장만 승인
+/CLAUDE.md              @bongjunpyo
+/README.md              @bongjunpyo
+/.github/               @bongjunpyo
+/.claude/               @bongjunpyo
+/.githooks/             @bongjunpyo
+/.gitignore             @bongjunpyo
+/.gitattributes         @bongjunpyo
+
+# 계약 — 양쪽이 함께 승인
+/docs/api/              @bongjunpyo @leedj-cmd
+/docs/plan/             @bongjunpyo @leedj-cmd
+
+# 백엔드 · 데이터 · 운영 — jp
+/server/                @bongjunpyo
+/pipeline/              @bongjunpyo
+/data/                  @bongjunpyo
+/tests/                 @bongjunpyo
+/scripts/               @bongjunpyo
+/Dockerfile             @bongjunpyo
+/docker-compose*.yml    @bongjunpyo
+/docker/                @bongjunpyo
+/deploy/                @bongjunpyo
+/pyproject.toml         @bongjunpyo
+/uv.lock                @bongjunpyo
+/alembic.ini            @bongjunpyo
+/docs/ops.md            @bongjunpyo
+/docs/dev-setup.md      @bongjunpyo @leedj-cmd
+
+# 프론트 — dj
+/web/                   @leedj-cmd
+/.github/workflows/web.yml   @leedj-cmd

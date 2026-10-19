@@ -1,0 +1,46 @@
+#!/bin/sh
+#
+# 비밀 값 · 개인정보 파일 커밋 차단
+# 켜기: sh .githooks/setup.sh
+#
+# 파일 이름으로만 막는다. 코드 안에 키를 적으면 못 막는다 — 그건 리뷰가 본다.
+
+RED=''
+BOLD=''
+OFF=''
+if [ -t 2 ]; then RED='\033[31m'; BOLD='\033[1m'; OFF='\033[0m'; fi
+
+STAGED=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$STAGED" ] && exit 0
+
+BAD=""
+for f in $STAGED; do
+  base="${f##*/}"
+  case "$base" in
+    .env|.env.*)                       [ "$base" = ".env.example" ] || BAD="$BAD $f" ;;
+    *.key|*.pem|*.p12|*.jks|*.pfx)     BAD="$BAD $f" ;;
+    id_rsa|id_ed25519|*.ppk)           BAD="$BAD $f" ;;
+    serviceAccountKey.json)            BAD="$BAD $f" ;;
+    *.dump|*.sql.gz|*.backup)          BAD="$BAD $f" ;;   # DB 덤프 — 사용자 데이터가 들어 있다
+  esac
+  case "$f" in
+    data/raw/*)                        BAD="$BAD $f" ;;   # 원본 수집 파일은 Git 밖 (CLAUDE.md 제품 원칙 §5)
+  esac
+done
+
+# 흔한 키 패턴이 추가된 줄에 있으면 막는다 (값은 출력하지 않는다)
+if git diff --cached -U0 -- . ':(exclude)*.lock' ':(exclude)package-lock.json' \
+   | grep -E '^\+' | grep -E -i -q 'DATA_GO_KR_KEY=[A-Za-z0-9%+/=]{20,}|SMTP_PASSWORD=[^ ]{6,}|JWT_SECRET=[^ ]{12,}|FACTCHAT_API_KEY=[^ ]{10,}|-----BEGIN (RSA |OPENSSH |EC )?PRIVATE KEY-----'; then
+  BAD="$BAD (추가된 줄에 비밀 값으로 보이는 패턴)"
+fi
+
+if [ -n "$BAD" ]; then
+  printf "\n${RED}${BOLD}  커밋을 막았습니다 — 비밀 값·원본 데이터로 보이는 변경${OFF}\n\n" >&2
+  for f in $BAD; do printf "    %s\n" "$f" >&2; done
+  printf "\n  한 번 올라가면 히스토리에 남습니다.\n" >&2
+  printf "  키를 폐기하고 새로 발급받는 것 말고는 되돌릴 방법이 없습니다.\n\n" >&2
+  printf "    git restore --staged <파일>\n\n" >&2
+  printf "  정말 필요하면 팀장에게 말하십시오.\n\n" >&2
+  exit 1
+fi
+exit 0

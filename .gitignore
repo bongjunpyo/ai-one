@@ -18,3 +18,4 @@ data/raw/kca/
 data/raw/icqa/
 data/raw/kait/
 data/raw/qnet/eligibility/
+.claude/settings.local.json
