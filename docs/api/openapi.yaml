@@ -57,7 +57,7 @@ paths:
               type: object
               required: [email, purpose]
               properties:
-                email: { type: string, format: email, example: hong@mjc.ac.kr }
+                email: { type: string, format: email, example: hong@itc.mjc.ac.kr, description: '학생 메일 도메인은 schools.email_domains(명지: itc.mjc.ac.kr)' }
                 purpose: { type: string, enum: [signup, reset_password] }
       responses:
         '200':
@@ -490,8 +490,9 @@ paths:
       tags: [catalog]
       summary: 자격증 시험 회차 (캘린더 회차 선택 · 접수일자)
       description: |
-        종목 지정 회차(exam_rounds.cert_id) + 등급 공통 회차(cert_id NULL, 같은 qualgb·등급)를 합쳐 시험 시작일 순으로 준다.
-        Q-Net 밖 자격(어학·민간)은 빈 목록 → 캘린더에서 날짜 직접 입력.
+        종목 지정 회차(exam_rounds.cert_id)가 있으면 **그것만** 시험 시작일 순으로 준다(등급 공통 회차와 합치지 않음 — 합치면 중복).
+        종목 회차가 없을 때만: 산업기사 → 「기사」 등급 공통 회차(cert_id NULL), 기능사 → 빈 목록(종목마다 회차가 달라 등급 회차를 쓸 수 없음).
+        Q-Net 밖 자격(어학·민간)과 시험일정 없는 자격(정보통신산업기사·네트워크관리사·리눅스마스터 등)도 빈 목록 → 캘린더에서 날짜 직접 입력(A7).
       parameters:
         - $ref: '#/components/parameters/CertId'
         - name: year
@@ -1096,19 +1097,32 @@ components:
 
     Eligibility:
       type: object
-      description: 판정이 아닌 안내(명세 기본값 B1). 학생별 응시 가능 시점 계산은 /me/recommendations(엔진 D)에서
+      description: |
+        판정이 아닌 안내(명세 기본값 B1). 등급(certifications.grade)별로 DB 표 grade_eligibility에서 읽는다(Q-Net 「응시자격별 안내」 원문·정의·전문대 학생용 요약·출처·확인일).
+        기능사 = 제한 없음 · 산업기사 = 경로 8개 · 기사 = 경로 10개(전문대 졸업(예정)만으로는 응시 불가, 전공심화 학사학위자는 대학졸업자로 봄).
+        학생별 응시 가능 시점 계산은 /me/recommendations(엔진 D)에서.
       required: [summary, paths, related_depts_text, judged, source]
       properties:
-        summary: { type: string, example: '관련학과 전문대학 졸업(예정)자부터 응시 가능 — 3년제는 3학년, 2년제는 2학년 필기시험일부터' }
+        summary: { type: string, description: '등급별 전문대 학생용 요약(grade_eligibility.summary)', example: '관련학과 전문대학 졸업(예정)자부터 응시 가능 — 3년제는 3학년, 2년제는 2학년 필기시험일부터' }
         paths:
           type: array
-          description: 등급별 공통 응시 경로
+          description: 등급별 응시 경로 전부(원문 순서)
           items:
             type: object
-            required: [label, judgeable]
+            required: [label, kind, judgeable]
             properties:
-              label: { type: string, example: 관련학과 전문대학 졸업자 또는 졸업예정자 }
+              label: { type: string, description: Q-Net 원문, example: '관련학과 전문대학(2·3년제) 졸업자 또는 졸업예정자' }
+              kind: { type: string, enum: [education, cert, experience, training, competition, foreign], description: '학력 · 다른 자격 · 실무경력 · 훈련과정 · 기능경기대회 · 외국 자격' }
               judgeable: { type: boolean, description: '서비스 데이터로 판정 가능한 경로인지(실무경력 등은 false)' }
+        definitions:
+          type: array
+          description: '용어 정의(졸업예정자 = 필기시험일 현재 최종 학년 재학 등). grade_eligibility.definitions'
+          items:
+            type: object
+            required: [term, text]
+            properties:
+              term: { type: string, example: 졸업예정자 }
+              text: { type: string }
         related_depts_text: { type: [string, 'null'], description: Q-Net 자격정보 '관련학과' 원문 }
         judged: { type: boolean, const: false }
         source: { type: string, example: 'Q-Net 응시자격 안내(등급별) · Q-Net 종목별 자격정보' }
@@ -1169,6 +1183,20 @@ components:
         issuer: { type: [string, 'null'], description: '발급기관. Q-Net 종목은 비어 있을 수 있음', example: 한국산업인력공단 }
         issuer_checked: { type: boolean }
         aliases: { type: array, items: { type: string }, example: [정보처리기능사] }
+        ladder:
+          type: array
+          description: '같은 직무의 자격 단계(certifications.ladder_key), 낮은 등급부터. 이 자격 자신도 포함. 단계가 하나뿐이면 빈 배열'
+          items:
+            type: object
+            required: [grade, cert_id, name]
+            properties:
+              grade: { type: string, example: 기능사 }
+              cert_id: { type: string, example: qnet-6921 }
+              name: { type: string, example: 프로그래밍기능사 }
+          example:
+            - { grade: 기능사, cert_id: qnet-6921, name: 프로그래밍기능사 }
+            - { grade: 산업기사, cert_id: qnet-2290, name: 정보처리산업기사 }
+            - { grade: 기사, cert_id: qnet-1320, name: 정보처리기사 }
         eligibility: { $ref: '#/components/schemas/Eligibility' }
         subjects:
           type: object

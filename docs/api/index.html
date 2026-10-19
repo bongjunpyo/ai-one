@@ -55,7 +55,7 @@
 </style>
 </head>
 <body>
-<p class="meta">작성 2026-10-18 · 브랜치 <code>docs/api-spec</code> · 기준: <code>feat/data-pipeline</code>(PR #10) <code>server/db/models.py</code> 17개 표 · Figma 화면 01~05 · 기계용 명세 <a href="openapi.yaml"><code>openapi.yaml</code></a> (OpenAPI 3.1, Redocly lint 통과)</p>
+<p class="meta">작성 2026-10-18 · 브랜치 <code>docs/api-spec</code> · 기준: <code>feat/data-pipeline</code>(PR #10) <code>server/db/models.py</code> 17개 표 · Figma 화면 01~05 · 기계용 명세 <a href="openapi.yaml"><code>openapi.yaml</code></a> (OpenAPI 3.1, Redocly lint 통과) · 10-19 jp 대조 반영: 회차 규칙 · 응시 요건 DB(grade_eligibility) · 자격 단계(ladder) · 학생 메일 도메인 itc.mjc.ac.kr · 마이그레이션 0006</p>
 <h1>API 명세 초안 — 로그인 · 로드맵 · 자격증 · 캘린더</h1>
 <p>Figma 5개 화면(로그인 전/후 헤더, 학과→직무 로드맵, 자격증, 캘린더)을 움직이는 API와, 데이터 모델 문서 §10의 대조 목록(이수 체크·자격증 상태·대외활동·포트폴리오 PDF·탈퇴)을 정리한 초안입니다. 경로·필드는 FastAPI 구현 때 이 문서와 <code>openapi.yaml</code>을 같이 고칩니다. 판정·계산은 계속 코드가 하고, 과목↔시험과목 연결은 <span class="badge draft">추정</span>/<span class="badge ok">확정</span>을 응답에 그대로 내려줍니다.</p>
 
@@ -161,7 +161,7 @@
 <h3>기본값 B1~B10 (명세 작성 중 정함 — 이의 있으면 말해 주세요)</h3>
 <div class="tbl"><table>
 <tr><th>#</th><th>내용</th><th>이유</th></tr>
-<tr><td>B1</td><td><b>응시 요건은 안내</b>(판정 아님): 등급별 공통 경로 문구 + Q-Net '관련학과' 원문(<code>related_depts</code>). <code>judged: false</code></td><td>종목별 응시자격 표(eligibility_paths)가 아직 없음. 학생별 "언제부터 응시 가능"은 엔진 D(<code>/me/recommendations</code>)에서</td></tr>
+<tr><td>B1</td><td><b>응시 요건은 안내</b>(판정 아님): 등급별 경로 전부(DB <code>grade_eligibility</code>, Q-Net 원문·정의·요약·출처) + Q-Net '관련학과' 원문(<code>related_depts</code>). 경로마다 <code>kind</code>·<code>judgeable</code>. <code>judged: false</code></td><td>10-19 jp 대조: 기능사 제한 없음 · 산업기사 8경로 · 기사 10경로(전문대 졸업(예정)만으로는 기사 응시 불가). 학생별 "언제부터 응시 가능"은 엔진 D(<code>/me/recommendations</code>)에서 — "전 과정의 1/2 이상 이수자" 정의는 Q-Net 확인 전</td></tr>
 <tr><td>B2</td><td>인증 세부: access 15분 / refresh 14일 회전, 로그인 5회 실패 15분 잠금, 비밀번호 재설정·변경 시 다른 기기 로그아웃, 비밀번호 해시는 argon2id</td><td>v2 §10 세션 규칙 계승</td></tr>
 <tr><td>B3</td><td><b>색 진하기</b> = 그날을 기간(공부기간·프로젝트 기간)으로 덮는 일정 수 <code>load</code>, <code>level = min(load, 4)</code>. 응시일·마감일은 진하기에 안 넣고 마커(<code>key_dates</code>)</td><td>Figma CalendarDay Heat 0~4와 1:1. 규칙을 서버 한 곳에 둬서 테스트 가능</td></tr>
 <tr><td>B4</td><td>로드맵은 학기 전부를 한 번에 응답, 학기 칩 클릭은 호출 없음</td><td>학과당 과목 수십 개라 작음. 칩 누를 때마다 기다리지 않음</td></tr>
@@ -294,16 +294,25 @@
 <pre>{
   "cert_id": "qnet-2290", "name": "정보처리산업기사", "grade": "산업기사", "kind": "exam",
   "source": "qnet_tech", "issuer": null, "issuer_checked": true, "aliases": [],
-  "eligibility": {                                         ← 응시 요건 (안내)
+  "ladder": [                                              ← 자격 단계 (certifications.ladder_key)
+    { "grade": "기능사", "cert_id": "qnet-6921", "name": "프로그래밍기능사" },
+    { "grade": "산업기사", "cert_id": "qnet-2290", "name": "정보처리산업기사" },
+    { "grade": "기사", "cert_id": "qnet-1320", "name": "정보처리기사" }
+  ],
+  "eligibility": {                                         ← 응시 요건 (안내, DB grade_eligibility)
     "summary": "관련학과 전문대학 졸업(예정)자부터 응시 가능 — 3년제는 3학년, 2년제는 2학년 필기시험일부터",
-    "paths": [
-      { "label": "관련학과 전문대학 졸업자 또는 졸업예정자", "judgeable": true },
-      { "label": "기능사 취득 후 동일·유사 직무분야 실무 1년", "judgeable": false },
-      { "label": "동일·유사 직무분야 실무 2년", "judgeable": false }
+    "paths": [                                             ← 산업기사는 8개 (일부만 적음)
+      { "label": "관련학과 전문대학(2·3년제) 졸업자 또는 졸업예정자", "kind": "education", "judgeable": true },
+      { "label": "관련학과 대학 졸업자 또는 졸업예정자", "kind": "education", "judgeable": true },
+      { "label": "다른 종목 산업기사 등급 이상 취득자", "kind": "cert", "judgeable": true },
+      { "label": "기능사 등급 이상 취득 후 동일·유사 직무분야 실무 1년", "kind": "experience", "judgeable": false },
+      { "label": "동일·유사 직무분야 실무 2년", "kind": "experience", "judgeable": false },
+      …
     ],
+    "definitions": [ { "term": "졸업예정자", "text": "필기시험일 현재 최종 학년 재학 중인 사람 …" } ],
     "related_depts_text": "모든학과 응시가능",
     "judged": false,
-    "source": "Q-Net 응시자격 안내(등급별) · Q-Net 종목별 자격정보"
+    "source": "Q-Net 응시자격별 안내 (확인 2026-10-19)"
   },
   "subjects": {                                            ← 과목
     "written": [
@@ -333,7 +342,7 @@
   ],
   "data_as_of": { "schedule_years": [2026], "note": "2027년 일정은 Q-Net 공고 전" }
 }</pre>
-<p class="small">정보처리산업기사는 Q-Net에 "기사" 등급 회차로 나옵니다(기사·산업기사 공통 회차). 2026-3회는 정기 접수와 빈자리 추가접수가 두 행이라 적재 때 한 회차로 합쳐진 것(<code>written_reg_extra</code>)입니다.</p>
+<p class="small">정보처리산업기사는 자기 종목 회차(cert_id 지정)가 따로 있어 그것만 씁니다(등급 공통 회차와 합치지 않음). 2026-3회는 정기 접수와 빈자리 추가접수가 두 행이라 적재 때 한 회차로 합쳐진 것(<code>written_reg_extra</code>)입니다.</p>
 
 <h3>POST /me/events — 자격증 일정 (회차 선택)</h3>
 <pre>요청
@@ -365,7 +374,7 @@
 
 <!-- ───────────────────────── 6 -->
 <h2 id="schema">6. DB 스키마 변경 요청 <span class="badge todo">봉준표 확인</span></h2>
-<p>지금 17개 표로 되는 것: 학과·직무(talent_type)·로드맵·자격증 목록·상세·회차·2부 전부. 아래는 <b>로그인(A1)과 캘린더</b> 때문에 필요한 것입니다. Alembic 0004 한 개로 제안합니다.</p>
+<p>지금 17개 표로 되는 것: 학과·직무(talent_type)·로드맵·자격증 목록·상세·회차·2부 전부. 아래는 <b>로그인(A1)과 캘린더</b> 때문에 필요한 것입니다. jp가 <code>0004</code>(certifications.ladder_key) · <code>0005</code>(grade_eligibility)를 먼저 썼으므로 <b>Alembic 0006</b> 한 개로 제안합니다.</p>
 <pre>-- 1) 비밀번호 (A1)
 ALTER TABLE users ADD COLUMN password_hash text NOT NULL;          -- argon2id. 기존 행 없음(사용자 데이터 아직 0)
 
@@ -423,9 +432,10 @@ CREATE INDEX ON user_events USING gist (period);</pre>
 <tr><td>RoadmapCourse.helps</td><td>course_exam_subject_links ⨝ exam_subjects ⨝ certifications</td><td>links.course_id는 교육과정 연도와 무관한 id → 같은 이름 과목은 연도 상관없이 같은 연결</td></tr>
 <tr><td>RoadmapCourse.my_status</td><td>user_courses</td><td>내 학과일 때만</td></tr>
 <tr><td>CertCard</td><td>dept_profile_certs(raw, cert_id) ⨝ certifications</td><td>relevance = 그 학과 과목과의 links 집계</td></tr>
-<tr><td>CertDetail.eligibility</td><td>certifications.grade(등급 공통 문구, 서버 상수) + related_depts</td><td>B1</td></tr>
+<tr><td>CertDetail.eligibility</td><td>grade_eligibility(등급 = certifications.grade) + certifications.related_depts</td><td>B1. 서버 상수 아님</td></tr>
+<tr><td>CertDetail.ladder</td><td>certifications.ladder_key가 같은 종목, grade 순</td><td>ladder_key NULL이면 빈 배열</td></tr>
 <tr><td>CertDetail.subjects</td><td>exam_subjects (phase, ord)</td><td>linked_courses는 dept_id의 교육과정 과목만</td></tr>
-<tr><td>Round</td><td>exam_rounds — cert_id 지정 + cert_id NULL인 등급 공통(qualgb·등급 일치)</td><td>status는 오늘 기준 계산</td></tr>
+<tr><td>Round</td><td>exam_rounds — cert_id 지정 회차만. 없을 때만 산업기사 → 「기사」 등급 공통 회차, 기능사 → 빈 목록</td><td>status는 오늘 기준 계산. 합치면 중복(10-19 jp)</td></tr>
 <tr><td>Event · DayLoad</td><td>user_events</td><td>DayLoad는 서버 계산(B3)</td></tr>
 </table></div>
 
@@ -452,13 +462,13 @@ CREATE INDEX ON user_events USING gist (period);</pre>
 <div class="tbl"><table>
 <tr><th>항목</th><th>누가</th><th>왜</th></tr>
 <tr><td>A1(비밀번호 로그인)으로 v2 결정 9 수정 — 팀 확정</td><td>팀</td><td>"로그인할 때마다 인증번호"에서 바뀜. §6 스키마 변경과 한 쌍</td></tr>
-<tr><td>§6 스키마 변경 (password_hash · email_verifications · auth_refresh_tokens · user_events)</td><td>봉준표</td><td>Alembic 0004</td></tr>
+<tr><td>§6 스키마 변경 (password_hash · email_verifications · auth_refresh_tokens · user_events)</td><td>봉준표</td><td>Alembic 0006 (0004·0005는 ladder_key·grade_eligibility)</td></tr>
 <tr><td>가입 · 비밀번호 찾기 화면 Figma 제작</td><td>이동제</td><td>로그인 모달의 "회원가입하러가기" 다음 화면이 없음. 단계: 이메일 → 인증번호 → 비밀번호·학과·입학년도·학년·동의</td></tr>
 <tr><td>캘린더 화면(05) Figma 마무리</td><td>이동제</td><td>05는 Figma MCP 호출 한도로 미완. 일정 추가 모달(종류 · 자격증 고르기 · 회차 · 기간 · 응시일/마감일)도 필요</td></tr>
 <tr><td>02 홈(로그인 후) 본문</td><td>팀</td><td>지금은 헤더만 정해짐. <code>/me/todo</code>(접수 임박·마감)를 홈에 둘지</td></tr>
 <tr><td>B10 캘린더 자격증 일정 ↔ 내 자격증 상태 연동</td><td>팀</td><td>연동하면 일정 추가 시 "준비 중"으로 자동 저장(포트폴리오·추천에 반영)</td></tr>
 <tr><td>학과 안내 자격 중 해석 못 한 것</td><td>봉준표</td><td>학과 자격 문자열 301종 중 171종만 cert_id로 해석 → 나머지는 "상세 정보 준비 중" 카드(A6)</td></tr>
-<tr><td>학과 소개 페이지 없는 학과</td><td>—</td><td>자유전공 3개 · 전공심화 엔터비즈니스는 자격증 목록이 빈 배열 + note</td></tr>
+<tr><td>학과 소개 페이지 없는 학과</td><td>—</td><td>전공심화 엔터비즈니스는 자격증 목록이 빈 배열 + note (자유전공 3개는 팀 결정으로 데이터에서 제외 — <code>/depts</code>에 안 나옴)</td></tr>
 <tr><td>교양 필수(인성채플 · 성경과삶)를 로드맵에 넣을지</td><td>팀</td><td>교과과정표가 전공 중심이라 로드맵에 교양이 거의 없음. grad_rules.required_courses로 학기 배치할 수 있음</td></tr>
 <tr><td>계절학기 과목 표시</td><td>이동제</td><td><code>session</code>(summer/winter) 값이 있는 과목을 학기 칩 안에 둘지 따로 둘지</td></tr>
 <tr><td>인증 메일 발송 수단</td><td>봉준표</td><td>SMTP(학교 계정?) 또는 메일 서비스. 해커톤 <code>mailer.py</code> 재사용 여부</td></tr>
