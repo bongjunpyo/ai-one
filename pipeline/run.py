@@ -17,7 +17,7 @@ from pathlib import Path
 from pipeline.certs import build_index, resolve_many
 from pipeline.links import build_links, drop_overbroad, link_report
 from pipeline.env import load_env
-from pipeline.profiles import cert_report, link_profiles, referenced_certs
+from pipeline.profiles import cert_report, is_excluded_page, link_profiles, referenced_certs
 from pipeline.sources import mjc_board, mjc_faculty, qnet
 from pipeline.sources.mjc_curricula import build_curriculum, dept_id_for
 
@@ -39,15 +39,20 @@ def load_cert_dict(dict_dir: Path) -> list[dict]:
 def step_mjc_faculty(a) -> None:
     out, raw = Path(a.out), Path(a.raw)
     raw.mkdir(parents=True, exist_ok=True)
-    profiles = []
+    units = json.loads(Path(a.units).read_text(encoding="utf-8"))
+    profiles, excluded = [], []
     for page in (mjc_faculty.load_raw(raw) if a.from_raw else mjc_faculty.crawl()):
         (raw / f"{page['code']}.html").write_text(page.pop("html"), encoding="utf-8")
+        if is_excluded_page(page, units):      # 서비스에서 뺀 프로그램(계약학과)의 페이지 — 원문은 남기고 변환 결과는 지운다
+            (out / f"{page['code']}.json").unlink(missing_ok=True)
+            excluded.append(page["code"])
+            continue
         _dump(out / f"{page['code']}.json", page)
         profiles.append(page)
     dept_ids = sorted({f.stem for f in Path(a.curricula).glob("*/*/*.json") if not f.stem.startswith("_")})
-    links = link_profiles(dept_ids, profiles, json.loads(Path(a.units).read_text(encoding="utf-8")))
+    links = link_profiles(dept_ids, profiles, units)
     _dump(out / "_links.json", links)
-    report = {"pages": len(profiles),
+    report = {"pages": len(profiles), "excluded_pages": sorted(excluded),
               "missing_sections": {p["code"]: p["missing_sections"] for p in profiles if p["missing_sections"]},
               "unlinked_depts": [d for d, c in links.items() if c is None],
               "certificates": cert_report(profiles, build_index(load_cert_dict(Path(a.dict))))}
@@ -127,9 +132,13 @@ def step_mjc_curricula(a) -> None:
     units = json.loads(Path(a.units).read_text(encoding="utf-8"))
     files, skipped, written = [], [], {}
     excluded = set(units.get("excluded", []))      # 서비스에서 뺀 학과(dept_id) — 원본이 있어도 변환하지 않는다
+    excluded_programs = set(units.get("excluded_programs", []))   # 프로그램째 뺀다(계약학과) — 새 학과가 생겨도 같이 빠진다
     for e in json.loads((raw / "manifest.json").read_text(encoding="utf-8")):
         if not e["file"].lower().endswith(".pdf"):
             skipped.append({"file": e["file"], "reason": "not pdf"})
+            continue
+        if e["program"] in excluded_programs:
+            skipped.append({"file": e["file"], "reason": f"excluded program: {e['program']}"})
             continue
         dept_id, _ = dept_id_for("mjc", e["program"], e["unit"], units)
         if dept_id in excluded:

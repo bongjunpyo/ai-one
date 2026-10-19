@@ -1,8 +1,8 @@
 {
-  "pairs": 218,
-  "pairs_with_any_link": 114,
-  "links": 921,
-  "core_links": 242,
+  "pairs": 201,
+  "pairs_with_any_link": 99,
+  "links": 808,
+  "core_links": 224,
   "overmatched_subjects": [
     {
       "dept_id": "mjc-civil",
@@ -14,18 +14,6 @@
       "dept_id": "mjc-civil",
       "cert_id": "qnet-2240",
       "subject": "written:2",
-      "courses": 9
-    },
-    {
-      "dept_id": "mjc-con-smart-construction",
-      "cert_id": "qnet-1250",
-      "subject": "practical:1",
-      "courses": 9
-    },
-    {
-      "dept_id": "mjc-con-smart-construction",
-      "cert_id": "qnet-2240",
-      "subject": "practical:1",
       "courses": 9
     },
     {
@@ -617,108 +605,6 @@
       "cert_id": "qnet-2600",
       "subjects": 5,
       "covered": 5
-    },
-    {
-      "dept_id": "mjc-con-ai-bigdata",
-      "cert_id": "icqa-network",
-      "subjects": 5,
-      "covered": 0
-    },
-    {
-      "dept_id": "mjc-con-ai-bigdata",
-      "cert_id": "kait-linux",
-      "subjects": 3,
-      "covered": 0
-    },
-    {
-      "dept_id": "mjc-con-ai-bigdata",
-      "cert_id": "kca-infocomm-industrial",
-      "subjects": 5,
-      "covered": 1
-    },
-    {
-      "dept_id": "mjc-con-ai-bigdata",
-      "cert_id": "qnet-2290",
-      "subjects": 4,
-      "covered": 4
-    },
-    {
-      "dept_id": "mjc-con-ai-content",
-      "cert_id": "qnet-9545",
-      "subjects": 5,
-      "covered": 1
-    },
-    {
-      "dept_id": "mjc-con-ai-music-content",
-      "cert_id": "qnet-7796",
-      "subjects": 3,
-      "covered": 1
-    },
-    {
-      "dept_id": "mjc-con-ai-music-content",
-      "cert_id": "qnet-9545",
-      "subjects": 5,
-      "covered": 1
-    },
-    {
-      "dept_id": "mjc-con-ai-service",
-      "cert_id": "icqa-network",
-      "subjects": 5,
-      "covered": 1
-    },
-    {
-      "dept_id": "mjc-con-ai-service",
-      "cert_id": "qnet-6921",
-      "subjects": 5,
-      "covered": 1
-    },
-    {
-      "dept_id": "mjc-con-smart-construction",
-      "cert_id": "qnet-1250",
-      "subjects": 7,
-      "covered": 5
-    },
-    {
-      "dept_id": "mjc-con-smart-construction",
-      "cert_id": "qnet-1380",
-      "subjects": 6,
-      "covered": 5
-    },
-    {
-      "dept_id": "mjc-con-smart-construction",
-      "cert_id": "qnet-1440",
-      "subjects": 6,
-      "covered": 1
-    },
-    {
-      "dept_id": "mjc-con-smart-construction",
-      "cert_id": "qnet-1750",
-      "subjects": 5,
-      "covered": 2
-    },
-    {
-      "dept_id": "mjc-con-smart-construction",
-      "cert_id": "qnet-2240",
-      "subjects": 4,
-      "covered": 3
-    },
-    {
-      "dept_id": "mjc-con-smart-construction",
-      "cert_id": "qnet-2330",
-      "subjects": 5,
-      "covered": 4
-    },
-    {
-      "dept_id": "mjc-con-smart-construction",
-      "cert_id": "qnet-2390",
-      "subjects": 5,
-      "covered": 1
-    },
-    {
-      "dept_id": "mjc-con-spa-skincare",
-      "cert_id": "qnet-7947",
-      "subjects": 6,
-      "covered": 2
     },
     {
       "dept_id": "mjc-cse",
@@ -1432,13 +1318,13 @@
     }
   ],
   "ncs": {
-    "links": 921,
-    "ncs_target": 410,
+    "links": 808,
+    "ncs_target": 362,
     "unit_match": 32,
-    "unit_match_description": 32,
-    "talent_mapped": 360,
-    "subclass_agree": 290,
-    "subclass_disagree": 70
+    "unit_match_description": 30,
+    "talent_mapped": 330,
+    "subclass_agree": 264,
+    "subclass_disagree": 66
   },
   "criteria_today": "2026-10-19",
   "criteria_versions": {

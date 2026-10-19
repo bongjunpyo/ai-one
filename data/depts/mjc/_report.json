@@ -1,5 +1,14 @@
 {
-  "pages": 38,
+  "pages": 31,
+  "excluded_pages": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07"
+  ],
   "missing_sections": {
     "C07": [
       "careers"
@@ -15,18 +24,10 @@
     "mjc-adv-enter"
   ],
   "certificates": {
-    "unique_strings": 298,
-    "resolved": 174,
-    "unresolved": 124,
+    "unique_strings": 257,
+    "resolved": 159,
+    "unresolved": 98,
     "unresolved_top": [
-      {
-        "raw": "미용사 면허증 발급",
-        "pages": 2
-      },
-      {
-        "raw": "1인 미디어크리에이터",
-        "pages": 1
-      },
       {
         "raw": "AI 프롬프트전문가",
         "pages": 1
@@ -60,10 +61,6 @@
         "pages": 1
       },
       {
-        "raw": "PC활용능력시험",
-        "pages": 1
-      },
-      {
         "raw": "TAT",
         "pages": 1
       },
@@ -81,10 +78,6 @@
       },
       {
         "raw": "건강운동관리사",
-        "pages": 1
-      },
-      {
-        "raw": "검색광고마케터",
         "pages": 1
       },
       {
@@ -156,10 +149,6 @@
         "pages": 1
       },
       {
-        "raw": "네일아티스트자격증",
-        "pages": 1
-      },
-      {
         "raw": "노인스포츠지도사",
         "pages": 1
       },
@@ -169,14 +158,6 @@
       },
       {
         "raw": "독서지도사 자격인증서",
-        "pages": 1
-      },
-      {
-        "raw": "두피전문가",
-        "pages": 1
-      },
-      {
-        "raw": "드론관제사",
         "pages": 1
       },
       {
@@ -204,19 +185,47 @@
         "pages": 1
       },
       {
-        "raw": "디지털 영상 편집자",
-        "pages": 1
-      },
-      {
-        "raw": "라이브커머스 전문가",
-        "pages": 1
-      },
-      {
         "raw": "메디컬스킨케어매니져",
         "pages": 1
       },
       {
         "raw": "메이크업 1·2·3급",
+        "pages": 1
+      },
+      {
+        "raw": "메이크업 국가기술 자격증",
+        "pages": 1
+      },
+      {
+        "raw": "모바일앱개발전문가",
+        "pages": 1
+      },
+      {
+        "raw": "모발두피관리 1·2·3급",
+        "pages": 1
+      },
+      {
+        "raw": "미용사면허증",
+        "pages": 1
+      },
+      {
+        "raw": "바디페인팅 자격증",
+        "pages": 1
+      },
+      {
+        "raw": "병원행정사",
+        "pages": 1
+      },
+      {
+        "raw": "보험심사평가사",
+        "pages": 1
+      },
+      {
+        "raw": "부동산자산관리사(CPM)",
+        "pages": 1
+      },
+      {
+        "raw": "비서자격증",
         "pages": 1
       }
     ]

@@ -44,3 +44,11 @@ def test_contract_smart_construction_and_ai_service_are_separate_depts():
     profiles = [{"code": "F01", "dept_name": "스마트건설공학과"}, {"code": "F07", "dept_name": "AI융합서비스학과"}]
     assert link_profiles(["mjc-con-smart-construction", "mjc-con-ai-service"], profiles, units) == {
         "mjc-con-smart-construction": "F01", "mjc-con-ai-service": "F07"}
+
+
+def test_excluded_page_is_decided_by_program_only():
+    from pipeline.profiles import is_excluded_page
+    units = {"excluded_programs": ["contract"], "excluded": ["mjc-hair"]}
+    assert is_excluded_page({"code": "F02"}, units)
+    assert not is_excluded_page({"code": "D08"}, units)     # 학과(excluded)만 뺐다고 공유 페이지(profile_overrides)까지 지우지 않는다
+    assert not is_excluded_page({"code": "F02"}, {})
