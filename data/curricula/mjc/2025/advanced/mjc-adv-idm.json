@@ -1,0 +1,286 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-idm",
+  "dept_name": "산업경영공학과",
+  "program": "advanced",
+  "entry_year": 2025,
+  "years": 2,
+  "source": {
+    "title": "2025학년도 전공심화 교과과정표(산업경영공학과)",
+    "data_idx": "BD0000000531",
+    "file": "2025/advanced/산업경영공학과_BF0000000592.pdf",
+    "sha256": "3d01629c73ad5ce5268cf0eda93dca61bf5fad7d19e2d51680e382ab7dee059e"
+  },
+  "courses": [
+    {
+      "name": "유통물류관리",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "SCM전문가",
+      "course_id": "mjc-adv-idm-유통물류관리"
+    },
+    {
+      "name": "국제물류론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "SCM전문가",
+      "course_id": "mjc-adv-idm-국제물류론"
+    },
+    {
+      "name": "소비자행동론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "SCM전문가",
+      "course_id": "mjc-adv-idm-소비자행동론"
+    },
+    {
+      "name": "시장조사론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "SCM전문가",
+      "course_id": "mjc-adv-idm-시장조사론"
+    },
+    {
+      "name": "유통마케팅론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "SCM전문가",
+      "course_id": "mjc-adv-idm-유통마케팅론"
+    },
+    {
+      "name": "복합운송론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "SCM전문가",
+      "course_id": "mjc-adv-idm-복합운송론"
+    },
+    {
+      "name": "경영기획론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "SCM전문가",
+      "course_id": "mjc-adv-idm-경영기획론"
+    },
+    {
+      "name": "금융공학",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "SCM전문가",
+      "course_id": "mjc-adv-idm-금융공학"
+    },
+    {
+      "name": "상권분석론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "SCM전문가",
+      "course_id": "mjc-adv-idm-상권분석론"
+    },
+    {
+      "name": "기업진단론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "SCM전문가",
+      "course_id": "mjc-adv-idm-기업진단론"
+    },
+    {
+      "name": "마케팅분석실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "SCM전문가",
+      "course_id": "mjc-adv-idm-마케팅분석실습"
+    },
+    {
+      "name": "유통정보",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "SCM전문가",
+      "course_id": "mjc-adv-idm-유통정보"
+    },
+    {
+      "name": "인사조직관리",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "SCM전문가",
+      "course_id": "mjc-adv-idm-인사조직관리"
+    },
+    {
+      "name": "창의설계실습캡스톤디자인",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "SCM전문가",
+      "course_id": "mjc-adv-idm-창의설계실습캡스톤디자인"
+    },
+    {
+      "name": "국제물류영어",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "SCM전문가",
+      "course_id": "mjc-adv-idm-국제물류영어"
+    }
+  ]
+}

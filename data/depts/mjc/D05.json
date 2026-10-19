@@ -1,0 +1,20 @@
+{
+  "code": "D05",
+  "url": "https://www.mjc.ac.kr/faculty/facultyIntro.do?facultyType=D05&facultyContent=01",
+  "dept_name": "실용음악과",
+  "certificates": [],
+  "certificates_note": [],
+  "careers_text": "교수, 아티스트, 콘서트 연주자, 방송음악/영화음악/대중음악 작·편곡가, 컴퓨터음악 프로그래머, 음반 기획자, 보컬 트레이너 등",
+  "talent_types": [
+    {
+      "name": "실용음악 전문인",
+      "ncs_job": "실용음악",
+      "description": "곡을 솔로 및 합주로 공연하는 일, 노랫말, 선율, 음원 등의 실용음악콘텐츠를 창작하는 작곡, 편곡하 는 일을 수행 음반, 영화, 게임, 공연 등 문화콘텐츠 산업분야에서, 음악을 제작할 목적으로 콘셉트 기획, 곡 선정, 세션 및 녹음 실 섭외, 사운드 체크 등 기획 단계부터 마무리 작업에 이르는 전체 제작과정을 총괄, 지휘, 감독하는 음악프로듀 싱 일을 수행"
+    }
+  ],
+  "talent_text": null,
+  "partners": [],
+  "missing_sections": [
+    "certificates"
+  ]
+}

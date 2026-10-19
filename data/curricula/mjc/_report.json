@@ -1,0 +1,1717 @@
+{
+  "parsed": 188,
+  "skipped": [
+    {
+      "file": "2026/regular/자유전공학과_BF0000000654.pdf",
+      "reason": "excluded: mjc-free"
+    },
+    {
+      "file": "2025/regular/자유전공학부 자유전공학과_BF0000000616.pdf",
+      "reason": "excluded: mjc-free"
+    },
+    {
+      "file": "2025/regular/경영·휴먼라이프학부 자유전공학과_BF0000000617.pdf",
+      "reason": "excluded: mjc-free-biz"
+    },
+    {
+      "file": "2025/regular/AI·SW융합학부 자유전공학과_BF0000000618.pdf",
+      "reason": "excluded: mjc-free-aisw"
+    }
+  ],
+  "files": [
+    {
+      "file": "2026/contract/AI뮤직콘텐츠기획과_BF0000000684.pdf",
+      "dept_id": "mjc-con-ai-music-content",
+      "entry_year": 2026,
+      "program": "contract",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2026/contract/스파･메디컬스킨케어과_BF0000000683.pdf",
+      "dept_id": "mjc-con-spa-skincare",
+      "entry_year": 2026,
+      "program": "contract",
+      "courses": 23,
+      "credits": 64,
+      "issues": []
+    },
+    {
+      "file": "2026/contract/헤어･메이크업과_BF0000000682.pdf",
+      "dept_id": "mjc-con-hair-makeup",
+      "entry_year": 2026,
+      "program": "contract",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2026/contract/AI콘텐츠융합과_BF0000000681.pdf",
+      "dept_id": "mjc-con-ai-content",
+      "entry_year": 2026,
+      "program": "contract",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2026/contract/AI융합서비스학과_BF0000000680.pdf",
+      "dept_id": "mjc-con-ai-service",
+      "entry_year": 2026,
+      "program": "contract",
+      "courses": 23,
+      "credits": 69,
+      "issues": []
+    },
+    {
+      "file": "2026/contract/AI·빅데이터학과_BF0000000679.pdf",
+      "dept_id": "mjc-con-ai-bigdata",
+      "entry_year": 2026,
+      "program": "contract",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/요양보건관리전공_BF0000000678.pdf",
+      "dept_id": "mjc-adv-medinfo-care",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 15,
+      "credits": 36,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/엔터비즈니스학과_BF0000000677.pdf",
+      "dept_id": "mjc-adv-enter",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/연극영상학과_BF0000000676.pdf",
+      "dept_id": "mjc-adv-acting",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 8,
+      "credits": 24,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/사회체육학과_BF0000000675.pdf",
+      "dept_id": "mjc-adv-sls",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 18,
+      "credits": 44,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/보건의료정보학과_BF0000000674.pdf",
+      "dept_id": "mjc-adv-medinfo",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 14,
+      "credits": 42,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/뷰티매니지먼트학과_BF0000000673.pdf",
+      "dept_id": "mjc-adv-beauty",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 31,
+      "credits": 93,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/커뮤니케이션디자인학과_BF0000000672.pdf",
+      "dept_id": "mjc-adv-mjcd",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 15,
+      "credits": 45,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/패션·리빙디자인학과_BF0000000671.pdf",
+      "dept_id": "mjc-adv-패션리빙디자인과",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 20,
+      "credits": 60,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/산업디자인학과_BF0000000670.pdf",
+      "dept_id": "mjc-adv-iid",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 8,
+      "credits": 24,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/청소년교육상담학과_BF0000000669.pdf",
+      "dept_id": "mjc-adv-yde",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 18,
+      "credits": 54,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/유아교육학과_BF0000000668.pdf",
+      "dept_id": "mjc-adv-ece",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 6,
+      "credits": 18,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/문예창작학과_BF0000000667.pdf",
+      "dept_id": "mjc-adv-mjccrw",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/사회복지학과_BF0000000666.pdf",
+      "dept_id": "mjc-adv-swd",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/부동산경영학과_BF0000000665.pdf",
+      "dept_id": "mjc-adv-rem",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 15,
+      "credits": 45,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/경영학과_BF0000000664.pdf",
+      "dept_id": "mjc-adv-ceo",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/드론정보공학과_BF0000000663.pdf",
+      "dept_id": "mjc-adv-droneinfo",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 6,
+      "credits": 18,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/지적공간정보학과_BF0000000662.pdf",
+      "dept_id": "mjc-adv-jijuk",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/토목공학과_BF0000000661.pdf",
+      "dept_id": "mjc-adv-civil",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/전기공학과_BF0000000660.pdf",
+      "dept_id": "mjc-adv-electrical",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 15,
+      "credits": 45,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/산업경영공학과_BF0000000659.pdf",
+      "dept_id": "mjc-adv-idm",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 14,
+      "credits": 42,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/정보통신공학과_BF0000000658.pdf",
+      "dept_id": "mjc-adv-itc",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 6,
+      "credits": 18,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/전자공학과_BF0000000657.pdf",
+      "dept_id": "mjc-adv-cee",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 7,
+      "credits": 21,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/컴퓨터보안공학과_BF0000000656.pdf",
+      "dept_id": "mjc-adv-cse",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 6,
+      "credits": 18,
+      "issues": []
+    },
+    {
+      "file": "2026/advanced/컴퓨터공학과_BF0000000655.pdf",
+      "dept_id": "mjc-adv-mjcs",
+      "entry_year": 2026,
+      "program": "advanced",
+      "courses": 10,
+      "credits": 30,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/연극영상학과_BF0000000718.pdf",
+      "dept_id": "mjc-acting",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 32,
+      "credits": 96,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/실용음악과_BF0000000717.pdf",
+      "dept_id": "mjc-sileum",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 26,
+      "credits": 54,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/보건의료정보과_BF0000000716.pdf",
+      "dept_id": "mjc-medinfo",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 17,
+      "credits": 51,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/뷰티매니지먼트과 방송스타일디렉터전공_BF0000000715.pdf",
+      "dept_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/뷰티매니지먼트과 헤어디자인전공_BF0000000714.pdf",
+      "dept_id": "mjc-뷰티매니지먼트과헤어디자인전공",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 17,
+      "credits": 51,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/뷰티매니지먼트과 스킨케어·메디컬코스메틱전공_BF0000000713.pdf",
+      "dept_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 23,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/뷰티매니지먼트과 메이크업·네일 전공_BF0000000712.pdf",
+      "dept_id": "mjc-뷰티매니지먼트과메이크업네일전공",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 23,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/사회체육과_BF0000000711.pdf",
+      "dept_id": "mjc-sls",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 26,
+      "credits": 59,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/AI미디어디자인학과_BF0000000710.pdf",
+      "dept_id": "mjc-AI미디어디자인학과",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 24,
+      "credits": 72,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/커뮤니케이션디자인과_BF0000000709.pdf",
+      "dept_id": "mjc-mjcd",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 18,
+      "credits": 54,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/패션·리빙디자인과_BF0000000708.pdf",
+      "dept_id": "mjc-패션리빙디자인과",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 23,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/산업디자인학과_BF0000000707.pdf",
+      "dept_id": "mjc-iid",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 40,
+      "credits": 104,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/청소년교육상담과_BF0000000706.pdf",
+      "dept_id": "mjc-yde",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 23,
+      "credits": 69,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/유아교육학과_BF0000000705.pdf",
+      "dept_id": "mjc-ece",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 38,
+      "credits": 98,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/문예창작과_BF0000000704.pdf",
+      "dept_id": "mjc-mjccrw",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/일본어과_BF0000000703.pdf",
+      "dept_id": "mjc-mjcjp",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 20,
+      "credits": 60,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/중국어비즈니스과_BF0000000702.pdf",
+      "dept_id": "mjc-china",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 18,
+      "credits": 54,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/항공서비스과_BF0000000701.pdf",
+      "dept_id": "mjc-skysvc",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/공공행정서비스과_BF0000000700.pdf",
+      "dept_id": "mjc-publiccs",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 18,
+      "credits": 54,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/사회복지과_BF0000000699.pdf",
+      "dept_id": "mjc-swd",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 22,
+      "credits": 64,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/부동산경영과_BF0000000698.pdf",
+      "dept_id": "mjc-rem",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 15,
+      "credits": 45,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/세무회계과_BF0000000697.pdf",
+      "dept_id": "mjc-tax",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 19,
+      "credits": 57,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/경영학과_BF0000000696.pdf",
+      "dept_id": "mjc-ceo",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/드론정보공학과_BF0000000695.pdf",
+      "dept_id": "mjc-droneinfo",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 15,
+      "credits": 43,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/지적공간정보학과_BF0000000694.pdf",
+      "dept_id": "mjc-jijuk",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 20,
+      "credits": 60,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/토목공학과_BF0000000693.pdf",
+      "dept_id": "mjc-civil",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 25,
+      "credits": 65,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/전기공학과_BF0000000692.pdf",
+      "dept_id": "mjc-electrical",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 19,
+      "credits": 56,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/산업경영공학과_BF0000000691.pdf",
+      "dept_id": "mjc-idm",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 19,
+      "credits": 57,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/기계공학과_BF0000000690.pdf",
+      "dept_id": "mjc-mee",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 21,
+      "credits": 53,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/정보통신공학과_BF0000000689.pdf",
+      "dept_id": "mjc-itc",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 26,
+      "credits": 78,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/전자공학과_BF0000000688.pdf",
+      "dept_id": "mjc-cee",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 25,
+      "credits": 75,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/컴퓨터보안공학과_BF0000000687.pdf",
+      "dept_id": "mjc-cse",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 28,
+      "credits": 82,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/컴퓨터공학과_BF0000000686.pdf",
+      "dept_id": "mjc-mjcs",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 25,
+      "credits": 75,
+      "issues": []
+    },
+    {
+      "file": "2026/regular/AI게임소프트웨어학과_BF0000000685.pdf",
+      "dept_id": "mjc-swcontent",
+      "entry_year": 2026,
+      "program": "regular",
+      "courses": 25,
+      "credits": 75,
+      "issues": []
+    },
+    {
+      "file": "2025/contract/뮤직콘텐츠기획과_BF0000000615.pdf",
+      "dept_id": "mjc-con-ai-music-content",
+      "entry_year": 2025,
+      "program": "contract",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2025/contract/헤어·메이크업과_BF0000000614.pdf",
+      "dept_id": "mjc-con-hair-makeup",
+      "entry_year": 2025,
+      "program": "contract",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2025/contract/스파&메디컬스킨케어과_BF0000000613.pdf",
+      "dept_id": "mjc-con-spa-skincare",
+      "entry_year": 2025,
+      "program": "contract",
+      "courses": 23,
+      "credits": 64,
+      "issues": []
+    },
+    {
+      "file": "2025/contract/디지털콘텐츠융합과_BF0000000612.pdf",
+      "dept_id": "mjc-con-ai-content",
+      "entry_year": 2025,
+      "program": "contract",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2025/contract/AI·빅데이터학과_BF0000000611.pdf",
+      "dept_id": "mjc-con-ai-bigdata",
+      "entry_year": 2025,
+      "program": "contract",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2025/contract/스마트건설공학과_BF0000000610.pdf",
+      "dept_id": "mjc-con-ai-service",
+      "entry_year": 2025,
+      "program": "contract",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/엔터비즈니스학과_BF0000000609.pdf",
+      "dept_id": "mjc-adv-enter",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/연극영상학과_BF0000000608.pdf",
+      "dept_id": "mjc-adv-acting",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 8,
+      "credits": 24,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/사회체육학과_BF0000000607.pdf",
+      "dept_id": "mjc-adv-sls",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 18,
+      "credits": 46,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/뷰티매니지먼트학과_BF0000000606.pdf",
+      "dept_id": "mjc-adv-beauty",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/커뮤니케이션디자인학과_BF0000000605.pdf",
+      "dept_id": "mjc-adv-mjcd",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 15,
+      "credits": 45,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/패션·리빙디자인학과_BF0000000604.pdf",
+      "dept_id": "mjc-adv-패션리빙디자인과",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 20,
+      "credits": 60,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/산업디자인학과_BF0000000603.pdf",
+      "dept_id": "mjc-adv-iid",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 8,
+      "credits": 24,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/청소년교육상담학과_BF0000000602.pdf",
+      "dept_id": "mjc-adv-yde",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 18,
+      "credits": 54,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/유아교육학과_BF0000000601.pdf",
+      "dept_id": "mjc-adv-ece",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 6,
+      "credits": 18,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/문예창작학과_BF0000000600.pdf",
+      "dept_id": "mjc-adv-mjccrw",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/사회복지학과_BF0000000599.pdf",
+      "dept_id": "mjc-adv-swd",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 17,
+      "credits": 51,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/부동산경영학과_BF0000000598.pdf",
+      "dept_id": "mjc-adv-rem",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 15,
+      "credits": 45,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/경영학과_BF0000000597.pdf",
+      "dept_id": "mjc-adv-ceo",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/드론정보공학과_BF0000000596.pdf",
+      "dept_id": "mjc-adv-droneinfo",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 6,
+      "credits": 18,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/지적공간정보학과_BF0000000595.pdf",
+      "dept_id": "mjc-adv-jijuk",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/토목공학과_BF0000000594.pdf",
+      "dept_id": "mjc-adv-civil",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/전기공학과_BF0000000593.pdf",
+      "dept_id": "mjc-adv-electrical",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 15,
+      "credits": 45,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/산업경영공학과_BF0000000592.pdf",
+      "dept_id": "mjc-adv-idm",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 15,
+      "credits": 45,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/정보통신공학과_BF0000000591.pdf",
+      "dept_id": "mjc-adv-itc",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 6,
+      "credits": 18,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/전자공학과_BF0000000590.pdf",
+      "dept_id": "mjc-adv-cee",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 7,
+      "credits": 21,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/컴퓨터보안공학과_BF0000000589.pdf",
+      "dept_id": "mjc-adv-cse",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 6,
+      "credits": 18,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/컴퓨터공학과_BF0000000588.pdf",
+      "dept_id": "mjc-adv-mjcs",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 10,
+      "credits": 30,
+      "issues": []
+    },
+    {
+      "file": "2025/advanced/소프트웨어콘텐츠학과_BF0000000587.pdf",
+      "dept_id": "mjc-adv-swcontent",
+      "entry_year": 2025,
+      "program": "advanced",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/보건의료정보과_BF0000000586.pdf",
+      "dept_id": "mjc-medinfo",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 24,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/방송스타일디렉터전공_BF0000000585.pdf",
+      "dept_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/헤어디자인전공_BF0000000584.pdf",
+      "dept_id": "mjc-뷰티매니지먼트과헤어디자인전공",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 17,
+      "credits": 49,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/스킨케어.메디컬코스메틱전공_BF0000000583.pdf",
+      "dept_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 23,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/메이크업&네일전공_BF0000000582.pdf",
+      "dept_id": "mjc-뷰티매니지먼트과메이크업네일전공",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 23,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/사회체육과_BF0000000581.pdf",
+      "dept_id": "mjc-sls",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 28,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/연극영상학과_BF0000000580.pdf",
+      "dept_id": "mjc-acting",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 32,
+      "credits": 96,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/실용음악과_BF0000000579.pdf",
+      "dept_id": "mjc-sileum",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 28,
+      "credits": 58,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/커뮤니케이션디자인과_BF0000000578.pdf",
+      "dept_id": "mjc-mjcd",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 22,
+      "credits": 56,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/패션·리빙디자인과_BF0000000577.pdf",
+      "dept_id": "mjc-패션리빙디자인과",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 23,
+      "credits": 62,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/산업디자인학과_BF0000000576.pdf",
+      "dept_id": "mjc-iid",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 41,
+      "credits": 104,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/청소년교육상담과_BF0000000575.pdf",
+      "dept_id": "mjc-yde",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 23,
+      "credits": 69,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/유아교육학과_BF0000000574.pdf",
+      "dept_id": "mjc-ece",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 37,
+      "credits": 96,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/문예창작과_BF0000000573.pdf",
+      "dept_id": "mjc-mjccrw",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/일본어과_BF0000000572.pdf",
+      "dept_id": "mjc-mjcjp",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 20,
+      "credits": 60,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/중국어비즈니스과_BF0000000571.pdf",
+      "dept_id": "mjc-china",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 19,
+      "credits": 57,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/항공서비스과_BF0000000570.pdf",
+      "dept_id": "mjc-skysvc",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/공공행정서비스과_BF0000000569.pdf",
+      "dept_id": "mjc-publiccs",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/사회복지과_BF0000000568.pdf",
+      "dept_id": "mjc-swd",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 22,
+      "credits": 64,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/부동산경영과_BF0000000567.pdf",
+      "dept_id": "mjc-rem",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 19,
+      "credits": 57,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/세무회계과_BF0000000566.pdf",
+      "dept_id": "mjc-tax",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 19,
+      "credits": 57,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/경영학과_BF0000000565.pdf",
+      "dept_id": "mjc-ceo",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/드론정보공학과_BF0000000564.pdf",
+      "dept_id": "mjc-droneinfo",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 18,
+      "credits": 52,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/AI게임소프트웨어학과_BF0000000563.pdf",
+      "dept_id": "mjc-swcontent",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 30,
+      "credits": 90,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/컴퓨터보안공학과_BF0000000562.pdf",
+      "dept_id": "mjc-cse",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 28,
+      "credits": 82,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/정보통신공학과_BF0000000561.pdf",
+      "dept_id": "mjc-itc",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 26,
+      "credits": 78,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/컴퓨터공학과_BF0000000560.pdf",
+      "dept_id": "mjc-mjcs",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 28,
+      "credits": 81,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/전자공학과_BF0000000559.pdf",
+      "dept_id": "mjc-cee",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 32,
+      "credits": 96,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/전기공학과_BF0000000558.pdf",
+      "dept_id": "mjc-electrical",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 20,
+      "credits": 59,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/지적공간정보학과_BF0000000557.pdf",
+      "dept_id": "mjc-jijuk",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/토목공학과_BF0000000556.pdf",
+      "dept_id": "mjc-civil",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 25,
+      "credits": 64,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/기계공학과_BF0000000555.pdf",
+      "dept_id": "mjc-mee",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 24,
+      "credits": 64,
+      "issues": []
+    },
+    {
+      "file": "2025/regular/산업경영공학과_BF0000000554.pdf",
+      "dept_id": "mjc-idm",
+      "entry_year": 2025,
+      "program": "regular",
+      "courses": 20,
+      "credits": 60,
+      "issues": []
+    },
+    {
+      "file": "2024/contract/뮤직콘텐츠기획과_BF0000000546.pdf",
+      "dept_id": "mjc-con-ai-music-content",
+      "entry_year": 2024,
+      "program": "contract",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2024/contract/헤어·메이크업과_BF0000000545.pdf",
+      "dept_id": "mjc-con-hair-makeup",
+      "entry_year": 2024,
+      "program": "contract",
+      "courses": 22,
+      "credits": 63,
+      "issues": [
+        "credits unreadable: 현장직무훈련(OJT) ('')"
+      ]
+    },
+    {
+      "file": "2024/contract/스파·메디컬스킨케어과_BF0000000544.pdf",
+      "dept_id": "mjc-con-spa-skincare",
+      "entry_year": 2024,
+      "program": "contract",
+      "courses": 23,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2024/contract/디지털콘텐츠융합과_BF0000000543.pdf",
+      "dept_id": "mjc-con-ai-content",
+      "entry_year": 2024,
+      "program": "contract",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2024/contract/AI·빅데이터학과_BF0000000542.pdf",
+      "dept_id": "mjc-con-ai-bigdata",
+      "entry_year": 2024,
+      "program": "contract",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2024/contract/스마트건설공학과_BF0000000540.pdf",
+      "dept_id": "mjc-con-ai-service",
+      "entry_year": 2024,
+      "program": "contract",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/엔터비즈니스학과_BF0000000539.pdf",
+      "dept_id": "mjc-adv-enter",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/뷰티매니지먼트학과_BF0000000538.pdf",
+      "dept_id": "mjc-adv-beauty",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/사회체육학과_BF0000000537.pdf",
+      "dept_id": "mjc-adv-sls",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 18,
+      "credits": 46,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/연극영상학과_BF0000000536.pdf",
+      "dept_id": "mjc-adv-acting",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 8,
+      "credits": 24,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/커뮤니케이션디자인학과_BF0000000535.pdf",
+      "dept_id": "mjc-adv-mjcd",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 15,
+      "credits": 45,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/패션·리빙디자인학과_BF0000000534.pdf",
+      "dept_id": "mjc-adv-패션리빙디자인과",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/산업디자인학과_BF0000000533.pdf",
+      "dept_id": "mjc-adv-iid",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 8,
+      "credits": 24,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/청소년교육상담학과_BF0000000532.pdf",
+      "dept_id": "mjc-adv-yde",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 19,
+      "credits": 57,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/유아교육학과_BF0000000531.pdf",
+      "dept_id": "mjc-adv-ece",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 6,
+      "credits": 18,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/문예창작학과_BF0000000530.pdf",
+      "dept_id": "mjc-adv-mjccrw",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/사회복지학과_BF0000000529.pdf",
+      "dept_id": "mjc-adv-swd",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/부동산경영학과_BF0000000528.pdf",
+      "dept_id": "mjc-adv-rem",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 15,
+      "credits": 45,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/경영학과_BF0000000527.pdf",
+      "dept_id": "mjc-adv-ceo",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/드론정보공학과_BF0000000526.pdf",
+      "dept_id": "mjc-adv-droneinfo",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 6,
+      "credits": 18,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/소프트웨어콘텐츠학과_BF0000000525.pdf",
+      "dept_id": "mjc-adv-swcontent",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/인터넷보안공학과_BF0000000523.pdf",
+      "dept_id": "mjc-adv-cse",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 6,
+      "credits": 18,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/정보통신공학과_BF0000000522.pdf",
+      "dept_id": "mjc-adv-itc",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 6,
+      "credits": 18,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/컴퓨터공학과_BF0000000521.pdf",
+      "dept_id": "mjc-adv-mjcs",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 10,
+      "credits": 30,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/전자공학과_BF0000000520.pdf",
+      "dept_id": "mjc-adv-cee",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 7,
+      "credits": 21,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/전기공학과_BF0000000519.pdf",
+      "dept_id": "mjc-adv-electrical",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 15,
+      "credits": 45,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/지적공간정보학과_BF0000000518.pdf",
+      "dept_id": "mjc-adv-jijuk",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/토목공학과_BF0000000517.pdf",
+      "dept_id": "mjc-adv-civil",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 16,
+      "credits": 48,
+      "issues": []
+    },
+    {
+      "file": "2024/advanced/산업경영공학과_BF0000000516.pdf",
+      "dept_id": "mjc-adv-idm",
+      "entry_year": 2024,
+      "program": "advanced",
+      "courses": 15,
+      "credits": 45,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/보건의료정보과_BF0000000515.pdf",
+      "dept_id": "mjc-medinfo",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 26,
+      "credits": 68,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/뷰티_스타일디렉터전공_BF0000000514.pdf",
+      "dept_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/뷰티_헤어디자인전공_BF0000000513.pdf",
+      "dept_id": "mjc-뷰티매니지먼트과헤어디자인전공",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 22,
+      "credits": 60,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/뷰티_뷰티스킨케어전공_BF0000000512.pdf",
+      "dept_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 22,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/뷰티_메이크업&네일전공_BF0000000511.pdf",
+      "dept_id": "mjc-뷰티매니지먼트과메이크업네일전공",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 23,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/사회체육과_BF0000000510.pdf",
+      "dept_id": "mjc-sls",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 28,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/연극영상학과_BF0000000509.pdf",
+      "dept_id": "mjc-acting",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 32,
+      "credits": 96,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/실용음악과_BF0000000508.pdf",
+      "dept_id": "mjc-sileum",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 31,
+      "credits": 64,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/커뮤니케이션디자인과_BF0000000507.pdf",
+      "dept_id": "mjc-mjcd",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 19,
+      "credits": 57,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/패션리빙디자인과_BF0000000506.pdf",
+      "dept_id": "mjc-패션리빙디자인과",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 23,
+      "credits": 62,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/산업디자인학과_BF0000000505.pdf",
+      "dept_id": "mjc-iid",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 46,
+      "credits": 113,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/청소년교육상담과_BF0000000504.pdf",
+      "dept_id": "mjc-yde",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 24,
+      "credits": 68,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/유아교육학과_BF0000000503.pdf",
+      "dept_id": "mjc-ece",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 37,
+      "credits": 96,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/문예창작과_BF0000000502.pdf",
+      "dept_id": "mjc-mjccrw",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/일본어과_BF0000000501.pdf",
+      "dept_id": "mjc-mjcjp",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 20,
+      "credits": 60,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/중국어비즈니스과_BF0000000500.pdf",
+      "dept_id": "mjc-china",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 20,
+      "credits": 60,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/항공서비스과_BF0000000499.pdf",
+      "dept_id": "mjc-skysvc",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 23,
+      "credits": 64,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/공공행정서비스상담과_BF0000000498.pdf",
+      "dept_id": "mjc-publiccs",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 22,
+      "credits": 65,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/사회복지과_BF0000000497.pdf",
+      "dept_id": "mjc-swd",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 22,
+      "credits": 66,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/부동산경영과_BF0000000496.pdf",
+      "dept_id": "mjc-rem",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 19,
+      "credits": 57,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/세무회계과_BF0000000495.pdf",
+      "dept_id": "mjc-tax",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 19,
+      "credits": 57,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/경영학과_BF0000000494.pdf",
+      "dept_id": "mjc-ceo",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/드론정보공학과_BF0000000493.pdf",
+      "dept_id": "mjc-droneinfo",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 30,
+      "credits": 88,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/소프트웨어콘텐츠과_BF0000000492.pdf",
+      "dept_id": "mjc-swcontent",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 22,
+      "credits": 64,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/인터넷보안공학과_BF0000000491.pdf",
+      "dept_id": "mjc-cse",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 28,
+      "credits": 82,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/정보통신공학과_BF0000000490.pdf",
+      "dept_id": "mjc-itc",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 30,
+      "credits": 91,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/컴퓨터공학과_BF0000000489.pdf",
+      "dept_id": "mjc-mjcs",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 28,
+      "credits": 81,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/전자공학과_BF0000000488.pdf",
+      "dept_id": "mjc-cee",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 30,
+      "credits": 90,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/전기공학과_BF0000000487.pdf",
+      "dept_id": "mjc-electrical",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 22,
+      "credits": 64,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/지적공간정보학과_BF0000000486.pdf",
+      "dept_id": "mjc-jijuk",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 23,
+      "credits": 69,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/토목공학과_BF0000000485.pdf",
+      "dept_id": "mjc-civil",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 27,
+      "credits": 66,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/기계공학과_BF0000000484.pdf",
+      "dept_id": "mjc-mee",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 24,
+      "credits": 64,
+      "issues": []
+    },
+    {
+      "file": "2024/regular/산업경영공학과_BF0000000483.pdf",
+      "dept_id": "mjc-idm",
+      "entry_year": 2024,
+      "program": "regular",
+      "courses": 21,
+      "credits": 63,
+      "issues": []
+    }
+  ]
+}

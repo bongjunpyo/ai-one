@@ -1,0 +1,701 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-ece",
+  "dept_name": "유아교육학과",
+  "program": "regular",
+  "entry_year": 2026,
+  "years": 3,
+  "source": {
+    "title": "2026학년도 교과과정표_유아교육학과",
+    "data_idx": "BD0000000575",
+    "file": "2026/regular/유아교육학과_BF0000000705.pdf",
+    "sha256": "f222ae2cfe799c87293da09a2439b411846bb439ddcf682276dd88f889787f44"
+  },
+  "courses": [
+    {
+      "name": "교육철학및교육사",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": true,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-교육철학및교육사"
+    },
+    {
+      "name": "보육교사(인성)론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-보육교사인성론"
+    },
+    {
+      "name": "아동생활지도",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-아동생활지도"
+    },
+    {
+      "name": "유아교육개론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-유아교육개론"
+    },
+    {
+      "name": "교육학개론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": true,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-교육학개론"
+    },
+    {
+      "name": "유아교육현장이해",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-유아교육현장이해"
+    },
+    {
+      "name": "교육심리",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": true,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-교육심리"
+    },
+    {
+      "name": "아동미술",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-아동미술"
+    },
+    {
+      "name": "아동권리와복지",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-아동권리와복지"
+    },
+    {
+      "name": "언어지도",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-언어지도"
+    },
+    {
+      "name": "영유아발달",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사, 유아체육지도",
+      "course_id": "mjc-ece-영유아발달"
+    },
+    {
+      "name": "디지털교육",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 1,
+      "category": "전공",
+      "teaching": true,
+      "theory_hours": 0,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-디지털교육"
+    },
+    {
+      "name": "유아교육에서의 AI활용",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-유아교육에서의ai활용"
+    },
+    {
+      "name": "학교폭력예방및학생의이해",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": true,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-학교폭력예방및학생의이해"
+    },
+    {
+      "name": "교육방법및교육공학",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": true,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-교육방법및교육공학"
+    },
+    {
+      "name": "놀이지도",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-놀이지도"
+    },
+    {
+      "name": "보육과정",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-보육과정"
+    },
+    {
+      "name": "유아수학교육",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-유아수학교육"
+    },
+    {
+      "name": "특수교육학개론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": true,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-특수교육학개론"
+    },
+    {
+      "name": "유아동작교육",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-유아동작교육"
+    },
+    {
+      "name": "교육평가",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": true,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-교육평가"
+    },
+    {
+      "name": "교육사회",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": true,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-교육사회"
+    },
+    {
+      "name": "아동문학교육",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-아동문학교육"
+    },
+    {
+      "name": "유아교육과정",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-유아교육과정"
+    },
+    {
+      "name": "유아교과교재연구및지도법",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-유아교과교재연구및지도법"
+    },
+    {
+      "name": "영유아교수방법론",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-영유아교수방법론"
+    },
+    {
+      "name": "유아음악교육",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-유아음악교육"
+    },
+    {
+      "name": "교육봉사활동",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1,
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": true,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-교육봉사활동"
+    },
+    {
+      "name": "아동건강교육",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-아동건강교육"
+    },
+    {
+      "name": "아동관찰및행동연구",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-아동관찰및행동연구"
+    },
+    {
+      "name": "유아교과교육론",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-유아교과교육론"
+    },
+    {
+      "name": "영유아사회정서지도",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-영유아사회정서지도"
+    },
+    {
+      "name": "유아과학교육",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": true,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-유아과학교육"
+    },
+    {
+      "name": "보육실습",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-보육실습"
+    },
+    {
+      "name": "교직실무",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": true,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-교직실무"
+    },
+    {
+      "name": "부모교육",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-부모교육"
+    },
+    {
+      "name": "유아교과논리및논술",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-유아교과논리및논술"
+    },
+    {
+      "name": "학교현장실습",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": true,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "영유아교사",
+      "course_id": "mjc-ece-학교현장실습"
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-electrical",
+  "dept_name": "전기공학과",
+  "program": "advanced",
+  "entry_year": 2026,
+  "years": 2,
+  "source": {
+    "title": "2026학년도_전공심화 교과과정표_전기공학과",
+    "data_idx": "BD0000000595",
+    "file": "2026/advanced/전기공학과_BF0000000660.pdf",
+    "sha256": "bb9fdb3881f9a176b14db0425aa448239542727c3a69baf5cec0df2a1d4bfae3"
+  },
+  "courses": [
+    {
+      "name": "인공지능 응용실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "ICT-AI 응용제어운용사",
+      "course_id": "mjc-adv-electrical-인공지능응용실습"
+    },
+    {
+      "name": "전기철도응용",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "course_id": "mjc-adv-electrical-전기철도응용"
+    },
+    {
+      "name": "전기설비시스템응용Ⅰ",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전력계통해석및설계사",
+      "course_id": "mjc-adv-electrical-전기설비시스템응용1"
+    },
+    {
+      "name": "제어공학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원",
+      "course_id": "mjc-adv-electrical-제어공학"
+    },
+    {
+      "name": "전기소방설비",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "course_id": "mjc-adv-electrical-전기소방설비"
+    },
+    {
+      "name": "전기설비시스템응용II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전력계통해석및설계사",
+      "course_id": "mjc-adv-electrical-전기설비시스템응용2"
+    },
+    {
+      "name": "전력전자공학",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "course_id": "mjc-adv-electrical-전력전자공학"
+    },
+    {
+      "name": "컴퓨터시뮬레이션",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원",
+      "course_id": "mjc-adv-electrical-컴퓨터시뮬레이션"
+    },
+    {
+      "name": "전기자동차공학",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전력계통해석및설계사",
+      "course_id": "mjc-adv-electrical-전기자동차공학"
+    },
+    {
+      "name": "마이크로프로세서응용",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원",
+      "course_id": "mjc-adv-electrical-마이크로프로세서응용"
+    },
+    {
+      "name": "전력전자응용시물레이션",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "course_id": "mjc-adv-electrical-전력전자응용시물레이션"
+    },
+    {
+      "name": "스마트그리드",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전력계통해석및설계사",
+      "course_id": "mjc-adv-electrical-스마트그리드"
+    },
+    {
+      "name": "인공지능 실무 프로젝트",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "ICT-AI 응용제어운용사",
+      "course_id": "mjc-adv-electrical-인공지능실무프로젝트"
+    },
+    {
+      "name": "캡스톤디자인II",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원",
+      "course_id": "mjc-adv-electrical-캡스톤디자인2"
+    },
+    {
+      "name": "전기안전공학",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "course_id": "mjc-adv-electrical-전기안전공학"
+    }
+  ]
+}

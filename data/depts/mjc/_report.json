@@ -1,0 +1,224 @@
+{
+  "pages": 38,
+  "missing_sections": {
+    "C07": [
+      "careers"
+    ],
+    "D05": [
+      "certificates"
+    ],
+    "D07": [
+      "certificates"
+    ]
+  },
+  "unlinked_depts": [
+    "mjc-adv-enter"
+  ],
+  "certificates": {
+    "unique_strings": 298,
+    "resolved": 171,
+    "unresolved": 127,
+    "unresolved_top": [
+      {
+        "raw": "미용사 면허증 발급",
+        "pages": 2
+      },
+      {
+        "raw": "1인 미디어크리에이터",
+        "pages": 1
+      },
+      {
+        "raw": "AI 프롬프트전문가",
+        "pages": 1
+      },
+      {
+        "raw": "AI-POT (AI 프롬프트 활용능력 - 1급/2급)",
+        "pages": 1
+      },
+      {
+        "raw": "CRS",
+        "pages": 1
+      },
+      {
+        "raw": "CS리더스 관리사 자격증",
+        "pages": 1
+      },
+      {
+        "raw": "DCS",
+        "pages": 1
+      },
+      {
+        "raw": "Google UX Design Certificate (Coursera)",
+        "pages": 1
+      },
+      {
+        "raw": "ISO 9000/14000 품질경영진단사/심사원",
+        "pages": 1
+      },
+      {
+        "raw": "JPT 공인외국어 자격증",
+        "pages": 1
+      },
+      {
+        "raw": "PC활용능력시험",
+        "pages": 1
+      },
+      {
+        "raw": "TAT",
+        "pages": 1
+      },
+      {
+        "raw": "UX디자인전문가",
+        "pages": 1
+      },
+      {
+        "raw": "개인정보관리사(CPPG)",
+        "pages": 1
+      },
+      {
+        "raw": "건강보험사",
+        "pages": 1
+      },
+      {
+        "raw": "건강운동관리사",
+        "pages": 1
+      },
+      {
+        "raw": "건설재료기사",
+        "pages": 1
+      },
+      {
+        "raw": "검색광고마케터",
+        "pages": 1
+      },
+      {
+        "raw": "검색광고마케터 1급",
+        "pages": 1
+      },
+      {
+        "raw": "게임그래픽전문가",
+        "pages": 1
+      },
+      {
+        "raw": "게임기획전문가",
+        "pages": 1
+      },
+      {
+        "raw": "게임프로그래밍전문가",
+        "pages": 1
+      },
+      {
+        "raw": "공인행정관리사",
+        "pages": 1
+      },
+      {
+        "raw": "공인회계사",
+        "pages": 1
+      },
+      {
+        "raw": "관관통역안내원",
+        "pages": 1
+      },
+      {
+        "raw": "관광통역안내원",
+        "pages": 1
+      },
+      {
+        "raw": "국가피부미용관리사",
+        "pages": 1
+      },
+      {
+        "raw": "국제공인정보시스템보안전문가(CISSP)",
+        "pages": 1
+      },
+      {
+        "raw": "권리분석사",
+        "pages": 1
+      },
+      {
+        "raw": "그 외 체육관련 자격증",
+        "pages": 1
+      },
+      {
+        "raw": "그래픽기술자격증(포토샵GTQ,GTQi)",
+        "pages": 1
+      },
+      {
+        "raw": "금융자산관리사",
+        "pages": 1
+      },
+      {
+        "raw": "기업회계",
+        "pages": 1
+      },
+      {
+        "raw": "네일 자격증",
+        "pages": 1
+      },
+      {
+        "raw": "네일아트 국가기술 자격증",
+        "pages": 1
+      },
+      {
+        "raw": "네일아티스트자격증",
+        "pages": 1
+      },
+      {
+        "raw": "노인스포츠지도사",
+        "pages": 1
+      },
+      {
+        "raw": "다이어트관리 전문가",
+        "pages": 1
+      },
+      {
+        "raw": "독서지도사 자격인증서",
+        "pages": 1
+      },
+      {
+        "raw": "두피전문가",
+        "pages": 1
+      },
+      {
+        "raw": "드론관제사",
+        "pages": 1
+      },
+      {
+        "raw": "드론교육지도자",
+        "pages": 1
+      },
+      {
+        "raw": "드론농업방제사",
+        "pages": 1
+      },
+      {
+        "raw": "드론원격운용조종사",
+        "pages": 1
+      },
+      {
+        "raw": "드론제작정비사",
+        "pages": 1
+      },
+      {
+        "raw": "드론코딩전문가",
+        "pages": 1
+      },
+      {
+        "raw": "드론항공촬영 전문가",
+        "pages": 1
+      },
+      {
+        "raw": "디지털 영상 편집자",
+        "pages": 1
+      },
+      {
+        "raw": "라이브커머스 전문가",
+        "pages": 1
+      },
+      {
+        "raw": "메디컬스킨케어매니져",
+        "pages": 1
+      }
+    ]
+  }
+}

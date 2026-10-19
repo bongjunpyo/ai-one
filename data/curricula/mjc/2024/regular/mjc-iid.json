@@ -1,0 +1,844 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-iid",
+  "dept_name": "산업디자인학과",
+  "program": "regular",
+  "entry_year": 2024,
+  "years": 3,
+  "source": {
+    "title": "2024학년도 교과과정표(산업디자인학과)",
+    "data_idx": "BD0000000450",
+    "file": "2024/regular/산업디자인학과_BF0000000505.pdf",
+    "sha256": "9351eeb5db0b39fefbe22f023702453dfa0a34a2917ca781abd8a4911fa9e83f"
+  },
+  "courses": [
+    {
+      "name": "2D컴퓨터그래픽",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "공간디자이너제품디자이너",
+      "course_id": "mjc-iid-2d컴퓨터그래픽"
+    },
+    {
+      "name": "기초공간디자인",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공간디자이너",
+      "course_id": "mjc-iid-기초공간디자인"
+    },
+    {
+      "name": "기초공간표현기법",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "공간디자이너",
+      "course_id": "mjc-iid-기초공간표현기법"
+    },
+    {
+      "name": "기초산업디자인",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "제품디자이너",
+      "course_id": "mjc-iid-기초산업디자인"
+    },
+    {
+      "name": "기초제품표현기법",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "제품디자이너",
+      "course_id": "mjc-iid-기초제품표현기법"
+    },
+    {
+      "name": "디자인트랜드",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공간디자이너제품디자이너",
+      "course_id": "mjc-iid-디자인트랜드"
+    },
+    {
+      "name": "입체조형",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공간디자이너제품디자이너",
+      "course_id": "mjc-iid-입체조형"
+    },
+    {
+      "name": "디스플레이",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "공간디자이너",
+      "course_id": "mjc-iid-디스플레이"
+    },
+    {
+      "name": "공간디자인Ⅰ",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공간디자이너",
+      "course_id": "mjc-iid-공간디자인1"
+    },
+    {
+      "name": "산업디자인",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "제품디자이너",
+      "course_id": "mjc-iid-산업디자인"
+    },
+    {
+      "name": "인간공학",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "제품디자이너",
+      "course_id": "mjc-iid-인간공학"
+    },
+    {
+      "name": "3D컴퓨터그래픽Ⅰ",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공간디자이너제품디자이너",
+      "course_id": "mjc-iid-3d컴퓨터그래픽1"
+    },
+    {
+      "name": "색채학",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공간디자이너제품디자이너",
+      "course_id": "mjc-iid-색채학"
+    },
+    {
+      "name": "CAD",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공간디자이너제품디자이너",
+      "course_id": "mjc-iid-cad"
+    },
+    {
+      "name": "표현기법Ⅰ",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공간디자이너제품디자이너",
+      "course_id": "mjc-iid-표현기법1"
+    },
+    {
+      "name": "공간디자인Ⅱ",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "공간디자이너",
+      "course_id": "mjc-iid-공간디자인2"
+    },
+    {
+      "name": "리빙디자인",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "제품디자이너",
+      "course_id": "mjc-iid-리빙디자인"
+    },
+    {
+      "name": "스토리텔링디자인",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "제품디자이너",
+      "course_id": "mjc-iid-스토리텔링디자인"
+    },
+    {
+      "name": "공공디자인프로젝트",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공간디자이너제품디자이너",
+      "course_id": "mjc-iid-공공디자인프로젝트"
+    },
+    {
+      "name": "3D컴퓨터그래픽Ⅱ",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공간디자이너제품디자이너",
+      "course_id": "mjc-iid-3d컴퓨터그래픽2"
+    },
+    {
+      "name": "표현기법Ⅱ",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공간디자이너제품디자이너",
+      "course_id": "mjc-iid-표현기법2"
+    },
+    {
+      "name": "디지털모델링",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공간디자이너제품디자이너",
+      "course_id": "mjc-iid-디지털모델링"
+    },
+    {
+      "name": "사진과디자인실무",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "공간디자이너",
+      "course_id": "mjc-iid-사진과디자인실무"
+    },
+    {
+      "name": "전시디자인",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "공간디자이너",
+      "course_id": "mjc-iid-전시디자인"
+    },
+    {
+      "name": "무대디자인",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "공간디자이너",
+      "course_id": "mjc-iid-무대디자인"
+    },
+    {
+      "name": "재료와시공",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "공간디자이너",
+      "course_id": "mjc-iid-재료와시공"
+    },
+    {
+      "name": "조명디자인",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "공간디자이너",
+      "course_id": "mjc-iid-조명디자인"
+    },
+    {
+      "name": "디자인씽킹실무",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "제품디자이너",
+      "course_id": "mjc-iid-디자인씽킹실무"
+    },
+    {
+      "name": "유니버셜디자인",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "제품디자이너",
+      "course_id": "mjc-iid-유니버셜디자인"
+    },
+    {
+      "name": "디지털콘텐츠디자인",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "제품디자이너",
+      "course_id": "mjc-iid-디지털콘텐츠디자인"
+    },
+    {
+      "name": "렌더링",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "제품디자이너",
+      "course_id": "mjc-iid-렌더링"
+    },
+    {
+      "name": "3D컴퓨터그래픽Ⅲ",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공간디자이너제품디자이너",
+      "course_id": "mjc-iid-3d컴퓨터그래픽3"
+    },
+    {
+      "name": "디자인론",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공간디자이너제품디자이너",
+      "course_id": "mjc-iid-디자인론"
+    },
+    {
+      "name": "가구디자인",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "공간디자이너",
+      "course_id": "mjc-iid-가구디자인"
+    },
+    {
+      "name": "실내디자인실습Ⅰ-캡스톤디자인",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "공간디자이너",
+      "course_id": "mjc-iid-실내디자인실습i캡스톤디자인"
+    },
+    {
+      "name": "메타공간디자인Ⅰ-캡스톤디자인",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "공간디자이너",
+      "course_id": "mjc-iid-메타공간디자인i캡스톤디자인"
+    },
+    {
+      "name": "UX디자인Ⅰ-캡스톤디자인",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "제품디자이너",
+      "course_id": "mjc-iid-ux디자인i캡스톤디자인"
+    },
+    {
+      "name": "제품디자인Ⅰ-캡스톤디자인",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "제품디자이너",
+      "course_id": "mjc-iid-제품디자인i캡스톤디자인"
+    },
+    {
+      "name": "디자인마케팅",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "제품디자이너",
+      "course_id": "mjc-iid-디자인마케팅"
+    },
+    {
+      "name": "가상현실",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공간디자이너제품디자이너",
+      "course_id": "mjc-iid-가상현실"
+    },
+    {
+      "name": "실내디자인실습Ⅱ-캡스톤디자인",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공간디자이너",
+      "course_id": "mjc-iid-실내디자인실습ii캡스톤디자인"
+    },
+    {
+      "name": "메타공간디자인Ⅱ-캡스톤디자인",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공간디자이너",
+      "course_id": "mjc-iid-메타공간디자인ii캡스톤디자인"
+    },
+    {
+      "name": "UX디자인Ⅱ-캡스톤디자인",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "제품디자이너",
+      "course_id": "mjc-iid-ux디자인ii캡스톤디자인"
+    },
+    {
+      "name": "제품디자인Ⅱ-캡스톤디자인",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "제품디자이너",
+      "course_id": "mjc-iid-제품디자인ii캡스톤디자인"
+    },
+    {
+      "name": "포트폴리오",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공간디자이너제품디자이너",
+      "course_id": "mjc-iid-포트폴리오"
+    },
+    {
+      "name": "디자인워크샵",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공간디자이너제품디자이너",
+      "course_id": "mjc-iid-디자인워크샵"
+    }
+  ]
+}

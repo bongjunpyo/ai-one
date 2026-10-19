@@ -1,0 +1,124 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-itc",
+  "dept_name": "정보통신공학과",
+  "program": "advanced",
+  "entry_year": 2025,
+  "years": 1,
+  "source": {
+    "title": "2025학년도 전공심화 교과과정표(정보통신공학과)",
+    "data_idx": "BD0000000530",
+    "file": "2025/advanced/정보통신공학과_BF0000000591.pdf",
+    "sha256": "d05d22aa9e083828ada9f830939846966960f069708e8efbbab1b2903cff4d05"
+  },
+  "courses": [
+    {
+      "name": "스마트로봇프로그래밍",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "course_id": "mjc-adv-itc-스마트로봇프로그래밍"
+    },
+    {
+      "name": "ICT고급기술",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "course_id": "mjc-adv-itc-ict고급기술"
+    },
+    {
+      "name": "소프트웨어공학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "course_id": "mjc-adv-itc-소프트웨어공학"
+    },
+    {
+      "name": "자료구조",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "course_id": "mjc-adv-itc-자료구조"
+    },
+    {
+      "name": "임베디드소프트웨어응용",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "course_id": "mjc-adv-itc-임베디드소프트웨어응용"
+    },
+    {
+      "name": "졸업프로젝트",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "course_id": "mjc-adv-itc-졸업프로젝트"
+    }
+  ]
+}

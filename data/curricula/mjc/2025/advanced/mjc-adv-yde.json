@@ -1,0 +1,340 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-yde",
+  "dept_name": "청소년교육상담학과",
+  "program": "advanced",
+  "entry_year": 2025,
+  "years": 2,
+  "source": {
+    "title": "2025학년도 전공심화 교과과정표(청소년교육상담학과)",
+    "data_idx": "BD0000000541",
+    "file": "2025/advanced/청소년교육상담학과_BF0000000602.pdf",
+    "sha256": "aef5097649adeae387c7ce0542642f90e2cda3afc42cb005de24faf0f7fb4bcf"
+  },
+  "courses": [
+    {
+      "name": "청소년복지",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "청소년지도사",
+      "course_id": "mjc-adv-yde-청소년복지"
+    },
+    {
+      "name": "청소년미술심리치료",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "청소년상담사",
+      "course_id": "mjc-adv-yde-청소년미술심리치료"
+    },
+    {
+      "name": "음악활동지도캡스톤디자인",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "청소년지도사",
+      "course_id": "mjc-adv-yde-음악활동지도캡스톤디자인"
+    },
+    {
+      "name": "직업탐구및창업",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "직업상담사",
+      "course_id": "mjc-adv-yde-직업탐구및창업"
+    },
+    {
+      "name": "심리측정및평가",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "청소년상담사",
+      "course_id": "mjc-adv-yde-심리측정및평가"
+    },
+    {
+      "name": "산림치유학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "산림치유지도사",
+      "course_id": "mjc-adv-yde-산림치유학"
+    },
+    {
+      "name": "청소년미디어캡스톤디자인",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "청소년지도사",
+      "course_id": "mjc-adv-yde-청소년미디어캡스톤디자인"
+    },
+    {
+      "name": "청소년기관 운영론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "청소년지도사",
+      "course_id": "mjc-adv-yde-청소년기관운영론"
+    },
+    {
+      "name": "성격심리",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "청소년상담사",
+      "course_id": "mjc-adv-yde-성격심리"
+    },
+    {
+      "name": "노동시장및노동관계법규",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "직업상담사",
+      "course_id": "mjc-adv-yde-노동시장및노동관계법규"
+    },
+    {
+      "name": "안전활동지도캡스톤디자인",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "청소년지도사",
+      "course_id": "mjc-adv-yde-안전활동지도캡스톤디자인"
+    },
+    {
+      "name": "청소년정책론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "청소년지도사",
+      "course_id": "mjc-adv-yde-청소년정책론"
+    },
+    {
+      "name": "가족상담",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "청소년상담사",
+      "course_id": "mjc-adv-yde-가족상담"
+    },
+    {
+      "name": "학습이론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "청소년상담사",
+      "course_id": "mjc-adv-yde-학습이론"
+    },
+    {
+      "name": "교육현장세미나",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "청소년지도사",
+      "course_id": "mjc-adv-yde-교육현장세미나"
+    },
+    {
+      "name": "조사연구방법론",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "청소년지도사",
+      "course_id": "mjc-adv-yde-조사연구방법론"
+    },
+    {
+      "name": "상담사례연구캡스톤디자인",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "청소년상담사",
+      "course_id": "mjc-adv-yde-상담사례연구캡스톤디자인"
+    },
+    {
+      "name": "청소년인권과참여",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "청소년지도사",
+      "course_id": "mjc-adv-yde-청소년인권과참여"
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-뷰티매니지먼트과헤어디자인전공",
+  "dept_name": "뷰티매니지먼트과 헤어디자인전공",
+  "program": "regular",
+  "entry_year": 2026,
+  "years": 2,
+  "source": {
+    "title": "2026학년도 교과과정표_뷰티매니지먼트과 헤어디자인전공",
+    "data_idx": "BD0000000584",
+    "file": "2026/regular/뷰티매니지먼트과 헤어디자인전공_BF0000000714.pdf",
+    "sha256": "7a785d64f68d27e309da61b48a27b7aba2c6796ab5e88ca367bdf1bbda27d26e"
+  },
+  "courses": [
+    {
+      "name": "SNS마케팅실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-뷰티매니지먼트과헤어디자인전공-sns마케팅실습"
+    },
+    {
+      "name": "맨즈커트",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-뷰티매니지먼트과헤어디자인전공-맨즈커트"
+    },
+    {
+      "name": "아이롱실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-뷰티매니지먼트과헤어디자인전공-아이롱실습"
+    },
+    {
+      "name": "베이직헤어컬러링",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-뷰티매니지먼트과헤어디자인전공-베이직헤어컬러링"
+    },
+    {
+      "name": "AI SNS마케팅실습II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-뷰티매니지먼트과헤어디자인전공-aisns마케팅실습2"
+    },
+    {
+      "name": "어드밴스커트",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-뷰티매니지먼트과헤어디자인전공-어드밴스커트"
+    },
+    {
+      "name": "베이직샴푸",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-뷰티매니지먼트과헤어디자인전공-베이직샴푸"
+    },
+    {
+      "name": "블로우드라이",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-뷰티매니지먼트과헤어디자인전공-블로우드라이"
+    },
+    {
+      "name": "셀프리더십",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-뷰티매니지먼트과헤어디자인전공-셀프리더십"
+    },
+    {
+      "name": "모발화장품마케팅",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-뷰티매니지먼트과헤어디자인전공-모발화장품마케팅"
+    },
+    {
+      "name": "테크니컬샴푸",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-뷰티매니지먼트과헤어디자인전공-테크니컬샴푸"
+    },
+    {
+      "name": "업스타일테크닉",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-뷰티매니지먼트과헤어디자인전공-업스타일테크닉"
+    },
+    {
+      "name": "미용색채실기",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-뷰티매니지먼트과헤어디자인전공-미용색채실기"
+    },
+    {
+      "name": "미용포트폴리오",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-뷰티매니지먼트과헤어디자인전공-미용포트폴리오"
+    },
+    {
+      "name": "헤어스타일연출",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-뷰티매니지먼트과헤어디자인전공-헤어스타일연출"
+    },
+    {
+      "name": "실용업스타일",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-뷰티매니지먼트과헤어디자인전공-실용업스타일"
+    },
+    {
+      "name": "고급컬러링",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "헤어디자이너",
+      "course_id": "mjc-뷰티매니지먼트과헤어디자인전공-고급컬러링"
+    }
+  ]
+}

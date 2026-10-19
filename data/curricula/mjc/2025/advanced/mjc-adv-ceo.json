@@ -1,0 +1,304 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-ceo",
+  "dept_name": "경영학과",
+  "program": "advanced",
+  "entry_year": 2025,
+  "years": 2,
+  "source": {
+    "title": "2025학년도 전공심화 교과과정표(경영학과)",
+    "data_idx": "BD0000000536",
+    "file": "2025/advanced/경영학과_BF0000000597.pdf",
+    "sha256": "f5705735d38615dd51378327f04b9f38e846ba340b1f90e3b82fcb6b7878c346"
+  },
+  "courses": [
+    {
+      "name": "관리회계",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "경영관리자",
+      "course_id": "mjc-adv-ceo-관리회계"
+    },
+    {
+      "name": "리더십이론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "경영관리자",
+      "course_id": "mjc-adv-ceo-리더십이론"
+    },
+    {
+      "name": "소비자행동론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "경영관리자",
+      "course_id": "mjc-adv-ceo-소비자행동론"
+    },
+    {
+      "name": "증권분석",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "경영관리자",
+      "course_id": "mjc-adv-ceo-증권분석"
+    },
+    {
+      "name": "데이터베이스",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "경영관리자",
+      "course_id": "mjc-adv-ceo-데이터베이스"
+    },
+    {
+      "name": "마케팅관리",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "경영관리자",
+      "course_id": "mjc-adv-ceo-마케팅관리"
+    },
+    {
+      "name": "경영관리",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "경영관리자",
+      "course_id": "mjc-adv-ceo-경영관리"
+    },
+    {
+      "name": "중급회계",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "경영관리자",
+      "course_id": "mjc-adv-ceo-중급회계"
+    },
+    {
+      "name": "경영전략론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "경영관리자",
+      "course_id": "mjc-adv-ceo-경영전략론"
+    },
+    {
+      "name": "경영통계학",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "경영관리자",
+      "course_id": "mjc-adv-ceo-경영통계학"
+    },
+    {
+      "name": "기업재무",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "경영관리자",
+      "course_id": "mjc-adv-ceo-기업재무"
+    },
+    {
+      "name": "거시경제학",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "경영관리자",
+      "course_id": "mjc-adv-ceo-거시경제학"
+    },
+    {
+      "name": "데이터베이스 관리론",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "경영관리자",
+      "course_id": "mjc-adv-ceo-데이터베이스관리론"
+    },
+    {
+      "name": "세무회계",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "경영관리자",
+      "course_id": "mjc-adv-ceo-세무회계"
+    },
+    {
+      "name": "파생금융상품론",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "경영관리자",
+      "course_id": "mjc-adv-ceo-파생금융상품론"
+    },
+    {
+      "name": "경영사례캡스톤디자인",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "경영관리자",
+      "course_id": "mjc-adv-ceo-경영사례캡스톤디자인"
+    }
+  ]
+}

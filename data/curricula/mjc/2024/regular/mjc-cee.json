@@ -1,0 +1,556 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-cee",
+  "dept_name": "전자공학과",
+  "program": "regular",
+  "entry_year": 2024,
+  "years": 3,
+  "source": {
+    "title": "2024학년도 교과과정표(전자공학과)",
+    "data_idx": "BD0000000433",
+    "file": "2024/regular/전자공학과_BF0000000488.pdf",
+    "sha256": "09d289e0224f1b5d946c7f9c6a0e4a275525e5b4608ab30380072b3c1fa15039"
+  },
+  "courses": [
+    {
+      "name": "기초회로및실험",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "임베디드SW엔지니어",
+      "course_id": "mjc-cee-기초회로및실험"
+    },
+    {
+      "name": "디지털공학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "임베디드SW엔지니어",
+      "course_id": "mjc-cee-디지털공학"
+    },
+    {
+      "name": "C프로그래밍",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합소프트웨어개발자",
+      "course_id": "mjc-cee-c프로그래밍"
+    },
+    {
+      "name": "컴퓨터구조",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공통",
+      "course_id": "mjc-cee-컴퓨터구조"
+    },
+    {
+      "name": "클라이언트서버",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합소프트웨어개발자",
+      "course_id": "mjc-cee-클라이언트서버"
+    },
+    {
+      "name": "데이터베이스",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합소프트웨어개발자",
+      "course_id": "mjc-cee-데이터베이스"
+    },
+    {
+      "name": "C프로그래밍연습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합소프트웨어개발자",
+      "course_id": "mjc-cee-c프로그래밍연습"
+    },
+    {
+      "name": "임베디드FPGAⅠ",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "임베디드SW엔지니어",
+      "course_id": "mjc-cee-임베디드fpgai"
+    },
+    {
+      "name": "자바프로그래밍Ⅰ",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합소프트웨어개발자",
+      "course_id": "mjc-cee-자바프로그래밍1"
+    },
+    {
+      "name": "영상처리",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합소프트웨어개발자",
+      "course_id": "mjc-cee-영상처리"
+    },
+    {
+      "name": "인공지능프로그래밍",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "공통",
+      "course_id": "mjc-cee-인공지능프로그래밍"
+    },
+    {
+      "name": "마이크로프로세서",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "임베디드SW엔지니어",
+      "course_id": "mjc-cee-마이크로프로세서"
+    },
+    {
+      "name": "전자회로및실험",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "임베디드SW엔지니어",
+      "course_id": "mjc-cee-전자회로및실험"
+    },
+    {
+      "name": "통신시스템",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공통",
+      "course_id": "mjc-cee-통신시스템"
+    },
+    {
+      "name": "임베디드FPGAⅡ",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "임베디드SW엔지니어",
+      "course_id": "mjc-cee-임베디드fpgaii"
+    },
+    {
+      "name": "딥러닝",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "공통",
+      "course_id": "mjc-cee-딥러닝"
+    },
+    {
+      "name": "마이크로콘트롤러프로그래밍",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "임베디드SW엔지니어",
+      "course_id": "mjc-cee-마이크로콘트롤러프로그래밍"
+    },
+    {
+      "name": "자바프로그래밍Ⅱ",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합소프트웨어개발자",
+      "course_id": "mjc-cee-자바프로그래밍2"
+    },
+    {
+      "name": "디지털통신",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공통",
+      "course_id": "mjc-cee-디지털통신"
+    },
+    {
+      "name": "임베디드소프트웨어Ⅰ",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "임베디드SW엔지니어",
+      "course_id": "mjc-cee-임베디드소프트웨어1"
+    },
+    {
+      "name": "네트워크",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합소프트웨어개발자",
+      "course_id": "mjc-cee-네트워크"
+    },
+    {
+      "name": "ECAD",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "임베디드SW엔지니어",
+      "course_id": "mjc-cee-ecad"
+    },
+    {
+      "name": "센서응용캡스톤디자인",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합소프트웨어개발자",
+      "course_id": "mjc-cee-센서응용캡스톤디자인"
+    },
+    {
+      "name": "인공지능캡스톤디자인",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "공통",
+      "course_id": "mjc-cee-인공지능캡스톤디자인"
+    },
+    {
+      "name": "임베디드캡스톤디자인",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "임베디드SW엔지니어",
+      "course_id": "mjc-cee-임베디드캡스톤디자인"
+    },
+    {
+      "name": "임베디드소프트웨어Ⅱ",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "임베디드SW엔지니어",
+      "course_id": "mjc-cee-임베디드소프트웨어2"
+    },
+    {
+      "name": "웹프로그래밍",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합소프트웨어개발자",
+      "course_id": "mjc-cee-웹프로그래밍"
+    },
+    {
+      "name": "EMC설계",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "임베디드SW엔지니어",
+      "course_id": "mjc-cee-emc설계"
+    },
+    {
+      "name": "자바기술캡스톤디자인",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "융합소프트웨어개발자",
+      "course_id": "mjc-cee-자바기술캡스톤디자인"
+    },
+    {
+      "name": "SI/PI설계캡스톤디자인",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "임베디드SW엔지니어",
+      "course_id": "mjc-cee-sipi설계캡스톤디자인"
+    }
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-con-spa-skincare",
+  "dept_name": "스파· 메디컬스킨케어과",
+  "program": "contract",
+  "entry_year": 2024,
+  "years": 2,
+  "source": {
+    "title": "2024학년도 조기취업형 계약학과 교과과정표(스파·메디컬스킨케어과)",
+    "data_idx": "BD0000000487",
+    "file": "2024/contract/스파·메디컬스킨케어과_BF0000000544.pdf",
+    "sha256": "020210e0185caaf01177b371180ef7644371ee5cd807782b5217d6b797aca1c3"
+  },
+  "courses": [
+    {
+      "name": "피부미용학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-피부미용학"
+    },
+    {
+      "name": "화장품기초이론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-화장품기초이론"
+    },
+    {
+      "name": "기초메디컬스킨케어",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-기초메디컬스킨케어"
+    },
+    {
+      "name": "기초얼굴관리",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-기초얼굴관리"
+    },
+    {
+      "name": "기초체형관리",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-기초체형관리"
+    },
+    {
+      "name": "트렌드뷰티케어Ⅰ",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-트렌드뷰티케어1"
+    },
+    {
+      "name": "풋테라피",
+      "year": 1,
+      "semester": 1,
+      "session": "summer",
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-풋테라피"
+    },
+    {
+      "name": "미용의료기기관리",
+      "year": 1,
+      "semester": 1,
+      "session": "summer",
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-미용의료기기관리"
+    },
+    {
+      "name": "호텔스파매니지먼트",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-호텔스파매니지먼트"
+    },
+    {
+      "name": "뷰티컨텐츠제작실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-뷰티컨텐츠제작실습"
+    },
+    {
+      "name": "메디컬체형관리",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-메디컬체형관리"
+    },
+    {
+      "name": "왁싱자격증",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-왁싱자격증"
+    },
+    {
+      "name": "컨투어스킨아트",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-컨투어스킨아트"
+    },
+    {
+      "name": "문제성피부관리실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-문제성피부관리실습"
+    },
+    {
+      "name": "아로마테라피실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-아로마테라피실습"
+    },
+    {
+      "name": "스킨케어현장세미나",
+      "year": 1,
+      "semester": 2,
+      "session": "winter",
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-스킨케어현장세미나"
+    },
+    {
+      "name": "화장품마케팅",
+      "year": 1,
+      "semester": 2,
+      "session": "winter",
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-화장품마케팅"
+    },
+    {
+      "name": "미용의료코디네이터",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-미용의료코디네이터"
+    },
+    {
+      "name": "다이어트건강학",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-다이어트건강학"
+    },
+    {
+      "name": "뷰티살롱워크",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-뷰티살롱워크"
+    },
+    {
+      "name": "화장품블렌딩실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-화장품블렌딩실습"
+    },
+    {
+      "name": "트렌드뷰티케어Ⅱ",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-트렌드뷰티케어2"
+    },
+    {
+      "name": "현장직무훈련(OJT)",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-con-spa-skincare-현장직무훈련ojt"
+    }
+  ]
+}

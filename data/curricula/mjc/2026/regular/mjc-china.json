@@ -1,0 +1,340 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-china",
+  "dept_name": "중국어비즈니스과",
+  "program": "regular",
+  "entry_year": 2026,
+  "years": 2,
+  "source": {
+    "title": "2026학년도 교과과정표_중국어비즈니스과",
+    "data_idx": "BD0000000572",
+    "file": "2026/regular/중국어비즈니스과_BF0000000702.pdf",
+    "sha256": "4019f8f3fa42383ec87d441857558795f119b9047bbff598c8a7f3b451e75202"
+  },
+  "courses": [
+    {
+      "name": "초급중국어작문",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "중국교역",
+      "course_id": "mjc-china-초급중국어작문"
+    },
+    {
+      "name": "중국어회화Ⅰ",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "중국교역",
+      "course_id": "mjc-china-중국어회화1"
+    },
+    {
+      "name": "초급중국어독해",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "중국교역",
+      "course_id": "mjc-china-초급중국어독해"
+    },
+    {
+      "name": "중국어문법",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "중국관광서비스",
+      "course_id": "mjc-china-중국어문법"
+    },
+    {
+      "name": "통번역연습Ⅰ",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "중국교역",
+      "course_id": "mjc-china-통번역연습1"
+    },
+    {
+      "name": "중국대중문화디자인씽킹",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "중국관광서비스",
+      "course_id": "mjc-china-중국대중문화디자인씽킹"
+    },
+    {
+      "name": "중국어회화Ⅱ",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "중국교역",
+      "course_id": "mjc-china-중국어회화2"
+    },
+    {
+      "name": "비즈니스중국어작문Ⅰ",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "중국교역",
+      "course_id": "mjc-china-비즈니스중국어작문1"
+    },
+    {
+      "name": "여행서비스중국어Ⅰ",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "중국관광서비스",
+      "course_id": "mjc-china-여행서비스중국어1"
+    },
+    {
+      "name": "통번역연습Ⅱ",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "중국교역",
+      "course_id": "mjc-china-통번역연습2"
+    },
+    {
+      "name": "AI기반여행캡스톤디자인",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "중국관광서비스",
+      "course_id": "mjc-china-ai기반여행캡스톤디자인"
+    },
+    {
+      "name": "중급비즈니스중국어",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "중국교역",
+      "course_id": "mjc-china-중급비즈니스중국어"
+    },
+    {
+      "name": "HSK어법중국어",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "중국관광서비스",
+      "course_id": "mjc-china-hsk어법중국어"
+    },
+    {
+      "name": "여행서비스중국어Ⅱ",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "중국관광서비스",
+      "course_id": "mjc-china-여행서비스중국어2"
+    },
+    {
+      "name": "비즈니스중국어작문Ⅱ",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "중국교역",
+      "course_id": "mjc-china-비즈니스중국어작문2"
+    },
+    {
+      "name": "HSK독해연습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "중국관광서비스",
+      "course_id": "mjc-china-hsk독해연습"
+    },
+    {
+      "name": "시사중국어",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "중국교역",
+      "course_id": "mjc-china-시사중국어"
+    },
+    {
+      "name": "비즈니스중국어실용문",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "중국관광서비스",
+      "course_id": "mjc-china-비즈니스중국어실용문"
+    }
+  ]
+}

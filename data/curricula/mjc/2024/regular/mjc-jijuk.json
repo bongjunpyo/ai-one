@@ -1,0 +1,430 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-jijuk",
+  "dept_name": "지적공간정보학과",
+  "program": "regular",
+  "entry_year": 2024,
+  "years": 2,
+  "source": {
+    "title": "2024학년도 교과과정표(지적공간정보학과)",
+    "data_idx": "BD0000000431",
+    "file": "2024/regular/지적공간정보학과_BF0000000486.pdf",
+    "sha256": "fb5c0766a4742707eed08601da6ee49e6ea86148d3c0fb325225b133747398ac"
+  },
+  "courses": [
+    {
+      "name": "기초측량및실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-기초측량및실습"
+    },
+    {
+      "name": "도시계획1[75분]",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-도시계획175분"
+    },
+    {
+      "name": "민법총칙[75분]",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-민법총칙75분"
+    },
+    {
+      "name": "지적학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-지적학"
+    },
+    {
+      "name": "공간정보연습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-공간정보연습"
+    },
+    {
+      "name": "지적도근측량및실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-지적도근측량및실습"
+    },
+    {
+      "name": "토지정보체계론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-토지정보체계론"
+    },
+    {
+      "name": "부동산등기법",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-부동산등기법"
+    },
+    {
+      "name": "GPS",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-gps"
+    },
+    {
+      "name": "지적CAD",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-지적cad"
+    },
+    {
+      "name": "지적공간정보종합설계",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-지적공간정보종합설계"
+    },
+    {
+      "name": "응용측량및실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-응용측량및실습"
+    },
+    {
+      "name": "지리정보시스템",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-지리정보시스템"
+    },
+    {
+      "name": "물권법",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-물권법"
+    },
+    {
+      "name": "공간정보관리법",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-공간정보관리법"
+    },
+    {
+      "name": "제도및면적",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-제도및면적"
+    },
+    {
+      "name": "사진측량및드론영상지도제작",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-사진측량및드론영상지도제작"
+    },
+    {
+      "name": "지적삼각측량및실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-지적삼각측량및실습"
+    },
+    {
+      "name": "도시계획2[75분]",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-도시계획275분"
+    },
+    {
+      "name": "토지공법[75분]",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-토지공법75분"
+    },
+    {
+      "name": "지적재조사",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-지적재조사"
+    },
+    {
+      "name": "지적전산",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-지적전산"
+    },
+    {
+      "name": "지적확정측량",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "지적측량인,일반측량인",
+      "course_id": "mjc-jijuk-지적확정측량"
+    }
+  ]
+}

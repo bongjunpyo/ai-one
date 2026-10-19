@@ -1,0 +1,304 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-enter",
+  "dept_name": "엔터비즈니스학과",
+  "program": "advanced",
+  "entry_year": 2026,
+  "years": 2,
+  "source": {
+    "title": "2026학년도_전공심화 교과과정표_엔터비즈니스학과",
+    "data_idx": "BD0000000612",
+    "file": "2026/advanced/엔터비즈니스학과_BF0000000677.pdf",
+    "sha256": "0874b760f25d36dc9c3796589e80f32d5ee2d5746f3b0b6d76a786cb20322c52"
+  },
+  "courses": [
+    {
+      "name": "대중음악개론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": null,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "음악콘텐츠제작사",
+      "course_id": "mjc-adv-enter-대중음악개론"
+    },
+    {
+      "name": "엔터창업및경영1",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "음악콘텐츠제작사",
+      "course_id": "mjc-adv-enter-엔터창업및경영1"
+    },
+    {
+      "name": "실용음악작곡",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "음악콘텐츠제작사",
+      "course_id": "mjc-adv-enter-실용음악작곡"
+    },
+    {
+      "name": "콘텐츠 마케팅1",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "음악콘텐트유통·마케팅사무원",
+      "course_id": "mjc-adv-enter-콘텐츠마케팅1"
+    },
+    {
+      "name": "대중문화론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": null,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "음악콘텐츠제작사",
+      "course_id": "mjc-adv-enter-대중문화론"
+    },
+    {
+      "name": "엔터창업및경영2",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "음악콘텐츠제작사",
+      "course_id": "mjc-adv-enter-엔터창업및경영2"
+    },
+    {
+      "name": "사운드 디자인",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "음악콘텐츠제작사",
+      "course_id": "mjc-adv-enter-사운드디자인"
+    },
+    {
+      "name": "콘텐츠 마케팅2",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "음악콘텐트유통·마케팅사무원",
+      "course_id": "mjc-adv-enter-콘텐츠마케팅2"
+    },
+    {
+      "name": "실용음악제작 캡스톤디자인1",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": null,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "음악콘텐츠제작사",
+      "course_id": "mjc-adv-enter-실용음악제작캡스톤디자인1"
+    },
+    {
+      "name": "비주얼콘텐츠제작1",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": null,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "음악콘텐츠제작사",
+      "course_id": "mjc-adv-enter-비주얼콘텐츠제작1"
+    },
+    {
+      "name": "저작권 개론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "음악콘텐트유통·마케팅사무원",
+      "course_id": "mjc-adv-enter-저작권개론"
+    },
+    {
+      "name": "콘텐츠 유통1",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "음악콘텐트유통·마케팅사무원",
+      "course_id": "mjc-adv-enter-콘텐츠유통1"
+    },
+    {
+      "name": "실용음악제작 캡스톤디자인2",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": null,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "음악콘텐츠제작사",
+      "course_id": "mjc-adv-enter-실용음악제작캡스톤디자인2"
+    },
+    {
+      "name": "비주얼콘텐츠제작2",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": null,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "음악콘텐츠제작사",
+      "course_id": "mjc-adv-enter-비주얼콘텐츠제작2"
+    },
+    {
+      "name": "IP 계약실무",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "음악콘텐트유통·마케팅사무원",
+      "course_id": "mjc-adv-enter-ip계약실무"
+    },
+    {
+      "name": "콘텐츠 유통2",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "음악콘텐트유통·마케팅사무원",
+      "course_id": "mjc-adv-enter-콘텐츠유통2"
+    }
+  ]
+}

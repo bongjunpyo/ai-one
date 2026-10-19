@@ -1,0 +1,40 @@
+{
+  "code": "D10",
+  "url": "https://www.mjc.ac.kr/faculty/facultyIntro.do?facultyType=D10&facultyContent=01",
+  "dept_name": "AI미디어디자인학과",
+  "certificates": [
+    "ACP (Adobe Certified Professional)",
+    "GTQ-AI (그래픽기술자격-AI)",
+    "멀티미디어콘텐츠제작전문가",
+    "서비스경험디자인기사",
+    "UX디자인전문가",
+    "Google UX Design Certificate (Coursera)",
+    "컬러리스트산업기사/기사",
+    "AI-POT (AI 프롬프트 활용능력 - 1급/2급)",
+    "AICE Basic",
+    "검색광고마케터 1급",
+    "GAIQ (Google Analytics Individual Qualification)"
+  ],
+  "certificates_note": [],
+  "careers_text": "AI기반 콘텐츠 크리에이터(AI 아트, 영상편집, 생성형콘텐츠 등), 디지털콘텐츠디자이너(광고, 브랜딩, 영상, 모션그래픽 등), UX/UI디자이너(앱, 웹, 인터랙티브미디어 등), 미디어아티스트, 스타트업 및 창업(AI/디자인 및 IT 기반 콘텐츠 비즈니스), 대학원 진학 및 연구(AI + 디자인 융합연구)",
+  "talent_types": [
+    {
+      "name": "구분",
+      "ncs_job": null,
+      "description": "소개내용"
+    },
+    {
+      "name": "융합미디어기획자",
+      "ncs_job": null,
+      "description": "디지털 미디어 환경과 사용자 요구를 기반으로 콘텐츠의 기획 방향, 스토리 구조, 실행 전략을 설계하며, 다양한 플랫폼 특성에 최적화된 콘텐츠 기획안을 도출한다. 데이터 분석, 사용자 인사이트, 미디어 트렌드 등을 종합하여 브랜드·서비스·경험 중심의 융합형 미디어 전략을 수립하고 제작 전반을 총괄한다."
+    },
+    {
+      "name": "AI영상미디어디자이너",
+      "ncs_job": null,
+      "description": "생성형 AI와 디지털 제작 기술을 활용하여 이미지·영상·3D·UI/UX 등 멀티모달 콘텐츠를 설계·제작하며, AI 도구 기반의 시각·경험 표현을 전문적으로 수행한다. 프롬프트 엔지니어링, AI 기반 합성·자동화 기술을 활용해 고품질의 미디어 디자인 결과물을 생산하고, 다양한 기술환경 변화에 대응하는 창의적 디자인 솔루션을 제시한다."
+    }
+  ],
+  "talent_text": null,
+  "partners": [],
+  "missing_sections": []
+}

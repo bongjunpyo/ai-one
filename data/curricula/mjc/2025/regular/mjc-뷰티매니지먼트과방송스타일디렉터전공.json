@@ -1,0 +1,394 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공",
+  "dept_name": "뷰티매니지먼트과 방송스타일디렉터전공",
+  "program": "regular",
+  "entry_year": 2025,
+  "years": 2,
+  "source": {
+    "title": "2025학년도 교과과정표_뷰티_방송스타일디렉터전공",
+    "data_idx": "BD0000000523",
+    "file": "2025/regular/방송스타일디렉터전공_BF0000000585.pdf",
+    "sha256": "eb5ede1c92ed045a63ba2eaffd16575ed49df5e8937db646dd4dcb1eb428ad7a"
+  },
+  "courses": [
+    {
+      "name": "패션드로잉실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "패션스타일리스트",
+      "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-패션드로잉실습"
+    },
+    {
+      "name": "패션이론기초",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "패션스타일리스트",
+      "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-패션이론기초"
+    },
+    {
+      "name": "방송스타일리스트실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "패션스타일리스트",
+      "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-방송스타일리스트실습"
+    },
+    {
+      "name": "방송퍼스널이미지",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "비주얼머천다이징",
+      "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-방송퍼스널이미지"
+    },
+    {
+      "name": "기초패션스타일링",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "패션스타일리스트",
+      "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-기초패션스타일링"
+    },
+    {
+      "name": "베이직패턴디자인실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "패션스타일리스트",
+      "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-베이직패턴디자인실습"
+    },
+    {
+      "name": "패션비주얼커뮤니케이션",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "비주얼머천다이징",
+      "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-패션비주얼커뮤니케이션"
+    },
+    {
+      "name": "컬러&디자인실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "패션스타일리스트",
+      "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-컬러&디자인실습"
+    },
+    {
+      "name": "토탈방송코디네이션실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "비주얼머천다이징",
+      "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-토탈방송코디네이션실습"
+    },
+    {
+      "name": "패션스타일역사",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "패션스타일리스트",
+      "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-패션스타일역사"
+    },
+    {
+      "name": "20C현대패션",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "패션스타일리스트",
+      "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-20c현대패션"
+    },
+    {
+      "name": "패션오브체창작",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "패션스타일리스트",
+      "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-패션오브체창작"
+    },
+    {
+      "name": "VMD&디스플레이실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "비주얼머천다이징",
+      "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-vmd&디스플레이실습"
+    },
+    {
+      "name": "패션디자인리서치실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "비주얼머천다이징",
+      "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-패션디자인리서치실습"
+    },
+    {
+      "name": "전공실무연수",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "패션스타일리스트",
+      "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-전공실무연수"
+    },
+    {
+      "name": "컴퓨터와패션디자인창작",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "패션스타일리스트",
+      "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-컴퓨터와패션디자인창작"
+    },
+    {
+      "name": "패션화보기획실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "패션스타일리스트",
+      "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-패션화보기획실습"
+    },
+    {
+      "name": "글로벌패션비즈니스",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "비주얼머천다이징",
+      "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-글로벌패션비즈니스"
+    },
+    {
+      "name": "미디어이미지연출",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "패션스타일리스트",
+      "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-미디어이미지연출"
+    },
+    {
+      "name": "패션포트폴리오실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "패션스타일리스트",
+      "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-패션포트폴리오실습"
+    },
+    {
+      "name": "캡스톤디자인실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "패션스타일리스트",
+      "course_id": "mjc-뷰티매니지먼트과방송스타일디렉터전공-캡스톤디자인실습"
+    }
+  ]
+}

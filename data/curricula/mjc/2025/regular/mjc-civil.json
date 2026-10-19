@@ -1,0 +1,466 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-civil",
+  "dept_name": "토목공학과",
+  "program": "regular",
+  "entry_year": 2025,
+  "years": 2,
+  "source": {
+    "title": "2025학년도 교과과정표_토목공학과",
+    "data_idx": "BD0000000492",
+    "file": "2025/regular/토목공학과_BF0000000556.pdf",
+    "sha256": "df66249963a4b2a2451ae337190cf101871d8660e0e45609b863434a970c8b6b"
+  },
+  "courses": [
+    {
+      "name": "상수도설계",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-상수도설계"
+    },
+    {
+      "name": "수리학I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-수리학1"
+    },
+    {
+      "name": "응용역학I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-응용역학1"
+    },
+    {
+      "name": "측량학및실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-측량학및실습"
+    },
+    {
+      "name": "토질역학I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-토질역학1"
+    },
+    {
+      "name": "수리학II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-수리학2"
+    },
+    {
+      "name": "응용역학II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-응용역학2"
+    },
+    {
+      "name": "응용측량및실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-응용측량및실습"
+    },
+    {
+      "name": "철근콘크리트공학I",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-철근콘크리트공학1"
+    },
+    {
+      "name": "컴퓨터활용설계",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-컴퓨터활용설계"
+    },
+    {
+      "name": "토질역학II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-토질역학2"
+    },
+    {
+      "name": "하수도설계",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-하수도설계"
+    },
+    {
+      "name": "구조역학및연습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-구조역학및연습"
+    },
+    {
+      "name": "지형정보공학캡스톤디자인",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-지형정보공학캡스톤디자인"
+    },
+    {
+      "name": "수리실험실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-수리실험실습"
+    },
+    {
+      "name": "토질시험",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-토질시험"
+    },
+    {
+      "name": "철근콘크리트공학II",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-철근콘크리트공학2"
+    },
+    {
+      "name": "토목시공학",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-토목시공학"
+    },
+    {
+      "name": "기초설계",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-기초설계"
+    },
+    {
+      "name": "도로설계캡스톤디자인",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-도로설계캡스톤디자인"
+    },
+    {
+      "name": "사진측량학",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-사진측량학"
+    },
+    {
+      "name": "수문및하천공학",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-수문및하천공학"
+    },
+    {
+      "name": "토목재료실험실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-토목재료실험실습"
+    },
+    {
+      "name": "항만공학",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-항만공학"
+    },
+    {
+      "name": "스마트건설캡스톤디자인",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "단지설계기술자",
+      "course_id": "mjc-civil-스마트건설캡스톤디자인"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 명세 기반 fixture (data.go.kr 15074408 응답 항목). 실제 응답 확인 전 -->
+<response><header><resultCode>00</resultCode><resultMsg>NORMAL SERVICE.</resultMsg></header>
+<body><items>
+<item><implYy>2027</implYy><implSeq>1</implSeq><qualgbCd>T</qualgbCd><qualgbNm>국가기술자격</qualgbNm><description>국가기술자격 정기 기사·산업기사 1회</description>
+<docRegStartDt>20270113</docRegStartDt><docRegEndDt>20270116</docRegEndDt><docExamStartDt>20270215</docExamStartDt><docExamEndDt>20270304</docExamEndDt><docPassDt>20270312</docPassDt>
+<pracRegStartDt>20270322</pracRegStartDt><pracRegEndDt>20270325</pracRegEndDt><pracExamStartDt>20270419</pracExamStartDt><pracExamEndDt>20270509</pracExamEndDt><pracPassDt>20270611</pracPassDt></item>
+<item><implYy>2027</implYy><implSeq>2</implSeq><qualgbCd>T</qualgbCd><qualgbNm>국가기술자격</qualgbNm><description>필기 없는 회차</description>
+<docRegStartDt></docRegStartDt><docRegEndDt></docRegEndDt><docExamStartDt></docExamStartDt><docExamEndDt></docExamEndDt><docPassDt></docPassDt>
+<pracRegStartDt>20270601</pracRegStartDt><pracRegEndDt>20270604</pracRegEndDt><pracExamStartDt>20270701</pracExamStartDt><pracExamEndDt>20270710</pracExamEndDt><pracPassDt>20270801</pracPassDt></item>
+</items><numOfRows>10</numOfRows><pageNo>1</pageNo><totalCount>2</totalCount></body></response>

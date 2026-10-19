@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 실제 응답(2026-10-15 qnet-list) 형식. 산업기사·기사·서비스 1급이 모두 seriescd 03 "기사"로 온다 -->
+<response><header><resultCode>00</resultCode><resultMsg>NORMAL SERVICE.</resultMsg></header>
+<body><items>
+<item><jmcd>2290</jmcd><jmfldnm>정보처리산업기사</jmfldnm><mdobligfldcd>211</mdobligfldcd><mdobligfldnm>정보기술</mdobligfldnm><obligfldcd>21</obligfldcd><obligfldnm>정보통신</obligfldnm><qualgbcd>T</qualgbcd><qualgbnm>국가기술자격</qualgbnm><seriescd>03</seriescd><seriesnm>기사</seriesnm></item>
+<item><jmcd>9999</jmcd><jmfldnm>예시전문자격</jmfldnm><mdobligfldcd></mdobligfldcd><mdobligfldnm></mdobligfldnm><obligfldcd></obligfldcd><obligfldnm></obligfldnm><qualgbcd>S</qualgbcd><qualgbnm>국가전문자격</qualgbnm><seriescd>08</seriescd><seriesnm>공인중개사</seriesnm></item>
+<item><jmcd>1320</jmcd><jmfldnm>정보처리기사</jmfldnm><mdobligfldcd>211</mdobligfldcd><mdobligfldnm>정보기술</mdobligfldnm><obligfldcd>21</obligfldcd><obligfldnm>정보통신</obligfldnm><qualgbcd>T</qualgbcd><qualgbnm>국가기술자격</qualgbnm><seriescd>03</seriescd><seriesnm>기사</seriesnm></item>
+<item><jmcd>2193</jmcd><jmfldnm>사회조사분석사2급</jmfldnm><mdobligfldcd>022</mdobligfldcd><mdobligfldnm>경영</mdobligfldnm><obligfldcd>02</obligfldcd><obligfldnm>경영.회계.사무</obligfldnm><qualgbcd>T</qualgbcd><qualgbnm>국가기술자격</qualgbnm><seriescd>03</seriescd><seriesnm>기사</seriesnm></item>
+<item><jmcd>7910</jmcd><jmfldnm>미용사(일반)</jmfldnm><mdobligfldcd>231</mdobligfldcd><mdobligfldnm>이용.미용</mdobligfldnm><obligfldcd>23</obligfldcd><obligfldnm>이용.숙박.여행.오락.스포츠</obligfldnm><qualgbcd>T</qualgbcd><qualgbnm>국가기술자격</qualgbnm><seriescd>04</seriescd><seriesnm>기능사</seriesnm></item>
+</items></body></response>

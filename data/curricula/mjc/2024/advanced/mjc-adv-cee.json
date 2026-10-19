@@ -1,0 +1,142 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-cee",
+  "dept_name": "전자공학과",
+  "program": "advanced",
+  "entry_year": 2024,
+  "years": 1,
+  "source": {
+    "title": "2024학년도 전공심화 교과과정표(전자공학과)",
+    "data_idx": "BD0000000465",
+    "file": "2024/advanced/전자공학과_BF0000000520.pdf",
+    "sha256": "d688e3c99f9a96224cf5f1944e908bf8af46c22c22b10d890b32ec93abb449a6"
+  },
+  "courses": [
+    {
+      "name": "최적화시뮬레이션",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "융합소트프웨어개발자",
+      "course_id": "mjc-adv-cee-최적화시뮬레이션"
+    },
+    {
+      "name": "디지털시스템설계",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "융합소트프웨어개발자",
+      "course_id": "mjc-adv-cee-디지털시스템설계"
+    },
+    {
+      "name": "캡스톤디자인심화",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "임베디드SW엔지니어",
+      "course_id": "mjc-adv-cee-캡스톤디자인심화"
+    },
+    {
+      "name": "임베디드운영체제",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "임베디드SW엔지니어",
+      "course_id": "mjc-adv-cee-임베디드운영체제"
+    },
+    {
+      "name": "미디어소프트웨어",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "융합소트프웨어개발자",
+      "course_id": "mjc-adv-cee-미디어소프트웨어"
+    },
+    {
+      "name": "임베디드프로세서제어",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "임베디드SW엔지니어",
+      "course_id": "mjc-adv-cee-임베디드프로세서제어"
+    },
+    {
+      "name": "IoT네트워크",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "융합소트프웨어개발자",
+      "course_id": "mjc-adv-cee-iot네트워크"
+    }
+  ]
+}

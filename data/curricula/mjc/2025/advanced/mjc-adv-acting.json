@@ -1,0 +1,160 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-acting",
+  "dept_name": "연극영상학과",
+  "program": "advanced",
+  "entry_year": 2025,
+  "years": 1,
+  "source": {
+    "title": "2025학년도 전공심화 교과과정표(연극영상학과)",
+    "data_idx": "BD0000000547",
+    "file": "2025/advanced/연극영상학과_BF0000000608.pdf",
+    "sha256": "0f668dd5b9546e19344225f8ada0080c1661f1a156e36ea52df6c525395daac6"
+  },
+  "courses": [
+    {
+      "name": "현대연극론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공연연출가",
+      "course_id": "mjc-adv-acting-현대연극론"
+    },
+    {
+      "name": "뮤지컬워크샵Ⅰ",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "연기자",
+      "course_id": "mjc-adv-acting-뮤지컬워크샵1"
+    },
+    {
+      "name": "영상세미나Ⅰ",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "연기자",
+      "course_id": "mjc-adv-acting-영상세미나1"
+    },
+    {
+      "name": "공연창작캡스톤디자인실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "연기자,공연연출가",
+      "course_id": "mjc-adv-acting-공연창작캡스톤디자인실습"
+    },
+    {
+      "name": "연극미학",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공연연출가",
+      "course_id": "mjc-adv-acting-연극미학"
+    },
+    {
+      "name": "무대연출캡스톤디자인",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "연기자,공연연출가",
+      "course_id": "mjc-adv-acting-무대연출캡스톤디자인"
+    },
+    {
+      "name": "영상세미나Ⅱ",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "연기자",
+      "course_id": "mjc-adv-acting-영상세미나2"
+    },
+    {
+      "name": "뮤지컬워크샵Ⅱ",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "연기자",
+      "course_id": "mjc-adv-acting-뮤지컬워크샵2"
+    }
+  ]
+}

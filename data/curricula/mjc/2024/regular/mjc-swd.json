@@ -1,0 +1,413 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-swd",
+  "dept_name": "사회복지과",
+  "program": "regular",
+  "entry_year": 2024,
+  "years": 2,
+  "source": {
+    "title": "2024학년도 교과과정표(사회복지과)",
+    "data_idx": "BD0000000442",
+    "file": "2024/regular/사회복지과_BF0000000497.pdf",
+    "sha256": "f6d013c4174a56923270f466a9387abc273afe7551dec13bb46f27a3cf66250b"
+  },
+  "courses": [
+    {
+      "name": "사회복지학개론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회복지사",
+      "course_id": "mjc-swd-사회복지학개론"
+    },
+    {
+      "name": "정신건강론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회복지사",
+      "course_id": "mjc-swd-정신건강론"
+    },
+    {
+      "name": "상담심리학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회복지사",
+      "course_id": "mjc-swd-상담심리학"
+    },
+    {
+      "name": "지역사회복지론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "사회복지사",
+      "course_id": "mjc-swd-지역사회복지론"
+    },
+    {
+      "name": "노인복지론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "사회복지사",
+      "course_id": "mjc-swd-노인복지론"
+    },
+    {
+      "name": "건강가정론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "건강가정사",
+      "course_id": "mjc-swd-건강가정론"
+    },
+    {
+      "name": "인간행동과사회환경",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회복지사",
+      "course_id": "mjc-swd-인간행동과사회환경"
+    },
+    {
+      "name": "사회복지실천론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회복지사",
+      "course_id": "mjc-swd-사회복지실천론"
+    },
+    {
+      "name": "장애인복지론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "사회복지사",
+      "course_id": "mjc-swd-장애인복지론"
+    },
+    {
+      "name": "사회복지행정론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "사회복지사",
+      "course_id": "mjc-swd-사회복지행정론"
+    },
+    {
+      "name": "가족생활교육",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "건강가정사",
+      "course_id": "mjc-swd-가족생활교육"
+    },
+    {
+      "name": "사회복지조사론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "사회복지사",
+      "course_id": "mjc-swd-사회복지조사론"
+    },
+    {
+      "name": "프로그램개발과평가캡스톤디자 인",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "사회복지사",
+      "course_id": "mjc-swd-프로그램개발과평가캡스톤디자인"
+    },
+    {
+      "name": "아동복지론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "사회복지사",
+      "course_id": "mjc-swd-아동복지론"
+    },
+    {
+      "name": "사회복지실천기술론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1,
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "사회복지사",
+      "course_id": "mjc-swd-사회복지실천기술론"
+    },
+    {
+      "name": "사례관리론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "사회복지사",
+      "course_id": "mjc-swd-사례관리론"
+    },
+    {
+      "name": "사회복지정책론",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "사회복지사",
+      "course_id": "mjc-swd-사회복지정책론"
+    },
+    {
+      "name": "사회복지법제와실천",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "사회복지사",
+      "course_id": "mjc-swd-사회복지법제와실천"
+    },
+    {
+      "name": "가족상담및가족치료",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "건강가정사",
+      "course_id": "mjc-swd-가족상담및가족치료"
+    },
+    {
+      "name": "가족복지론",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "사회복지사/건강가정사",
+      "course_id": "mjc-swd-가족복지론"
+    },
+    {
+      "name": "사회복지현장실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "사회복지사",
+      "course_id": "mjc-swd-사회복지현장실습"
+    },
+    {
+      "name": "사회조사분석",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "사회복지사/사회복지분석사",
+      "course_id": "mjc-swd-사회조사분석"
+    }
+  ]
+}

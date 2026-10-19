@@ -1,0 +1,124 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-cse",
+  "dept_name": "인터넷보안공학과",
+  "program": "advanced",
+  "entry_year": 2024,
+  "years": 1,
+  "source": {
+    "title": "2024학년도 전공심화 교과과정표(인터넷보안공학과)",
+    "data_idx": "BD0000000468",
+    "file": "2024/advanced/인터넷보안공학과_BF0000000523.pdf",
+    "sha256": "4ef8cd06b221bbff5eb3cdc02788a2f7150024fe0b6861814aa3286623c6c406"
+  },
+  "courses": [
+    {
+      "name": "자료구조",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "인터넷응용시스템",
+      "course_id": "mjc-adv-cse-자료구조"
+    },
+    {
+      "name": "네트워크보안실무",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "통신및정보보호",
+      "course_id": "mjc-adv-cse-네트워크보안실무"
+    },
+    {
+      "name": "시스템프로그래밍",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "통신및정보보호",
+      "course_id": "mjc-adv-cse-시스템프로그래밍"
+    },
+    {
+      "name": "소프트웨어공학(SE)",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "인터넷응용시스템",
+      "course_id": "mjc-adv-cse-소프트웨어공학se"
+    },
+    {
+      "name": "시스템보안실무",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "통신및정보보호",
+      "course_id": "mjc-adv-cse-시스템보안실무"
+    },
+    {
+      "name": "융합캡스톤디자인",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "인터넷응용시스템",
+      "course_id": "mjc-adv-cse-융합캡스톤디자인"
+    }
+  ]
+}

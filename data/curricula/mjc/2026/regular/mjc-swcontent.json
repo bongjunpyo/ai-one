@@ -1,0 +1,466 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-swcontent",
+  "dept_name": "AI게임소프트웨어학과",
+  "program": "regular",
+  "entry_year": 2026,
+  "years": 3,
+  "source": {
+    "title": "2026학년도 교과과정표_AI게임소프트웨어학과",
+    "data_idx": "BD0000000555",
+    "file": "2026/regular/AI게임소프트웨어학과_BF0000000685.pdf",
+    "sha256": "7609271a4ad74e6d405235613affcbdc8f1bf298de2fbab93b85efb7a239fa84"
+  },
+  "courses": [
+    {
+      "name": "컴퓨팅사고기반혁신적개발",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-컴퓨팅사고기반혁신적개발"
+    },
+    {
+      "name": "게임프로그래밍",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-게임프로그래밍"
+    },
+    {
+      "name": "게임그래픽기초",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-게임그래픽기초"
+    },
+    {
+      "name": "프론트앤트프로그래밍",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-프론트앤트프로그래밍"
+    },
+    {
+      "name": "객체지향프로그래밍",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-객체지향프로그래밍"
+    },
+    {
+      "name": "게임개발실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-게임개발실습"
+    },
+    {
+      "name": "3D게임그래픽",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-3d게임그래픽"
+    },
+    {
+      "name": "백엔드프로그래밍",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-백엔드프로그래밍"
+    },
+    {
+      "name": "객체지향프로그래밍심화",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-객체지향프로그래밍심화"
+    },
+    {
+      "name": "게임디자인씽킹",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-게임디자인씽킹"
+    },
+    {
+      "name": "자료구조",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-자료구조"
+    },
+    {
+      "name": "응용프로그래밍",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-응용프로그래밍"
+    },
+    {
+      "name": "가상현실게임",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-가상현실게임"
+    },
+    {
+      "name": "UI/UX",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-uiux"
+    },
+    {
+      "name": "알고리즘",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-알고리즘"
+    },
+    {
+      "name": "데이터베이스",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-데이터베이스"
+    },
+    {
+      "name": "AI활용콘텐츠창작",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-ai활용콘텐츠창작"
+    },
+    {
+      "name": "AI캡스톤디자인Ⅰ",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-ai캡스톤디자인1"
+    },
+    {
+      "name": "컴퓨터그래픽스",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-컴퓨터그래픽스"
+    },
+    {
+      "name": "AI활용콘텐츠창장심화",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-ai활용콘텐츠창장심화"
+    },
+    {
+      "name": "모바일프로그래밍",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-모바일프로그래밍"
+    },
+    {
+      "name": "AI캡스톤디자인Ⅱ",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-ai캡스톤디자인2"
+    },
+    {
+      "name": "콘텐츠창작스튜디오",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-콘텐츠창작스튜디오"
+    },
+    {
+      "name": "응용프로그래밍심화",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-응용프로그래밍심화"
+    },
+    {
+      "name": "AI캡스톤디자인Ⅲ",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "인공지능게임소프트웨어개발",
+      "course_id": "mjc-swcontent-ai캡스톤디자인3"
+    }
+  ]
+}

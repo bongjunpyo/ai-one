@@ -1,0 +1,574 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-sileum",
+  "dept_name": "실용음악과",
+  "program": "regular",
+  "entry_year": 2024,
+  "years": 2,
+  "source": {
+    "title": "2024학년도 교과과정표(실용음악과)",
+    "data_idx": "BD0000000453",
+    "file": "2024/regular/실용음악과_BF0000000508.pdf",
+    "sha256": "6416a87acc2dd497c2b388cd3426a132c57c23d570b10faeea0974d13f1280de"
+  },
+  "courses": [
+    {
+      "name": "실용음악화성학 I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-실용음악화성학1"
+    },
+    {
+      "name": "뮤직비지니스 I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-뮤직비지니스1"
+    },
+    {
+      "name": "시창 〮 청음 I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-시창〮청음1"
+    },
+    {
+      "name": "합주실기 I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-합주실기1"
+    },
+    {
+      "name": "Ensemble I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-ensemble1"
+    },
+    {
+      "name": "레코딩실습 I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-레코딩실습1"
+    },
+    {
+      "name": "사보법",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-사보법"
+    },
+    {
+      "name": "전공실기 I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 1,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-전공실기1"
+    },
+    {
+      "name": "실용음악화성학 II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-실용음악화성학2"
+    },
+    {
+      "name": "뮤직비지니스 II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-뮤직비지니스2"
+    },
+    {
+      "name": "시창 〮 청음 II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-시창〮청음2"
+    },
+    {
+      "name": "합주실기 II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-합주실기2"
+    },
+    {
+      "name": "Ensemble II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-ensemble2"
+    },
+    {
+      "name": "레코딩실습 II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-레코딩실습2"
+    },
+    {
+      "name": "전공실기 II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 1,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-전공실기2"
+    },
+    {
+      "name": "대중음악사 I",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-대중음악사1"
+    },
+    {
+      "name": "송라이팅 I",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-송라이팅1"
+    },
+    {
+      "name": "컴퓨터음악 I",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-컴퓨터음악1"
+    },
+    {
+      "name": "합주실기 III",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-합주실기3"
+    },
+    {
+      "name": "Ensemble II",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-ensemble2-2"
+    },
+    {
+      "name": "실용음악편곡법",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-실용음악편곡법"
+    },
+    {
+      "name": "졸업연주캡스톤디자인 I",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-졸업연주캡스톤디자인1"
+    },
+    {
+      "name": "전공실기 III",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 1,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-전공실기3"
+    },
+    {
+      "name": "대중음악사 II",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-대중음악사2"
+    },
+    {
+      "name": "송라이팅 II",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-송라이팅2"
+    },
+    {
+      "name": "컴퓨터음악 II",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-컴퓨터음악2"
+    },
+    {
+      "name": "합주실기 IV",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-합주실기4"
+    },
+    {
+      "name": "Ensemble II",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-ensemble2-3"
+    },
+    {
+      "name": "미디어뮤직",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-미디어뮤직"
+    },
+    {
+      "name": "졸업연주캡스톤디자인 II",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-졸업연주캡스톤디자인2"
+    },
+    {
+      "name": "전공실기 IV",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 1,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "실용음악전문인",
+      "course_id": "mjc-sileum-전공실기4"
+    }
+  ]
+}

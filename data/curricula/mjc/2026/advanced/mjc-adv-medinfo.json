@@ -1,0 +1,268 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-medinfo",
+  "dept_name": "보건의료정보학과",
+  "program": "advanced",
+  "entry_year": 2026,
+  "years": 2,
+  "source": {
+    "title": "2026학년도_전공심화 교과과정표_보건의료정보학과",
+    "data_idx": "BD0000000609",
+    "file": "2026/advanced/보건의료정보학과_BF0000000674.pdf",
+    "sha256": "37ef1af127c195b741ef72987367939226d80a2612215ea730e896b45a1e9382"
+  },
+  "courses": [
+    {
+      "name": "보건교육방법론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "보건교육사",
+      "course_id": "mjc-adv-medinfo-보건교육방법론"
+    },
+    {
+      "name": "역학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "보건교육사",
+      "course_id": "mjc-adv-medinfo-역학"
+    },
+    {
+      "name": "조사방법론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "의료정보관리사",
+      "course_id": "mjc-adv-medinfo-조사방법론"
+    },
+    {
+      "name": "의료인공지능",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "의료정보관리사",
+      "course_id": "mjc-adv-medinfo-의료인공지능"
+    },
+    {
+      "name": "보건의료조직관리",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "의료정보관리사",
+      "course_id": "mjc-adv-medinfo-보건의료조직관리"
+    },
+    {
+      "name": "노인보건학",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "보건교육사",
+      "course_id": "mjc-adv-medinfo-노인보건학"
+    },
+    {
+      "name": "보건의료데이터사이언스",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "의료정보관리사",
+      "course_id": "mjc-adv-medinfo-보건의료데이터사이언스"
+    },
+    {
+      "name": "보건커뮤니케이션",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "보건교육사",
+      "course_id": "mjc-adv-medinfo-보건커뮤니케이션"
+    },
+    {
+      "name": "의료기기",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "의료정보관리사",
+      "course_id": "mjc-adv-medinfo-의료기기"
+    },
+    {
+      "name": "바이오헬스산업론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "디질털바이오헬스전문가",
+      "course_id": "mjc-adv-medinfo-바이오헬스산업론"
+    },
+    {
+      "name": "국제보건학",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "보건교육사",
+      "course_id": "mjc-adv-medinfo-국제보건학"
+    },
+    {
+      "name": "보건교육실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "보건교육사",
+      "course_id": "mjc-adv-medinfo-보건교육실습"
+    },
+    {
+      "name": "디지털헬스케어",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "디질털바이오헬스전문가",
+      "course_id": "mjc-adv-medinfo-디지털헬스케어"
+    },
+    {
+      "name": "바이오헬스규제과학",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "디질털바이오헬스전문가",
+      "course_id": "mjc-adv-medinfo-바이오헬스규제과학"
+    }
+  ]
+}
