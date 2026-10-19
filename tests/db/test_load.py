@@ -228,3 +228,21 @@ def test_cert_ladders_loaded(engine):
         assert c.execute(text("SELECT count(*) FROM (SELECT ladder_key, grade FROM certifications "
                               "WHERE ladder_key IS NOT NULL GROUP BY 1,2 HAVING count(*) > 1) t")).scalar() == 0
     assert stats["cert_ladders"] >= 90
+
+
+def test_grade_eligibility_loaded_for_every_cert_grade(engine):
+    """등급별 응시 조건(Q-Net 원문)이 적재되고, 사전의 모든 등급이 짝을 갖는다."""
+    stats = load_all(engine)
+    with engine.connect() as c:
+        row = {r.grade: r for r in c.execute(text("SELECT * FROM grade_eligibility"))}
+        assert set(row) == {"기능사", "산업기사", "기사", "기능장", "기술사", "서비스"}
+        assert row["기능사"].unrestricted is True and row["기능사"].paths == []
+        assert len(row["산업기사"].paths) == 8 and len(row["기사"].paths) == 10
+        assert row["기사"].paths[0]["kind"] == "experience" and row["기사"].paths[3]["judgeable"] is True
+        assert row["산업기사"].summary.startswith("관련학과의 전문대학") and len(row["산업기사"].definitions) == 5
+        assert row["서비스"].text and row["서비스"].paths == []                   # 종목별 표라 본문만
+        assert str(row["산업기사"].checked_at) == "2026-10-19" and len(row["산업기사"].source_sha256) == 64
+        no_rule = c.execute(text("SELECT DISTINCT grade FROM certifications WHERE grade IS NOT NULL AND grade NOT IN "
+                                 "(SELECT grade FROM grade_eligibility)")).scalars().all()
+        assert no_rule == []
+    assert stats["grade_eligibility"] == 6

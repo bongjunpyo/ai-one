@@ -13,7 +13,7 @@ def _grade(g):
 def test_industrial_engineer_paths_verbatim():
     d = _grade(31)
     assert d["grade"] == "산업기사" and d["intro"] == "다음 각 호의 어느 하나에 해당하는 사람"
-    assert d["paths"] == [
+    assert [p["label"] for p in d["paths"]] == [
         "기능사 등급 이상의 자격을 취득한 후 응시하려는 종목이 속하는 동일 및 유사 직무분야에 1년 이상 실무에 종사한 사람",
         "응시하려는 종목이 속하는 동일 및 유사 직무분야의 다른 종목의 산업기사 등급 이상의 자격을 취득한 사람",
         "관련학과의 2년제 또는 3년제 전문대학졸업자 등 또는 그 졸업예정자",
@@ -27,7 +27,7 @@ def test_industrial_engineer_paths_verbatim():
 
 def test_engineer_college_graduate_needs_four_year_degree():
     # 기사: 전문대는 졸업 후 실무 경력이 붙는다 — 졸업(예정)자만으로 되는 것은 4년제(대학) 졸업자
-    paths = _grade(30)["paths"]
+    paths = [p["label"] for p in _grade(30)["paths"]]
     assert "관련학과의 대학졸업자등 또는 그 졸업예정자" in paths
     assert any(p.startswith("2년제 전문대학 관련학과 졸업자등으로서") and "2년 이상 실무" in p for p in paths)
     assert not any(p.startswith("관련학과의 2년제") for p in paths)
@@ -35,7 +35,7 @@ def test_engineer_college_graduate_needs_four_year_degree():
 
 def test_path_wrapped_inside_parentheses_is_one_path():
     # 기술사 원문: 괄호 안에서 줄이 바뀐다
-    paths = _grade(10)["paths"]
+    paths = [p["label"] for p in _grade(10)["paths"]]
     assert len(paths) == 11
     assert paths[0].startswith("기사 자격을 취득한 후") and "유사 직무분야를 포함한다. 이하 “동일 및 유사 직무분야”라 한다)에서 4년" in paths[0]
     assert paths[0].endswith("4년 이상 실무에 종사한 사람")
@@ -82,3 +82,41 @@ def test_step_rejects_empty_capture(tmp_path):
     (raw / "elig_10.json").write_text(json.dumps({"grade": "기술사", "url": "u", "text": ""}), encoding="utf-8")
     with pytest.raises(SystemExit, match="기술사"):
         main(["qnet-eligibility", "--raw", str(raw), "--out", str(tmp_path / "exam")])
+
+
+def _kinds(g):
+    return [(p["kind"], p["judgeable"]) for p in _grade(g)["paths"]]
+
+
+def test_industrial_engineer_path_kinds():
+    # 서비스 데이터(학과·학년·내 자격)로 판정할 수 있는 것은 학력·기존 자격뿐 — 실무경력·훈련·대회·외국 자격은 판정하지 않는다
+    assert _kinds(31) == [("experience", False), ("cert", True), ("education", True), ("education", True),
+                          ("training", False), ("experience", False), ("competition", False), ("foreign", False)]
+
+
+def test_engineer_path_kinds():
+    k = _kinds(30)
+    assert k[0] == ("experience", False) and k[2] == ("cert", True) and k[3] == ("education", True)
+    assert k[4] == ("experience", False) and k[5] == ("experience", False)     # 전문대 졸업 + 실무 = 경력이 붙는 경로
+    assert k[6] == ("training", False) and k[-1] == ("foreign", False)
+
+
+def test_summaries_for_the_three_grades():
+    from pipeline.sources.eligibility import SUMMARY
+    assert set(SUMMARY) == {"기능사", "산업기사", "기사"}
+    assert "제한이 없" in SUMMARY["기능사"]
+    assert "전문대" in SUMMARY["기사"] and "산업기사" in SUMMARY["기사"]       # 전문대 졸업(예정)자만으로는 기사 불가를 말한다
+
+
+def test_step_output_has_structured_paths_and_summary(tmp_path):
+    import shutil
+
+    from pipeline.run import main
+    raw = tmp_path / "raw"; raw.mkdir()
+    for g in (30, 31, 40):
+        shutil.copy(FIX / f"qnet_eligibility_{g}.json", raw / f"elig_{g}.json")
+    main(["qnet-eligibility", "--raw", str(raw), "--out", str(tmp_path)])
+    d = json.loads((tmp_path / "qnet_eligibility.json").read_text(encoding="utf-8"))["grades"]
+    assert d["기사"]["paths"][0] == {"label": d["기사"]["paths"][0]["label"], "kind": "experience", "judgeable": False}
+    assert d["기사"]["summary"] and d["산업기사"]["summary"] and d["기능사"]["summary"]
+    assert d["기능사"]["paths"] == [] and d["기능사"]["unrestricted"] is True

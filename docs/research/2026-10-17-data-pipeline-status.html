@@ -238,7 +238,7 @@
 <!-- ───────────────────────── 5 -->
 <h2 id="db">5. DB 적재</h2>
 <ul>
-  <li>스키마 <code>server/db/models.py</code> 17개 표, Alembic <code>0001_baseline_schema</code> · <code>0002_course_description</code> · <code>0003_round_extra_registration</code> · <code>0004_cert_ladder_key</code>.</li>
+  <li>스키마 <code>server/db/models.py</code> 17개 표, Alembic <code>0001_baseline_schema</code> · <code>0002_course_description</code> · <code>0003_round_extra_registration</code> · <code>0004_cert_ladder_key</code> · <code>0005_grade_eligibility</code>.</li>
   <li>기준·자격 데이터는 자연키로 upsert → 다시 적재해도 대리키(<code>subject_id</code> 등)가 유지됩니다. 시험 회차는 <code>round_key</code>가 자연키.</li>
   <li>규칙 연결(<code>basis</code>가 <code>human</code>이 아닌 것 전부)은 이 학교 것을 매번 지우고 파일 그대로 다시 넣고, <b>사람이 확인한 연결(<code>basis='human'</code>)만 그대로 둡니다.</b> 파일에서 사라진 시험과목·회차도 지웁니다(사람 확인 연결이 가리키는 시험과목은 남김).</li>
   <li>근거는 <code>course_exam_subject_links.evidence</code>(JSON)에 <code>matched</code> · <code>criteria_matched</code> · <code>ncs</code>로 함께 저장.</li>
@@ -345,8 +345,15 @@
 <tr><td>자유전공 3개</td><td>서비스에서 제외 (팀 회의)</td><td><code>mjc_units.json</code> <code>excluded</code> → 변환·적재에서 제외, 적재는 파일에서 사라진 학과를 지움(가입 학생이 있으면 남김)</td></tr>
 <tr><td>자격 단계 구성</td><td>기능사 → 산업기사 → 기사 (정보처리산업기사는 정보처리기사의 전 단계)</td><td><code>certifications.ladder_key</code> (마이그레이션 0004), 사다리 97개 · 222종. 정보처리 = 프로그래밍기능사(옛 정보처리기능사) → 정보처리산업기사 → 정보처리기사. KCA 산업기사 5종은 등급 표기를 채움(정보통신기사는 사전에 없어 단계 하나)</td></tr>
 <tr><td>시험일정 없는 자격</td><td>사용자가 일정을 직접 추가</td><td>명세 A7 그대로 — 추가 작업 없음</td></tr>
-<tr><td>응시 요건</td><td>Q-Net 응시자격별 안내와 대조</td><td><code>pipeline.run qnet-eligibility</code> → <code>data/exam/qnet_eligibility.json</code> (6개 등급, 문구 원문 그대로 + 확인일 + 원문 sha256)</td></tr>
+<tr><td>응시 요건</td><td>Q-Net 응시자격별 안내와 대조</td><td><code>pipeline.run qnet-eligibility</code> → <code>data/exam/qnet_eligibility.json</code> → DB <code>grade_eligibility</code> (6개 등급). 경로 문구는 원문 그대로, 경로마다 종류(학력·자격·경력·훈련·대회·외국)와 서비스 데이터로 판정 가능 여부, 기능사·산업기사·기사는 전문대 학생용 요약 포함. 확인일·원문 sha256</td></tr>
 </table></div>
 <p class="small">응시 요건 대조에서 확인된 것: ① 졸업예정자 = 필기시험일 현재 최종 학년 재학자(3년제 3학년·2년제 2학년과 일치). ② 기사는 <b>전문대 졸업(예정)자만으로는 응시할 수 없고</b>(졸업 후 실무 2년/1년, 산업기사 취득 후 실무 1년, 실무 4년 등), 전공심화 학사학위자는 대학졸업자로 본다. ③ 산업기사 요건의 「기능사」는 「기능사 등급 이상」. 명세 문구는 산업기사 기준이라 기사에는 그대로 쓸 수 없습니다.</p>
+<div class="tbl"><table>
+<tr><th>등급</th><th>응시 조건 (Q-Net 원문 요약)</th><th>서비스 데이터로 판정</th></tr>
+<tr><td>기능사</td><td>제한 없음</td><td>—</td></tr>
+<tr><td>산업기사</td><td>경로 8개: 관련학과 전문대(2·3년제) 졸업(예정)자 · 관련학과 대학 졸업(예정)자 · 다른 종목 산업기사 이상 취득 · 기능사 이상 취득 후 실무 1년 · 실무 2년 · 기술훈련과정 이수(예정)자 · 기능경기대회 입상 · 외국 자격</td><td>학력 2개 + 자격 1개</td></tr>
+<tr><td>기사</td><td>경로 10개: 관련학과 <b>대학</b> 졸업(예정)자 · 다른 종목 기사 이상 취득 · 산업기사 이상 취득 후 실무 1년 · 기능사 취득 후 실무 3년 · 3년제 졸업 후 실무 1년 · 2년제 졸업 후 실무 2년 · 기사 수준 훈련 이수(예정)자 · 산업기사 수준 훈련 이수 후 실무 2년 · 실무 4년 · 외국 자격</td><td>학력 1개 + 자격 1개</td></tr>
+</table></div>
+<p class="small">판정 가능 = 학과·학년·취득 자격으로 계산할 수 있다는 뜻일 뿐, 응시 가능 여부의 판정은 아닙니다(실무경력이 붙는 경로는 서비스가 알 수 없음). 요약 문장은 서비스가 쓴 것이고 기준은 원문입니다.</p>
 </body>
 </html>

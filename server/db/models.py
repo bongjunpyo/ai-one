@@ -136,6 +136,21 @@ class Certification(Base):
     __table_args__ = (CheckConstraint("kind IN ('exam','coursework','score')"),)
 
 
+class GradeEligibility(Base):
+    """등급별 응시 조건 — Q-Net 「응시자격별 안내」 원문(paths·definitions)과 서비스 요약(summary). 기준은 paths."""
+    __tablename__ = "grade_eligibility"
+    grade: Mapped[str] = mapped_column(String(16), primary_key=True)               # certifications.grade와 같은 값 (서비스분야 → 서비스)
+    intro: Mapped[str | None] = mapped_column(Text)
+    unrestricted: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
+    paths: Mapped[list] = mapped_column(JSONB, server_default=text("'[]'"))        # [{label, kind, judgeable}] — label은 원문
+    definitions: Mapped[list] = mapped_column(JSONB, server_default=text("'[]'"))  # 졸업예정자·이수자 등 용어 정의 원문
+    summary: Mapped[str | None] = mapped_column(Text)
+    text: Mapped[str | None] = mapped_column(Text)                                 # 종목별 표라 나눌 수 없는 등급(서비스)의 본문
+    source_url: Mapped[str] = mapped_column(Text)
+    source_sha256: Mapped[str] = mapped_column(String(64))
+    checked_at: Mapped[date] = mapped_column(Date)
+
+
 class CertAlias(Base):
     __tablename__ = "cert_aliases"
     alias_norm: Mapped[str] = mapped_column(Text, primary_key=True)

@@ -277,7 +277,7 @@ def step_qnet_eligibility(a) -> None:
     import datetime
     import hashlib
 
-    from pipeline.sources.eligibility import parse_grade, read_capture
+    from pipeline.sources.eligibility import SUMMARY, parse_grade, read_capture
     out_f = Path(a.out) / "qnet_eligibility.json"
     grades, order = {}, []
     for f in sorted(Path(a.raw).glob("elig_*.json")):
@@ -285,6 +285,7 @@ def step_qnet_eligibility(a) -> None:
         if not cap.get("text", "").strip():
             raise SystemExit(f"{f.name}: {cap.get('grade')} 본문이 비어 있습니다 — 화면이 다 채워진 뒤 다시 저장하세요")
         g = {"grade": cap["grade"], "text": cap["text"]} if cap["grade"] == "서비스분야" else parse_grade(cap["text"])   # 서비스분야는 종목별 표
+        g["summary"] = SUMMARY.get(g["grade"])
         g["source"] = {"url": cap["url"], "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}
         grades[g["grade"]] = g
         order.append(int(f.stem.split("_")[1]))
@@ -294,7 +295,7 @@ def step_qnet_eligibility(a) -> None:
     same = {k: v["source"]["sha256"] for k, v in prev.get("grades", {}).items()} == {k: v["source"]["sha256"] for k, v in grades.items()}
     checked = prev["checked_at"] if same and prev.get("checked_at") else datetime.date.today().isoformat()
     _dump(out_f, {"source": "Q-Net 응시자격별 안내 (https://www.q-net.or.kr/crf006.do?id=crf00603)", "checked_at": checked,
-                  "note": "문구는 원문 그대로. 서비스분야는 종목별 표라 본문(text)만 둔다.", "grades": grades})
+                  "note": "paths·definitions 문구는 원문 그대로(기준). summary는 서비스가 쓴 요약. 서비스분야는 종목별 표라 본문(text)만 둔다.", "grades": grades})
     print(f"응시자격 {len(grades)}개 등급 · 확인일 {checked}")
 
 

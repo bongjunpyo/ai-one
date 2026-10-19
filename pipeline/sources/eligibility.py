@@ -12,6 +12,38 @@ _END = ("사람", "졸업예정자", "이수예정자", "입상자", "이수자"
 INTRO = "다음 각 호의 어느 하나에 해당하는 사람"
 
 
+# 전문대 학생에게 보여 줄 한두 문장 요약 — 아래 paths 원문을 줄인 것이고, 기준은 항상 paths(원문)다
+SUMMARY = {
+    "기능사": "응시 자격에 제한이 없습니다.",
+    "산업기사": ("관련학과의 전문대학(2·3년제) 졸업자나 졸업예정자(필기시험일 현재 최종 학년 재학 중)부터 응시할 수 있습니다. "
+              "그 밖에 기능사 이상 자격 취득 후 같은 직무분야 실무 1년, 같은 직무분야 실무 2년, "
+              "다른 종목의 산업기사 이상 자격 취득자 등도 응시할 수 있습니다."),
+    "기사": ("전문대학 졸업(예정)자만으로는 응시할 수 없습니다. 산업기사 이상 자격 취득 후 같은 직무분야 실무 1년, "
+            "3년제 전문대학 관련학과 졸업 후 실무 1년, 2년제 졸업 후 실무 2년, 같은 직무분야 실무 4년 등이 필요합니다. "
+            "관련학과의 대학 졸업자나 졸업예정자(전공심화 학사학위 포함)는 바로 응시할 수 있습니다."),
+}
+
+
+def classify_path(label: str) -> dict:
+    """경로 한 항목 → {label, kind, judgeable}. judgeable = 서비스 데이터(내 학과·학년·취득 자격)로 판정할 수 있는가.
+    실무경력·훈련과정·대회 입상·외국 자격은 서비스가 알 수 없으므로 판정하지 않는다."""
+    if "외국에서" in label:
+        kind = "foreign"
+    elif "대회" in label and "입상" in label:
+        kind = "competition"
+    elif "실무에 종사" in label:          # 자격·학력에 경력이 붙는 경로도 경력이 필요하다
+        kind = "experience"
+    elif "졸업" in label:
+        kind = "education"
+    elif "이수" in label:
+        kind = "training"
+    elif "자격을 취득" in label:
+        kind = "cert"
+    else:
+        kind = "other"
+    return {"label": label, "kind": kind, "judgeable": kind in ("education", "cert")}
+
+
 def read_capture(path: Path) -> dict:
     """저장한 캡처 {grade, url, text}. 브라우저 도구가 JSON을 문자열로 한 번 더 감싸 저장하므로 풀어서 읽는다."""
     v = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -50,4 +82,5 @@ def parse_grade(text: str) -> dict:
             defs[-1] += " " + ln
         else:
             defs.append(ln)
-    return {"grade": m.group(1), "intro": intro, "paths": paths, "unrestricted": unrestricted, "definitions": defs}
+    return {"grade": m.group(1), "intro": intro, "paths": [classify_path(x) for x in paths],
+            "unrestricted": unrestricted, "definitions": defs}

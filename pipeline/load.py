@@ -20,7 +20,7 @@ from pipeline.env import load_env
 from pipeline.ladders import build_ladders, certs_from_entries
 from pipeline.normalize import norm
 from server.db.models import (CertAlias, Certification, Course, CourseExamSubjectLink, Curriculum, Department,
-                              DeptProfile, DeptProfileCert, ExamRound, ExamSubject, GradRule, School, User)
+                              DeptProfile, DeptProfileCert, ExamRound, ExamSubject, GradeEligibility, GradRule, School, User)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -124,6 +124,19 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
         } for e in named], ["cert_id"])
         stats["certifications"] = len(named)
         stats["cert_ladders"] = len(set(ladders.values()))
+        # 등급별 응시 조건 (Q-Net 응시자격별 안내 원문 — pipeline.run qnet-eligibility). 서비스분야는 cert 등급명 '서비스'
+        el_file = DATA / "exam" / "qnet_eligibility.json"
+        if el_file.exists():
+            el = _json(el_file)
+            rows = [{
+                "grade": "서비스" if g == "서비스분야" else g, "intro": v.get("intro"), "unrestricted": v.get("unrestricted", False),
+                "paths": v.get("paths", []), "definitions": v.get("definitions", []), "summary": v.get("summary"),
+                "text": v.get("text"), "source_url": v["source"]["url"], "source_sha256": v["source"]["sha256"],
+                "checked_at": _d(el["checked_at"]),
+            } for g, v in el["grades"].items()]
+            _upsert(c, GradeEligibility, rows, ["grade"])
+            c.execute(delete(GradeEligibility).where(GradeEligibility.grade.not_in([r["grade"] for r in rows])))
+            stats["grade_eligibility"] = len(rows)
         aliases = {norm(a): {"alias_norm": norm(a), "cert_id": e["cert_id"], "basis": e.get("basis", "manual")}
                    for e in entries for a in e.get("aliases", [])}
         _upsert(c, CertAlias, list(aliases.values()), ["alias_norm"])
