@@ -1,7 +1,7 @@
 {
   "pairs": 211,
-  "pairs_with_any_link": 119,
-  "links": 757,
+  "pairs_with_any_link": 107,
+  "links": 703,
   "core_links": 153,
   "overmatched_subjects": [
     {
@@ -208,7 +208,7 @@
       "dept_id": "mjc-adv-electrical",
       "cert_id": "qnet-1431",
       "subjects": 7,
-      "covered": 4
+      "covered": 1
     },
     {
       "dept_id": "mjc-adv-electrical",
@@ -268,7 +268,7 @@
       "dept_id": "mjc-adv-electrical",
       "cert_id": "qnet-2381",
       "subjects": 6,
-      "covered": 3
+      "covered": 0
     },
     {
       "dept_id": "mjc-adv-electrical",
@@ -574,7 +574,7 @@
       "dept_id": "mjc-civil",
       "cert_id": "qnet-2048",
       "subjects": 5,
-      "covered": 4
+      "covered": 3
     },
     {
       "dept_id": "mjc-civil",
@@ -592,7 +592,7 @@
       "dept_id": "mjc-civil",
       "cert_id": "qnet-2600",
       "subjects": 5,
-      "covered": 4
+      "covered": 3
     },
     {
       "dept_id": "mjc-con-ai-bigdata",
@@ -712,7 +712,7 @@
       "dept_id": "mjc-electrical",
       "cert_id": "qnet-1431",
       "subjects": 7,
-      "covered": 2
+      "covered": 1
     },
     {
       "dept_id": "mjc-electrical",
@@ -772,7 +772,7 @@
       "dept_id": "mjc-electrical",
       "cert_id": "qnet-2381",
       "subjects": 6,
-      "covered": 1
+      "covered": 0
     },
     {
       "dept_id": "mjc-electrical",
@@ -802,7 +802,7 @@
       "dept_id": "mjc-idm",
       "cert_id": "qnet-2381",
       "subjects": 6,
-      "covered": 4
+      "covered": 1
     },
     {
       "dept_id": "mjc-iid",
@@ -946,7 +946,7 @@
       "dept_id": "mjc-mee",
       "cert_id": "qnet-2011",
       "subjects": 4,
-      "covered": 1
+      "covered": 0
     },
     {
       "dept_id": "mjc-mee",
@@ -970,13 +970,13 @@
       "dept_id": "mjc-mee",
       "cert_id": "qnet-2028",
       "subjects": 4,
-      "covered": 1
+      "covered": 0
     },
     {
       "dept_id": "mjc-mee",
       "cert_id": "qnet-2029",
       "subjects": 4,
-      "covered": 1
+      "covered": 0
     },
     {
       "dept_id": "mjc-mee",
@@ -994,7 +994,7 @@
       "dept_id": "mjc-mee",
       "cert_id": "qnet-2035",
       "subjects": 4,
-      "covered": 2
+      "covered": 1
     },
     {
       "dept_id": "mjc-mee",
@@ -1018,7 +1018,7 @@
       "dept_id": "mjc-mee",
       "cert_id": "qnet-2070",
       "subjects": 5,
-      "covered": 1
+      "covered": 0
     },
     {
       "dept_id": "mjc-mee",
@@ -1048,13 +1048,13 @@
       "dept_id": "mjc-mee",
       "cert_id": "qnet-2177",
       "subjects": 5,
-      "covered": 2
+      "covered": 0
     },
     {
       "dept_id": "mjc-mee",
       "cert_id": "qnet-2381",
       "subjects": 6,
-      "covered": 2
+      "covered": 0
     },
     {
       "dept_id": "mjc-mee",
@@ -1144,7 +1144,7 @@
       "dept_id": "mjc-mee",
       "cert_id": "qnet-6051",
       "subjects": 4,
-      "covered": 1
+      "covered": 0
     },
     {
       "dept_id": "mjc-mee",
@@ -1180,7 +1180,7 @@
       "dept_id": "mjc-mee",
       "cert_id": "qnet-6281",
       "subjects": 4,
-      "covered": 1
+      "covered": 0
     },
     {
       "dept_id": "mjc-mee",
@@ -1192,7 +1192,7 @@
       "dept_id": "mjc-mee",
       "cert_id": "qnet-6298",
       "subjects": 3,
-      "covered": 1
+      "covered": 0
     },
     {
       "dept_id": "mjc-mee",
@@ -1228,7 +1228,7 @@
       "dept_id": "mjc-mee",
       "cert_id": "qnet-7114",
       "subjects": 4,
-      "covered": 1
+      "covered": 0
     },
     {
       "dept_id": "mjc-mee",
@@ -1353,22 +1353,10 @@
       "courses": 11
     },
     {
-      "dept_id": "mjc-electrical",
-      "cert_id": "qnet-2381",
-      "subject": "written:4",
-      "courses": 9
-    },
-    {
       "dept_id": "mjc-iid",
       "cert_id": "qnet-2432",
       "subject": "written:3",
-      "courses": 32
-    },
-    {
-      "dept_id": "mjc-mee",
-      "cert_id": "qnet-2381",
-      "subject": "written:3",
-      "courses": 12
+      "courses": 31
     },
     {
       "dept_id": "mjc-mjcd",
@@ -1378,15 +1366,15 @@
     }
   ],
   "ncs": {
-    "links": 757,
-    "ncs_target": 399,
-    "unit_match": 29,
+    "links": 703,
+    "ncs_target": 354,
+    "unit_match": 28,
     "unit_match_description": 14,
-    "talent_mapped": 363,
-    "subclass_agree": 263,
-    "subclass_disagree": 100
+    "talent_mapped": 319,
+    "subclass_agree": 249,
+    "subclass_disagree": 70
   },
-  "criteria_today": "2026-10-18",
+  "criteria_today": "2026-10-19",
   "criteria_versions": {
     "qnet-1150": {
       "file": "전기기사_2024-2026.pdf",

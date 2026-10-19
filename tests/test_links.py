@@ -88,6 +88,38 @@ def test_trailing_particle_removed():
     assert subject_tokens("피부의 이해") == ["피부", "이해"]
 
 
+def test_short_generic_words_are_not_auto_tokens():
+    """두 글자 일반어 9개(설비·기구·장치·전기·기계·안전·시험·재료·정비)는 자동 핵심어에서 뺀다 — 사용자 확정 2026-10-19."""
+    assert subject_tokens("기계·기구 및 설비 안전 관리") == []
+    assert subject_tokens("전기 장치 시험") == []
+    assert subject_tokens("재료 정비") == []
+    assert subject_tokens("측량 및 토질") == ["측량", "토질"]          # 다른 두 글자 낱말은 그대로
+    assert subject_tokens("전기회로") == ["전기회로"]                  # 세 글자 이상은 그대로
+
+
+def test_short_generic_word_does_not_link_across_word_boundary():
+    """`승강기구조`의 `기구`처럼 낱말 경계를 넘어 걸리는 연결은 만들지 않는다."""
+    subj = {"qnet-2290": [{"phase": "written", "ord": 2, "name": "3D프린터 회로 및 기구"}]}
+    courses = {"mjc-itc": [{"course_id": "mjc-itc-승강기구조", "name": "승강기구조"}]}
+    assert build_links(courses, DEPT_CERTS, subj, {}) == []
+
+
+def test_other_two_char_token_still_links():
+    subj = {"qnet-2290": [{"phase": "written", "ord": 4, "name": "측량 및 토질"}]}
+    courses = {"mjc-itc": [{"course_id": "mjc-itc-3차원측량및실습", "name": "3차원측량및실습"}]}
+    l = build_links(courses, DEPT_CERTS, subj, {})[0]
+    assert (l["basis"], l["matched"]) == ("keyword_auto", ["측량"])
+
+
+def test_blocked_short_word_is_still_usable_as_manual_keyword():
+    """막는 건 자동 핵심어뿐 — 사람이 사전에 적은 키워드는 그대로 쓴다."""
+    manual = {"qnet-2290": {"written:3D프린터 회로 및 기구": {"core": ["기구"], "support": [], "exclude": []}}}
+    subj = {"qnet-2290": [{"phase": "written", "ord": 2, "name": "3D프린터 회로 및 기구"}]}
+    courses = {"mjc-itc": [{"course_id": "mjc-itc-기구설계", "name": "기구설계"}]}
+    l = build_links(courses, DEPT_CERTS, subj, manual)[0]
+    assert (l["strength"], l["basis"]) == ("core", "keyword_manual")
+
+
 SUBJ_T = {"qnet-2290": [{"phase": "written", "ord": 1, "name": "정보시스템 기반 기술", "terms": ["형상관리", "프로토콜"]}]}
 
 

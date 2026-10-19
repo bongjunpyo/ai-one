@@ -599,25 +599,6 @@
   {
     "course_id": "mjc-adv-electrical-전기설비시스템응용1",
     "cert_id": "qnet-1431",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기설비시스템응용1",
-    "cert_id": "qnet-1431",
     "subject": "written:4",
     "subject_name": "전기설비 안전 관리",
     "strength": "support",
@@ -644,44 +625,6 @@
     "confidence": "estimated",
     "matched": [
       "전기설비"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기설비시스템응용1",
-    "cert_id": "qnet-2381",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기설비시스템응용1",
-    "cert_id": "qnet-2381",
-    "subject": "written:4",
-    "subject_name": "전기 및 화학설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "전기"
     ],
     "dept_id": "mjc-adv-electrical",
     "ncs": {
@@ -707,25 +650,6 @@
   {
     "course_id": "mjc-adv-electrical-전기설비시스템응용2",
     "cert_id": "qnet-1431",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기설비시스템응용2",
-    "cert_id": "qnet-1431",
     "subject": "written:4",
     "subject_name": "전기설비 안전 관리",
     "strength": "support",
@@ -752,274 +676,6 @@
     "confidence": "estimated",
     "matched": [
       "전기설비"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기설비시스템응용2",
-    "cert_id": "qnet-2381",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기설비시스템응용2",
-    "cert_id": "qnet-2381",
-    "subject": "written:4",
-    "subject_name": "전기 및 화학설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "전기"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기소방설비",
-    "cert_id": "qnet-1431",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "23060102"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기소방설비",
-    "cert_id": "qnet-2381",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "23060102"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기소방설비",
-    "cert_id": "qnet-2381",
-    "subject": "written:4",
-    "subject_name": "전기 및 화학설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "전기"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "23060102"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기안전공학",
-    "cert_id": "qnet-1431",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "23060102"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기안전공학",
-    "cert_id": "qnet-1431",
-    "subject": "written:4",
-    "subject_name": "전기설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "23060102"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기안전공학",
-    "cert_id": "qnet-1431",
-    "subject": "written:5",
-    "subject_name": "화학설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "23060102"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기안전공학",
-    "cert_id": "qnet-1431",
-    "subject": "written:6",
-    "subject_name": "건설공사 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "23060102"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기안전공학",
-    "cert_id": "qnet-2381",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "23060102"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기안전공학",
-    "cert_id": "qnet-2381",
-    "subject": "written:4",
-    "subject_name": "전기 및 화학설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "전기",
-      "안전"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "23060102"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기안전공학",
-    "cert_id": "qnet-2381",
-    "subject": "written:5",
-    "subject_name": "건설공사 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "23060102"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기자동차공학",
-    "cert_id": "qnet-2381",
-    "subject": "written:4",
-    "subject_name": "전기 및 화학설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "전기"
     ],
     "dept_id": "mjc-adv-electrical",
     "ncs": {
@@ -1067,27 +723,6 @@
       "전기철도"
     ],
     "dept_id": "mjc-adv-electrical"
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기철도응용",
-    "cert_id": "qnet-2381",
-    "subject": "written:4",
-    "subject_name": "전기 및 화학설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "전기"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "23060102"
-      ]
-    }
   },
   {
     "course_id": "mjc-adv-electrical-전력전자공학",
@@ -2667,45 +2302,6 @@
     "dept_id": "mjc-civil"
   },
   {
-    "course_id": "mjc-civil-지반조사및시험",
-    "cert_id": "qnet-2048",
-    "subject": "written:2",
-    "subject_name": "콘크리트제조, 시험 및 품질관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "시험"
-    ],
-    "dept_id": "mjc-civil"
-  },
-  {
-    "course_id": "mjc-civil-지반조사및시험",
-    "cert_id": "qnet-2600",
-    "subject": "written:2",
-    "subject_name": "건설재료 및 시험",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "시험"
-    ],
-    "dept_id": "mjc-civil"
-  },
-  {
-    "course_id": "mjc-civil-지반조사및시험",
-    "cert_id": "qnet-2600",
-    "subject": "practical:1",
-    "subject_name": "토질 및 건설재료 시험",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "시험"
-    ],
-    "dept_id": "mjc-civil"
-  },
-  {
     "course_id": "mjc-civil-철근콘크리트공학1",
     "cert_id": "qnet-2048",
     "subject": "written:3",
@@ -2856,19 +2452,6 @@
   },
   {
     "course_id": "mjc-civil-토질시험",
-    "cert_id": "qnet-2048",
-    "subject": "written:2",
-    "subject_name": "콘크리트제조, 시험 및 품질관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "시험"
-    ],
-    "dept_id": "mjc-civil"
-  },
-  {
-    "course_id": "mjc-civil-토질시험",
     "cert_id": "qnet-2240",
     "subject": "written:2",
     "subject_name": "측량 및 토질",
@@ -2877,19 +2460,6 @@
     "confidence": "estimated",
     "matched": [
       "토질"
-    ],
-    "dept_id": "mjc-civil"
-  },
-  {
-    "course_id": "mjc-civil-토질시험",
-    "cert_id": "qnet-2600",
-    "subject": "written:2",
-    "subject_name": "건설재료 및 시험",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "시험"
     ],
     "dept_id": "mjc-civil"
   },
@@ -2915,8 +2485,7 @@
     "basis": "keyword_auto",
     "confidence": "estimated",
     "matched": [
-      "토질",
-      "시험"
+      "토질"
     ],
     "dept_id": "mjc-civil"
   },
@@ -6126,25 +5695,6 @@
   {
     "course_id": "mjc-electrical-전기설비설계실습",
     "cert_id": "qnet-1431",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
-    ],
-    "dept_id": "mjc-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-electrical-전기설비설계실습",
-    "cert_id": "qnet-1431",
     "subject": "written:4",
     "subject_name": "전기설비 안전 관리",
     "strength": "support",
@@ -6184,25 +5734,6 @@
     "confidence": "estimated",
     "matched": [
       "전기설비"
-    ],
-    "dept_id": "mjc-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-electrical-전기설비설계실습",
-    "cert_id": "qnet-2381",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
     ],
     "dept_id": "mjc-electrical",
     "ncs": {
@@ -6776,82 +6307,6 @@
     }
   },
   {
-    "course_id": "mjc-idm-설비관리",
-    "cert_id": "qnet-2381",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
-    ],
-    "dept_id": "mjc-idm",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-idm-안전경영",
-    "cert_id": "qnet-2381",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-idm",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-idm-안전경영",
-    "cert_id": "qnet-2381",
-    "subject": "written:4",
-    "subject_name": "전기 및 화학설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-idm",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-idm-안전경영",
-    "cert_id": "qnet-2381",
-    "subject": "written:5",
-    "subject_name": "건설공사 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-idm",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
     "course_id": "mjc-idm-인간공학",
     "cert_id": "qnet-2381",
     "subject": "written:2",
@@ -7236,8 +6691,7 @@
     "basis": "keyword_auto",
     "confidence": "estimated",
     "matched": [
-      "시공",
-      "재료"
+      "시공"
     ],
     "dept_id": "mjc-iid",
     "ncs": {
@@ -10052,100 +9506,6 @@
     }
   },
   {
-    "course_id": "mjc-mee-aidx기계설비실습",
-    "cert_id": "qnet-2011",
-    "subject": "written:1",
-    "subject_name": "기계·공구 조립",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "기계"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "15030102",
-        "15030103"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-mee-aidx기계설비실습",
-    "cert_id": "qnet-7114",
-    "subject": "practical:1",
-    "subject_name": "태양광발전 설비 실무",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
-    ],
-    "dept_id": "mjc-mee"
-  },
-  {
-    "course_id": "mjc-mee-기게동력전달장치실습",
-    "cert_id": "qnet-2177",
-    "subject": "written:2",
-    "subject_name": "3D프린터 장치",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "장치"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-기계공학기초",
-    "cert_id": "qnet-2011",
-    "subject": "written:1",
-    "subject_name": "기계·공구 조립",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "기계"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": false,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-기계도면해독",
-    "cert_id": "qnet-2011",
-    "subject": "written:1",
-    "subject_name": "기계·공구 조립",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "기계"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [
-        "도면해독"
-      ],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
     "course_id": "mjc-mee-기계도면해독",
     "cert_id": "qnet-2025",
     "subject": "written:1",
@@ -10310,135 +9670,6 @@
     "confidence": "estimated",
     "matched": [
       "도면해독"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-기계디자인씽킹",
-    "cert_id": "qnet-2011",
-    "subject": "written:1",
-    "subject_name": "기계·공구 조립",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "기계"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-기계설비",
-    "cert_id": "qnet-2011",
-    "subject": "written:1",
-    "subject_name": "기계·공구 조립",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "기계"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "15030101"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-mee-기계설비",
-    "cert_id": "qnet-7114",
-    "subject": "practical:1",
-    "subject_name": "태양광발전 설비 실무",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
-    ],
-    "dept_id": "mjc-mee"
-  },
-  {
-    "course_id": "mjc-mee-기계정비실습",
-    "cert_id": "qnet-2011",
-    "subject": "written:1",
-    "subject_name": "기계·공구 조립",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "기계"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-기계정비실습",
-    "cert_id": "qnet-6281",
-    "subject": "written:3",
-    "subject_name": "전기·전자장치 정비및 안전관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "정비"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-기계정비실습",
-    "cert_id": "qnet-6298",
-    "subject": "written:1",
-    "subject_name": "건설기계점검 및 정비",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "정비"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-기계제도실습",
-    "cert_id": "qnet-2011",
-    "subject": "written:1",
-    "subject_name": "기계·공구 조립",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "기계"
     ],
     "dept_id": "mjc-mee",
     "ncs": {
@@ -10473,28 +9704,6 @@
     }
   },
   {
-    "course_id": "mjc-mee-기계제작실습",
-    "cert_id": "qnet-2011",
-    "subject": "written:1",
-    "subject_name": "기계·공구 조립",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "기계"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "15030102",
-        "15030103"
-      ]
-    }
-  },
-  {
     "course_id": "mjc-mee-도면해독실습",
     "cert_id": "qnet-2025",
     "subject": "written:1",
@@ -10659,38 +9868,6 @@
     "confidence": "estimated",
     "matched": [
       "도면해독"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-스마트설비실무실습",
-    "cert_id": "qnet-7114",
-    "subject": "practical:1",
-    "subject_name": "태양광발전 설비 실무",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
-    ],
-    "dept_id": "mjc-mee"
-  },
-  {
-    "course_id": "mjc-mee-승강기구및실습사회맞춤형",
-    "cert_id": "qnet-2177",
-    "subject": "written:1",
-    "subject_name": "3D프린터 회로 및 기구",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "기구"
     ],
     "dept_id": "mjc-mee",
     "ncs": {
@@ -10740,25 +9917,6 @@
       "subclass": [
         "15050107"
       ]
-    }
-  },
-  {
-    "course_id": "mjc-mee-승강기구조및실습사회맞춤형",
-    "cert_id": "qnet-2177",
-    "subject": "written:1",
-    "subject_name": "3D프린터 회로 및 기구",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "기구"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
     }
   },
   {
@@ -10867,63 +10025,6 @@
   },
   {
     "course_id": "mjc-mee-승강기유지및안전관리",
-    "cert_id": "qnet-2035",
-    "subject": "written:3",
-    "subject_name": "기계보전, 용접 및 안전",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-승강기유지및안전관리",
-    "cert_id": "qnet-2381",
-    "subject": "written:4",
-    "subject_name": "전기 및 화학설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-승강기유지및안전관리",
-    "cert_id": "qnet-2381",
-    "subject": "written:5",
-    "subject_name": "건설공사 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-승강기유지및안전관리",
     "cert_id": "qnet-2395",
     "subject": "practical:1",
     "subject_name": "승강기 실무",
@@ -10942,19 +10043,6 @@
         "15050107"
       ]
     }
-  },
-  {
-    "course_id": "mjc-mee-승강기유지및안전관리",
-    "cert_id": "qnet-6051",
-    "subject": "written:3",
-    "subject_name": "일반기계공학 및 안전",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-mee"
   },
   {
     "course_id": "mjc-mee-승강기유지및안전관리",
@@ -11187,44 +10275,6 @@
   },
   {
     "course_id": "mjc-mee-재료역학",
-    "cert_id": "qnet-2028",
-    "subject": "written:3",
-    "subject_name": "사출금형측정 및 재료",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "재료"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-재료역학",
-    "cert_id": "qnet-2029",
-    "subject": "written:3",
-    "subject_name": "프레스금형 측정 및 재료",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "재료"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-재료역학",
     "cert_id": "qnet-2040",
     "subject": "written:2",
     "subject_name": "재료역학",
@@ -11235,63 +10285,6 @@
       "재료역학"
     ],
     "dept_id": "mjc-mee"
-  },
-  {
-    "course_id": "mjc-mee-전기전자제어공학실습",
-    "cert_id": "qnet-2070",
-    "subject": "written:3",
-    "subject_name": "자동차 전기·전자장치정비",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "전기"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-전기전자제어공학실습",
-    "cert_id": "qnet-2381",
-    "subject": "written:4",
-    "subject_name": "전기 및 화학설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "전기"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-전기전자제어공학실습",
-    "cert_id": "qnet-6281",
-    "subject": "written:3",
-    "subject_name": "전기·전자장치 정비및 안전관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "전기"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
   },
   {
     "course_id": "mjc-mjcd-ux기획",
