@@ -10,6 +10,7 @@ from pathlib import Path
 
 _END = ("사람", "졸업예정자", "이수예정자", "입상자", "이수자")   # 경로 한 항목의 끝 — 그 전 줄바꿈은 같은 항목의 이어짐
 INTRO = "다음 각 호의 어느 하나에 해당하는 사람"
+_TERM = re.compile(r"^“([^”]+)”(?:이)?란\s")     # `“졸업예정자”란 …` — 문장 맨 앞의 따옴표 용어만 정의 대상
 
 
 # 전문대 학생에게 보여 줄 한두 문장 요약 — 아래 paths 원문을 줄인 것이고, 기준은 항상 paths(원문)다
@@ -50,12 +51,19 @@ def read_capture(path: Path) -> dict:
     return json.loads(v) if isinstance(v, str) else v
 
 
+def split_definition(text: str) -> dict:
+    """정의 한 문장 → {term, text}. 용어는 문장 맨 앞 `“용어”(이)란`에서만 뽑고 없으면 None(예: `「고등교육법」 …`).
+    text는 원문 문장 그대로 둔다(용어를 떼지 않음)."""
+    m = _TERM.match(text)
+    return {"term": m.group(1) if m else None, "text": text}
+
+
 def _lines(text: str) -> list[str]:
     return [ln.strip() for ln in text.splitlines() if ln.strip()]
 
 
 def parse_grade(text: str) -> dict:
-    """등급 하나의 본문 → {grade, intro, paths[], unrestricted, definitions[]}."""
+    """등급 하나의 본문 → {grade, intro, paths[], unrestricted, definitions[{term, text}]}."""
     lines = _lines(text)
     m = re.fullmatch(r"(.+?) 응시자격", lines[0])
     if not m:
@@ -83,4 +91,4 @@ def parse_grade(text: str) -> dict:
         else:
             defs.append(ln)
     return {"grade": m.group(1), "intro": intro, "paths": [classify_path(x) for x in paths],
-            "unrestricted": unrestricted, "definitions": defs}
+            "unrestricted": unrestricted, "definitions": [split_definition(x) for x in defs]}

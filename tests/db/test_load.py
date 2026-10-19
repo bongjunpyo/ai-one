@@ -240,6 +240,8 @@ def test_grade_eligibility_loaded_for_every_cert_grade(engine):
         assert len(row["산업기사"].paths) == 8 and len(row["기사"].paths) == 10
         assert row["기사"].paths[0]["kind"] == "experience" and row["기사"].paths[3]["judgeable"] is True
         assert row["산업기사"].summary.startswith("관련학과의 전문대학") and len(row["산업기사"].definitions) == 5
+        assert [d["term"] for d in row["산업기사"].definitions] == ["졸업자등", "졸업예정자", None, "이수자", "이수예정자"]
+        assert all(set(d) == {"term", "text"} for d in row["기사"].definitions)       # 명세 Eligibility.definitions
         assert row["서비스"].text and row["서비스"].paths == []                   # 종목별 표라 본문만
         assert str(row["산업기사"].checked_at) == "2026-10-19" and len(row["산업기사"].source_sha256) == 64
         no_rule = c.execute(text("SELECT DISTINCT grade FROM certifications WHERE grade IS NOT NULL AND grade NOT IN "
