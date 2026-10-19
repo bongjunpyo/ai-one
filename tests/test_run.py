@@ -254,3 +254,47 @@ def test_mjc_curricula_skips_excluded_departments(tmp_path):
     rep = json.loads((out / "_report.json").read_text(encoding="utf-8"))
     assert rep["parsed"] == 0
     assert rep["skipped"] == [{"file": "2026/regular/정보통신공학과_BF1.pdf", "reason": "excluded: mjc-itc"}]
+
+
+def test_mjc_curricula_skips_excluded_programs(tmp_path):
+    # 계약학과는 서비스에서 프로그램째 뺀다(사용자 판단 2026-10-19) — units에 없는 새 계약학과도 같이 빠진다
+    raw, units, out = _curricula_setup(tmp_path, ["정보통신공학과"])
+    m = json.loads((raw / "manifest.json").read_text(encoding="utf-8"))
+    m.append({**m[0], "program": "contract", "unit": "새계약학과", "data_idx": "BD9"})
+    _write(raw / "manifest.json", m)
+    u = json.loads(units.read_text(encoding="utf-8")); u["excluded_programs"] = ["contract"]
+    _write(units, u)
+    main(["mjc-curricula", "--raw", str(raw), "--units", str(units), "--out", str(out)])
+    assert [p.relative_to(out).as_posix() for p in out.glob("*/*/*.json")] == ["2026/regular/mjc-itc.json"]
+    rep = json.loads((out / "_report.json").read_text(encoding="utf-8"))
+    assert rep["parsed"] == 1
+    assert rep["skipped"] == [{"file": "2026/regular/정보통신공학과_BF1.pdf", "reason": "excluded program: contract"}]
+
+
+def test_mjc_faculty_step_drops_pages_of_excluded_programs(tmp_path, monkeypatch):
+    # 계약학과(F계열) 소개 페이지도 뺀다 — 원문 HTML은 남기고, 이전 실행의 변환 결과는 지우고, 리포트에 코드를 남긴다
+    from pathlib import Path
+    from pipeline.sources import mjc_faculty
+    fix = Path(__file__).parent / "fixtures/mjc"
+    pages = [{"code": c, "url": f"u/{c}", "html": "<html/>",
+              **mjc_faculty.parse_faculty((fix / f"faculty_{c}.html").read_text(encoding="utf-8"))}
+             for c in ("A08", "F02")]
+    monkeypatch.setattr(mjc_faculty, "crawl", lambda: pages)
+    cur = tmp_path / "cur" / "2026" / "advanced"; cur.mkdir(parents=True)
+    _write(cur / "mjc-adv-itc.json", {"dept_id": "mjc-adv-itc"})
+    units = tmp_path / "units.json"
+    _write(units, {"regular": {"itc": ["정보통신공학과"]}, "advanced": {"itc": ["정보통신공학과"]},
+                   "contract": {"ai-bigdata": ["AI·빅데이터학과"]}, "excluded_programs": ["contract"]})
+    dicts = tmp_path / "dict"; dicts.mkdir()
+    _write(dicts / "certifications.json", [])
+    out, raw = tmp_path / "depts", tmp_path / "raw"
+    out.mkdir()
+    _write(out / "F02.json", {"code": "F02"})                 # 이전 실행의 산출물
+
+    main(["mjc-faculty", "--out", str(out), "--raw", str(raw), "--curricula", str(tmp_path / "cur"),
+          "--units", str(units), "--dict", str(dicts)])
+
+    assert (out / "A08.json").exists() and not (out / "F02.json").exists()
+    assert (raw / "F02.html").exists()
+    rep = json.loads((out / "_report.json").read_text(encoding="utf-8"))
+    assert rep["pages"] == 1 and rep["excluded_pages"] == ["F02"]

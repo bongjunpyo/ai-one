@@ -252,6 +252,12 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
         stats["stale_depts_removed"] = len(drop_depts)
         stats["stale_depts_kept_for_users"] = len(users_in)
         stats["stale_depts_kept_for_human_links"] = len(held - users_in)
+        # 파일에서 사라진 학과 페이지(서비스에서 뺀 프로그램)도 지운다 — 남은 학과가 가리키는 페이지는 지우지 않는다
+        in_use = select(Department.profile_code).where(Department.school_id == school, Department.profile_code.is_not(None))
+        gone_pages = c.execute(delete(DeptProfile).where(
+            DeptProfile.school_id == school, DeptProfile.code.not_in([p["code"] for p in profiles]),
+            DeptProfile.code.not_in(in_use)))
+        stats["stale_profiles_removed"] = gone_pages.rowcount
     return stats
 
 

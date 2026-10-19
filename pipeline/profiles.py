@@ -12,12 +12,21 @@ from pipeline.sources.mjc_curricula import dept_id_for
 CONTRACT_PREFIX = "F"  # 학과 페이지 코드 F계열 = 조기취업형 계약학과
 
 
+def page_program(code: str) -> str:
+    return "contract" if code.startswith(CONTRACT_PREFIX) else "regular"
+
+
+def is_excluded_page(page: dict, units: dict) -> bool:
+    """서비스에서 뺀 프로그램(units.excluded_programs)의 학과 페이지인가. 학과 단위(excluded)는 보지 않는다 —
+    한 페이지를 여러 학과가 같이 쓸 수 있어(profile_overrides) 학과 하나를 뺐다고 페이지까지 지우면 안 된다."""
+    return page_program(page["code"]) in units.get("excluded_programs", [])
+
+
 def link_profiles(dept_ids: list[str], profiles: list[dict], units: dict, school: str = "mjc") -> dict:
     by_name = {p["dept_name"]: p["code"] for p in profiles}
     by_dept: dict[str, str] = {}
     for p in profiles:
-        program = "contract" if p["code"].startswith(CONTRACT_PREFIX) else "regular"
-        dept_id, mapped = dept_id_for(school, program, p["dept_name"], units)
+        dept_id, mapped = dept_id_for(school, page_program(p["code"]), p["dept_name"], units)
         if mapped:
             by_dept[dept_id] = p["code"]
     overrides = units.get("profile_overrides", {})

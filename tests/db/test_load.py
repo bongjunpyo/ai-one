@@ -11,9 +11,9 @@ def _count(c, table):
 def test_counts_match_files(engine):
     stats = load_all(engine)
     with engine.connect() as c:
-        assert _count(c, "courses") == stats["courses"] == 3707      # 자유전공 3개(8과목) 제외
-        assert _count(c, "curricula") == 188
-        assert _count(c, "dept_profiles") == 38
+        assert _count(c, "courses") == stats["courses"] == 3320      # 자유전공 3개(8과목)·계약학과 7개(387과목) 제외
+        assert _count(c, "curricula") == 170
+        assert _count(c, "dept_profiles") == 31
         assert _count(c, "certifications") == stats["certifications"]
 
 
@@ -134,7 +134,7 @@ def test_course_descriptions_loaded(engine):
     load_all(engine)
     with engine.connect() as c:
         n = c.execute(text("SELECT count(DISTINCT course_id) FROM courses WHERE description IS NOT NULL")).scalar()
-        assert n > 400
+        assert n > 350                                  # 계약학과 제외 후 374
         d = c.execute(text("SELECT description FROM courses WHERE course_id='mjc-cse-운영체제' AND description IS NOT NULL LIMIT 1")).scalar()
         assert d
 
@@ -248,3 +248,27 @@ def test_grade_eligibility_loaded_for_every_cert_grade(engine):
                                  "(SELECT grade FROM grade_eligibility)")).scalars().all()
         assert no_rule == []
     assert stats["grade_eligibility"] == 6
+
+
+def test_excluded_contract_departments_and_pages_not_loaded(engine):
+    load_all(engine)
+    with engine.connect() as c:
+        assert c.execute(text("SELECT count(*) FROM departments WHERE program='contract'")).scalar() == 0
+        assert c.execute(text("SELECT count(*) FROM dept_profiles WHERE code LIKE 'F%'")).scalar() == 0
+
+
+def test_reload_removes_profile_pages_gone_from_files_unless_a_kept_department_uses_them(engine):
+    load_all(engine)
+    with engine.begin() as c:
+        for code in ("Z98", "Z99"):
+            c.execute(text("INSERT INTO dept_profiles (school_id, code, dept_name, url) VALUES ('mjc', :c, :n, 'u')"),
+                      {"c": code, "n": f"{code} 학과"})
+        c.execute(text("INSERT INTO departments (dept_id, school_id, name, program, years, profile_code) "
+                       "VALUES ('mjc-kept2', 'mjc', 'x', 'regular', 2, 'Z98')"))
+        c.execute(text("INSERT INTO users (school_id, dept_id, email, entry_year, consent_privacy_at) "
+                       "VALUES ('mjc', 'mjc-kept2', 'b@mjc.ac.kr', 2026, now())"))
+    stats = load_all(engine)
+    with engine.connect() as c:
+        left = {r[0] for r in c.execute(text("SELECT code FROM dept_profiles WHERE code IN ('Z98','Z99')"))}
+    assert left == {"Z98"}                                   # 가입한 학생이 있어 남은 학과가 가리키는 페이지는 남는다
+    assert stats["stale_profiles_removed"] == 1

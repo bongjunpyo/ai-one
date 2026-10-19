@@ -1,9 +1,57 @@
 {
-  "parsed": 188,
+  "parsed": 170,
   "skipped": [
+    {
+      "file": "2026/contract/AI뮤직콘텐츠기획과_BF0000000684.pdf",
+      "reason": "excluded program: contract"
+    },
+    {
+      "file": "2026/contract/스파･메디컬스킨케어과_BF0000000683.pdf",
+      "reason": "excluded program: contract"
+    },
+    {
+      "file": "2026/contract/헤어･메이크업과_BF0000000682.pdf",
+      "reason": "excluded program: contract"
+    },
+    {
+      "file": "2026/contract/AI콘텐츠융합과_BF0000000681.pdf",
+      "reason": "excluded program: contract"
+    },
+    {
+      "file": "2026/contract/AI융합서비스학과_BF0000000680.pdf",
+      "reason": "excluded program: contract"
+    },
+    {
+      "file": "2026/contract/AI·빅데이터학과_BF0000000679.pdf",
+      "reason": "excluded program: contract"
+    },
     {
       "file": "2026/regular/자유전공학과_BF0000000654.pdf",
       "reason": "excluded: mjc-free"
+    },
+    {
+      "file": "2025/contract/뮤직콘텐츠기획과_BF0000000615.pdf",
+      "reason": "excluded program: contract"
+    },
+    {
+      "file": "2025/contract/헤어·메이크업과_BF0000000614.pdf",
+      "reason": "excluded program: contract"
+    },
+    {
+      "file": "2025/contract/스파&메디컬스킨케어과_BF0000000613.pdf",
+      "reason": "excluded program: contract"
+    },
+    {
+      "file": "2025/contract/디지털콘텐츠융합과_BF0000000612.pdf",
+      "reason": "excluded program: contract"
+    },
+    {
+      "file": "2025/contract/AI·빅데이터학과_BF0000000611.pdf",
+      "reason": "excluded program: contract"
+    },
+    {
+      "file": "2025/contract/스마트건설공학과_BF0000000610.pdf",
+      "reason": "excluded program: contract"
     },
     {
       "file": "2025/regular/자유전공학부 자유전공학과_BF0000000616.pdf",
@@ -16,63 +64,33 @@
     {
       "file": "2025/regular/AI·SW융합학부 자유전공학과_BF0000000618.pdf",
       "reason": "excluded: mjc-free-aisw"
+    },
+    {
+      "file": "2024/contract/뮤직콘텐츠기획과_BF0000000546.pdf",
+      "reason": "excluded program: contract"
+    },
+    {
+      "file": "2024/contract/헤어·메이크업과_BF0000000545.pdf",
+      "reason": "excluded program: contract"
+    },
+    {
+      "file": "2024/contract/스파·메디컬스킨케어과_BF0000000544.pdf",
+      "reason": "excluded program: contract"
+    },
+    {
+      "file": "2024/contract/디지털콘텐츠융합과_BF0000000543.pdf",
+      "reason": "excluded program: contract"
+    },
+    {
+      "file": "2024/contract/AI·빅데이터학과_BF0000000542.pdf",
+      "reason": "excluded program: contract"
+    },
+    {
+      "file": "2024/contract/스마트건설공학과_BF0000000540.pdf",
+      "reason": "excluded program: contract"
     }
   ],
   "files": [
-    {
-      "file": "2026/contract/AI뮤직콘텐츠기획과_BF0000000684.pdf",
-      "dept_id": "mjc-con-ai-music-content",
-      "entry_year": 2026,
-      "program": "contract",
-      "courses": 21,
-      "credits": 63,
-      "issues": []
-    },
-    {
-      "file": "2026/contract/스파･메디컬스킨케어과_BF0000000683.pdf",
-      "dept_id": "mjc-con-spa-skincare",
-      "entry_year": 2026,
-      "program": "contract",
-      "courses": 23,
-      "credits": 64,
-      "issues": []
-    },
-    {
-      "file": "2026/contract/헤어･메이크업과_BF0000000682.pdf",
-      "dept_id": "mjc-con-hair-makeup",
-      "entry_year": 2026,
-      "program": "contract",
-      "courses": 21,
-      "credits": 63,
-      "issues": []
-    },
-    {
-      "file": "2026/contract/AI콘텐츠융합과_BF0000000681.pdf",
-      "dept_id": "mjc-con-ai-content",
-      "entry_year": 2026,
-      "program": "contract",
-      "courses": 21,
-      "credits": 63,
-      "issues": []
-    },
-    {
-      "file": "2026/contract/AI융합서비스학과_BF0000000680.pdf",
-      "dept_id": "mjc-con-ai-service",
-      "entry_year": 2026,
-      "program": "contract",
-      "courses": 23,
-      "credits": 69,
-      "issues": []
-    },
-    {
-      "file": "2026/contract/AI·빅데이터학과_BF0000000679.pdf",
-      "dept_id": "mjc-con-ai-bigdata",
-      "entry_year": 2026,
-      "program": "contract",
-      "courses": 21,
-      "credits": 63,
-      "issues": []
-    },
     {
       "file": "2026/advanced/요양보건관리전공_BF0000000678.pdf",
       "dept_id": "mjc-adv-medinfo-care",
@@ -596,60 +614,6 @@
       "issues": []
     },
     {
-      "file": "2025/contract/뮤직콘텐츠기획과_BF0000000615.pdf",
-      "dept_id": "mjc-con-ai-music-content",
-      "entry_year": 2025,
-      "program": "contract",
-      "courses": 21,
-      "credits": 63,
-      "issues": []
-    },
-    {
-      "file": "2025/contract/헤어·메이크업과_BF0000000614.pdf",
-      "dept_id": "mjc-con-hair-makeup",
-      "entry_year": 2025,
-      "program": "contract",
-      "courses": 21,
-      "credits": 63,
-      "issues": []
-    },
-    {
-      "file": "2025/contract/스파&메디컬스킨케어과_BF0000000613.pdf",
-      "dept_id": "mjc-con-spa-skincare",
-      "entry_year": 2025,
-      "program": "contract",
-      "courses": 23,
-      "credits": 64,
-      "issues": []
-    },
-    {
-      "file": "2025/contract/디지털콘텐츠융합과_BF0000000612.pdf",
-      "dept_id": "mjc-con-ai-content",
-      "entry_year": 2025,
-      "program": "contract",
-      "courses": 21,
-      "credits": 63,
-      "issues": []
-    },
-    {
-      "file": "2025/contract/AI·빅데이터학과_BF0000000611.pdf",
-      "dept_id": "mjc-con-ai-bigdata",
-      "entry_year": 2025,
-      "program": "contract",
-      "courses": 21,
-      "credits": 63,
-      "issues": []
-    },
-    {
-      "file": "2025/contract/스마트건설공학과_BF0000000610.pdf",
-      "dept_id": "mjc-con-smart-construction",
-      "entry_year": 2025,
-      "program": "contract",
-      "courses": 21,
-      "credits": 63,
-      "issues": []
-    },
-    {
       "file": "2025/advanced/엔터비즈니스학과_BF0000000609.pdf",
       "dept_id": "mjc-adv-enter",
       "entry_year": 2025,
@@ -1151,62 +1115,6 @@
       "program": "regular",
       "courses": 20,
       "credits": 60,
-      "issues": []
-    },
-    {
-      "file": "2024/contract/뮤직콘텐츠기획과_BF0000000546.pdf",
-      "dept_id": "mjc-con-ai-music-content",
-      "entry_year": 2024,
-      "program": "contract",
-      "courses": 21,
-      "credits": 63,
-      "issues": []
-    },
-    {
-      "file": "2024/contract/헤어·메이크업과_BF0000000545.pdf",
-      "dept_id": "mjc-con-hair-makeup",
-      "entry_year": 2024,
-      "program": "contract",
-      "courses": 22,
-      "credits": 63,
-      "issues": [
-        "credits unreadable: 현장직무훈련(OJT) ('')"
-      ]
-    },
-    {
-      "file": "2024/contract/스파·메디컬스킨케어과_BF0000000544.pdf",
-      "dept_id": "mjc-con-spa-skincare",
-      "entry_year": 2024,
-      "program": "contract",
-      "courses": 23,
-      "credits": 63,
-      "issues": []
-    },
-    {
-      "file": "2024/contract/디지털콘텐츠융합과_BF0000000543.pdf",
-      "dept_id": "mjc-con-ai-content",
-      "entry_year": 2024,
-      "program": "contract",
-      "courses": 21,
-      "credits": 63,
-      "issues": []
-    },
-    {
-      "file": "2024/contract/AI·빅데이터학과_BF0000000542.pdf",
-      "dept_id": "mjc-con-ai-bigdata",
-      "entry_year": 2024,
-      "program": "contract",
-      "courses": 21,
-      "credits": 63,
-      "issues": []
-    },
-    {
-      "file": "2024/contract/스마트건설공학과_BF0000000540.pdf",
-      "dept_id": "mjc-con-smart-construction",
-      "entry_year": 2024,
-      "program": "contract",
-      "courses": 21,
-      "credits": 63,
       "issues": []
     },
     {
