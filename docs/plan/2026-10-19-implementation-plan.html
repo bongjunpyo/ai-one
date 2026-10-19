@@ -457,7 +457,7 @@
 <li><code>src/pages/SignupPage.tsx</code> + <code>src/features/auth/{EmailStep,CodeStep,ProfileStep}.tsx</code>. 페이지 상태: <code>step</code>, <code>email</code>, <code>school</code>, <code>verifyToken</code>, <code>departments</code>, <code>entryYears</code>(새로고침하면 1단계부터 — 허용).</li>
 <li>EmailStep: <code>POST /auth/email/code {purpose:"signup"}</code> → "<i>학교명</i>으로 확인했어요. 인증번호를 보냈어요(10분)". 재발송 버튼은 <code>resend_after</code>초 뒤 활성. 오류 <code>SCHOOL_NOT_SUPPORTED</code> "학교 이메일만 가입할 수 있어요" · <code>SCHOOL_PREPARING</code> · <code>EMAIL_TAKEN</code>(로그인 링크) · <code>RESEND_TOO_SOON</code>.</li>
 <li>CodeStep: 6자리 입력(<code>inputmode="numeric"</code>, 6자리 되면 자동 제출). <code>CODE_INVALID</code> "남은 시도 n회" · <code>CODE_LOCKED</code> 카운트다운 · <code>CODE_EXPIRED</code> → 1단계로 + 안내.</li>
-<li>ProfileStep: 비밀번호 + 확인(규칙 8~64자·영문+숫자를 클라이언트에서도 검사) · 학과 Select(일반/전공심화/계약학과 그룹, Dept.program) · 입학년도 Select(선택 학과의 <code>entry_years</code>) · 학년/학기(선택) · 개인정보 동의(필수; 고지 문구: 수집 항목 = 학교 이메일·학과·입학년도·학년·이수 과목·일정·자격증 입력값, 보관 = 탈퇴 시 전부 삭제) · AI 전송 동의(선택, "시연 기능에서만") → <code>POST /auth/signup</code> → 201 → ["me"] 갱신 → <code>/roadmap</code>.</li>
+<li>ProfileStep: 비밀번호 + 확인(규칙 8~64자·영문+숫자를 클라이언트에서도 검사) · 학과 Select(일반/전공심화 그룹, Dept.program — 계약학과는 10-19에 데이터에서 제외) · 입학년도 Select(선택 학과의 <code>entry_years</code>) · 학년/학기(선택) · 개인정보 동의(필수; 고지 문구: 수집 항목 = 학교 이메일·학과·입학년도·학년·이수 과목·일정·자격증 입력값, 보관 = 탈퇴 시 전부 삭제) · AI 전송 동의(선택, "시연 기능에서만") → <code>POST /auth/signup</code> → 201 → ["me"] 갱신 → <code>/roadmap</code>.</li>
 </ul></dd>
 <dt>테스트</dt><dd><code>SignupPage.test.tsx</code>(MSW): 3단계 완주 → <code>/roadmap</code> / 틀린 코드 → "남은 시도 4회" / 동의 미체크 → 제출 버튼 비활성.</dd>
 <dt>완료 기준</dt><dd>커밋 <code>feat(web): FE-04 가입 — 인증번호 · 학과·입학년도 · 동의</code>.</dd>
@@ -650,7 +650,7 @@
 <header><span class="tid">DOC-01</span><h3>중간보고서 자료</h3><span class="who both">jp 작성 · dj 캡처</span><span class="when">11-04 ~ 11-05 · 1.5일 → 11-06 제출</span></header>
 <dl class="kv">
 <dt>내용</dt><dd><ul>
-<li>구조도(§3) · 데이터 수치(교과과정표 188 · 과목 3,707 · Q-Net 종목 613 · 2026 회차 456(정기·빈자리 중복 합친 뒤) · 과목↔시험과목 연결 921 · 자격 사다리 97 — 10-19 최신 기준(계약학과 분리·토목 계열 키워드 추가 반영), 보고서 쓸 때 <code>_report.json</code>으로 다시 확인) · API 수치(엔드포인트 22 + health, 테스트 수 pytest/vitest/e2e) · 결정 목록(39~43 · A1~A7 · C1~C20).</li>
+<li>구조도(§3) · 데이터 수치(교과과정표 170 · 과목 3,320 · Q-Net 종목 613 · 2026 회차 409(정기·빈자리 중복 합친 뒤) · 과목↔시험과목 연결 808 · 자격 사다리 97 — 10-19 최신 기준(계약학과 제외·토목 계열 키워드 추가 반영), 보고서 쓸 때 <code>_report.json</code>으로 다시 확인) · API 수치(엔드포인트 22 + health, 테스트 수 pytest/vitest/e2e) · 결정 목록(39~43 · A1~A7 · C1~C20).</li>
 <li>시연 시나리오 3개: ① 가입 → 로드맵(내 학과·직무) ② 자격증 상세 → 캘린더에 추가 → 색 단계 ③ 다른 학과 구경 → 내 직무 저장.</li>
 <li>화면 캡처 6장(01 · 01b · 03a · 03b · 04 · 05) — production URL에서.</li>
 <li>남은 일 = 12-11 범위(C2) + 범위 밖 항목을 "후속"으로.</li>
@@ -813,7 +813,7 @@
 <tr><td>R2</td><td>11-06까지 15근무일에 18일치</td><td>W1 끝(10-25)에 INT-1 못 함</td><td>§2 "줄이는 순서" 1→5 적용. 주말 1~2일 투입은 개인이 정한다</td></tr>
 <tr><td>R3</td><td>VM·도메인·HTTPS 지연</td><td>10-28까지 health가 HTTPS로 안 뜸</td><td>11-06은 발표자 노트북 로컬 compose로 시연(Vercel 없이 Vite 빌드 + api). 배포는 11-06 이후</td></tr>
 <tr><td>R4</td><td>Figma 05·가입 화면 미완</td><td>DES-01이 10-21 넘김</td><td>코드가 정본. 명세 예시 데이터로 구현하고 Figma는 나중에 맞춤</td></tr>
-<tr><td>R5</td><td>데이터 공백</td><td>학과 안내 자격 298종 중 127종 미해석 · 학과 소개 없는 학과 1곳(전공심화 엔터비즈니스; 자유전공 3개는 데이터에서 제외) · 2027 일정 미공고</td><td>"상세 정보 준비 중" 카드(A6) · note(빈 목록) · next_round가 null이면 카드에 "2027 일정 공고 전". 11월 이후엔 2026 회차가 대부분 마감 → OPS-04 시연 일정은 실기 회차·프로젝트 위주</td></tr>
+<tr><td>R5</td><td>데이터 공백</td><td>학과 안내 자격 257종 중 98종 미해석 · 학과 소개 없는 학과 1곳(전공심화 엔터비즈니스; 자유전공 3개·계약학과 7개는 데이터에서 제외) · 2027 일정 미공고</td><td>"상세 정보 준비 중" 카드(A6) · note(빈 목록) · next_round가 null이면 카드에 "2027 일정 공고 전". 11월 이후엔 2026 회차가 대부분 마감 → OPS-04 시연 일정은 실기 회차·프로젝트 위주</td></tr>
 <tr><td>R6</td><td>Vercel rewrite가 Set-Cookie나 PDF 바이너리를 못 넘김</td><td>OPS-03(11-03) · FE-11(11-20) 확인에서 실패</td><td>쿠키: Caddy <code>header_up</code>·Vercel 헤더 확인. PDF: 백엔드가 1회용 토큰 URL을 주고 프론트가 최상위 GET으로 이동(SameSite=Lax 쿠키는 최상위 이동에 실림) — 명세 변경 1건</td></tr>
 <tr><td>R7</td><td>FactChat 키(이슈 #4) 없음</td><td>11-20까지 키 없음</td><td>챗봇은 search_only로 완성·시연. 보고서에 "AI 답변은 키 발급 후" 명시</td></tr>
 <tr><td>R8</td><td>Chromium 이미지 크기 · ARM VM</td><td>빌드 실패 또는 디스크 부족</td><td>디스크 20GB 이상 VM · x86 VM 우선. 안 되면 WeasyPrint로 교체(템플릿은 그대로, 렌더 함수만)</td></tr>
