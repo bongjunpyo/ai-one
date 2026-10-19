@@ -17,9 +17,10 @@ from sqlalchemy.dialects.postgresql import insert
 
 from pipeline.certs import build_index, resolve_many
 from pipeline.env import load_env
+from pipeline.ladders import build_ladders, certs_from_entries
 from pipeline.normalize import norm
 from server.db.models import (CertAlias, Certification, Course, CourseExamSubjectLink, Curriculum, Department,
-                              DeptProfile, DeptProfileCert, ExamRound, ExamSubject, GradRule, School)
+                              DeptProfile, DeptProfileCert, ExamRound, ExamSubject, GradRule, School, User)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -112,14 +113,17 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
 
         # 자격 · 별칭 · 시험과목
         named = [e for e in entries if e.get("name")]
+        ladders = build_ladders(certs_from_entries(entries))
         _upsert(c, Certification, [{
             "cert_id": e["cert_id"], "name": e["name"], "source": e["source"], "kind": e["kind"],
             "grade": e.get("grade"), "qnet_jmcd": e.get("qnet_jmcd"), "oblig_fld": e.get("oblig_fld"),
             "md_oblig_fld": e.get("md_oblig_fld"), "issuer": e.get("issuer"),
             "issuer_checked": e.get("issuer_checked", e["source"].startswith("qnet")),
             "related_depts": (qinfo.get(e["cert_id"]) or {}).get("related_depts"), "note": e.get("note"),
+            "ladder_key": ladders.get(e["cert_id"]),
         } for e in named], ["cert_id"])
         stats["certifications"] = len(named)
+        stats["cert_ladders"] = len(set(ladders.values()))
         aliases = {norm(a): {"alias_norm": norm(a), "cert_id": e["cert_id"], "basis": e.get("basis", "manual")}
                    for e in entries for a in e.get("aliases", [])}
         _upsert(c, CertAlias, list(aliases.values()), ["alias_norm"])
@@ -213,6 +217,28 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
         stats["human_links"] = len(human)
         if no_subject:
             stats["links_without_subject"] = no_subject     # 시험과목 표에 없는 연결 (파일과 DB가 어긋남)
+
+        # 파일에서 사라진 학과·교육과정(서비스에서 뺀 학과, 이름 바뀐 학과)은 지운다 — 과목은 CASCADE, 규칙 연결은 위에서 지웠다.
+        # 가입한 학생이 있거나 사람 확인 연결이 걸린 학과는 남기고 보고한다(지우면 사용자 데이터가 끊긴다)
+        file_cur = {(x["dept_id"], x["entry_year"]) for x in curs}
+        mine = c.execute(select(Curriculum.curriculum_id, Curriculum.dept_id, Curriculum.entry_year)
+                         .join(Department, Department.dept_id == Curriculum.dept_id)
+                         .where(Department.school_id == school)).all()
+        gone_depts = set(c.execute(select(Department.dept_id).where(Department.school_id == school)).scalars()) - set(depts)
+        users_in = set(c.execute(select(User.dept_id).where(User.dept_id.in_(gone_depts))).scalars()) if gone_depts else set()
+        human_courses = select(CourseExamSubjectLink.course_id).where(CourseExamSubjectLink.basis == "human")
+        held = set(c.execute(select(Curriculum.dept_id).join(Course, Course.curriculum_id == Curriculum.curriculum_id)
+                             .where(Curriculum.dept_id.in_(gone_depts), Course.course_id.in_(human_courses))).scalars()
+                   ) if gone_depts else set()
+        drop_depts = gone_depts - users_in - held
+        stale_cur = [cid for cid, d, y in mine if d in drop_depts or (d in depts and (d, y) not in file_cur)]
+        if stale_cur:
+            c.execute(delete(Curriculum).where(Curriculum.curriculum_id.in_(stale_cur)))
+        if drop_depts:
+            c.execute(delete(Department).where(Department.dept_id.in_(drop_depts)))
+        stats["stale_depts_removed"] = len(drop_depts)
+        stats["stale_depts_kept_for_users"] = len(users_in)
+        stats["stale_depts_kept_for_human_links"] = len(held - users_in)
     return stats
 
 

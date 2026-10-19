@@ -19,7 +19,7 @@ from pipeline.links import build_links, drop_overbroad, link_report
 from pipeline.env import load_env
 from pipeline.profiles import cert_report, link_profiles, referenced_certs
 from pipeline.sources import mjc_board, mjc_faculty, qnet
-from pipeline.sources.mjc_curricula import build_curriculum
+from pipeline.sources.mjc_curricula import build_curriculum, dept_id_for
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = 50  # 시험일정 API numOfRows 상한(제3자 자료 기준, 실측 전)
@@ -126,9 +126,14 @@ def step_mjc_curricula(a) -> None:
     raw, out = Path(a.raw), Path(a.out)
     units = json.loads(Path(a.units).read_text(encoding="utf-8"))
     files, skipped, written = [], [], {}
+    excluded = set(units.get("excluded", []))      # 서비스에서 뺀 학과(dept_id) — 원본이 있어도 변환하지 않는다
     for e in json.loads((raw / "manifest.json").read_text(encoding="utf-8")):
         if not e["file"].lower().endswith(".pdf"):
             skipped.append({"file": e["file"], "reason": "not pdf"})
+            continue
+        dept_id, _ = dept_id_for("mjc", e["program"], e["unit"], units)
+        if dept_id in excluded:
+            skipped.append({"file": e["file"], "reason": f"excluded: {dept_id}"})
             continue
         cur, issues = build_curriculum("mjc", e, raw / e["file"], units)
         if not cur["courses"]:
@@ -267,6 +272,32 @@ def step_ncs(a) -> None:
     print(f"NCS 자격 {rep['certs']} · 능력단위 {rep['units']} · 자격 이름 못 찾음 {len(rep['unresolved_certs'])}")
 
 
+def step_qnet_eligibility(a) -> None:
+    """Q-Net 응시자격별 안내(사람이 브라우저에 표시된 본문을 등급별로 저장) → data/exam/qnet_eligibility.json"""
+    import datetime
+    import hashlib
+
+    from pipeline.sources.eligibility import parse_grade, read_capture
+    out_f = Path(a.out) / "qnet_eligibility.json"
+    grades, order = {}, []
+    for f in sorted(Path(a.raw).glob("elig_*.json")):
+        cap = read_capture(f)
+        if not cap.get("text", "").strip():
+            raise SystemExit(f"{f.name}: {cap.get('grade')} 본문이 비어 있습니다 — 화면이 다 채워진 뒤 다시 저장하세요")
+        g = {"grade": cap["grade"], "text": cap["text"]} if cap["grade"] == "서비스분야" else parse_grade(cap["text"])   # 서비스분야는 종목별 표
+        g["source"] = {"url": cap["url"], "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}
+        grades[g["grade"]] = g
+        order.append(int(f.stem.split("_")[1]))
+    if not grades:
+        raise SystemExit(f"{a.raw}에 elig_*.json이 없습니다 (Q-Net 응시자격별 안내를 등급별로 저장)")
+    prev = json.loads(out_f.read_text(encoding="utf-8")) if out_f.exists() else {}
+    same = {k: v["source"]["sha256"] for k, v in prev.get("grades", {}).items()} == {k: v["source"]["sha256"] for k, v in grades.items()}
+    checked = prev["checked_at"] if same and prev.get("checked_at") else datetime.date.today().isoformat()
+    _dump(out_f, {"source": "Q-Net 응시자격별 안내 (https://www.q-net.or.kr/crf006.do?id=crf00603)", "checked_at": checked,
+                  "note": "문구는 원문 그대로. 서비스분야는 종목별 표라 본문(text)만 둔다.", "grades": grades})
+    print(f"응시자격 {len(grades)}개 등급 · 확인일 {checked}")
+
+
 def step_moe_descriptions(a) -> None:
     """교육부 교육과정 XLSX(사람이 내려받음) → 명지 과목 설명 data/descriptions/mjc_moe.json"""
     from openpyxl import load_workbook
@@ -347,6 +378,9 @@ def main(argv: list[str] | None = None) -> None:
     cr.add_argument("--raw", default=str(ROOT / "data/raw/qnet/criteria"))
     cr.add_argument("--dict", default=str(ROOT / "data/dict"))
     cr.add_argument("--out", default=str(ROOT / "data/exam"))
+    el = sub.add_parser("qnet-eligibility", help="Q-Net 응시자격별 안내 캡처 → data/exam/qnet_eligibility.json")
+    el.add_argument("--raw", default=str(ROOT / "data/raw/qnet/eligibility"))
+    el.add_argument("--out", default=str(ROOT / "data/exam"))
     n = sub.add_parser("ncs", help="NCS 능력단위↔자격종목 CSV → data/exam/ncs_cert_units.json")
     n.add_argument("--raw", default=str(ROOT / "data/raw/ncs"))
     n.add_argument("--dict", default=str(ROOT / "data/dict"))
@@ -365,7 +399,7 @@ def main(argv: list[str] | None = None) -> None:
     c.add_argument("--out", default=str(ROOT / "data/curricula/mjc"))
     a = p.parse_args(argv)
     load_env(ROOT / ".env")
-    step = {"mjc-board": step_mjc_board, "mjc-curricula": step_mjc_curricula, "mjc-faculty": step_mjc_faculty, "links": step_links, "ncs": step_ncs, "moe-descriptions": step_moe_descriptions, "qnet-criteria": step_qnet_criteria, "qnet-list": step_qnet_list, "qnet-info": step_qnet_info, "qnet-schedule-certs": step_qnet_schedule_certs, "qnet-schedule": step_qnet_schedule}[a.step]
+    step = {"mjc-board": step_mjc_board, "mjc-curricula": step_mjc_curricula, "mjc-faculty": step_mjc_faculty, "links": step_links, "ncs": step_ncs, "moe-descriptions": step_moe_descriptions, "qnet-criteria": step_qnet_criteria, "qnet-eligibility": step_qnet_eligibility, "qnet-list": step_qnet_list, "qnet-info": step_qnet_info, "qnet-schedule-certs": step_qnet_schedule_certs, "qnet-schedule": step_qnet_schedule}[a.step]
     try:
         step(a)
     except qnet.QnetError as e:

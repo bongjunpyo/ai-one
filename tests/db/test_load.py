@@ -11,8 +11,8 @@ def _count(c, table):
 def test_counts_match_files(engine):
     stats = load_all(engine)
     with engine.connect() as c:
-        assert _count(c, "courses") == stats["courses"] == 3715
-        assert _count(c, "curricula") == 192
+        assert _count(c, "courses") == stats["courses"] == 3707      # 자유전공 3개(8과목) 제외
+        assert _count(c, "curricula") == 188
         assert _count(c, "dept_profiles") == 38
         assert _count(c, "certifications") == stats["certifications"]
 
@@ -173,3 +173,58 @@ def test_cert_rounds_unique_per_cert_and_seq(engine):
     with engine.connect() as c:
         assert c.execute(text("""SELECT count(*) FROM (SELECT 1 FROM exam_rounds WHERE cert_id IS NOT NULL
                                  GROUP BY cert_id, qualgb, impl_year, impl_seq, description HAVING count(*) > 1) d""")).scalar() == 0
+
+
+def test_school_email_domain_loaded(engine):
+    load_all(engine)
+    with engine.connect() as c:
+        assert c.execute(text("SELECT email_domains FROM schools WHERE school_id='mjc'")).scalar() == ["itc.mjc.ac.kr"]
+
+
+def test_excluded_free_major_departments_not_loaded(engine):
+    load_all(engine)
+    with engine.connect() as c:
+        assert c.execute(text("SELECT count(*) FROM departments WHERE dept_id LIKE 'mjc-free%'")).scalar() == 0
+
+
+def test_reload_removes_departments_gone_from_files(engine):
+    """파일에서 사라진 학과(제외·이름 변경)는 교육과정·과목·규칙 연결과 함께 지운다. 가입한 학생이 있으면 남기고 보고한다."""
+    load_all(engine)
+    with engine.begin() as c:
+        for d in ("mjc-gone", "mjc-kept"):
+            c.execute(text("INSERT INTO departments (dept_id, school_id, name, program, years) "
+                           "VALUES (:d, 'mjc', :n, 'regular', 2)"), {"d": d, "n": f"{d} 학과"})
+            c.execute(text("INSERT INTO curricula (dept_id, entry_year, source) VALUES (:d, 2026, '{}')"), {"d": d})
+            c.execute(text("INSERT INTO courses (curriculum_id, course_id, name, year, semester, credits, category) "
+                           "SELECT curriculum_id, :cid, 'x', 1, 1, 3, '전공' FROM curricula WHERE dept_id=:d"),
+                      {"d": d, "cid": f"{d}-x"})
+        sid = c.execute(text("SELECT subject_id FROM exam_subjects WHERE cert_id='qnet-2290' LIMIT 1")).scalar()
+        c.execute(text("INSERT INTO course_exam_subject_links (course_id, subject_id, strength, basis, evidence, confidence) "
+                       "VALUES ('mjc-gone-x', :s, 'support', 'keyword_auto', '{}', 'estimated')"), {"s": sid})
+        c.execute(text("INSERT INTO users (school_id, dept_id, email, entry_year, consent_privacy_at) "
+                       "VALUES ('mjc', 'mjc-kept', 'a@itc.mjc.ac.kr', 2026, now())"))
+    stats = load_all(engine)
+    with engine.connect() as c:
+        left = {r[0] for r in c.execute(text("SELECT dept_id FROM departments WHERE dept_id IN ('mjc-gone','mjc-kept')"))}
+        assert left == {"mjc-kept"}
+        assert c.execute(text("SELECT count(*) FROM curricula WHERE dept_id='mjc-gone'")).scalar() == 0
+        assert c.execute(text("SELECT count(*) FROM courses WHERE course_id='mjc-gone-x'")).scalar() == 0
+        assert c.execute(text("SELECT count(*) FROM course_exam_subject_links WHERE course_id='mjc-gone-x'")).scalar() == 0
+        assert c.execute(text("SELECT count(*) FROM users WHERE dept_id='mjc-kept'")).scalar() == 1
+    assert stats["stale_depts_removed"] == 1 and stats["stale_depts_kept_for_users"] == 1
+
+
+def test_cert_ladders_loaded(engine):
+    """같은 직무의 기능사 → 산업기사 → 기사가 ladder_key로 묶여 조회된다."""
+    stats = load_all(engine)
+    with engine.connect() as c:
+        rows = c.execute(text("SELECT name, grade FROM certifications WHERE ladder_key='정보처리' "
+                              "ORDER BY CASE grade WHEN '기능사' THEN 1 WHEN '산업기사' THEN 2 ELSE 3 END")).all()
+        assert rows == [("프로그래밍기능사", "기능사"), ("정보처리산업기사", "산업기사"), ("정보처리기사", "기사")]
+        # 사다리가 아닌 것: 단계가 하나뿐(정보통신산업기사 — 정보통신기사는 사전에 없음)
+        kca = c.execute(text("SELECT grade, ladder_key FROM certifications WHERE cert_id='kca-infocomm-industrial'")).one()
+        assert kca == ("산업기사", None)
+        # 한 사다리에 같은 등급이 둘 있으면 안 된다
+        assert c.execute(text("SELECT count(*) FROM (SELECT ladder_key, grade FROM certifications "
+                              "WHERE ladder_key IS NOT NULL GROUP BY 1,2 HAVING count(*) > 1) t")).scalar() == 0
+    assert stats["cert_ladders"] >= 90

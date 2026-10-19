@@ -108,6 +108,7 @@
   {
     "cert_id": "kca-infocomm-industrial",
     "name": "정보통신산업기사",
+    "grade": "산업기사",
     "aliases": [],
     "source": "national_other",
     "kind": "exam",
@@ -118,6 +119,7 @@
   {
     "cert_id": "kca-infosec-industrial",
     "name": "정보보안산업기사",
+    "grade": "산업기사",
     "aliases": [],
     "source": "national_other",
     "kind": "exam",
@@ -522,6 +524,7 @@
   {
     "cert_id": "kca-line-industrial",
     "name": "통신선로산업기사",
+    "grade": "산업기사",
     "aliases": [],
     "source": "national_other",
     "kind": "exam",
@@ -531,6 +534,7 @@
   {
     "cert_id": "kca-radio-industrial",
     "name": "무선설비산업기사",
+    "grade": "산업기사",
     "aliases": [],
     "source": "national_other",
     "kind": "exam",
@@ -540,6 +544,7 @@
   {
     "cert_id": "kca-radioelec-industrial",
     "name": "전파전자통신산업기사",
+    "grade": "산업기사",
     "aliases": [],
     "source": "national_other",
     "kind": "exam",

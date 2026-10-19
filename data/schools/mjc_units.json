@@ -237,5 +237,11 @@
     "mjc-뷰티매니지먼트과헤어디자인전공": "뷰티매니지먼트과",
     "mjc-adv-beauty": "뷰티매니지먼트과",
     "mjc-adv-medinfo-care": "보건의료정보과"
-  }
+  },
+  "excluded": [
+    "mjc-free",
+    "mjc-free-aisw",
+    "mjc-free-biz"
+  ],
+  "_excluded_note": "서비스에서 뺀 학과(dept_id). 팀 회의 결정 2026-10-19: 자유전공 3개(자유전공학과·AI·SW융합학부 자유전공학과·경영·휴먼라이프학부 자유전공학과). 슬러그는 위 목록에 그대로 둔다(다시 넣을 때 course_id 유지)."
 }

@@ -16,6 +16,7 @@
 | Q-Net 밖 자격 시험과목 | (사람이 공식 사이트 원문을 옮김) `data/exam/manual_subjects.json` | 네트워크관리사 2급(ICQA)·리눅스마스터 2급(KAIT)·정보통신산업기사(KCA 출제기준 2026~2028, PDF는 `data/raw/kca/criteria/`), 출처 URL·확인일·대조한 원문 사본(`data/raw/{icqa,kait,kca}/`, git 제외)과 sha256 포함 → links·load·review가 qnet_info와 함께 읽음(`pipeline/subjects.py`) |
 | 과목 ↔ 시험과목 연결 | `uv run python -m pipeline.run links` | 교육과정 + 학과 안내 자격 + 시험과목 → `data/links/mjc_course_subject_links.json` + `_report.json`. 규칙: 수동 키워드(`data/dict/subject_keywords.json`, core/support/exclude) → 없으면 시험과목 핵심어 자동 일치(보조). 그 자격을 안내하는 학과 과목만, 한 학과 8개 초과로 걸리는 자동 연결은 제외. 출제기준 용어(오늘 적용 버전의 세부·세세항목)가 과목명·설명에 있으면 보조(`criteria_term*`), 키워드 연결엔 교차 확인(`criteria_matched`) — 기능사 통합 필기 용어는 교차 확인에만, 용어는 3글자 이상(`로그`⊂`프로그래밍` 방지), 넓은 말(인터넷·네트워크·시스템 등)은 교차 확인에만. 과목명에 없고 과목 설명에만 있으면 보조(`*_description`, 자동 핵심어는 3글자 이상). NCS 교차 확인(`ncs`, 과정평가형 자격만): 능력단위명(일반어 제외 3글자 이상)이 과목명에 있으면 `units`, 설명에만 있으면 `units_description`; 인재양성유형 → 세분류(수동 사전 `data/dict/talent_ncs.json`)가 자격의 능력단위 세분류와 겹치면 `subclass`. 연결을 새로 만들거나 빼지는 않음. 전부 '추정' |
 | Q-Net 시험일정 | `uv run python -m pipeline.run qnet-schedule --year 2027` | API → `data/exam/qnet_schedule_2027_T.json` |
+| Q-Net 응시자격 | (사람이 Q-Net 「응시자격별 안내」 등급별 탭을 브라우저로 열어 본문을 `data/raw/qnet/eligibility/elig_{10,20,30,31,32,40}.json`으로 저장) `uv run python -m pipeline.run qnet-eligibility` | → `data/exam/qnet_eligibility.json` (등급별 응시 경로·용어 정의 원문 그대로, 확인일, 원문 sha256). 페이지가 스크립트로 본문을 채워 HTML 사본으로는 근거가 안 됨 |
 
 - **DB 적재**: `docker compose run --rm app python -m pipeline.load` — data/ 파일 → PostgreSQL. 자연키 upsert라 재실행해도 같은 결과, 사용자 데이터(이수·자격 상태·목표 회차)는 유지. 규칙 연결은 매번 파일 그대로 교체하고 사람 확인(`basis='human'`)만 남긴다. 파일에서 사라진 시험과목·회차는 지운다. Q-Net이 정기·빈자리 추가접수를 두 행으로 주는 회차는 한 행으로(`written_reg_extra`, `pipeline/rounds.py`). 환경 준비는 `docs/dev-setup.md`.
 - 공공데이터포털 인증키: 루트 `.env`에 `DATA_GO_KR_KEY=…` (git 제외). 실행 시 자동으로 읽는다. `openapi.q-net.or.kr`(종목 목록·자격정보)는 HTTPS를 지원하지 않아 키가 평문으로 오간다(10-18 확인) — 공용 와이파이에서는 실행하지 않는다.
@@ -26,6 +27,9 @@
 - 자격 사전: `certifications.json`(수동 — Q-Net 밖 국가·민간·벤더·어학, `issuer_checked`로 시행기관 확인 여부 표시) + `certifications_qnet.json`(수집) + `certifications_qnet_aliases.json`(공단 본문에서 찾은 옛 이름). 별명 충돌은 실행 시 오류.
 - 해석 규칙(`resolve_many`): 정확·별칭 → `A/B`·`X(산업)기사` 분리 → 꼬리말(`자격증`·`자격 이수`) 제거 → 등급 위치(`X 3급`↔`3급 X`) → 분야 종목: 분야를 안 밝힌 이름(`소방설비기사`)은 모든 분야, 밝힌 이름(`미용사(네일아트)`·`소방설비기사(기계, 전기)`)은 그 분야들만, 밝힌 분야 중 하나라도 사전에 없으면(`(풍력)`) 판정 불가, `(국가기술자격)` 같은 분류 꼬리표는 분야가 아님. 쉼표가 빠진 `X국가자격증 Y`는 두 이름으로. 못 찾으면 판정 불가.
 - 학과 페이지 연결: 같은 학과(일반·계약) → 전공심화는 같은 슬러그의 일반 학과 → 예외는 `mjc_units.json`의 `profile_overrides`(뷰티 4개 전공 → 뷰티매니지먼트과 등).
+- 서비스에서 뺀 학과: `data/schools/mjc_units.json`의 `excluded`(dept_id 목록, 현재 자유전공 3개 — 팀 결정 2026-10-19). 변환 단계가 건너뛰고, 적재는 파일에서 사라진 학과·교육과정을 지운다(가입 학생·사람 확인 연결이 걸린 학과는 남기고 보고).
+- 자격 사다리(`pipeline/ladders.py` → `certifications.ladder_key`): 이름에서 등급 꼬리를 뗀 이름이 같으면 같은 직무의 기능사 → 산업기사 → 기사. 이름이 바뀐 자격은 Q-Net 본문의 옛 이름으로 잇는다(프로그래밍기능사 ← 정보처리기능사). 한 등급에 둘 이상이면 묶지 않는다.
+- 학교 메일 도메인: `data/schools/mjc.json`의 `email_domains`(itc.mjc.ac.kr).
 - 학과 코드: `data/schools/mjc_units.json` — 과정별 `{슬러그: [제목·표기들]}`. 이름이 바뀐 학과는 같은 슬러그에 묶는다(과목 ID가 연도를 넘어 이어짐).
 - 학기 표기: `1학기(하계)`→ semester 1 + session summer, `1,2학기`→ semester 1 + offered_semesters [1,2]. 이수구분 `전공(교직)과정`→ 전공 + teaching.
 - 학교 설정: `data/schools/mjc.json` (졸업요건 — 확인 안 된 항목은 `unverified`에 둔다).

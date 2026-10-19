@@ -1,0 +1,84 @@
+import json
+from pathlib import Path
+
+from pipeline.sources.eligibility import parse_grade, read_capture
+
+FIX = Path(__file__).parent / "fixtures"
+
+
+def _grade(g):
+    return parse_grade(read_capture(FIX / f"qnet_eligibility_{g}.json")["text"])
+
+
+def test_industrial_engineer_paths_verbatim():
+    d = _grade(31)
+    assert d["grade"] == "산업기사" and d["intro"] == "다음 각 호의 어느 하나에 해당하는 사람"
+    assert d["paths"] == [
+        "기능사 등급 이상의 자격을 취득한 후 응시하려는 종목이 속하는 동일 및 유사 직무분야에 1년 이상 실무에 종사한 사람",
+        "응시하려는 종목이 속하는 동일 및 유사 직무분야의 다른 종목의 산업기사 등급 이상의 자격을 취득한 사람",
+        "관련학과의 2년제 또는 3년제 전문대학졸업자 등 또는 그 졸업예정자",
+        "관련학과의 대학졸업자 등 또는 그 졸업예정자",
+        "동일 및 유사 직무분야의 산업기사 수준 기술훈련과정 이수자 또는 그 이수예정자",
+        "응시하려는 종목이 속하는 동일 및 유사 직무분야에서 2년 이상 실무에 종사한 사람",
+        "고용노동부령으로 정하는 기능경기대회 입상자",
+        "외국에서 동일한 종목에 해당하는 자격을 취득한 사람",
+    ]
+
+
+def test_engineer_college_graduate_needs_four_year_degree():
+    # 기사: 전문대는 졸업 후 실무 경력이 붙는다 — 졸업(예정)자만으로 되는 것은 4년제(대학) 졸업자
+    paths = _grade(30)["paths"]
+    assert "관련학과의 대학졸업자등 또는 그 졸업예정자" in paths
+    assert any(p.startswith("2년제 전문대학 관련학과 졸업자등으로서") and "2년 이상 실무" in p for p in paths)
+    assert not any(p.startswith("관련학과의 2년제") for p in paths)
+
+
+def test_path_wrapped_inside_parentheses_is_one_path():
+    # 기술사 원문: 괄호 안에서 줄이 바뀐다
+    paths = _grade(10)["paths"]
+    assert len(paths) == 11
+    assert paths[0].startswith("기사 자격을 취득한 후") and "유사 직무분야를 포함한다. 이하 “동일 및 유사 직무분야”라 한다)에서 4년" in paths[0]
+    assert paths[0].endswith("4년 이상 실무에 종사한 사람")
+
+
+def test_definitions_split_per_term():
+    d = _grade(31)["definitions"]
+    assert [x.split("”")[0].lstrip("“「") for x in d][:2] == ["졸업자등", "졸업예정자"]
+    assert any(x.startswith("「고등교육법」 제50조의2") for x in d)      # 전공심화 학사 = 대학졸업자
+    grad = next(x for x in d if x.startswith("“졸업예정자”"))
+    assert "필기시험일" in grad and "최종 학년에 재학 중인 사람" in grad
+    assert len(d) == 5
+
+
+def test_no_restriction_grade():
+    d = _grade(40)
+    assert d["grade"] == "기능사" and d["paths"] == [] and d["unrestricted"] is True
+
+
+def test_step_writes_all_grades_with_hashes_and_keeps_checked_at(tmp_path):
+    import shutil
+
+    from pipeline.run import main
+    raw = tmp_path / "raw"; raw.mkdir()
+    for g in (10, 30, 31, 40):
+        shutil.copy(FIX / f"qnet_eligibility_{g}.json", raw / f"elig_{g}.json")
+    out = tmp_path / "exam"
+    main(["qnet-eligibility", "--raw", str(raw), "--out", str(out)])
+    d = json.loads((out / "qnet_eligibility.json").read_text(encoding="utf-8"))
+    assert list(d["grades"]) == ["기술사", "기사", "산업기사", "기능사"]
+    assert d["grades"]["산업기사"]["source"]["url"].endswith("gradeType=31&gSite=Q&gId=")
+    assert len(d["grades"]["산업기사"]["source"]["sha256"]) == 64
+    d["checked_at"] = "2026-01-01"
+    (out / "qnet_eligibility.json").write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    main(["qnet-eligibility", "--raw", str(raw), "--out", str(out)])           # 원문이 같으면 확인일 유지
+    assert json.loads((out / "qnet_eligibility.json").read_text(encoding="utf-8"))["checked_at"] == "2026-01-01"
+
+
+def test_step_rejects_empty_capture(tmp_path):
+    import pytest
+
+    from pipeline.run import main
+    raw = tmp_path / "raw"; raw.mkdir()
+    (raw / "elig_10.json").write_text(json.dumps({"grade": "기술사", "url": "u", "text": ""}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="기술사"):
+        main(["qnet-eligibility", "--raw", str(raw), "--out", str(tmp_path / "exam")])

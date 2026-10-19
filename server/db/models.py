@@ -131,6 +131,7 @@ class Certification(Base):
     issuer: Mapped[str | None] = mapped_column(Text)
     issuer_checked: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
     related_depts: Mapped[str | None] = mapped_column(Text)                        # Q-Net 취득방법 '관련학과'
+    ladder_key: Mapped[str | None] = mapped_column(Text, index=True)               # 같은 직무 기능사→산업기사→기사 묶음 (pipeline/ladders.py)
     note: Mapped[str | None] = mapped_column(Text)
     __table_args__ = (CheckConstraint("kind IN ('exam','coursework','score')"),)
 

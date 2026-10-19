@@ -240,3 +240,17 @@ def test_mjc_curricula_refuses_two_sources_for_one_output(tmp_path):
     raw, units, out = _curricula_setup(tmp_path, ["정보통신공학과", "정보통신과"])   # 같은 학과로 해석되는 두 PDF
     with pytest.raises(SystemExit, match="mjc-itc"):
         main(["mjc-curricula", "--raw", str(raw), "--units", str(units), "--out", str(out)])
+
+
+def test_mjc_curricula_skips_excluded_departments(tmp_path):
+    # 팀 결정(2026-10-19): 자유전공 3개는 서비스에서 뺀다. 원본 PDF가 있어도 변환하지 않고 이유를 보고한다
+    raw, units, out = _curricula_setup(tmp_path, ["정보통신공학과"])
+    u = json.loads(units.read_text(encoding="utf-8")); u["excluded"] = ["mjc-itc"]
+    _write(units, u)
+    (out / "2025/regular").mkdir(parents=True)
+    _write(out / "2025/regular/mjc-itc.json", {"courses": []})          # 이전 실행의 산출물도 지워진다
+    main(["mjc-curricula", "--raw", str(raw), "--units", str(units), "--out", str(out)])
+    assert list(out.glob("*/*/*.json")) == []
+    rep = json.loads((out / "_report.json").read_text(encoding="utf-8"))
+    assert rep["parsed"] == 0
+    assert rep["skipped"] == [{"file": "2026/regular/정보통신공학과_BF1.pdf", "reason": "excluded: mjc-itc"}]

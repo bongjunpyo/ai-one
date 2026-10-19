@@ -12,10 +12,7 @@
     ]
   },
   "unlinked_depts": [
-    "mjc-adv-enter",
-    "mjc-free",
-    "mjc-free-aisw",
-    "mjc-free-biz"
+    "mjc-adv-enter"
   ],
   "certificates": {
     "unique_strings": 298,

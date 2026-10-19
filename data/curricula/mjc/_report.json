@@ -1,6 +1,23 @@
 {
-  "parsed": 192,
-  "skipped": [],
+  "parsed": 188,
+  "skipped": [
+    {
+      "file": "2026/regular/자유전공학과_BF0000000654.pdf",
+      "reason": "excluded: mjc-free"
+    },
+    {
+      "file": "2025/regular/자유전공학부 자유전공학과_BF0000000616.pdf",
+      "reason": "excluded: mjc-free"
+    },
+    {
+      "file": "2025/regular/경영·휴먼라이프학부 자유전공학과_BF0000000617.pdf",
+      "reason": "excluded: mjc-free-biz"
+    },
+    {
+      "file": "2025/regular/AI·SW융합학부 자유전공학과_BF0000000618.pdf",
+      "reason": "excluded: mjc-free-aisw"
+    }
+  ],
   "files": [
     {
       "file": "2026/contract/AI뮤직콘텐츠기획과_BF0000000684.pdf",
@@ -270,15 +287,6 @@
       "program": "advanced",
       "courses": 10,
       "credits": 30,
-      "issues": []
-    },
-    {
-      "file": "2026/regular/자유전공학과_BF0000000654.pdf",
-      "dept_id": "mjc-free",
-      "entry_year": 2026,
-      "program": "regular",
-      "courses": 2,
-      "credits": 3,
       "issues": []
     },
     {
@@ -849,15 +857,6 @@
       "issues": []
     },
     {
-      "file": "2025/regular/자유전공학부 자유전공학과_BF0000000616.pdf",
-      "dept_id": "mjc-free",
-      "entry_year": 2025,
-      "program": "regular",
-      "courses": 2,
-      "credits": 3,
-      "issues": []
-    },
-    {
       "file": "2025/regular/보건의료정보과_BF0000000586.pdf",
       "dept_id": "mjc-medinfo",
       "entry_year": 2025,
@@ -957,15 +956,6 @@
       "issues": []
     },
     {
-      "file": "2025/regular/경영·휴먼라이프학부 자유전공학과_BF0000000617.pdf",
-      "dept_id": "mjc-free-biz",
-      "entry_year": 2025,
-      "program": "regular",
-      "courses": 2,
-      "credits": 3,
-      "issues": []
-    },
-    {
       "file": "2025/regular/청소년교육상담과_BF0000000575.pdf",
       "dept_id": "mjc-yde",
       "entry_year": 2025,
@@ -1062,15 +1052,6 @@
       "program": "regular",
       "courses": 21,
       "credits": 63,
-      "issues": []
-    },
-    {
-      "file": "2025/regular/AI·SW융합학부 자유전공학과_BF0000000618.pdf",
-      "dept_id": "mjc-free-aisw",
-      "entry_year": 2025,
-      "program": "regular",
-      "courses": 2,
-      "credits": 3,
       "issues": []
     },
     {

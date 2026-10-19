@@ -2,7 +2,8 @@
   "school_id": "mjc",
   "name": "명지전문대학",
   "school_type": "junior_college",
-  "email_domains": [],
+  "email_domains": ["itc.mjc.ac.kr"],
+  "email_domains_note": "학생 메일 도메인 — 봉준표(사용자) 확인 2026-10-19: itc.mjc.ac.kr이 실제 학생 메일 도메인",
   "status": "ready",
   "grad_rules": [
     {
@@ -36,7 +37,6 @@
     "입학년도별 졸업요건 차이 (2025 이전 입학생)",
     "교육과정 적용 연도 기준",
     "학점 인정 규정 (자격증·어학 점수)",
-    "학사일정 (학기 시작·종료일)",
-    "학생 이메일 도메인"
+    "학사일정 (학기 시작·종료일)"
   ]
 }
