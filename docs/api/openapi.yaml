@@ -57,7 +57,7 @@ paths:
               type: object
               required: [email, purpose]
               properties:
-                email: { type: string, format: email, example: hong@itc.mjc.ac.kr, description: '학생 메일 도메인은 schools.email_domains(명지: itc.mjc.ac.kr)' }
+                email: { type: string, format: email, example: hong@mjc.ac.kr, description: '학생 메일 도메인은 schools.email_domains(명지: mjc.ac.kr — PR #10 병합 후 채워짐)' }
                 purpose: { type: string, enum: [signup, reset_password] }
       responses:
         '200':
@@ -410,6 +410,7 @@ paths:
       description: |
         명세 결정 A6: 학과 소개 페이지가 안내한 자격 전부(dept_profile_certs). 이름을 cert_id로 해석하지 못한 것(예 ESDP)도
         `cert_id: null, has_detail: false`로 나온다 → 카드에 "상세 정보 준비 중".
+        next_round는 로그인 사용자의 자격 상태(user_certs)를 반영한다(C19).
         정렬: job을 주면 job_linked_courses ↓ → linked_courses ↓ → has_detail ↓ → 이름. 없으면 linked_courses ↓ → has_detail ↓ → 이름.
         학과 소개 페이지가 없는 학과(departments.profile_code NULL)는 빈 목록 + `note`.
       parameters:
@@ -1092,18 +1093,20 @@ components:
             linked_courses: { type: integer, description: 연결된 이 학과 과목 수 }
             job_linked_courses: { type: integer, description: 그중 선택 직무 과목 수(job 없으면 0) }
         next_round:
-          description: 접수 마감이 오늘 이후인 가장 이른 회차(없으면 null)
+          description: |
+            필기 접수 마감이 오늘 이후인 가장 이른 회차의 필기(필기가 없는 종목은 실기 접수 기준). 내 자격 상태(user_certs.status)가
+            written_passed면 실기 접수가 남은 회차도 후보 — 필기를 통과해야 실기를 볼 수 있다(C19). 없으면 null → 카드 "2027 일정 공고 전"
           oneOf: [ { $ref: '#/components/schemas/RoundBrief' }, { type: 'null' } ]
 
     Eligibility:
       type: object
       description: |
-        판정이 아닌 안내(명세 기본값 B1). 등급(certifications.grade)별로 DB 표 grade_eligibility에서 읽는다(Q-Net 「응시자격별 안내」 원문·정의·전문대 학생용 요약·출처·확인일).
+        판정이 아닌 안내(명세 기본값 B1). 등급(certifications.grade)별 서버 상수(data/exam/qnet_eligibility.json의 Q-Net 「응시자격별 안내」 원문·정의·전문대 학생용 요약·출처·확인일을 옮김 — jp 결정 10-19).
         기능사 = 제한 없음 · 산업기사 = 경로 8개 · 기사 = 경로 10개(전문대 졸업(예정)만으로는 응시 불가, 전공심화 학사학위자는 대학졸업자로 봄).
         학생별 응시 가능 시점 계산은 /me/recommendations(엔진 D)에서.
       required: [summary, paths, related_depts_text, judged, source]
       properties:
-        summary: { type: string, description: '등급별 전문대 학생용 요약(grade_eligibility.summary)', example: '관련학과 전문대학 졸업(예정)자부터 응시 가능 — 3년제는 3학년, 2년제는 2학년 필기시험일부터' }
+        summary: { type: string, description: '등급별 전문대 학생용 요약(등급 상수)', example: '관련학과 전문대학 졸업(예정)자부터 응시 가능 — 3년제는 3학년, 2년제는 2학년 필기시험일부터' }
         paths:
           type: array
           description: 등급별 응시 경로 전부(원문 순서)
@@ -1116,7 +1119,7 @@ components:
               judgeable: { type: boolean, description: '서비스 데이터로 판정 가능한 경로인지(실무경력 등은 false)' }
         definitions:
           type: array
-          description: '용어 정의(졸업예정자 = 필기시험일 현재 최종 학년 재학 등). grade_eligibility.definitions'
+          description: '용어 정의(졸업예정자 = 필기시험일 현재 최종 학년 재학 등). 등급 상수'
           items:
             type: object
             required: [term, text]

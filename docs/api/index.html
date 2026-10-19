@@ -55,7 +55,7 @@
 </style>
 </head>
 <body>
-<p class="meta">작성 2026-10-18 · 브랜치 <code>docs/api-spec</code> · 기준: <code>feat/data-pipeline</code>(PR #10) <code>server/db/models.py</code> 17개 표 · Figma 화면 01~05 · 기계용 명세 <a href="openapi.yaml"><code>openapi.yaml</code></a> (OpenAPI 3.1, Redocly lint 통과) · 10-19 jp 대조 반영: 회차 규칙 · 응시 요건 DB(grade_eligibility) · 자격 단계(ladder) · 학생 메일 도메인 itc.mjc.ac.kr · 마이그레이션 0006</p>
+<p class="meta">작성 2026-10-18 · 브랜치 <code>docs/api-spec</code> · 기준: <code>feat/data-pipeline</code>(PR #10) <code>server/db/models.py</code> 17개 표 · Figma 화면 01~05 · 기계용 명세 <a href="openapi.yaml"><code>openapi.yaml</code></a> (OpenAPI 3.1, Redocly lint 통과) · 10-19 jp 대조 반영: 회차 규칙 · 응시 요건 상수(Q-Net 원문 8·10경로) · 자격 단계(ladder) · 학생 메일 도메인 mjc.ac.kr(PR #10 병합 후) · 마이그레이션 0006</p>
 <h1>API 명세 초안 — 로그인 · 로드맵 · 자격증 · 캘린더</h1>
 <p>Figma 5개 화면(로그인 전/후 헤더, 학과→직무 로드맵, 자격증, 캘린더)을 움직이는 API와, 데이터 모델 문서 §10의 대조 목록(이수 체크·자격증 상태·대외활동·포트폴리오 PDF·탈퇴)을 정리한 초안입니다. 경로·필드는 FastAPI 구현 때 이 문서와 <code>openapi.yaml</code>을 같이 고칩니다. 판정·계산은 계속 코드가 하고, 과목↔시험과목 연결은 <span class="badge draft">추정</span>/<span class="badge ok">확정</span>을 응답에 그대로 내려줍니다.</p>
 
@@ -161,7 +161,7 @@
 <h3>기본값 B1~B10 (명세 작성 중 정함 — 이의 있으면 말해 주세요)</h3>
 <div class="tbl"><table>
 <tr><th>#</th><th>내용</th><th>이유</th></tr>
-<tr><td>B1</td><td><b>응시 요건은 안내</b>(판정 아님): 등급별 경로 전부(DB <code>grade_eligibility</code>, Q-Net 원문·정의·요약·출처) + Q-Net '관련학과' 원문(<code>related_depts</code>). 경로마다 <code>kind</code>·<code>judgeable</code>. <code>judged: false</code></td><td>10-19 jp 대조: 기능사 제한 없음 · 산업기사 8경로 · 기사 10경로(전문대 졸업(예정)만으로는 기사 응시 불가). 학생별 "언제부터 응시 가능"은 엔진 D(<code>/me/recommendations</code>)에서 — "전 과정의 1/2 이상 이수자" 정의는 Q-Net 확인 전</td></tr>
+<tr><td>B1</td><td><b>응시 요건은 안내</b>(판정 아님): 등급별 경로 전부(코드 상수 — <code>data/exam/qnet_eligibility.json</code>의 Q-Net 원문·정의·요약·출처, jp 결정 10-19) + Q-Net '관련학과' 원문(<code>related_depts</code>). 경로마다 <code>kind</code>·<code>judgeable</code>. <code>judged: false</code></td><td>10-19 jp 대조: 기능사 제한 없음 · 산업기사 8경로 · 기사 10경로(전문대 졸업(예정)만으로는 기사 응시 불가). 학생별 "언제부터 응시 가능"은 엔진 D(<code>/me/recommendations</code>)에서 — "전 과정의 1/2 이상 이수자" 정의는 Q-Net 확인 전</td></tr>
 <tr><td>B2</td><td>인증 세부: access 15분 / refresh 14일 회전, 로그인 5회 실패 15분 잠금, 비밀번호 재설정·변경 시 다른 기기 로그아웃, 비밀번호 해시는 argon2id</td><td>v2 §10 세션 규칙 계승</td></tr>
 <tr><td>B3</td><td><b>색 진하기</b> = 그날을 기간(공부기간·프로젝트 기간)으로 덮는 일정 수 <code>load</code>, <code>level = min(load, 4)</code>. 응시일·마감일은 진하기에 안 넣고 마커(<code>key_dates</code>)</td><td>Figma CalendarDay Heat 0~4와 1:1. 규칙을 서버 한 곳에 둬서 테스트 가능</td></tr>
 <tr><td>B4</td><td>로드맵은 학기 전부를 한 번에 응답, 학기 칩 클릭은 호출 없음</td><td>학과당 과목 수십 개라 작음. 칩 누를 때마다 기다리지 않음</td></tr>
@@ -278,9 +278,7 @@
     { "cert_id": "qnet-2290", "raw_name": "정보처리 산업기사", "name": "정보처리산업기사",
       "grade": "산업기사", "kind": "exam", "source": "qnet_tech", "has_detail": true,
       "relevance": { "linked_subjects": 4, "linked_courses": 11, "job_linked_courses": 8 },
-      "next_round": { "round_id": 412, "label": "국가기술자격 기사 (2026년도 제3회)", "phase": "practical",
-                      "reg":  { "start": "2026-09-21", "end": "2026-10-19" },
-                      "exam": { "start": "2026-10-24", "end": "2026-11-13" } } },
+      "next_round": null },                                   ← 2026-10-18엔 필기 접수가 남은 회차 없음(C19). 내 상태가 written_passed면 3회 실기(접수 ~10-19)
     …,
     { "cert_id": null, "raw_name": "ESDP", "name": "ESDP", "grade": null, "kind": null, "source": null,
       "has_detail": false,
@@ -299,7 +297,7 @@
     { "grade": "산업기사", "cert_id": "qnet-2290", "name": "정보처리산업기사" },
     { "grade": "기사", "cert_id": "qnet-1320", "name": "정보처리기사" }
   ],
-  "eligibility": {                                         ← 응시 요건 (안내, DB grade_eligibility)
+  "eligibility": {                                         ← 응시 요건 (안내, 등급 상수)
     "summary": "관련학과 전문대학 졸업(예정)자부터 응시 가능 — 3년제는 3학년, 2년제는 2학년 필기시험일부터",
     "paths": [                                             ← 산업기사는 8개 (일부만 적음)
       { "label": "관련학과 전문대학(2·3년제) 졸업자 또는 졸업예정자", "kind": "education", "judgeable": true },
@@ -432,7 +430,7 @@ CREATE INDEX ON user_events USING gist (period);</pre>
 <tr><td>RoadmapCourse.helps</td><td>course_exam_subject_links ⨝ exam_subjects ⨝ certifications</td><td>links.course_id는 교육과정 연도와 무관한 id → 같은 이름 과목은 연도 상관없이 같은 연결</td></tr>
 <tr><td>RoadmapCourse.my_status</td><td>user_courses</td><td>내 학과일 때만</td></tr>
 <tr><td>CertCard</td><td>dept_profile_certs(raw, cert_id) ⨝ certifications</td><td>relevance = 그 학과 과목과의 links 집계</td></tr>
-<tr><td>CertDetail.eligibility</td><td>grade_eligibility(등급 = certifications.grade) + certifications.related_depts</td><td>B1. 서버 상수 아님</td></tr>
+<tr><td>CertDetail.eligibility</td><td>ELIGIBILITY_BY_GRADE 상수(등급 = certifications.grade, data/exam/qnet_eligibility.json 원문) + certifications.related_depts</td><td>B1. jp 결정 10-19: DB 표 대신 상수</td></tr>
 <tr><td>CertDetail.ladder</td><td>certifications.ladder_key가 같은 종목, grade 순</td><td>ladder_key NULL이면 빈 배열</td></tr>
 <tr><td>CertDetail.subjects</td><td>exam_subjects (phase, ord)</td><td>linked_courses는 dept_id의 교육과정 과목만</td></tr>
 <tr><td>Round</td><td>exam_rounds — cert_id 지정 회차만. 없을 때만 산업기사 → 「기사」 등급 공통 회차, 기능사 → 빈 목록</td><td>status는 오늘 기준 계산. 합치면 중복(10-19 jp)</td></tr>
@@ -472,7 +470,7 @@ CREATE INDEX ON user_events USING gist (period);</pre>
 <tr><td>교양 필수(인성채플 · 성경과삶)를 로드맵에 넣을지</td><td>팀</td><td>교과과정표가 전공 중심이라 로드맵에 교양이 거의 없음. grad_rules.required_courses로 학기 배치할 수 있음</td></tr>
 <tr><td>계절학기 과목 표시</td><td>이동제</td><td><code>session</code>(summer/winter) 값이 있는 과목을 학기 칩 안에 둘지 따로 둘지</td></tr>
 <tr><td>인증 메일 발송 수단</td><td>봉준표</td><td>SMTP(학교 계정?) 또는 메일 서비스. 해커톤 <code>mailer.py</code> 재사용 여부</td></tr>
-<tr><td>2027 시험 일정</td><td>—</td><td>Q-Net 공고 전. 2026-3회 이후 필기 회차 없음 → 카드 next_round가 실기만 나오거나 null</td></tr>
+<tr><td>2027 시험 일정</td><td>—</td><td>Q-Net 공고 전. 2026-3회 이후 필기 회차 없음 → next_round null(C19), 카드 "2027 일정 공고 전"</td></tr>
 </table></div>
 </body>
 </html>
