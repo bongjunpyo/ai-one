@@ -1,9 +1,33 @@
 {
-  "pairs": 215,
-  "pairs_with_any_link": 110,
-  "links": 711,
-  "core_links": 153,
+  "pairs": 218,
+  "pairs_with_any_link": 114,
+  "links": 921,
+  "core_links": 242,
   "overmatched_subjects": [
+    {
+      "dept_id": "mjc-civil",
+      "cert_id": "qnet-2240",
+      "subject": "practical:1",
+      "courses": 9
+    },
+    {
+      "dept_id": "mjc-civil",
+      "cert_id": "qnet-2240",
+      "subject": "written:2",
+      "courses": 9
+    },
+    {
+      "dept_id": "mjc-con-smart-construction",
+      "cert_id": "qnet-1250",
+      "subject": "practical:1",
+      "courses": 9
+    },
+    {
+      "dept_id": "mjc-con-smart-construction",
+      "cert_id": "qnet-2240",
+      "subject": "practical:1",
+      "courses": 9
+    },
     {
       "dept_id": "mjc-cse",
       "cert_id": "icqa-network",
@@ -130,25 +154,25 @@
       "dept_id": "mjc-adv-civil",
       "cert_id": "qnet-2048",
       "subjects": 5,
-      "covered": 2
+      "covered": 1
     },
     {
       "dept_id": "mjc-adv-civil",
       "cert_id": "qnet-2240",
       "subjects": 4,
-      "covered": 3
+      "covered": 4
     },
     {
       "dept_id": "mjc-adv-civil",
       "cert_id": "qnet-2390",
       "subjects": 5,
-      "covered": 1
+      "covered": 0
     },
     {
       "dept_id": "mjc-adv-civil",
       "cert_id": "qnet-2600",
       "subjects": 5,
-      "covered": 0
+      "covered": 1
     },
     {
       "dept_id": "mjc-adv-cse",
@@ -376,13 +400,13 @@
       "dept_id": "mjc-adv-jijuk",
       "cert_id": "qnet-1380",
       "subjects": 6,
-      "covered": 2
+      "covered": 4
     },
     {
       "dept_id": "mjc-adv-jijuk",
       "cert_id": "qnet-1390",
       "subjects": 6,
-      "covered": 3
+      "covered": 4
     },
     {
       "dept_id": "mjc-adv-jijuk",
@@ -394,13 +418,13 @@
       "dept_id": "mjc-adv-jijuk",
       "cert_id": "qnet-2330",
       "subjects": 5,
-      "covered": 3
+      "covered": 4
     },
     {
       "dept_id": "mjc-adv-jijuk",
       "cert_id": "qnet-2340",
       "subjects": 6,
-      "covered": 3
+      "covered": 4
     },
     {
       "dept_id": "mjc-adv-medinfo",
@@ -574,13 +598,13 @@
       "dept_id": "mjc-civil",
       "cert_id": "qnet-2048",
       "subjects": 5,
-      "covered": 3
+      "covered": 5
     },
     {
       "dept_id": "mjc-civil",
       "cert_id": "qnet-2240",
       "subjects": 4,
-      "covered": 2
+      "covered": 4
     },
     {
       "dept_id": "mjc-civil",
@@ -592,7 +616,7 @@
       "dept_id": "mjc-civil",
       "cert_id": "qnet-2600",
       "subjects": 5,
-      "covered": 3
+      "covered": 5
     },
     {
       "dept_id": "mjc-con-ai-bigdata",
@@ -652,19 +676,37 @@
       "dept_id": "mjc-con-smart-construction",
       "cert_id": "qnet-1250",
       "subjects": 7,
-      "covered": 2
+      "covered": 5
+    },
+    {
+      "dept_id": "mjc-con-smart-construction",
+      "cert_id": "qnet-1380",
+      "subjects": 6,
+      "covered": 5
     },
     {
       "dept_id": "mjc-con-smart-construction",
       "cert_id": "qnet-1440",
       "subjects": 6,
-      "covered": 0
+      "covered": 1
+    },
+    {
+      "dept_id": "mjc-con-smart-construction",
+      "cert_id": "qnet-1750",
+      "subjects": 5,
+      "covered": 2
     },
     {
       "dept_id": "mjc-con-smart-construction",
       "cert_id": "qnet-2240",
       "subjects": 4,
-      "covered": 1
+      "covered": 3
+    },
+    {
+      "dept_id": "mjc-con-smart-construction",
+      "cert_id": "qnet-2330",
+      "subjects": 5,
+      "covered": 4
     },
     {
       "dept_id": "mjc-con-smart-construction",
@@ -706,7 +748,7 @@
       "dept_id": "mjc-droneinfo",
       "cert_id": "qnet-1380",
       "subjects": 6,
-      "covered": 5
+      "covered": 6
     },
     {
       "dept_id": "mjc-droneinfo",
@@ -904,13 +946,13 @@
       "dept_id": "mjc-jijuk",
       "cert_id": "qnet-1380",
       "subjects": 6,
-      "covered": 4
+      "covered": 6
     },
     {
       "dept_id": "mjc-jijuk",
       "cert_id": "qnet-1390",
       "subjects": 6,
-      "covered": 5
+      "covered": 6
     },
     {
       "dept_id": "mjc-jijuk",
@@ -922,13 +964,13 @@
       "dept_id": "mjc-jijuk",
       "cert_id": "qnet-2330",
       "subjects": 5,
-      "covered": 4
+      "covered": 5
     },
     {
       "dept_id": "mjc-jijuk",
       "cert_id": "qnet-2340",
       "subjects": 6,
-      "covered": 5
+      "covered": 6
     },
     {
       "dept_id": "mjc-medinfo",
@@ -1390,12 +1432,12 @@
     }
   ],
   "ncs": {
-    "links": 711,
-    "ncs_target": 355,
-    "unit_match": 28,
-    "unit_match_description": 14,
-    "talent_mapped": 319,
-    "subclass_agree": 249,
+    "links": 921,
+    "ncs_target": 410,
+    "unit_match": 32,
+    "unit_match_description": 32,
+    "talent_mapped": 360,
+    "subclass_agree": 290,
     "subclass_disagree": 70
   },
   "criteria_today": "2026-10-19",

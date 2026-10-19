@@ -16,8 +16,8 @@
   ],
   "certificates": {
     "unique_strings": 298,
-    "resolved": 171,
-    "unresolved": 127,
+    "resolved": 174,
+    "unresolved": 124,
     "unresolved_top": [
       {
         "raw": "미용사 면허증 발급",
@@ -81,10 +81,6 @@
       },
       {
         "raw": "건강운동관리사",
-        "pages": 1
-      },
-      {
-        "raw": "건설재료기사",
         "pages": 1
       },
       {
@@ -217,6 +213,10 @@
       },
       {
         "raw": "메디컬스킨케어매니져",
+        "pages": 1
+      },
+      {
+        "raw": "메이크업 1·2·3급",
         "pages": 1
       }
     ]
