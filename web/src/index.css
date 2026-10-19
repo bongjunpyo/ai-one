@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* 디자인 토큰 — Figma 변수 컬렉션 "AI:ON color"(accent #2C5A4E)와 팀 문서 팔레트를 맞춘 값.
+   Figma 값이 바뀌면 여기만 고친다. 컴포넌트에서는 bg-accent · text-muted · border-line 처럼 토큰 이름으로 쓴다. */
+@theme {
+  --font-sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+
+  --color-accent: #2c5a4e;
+  --color-accent-soft: #e2eee8;
+  --color-ink: #1c1c1a;
+  --color-muted: #6a6962;
+  --color-line: #e2e0d8;
+  --color-bg: #f6f5f1;
+  --color-panel: #ffffff;
+
+  --color-good: #2f6b3a;
+  --color-good-soft: #e3f1e5;
+  --color-warn: #96560f;
+  --color-warn-soft: #fbefdd;
+  --color-bad: #a3302a;
+  --color-bad-soft: #f9e3e1;
+
+  /* 캘린더 겹침 단계 1~4 (명세 DayLoad.level, 0은 투명) */
+  --color-heat-1: #cfe3da;
+  --color-heat-2: #9fc7b6;
+  --color-heat-3: #5f9c86;
+  --color-heat-4: #2c5a4e;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
