@@ -1,0 +1,40 @@
+# 줄바꿈 — 저장소 안은 전부 LF 로 통일한다
+# macOS(jp) / Windows(dj) 가 섞여 있어 이게 없으면 diff 가 파일 전체로 뜬다
+* text=auto eol=lf
+
+# 셸 스크립트·훅·Docker·YAML 은 반드시 LF
+# CRLF 면 리눅스 컨테이너에서 "\r: command not found" 로 죽는다
+*.sh        text eol=lf
+.githooks/* text eol=lf
+Dockerfile  text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+*.py        text eol=lf
+*.ts        text eol=lf
+*.tsx       text eol=lf
+
+# Windows 전용 배치는 CRLF
+*.bat       text eol=crlf
+*.cmd       text eol=crlf
+*.ps1       text eol=crlf
+
+# 바이너리 — diff·머지 시도하지 않는다
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.pdf   binary
+*.zip   binary
+*.ttf   binary
+*.otf   binary
+*.woff  binary
+*.woff2 binary
+*.xlsx  binary
+*.docx  binary
+*.pptx  binary
+*.hwp   binary
+*.hwpx  binary
+
+# 수집 원본 fixture 두 개는 이미 CRLF 로 들어 있다 — 바이트 그대로 둔다
+tests/fixtures/mjc/board_*.html -text

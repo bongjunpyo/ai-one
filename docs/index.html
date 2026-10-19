@@ -36,9 +36,9 @@ a{color:var(--ac)}code{background:rgba(127,127,127,.15);padding:1px 5px;border-r
 
 <h2>폴더 규칙</h2>
 <ul>
-<li>루트에는 <code>README.md</code>와 <code>docs/</code>만 둔다.</li>
-<li>설계 문서는 <code>docs/design/</code>, 인수인계는 <code>docs/handoff/</code>.</li>
-<li>충돌 시 우선순위: v2 결정(1~19) → 설계 문서의 새 결정. 어긋나면 문서에 명시한다.</li>
-<li>force push 금지. 수정은 새 커밋으로.</li>
+<li>협업 규칙은 루트 <a href="../CLAUDE.md"><code>CLAUDE.md</code></a>가 원천이다(역할·브랜치·계약·절대 하지 말 것·단일 진실 원천). 실제로 난 실수는 <a href="PITFALLS.md"><code>docs/PITFALLS.md</code></a>.</li>
+<li>설계 문서는 <code>docs/design/</code>, 인수인계는 <code>docs/handoff/</code>, 조사는 <code>docs/research/</code>, API 계약은 <code>docs/api/</code>, 계획은 <code>docs/plan/</code>.</li>
+<li>충돌 시 우선순위: v2 결정(1~19) → 설계 결정(20~38) → 39~43 → 명세 A·B → 계획 C. 뒤 번호가 앞 번호를 바꾸면 그 사실을 문서에 명시한다.</li>
+<li>force push 금지. 수정은 새 커밋으로. PR base는 항상 <code>main</code>.</li>
 </ul>
 </main></body></html>

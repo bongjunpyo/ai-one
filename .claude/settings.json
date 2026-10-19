@@ -1,0 +1,49 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push --force-with-lease:*)",
+      "Bash(git push --mirror:*)",
+      "Bash(git push origin +:*)",
+      "Bash(git push --delete:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean -fdx:*)",
+      "Bash(git clean -fd:*)",
+      "Bash(git branch -D:*)",
+      "Bash(git filter-branch:*)",
+      "Bash(git rebase:*)",
+      "Bash(rm -rf:*)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Bash(docker compose down -v:*)",
+      "Bash(docker-compose down -v:*)",
+      "Bash(docker compose -f docker-compose.prod.yml down:*)",
+      "Bash(docker system prune:*)",
+      "Bash(docker volume rm:*)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(git merge:*)",
+      "Bash(git tag:*)",
+      "Bash(gh pr merge:*)",
+      "Bash(gh pr create:*)",
+      "Bash(gh pr comment:*)",
+      "Bash(gh issue:*)",
+      "Bash(gh release:*)",
+      "Bash(gh api -X:*)",
+      "Bash(docker compose down:*)",
+      "Bash(alembic downgrade:*)",
+      "Edit(./CLAUDE.md)",
+      "Edit(./.github/**)",
+      "Edit(./.claude/**)",
+      "Edit(./.githooks/**)",
+      "Write(./CLAUDE.md)",
+      "Write(./.github/**)",
+      "Write(./.claude/**)",
+      "Write(./.githooks/**)"
+    ]
+  }
+}

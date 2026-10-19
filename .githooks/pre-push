@@ -1,0 +1,80 @@
+#!/bin/sh
+#
+# main 직접 push 차단 + force push 차단
+#
+# 켜기 (클론 후 한 번, 둘 다):
+#   sh .githooks/setup.sh
+#
+# 팀장만 (머지 권한 — 평소엔 GitHub에서 squash merge 하므로 이것도 필요 없다):
+#   git config --local aione.allowMainPush true
+#
+# 규칙은 ../CLAUDE.md "절대 하지 말 것"
+
+PROTECTED="main"
+ALLOW=$(git config --get aione.allowMainPush)
+ZERO="0000000000000000000000000000000000000000"
+
+RED=''
+BOLD=''
+OFF=''
+if [ -t 2 ]; then RED='\033[31m'; BOLD='\033[1m'; OFF='\033[0m'; fi
+
+fail() {
+  printf "\n${RED}${BOLD}  push 를 막았습니다${OFF}\n\n" >&2
+  printf "  %s\n\n" "$1" >&2
+  shift
+  for line in "$@"; do printf "  %s\n" "$line" >&2; done
+  printf "\n" >&2
+  exit 1
+}
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  short="${remote_ref#refs/heads/}"
+
+  # 1. 원격 브랜치 삭제
+  if [ "$local_sha" = "$ZERO" ]; then
+    if [ "$short" = "$PROTECTED" ]; then
+      fail "main 브랜치를 지우려 하고 있습니다." \
+           "이건 되돌릴 수 없습니다. 팀장에게 말하십시오."
+    fi
+    continue
+  fi
+
+  # 2. main 직접 push
+  if [ "$short" = "$PROTECTED" ] && [ "$ALLOW" != "true" ]; then
+    fail "main 에 직접 push 할 수 없습니다." \
+         "작업은 브랜치에서 하고 PR 로 올립니다." \
+         "" \
+         "  git switch -c feat/FE-06-roadmap" \
+         "  git push -u origin feat/FE-06-roadmap" \
+         "  gh pr create --fill" \
+         "" \
+         "이미 main 에 커밋했다면 브랜치로 옮기십시오." \
+         "" \
+         "  git branch feat/FE-06-roadmap       # 지금 커밋을 브랜치로 복사" \
+         "  git reset --keep origin/main        # main 은 원격 상태로 되돌림" \
+         "  git switch feat/FE-06-roadmap" \
+         "" \
+         "머지는 팀장이 합니다. 팀장이 24시간 응답이 없으면 dj가 대신합니다 (CLAUDE.md)."
+  fi
+
+  # 3. force push (원격 커밋이 사라지는 경우)
+  if [ "$remote_sha" != "$ZERO" ]; then
+    if ! git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+      fail "force push 입니다. 원격의 커밋이 사라집니다." \
+           "브랜치: $short" \
+           "" \
+           "상대가 그 사이에 올린 작업이 통째로 없어집니다." \
+           "되돌릴 방법은 그 사람 로컬에 남아 있기를 바라는 것뿐입니다." \
+           "" \
+           "원격을 따라가려면 merge 를 쓰십시오 (rebase 금지)." \
+           "" \
+           "  git fetch origin" \
+           "  git merge origin/$short" \
+           "" \
+           "정말 필요하면 팀장에게 말하십시오."
+    fi
+  fi
+done
+
+exit 0
