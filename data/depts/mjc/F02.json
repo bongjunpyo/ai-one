@@ -1,0 +1,39 @@
+{
+  "code": "F02",
+  "url": "https://www.mjc.ac.kr/faculty/facultyIntro.do?facultyType=F02&facultyContent=01",
+  "dept_name": "AI·빅데이터학과",
+  "certificates": [
+    "정보처리산업기사",
+    "정보통신산업기사",
+    "리눅스마스터",
+    "인터넷시스템관리사",
+    "PC활용능력시험",
+    "PC정비사",
+    "MCSE(Microsoft Certified Systems Engineer)",
+    "네트워크관리사",
+    "CCNA",
+    "CCNP",
+    "CCIE",
+    "ESDP(Embesses S/W Developer Professional)",
+    "웹프로그래머",
+    "전자상거래관리사",
+    "정보검색사"
+  ],
+  "certificates_note": [],
+  "careers_text": "4차산업분야인 빅데이터, 인공지능, 모바일 앱, 웹/게임/응용시스템 프로그래머, 미래형 자동차(Urban Air Mobility), 스마트공장, 웨어러블 컴퓨터, 스마트 물류 분야 등의 전문기업",
+  "talent_types": [],
+  "talent_text": "4차 산업에서 요구하는 기술 및 현장 적응 능력이 있는 인재 양성",
+  "partners": [
+    "㈜뉴텍시스템",
+    "㈜마인드올",
+    "㈜현대아이티",
+    "㈜에스티엔인포텍",
+    "㈜에쓰엔씨정보기술",
+    "㈜에이오디컨설팅",
+    "㈜우진지엔에스",
+    "㈜지엔기술",
+    "프리스타일테크놀로지(유)",
+    "하이온넷㈜"
+  ],
+  "missing_sections": []
+}

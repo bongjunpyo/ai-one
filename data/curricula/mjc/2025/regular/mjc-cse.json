@@ -1,0 +1,520 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-cse",
+  "dept_name": "컴퓨터보안공학과",
+  "program": "regular",
+  "entry_year": 2025,
+  "years": 3,
+  "source": {
+    "title": "2025학년도 교과과정표_컴퓨터보안공학과",
+    "data_idx": "BD0000000498",
+    "file": "2025/regular/컴퓨터보안공학과_BF0000000562.pdf",
+    "sha256": "b8b6d667d8e7a82449c7e6caab173fd9ad08effa156a7c4852937325a4535e1c"
+  },
+  "courses": [
+    {
+      "name": "정보통신개론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "컴퓨터응용시스템전문가, 통신및정보보호시스템전문가",
+      "course_id": "mjc-cse-정보통신개론"
+    },
+    {
+      "name": "보안코딩",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "컴퓨터응용시스템전문가, 통신및정보보호시스템전문가",
+      "course_id": "mjc-cse-보안코딩"
+    },
+    {
+      "name": "알고리즘과 데이터구조",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "컴퓨터응용시스템개발",
+      "course_id": "mjc-cse-알고리즘과데이터구조"
+    },
+    {
+      "name": "보안코딩실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "컴퓨터응용시스템전문가 , 통신및정보호시스템전문가",
+      "course_id": "mjc-cse-보안코딩실습"
+    },
+    {
+      "name": "인터넷프로그래밍",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "컴퓨터응용시스템전문가",
+      "course_id": "mjc-cse-인터넷프로그래밍"
+    },
+    {
+      "name": "데이터베이스",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "컴퓨터응용시스템전문가",
+      "course_id": "mjc-cse-데이터베이스"
+    },
+    {
+      "name": "정보보호개론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "통신및정보보호시스템전문가",
+      "course_id": "mjc-cse-정보보호개론"
+    },
+    {
+      "name": "이산수학",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "공통",
+      "course_id": "mjc-cse-이산수학"
+    },
+    {
+      "name": "운영체제",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "컴퓨터응용시스템전문가, 통신및정보보호시스템전문가",
+      "course_id": "mjc-cse-운영체제"
+    },
+    {
+      "name": "객체지향언어",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "컴퓨터응용시스템전문가",
+      "course_id": "mjc-cse-객체지향언어"
+    },
+    {
+      "name": "인터넷프로토콜과네트워크",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "통신및정보보호시스템전문가",
+      "course_id": "mjc-cse-인터넷프로토콜과네트워크"
+    },
+    {
+      "name": "데이터통신",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "통신및정보보호시스템전문가",
+      "course_id": "mjc-cse-데이터통신"
+    },
+    {
+      "name": "인공지능과 데이터분석",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "컴퓨터응용시스템전문가",
+      "course_id": "mjc-cse-인공지능과데이터분석"
+    },
+    {
+      "name": "웹프로그래밍",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "컴퓨터응용시스템전문가",
+      "course_id": "mjc-cse-웹프로그래밍"
+    },
+    {
+      "name": "모바일프로그래밍 I",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "컴퓨터응용시스템전문가",
+      "course_id": "mjc-cse-모바일프로그래밍1"
+    },
+    {
+      "name": "객체지향언어실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "컴퓨터응용시스템전문가",
+      "course_id": "mjc-cse-객체지향언어실습"
+    },
+    {
+      "name": "인터넷보안",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "통신및정보보호시스템전문가",
+      "course_id": "mjc-cse-인터넷보안"
+    },
+    {
+      "name": "시스템보안",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "통신및정보보호시스템전문가",
+      "course_id": "mjc-cse-시스템보안"
+    },
+    {
+      "name": "전파통신",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "통신및정보보호시스템전문가",
+      "course_id": "mjc-cse-전파통신"
+    },
+    {
+      "name": "캡스톤디자인 I",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "컴퓨터응용시스템전문가, 통신및정보보호시스템전문가",
+      "course_id": "mjc-cse-캡스톤디자인1"
+    },
+    {
+      "name": "모바일프로그래밍 II",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "컴퓨터응용시스템개발",
+      "course_id": "mjc-cse-모바일프로그래밍2"
+    },
+    {
+      "name": "보안시스템운영 및 실습",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "통신및정보보호시스템전문가",
+      "course_id": "mjc-cse-보안시스템운영및실습"
+    },
+    {
+      "name": "취창업실무",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 1,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "통신및정보보호시스템전문가",
+      "course_id": "mjc-cse-취창업실무"
+    },
+    {
+      "name": "디지털포렌식",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "통신및정보보호시스템전문가",
+      "course_id": "mjc-cse-디지털포렌식"
+    },
+    {
+      "name": "해킹방어실습",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "통신및정보보호시스템전문가",
+      "course_id": "mjc-cse-해킹방어실습"
+    },
+    {
+      "name": "캡스톤디자인II",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "컴퓨터응용시스템전문가, 통신및정보보호시스템전문가",
+      "course_id": "mjc-cse-캡스톤디자인2"
+    },
+    {
+      "name": "IT융합비즈니스보안",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "컴퓨터응용시스템전문가, 통신및정보보호시스템전문가",
+      "course_id": "mjc-cse-it융합비즈니스보안"
+    },
+    {
+      "name": "네트워크프로그래밍",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "통신및정보보호시스템전문가",
+      "course_id": "mjc-cse-네트워크프로그래밍"
+    }
+  ]
+}

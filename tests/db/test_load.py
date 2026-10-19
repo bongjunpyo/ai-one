@@ -1,0 +1,248 @@
+"""실제 data/ 파일 전체를 테스트 DB에 적재해 검증한다."""
+from sqlalchemy import text
+
+from pipeline.load import load_all
+
+
+def _count(c, table):
+    return c.execute(text(f"SELECT count(*) FROM {table}")).scalar()
+
+
+def test_counts_match_files(engine):
+    stats = load_all(engine)
+    with engine.connect() as c:
+        assert _count(c, "courses") == stats["courses"] == 3707      # 자유전공 3개(8과목) 제외
+        assert _count(c, "curricula") == 188
+        assert _count(c, "dept_profiles") == 38
+        assert _count(c, "certifications") == stats["certifications"]
+
+
+def test_reload_is_idempotent(engine):
+    load_all(engine)
+    with engine.connect() as c:
+        before = {t: _count(c, t) for t in ("courses", "exam_rounds", "exam_subjects", "dept_profile_certs")}
+    load_all(engine)
+    with engine.connect() as c:
+        assert {t: _count(c, t) for t in before} == before
+
+
+def test_reload_keeps_user_data(engine):
+    load_all(engine)
+    with engine.begin() as c:
+        rid = c.execute(text("SELECT round_id FROM exam_rounds WHERE cert_id='qnet-2290' LIMIT 1")).scalar()
+        uid = c.execute(text("INSERT INTO users (school_id, dept_id, email, entry_year, consent_privacy_at) "
+                             "VALUES ('mjc','mjc-itc','t@mjc.ac.kr',2026, now()) RETURNING user_id")).scalar()
+        c.execute(text("INSERT INTO user_certs (user_id, cert_id, status, target_round_id) "
+                       "VALUES (:u,'qnet-2290','preparing',:r)"), {"u": uid, "r": rid})
+    load_all(engine)
+    with engine.connect() as c:
+        assert c.execute(text("SELECT target_round_id FROM user_certs")).scalar() == rid
+
+
+def test_dept_profile_links_and_cert_resolution(engine):
+    load_all(engine)
+    with engine.connect() as c:
+        assert c.execute(text("SELECT profile_code FROM departments WHERE dept_id='mjc-adv-itc'")).scalar() == "A08"
+        certs = set(c.execute(text("SELECT cert_id FROM dept_profile_certs WHERE code='A08' AND cert_id IS NOT NULL")).scalars())
+        assert "qnet-2290" in certs                    # '정보처리 산업기사'
+
+
+def test_exam_subjects_and_rounds_for_info_processing(engine):
+    load_all(engine)
+    with engine.connect() as c:
+        subj = c.execute(text("SELECT name FROM exam_subjects WHERE cert_id='qnet-2290' AND phase='written' "
+                              "ORDER BY ord")).scalars().all()
+        assert subj == ["정보시스템 기반 기술", "프로그래밍언어 활용", "데이터베이스 활용"]
+        rows = c.execute(text("SELECT impl_seq, written_reg_extra IS NOT NULL FROM exam_rounds "
+                              "WHERE cert_id='qnet-2290' AND impl_year=2026 ORDER BY impl_seq")).all()
+        assert [tuple(r) for r in rows] == [(1, True), (2, True), (3, True)]   # 회차당 한 행 + 빈자리 추가접수
+
+
+def test_key_query_course_to_next_round(engine):
+    """대표 질의: 정보통신 2026 교육과정 2학년 과목 수 + 정보처리산업기사 기준일 이후 첫 필기 접수 마감."""
+    load_all(engine)
+    with engine.connect() as c:
+        n = c.execute(text("""
+            SELECT count(*) FROM courses co JOIN curricula cu USING (curriculum_id)
+            WHERE cu.dept_id='mjc-itc' AND cu.entry_year=2026 AND co.year=2""")).scalar()
+        assert n > 0
+        close = c.execute(text("""
+            SELECT min(upper(written_reg) - 1) FROM exam_rounds
+            WHERE cert_id='qnet-2290' AND lower(written_exam) >= DATE '2026-04-01'""")).scalar()
+        assert str(close) == "2026-04-23"
+
+
+def test_course_subject_links_loaded(engine):
+    stats = load_all(engine)
+    assert stats["course_subject_links"] > 0
+    with engine.connect() as c:
+        row = c.execute(text("""
+            SELECT s.name, l.strength, l.confidence FROM course_exam_subject_links l
+            JOIN exam_subjects s USING (subject_id)
+            WHERE l.course_id='mjc-itc-운영체제' AND s.cert_id='qnet-2290'""")).one()
+        assert tuple(row) == ("정보시스템 기반 기술", "core", "estimated")
+
+
+def test_reload_keeps_human_confirmed_links(engine):
+    load_all(engine)
+    with engine.begin() as c:
+        sid = c.execute(text("SELECT subject_id FROM exam_subjects WHERE cert_id='qnet-2290' AND phase='written' AND ord=1")).scalar()
+        c.execute(text("INSERT INTO course_exam_subject_links (course_id, subject_id, strength, basis, evidence, confidence) "
+                       "VALUES ('mjc-itc-캡스톤디자인', :s, 'support', 'human', '{}', 'confirmed')"), {"s": sid})
+        # 규칙도 만드는 쌍(운영체제 → 정보시스템 기반 기술, 규칙은 핵심)을 사람이 '보조'로 확정 → 사람 판정이 이긴다
+        c.execute(text("UPDATE course_exam_subject_links SET strength='support', basis='human', evidence='{}', "
+                       "confidence='confirmed' WHERE course_id='mjc-itc-운영체제' AND subject_id=:s"), {"s": sid})
+    load_all(engine)
+    with engine.connect() as c:
+        assert c.execute(text("SELECT count(*) FROM course_exam_subject_links WHERE basis='human'")).scalar() == 2
+        row = c.execute(text("SELECT strength, basis, confidence FROM course_exam_subject_links "
+                             "WHERE course_id='mjc-itc-운영체제' AND subject_id=:s"), {"s": sid}).one()
+        assert tuple(row) == ("support", "human", "confirmed")
+
+
+def test_reload_replaces_every_rule_link(engine):
+    """규칙 연결은 basis 종류와 상관없이 매번 파일 그대로: 파일에 없는 것은 지우고, 근거는 새로 쓴다."""
+    load_all(engine)
+    with engine.begin() as c:
+        sid = c.execute(text("SELECT subject_id FROM exam_subjects WHERE cert_id='qnet-2290' AND phase='written' AND ord=1")).scalar()
+        c.execute(text("INSERT INTO course_exam_subject_links (course_id, subject_id, strength, basis, evidence, confidence) "
+                       "VALUES ('mjc-itc-캡스톤디자인', :s, 'support', 'criteria_term', '{}', 'estimated')"), {"s": sid})
+        c.execute(text("UPDATE course_exam_subject_links SET evidence='{}' WHERE basis <> 'human'"))
+    load_all(engine)
+    with engine.connect() as c:
+        assert c.execute(text("SELECT count(*) FROM course_exam_subject_links WHERE course_id='mjc-itc-캡스톤디자인'")).scalar() == 0
+        assert c.execute(text("SELECT count(*) FROM course_exam_subject_links WHERE evidence = '{}'::jsonb")).scalar() == 0
+
+
+def test_engine_query_courses_helping_cert(engine):
+    """대표 질의: 정보통신 2026 입학 2학년 과목 중 정보처리산업기사 필기에 '핵심'으로 도움 되는 것."""
+    load_all(engine)
+    with engine.connect() as c:
+        rows = c.execute(text("""
+            SELECT co.semester, co.name, s.name FROM courses co
+            JOIN curricula cu USING (curriculum_id)
+            JOIN course_exam_subject_links l ON l.course_id = co.course_id
+            JOIN exam_subjects s ON s.subject_id = l.subject_id
+            WHERE cu.dept_id='mjc-itc' AND cu.entry_year=2026 AND co.year=2
+              AND s.cert_id='qnet-2290' AND s.phase='written' AND l.strength='core'
+            ORDER BY co.semester, co.name""")).all()
+        assert (1, "운영체제", "정보시스템 기반 기술") in [tuple(r) for r in rows]
+        assert (1, "데이터베이스", "데이터베이스 활용") in [tuple(r) for r in rows]
+
+
+def test_course_descriptions_loaded(engine):
+    load_all(engine)
+    with engine.connect() as c:
+        n = c.execute(text("SELECT count(DISTINCT course_id) FROM courses WHERE description IS NOT NULL")).scalar()
+        assert n > 400
+        d = c.execute(text("SELECT description FROM courses WHERE course_id='mjc-cse-운영체제' AND description IS NOT NULL LIMIT 1")).scalar()
+        assert d
+
+
+def test_ncs_evidence_loaded(engine):
+    """정보처리산업기사는 과정평가형 → NCS 교차 확인 근거가 evidence에 실린다."""
+    load_all(engine)
+    with engine.connect() as c:
+        ev = c.execute(text("""
+            SELECT l.evidence FROM course_exam_subject_links l JOIN exam_subjects s USING (subject_id)
+            WHERE l.course_id='mjc-itc-운영체제' AND s.cert_id='qnet-2290' AND s.phase='written' AND s.ord=1""")).scalar()
+        assert ev["ncs"]["talent_mapped"] is True and ev["ncs"]["subclass"]
+
+
+def test_reload_prunes_reference_rows_gone_from_files(engine):
+    """파일에서 사라진 시험과목·회차는 지운다. 사람 확인 연결이 걸린 시험과목만 남기고 보고한다."""
+    load_all(engine)
+    with engine.begin() as c:
+        c.execute(text("INSERT INTO exam_subjects (cert_id, phase, ord, name, source) "
+                       "VALUES ('qnet-2290','written',9,'옛 과목','x'), ('qnet-2290','written',8,'사람 확인 과목','x')"))
+        keep = c.execute(text("SELECT subject_id FROM exam_subjects WHERE cert_id='qnet-2290' AND ord=8")).scalar()
+        c.execute(text("INSERT INTO course_exam_subject_links (course_id, subject_id, strength, basis, evidence, confidence) "
+                       "VALUES ('mjc-itc-운영체제', :s, 'support', 'human', '{}', 'confirmed')"), {"s": keep})
+        c.execute(text("INSERT INTO exam_rounds (cert_id, qualgb, impl_year, impl_seq, source, round_key) "
+                       "VALUES ('qnet-2290','T',2026,99,'qnet_api','stale-key')"))
+    stats = load_all(engine)
+    with engine.connect() as c:
+        assert c.execute(text("SELECT count(*) FROM exam_subjects WHERE cert_id='qnet-2290' AND ord=9")).scalar() == 0
+        assert c.execute(text("SELECT count(*) FROM exam_subjects WHERE subject_id=:s"), {"s": keep}).scalar() == 1
+        assert c.execute(text("SELECT count(*) FROM exam_rounds WHERE round_key='stale-key'")).scalar() == 0
+    assert stats["stale_subjects_kept_for_human_links"] == 1
+
+
+def test_cert_rounds_unique_per_cert_and_seq(engine):
+    load_all(engine)
+    with engine.connect() as c:
+        assert c.execute(text("""SELECT count(*) FROM (SELECT 1 FROM exam_rounds WHERE cert_id IS NOT NULL
+                                 GROUP BY cert_id, qualgb, impl_year, impl_seq, description HAVING count(*) > 1) d""")).scalar() == 0
+
+
+def test_school_email_domain_loaded(engine):
+    load_all(engine)
+    with engine.connect() as c:
+        assert c.execute(text("SELECT email_domains FROM schools WHERE school_id='mjc'")).scalar() == ["mjc.ac.kr"]
+
+
+def test_excluded_free_major_departments_not_loaded(engine):
+    load_all(engine)
+    with engine.connect() as c:
+        assert c.execute(text("SELECT count(*) FROM departments WHERE dept_id LIKE 'mjc-free%'")).scalar() == 0
+
+
+def test_reload_removes_departments_gone_from_files(engine):
+    """파일에서 사라진 학과(제외·이름 변경)는 교육과정·과목·규칙 연결과 함께 지운다. 가입한 학생이 있으면 남기고 보고한다."""
+    load_all(engine)
+    with engine.begin() as c:
+        for d in ("mjc-gone", "mjc-kept"):
+            c.execute(text("INSERT INTO departments (dept_id, school_id, name, program, years) "
+                           "VALUES (:d, 'mjc', :n, 'regular', 2)"), {"d": d, "n": f"{d} 학과"})
+            c.execute(text("INSERT INTO curricula (dept_id, entry_year, source) VALUES (:d, 2026, '{}')"), {"d": d})
+            c.execute(text("INSERT INTO courses (curriculum_id, course_id, name, year, semester, credits, category) "
+                           "SELECT curriculum_id, :cid, 'x', 1, 1, 3, '전공' FROM curricula WHERE dept_id=:d"),
+                      {"d": d, "cid": f"{d}-x"})
+        sid = c.execute(text("SELECT subject_id FROM exam_subjects WHERE cert_id='qnet-2290' LIMIT 1")).scalar()
+        c.execute(text("INSERT INTO course_exam_subject_links (course_id, subject_id, strength, basis, evidence, confidence) "
+                       "VALUES ('mjc-gone-x', :s, 'support', 'keyword_auto', '{}', 'estimated')"), {"s": sid})
+        c.execute(text("INSERT INTO users (school_id, dept_id, email, entry_year, consent_privacy_at) "
+                       "VALUES ('mjc', 'mjc-kept', 'a@mjc.ac.kr', 2026, now())"))
+    stats = load_all(engine)
+    with engine.connect() as c:
+        left = {r[0] for r in c.execute(text("SELECT dept_id FROM departments WHERE dept_id IN ('mjc-gone','mjc-kept')"))}
+        assert left == {"mjc-kept"}
+        assert c.execute(text("SELECT count(*) FROM curricula WHERE dept_id='mjc-gone'")).scalar() == 0
+        assert c.execute(text("SELECT count(*) FROM courses WHERE course_id='mjc-gone-x'")).scalar() == 0
+        assert c.execute(text("SELECT count(*) FROM course_exam_subject_links WHERE course_id='mjc-gone-x'")).scalar() == 0
+        assert c.execute(text("SELECT count(*) FROM users WHERE dept_id='mjc-kept'")).scalar() == 1
+    assert stats["stale_depts_removed"] == 1 and stats["stale_depts_kept_for_users"] == 1
+
+
+def test_cert_ladders_loaded(engine):
+    """같은 직무의 기능사 → 산업기사 → 기사가 ladder_key로 묶여 조회된다."""
+    stats = load_all(engine)
+    with engine.connect() as c:
+        rows = c.execute(text("SELECT name, grade FROM certifications WHERE ladder_key='정보처리' "
+                              "ORDER BY CASE grade WHEN '기능사' THEN 1 WHEN '산업기사' THEN 2 ELSE 3 END")).all()
+        assert rows == [("프로그래밍기능사", "기능사"), ("정보처리산업기사", "산업기사"), ("정보처리기사", "기사")]
+        # 사다리가 아닌 것: 단계가 하나뿐(정보통신산업기사 — 정보통신기사는 사전에 없음)
+        kca = c.execute(text("SELECT grade, ladder_key FROM certifications WHERE cert_id='kca-infocomm-industrial'")).one()
+        assert kca == ("산업기사", None)
+        # 한 사다리에 같은 등급이 둘 있으면 안 된다
+        assert c.execute(text("SELECT count(*) FROM (SELECT ladder_key, grade FROM certifications "
+                              "WHERE ladder_key IS NOT NULL GROUP BY 1,2 HAVING count(*) > 1) t")).scalar() == 0
+    assert stats["cert_ladders"] >= 90
+
+
+def test_grade_eligibility_loaded_for_every_cert_grade(engine):
+    """등급별 응시 조건(Q-Net 원문)이 적재되고, 사전의 모든 등급이 짝을 갖는다."""
+    stats = load_all(engine)
+    with engine.connect() as c:
+        row = {r.grade: r for r in c.execute(text("SELECT * FROM grade_eligibility"))}
+        assert set(row) == {"기능사", "산업기사", "기사", "기능장", "기술사", "서비스"}
+        assert row["기능사"].unrestricted is True and row["기능사"].paths == []
+        assert len(row["산업기사"].paths) == 8 and len(row["기사"].paths) == 10
+        assert row["기사"].paths[0]["kind"] == "experience" and row["기사"].paths[3]["judgeable"] is True
+        assert row["산업기사"].summary.startswith("관련학과의 전문대학") and len(row["산업기사"].definitions) == 5
+        assert row["서비스"].text and row["서비스"].paths == []                   # 종목별 표라 본문만
+        assert str(row["산업기사"].checked_at) == "2026-10-19" and len(row["산업기사"].source_sha256) == 64
+        no_rule = c.execute(text("SELECT DISTINCT grade FROM certifications WHERE grade IS NOT NULL AND grade NOT IN "
+                                 "(SELECT grade FROM grade_eligibility)")).scalars().all()
+        assert no_rule == []
+    assert stats["grade_eligibility"] == 6

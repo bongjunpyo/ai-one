@@ -1,0 +1,21 @@
+{
+  "code": "C05",
+  "url": "https://www.mjc.ac.kr/faculty/facultyIntro.do?facultyType=C05&facultyContent=01",
+  "dept_name": "유아교육학과",
+  "certificates": [
+    "유치원 정교사 2급 자격증",
+    "보육교사 2급 자격증"
+  ],
+  "certificates_note": [],
+  "careers_text": "• 유치원 교사(공사립유치원 교사) • 어린이집 교사(국공립 및 민간어린이집 교사) • 진학(전공심화과정, 대학원) • 기타(유아교육 프로그램 개발, 교구 제작자 등)",
+  "talent_types": [
+    {
+      "name": "영유아교사",
+      "ncs_job": "유치원교사",
+      "description": "만 3-5세 유아를 대상으로 하는 유아교육기관인 유치원에서 유아의 건강한 생활과 안전을 지원하고, 유아의 전인발달을 위한 다양한 교육활동을 계획 ‧ 실행 ‧ 평가하며, 부모교육 및 상담, 원내 행사관련 업무, 사무 및 시설 설비 관련 업무 등을 담당함."
+    }
+  ],
+  "talent_text": null,
+  "partners": [],
+  "missing_sections": []
+}

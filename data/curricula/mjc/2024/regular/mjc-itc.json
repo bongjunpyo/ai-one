@@ -1,0 +1,556 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-itc",
+  "dept_name": "정보통신공학과",
+  "program": "regular",
+  "entry_year": 2024,
+  "years": 3,
+  "source": {
+    "title": "2024학년도 교과과정표(정보통신공학과)",
+    "data_idx": "BD0000000435",
+    "file": "2024/regular/정보통신공학과_BF0000000490.pdf",
+    "sha256": "a4ceb01132c6e4547a393b19959dc468d5a2f9d680c30fc08602e9b8d76a92a0"
+  },
+  "courses": [
+    {
+      "name": "시스템프로그래밍",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "course_id": "mjc-itc-시스템프로그래밍"
+    },
+    {
+      "name": "프로그래밍언어실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "course_id": "mjc-itc-프로그래밍언어실습"
+    },
+    {
+      "name": "디지털공학개론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "course_id": "mjc-itc-디지털공학개론"
+    },
+    {
+      "name": "정보통신개론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "course_id": "mjc-itc-정보통신개론"
+    },
+    {
+      "name": "정보통신회로",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "course_id": "mjc-itc-정보통신회로"
+    },
+    {
+      "name": "데이터통신",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "course_id": "mjc-itc-데이터통신"
+    },
+    {
+      "name": "멀티미디어개론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "course_id": "mjc-itc-멀티미디어개론"
+    },
+    {
+      "name": "인터넷프로그래밍",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "course_id": "mjc-itc-인터넷프로그래밍"
+    },
+    {
+      "name": "C언어I",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "course_id": "mjc-itc-c언어1"
+    },
+    {
+      "name": "전자계산기구조",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "course_id": "mjc-itc-전자계산기구조"
+    },
+    {
+      "name": "임베디드시스템개론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "course_id": "mjc-itc-임베디드시스템개론"
+    },
+    {
+      "name": "네트워크I",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "course_id": "mjc-itc-네트워크1"
+    },
+    {
+      "name": "iOS프로그래밍",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "course_id": "mjc-itc-ios프로그래밍"
+    },
+    {
+      "name": "객체지향언어",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "course_id": "mjc-itc-객체지향언어"
+    },
+    {
+      "name": "운영체제",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "course_id": "mjc-itc-운영체제"
+    },
+    {
+      "name": "데이터베이스",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "course_id": "mjc-itc-데이터베이스"
+    },
+    {
+      "name": "네트워크II",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "course_id": "mjc-itc-네트워크2"
+    },
+    {
+      "name": "멀티미디어응용",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "course_id": "mjc-itc-멀티미디어응용"
+    },
+    {
+      "name": "객체지향언어실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "course_id": "mjc-itc-객체지향언어실습"
+    },
+    {
+      "name": "인공지능기초",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "course_id": "mjc-itc-인공지능기초"
+    },
+    {
+      "name": "정보통신기기실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "course_id": "mjc-itc-정보통신기기실습"
+    },
+    {
+      "name": "무선네트워크",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "course_id": "mjc-itc-무선네트워크"
+    },
+    {
+      "name": "모바일프로그래밍",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "course_id": "mjc-itc-모바일프로그래밍"
+    },
+    {
+      "name": "웹프로그래밍실습",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "course_id": "mjc-itc-웹프로그래밍실습"
+    },
+    {
+      "name": "인공지능실습",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "course_id": "mjc-itc-인공지능실습"
+    },
+    {
+      "name": "홈네트워크",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "course_id": "mjc-itc-홈네트워크"
+    },
+    {
+      "name": "ICT최신기술",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "course_id": "mjc-itc-ict최신기술"
+    },
+    {
+      "name": "iOS프로그래밍고급",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "course_id": "mjc-itc-ios프로그래밍고급"
+    },
+    {
+      "name": "캡스톤디자인",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 4,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 4,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "course_id": "mjc-itc-캡스톤디자인"
+    },
+    {
+      "name": "컴퓨터구조실습",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "course_id": "mjc-itc-컴퓨터구조실습"
+    }
+  ]
+}

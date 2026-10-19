@@ -1,0 +1,394 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-con-ai-content",
+  "dept_name": "디지털콘텐츠융합과",
+  "program": "contract",
+  "entry_year": 2024,
+  "years": 2,
+  "source": {
+    "title": "2024학년도 조기취업형 계약학과 교과과정표(디지털콘텐츠융합과)",
+    "data_idx": "BD0000000486",
+    "file": "2024/contract/디지털콘텐츠융합과_BF0000000543.pdf",
+    "sha256": "941d17319dde7f3b57e9d1d5802eeef56c85be6a969146b4e674d7669f44d8a7"
+  },
+  "courses": [
+    {
+      "name": "디지털영상연출기초",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-디지털영상연출기초"
+    },
+    {
+      "name": "디지털영상편집기초",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-디지털영상편집기초"
+    },
+    {
+      "name": "디지털콘텐츠그래픽기초",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-디지털콘텐츠그래픽기초"
+    },
+    {
+      "name": "디지털콘텐츠트렌드이해",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털마케터",
+      "course_id": "mjc-con-ai-content-디지털콘텐츠트렌드이해"
+    },
+    {
+      "name": "디지털마케팅이해",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털마케터",
+      "course_id": "mjc-con-ai-content-디지털마케팅이해"
+    },
+    {
+      "name": "디지털콘텐츠글쓰기실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-디지털콘텐츠글쓰기실습"
+    },
+    {
+      "name": "방송영상조명실습",
+      "year": 1,
+      "semester": 1,
+      "session": "summer",
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-방송영상조명실습"
+    },
+    {
+      "name": "검색광고마케팅이해",
+      "year": 1,
+      "semester": 1,
+      "session": "summer",
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털마케터",
+      "course_id": "mjc-con-ai-content-검색광고마케팅이해"
+    },
+    {
+      "name": "모션그랙픽기초",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-모션그랙픽기초"
+    },
+    {
+      "name": "디지털영상편집심화",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-디지털영상편집심화"
+    },
+    {
+      "name": "디지털콘텐츠그래픽심화",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-디지털콘텐츠그래픽심화"
+    },
+    {
+      "name": "디저털마케팅전략",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털마케터",
+      "course_id": "mjc-con-ai-content-디저털마케팅전략"
+    },
+    {
+      "name": "디지털콘텐츠아이디어발상",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털마케터",
+      "course_id": "mjc-con-ai-content-디지털콘텐츠아이디어발상"
+    },
+    {
+      "name": "디지털영상촬영기법",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털마케터",
+      "course_id": "mjc-con-ai-content-디지털영상촬영기법"
+    },
+    {
+      "name": "모션그랙픽스튜디오",
+      "year": 1,
+      "semester": 2,
+      "session": "winter",
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-모션그랙픽스튜디오"
+    },
+    {
+      "name": "라이브스튜디오",
+      "year": 1,
+      "semester": 2,
+      "session": "winter",
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-라이브스튜디오"
+    },
+    {
+      "name": "디지털콘텐츠스튜디오",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-디지털콘텐츠스튜디오"
+    },
+    {
+      "name": "디지털그래픽스튜디오",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-디지털그래픽스튜디오"
+    },
+    {
+      "name": "디지털영상제작프로젝트",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털콘텐츠제작자",
+      "course_id": "mjc-con-ai-content-디지털영상제작프로젝트"
+    },
+    {
+      "name": "디지털마케팅프로젝트",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털마케터",
+      "course_id": "mjc-con-ai-content-디지털마케팅프로젝트"
+    },
+    {
+      "name": "현장직무훈련(OJT)",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "디지털마케터",
+      "course_id": "mjc-con-ai-content-현장직무훈련ojt"
+    }
+  ]
+}

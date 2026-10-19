@@ -1,0 +1,124 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-droneinfo",
+  "dept_name": "드론정보공학과",
+  "program": "advanced",
+  "entry_year": 2024,
+  "years": 1,
+  "source": {
+    "title": "2024학년도 전공심화 교과과정표(드론정보공학과)",
+    "data_idx": "BD0000000470",
+    "file": "2024/advanced/드론정보공학과_BF0000000526.pdf",
+    "sha256": "6059dab8e4e62fc421ae4dc5f272a6e49194c5671940c80c0c9b88d2867efc66"
+  },
+  "courses": [
+    {
+      "name": "UAM과교통관제시스템",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": null,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "드론운용전문가",
+      "course_id": "mjc-adv-droneinfo-uam과교통관제시스템"
+    },
+    {
+      "name": "건축및토목BIM",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "드론운용전문가",
+      "course_id": "mjc-adv-droneinfo-건축및토목bim"
+    },
+    {
+      "name": "드론특수촬영과XR제작",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": null,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "드론운용전문가",
+      "course_id": "mjc-adv-droneinfo-드론특수촬영과xr제작"
+    },
+    {
+      "name": "드론군집비행코딩실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": null,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "드론운용전문가",
+      "course_id": "mjc-adv-droneinfo-드론군집비행코딩실습"
+    },
+    {
+      "name": "드론시설물안전점검",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": null,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "드론운용전문가",
+      "course_id": "mjc-adv-droneinfo-드론시설물안전점검"
+    },
+    {
+      "name": "항공촬영콘텐츠기획제작",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": null,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "드론운용전문가",
+      "course_id": "mjc-adv-droneinfo-항공촬영콘텐츠기획제작"
+    }
+  ]
+}

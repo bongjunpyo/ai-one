@@ -1,0 +1,24 @@
+{
+  "code": "B03",
+  "url": "https://www.mjc.ac.kr/faculty/facultyIntro.do?facultyType=B03&facultyContent=01",
+  "dept_name": "부동산경영과",
+  "certificates": [
+    "공인중개사",
+    "주택관리사",
+    "감정평가사",
+    "상업용부동산투자분석사(CCIM)",
+    "부동산자산관리사(CPM)"
+  ],
+  "certificates_note": [],
+  "careers_text": "부동산중개법인, 감정평가법인, 주택 및 부동산관리회사, 부동산개발회사, 부동산컨설팅회사, 건설회사, 부동산정보제공회사, 부동산마케팅회사 등",
+  "talent_types": [
+    {
+      "name": "부동산중개사, 건물관리사, 부동산공급 기능인",
+      "ncs_job": null,
+      "description": "지역부동산시장분석 : 국가의 부동산 정책분석, 지역 시장 및 개별 시장의 상황을 파악ㆍ예측하는 능력"
+    }
+  ],
+  "talent_text": null,
+  "partners": [],
+  "missing_sections": []
+}

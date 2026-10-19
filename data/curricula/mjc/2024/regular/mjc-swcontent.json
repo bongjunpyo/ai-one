@@ -1,0 +1,412 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-swcontent",
+  "dept_name": "소프트웨어콘텐츠과",
+  "program": "regular",
+  "entry_year": 2024,
+  "years": 2,
+  "source": {
+    "title": "2024학년도 교과과정표(소프트웨어콘텐츠과)",
+    "data_idx": "BD0000000437",
+    "file": "2024/regular/소프트웨어콘텐츠과_BF0000000492.pdf",
+    "sha256": "8c87cf82bbc1c785f10e45238ecec7237306ef98e55cd7ff7b4fd3101a5d3b11"
+  },
+  "courses": [
+    {
+      "name": "프로그래밍기초",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-swcontent-프로그래밍기초"
+    },
+    {
+      "name": "프로그래밍언어1",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-swcontent-프로그래밍언어1"
+    },
+    {
+      "name": "프론트엔드프로그래밍",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-swcontent-프론트엔드프로그래밍"
+    },
+    {
+      "name": "콘텐츠디자인",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-swcontent-콘텐츠디자인"
+    },
+    {
+      "name": "컴퓨팅사고기반혁신적개발",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-swcontent-컴퓨팅사고기반혁신적개발"
+    },
+    {
+      "name": "게임개발응용",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-swcontent-게임개발응용"
+    },
+    {
+      "name": "프로그래밍언어2",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-swcontent-프로그래밍언어2"
+    },
+    {
+      "name": "백엔드프로그래밍",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-swcontent-백엔드프로그래밍"
+    },
+    {
+      "name": "가상현실게임디자인",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-swcontent-가상현실게임디자인"
+    },
+    {
+      "name": "캡스톤디자인Ⅰ",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-swcontent-캡스톤디자인1"
+    },
+    {
+      "name": "가상현실콘텐츠",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-swcontent-가상현실콘텐츠"
+    },
+    {
+      "name": "앱개발실무",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-swcontent-앱개발실무"
+    },
+    {
+      "name": "3D그래픽디자인",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-swcontent-3d그래픽디자인"
+    },
+    {
+      "name": "UI/UX디자인",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-swcontent-uiux디자인"
+    },
+    {
+      "name": "캡스톤디자인Ⅱ",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-swcontent-캡스톤디자인2"
+    },
+    {
+      "name": "인공지능",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-swcontent-인공지능"
+    },
+    {
+      "name": "창의융합콘텐츠",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 1,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-swcontent-창의융합콘텐츠"
+    },
+    {
+      "name": "자료구조",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-swcontent-자료구조"
+    },
+    {
+      "name": "가상현실그래픽실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-swcontent-가상현실그래픽실습"
+    },
+    {
+      "name": "콘텐츠기획",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-swcontent-콘텐츠기획"
+    },
+    {
+      "name": "캡스톤디자인Ⅲ",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-swcontent-캡스톤디자인3"
+    },
+    {
+      "name": "앱프로젝트",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-swcontent-앱프로젝트"
+    }
+  ]
+}

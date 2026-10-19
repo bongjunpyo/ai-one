@@ -1,0 +1,124 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-cse",
+  "dept_name": "컴퓨터보안공학과",
+  "program": "advanced",
+  "entry_year": 2026,
+  "years": 1,
+  "source": {
+    "title": "2026학년도_전공심화 교과과정표_컴퓨터보안공학과",
+    "data_idx": "BD0000000591",
+    "file": "2026/advanced/컴퓨터보안공학과_BF0000000656.pdf",
+    "sha256": "a6199f9ee88a5a15e90534b3c25f83ffe7bf82b0ec985d96e4cc80ed54547b0d"
+  },
+  "courses": [
+    {
+      "name": "자료구조",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "컴퓨터응용시스템전문가",
+      "course_id": "mjc-adv-cse-자료구조"
+    },
+    {
+      "name": "네트워크보안실무",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "통신및정보보호시스템전문가",
+      "course_id": "mjc-adv-cse-네트워크보안실무"
+    },
+    {
+      "name": "시스템프로그래밍",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "컴퓨터응용시스템전문가",
+      "course_id": "mjc-adv-cse-시스템프로그래밍"
+    },
+    {
+      "name": "소프트웨어공학",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "컴퓨터응용시스템전문가",
+      "course_id": "mjc-adv-cse-소프트웨어공학"
+    },
+    {
+      "name": "시스템보안실무",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "통신및정보보호시스템전문가",
+      "course_id": "mjc-adv-cse-시스템보안실무"
+    },
+    {
+      "name": "융합캡스톤디자인",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "통신및정보보호시스템전문가",
+      "course_id": "mjc-adv-cse-융합캡스톤디자인"
+    }
+  ]
+}

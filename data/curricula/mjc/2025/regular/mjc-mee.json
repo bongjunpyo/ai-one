@@ -1,0 +1,448 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-mee",
+  "dept_name": "기계공학과",
+  "program": "regular",
+  "entry_year": 2025,
+  "years": 2,
+  "source": {
+    "title": "2025학년도 교과과정표_기계공학과",
+    "data_idx": "BD0000000491",
+    "file": "2025/regular/기계공학과_BF0000000555.pdf",
+    "sha256": "55387769a2728debd983b6698fee3b9a8d32efb476ca7bf4ad7a85c4f6fef90d"
+  },
+  "courses": [
+    {
+      "name": "공업수학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "기계설계전문가",
+      "course_id": "mjc-mee-공업수학"
+    },
+    {
+      "name": "공업역학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "기계설계전문가",
+      "course_id": "mjc-mee-공업역학"
+    },
+    {
+      "name": "기계제도실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "기계설계전문가",
+      "course_id": "mjc-mee-기계제도실습"
+    },
+    {
+      "name": "MRO 기초실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "기계장치설치전문가",
+      "course_id": "mjc-mee-mro기초실습"
+    },
+    {
+      "name": "재료역학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "기계설계전문가",
+      "course_id": "mjc-mee-재료역학"
+    },
+    {
+      "name": "기계제작실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "기계설계전문가",
+      "course_id": "mjc-mee-기계제작실습"
+    },
+    {
+      "name": "도면해독실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "기계설계전문가",
+      "course_id": "mjc-mee-도면해독실습"
+    },
+    {
+      "name": "MRO 응용실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "기계장치설치전문가",
+      "course_id": "mjc-mee-mro응용실습"
+    },
+    {
+      "name": "기게동력전달장치 실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "기계설계전문가",
+      "course_id": "mjc-mee-기게동력전달장치실습"
+    },
+    {
+      "name": "3차원모델링기초실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "기계설계전문가",
+      "course_id": "mjc-mee-3차원모델링기초실습"
+    },
+    {
+      "name": "유체역학",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "기계장치설치전문가",
+      "course_id": "mjc-mee-유체역학"
+    },
+    {
+      "name": "냉동공조",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "기계장치설치전문가",
+      "course_id": "mjc-mee-냉동공조"
+    },
+    {
+      "name": "승강기 구조 및 실습(사회맞춤형)",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "기계장치설치전문가",
+      "course_id": "mjc-mee-승강기구조및실습사회맞춤형"
+    },
+    {
+      "name": "기계정비실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "기계설계전문가",
+      "course_id": "mjc-mee-기계정비실습"
+    },
+    {
+      "name": "기술창업",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "기계설계전문가",
+      "course_id": "mjc-mee-기술창업"
+    },
+    {
+      "name": "전기전자제어공학 실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "기계설계전문가",
+      "course_id": "mjc-mee-전기전자제어공학실습"
+    },
+    {
+      "name": "배관공학",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "기계장치설치전문가",
+      "course_id": "mjc-mee-배관공학"
+    },
+    {
+      "name": "3차원모델링실무실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "기계설계전문가",
+      "course_id": "mjc-mee-3차원모델링실무실습"
+    },
+    {
+      "name": "열역학",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "기계장치설치전문가",
+      "course_id": "mjc-mee-열역학"
+    },
+    {
+      "name": "자동화시스템제어실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "기계장치설치전문가",
+      "course_id": "mjc-mee-자동화시스템제어실습"
+    },
+    {
+      "name": "캡스톤디자인",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "기계설계전문가",
+      "course_id": "mjc-mee-캡스톤디자인"
+    },
+    {
+      "name": "기계설비",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "기계장치설치전문가",
+      "course_id": "mjc-mee-기계설비"
+    },
+    {
+      "name": "지능형설계제작실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "기계장치설치전문가",
+      "course_id": "mjc-mee-지능형설계제작실습"
+    },
+    {
+      "name": "승강기자동제어실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "기계장치설치전문가",
+      "course_id": "mjc-mee-승강기자동제어실습"
+    }
+  ]
+}

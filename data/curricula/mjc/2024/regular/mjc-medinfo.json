@@ -1,0 +1,484 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-medinfo",
+  "dept_name": "보건의료정보과",
+  "program": "regular",
+  "entry_year": 2024,
+  "years": 2,
+  "source": {
+    "title": "2024학년도 교과과정표(보건의료정보과)",
+    "data_idx": "BD0000000460",
+    "file": "2024/regular/보건의료정보과_BF0000000515.pdf",
+    "sha256": "6c8afa94afce967aa2ebc4dae06d58185c5241cb39e6b1db2f9b0c440951c5f6"
+  },
+  "courses": [
+    {
+      "name": "공중보건학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "보건교육사",
+      "course_id": "mjc-medinfo-공중보건학"
+    },
+    {
+      "name": "프로그래밍언어",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "의료정보관리전문가",
+      "course_id": "mjc-medinfo-프로그래밍언어"
+    },
+    {
+      "name": "보건의료행정",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "의료정보관리전문가",
+      "course_id": "mjc-medinfo-보건의료행정"
+    },
+    {
+      "name": "의학용어1",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "의료정보관리전문가",
+      "course_id": "mjc-medinfo-의학용어1"
+    },
+    {
+      "name": "병원경영정보관리",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "의료정보관리전문가",
+      "course_id": "mjc-medinfo-병원경영정보관리"
+    },
+    {
+      "name": "질병및수술분류",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "의료정보관리전문가",
+      "course_id": "mjc-medinfo-질병및수술분류"
+    },
+    {
+      "name": "의료정보관리학",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "의료정보관리전문가",
+      "course_id": "mjc-medinfo-의료정보관리학"
+    },
+    {
+      "name": "병원원무및회계",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "의료정보관리전문가",
+      "course_id": "mjc-medinfo-병원원무및회계"
+    },
+    {
+      "name": "인터넷과의료정보",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "의료정보관리전문가",
+      "course_id": "mjc-medinfo-인터넷과의료정보"
+    },
+    {
+      "name": "보건교육학캡스톤디자인",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "보건교육사",
+      "course_id": "mjc-medinfo-보건교육학캡스톤디자인"
+    },
+    {
+      "name": "인체해부생리학",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "의료정보관리전문가",
+      "course_id": "mjc-medinfo-인체해부생리학"
+    },
+    {
+      "name": "의무기록관리학",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "의료정보관리전문가",
+      "course_id": "mjc-medinfo-의무기록관리학"
+    },
+    {
+      "name": "의무기록실무",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "의료정보관리전문가",
+      "course_id": "mjc-medinfo-의무기록실무"
+    },
+    {
+      "name": "의학용어2",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "의료정보관리전문가",
+      "course_id": "mjc-medinfo-의학용어2"
+    },
+    {
+      "name": "보건의료관계법규",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "의료정보관리전문가및보건교육사",
+      "course_id": "mjc-medinfo-보건의료관계법규"
+    },
+    {
+      "name": "암등록",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "의료정보관리전문가",
+      "course_id": "mjc-medinfo-암등록"
+    },
+    {
+      "name": "병리학개론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "의료정보관리전문가",
+      "course_id": "mjc-medinfo-병리학개론"
+    },
+    {
+      "name": "국민건강보험론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "의료정보관리전문가",
+      "course_id": "mjc-medinfo-국민건강보험론"
+    },
+    {
+      "name": "스마트기술과의료정보학",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "의료정보관리전문가",
+      "course_id": "mjc-medinfo-스마트기술과의료정보학"
+    },
+    {
+      "name": "보건의료데이터베이스",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "의료정보관리전문가",
+      "course_id": "mjc-medinfo-보건의료데이터베이스"
+    },
+    {
+      "name": "적정진료보장",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "의료정보관리전문가",
+      "course_id": "mjc-medinfo-적정진료보장"
+    },
+    {
+      "name": "의무기록전사",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "의료정보관리전문가",
+      "course_id": "mjc-medinfo-의무기록전사"
+    },
+    {
+      "name": "의료정보시스템실무",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "의료정보관리전문가",
+      "course_id": "mjc-medinfo-의료정보시스템실무"
+    },
+    {
+      "name": "보건사업관리",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "보건교육사",
+      "course_id": "mjc-medinfo-보건사업관리"
+    },
+    {
+      "name": "보건통계학",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "의료정보관리전문가및보건교육사",
+      "course_id": "mjc-medinfo-보건통계학"
+    },
+    {
+      "name": "보건프로그램개발및평가캠스톤 디자인",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "보건교육사",
+      "course_id": "mjc-medinfo-보건프로그램개발및평가캠스톤디자인"
+    }
+  ]
+}

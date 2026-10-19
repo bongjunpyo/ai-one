@@ -1,0 +1,100 @@
+[
+  {
+    "cert_id": "qnet-2391",
+    "aliases": [
+      "인쇄산업기사"
+    ],
+    "basis": "qnet_info_text"
+  },
+  {
+    "cert_id": "qnet-2175",
+    "aliases": [
+      "반도체설계산업기사"
+    ],
+    "basis": "qnet_info_text"
+  },
+  {
+    "cert_id": "qnet-2035",
+    "aliases": [
+      "기계정비산업기사"
+    ],
+    "basis": "qnet_info_text"
+  },
+  {
+    "cert_id": "qnet-1530",
+    "aliases": [
+      "식품기사"
+    ],
+    "basis": "qnet_info_text"
+  },
+  {
+    "cert_id": "qnet-7931",
+    "aliases": [
+      "양복기능사"
+    ],
+    "basis": "qnet_info_text"
+  },
+  {
+    "cert_id": "qnet-6300",
+    "aliases": [
+      "농기계정비기능사"
+    ],
+    "basis": "qnet_info_text"
+  },
+  {
+    "cert_id": "qnet-6960",
+    "aliases": [
+      "동력기계정비기능사"
+    ],
+    "basis": "qnet_info_text"
+  },
+  {
+    "cert_id": "qnet-6910",
+    "aliases": [
+      "전산응용조선제도기능사"
+    ],
+    "basis": "qnet_info_text"
+  },
+  {
+    "cert_id": "qnet-7932",
+    "aliases": [
+      "양장기능사"
+    ],
+    "basis": "qnet_info_text"
+  },
+  {
+    "cert_id": "qnet-7798",
+    "aliases": [
+      "웹디자인기능사"
+    ],
+    "basis": "qnet_info_text"
+  },
+  {
+    "cert_id": "qnet-6801",
+    "aliases": [
+      "전자계산기기능사"
+    ],
+    "basis": "qnet_info_text"
+  },
+  {
+    "cert_id": "qnet-7796",
+    "aliases": [
+      "컴퓨터그래픽스운용기능사"
+    ],
+    "basis": "qnet_info_text"
+  },
+  {
+    "cert_id": "qnet-6835",
+    "aliases": [
+      "전자부품장착기능사"
+    ],
+    "basis": "qnet_info_text"
+  },
+  {
+    "cert_id": "qnet-6921",
+    "aliases": [
+      "정보처리기능사"
+    ],
+    "basis": "qnet_info_text"
+  }
+]

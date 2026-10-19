@@ -1,0 +1,30 @@
+{
+  "code": "C04",
+  "url": "https://www.mjc.ac.kr/faculty/facultyIntro.do?facultyType=C04&facultyContent=01",
+  "dept_name": "문예창작과",
+  "certificates": [
+    "독서지도사 자격인증서"
+  ],
+  "certificates_note": [],
+  "careers_text": "- 출판․편집․홍보 : 홍보 및 출판업무, 신문 잡지의 편집인으로 진출할 수 있다. - 문학교사 : 독서 지도사, 논술 지도사, 글쓰기교사 등 문학교육자로 진출할 수 있다. - 창작가 : 시, 소설, 희곡, 비평, 아동문학, 수필 등의 작가 및 웹소설, 영상, 방송, 게임 등 콘텐츠 및 웹미디어 작가로 진출할 수 있다.",
+  "talent_types": [
+    {
+      "name": "출판·편집·홍보 전문가",
+      "ncs_job": "출판목표·계획 수립",
+      "description": "지식문화 콘텐츠인 출판의 특성을 파악하고 출판물의 기획∙편집∙제작∙마케팅 분야별 과정에서 각각의 목표를 제시할 수 있다"
+    },
+    {
+      "name": "문학 교육",
+      "ncs_job": "교수업무 실행",
+      "description": "교육매체, 수업자료, 학습도구를 제작∙활용하여 교수계획서에 따라 강의를 실행하고 학습성취도를 분석할 수 있다."
+    },
+    {
+      "name": "문학 창작",
+      "ncs_job": "창작 기획 및 실습, 설계",
+      "description": "시, 소설, 희곡창작의 기획에서 실제 창작까지의 직무를 수행할 수 있다."
+    }
+  ],
+  "talent_text": null,
+  "partners": [],
+  "missing_sections": []
+}

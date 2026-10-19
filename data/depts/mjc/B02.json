@@ -1,0 +1,31 @@
+{
+  "code": "B02",
+  "url": "https://www.mjc.ac.kr/faculty/facultyIntro.do?facultyType=B02&facultyContent=01",
+  "dept_name": "세무회계과",
+  "certificates": [
+    "ERP 정보관리사 회계",
+    "TAT",
+    "FAT",
+    "세무회계",
+    "전산회계",
+    "전산세무",
+    "전산회계운용사",
+    "기업회계",
+    "재경관리사",
+    "회계관리",
+    "세무사",
+    "공인회계사"
+  ],
+  "certificates_note": [],
+  "careers_text": "- 기업의 회계부서, 재무부서, 재경관리부서 - 회계법인 및 세무법인의 기장업무 분야 - 세무사 및 공인회계사",
+  "talent_types": [
+    {
+      "name": "회계·세무 사무원",
+      "ncs_job": null,
+      "description": "회계 : 기업 및 조직 내·외부에 있는 의사결정자들이 효율적인 의사결정을 할 수 있도록 유용한 정보를 제공하며, 제공된 회계정보의 적정성을 파악하는 업무"
+    }
+  ],
+  "talent_text": null,
+  "partners": [],
+  "missing_sections": []
+}

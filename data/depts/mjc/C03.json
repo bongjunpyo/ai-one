@@ -1,0 +1,35 @@
+{
+  "code": "C03",
+  "url": "https://www.mjc.ac.kr/faculty/facultyIntro.do?facultyType=C03&facultyContent=01",
+  "dept_name": "일본어과",
+  "certificates": [
+    "일본어능력시험(JLPT, JPT)",
+    "관광통역안내원",
+    "번역사",
+    "토익(TOEIC)",
+    "DCS",
+    "CRS"
+  ],
+  "certificates_note": [],
+  "careers_text": "관광 분야 : 관공서, 관광정보서비스업 등 무역 분야 : 국내외무역회사, 일본계 자회사 등 출판 분야 : 출판사, 번역회사, 방송사 등 IT 분야 : 일본 IT 관련 회사 등 국내외 대학 편입 및 유학",
+  "talent_types": [
+    {
+      "name": "여행관광통역 전문가",
+      "ncs_job": null,
+      "description": "관광안내 및 통역"
+    },
+    {
+      "name": "비서사무행정 전문가",
+      "ncs_job": "일반사무행정 비서 업무",
+      "description": ""
+    },
+    {
+      "name": "호텔 객실관리접객",
+      "ncs_job": "호텔리어 및 리조트 매너지",
+      "description": "일본 및 한국 호 텔이나 리조트에서 일본인 고객을 대상으로 영접, 객실안내 등의 업무를 수행함."
+    }
+  ],
+  "talent_text": null,
+  "partners": [],
+  "missing_sections": []
+}

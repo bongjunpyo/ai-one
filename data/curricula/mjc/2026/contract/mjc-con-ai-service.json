@@ -1,0 +1,430 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-con-ai-service",
+  "dept_name": "AI융합서비스학과",
+  "program": "contract",
+  "entry_year": 2026,
+  "years": 2,
+  "source": {
+    "title": "2026학년도_조기취업형 계약학과 교과과정표(AI융합서비스학과)",
+    "data_idx": "BD0000000615",
+    "file": "2026/contract/AI융합서비스학과_BF0000000680.pdf",
+    "sha256": "7b3484f56cf9cac878718321d2fc81eac69b2509127c8086771ae32f9076c316"
+  },
+  "courses": [
+    {
+      "name": "캡스톤디자인Ⅰ(인공지능)",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-캡스톤디자인i인공지능"
+    },
+    {
+      "name": "파이썬프로그래밍",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-파이썬프로그래밍"
+    },
+    {
+      "name": "인공지능융합기술",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-인공지능융합기술"
+    },
+    {
+      "name": "AI서비스인프라기초",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-ai서비스인프라기초"
+    },
+    {
+      "name": "AI서비스인프라실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-ai서비스인프라실습"
+    },
+    {
+      "name": "지능형 드론시스템 개론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-지능형드론시스템개론"
+    },
+    {
+      "name": "드론산업인사이트프로젝트",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-드론산업인사이트프로젝트"
+    },
+    {
+      "name": "컴퓨터비전(하계)",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-컴퓨터비전하계"
+    },
+    {
+      "name": "컴퓨터비전실습(하계)",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-컴퓨터비전실습하계"
+    },
+    {
+      "name": "캡스톤디자인 Ⅱ(인공지능)",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-캡스톤디자인ii인공지능"
+    },
+    {
+      "name": "공학과인공지능",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-공학과인공지능"
+    },
+    {
+      "name": "인공지능기초수학",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-인공지능기초수학"
+    },
+    {
+      "name": "AI 융합서비스 기획",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-ai융합서비스기획"
+    },
+    {
+      "name": "AI서비스인프라통합실습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-ai서비스인프라통합실습"
+    },
+    {
+      "name": "AI클라우드인프라기초",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-ai클라우드인프라기초"
+    },
+    {
+      "name": "드론영상제작실무",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-드론영상제작실무"
+    },
+    {
+      "name": "드론인프라점검과 진단",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-드론인프라점검과진단"
+    },
+    {
+      "name": "자연어처리(동계)",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-자연어처리동계"
+    },
+    {
+      "name": "자연어처리실습(동계)",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-자연어처리실습동계"
+    },
+    {
+      "name": "AI 서비스 활용과 사례",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-ai서비스활용과사례"
+    },
+    {
+      "name": "인공지능진로의실제",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-인공지능진로의실제"
+    },
+    {
+      "name": "프로젝트실무실습Ⅰ",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-프로젝트실무실습1"
+    },
+    {
+      "name": "인공지능융합실무(OJT)",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "AI 융합서비스실무전문가",
+      "course_id": "mjc-con-ai-service-인공지능융합실무ojt"
+    }
+  ]
+}

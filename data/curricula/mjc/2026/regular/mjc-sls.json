@@ -1,0 +1,485 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-sls",
+  "dept_name": "사회체육과",
+  "program": "regular",
+  "entry_year": 2026,
+  "years": 2,
+  "source": {
+    "title": "2026학년도 교과과정표_사회체육과",
+    "data_idx": "BD0000000581",
+    "file": "2026/regular/사회체육과_BF0000000711.pdf",
+    "sha256": "f03db555d8a8ec2e5f65fa4299f20edb8fb06e2aa3896afcf77aba600c80c0f4"
+  },
+  "courses": [
+    {
+      "name": "운동생리학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-운동생리학"
+    },
+    {
+      "name": "사회체육론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-사회체육론"
+    },
+    {
+      "name": "축구",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-축구"
+    },
+    {
+      "name": "수영",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-수영"
+    },
+    {
+      "name": "골프",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-골프"
+    },
+    {
+      "name": "배드민턴",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-배드민턴"
+    },
+    {
+      "name": "스포츠사회학",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-스포츠사회학"
+    },
+    {
+      "name": "스포츠윤리",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-스포츠윤리"
+    },
+    {
+      "name": "한국체육사",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-한국체육사"
+    },
+    {
+      "name": "테니스",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-테니스"
+    },
+    {
+      "name": "태권도",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-태권도"
+    },
+    {
+      "name": "스키",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-스키"
+    },
+    {
+      "name": "스포츠심리학",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-스포츠심리학"
+    },
+    {
+      "name": "AI스포츠경영과창업",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-ai스포츠경영과창업"
+    },
+    {
+      "name": "신체조성관리",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-신체조성관리"
+    },
+    {
+      "name": "응급처치",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-응급처치"
+    },
+    {
+      "name": "필라테스",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-필라테스"
+    },
+    {
+      "name": "볼링",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-볼링"
+    },
+    {
+      "name": "뉴스포츠",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-뉴스포츠"
+    },
+    {
+      "name": "평생체육",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-평생체육"
+    },
+    {
+      "name": "탁구",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-탁구"
+    },
+    {
+      "name": "농구",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-농구"
+    },
+    {
+      "name": "퍼스널트레이닝",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-퍼스널트레이닝"
+    },
+    {
+      "name": "배구",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-배구"
+    },
+    {
+      "name": "교육학개론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1,
+        2
+      ],
+      "credits": 3,
+      "category": "교직",
+      "teaching": true,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-교육학개론"
+    },
+    {
+      "name": "실기교육방법론",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "교직",
+      "teaching": true,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "스포츠지도사(실기교사)",
+      "course_id": "mjc-sls-실기교육방법론"
+    }
+  ]
+}

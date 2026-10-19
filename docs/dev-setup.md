@@ -1,0 +1,53 @@
+# 개발 환경 (macOS · Windows 공통, Docker)
+
+DB와 Python 실행 환경을 Docker로 통일한다. 각자 컴퓨터에는 **Docker Desktop**과 **Git**만 있으면 된다.
+
+## 1. 처음 한 번
+
+```bash
+git clone https://github.com/bongjunpyo/ai-one.git
+cd ai-one
+cp .env.example .env            # Windows PowerShell: copy .env.example .env
+# .env 안의 DATA_GO_KR_KEY는 Q-Net 수집을 직접 돌릴 때만 필요 (DB 적재·테스트엔 불필요)
+
+docker compose up -d db         # PostgreSQL 16 (호스트 포트 5435)
+docker compose build app        # Python 3.14 + 의존성 이미지
+docker compose run --rm app alembic upgrade head      # 표 만들기 (마이그레이션 적용)
+docker compose run --rm app python -m pipeline.load   # data/ 파일 → DB 적재
+```
+
+## 2. 자주 쓰는 명령
+
+| 하는 일 | 명령 |
+|---|---|
+| 테스트 전체 (DB 포함) | `docker compose run --rm app pytest -q` |
+| 스키마 변경 반영 | `docker compose run --rm app alembic upgrade head` |
+| 의존성 변경 반영 (`pyproject.toml`·`uv.lock`을 pull로 받았을 때) | `docker compose build app` |
+| 데이터 다시 적재 (사용자 데이터 유지) | `docker compose run --rm app python -m pipeline.load` |
+| DB 직접 보기 (psql) | `docker compose exec db psql -U aione -d aione` |
+| DB 툴(DBeaver 등) 접속 | host `localhost` · port `5435` · db `aione` · user/pw `aione` / `aione` |
+| 끄기 / DB까지 초기화 | `docker compose down` / `docker compose down -v` (데이터 삭제됨) |
+
+## 3. 스키마를 바꿀 때 (Alembic)
+
+1. `server/db/models.py` 수정
+2. `docker compose run --rm app alembic revision --autogenerate -m "무엇을 바꿨는지"`
+3. 생성된 `server/migrations/versions/*.py`를 **눈으로 확인** (자동 생성은 컬럼 이름 변경을 삭제+추가로 오해할 수 있다)
+4. `docker compose run --rm app alembic upgrade head` → 테스트 → 커밋 (마이그레이션 파일도 함께)
+
+## 4. 구조
+
+```
+docker-compose.yml   db(PostgreSQL 16, 볼륨 pgdata) + app(Python, 코드는 호스트 폴더 공유)
+Dockerfile           app 이미지. 가상환경은 /opt/venv (호스트 .venv와 섞이지 않음)
+alembic.ini          마이그레이션 설정 → server/migrations/
+server/db/models.py  DB 스키마 (표 17개)
+pipeline/            수집·변환·적재 (pipeline/README.md)
+data/                기준 데이터 정본 (Git). DB는 이 파일의 적재 사본
+```
+
+## 5. 문제가 생기면
+
+- `port is already allocated` → 다른 프로그램이 5435를 쓰는 중. `docker-compose.yml`의 `"5435:5432"` 왼쪽 숫자를 바꾼다
+- Windows에서 줄바꿈 경고 → `git config core.autocrlf input` 권장
+- `alembic` 실패 후 꼬였을 때(로컬 개발 DB 한정) → `docker compose down -v` 후 1번부터

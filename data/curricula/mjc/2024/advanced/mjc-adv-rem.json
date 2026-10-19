@@ -1,0 +1,286 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-rem",
+  "dept_name": "부동산경영학과",
+  "program": "advanced",
+  "entry_year": 2024,
+  "years": 2,
+  "source": {
+    "title": "2024학년도 전공심화 교과과정표(부동산경영학과)",
+    "data_idx": "BD0000000472",
+    "file": "2024/advanced/부동산경영학과_BF0000000528.pdf",
+    "sha256": "ad2d5c8da611985ebbefca9895a817ec9e8b95d1e625c34bb860fedb8098b9fd"
+  },
+  "courses": [
+    {
+      "name": "부동산경제론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "부동산중개사, 감정평가사, 건물관리사주택관리사부동산개발기",
+      "course_id": "mjc-adv-rem-부동산경제론"
+    },
+    {
+      "name": "도시계획론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "부동산중개사, 감정평가사, 건물관리사주택관리사부동산개발기",
+      "course_id": "mjc-adv-rem-도시계획론"
+    },
+    {
+      "name": "부동산입지론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "부동산중개사, 감정평가사, 건물관리사주택관리사부동산개발기",
+      "course_id": "mjc-adv-rem-부동산입지론"
+    },
+    {
+      "name": "부동산사법연습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "부동산중개사, 감정평가사, 건물관리사주택관리사부동산개발기",
+      "course_id": "mjc-adv-rem-부동산사법연습"
+    },
+    {
+      "name": "부동산정책론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "부동산중개사, 감정평가사, 건물관리사주택관리사부동산개발기",
+      "course_id": "mjc-adv-rem-부동산정책론"
+    },
+    {
+      "name": "부동산컨설팅",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "부동산중개사, 감정평가사, 건물관리사주택관리사부동산개발기",
+      "course_id": "mjc-adv-rem-부동산컨설팅"
+    },
+    {
+      "name": "토지공법",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "부동산중개사, 감정평가사, 건물관리사주택관리사부동산개발기",
+      "course_id": "mjc-adv-rem-토지공법"
+    },
+    {
+      "name": "부동산통계분석론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "부동산중개사, 감정평가사, 건물관리사주택관리사부동산개발기",
+      "course_id": "mjc-adv-rem-부동산통계분석론"
+    },
+    {
+      "name": "상업용부동산금융론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "부동산중개사, 감정평가사, 건물관리사주택관리사부동산개발기",
+      "course_id": "mjc-adv-rem-상업용부동산금융론"
+    },
+    {
+      "name": "도시재생론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "부동산중개사, 감정평가사, 건물관리사주택관리사부동산개발기",
+      "course_id": "mjc-adv-rem-도시재생론"
+    },
+    {
+      "name": "부동산자산관리론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "부동산중개사, 감정평가사, 건물관리사주택관리사부동산개발기",
+      "course_id": "mjc-adv-rem-부동산자산관리론"
+    },
+    {
+      "name": "부동산권리분석론",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "부동산중개사, 감정평가사, 건물관리사주택관리사부동산개발기",
+      "course_id": "mjc-adv-rem-부동산권리분석론"
+    },
+    {
+      "name": "부동산개발사례연구",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "부동산중개사, 감정평가사, 건물관리사주택관리사부동산개발기",
+      "course_id": "mjc-adv-rem-부동산개발사례연구"
+    },
+    {
+      "name": "감정평가실무",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "부동산중개사, 감정평가사, 건물관리사주택관리사부동산개발기",
+      "course_id": "mjc-adv-rem-감정평가실무"
+    },
+    {
+      "name": "상권분석론",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "부동산중개사, 감정평가사, 건물관리사주택관리사부동산개발기",
+      "course_id": "mjc-adv-rem-상권분석론"
+    }
+  ]
+}

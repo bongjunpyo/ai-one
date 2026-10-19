@@ -1,0 +1,31 @@
+{
+  "code": "A04",
+  "url": "https://www.mjc.ac.kr/faculty/facultyIntro.do?facultyType=A04&facultyContent=01",
+  "dept_name": "지적공간정보학과",
+  "certificates": [
+    "지적(산업)기사",
+    "측량 및 지형공간정보(산업)기사",
+    "정보처리(산업)기사",
+    "공인중개사",
+    "감정평가사",
+    "도시계획기사",
+    "권리분석사"
+  ],
+  "certificates_note": [],
+  "careers_text": "국가 및 지자체의 토지행정직(지적직) 공무원, 한국국토정보공사를 비롯하여 토지주택공사, 지적측량대행업체, 측량 및 지리정보(GIS/GPS)업체, 도시계획 및 부동산관리 및 부동산개발 분야 진출",
+  "talent_types": [
+    {
+      "name": "지적측량인",
+      "ncs_job": "지적 :",
+      "description": "토지에 관련된 정보를 조사·측량하여 지적공부에 등록·관리하고 그 변경사항을 영속적으로 관리함으로써 소유권 보호와 토지를 효율적으로 관리하는 일이다."
+    },
+    {
+      "name": "공간정보구축",
+      "ncs_job": "공간정보구축 :",
+      "description": "측량에서 취득된 자료를 기반으로 공간상에 존재하는 자연 적·인공적 객체에 대한 공간적 인지 및 의사결정에 필요한 정보를 구축하는 일이다."
+    }
+  ],
+  "talent_text": null,
+  "partners": [],
+  "missing_sections": []
+}

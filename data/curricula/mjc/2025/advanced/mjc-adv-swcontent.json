@@ -1,0 +1,304 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-swcontent",
+  "dept_name": "소프트웨어콘텐츠학과",
+  "program": "advanced",
+  "entry_year": 2025,
+  "years": 2,
+  "source": {
+    "title": "2025학년도 전공심화 교과과정표(소프트웨어콘텐츠학과)",
+    "data_idx": "BD0000000526",
+    "file": "2025/advanced/소프트웨어콘텐츠학과_BF0000000587.pdf",
+    "sha256": "e8c5a9ae96f011c80095872196f414950c58b4303c162c80a2dc210748799edf"
+  },
+  "courses": [
+    {
+      "name": "데이터베이스",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-adv-swcontent-데이터베이스"
+    },
+    {
+      "name": "딥러닝",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-adv-swcontent-딥러닝"
+    },
+    {
+      "name": "3D그래픽제작심화",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-adv-swcontent-3d그래픽제작심화"
+    },
+    {
+      "name": "프로그래밍언어심화",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스마트앱개발자",
+      "course_id": "mjc-adv-swcontent-프로그래밍언어심화"
+    },
+    {
+      "name": "알고리즘",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스마트앱개발자",
+      "course_id": "mjc-adv-swcontent-알고리즘"
+    },
+    {
+      "name": "강화학습",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-adv-swcontent-강화학습"
+    },
+    {
+      "name": "3D그래픽제작실무",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-adv-swcontent-3d그래픽제작실무"
+    },
+    {
+      "name": "캡스톤디자인심화I",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-adv-swcontent-캡스톤디자인심화1"
+    },
+    {
+      "name": "클라우드컴퓨팅",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-adv-swcontent-클라우드컴퓨팅"
+    },
+    {
+      "name": "사물인터넷앱",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스마트앱개발자",
+      "course_id": "mjc-adv-swcontent-사물인터넷앱"
+    },
+    {
+      "name": "가상현실게임그래픽실무",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-adv-swcontent-가상현실게임그래픽실무"
+    },
+    {
+      "name": "캡스톤디자인심화II",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-adv-swcontent-캡스톤디자인심화2"
+    },
+    {
+      "name": "게임서버설계",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스마트앱개발자",
+      "course_id": "mjc-adv-swcontent-게임서버설계"
+    },
+    {
+      "name": "웹어플리케이션",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "스마트앱개발자",
+      "course_id": "mjc-adv-swcontent-웹어플리케이션"
+    },
+    {
+      "name": "3D인터렉션디자인",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-adv-swcontent-3d인터렉션디자인"
+    },
+    {
+      "name": "캡스톤디자인심화III",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "가상현실게임콘텐츠제작자",
+      "course_id": "mjc-adv-swcontent-캡스톤디자인심화3"
+    }
+  ]
+}

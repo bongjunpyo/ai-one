@@ -1,0 +1,31 @@
+{
+  "code": "A07",
+  "url": "https://www.mjc.ac.kr/faculty/facultyIntro.do?facultyType=A07&facultyContent=01",
+  "dept_name": "컴퓨터공학과",
+  "certificates": [
+    "OCJP(Oracle Certified Java Programmer)",
+    "OCP(Oracle Certified Professional)",
+    "Unity Certification",
+    "정보처리산업기사",
+    "모바일앱개발전문가",
+    "정보보안산업기사",
+    "네트워크관리사"
+  ],
+  "certificates_note": [],
+  "careers_text": "응용 소프트웨어 개발자, 모바일 콘텐츠 개발자, 웹 솔루션 개발자, 인공지능 개발자, UX/UI 개발자, 소프트웨어 기획자, 게임 개발자, 게임 기획자, 데이터베이스 엔지니어, 시스템 엔지니어, 네트워크 엔지니어, 보안 솔루션 개발자, 소프트웨어 개발 분야 창업, 정부 기관 및 민간 기업 전산실 시스템 운영자, 컴퓨터 강사 등",
+  "talent_types": [
+    {
+      "name": "응용소프트웨어 개발자",
+      "ncs_job": "응용SW 엔지니어링",
+      "description": "컴퓨터 프로그래밍 언어로 각 업무에 맞는 소프트웨어의 기능에 관한 설계, 구현 및 테스트를 수행하고, 사용자에게 배포하며, 버전관리를 통해 제품의 성능을 향상시키고, 서비스를 개선하는 일이다."
+    },
+    {
+      "name": "모바일콘텐츠 개발자",
+      "ncs_job": "스마트문화앱콘텐츠제작",
+      "description": "스마트문화앱콘텐츠제작 사업 활성화를 위하여 스마트 기기에 적합한 문화 콘텐츠를 발굴하여 앱을 기획하고, 제작하고, 관리하는 일이다"
+    }
+  ],
+  "talent_text": null,
+  "partners": [],
+  "missing_sections": []
+}

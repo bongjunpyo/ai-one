@@ -1,0 +1,430 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메",
+  "dept_name": "뷰티매니지먼트과 스킨케어.메디컬코스메틱전공",
+  "program": "regular",
+  "entry_year": 2025,
+  "years": 2,
+  "source": {
+    "title": "2025학년도 교과과정표_뷰티_스킨케어.메디컬코스메틱전공",
+    "data_idx": "BD0000000521",
+    "file": "2025/regular/스킨케어.메디컬코스메틱전공_BF0000000583.pdf",
+    "sha256": "2428da3cdc2e8b960d6cb280f217d469b9d1a929f4b9f7be504f92ee02f2f319"
+  },
+  "courses": [
+    {
+      "name": "피부미용학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-피부미용학"
+    },
+    {
+      "name": "화장품학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-화장품학"
+    },
+    {
+      "name": "기초에스테틱",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-기초에스테틱"
+    },
+    {
+      "name": "뷰티메이크업",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-뷰티메이크업"
+    },
+    {
+      "name": "네일케어실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-네일케어실습"
+    },
+    {
+      "name": "다이어트건강관리실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-다이어트건강관리실습"
+    },
+    {
+      "name": "쁘띠스킨케어",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-쁘띠스킨케어"
+    },
+    {
+      "name": "메디컬에스테틱기기관리",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-메디컬에스테틱기기관리"
+    },
+    {
+      "name": "헤어두피케어",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-헤어두피케어"
+    },
+    {
+      "name": "살롱에스테틱",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-살롱에스테틱"
+    },
+    {
+      "name": "맞춤형화장품조제관리사자격증I",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-맞춤형화장품조제관리사자격증1"
+    },
+    {
+      "name": "왁싱자격증",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-왁싱자격증"
+    },
+    {
+      "name": "맞춤형화장품조제관리사자격증II",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-맞춤형화장품조제관리사자격증2"
+    },
+    {
+      "name": "뷰티소셜미디어제작실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-뷰티소셜미디어제작실습"
+    },
+    {
+      "name": "아로마테라피&조향",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-아로마테라피&조향"
+    },
+    {
+      "name": "창업메디컬에스테틱실무",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-창업메디컬에스테틱실무"
+    },
+    {
+      "name": "컨투어아티스트Ⅰ",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-컨투어아티스트1"
+    },
+    {
+      "name": "피부미용국가자격증",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-피부미용국가자격증"
+    },
+    {
+      "name": "화장품블렌딩실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-화장품블렌딩실습"
+    },
+    {
+      "name": "미용의료코디네이터",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-미용의료코디네이터"
+    },
+    {
+      "name": "CS교육",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 2,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-cs교육"
+    },
+    {
+      "name": "트렌드뷰티케어",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-트렌드뷰티케어"
+    },
+    {
+      "name": "뷰티테라피케이스스터디",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "피부미용사",
+      "course_id": "mjc-뷰티매니지먼트과스킨케어메디컬코스메-뷰티테라피케이스스터디"
+    }
+  ]
+}

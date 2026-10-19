@@ -1,0 +1,142 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-cee",
+  "dept_name": "전자공학과",
+  "program": "advanced",
+  "entry_year": 2026,
+  "years": 1,
+  "source": {
+    "title": "2026학년도_전공심화 교과과정표_전자공학과",
+    "data_idx": "BD0000000592",
+    "file": "2026/advanced/전자공학과_BF0000000657.pdf",
+    "sha256": "77d6615b148781a8c1d250118a0a7914f97ef8803dcf6517b6a9b10972e80a55"
+  },
+  "courses": [
+    {
+      "name": "최적화시뮬레이션",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "임베디드SW엔지니어",
+      "course_id": "mjc-adv-cee-최적화시뮬레이션"
+    },
+    {
+      "name": "반도체공정 심화",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "반도체개발자",
+      "course_id": "mjc-adv-cee-반도체공정심화"
+    },
+    {
+      "name": "임베디드 AI 캡스톤디자인",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "임베디드SW엔지니어",
+      "course_id": "mjc-adv-cee-임베디드ai캡스톤디자인"
+    },
+    {
+      "name": "디지털시스템설계",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "임베디드SW엔지니어",
+      "course_id": "mjc-adv-cee-디지털시스템설계"
+    },
+    {
+      "name": "차세대 반도체",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "반도체개발자",
+      "course_id": "mjc-adv-cee-차세대반도체"
+    },
+    {
+      "name": "임베디드프로세서제어",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "임베디드SW엔지니어",
+      "course_id": "mjc-adv-cee-임베디드프로세서제어"
+    },
+    {
+      "name": "IoT네트워크",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "임베디드SW엔지니어",
+      "course_id": "mjc-adv-cee-iot네트워크"
+    }
+  ]
+}

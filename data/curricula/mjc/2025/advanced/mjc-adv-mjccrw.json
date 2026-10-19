@@ -1,0 +1,304 @@
+{
+  "school_id": "mjc",
+  "dept_id": "mjc-adv-mjccrw",
+  "dept_name": "문예창작학과",
+  "program": "advanced",
+  "entry_year": 2025,
+  "years": 2,
+  "source": {
+    "title": "2025학년도 전공심화 교과과정표(문예창작학과)",
+    "data_idx": "BD0000000539",
+    "file": "2025/advanced/문예창작학과_BF0000000600.pdf",
+    "sha256": "f3e610cae2ae0679a262f473d22fcd26f6b8e65cdeba77f0b0ed329d3fb9029e"
+  },
+  "courses": [
+    {
+      "name": "문학심리학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "문학교사",
+      "course_id": "mjc-adv-mjccrw-문학심리학"
+    },
+    {
+      "name": "세계의문학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-adv-mjccrw-세계의문학"
+    },
+    {
+      "name": "시창작세미나",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-adv-mjccrw-시창작세미나"
+    },
+    {
+      "name": "예술철학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "문학교사",
+      "course_id": "mjc-adv-mjccrw-예술철학"
+    },
+    {
+      "name": "소설교육론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "문학교사",
+      "course_id": "mjc-adv-mjccrw-소설교육론"
+    },
+    {
+      "name": "시교육론캡스톤디자인",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "문학교사",
+      "course_id": "mjc-adv-mjccrw-시교육론캡스톤디자인"
+    },
+    {
+      "name": "희곡창작세미나",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-adv-mjccrw-희곡창작세미나"
+    },
+    {
+      "name": "독서치료",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "문학교사",
+      "course_id": "mjc-adv-mjccrw-독서치료"
+    },
+    {
+      "name": "한국신화와콘텐츠",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-adv-mjccrw-한국신화와콘텐츠"
+    },
+    {
+      "name": "문학콘텐츠구성",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-adv-mjccrw-문학콘텐츠구성"
+    },
+    {
+      "name": "소설창작세미나",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-adv-mjccrw-소설창작세미나"
+    },
+    {
+      "name": "장르문학",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "offered_semesters": [
+        1
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-adv-mjccrw-장르문학"
+    },
+    {
+      "name": "문학과공간",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-adv-mjccrw-문학과공간"
+    },
+    {
+      "name": "세계의신화",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "문학교사",
+      "course_id": "mjc-adv-mjccrw-세계의신화"
+    },
+    {
+      "name": "스토리텔링과문화창업",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-adv-mjccrw-스토리텔링과문화창업"
+    },
+    {
+      "name": "드라마창작캡스톤디자인",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "offered_semesters": [
+        2
+      ],
+      "credits": 3,
+      "category": "전공",
+      "teaching": false,
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "창작가",
+      "course_id": "mjc-adv-mjccrw-드라마창작캡스톤디자인"
+    }
+  ]
+}
