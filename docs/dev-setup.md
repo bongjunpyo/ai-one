@@ -51,3 +51,23 @@ data/                기준 데이터 정본 (Git). DB는 이 파일의 적재 �
 - `port is already allocated` → 다른 프로그램이 5435를 쓰는 중. `docker-compose.yml`의 `"5435:5432"` 왼쪽 숫자를 바꾼다
 - Windows에서 줄바꿈 경고 → `git config core.autocrlf input` 권장
 - `alembic` 실패 후 꼬였을 때(로컬 개발 DB 한정) → `docker compose down -v` 후 1번부터
+
+## 6. 프론트 (`web/`)
+
+Node 22 이상이 필요하다. API는 컨테이너의 FastAPI(8000)로 프록시되므로 먼저 `docker compose up -d db api mailpit`을 띄운다.
+
+```bash
+cd web
+npm ci                      # 의존성
+npm run dev                 # http://localhost:5173
+npm run gen:api             # docs/api/openapi.yaml → src/api/schema.d.ts — 명세가 바뀌면 다시 돌리고 같이 커밋
+npm run test                # vitest
+npm run build               # tsc -b && vite build
+npm run lint                # oxlint
+```
+
+| 하는 일 | 명령 |
+|---|---|
+| 목 서버로만 개발 (백엔드 없이, 계획 C17) | `web/.env.development`에 `VITE_USE_MOCKS=true` (FE-02부터) |
+| 가입 인증번호 확인 | Mailpit http://localhost:8025 |
+| e2e smoke (INT-3부터) | compose 스택 + `npm run dev` 띄운 뒤 `npm run e2e` |
