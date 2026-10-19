@@ -55,3 +55,18 @@ def test_real_dictionary():
     jungbo = [cid for cid, k in got.items() if k == "정보처리"]
     assert sorted(jungbo) == ["qnet-1320", "qnet-2290", "qnet-6921"]          # 기사 · 산업기사 · 기능사(프로그래밍)
     assert {got[c] for c in ("qnet-7780", "qnet-2140", "qnet-1150")} == {"전기"}
+
+
+def test_programming_craftsman_is_the_foundation_step_of_the_info_processing_ladder():
+    """프로그래밍기능사(qnet-6921)를 정보처리 사다리의 기능사 단계로 확정 — 사용자 확정 2026-10-19.
+
+    근거: Q-Net 직무분야(obligfldcd 21 · mdobligfldcd 211)가 세 종목 모두 같고, 본문에 옛 이름 「정보처리기능사」가 있다.
+    사다리는 같은 직무의 단계 안내일 뿐 응시 선수조건이 아니다(응시 요건은 grade_eligibility).
+    """
+    certs = certs_from_entries(load_cert_dict(DICT))
+    got = build_ladders(certs)
+    assert ladder_members(got, certs, "qnet-2290") == [
+        ("기능사", "qnet-6921"), ("산업기사", "qnet-2290"), ("기사", "qnet-1320")]
+    assert "정보처리기능사" in {a for c in certs if c["cert_id"] == "qnet-6921" for a in c["aliases"]}
+    qnet = {e["cert_id"]: e for e in load_cert_dict(DICT) if e.get("qnet_jmcd")}
+    assert {(qnet[c]["oblig_fld"], qnet[c]["md_oblig_fld"]) for c in ("qnet-6921", "qnet-2290", "qnet-1320")} == {("21", "211")}
