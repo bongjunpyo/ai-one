@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI:ON 구현 계획</title>
+<style>
+  /* 레이아웃: 팀 문서 공통 1열(1040px) · 작업 카드는 담당 색 왼쪽 띠 · 주차표는 가로 스크롤 */
+  :root { --ink:#1f2328; --muted:#59636e; --line:#d0d7de; --bg:#ffffff; --soft:#f6f8fa;
+          --ok:#1a7f37; --ok-bg:#dafbe1; --draft:#9a6700; --draft-bg:#fff8c5;
+          --todo:#cf222e; --todo-bg:#ffebe9; --fact:#0969da; --fact-bg:#ddf4ff;
+          --purple:#8250df; --purple-bg:#fbefff; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --ink:#e6edf3; --muted:#9198a1; --line:#3d444d; --bg:#0d1117; --soft:#161b22;
+          --ok:#3fb950; --ok-bg:#12261e; --draft:#d29922; --draft-bg:#272115; --todo:#f85149; --todo-bg:#2d1517;
+          --fact:#4493f8; --fact-bg:#121d2f; --purple:#ab7df8; --purple-bg:#1f1630; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --ink:#e6edf3; --muted:#9198a1; --line:#3d444d; --bg:#0d1117; --soft:#161b22;
+          --ok:#3fb950; --ok-bg:#12261e; --draft:#d29922; --draft-bg:#272115; --todo:#f85149; --todo-bg:#2d1517;
+          --fact:#4493f8; --fact-bg:#121d2f; --purple:#ab7df8; --purple-bg:#1f1630; color-scheme: dark; }
+  * { box-sizing:border-box; }
+  body { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+         color:var(--ink); background:var(--bg); line-height:1.65; max-width:1040px; margin:0 auto;
+         padding-block:32px 80px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+  h1 { font-size:26px; margin:0 0 6px; text-wrap:balance; }
+  h2 { font-size:20px; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:16px; margin:26px 0 8px; }
+  h4 { font-size:14.5px; margin:22px 0 6px; color:var(--muted); letter-spacing:.02em; }
+  p, li { font-size:15px; }
+  .meta { color:var(--muted); font-size:14px; margin-bottom:18px; }
+  .badge { display:inline-block; font-size:12px; font-weight:600; padding:1px 8px; border-radius:999px; white-space:nowrap; }
+  .ok { background:var(--ok-bg); color:var(--ok); }
+  .draft { background:var(--draft-bg); color:var(--draft); }
+  .todo { background:var(--todo-bg); color:var(--todo); }
+  .fact { background:var(--fact-bg); color:var(--fact); }
+  .pur { background:var(--purple-bg); color:var(--purple); }
+  .tbl { overflow-x:auto; margin:12px 0 18px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); font-weight:600; white-space:nowrap; }
+  td.m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12.5px; white-space:nowrap; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12.5px;
+         background:var(--soft); padding:1px 5px; border-radius:4px; word-break:break-all; }
+  pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12.5px; line-height:1.5;
+        background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:12px 14px; overflow-x:auto; }
+  pre code { background:none; padding:0; }
+  .box { border:1px solid var(--line); border-left:4px solid var(--fact); background:var(--soft); padding:12px 16px; border-radius:6px; margin:14px 0; font-size:14px; }
+  .box.warn { border-left-color:var(--draft); }
+  .box.danger { border-left-color:var(--todo); }
+  .toc { background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:12px 20px; font-size:14px; }
+  .toc ol { margin:6px 0; padding-left:20px; }
+  .small { font-size:13px; color:var(--muted); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin:16px 0; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:12px 14px; background:var(--soft); }
+  .card .n { font-size:24px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .card .l { font-size:13px; color:var(--muted); }
+  /* 담당 칩 */
+  .who { display:inline-block; font-size:12px; font-weight:700; padding:1px 8px; border-radius:4px; white-space:nowrap; }
+  .who.jp { background:var(--purple-bg); color:var(--purple); }
+  .who.dj { background:var(--fact-bg); color:var(--fact); }
+  .who.both { background:var(--ok-bg); color:var(--ok); }
+  /* 작업 카드 */
+  .task { border:1px solid var(--line); border-left:4px solid var(--purple); border-radius:8px; padding:12px 16px 14px; margin:14px 0; }
+  .task.dj { border-left-color:var(--fact); }
+  .task.both { border-left-color:var(--ok); }
+  .task header { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:baseline; }
+  .task .tid { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight:700; font-size:13px; }
+  .task h3 { margin:0; font-size:15.5px; }
+  .task .when { color:var(--muted); font-size:13px; margin-left:auto; white-space:nowrap; }
+  dl.kv { display:grid; grid-template-columns:92px 1fr; gap:6px 12px; margin:10px 0 0; font-size:13.5px; }
+  dl.kv dt { color:var(--muted); font-weight:600; }
+  dl.kv dd { margin:0; min-width:0; }
+  dl.kv ul, dl.kv ol { margin:0; padding-left:18px; }
+  dl.kv li { font-size:13.5px; margin:2px 0; }
+  @media (max-width:600px) { dl.kv { grid-template-columns:1fr; } .task .when { margin-left:0; } }
+  .phase { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:baseline; }
+  .phase .range { font-size:13px; color:var(--muted); font-weight:500; }
+  .cut li { margin:3px 0; }
+  a { color:var(--fact); }
+  a:focus-visible, button:focus-visible { outline:2px solid var(--fact); outline-offset:2px; }
+</style>
+</head>
+<body>
+<p class="meta">작성 2026-10-19 (월) · 브랜치 <code>docs/impl-plan</code> · 기준: <a href="../api/index.html">API 명세 초안</a>(PR #11) · <code>feat/data-pipeline</code>(PR #10) · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/">Figma</a> 화면 01~05 · 담당 <span class="who dj">dj</span> 프론트엔드 · <span class="who jp">jp</span> 백엔드·데이터</p>
+<h1>구현 계획 — 로그인 · 로드맵 · 자격증 · 캘린더, 그다음 이수 · 포트폴리오 · 챗봇</h1>
+<p>지금까지 정한 것(결정 1~43, 명세 A1~A7·B1~B10)과 오늘 답한 것(C1~C18, §2)을 작업 단위로 쪼갠 문서입니다. 작업은 ID로 부르고(BE-04, FE-06 …), 브랜치와 PR 제목에 ID를 붙입니다. 각 작업에는 만들 파일, 다른 작업이 기대는 인터페이스, 통과해야 하는 테스트를 적었습니다. 코드 본문은 적지 않았습니다. 구현자가 정할 수 없는 것만 정했습니다.</p>
+
+<div class="cards">
+  <div class="card"><div class="n">11-06</div><div class="l">중간보고서 — 화면 01~05 전부 동작 (C1)</div></div>
+  <div class="card"><div class="n">12-11</div><div class="l">최종보고서 — 이수·진행률 · PDF · 챗봇 (C2)</div></div>
+  <div class="card"><div class="n">12-18</div><div class="l">본선 발표·시연</div></div>
+  <div class="card"><div class="n">41</div><div class="l">작업 (jp 16 · dj 14 · 함께 11)</div></div>
+  <div class="card"><div class="n">6</div><div class="l">통합 체크포인트 INT-1~6</div></div>
+  <div class="card"><div class="n">18</div><div class="l">오늘 정한 결정 C1~C18</div></div>
+</div>
+
+<div class="toc"><b>목차</b>
+<ol>
+  <li><a href="#weeks">한눈에 보기 — 주차별</a></li>
+  <li><a href="#decisions">범위와 결정 (C1~C18) · 범위 밖 · 줄이는 순서</a></li>
+  <li><a href="#arch">구조 — 저장소 · 요청 흐름 · 인증 흐름</a></li>
+  <li><a href="#rules">공통 규칙 — 브랜치 · 명세 우선 · 완료 기준 · 환경변수</a></li>
+  <li><a href="#tasks">작업 목록 (Phase 0~9)</a></li>
+  <li><a href="#int">통합 체크포인트</a></li>
+  <li><a href="#risks">위험과 대응</a></li>
+  <li><a href="#confirm">jp · dj가 확인할 것</a></li>
+  <li><a href="#refs">참고</a></li>
+</ol></div>
+
+<!-- ───────────────────────── 1 -->
+<h2 id="weeks">1. 한눈에 보기 — 주차별</h2>
+<p class="small">근무일 기준. 10-19~11-06은 15근무일에 사람당 약 18일치가 들어 있어 주말 하루이틀이 필요합니다. 밀리면 §2의 "줄이는 순서"대로 자릅니다. 날짜는 목표이고, 의존 관계(각 작업의 "의존")가 우선입니다.</p>
+<div class="tbl"><table>
+<tr><th>주</th><th>날짜</th><th><span class="who jp">jp</span> 백엔드·데이터·운영</th><th><span class="who dj">dj</span> 프론트·디자인</th><th>함께</th></tr>
+<tr><td>W1</td><td>10-19 월 ~ 10-25 일</td><td>T0 병합 · BE-01 골격 · BE-02 마이그레이션 0004 · DATA-01 메일 경로 · BE-03 보안·메일러 · BE-04 /auth · BE-05 /me</td><td>FE-01 스캐폴드 · FE-02 클라이언트·목·셸 · DES-01 Figma 보완 · FE-03 소개·로그인 · FE-04 가입 · FE-05 재설정·설정</td><td>OPS-01 CI(10-21) · <b>INT-1</b> 인증(10-26 일)</td></tr>
+<tr><td>W2</td><td>10-26 월 ~ 11-01 일</td><td>BE-06 학과·직무·로드맵 · BE-07 자격증 · OPS-02a 서버 준비(10-27~28) · BE-08 캘린더</td><td>FE-06 로드맵 · FE-07 자격증 · OPS-03 Vercel 설정(10-28) · FE-08 캘린더</td><td><b>INT-2</b> 로드맵·자격증(10-30 금)</td></tr>
+<tr><td>W3</td><td>11-02 월 ~ 11-06 금</td><td>OPS-02b 배포·적재 · OPS-04 시연 데이터 · DOC-01 보고서</td><td>FE-09 일정 모달 · INT-3 e2e · DOC-01 캡처</td><td><b>INT-3</b> 전체(11-03) · 11-05 버그 수정 · <b>11-06 제출</b></td></tr>
+<tr><td>W4</td><td>11-09 월 ~ 11-15 일</td><td>BE-09 이수·진행률·자격증 상태</td><td>FE-10 마이페이지 내 진행</td><td><b>INT-4</b>(11-14) · 11-12 본선 결과 → Phase 8 착수 여부</td></tr>
+<tr><td>W5</td><td>11-16 월 ~ 11-22 일</td><td>BE-10 포트폴리오 PDF · (조건부) DATA-03 타 학교</td><td>FE-11 PDF 저장 UI</td><td><b>INT-5</b>(11-21)</td></tr>
+<tr><td>W6</td><td>11-23 월 ~ 11-29 일</td><td>DATA-02 공지·학사일정 수집 · BE-11 /chat</td><td>FE-12 챗봇 패널</td><td>—</td></tr>
+<tr><td>W7</td><td>11-30 월 ~ 12-06 일</td><td>BE-11 마무리 · QA-01</td><td>FE-12 마무리 · QA-01</td><td><b>INT-6</b>(12-03) · QA-01 버그 배시(12-04~05)</td></tr>
+<tr><td>W8</td><td>12-07 월 ~ 12-11 금</td><td colspan="2">DOC-02 최종보고서 · 발표 자료 · 안정화</td><td><b>12-11 제출</b></td></tr>
+<tr><td>W9</td><td>12-14 월 ~ 12-18 금</td><td colspan="2">리허설 2회(12-15·12-17) · 데이터 갱신(12-16)</td><td><b>12-18 본선</b></td></tr>
+</table></div>
+
+<!-- ───────────────────────── 2 -->
+<h2 id="decisions">2. 범위와 결정</h2>
+<h3>오늘(10-19) 정한 것 C1~C18</h3>
+<p class="small">C1~C9는 dj가 답한 것, C10~C18은 계획을 짜며 정한 기본값입니다. 기본값에 이의가 있으면 PR 코멘트로 바꿉니다.</p>
+<div class="tbl"><table>
+<tr><th>#</th><th>주제</th><th>결정</th><th>영향</th></tr>
+<tr><td>C1</td><td>11-06 범위</td><td><b>화면 01~05 전부</b>: 로그인·가입, 로드맵, 자격증 카드·상세, 캘린더(추가·조회·색 진하기)</td><td>Phase 0~4. 2부 기능은 11-06 이후</td></tr>
+<tr><td>C2</td><td>12-11 범위</td><td>이수 체크 + 졸업요건 진행률 · 취득 자격증 입력 · 포트폴리오 PDF · <b>학교 공지·학사일정 챗봇</b> · (조건부) 타 학교(배화·숭의) 학과</td><td>Phase 5~8. <b>밖</b>: 추천 엔진(/me/recommendations·/me/todo), 대외활동, AI 초안·다듬기, 사람인 공고, 3D 걷기·학교용 리포트</td></tr>
+<tr><td>C3</td><td>마이페이지</td><td><b>설정 + 내 진행</b>. 설정: 학과·입학년도·학년·직무·비밀번호·탈퇴. 내 진행: 이수 체크·진행률·취득 자격증(Phase 5에서 열림)</td><td>FE-05, FE-10</td></tr>
+<tr><td>C4</td><td>로그인 후 홈</td><td><b>홈 없음</b>. 로그인하면 <code>/roadmap</code>. 로고 클릭 = 로그인 중이면 <code>/roadmap</code>, 아니면 <code>/</code>(소개)</td><td>Figma 02 프레임은 헤더 상태만 참고. 라우트 §3</td></tr>
+<tr><td>C5</td><td>프론트 언어</td><td><b>TypeScript</b>. <code>docs/api/openapi.yaml</code> → <code>openapi-typescript</code>로 타입 생성, CI에서 동기화 검사</td><td>FE-01, OPS-01</td></tr>
+<tr><td>C6</td><td>인증 메일</td><td>발신 = <b>학교 Microsoft 365 계정 SMTP</b> 시도 → 안 되면 Gmail 앱 비밀번호. 개발은 Mailpit(가짜 메일함), SMTP 설정 없으면 콘솔 출력</td><td>DATA-01, BE-03. 위험 R1</td></tr>
+<tr><td>C7</td><td>배포</td><td><b>프론트 Vercel + 백엔드 VM 1대</b>(docker compose: db·api·caddy). Vercel rewrites로 <code>/api/*</code>를 VM으로 넘겨 같은 출처 쿠키 인증을 명세 그대로 유지</td><td>OPS-02, OPS-03. 위험 R3·R6</td></tr>
+<tr><td>C8</td><td>챗봇</td><td><b>명지 공지사항·학사공지·학사일정 Q&amp;A</b>. 수집(파이프라인) → 검색(pg_trgm) → FactChat이 발췌만 근거로 답 + 출처. 대화 저장 안 함. AI 답변은 키 + AI 전송 동의가 있을 때만, 아니면 검색 결과만</td><td>DATA-02, BE-11, FE-12. 결정 42(시연 때만 AI) 유지</td></tr>
+<tr><td>C9</td><td>포트폴리오 PDF</td><td>내용 = 기본 정보 · 이수 과목(학기별) · 졸업요건 진행률 · 남은 학기 로드맵 · <b>취득 자격증</b> · 고지. 렌더 = 서버 Jinja2 → Chromium(Playwright). 파일은 보관하지 않고 스냅샷만</td><td>취득 자격증 입력(PUT /me/certs)이 12-11 범위에 들어옴 → BE-09, FE-10</td></tr>
+<tr><td>C10</td><td>B10 확정</td><td>캘린더 자격증 일정 ↔ 내 자격증 상태 <b>연동 안 함</b></td><td>작업 없음</td></tr>
+<tr><td>C11</td><td>명세 추가</td><td><code>GET /health</code>(system), <code>POST /chat</code>. <b>openapi.yaml을 먼저 고치고</b> 구현</td><td>BE-01, BE-11</td></tr>
+<tr><td>C12</td><td>캘린더 그리드</td><td>일요일 시작, 항상 6주(42일). 칸에 칩 2개까지 + "+n"</td><td>FE-08</td></tr>
+<tr><td>C13</td><td>계절학기 과목</td><td>해당 학년·학기 칩 안에 두고 '계절' 배지</td><td>BE-06, FE-06</td></tr>
+<tr><td>C14</td><td>로그인 잠금 저장</td><td><code>users.failed_logins</code> · <code>users.locked_until</code> 칼럼 (0004에 포함)</td><td>BE-02, BE-04</td></tr>
+<tr><td>C15</td><td>refresh 회전</td><td>서버: 회전된 토큰은 30초 유예 안에 한 번 더 받아줌. 프론트: 동시에 401이 나도 refresh는 1회만(단일 비행)</td><td>BE-04, FE-02. 탭 2개 열었을 때 로그아웃 튕김 방지</td></tr>
+<tr><td>C16</td><td>이수 체크 위치</td><td>정본 UI는 마이페이지 '내 진행'(목록 통째로 저장). 로드맵은 '이수' 표시만</td><td>FE-10</td></tr>
+<tr><td>C17</td><td>목 서버</td><td>프론트는 MSW 목(명세 예시 데이터)으로 먼저 만들고, INT-1부터 실제 API</td><td>FE-02</td></tr>
+<tr><td>C18</td><td>Git</td><td>브랜치 <code>feat/BE-04-auth</code>처럼 ID 포함 → PR 제목에 ID → 상대가 24시간 안에 리뷰 → squash merge. force push 금지 유지</td><td>§4</td></tr>
+</table></div>
+
+<h3>11-06이 밀릴 때 줄이는 순서</h3>
+<ol class="cut">
+  <li>비밀번호 재설정(FE-05 앞부분, BE-04의 <code>/auth/password/reset</code>) → 11-06 이후</li>
+  <li>다른 학과 구경(A5) → 내 학과 고정(학과 Select 비활성)</li>
+  <li>일정 수정(PATCH) → 삭제 후 다시 추가</li>
+  <li>자격증 이름 검색(<code>/certs?q=</code>) → 학과 안내 자격 목록에서 고르기</li>
+  <li>캘린더 종류 필터, 월 범위 밖 날짜 표시</li>
+</ol>
+<div class="box warn"><b>A1(비밀번호 로그인)은 v2 결정 9를 바꾸는 것</b>이라 jp 확정이 먼저입니다(T0). 만약 "로그인도 인증번호로"로 되돌리면: BE-04에서 비밀번호 관련 경로 3개가 빠지고 <code>/auth/login</code>이 인증번호 확인으로 바뀌며, FE-03 로그인 모달이 이메일 → 인증번호 2단계가 됩니다. 나머지 작업은 그대로입니다.</div>
+
+<!-- ───────────────────────── 3 -->
+<h2 id="arch">3. 구조</h2>
+<h3>저장소 (한 저장소, 세 덩어리)</h3>
+<pre>ai-one/
+  docs/            api/openapi.yaml(계약) · api/index.html · plan/(이 문서) · dev-setup.md · ops.md(OPS-02)
+  data/            기준 데이터 정본(Git). DB는 pipeline.load의 사본
+  pipeline/        수집·변환·적재 (있음) + sources/mjc_notices.py (DATA-02)
+  server/          FastAPI
+    main.py        create_app() — /api/v1, 오류 봉투, 라우터 등록
+    core/          settings.py · errors.py · security.py · deps.py · cookies.py · mailer.py
+    api/           health.py · auth.py · me.py · catalog.py · certs.py · events.py · portfolio.py · chat.py
+    services/      auth.py · jobs.py · catalog.py · roadmap.py · certs.py · rounds.py · calendar.py · progress.py · portfolio.py · chat.py
+    templates/     portfolio.html (Jinja2)
+    db/models.py   표 17개 + 0004(4표·3칼럼) + 0005(school_notices)
+    migrations/    Alembic
+  tests/           기존 189 + tests/api/*.py (TestClient + 테스트 DB)
+  web/             Vite + React 19 + TypeScript + Tailwind 4
+    src/api/       client.ts(fetch 래퍼·refresh) · schema.d.ts(생성) · types.ts · queries.ts(TanStack Query 훅)
+    src/app/       routes.tsx · AppShell.tsx · RequireAuth.tsx
+    src/components/  Header · Logo · NavTab · ui/{Button,Select,Modal} · SemesterChip · CourseRow · CertCard · CalendarDay · EventChip
+    src/features/  auth/ · me/ · catalog/ · roadmap/ · certs/ · calendar/ · chat/ · portfolio/
+    src/pages/     IntroPage · SignupPage · ResetPasswordPage · RoadmapPage · CertsPage · CalendarPage · MyPage
+    src/lib/       terms.ts · calendar.ts (순수 함수 + 테스트)
+    src/mocks/     MSW 핸들러 + 예시 데이터 (C17)
+    e2e/smoke.spec.ts  Playwright
+    vercel.json    rewrites (OPS-03)
+  docker-compose.yml        개발: db · app · api(uvicorn --reload) · mailpit
+  docker-compose.prod.yml   운영: db · api · caddy (OPS-02)
+  .github/workflows/        api.yml · web.yml (OPS-01)</pre>
+
+<h3>요청 흐름</h3>
+<pre>개발   브라우저 → Vite 5173 ──/api/*──▶ FastAPI 8000 (uvicorn --reload, 컨테이너) ──▶ PostgreSQL 5435
+                                         └─ 메일 → Mailpit 1025 (받은 메일은 http://localhost:8025)
+운영   브라우저 → Vercel(web 정적 빌드) ──rewrite /api/*──▶ https://&lt;api-domain&gt; Caddy 443 ──▶ api 8000 ──▶ db
+                                                                                            └─ 메일 → SMTP (C6)
+                                                                                            └─ 챗봇 → FactChat 게이트웨이
+쿠키   access_token(Path=/api, 15분) · refresh_token(Path=/api/v1/auth, 14일) — 두 환경 모두 브라우저 입장에선 같은 출처</pre>
+
+<h3>인증 흐름 (A1 · B2 · C15)</h3>
+<pre>가입    이메일 ─POST /auth/email/code─▶ 학교 판별 · 6자리 코드 메일 ─POST /auth/email/verify─▶ verify_token(30분) + 학과·입학년도 목록
+        ─POST /auth/signup(verify_token · 비밀번호 · 학과 · 입학년도 · 동의)─▶ 201 Me + Set-Cookie 2개
+로그인  POST /auth/login(email · password) → 5회 실패 시 15분 잠금 → Set-Cookie 2개
+갱신    401 TOKEN_EXPIRED → 프론트가 POST /auth/refresh 1회(단일 비행) → 새 쿠키 2개(회전, 30초 유예) → 원래 요청 재시도
+        refresh도 401 → 프론트 세션 비움 → /(소개) + 로그인 모달
+로그아웃 POST /auth/logout → refresh 폐기 · 쿠키 삭제     비밀번호 재설정·변경 → 그 사용자의 refresh 전부 폐기</pre>
+
+<h3>라우트 (C4)</h3>
+<div class="tbl"><table>
+<tr><th>경로</th><th>화면</th><th>접근</th><th>비고</th></tr>
+<tr><td class="m">/</td><td>소개 페이지 (Figma 01) + 로그인 모달(01b)</td><td>로그아웃</td><td>로그인 상태면 <code>/roadmap</code>으로. <code>?next=</code>로 돌아갈 곳 유지</td></tr>
+<tr><td class="m">/signup · /reset-password</td><td>가입 3단계 · 비밀번호 재설정 (DES-01)</td><td>로그아웃</td><td></td></tr>
+<tr><td class="m">/roadmap</td><td>로드맵 (03a/03b)</td><td>로그인</td><td><code>?dept=&amp;year=&amp;job=&amp;term=</code> 상태를 URL에</td></tr>
+<tr><td class="m">/certs</td><td>자격증 (04)</td><td>로그인</td><td><code>?dept=&amp;year=&amp;job=&amp;cert=</code></td></tr>
+<tr><td class="m">/calendar</td><td>캘린더 (05)</td><td>로그인</td><td><code>?month=2026-11</code> · <code>?add=cert&amp;cert_id=&amp;round_id=&amp;phase=</code>로 모달 열기</td></tr>
+<tr><td class="m">/me</td><td>마이페이지 — 설정 | 내 진행 (C3)</td><td>로그인</td><td>'내 진행' 탭은 Phase 5에서 열림</td></tr>
+</table></div>
+
+<!-- ───────────────────────── 4 -->
+<h2 id="rules">4. 공통 규칙</h2>
+<div class="tbl"><table>
+<tr><th>규칙</th><th>내용</th></tr>
+<tr><td>브랜치 · PR (C18)</td><td>작업마다 브랜치 <code>feat/&lt;ID&gt;-짧은이름</code>(예 <code>feat/BE-04-auth</code>, <code>ops/OPS-02-vm</code>). PR 제목 <code>feat(api): BE-04 /auth …</code>. 상대가 24시간 안에 리뷰 → squash merge. main에 직접 커밋·force push 금지. PR이 하루 넘게 열려 있으면 작업을 더 쪼갠다</td></tr>
+<tr><td>명세가 먼저</td><td>API를 바꾸거나 더하면 <b><code>docs/api/openapi.yaml</code> PR을 먼저</b> 올리고(상대 승인), 프론트는 <code>npm run gen:api</code>, 백엔드는 계약 테스트의 <code>PENDING</code> 목록을 갱신한다. 응답 모양은 명세의 스키마가 정본이고 이 문서는 그걸 반복하지 않는다</td></tr>
+<tr><td>완료 기준 (DoD)</td><td>① 그 작업의 테스트가 통과 (백엔드 <code>docker compose run --rm app pytest -q</code>, 프론트 <code>npm run test &amp;&amp; npm run build</code>) ② CI 초록 ③ 리뷰 1명 ④ 명세와 일치(계약 테스트·타입 생성 diff 없음) ⑤ 명령이 바뀌면 <code>docs/dev-setup.md</code> 갱신</td></tr>
+<tr><td>테스트 기준</td><td>백엔드: 엔드포인트마다 성공 1개 + 명세에 적힌 오류 코드마다 1개. 날짜·점수·정렬 같은 순수 함수(<code>day_loads</code>, <code>round_status</code>, <code>job_key</code>, <code>resolve_curriculum</code>)는 단위 테스트로 값까지 고정. 오늘 날짜는 <code>today</code> 의존성으로 주입해 2026-10-18 기준으로 테스트. 프론트: <code>lib/</code> 순수 함수는 전부, 화면은 MSW로 흐름 1개씩, e2e smoke 1개(INT-3)</td></tr>
+<tr><td>데이터 기준일</td><td>테스트·예시는 <code>feat/data-pipeline</code> 데이터(2026 교과과정표·Q-Net 2026 일정) 값을 그대로 쓴다. 숫자가 바뀌면 테스트도 같이 바꾼다</td></tr>
+<tr><td>비밀 값</td><td><code>.env</code>에만. 로그·커밋·테스트 fixture에 키·비밀번호·인증번호를 남기지 않는다. 테스트는 <code>outbox</code>(메일러의 메모리 사서함)에서 코드를 꺼낸다</td></tr>
+<tr><td>학교 섞임 방지</td><td>모든 조회는 세션의 <code>school_id</code>. 다른 학교 <code>dept_id</code>·다른 사람의 <code>event_id</code>는 404. 이를 테스트로 고정(BE-06, BE-08)</td></tr>
+</table></div>
+
+<h3>환경변수 (백엔드)</h3>
+<div class="tbl"><table>
+<tr><th>키</th><th>개발(compose)</th><th>운영(VM .env)</th><th>쓰는 곳</th></tr>
+<tr><td class="m">DATABASE_URL · TEST_DATABASE_URL</td><td>있음</td><td>db 컨테이너 + 임의 비밀번호</td><td>deps.get_db · tests</td></tr>
+<tr><td class="m">JWT_SECRET</td><td>dev 고정값</td><td>32바이트 난수</td><td>security</td></tr>
+<tr><td class="m">COOKIE_SECURE</td><td>false</td><td>true</td><td>cookies</td></tr>
+<tr><td class="m">ACCESS_TTL_SECONDS=900 · REFRESH_TTL_SECONDS=1209600 · REFRESH_GRACE_SECONDS=30</td><td>기본값</td><td>기본값</td><td>security · auth</td></tr>
+<tr><td class="m">SMTP_HOST · SMTP_PORT · SMTP_USER · SMTP_PASSWORD · SMTP_FROM · SMTP_FROM_NAME · SMTP_USE_TLS</td><td>mailpit · 1025 · TLS off</td><td>DATA-01 결과</td><td>mailer. HOST 비면 콘솔 출력</td></tr>
+<tr><td class="m">FACTCHAT_BASE_URL · FACTCHAT_API_KEY · FACTCHAT_MODEL</td><td>비움(AI 꺼짐)</td><td>시연 때만(결정 42)</td><td>services/chat</td></tr>
+<tr><td class="m">APP_ENV</td><td>dev</td><td>prod</td><td>/docs 노출 여부(prod에서는 끔)</td></tr>
+<tr><td class="m">DATA_GO_KR_KEY</td><td>수집 때만</td><td>수집 때만</td><td>pipeline</td></tr>
+</table></div>
+<p class="small">프론트는 <code>VITE_USE_MOCKS</code>(개발 중 true/false) 하나만 씁니다. API 주소는 상대 경로 <code>/api/v1</code>이라 환경별 설정이 없습니다.</p>
+
+<!-- ───────────────────────── 5 -->
+<h2 id="tasks">5. 작업 목록</h2>
+<p class="small">카드의 "제공"은 다른 작업이 import하거나 호출하는 이름이고, "사용"은 앞 작업이 제공한 것입니다. 이름이 바뀌면 양쪽 작업 카드를 같이 고칩니다. 테스트 이름은 그대로 파일에 씁니다.</p>
+
+<h3 class="phase" id="p0">Phase 0 — 기반 <span class="range">10-19 월 ~ 10-21 수</span></h3>
+
+<section class="task both" id="T0">
+<header><span class="tid">T0</span><h3>기준선 병합 · A1 확정</h3><span class="who jp">jp</span><span class="when">10-19 · 0.3일</span></header>
+<dl class="kv">
+<dt>목표</dt><dd>main이 파이프라인 + 명세를 갖게 한다. 이후 모든 브랜치는 main에서 딴다.</dd>
+<dt>단계</dt><dd><ol>
+<li>PR #10 <code>feat/data-pipeline</code> → main squash merge (리뷰: dj가 <code>docs/dev-setup.md</code>대로 띄워 보고 189 테스트 통과 확인).</li>
+<li>PR #11 <code>docs/api-spec</code>: A1(이메일+비밀번호 로그인)에 jp가 코멘트로 확정 → merge. 반대면 §2 상자대로 BE-04·FE-03 범위를 바꾼다.</li>
+<li>이 문서 PR(<code>docs/impl-plan</code>) merge. <code>docs/index.html</code> 목차에 링크.</li>
+</ol></dd>
+<dt>완료 기준</dt><dd>main에서 <code>docker compose run --rm app pytest -q</code> → 189 passed. <code>docs/api/openapi.yaml</code> 존재.</dd>
+</dl></section>
+
+<section class="task" id="BE-01">
+<header><span class="tid">BE-01</span><h3>FastAPI 골격 · 오류 봉투 · 명세 계약 테스트</h3><span class="who jp">jp</span><span class="when">10-19 ~ 10-20 · 1.5일</span></header>
+<dl class="kv">
+<dt>목표</dt><dd>이후 모든 라우터가 같은 방식으로 붙고, 명세에 없는 경로가 생기면 테스트가 잡는다.</dd>
+<dt>파일</dt><dd><ul>
+<li>만듦 <code>server/main.py</code> — <code>create_app() -&gt; FastAPI</code>: <code>openapi_url="/api/v1/openapi.json"</code>, <code>docs_url</code>은 APP_ENV=prod면 None, 라우터는 모두 prefix <code>/api/v1</code>, <code>install_handlers(app)</code>. 모듈 끝에 <code>app = create_app()</code>.</li>
+<li>만듦 <code>server/core/settings.py</code> — §4 환경변수를 읽는 <code>Settings</code>(dataclass) + <code>settings</code>. 기존 <code>pipeline/env.py</code>의 <code>load_env</code> 재사용.</li>
+<li>만듦 <code>server/core/errors.py</code> — <code>class ApiError(Exception)</code>: <code>(status: int, code: str, message: str, fields: dict[str,str]|None=None, details: dict|None=None)</code>. <code>install_handlers(app)</code>: ApiError → 명세 <code>Error</code> 봉투 · <code>RequestValidationError</code> → 400 <code>VALIDATION_FAILED</code>(fields = "loc를 점으로 이은 경로": msg) · <code>HTTPException</code> 404/405 → <code>NOT_FOUND</code>/<code>METHOD_NOT_ALLOWED</code> · 그 밖의 예외 → 500 <code>INTERNAL</code>(메시지 고정 "잠시 후 다시 시도해 주세요.").</li>
+<li>만듦 <code>server/core/deps.py</code> — <code>get_db() -&gt; Iterator[Session]</code>(<code>sessionmaker(expire_on_commit=False)</code>), <code>today_dep() -&gt; date</code>(테스트에서 override).</li>
+<li>만듦 <code>server/api/health.py</code> — <code>GET /health</code> → <code>{"status":"ok","db":true}</code>(DB <code>SELECT 1</code> 실패 시 <code>db:false</code>, 그래도 200). 인증 없음.</li>
+<li>수정 <code>pyproject.toml</code> — deps: <code>fastapi[standard]&gt;=0.115</code>, <code>pyjwt&gt;=2.9</code>, <code>argon2-cffi&gt;=23</code>, <code>jinja2&gt;=3.1</code>; dev: <code>pyyaml</code>. <code>docker compose build app</code> 필요.</li>
+<li>수정 <code>docker-compose.yml</code> — 서비스 <code>api</code>(build ., <code>uvicorn server.main:app --host 0.0.0.0 --port 8000 --reload</code>, 8000:8000, 볼륨 <code>.:/app</code>, env는 app과 같음 + <code>SMTP_HOST=mailpit SMTP_PORT=1025 SMTP_USE_TLS=false</code>) · 서비스 <code>mailpit</code>(<code>axllent/mailpit</code>, 8025:8025, 1025:1025).</li>
+<li>수정 <code>docs/api/openapi.yaml</code> — <code>/health</code>(tags system, security []) 추가 (C11).</li>
+<li>테스트 <code>tests/api/conftest.py</code> — <code>app</code>(설정 override: TEST_DATABASE_URL, JWT_SECRET="test", COOKIE_SECURE=False, SMTP_HOST=""), <code>client</code>(TestClient, 쿠키 유지), <code>seeded</code>(scope=session: <code>tests/db/conftest.engine</code> 방식으로 alembic upgrade 후 <code>pipeline.load</code>의 적재 함수 1회 호출 — 함수 이름은 모듈 확인), <code>db</code>(function: 끝날 때 <code>TRUNCATE users, email_verifications CASCADE</code>).</li>
+<li>테스트 <code>tests/api/test_health.py</code>, <code>tests/api/test_errors.py</code>, <code>tests/api/test_openapi_contract.py</code>.</li>
+</ul></dd>
+<dt>제공</dt><dd><code>ApiError</code> · <code>get_db</code> · <code>today_dep</code> · <code>settings</code> · 라우터 등록 규칙(<code>server/api/&lt;name&gt;.py</code>에 <code>router = APIRouter(prefix="/…", tags=[…])</code>, <code>main.py</code>에서 include) · conftest 픽스처.</dd>
+<dt>테스트</dt><dd><ul>
+<li><code>test_health_ok</code>: 200, <code>{"status":"ok","db":True}</code>.</li>
+<li><code>test_not_found_envelope</code>: <code>GET /api/v1/nope</code> → 404, <code>body["error"]["code"]=="NOT_FOUND"</code>.</li>
+<li><code>test_spec_routes_mounted</code>: <code>openapi.yaml</code>의 (method, "/api/v1"+path) 집합에서 <code>PENDING</code>(아직 안 만든 경로 집합, 처음엔 health 빼고 전부)을 뺀 것이 전부 app 라우트에 있다.</li>
+<li><code>test_pending_not_mounted</code>: PENDING 경로는 아직 없다 (경로를 만들면 PENDING에서 지우도록 강제).</li>
+<li><code>test_no_undocumented_routes</code>: <code>/api/v1</code> 아래 app 라우트(openapi.json·docs 제외)는 전부 명세에 있다.</li>
+</ul></dd>
+<dt>완료 기준</dt><dd><code>docker compose up -d db api</code> 후 <code>curl localhost:8000/api/v1/health</code> → ok. <code>pytest tests/api -q</code> 통과. 커밋 <code>feat(api): BE-01 FastAPI 골격 · 오류 봉투 · 계약 테스트</code>.</dd>
+</dl></section>
+
+<section class="task" id="BE-02">
+<header><span class="tid">BE-02</span><h3>마이그레이션 0004 — 비밀번호 · 인증번호 · refresh · 캘린더</h3><span class="who jp">jp</span><span class="when">10-20 · 1일</span></header>
+<dl class="kv">
+<dt>목표</dt><dd>명세 §6의 DDL + C14를 표로 만든다. 사용자 데이터가 아직 없어 <code>password_hash NOT NULL</code>을 바로 건다.</dd>
+<dt>파일</dt><dd><ul>
+<li>수정 <code>server/db/models.py</code> — <code>User</code> += <code>password_hash: str</code>(String(255)), <code>failed_logins: int</code>(SmallInteger, default 0), <code>locked_until: datetime|None</code>. 새 모델 <code>EmailVerification</code>(PK email+purpose, code_hash, expires_at, attempts, resend_at, locked_until, verified_at), <code>AuthRefreshToken</code>(token_id, user_id FK CASCADE, token_hash unique, expires_at, revoked_at, created_at), <code>UserEvent</code>(event_id, user_id FK CASCADE index, kind CHECK cert|project, title, cert_id FK SET NULL, round_id FK SET NULL, round_phase CHECK written|practical, period DATERANGE, key_date, memo, created_at, updated_at, CHECK period 또는 key_date, CHECK kind='cert' OR (cert_id IS NULL AND round_id IS NULL), GiST(period)).</li>
+<li>만듦 <code>server/migrations/versions/0004_auth_calendar.py</code> — autogenerate 후 눈으로 확인(daterange·GiST·CHECK는 손으로).</li>
+<li>테스트 <code>tests/db/test_schema.py</code> += <code>test_0004_tables_exist</code>, <code>test_user_events_rejects_cert_id_on_project</code>(IntegrityError), <code>test_user_events_requires_period_or_key_date</code>.</li>
+</ul></dd>
+<dt>제공</dt><dd>모델 <code>EmailVerification</code> · <code>AuthRefreshToken</code> · <code>UserEvent</code> · User 칼럼 3개.</dd>
+<dt>완료 기준</dt><dd><code>alembic upgrade head</code> → <code>pipeline.load</code> 그대로 됨. 테스트 통과. 커밋 <code>feat(db): BE-02 0004 — password_hash · email_verifications · auth_refresh_tokens · user_events</code>.</dd>
+</dl></section>
+
+<section class="task dj" id="FE-01">
+<header><span class="tid">FE-01</span><h3>web/ 스캐폴드 · 디자인 토큰 · 명세 타입 생성</h3><span class="who dj">dj</span><span class="when">10-19 ~ 10-20 · 1일</span></header>
+<dl class="kv">
+<dt>목표</dt><dd>빈 셸이 뜨고, 명세에서 타입이 나오고, 빌드·테스트 명령이 고정된다.</dd>
+<dt>파일</dt><dd><ul>
+<li><code>npm create vite@latest web -- --template react-ts</code>. 의존성: <code>react-router</code> 7 · <code>@tanstack/react-query</code> 5 · <code>date-fns</code> 4. 개발: <code>tailwindcss</code> 4 + <code>@tailwindcss/vite</code> · <code>vitest</code> · <code>@testing-library/react</code> · <code>@testing-library/user-event</code> · <code>jsdom</code> · <code>msw</code> 2 · <code>openapi-typescript</code> 7 · <code>@playwright/test</code> · <code>oxlint</code> · <code>prettier</code>.</li>
+<li><code>web/vite.config.ts</code> — react, tailwindcss, <code>server.proxy = { "/api": "http://localhost:8000" }</code>.</li>
+<li><code>web/src/index.css</code> — <code>@import "tailwindcss"; @theme { --color-accent: #2C5A4E; --color-accent-soft: …; --font-sans: "Noto Sans KR", … }</code>. Figma 변수 컬렉션 "AI:ON color" 값을 그대로. <code>index.html</code>에 Google Fonts Noto Sans KR 링크.</li>
+<li><code>web/package.json</code> scripts — <code>dev</code> · <code>build</code>(<code>tsc -b &amp;&amp; vite build</code>) · <code>test</code>(<code>vitest run</code>) · <code>lint</code> · <code>gen:api</code>(<code>openapi-typescript ../docs/api/openapi.yaml -o src/api/schema.d.ts</code>) · <code>e2e</code>(<code>playwright test</code>).</li>
+<li><code>web/src/api/schema.d.ts</code> 생성해서 커밋. <code>web/src/api/types.ts</code> — <code>export type Me = components["schemas"]["Me"]</code> 식으로 명세 스키마 전부 re-export.</li>
+<li><code>web/src/main.tsx</code> — QueryClientProvider + RouterProvider. <code>web/README.md</code> 명령 3줄. <code>docs/dev-setup.md</code>에 "프론트" 절(node 22+, <code>npm i</code>, <code>npm run dev</code> → http://localhost:5173, API는 <code>docker compose up -d db api mailpit</code>).</li>
+</ul></dd>
+<dt>제공</dt><dd>타입 모듈 <code>@/api/types</code> · 토큰(Tailwind 테마) · 명령.</dd>
+<dt>완료 기준</dt><dd><code>npm run build</code> 성공 · <code>npm run gen:api</code> 재실행 시 diff 없음 · 빈 페이지에 "AI:ON" 로고 텍스트. 커밋 <code>feat(web): FE-01 스캐폴드 · 토큰 · 명세 타입</code>.</dd>
+</dl></section>
+
+<section class="task dj" id="FE-02">
+<header><span class="tid">FE-02</span><h3>API 클라이언트 · 세션 갱신 · MSW 목 · 앱 셸(헤더·라우팅)</h3><span class="who dj">dj</span><span class="when">10-20 ~ 10-21 · 1.5일</span></header>
+<dl class="kv">
+<dt>목표</dt><dd>화면 작업이 모두 이 위에 올라간다. 백엔드가 없어도 목으로 전체 흐름이 돈다(C17).</dd>
+<dt>파일</dt><dd><ul>
+<li><code>src/api/client.ts</code> — <code>class ApiError extends Error { status: number; code: string; fields?: Record&lt;string,string&gt;; details?: Record&lt;string,unknown&gt; }</code>. <code>api&lt;T&gt;(path: string, init?: { method?: string; body?: unknown; signal?: AbortSignal }): Promise&lt;T&gt;</code> — base <code>/api/v1</code>, <code>credentials:"include"</code>, JSON, 204 → undefined, 2xx 아니면 봉투 파싱 → ApiError. 401 + <code>TOKEN_EXPIRED</code> → <code>refreshOnce()</code>(진행 중인 Promise를 공유, C15) → 성공 시 원 요청 1회 재시도, 실패 시 <code>onSessionLost()</code> 호출 후 throw. <code>apiBlob(path, init): Promise&lt;Blob&gt;</code>(PDF용).</li>
+<li><code>src/api/queries.ts</code> — 훅: <code>useMe</code>(key ["me"], retry false, 401이면 data null) · <code>useDepts(program?)</code> · <code>useJobs(deptId, entryYear?)</code> · <code>useRoadmap({deptId, entryYear?, job?})</code> · <code>useDeptCerts({…})</code> · <code>useCert(certId, {deptId?, entryYear?, job?, year?})</code> · <code>useRounds(certId, {year?, upcoming?})</code> · <code>useCertSearch(q)</code> · <code>useEvents({from, to, kind?})</code>. 뮤테이션: <code>useLogin</code> · <code>useLogout</code> · <code>useSignup</code> · <code>usePatchMe</code> · <code>useCreateEvent</code> · <code>useUpdateEvent</code> · <code>useDeleteEvent</code>(성공 시 ["events"] invalidate).</li>
+<li><code>src/mocks/handlers.ts</code>, <code>browser.ts</code>, <code>data/*.ts</code> — 명세 <a href="../api/index.html#examples">예시 응답</a>을 그대로 + 학과 3개(mjc-itc 3년제·mjc-adv-itc 1년·2년제 1개), 메모리 상태(로그인·일정). <code>VITE_USE_MOCKS=true</code>일 때만 시작.</li>
+<li><code>src/app/routes.tsx</code> — §3 라우트. <code>RequireAuth</code>(me null → <code>&lt;Navigate to={"/?next="+pathname}/&gt;</code>), <code>RedirectIfAuthed</code>(<code>/</code>에서 me 있으면 <code>/roadmap</code>). <code>AppShell</code> = Header + Outlet.</li>
+<li><code>src/components/Header.tsx</code>(Figma Header 5:89: 로그아웃 = Logo + 로그인 버튼 / 로그인 = Logo→/roadmap · NavTab 로드맵·자격증·캘린더 · 마이페이지 · 로그아웃), <code>NavTab.tsx</code>(5:6), <code>Logo.tsx</code>(4:28), <code>ui/Button.tsx</code>(4:21 variant primary·secondary·ghost·danger), <code>ui/Select.tsx</code>(4:22 label·options·value·onChange·placeholder·disabled), <code>ui/Modal.tsx</code>(포커스 가둠·Esc·배경 클릭).</li>
+</ul></dd>
+<dt>사용</dt><dd>FE-01 타입.</dd>
+<dt>제공</dt><dd><code>api</code> · <code>apiBlob</code> · <code>ApiError</code> · 훅 전부 · <code>Header</code> · <code>ui/*</code> · 라우트 상수.</dd>
+<dt>테스트</dt><dd><ul>
+<li><code>client.test.ts</code>: 400 봉투 → <code>ApiError.code==="VALIDATION_FAILED"</code>·<code>fields</code> 있음 / 401 TOKEN_EXPIRED → refresh 1회 후 재시도 성공 / 401 두 요청 동시 → refresh 호출 1회 / refresh 401 → <code>onSessionLost</code> 1회.</li>
+<li><code>Header.test.tsx</code>: 로그아웃 상태 "로그인" 버튼만 / 로그인 상태 탭 3개 + 마이페이지 + 로그아웃.</li>
+<li><code>routes.test.tsx</code>: 비로그인 <code>/roadmap</code> → <code>/?next=/roadmap</code>.</li>
+</ul></dd>
+<dt>완료 기준</dt><dd>목 모드로 로그인 → <code>/roadmap</code> 셸 이동. 커밋 <code>feat(web): FE-02 API 클라이언트 · 세션 · MSW 목 · 앱 셸</code>.</dd>
+</dl></section>
+
+<section class="task dj" id="DES-01">
+<header><span class="tid">DES-01</span><h3>Figma 보완 — 가입 · 비밀번호 재설정 · 마이페이지 · 일정 모달</h3><span class="who dj">dj</span><span class="when">10-20 ~ 10-21 · 0.5일</span></header>
+<dl class="kv">
+<dt>목표</dt><dd>Figma에 없는 화면 4개를 기존 컴포넌트(Button 4:21 · Select 4:22 · Header 5:89)로 빠르게 그린다. 코드가 정본이고 Figma는 참고다 — Figma가 늦어도 FE 작업은 명세 예시 데이터로 진행한다.</dd>
+<dt>단계</dt><dd><ol>
+<li>Screens 페이지에 06 가입(3단계: 이메일 → 인증번호 → 비밀번호·학과·입학년도·동의), 07 비밀번호 재설정, 08 마이페이지(설정 | 내 진행 탭), 09 일정 추가 모달(자격증/프로젝트 토글, 회차 선택, 기간, 응시일/마감일).</li>
+<li>05 캘린더: 메모리 폴더의 <code>figma-calendar-build.js</code>를 <code>use_figma</code>로 실행(Starter 플랜 호출 한도에 걸리면 건너뜀).</li>
+<li>프레임 링크를 이 문서 §9에 PR 코멘트로 추가.</li>
+</ol></dd>
+<dt>완료 기준</dt><dd>06~09 프레임 존재. FE-04·FE-05·FE-09가 참고할 수 있다.</dd>
+</dl></section>
+
+<section class="task both" id="OPS-01">
+<header><span class="tid">OPS-01</span><h3>CI — 백엔드 · 프론트</h3><span class="who both">jp · dj</span><span class="when">10-21 · 각 0.3일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd><ul>
+<li>jp <code>.github/workflows/api.yml</code> — 트리거 PR(paths <code>server/**</code> <code>pipeline/**</code> <code>tests/**</code> <code>pyproject.toml</code> <code>docs/api/openapi.yaml</code>). services: <code>postgres:16</code>(aione/aione, DB <code>aione_test</code>). 단계: <code>uv sync</code> → <code>alembic upgrade head</code>(TEST_DATABASE_URL) → <code>pytest -q</code>.</li>
+<li>dj <code>.github/workflows/web.yml</code> — 트리거 PR(paths <code>web/**</code> <code>docs/api/openapi.yaml</code>). node 22. <code>npm ci</code> → <code>npm run gen:api &amp;&amp; git diff --exit-code web/src/api/schema.d.ts</code>(명세-타입 동기화) → <code>tsc -b</code> → <code>vitest run</code> → <code>vite build</code>.</li>
+<li>jp(저장소 소유자): main 보호 — PR 필수 · 리뷰 1 · CI 통과 · squash merge만.</li>
+</ul></dd>
+<dt>완료 기준</dt><dd>테스트 PR에서 두 워크플로 초록.</dd>
+</dl></section>
+
+<h3 class="phase" id="p1">Phase 1 — 인증 <span class="range">10-21 수 ~ 10-26 일</span></h3>
+
+<section class="task" id="DATA-01">
+<header><span class="tid">DATA-01</span><h3>메일 발신 경로 확인 (C6)</h3><span class="who jp">jp</span><span class="when">10-21 · 2시간 타임박스</span></header>
+<dl class="kv">
+<dt>단계</dt><dd><ol>
+<li>파이썬 <code>smtplib</code>로 <code>smtp.office365.com:587</code> STARTTLS + 학교 계정(ID·비밀번호)으로 본인 메일함에 1통 보낸다.</li>
+<li>성공 → <code>SMTP_*</code> 값 확정. 실패(예: <code>535 5.7.139 SmtpClientAuthentication is disabled</code>, 기본 인증 거부) → 학교 정보관리팀에 "SMTP AUTH 활성화" 문의를 넣되 기다리지 않고, 팀 공용 Gmail 계정 + 앱 비밀번호(2단계 인증 후 발급, 16자 공백 제거)로 확정한다. Microsoft가 2025-09에 SMTP AUTH 기본 인증 종료를 예고했던 터라 실패 가능성이 높다. OAuth 방식(Graph Mail.Send)은 앱 등록·관리자 동의가 필요해 이 일정엔 넣지 않는다.</li>
+<li>결과를 <code>docs/dev-setup.md</code> "메일" 절과 <code>.env.example</code>에 적는다. 발신자 이름은 "AI:ON".</li>
+</ol></dd>
+<dt>완료 기준</dt><dd>어느 쪽이든 실제 메일 1통 수신. 결정이 §8 확인 목록에 기록.</dd>
+</dl></section>
+
+<section class="task" id="BE-03">
+<header><span class="tid">BE-03</span><h3>보안 유틸 · 메일러</h3><span class="who jp">jp</span><span class="when">10-21 ~ 10-22 · 1일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd><ul>
+<li>만듦 <code>server/core/security.py</code> — <code>hash_password(pw: str) -&gt; str</code> / <code>verify_password(pw, hashed) -&gt; bool</code>(argon2-cffi <code>PasswordHasher</code> 기본값, B2) · <code>is_strong_password(pw) -&gt; bool</code>(8~64자, 영문 1개 이상 + 숫자 1개 이상) · <code>make_access_token(user_id: int, now: datetime) -&gt; str</code>(HS256, claims <code>sub</code>·<code>type="access"</code>·<code>iat</code>·<code>exp=now+ACCESS_TTL</code>) · <code>decode_access_token(token) -&gt; int</code>(raise <code>TokenExpired</code> / <code>TokenInvalid</code>) · <code>make_verify_token(email, purpose, school_id, now) -&gt; str</code>(30분, <code>type="verify"</code>) · <code>decode_verify_token(token, purpose) -&gt; VerifyClaims</code>(purpose 불일치도 <code>TokenInvalid</code>) · <code>new_refresh_token() -&gt; tuple[str, str]</code>(raw urlsafe 32바이트, sha256 hex) · <code>hash_token(raw) -&gt; str</code> · <code>new_code() -&gt; str</code>(6자리, 앞자리 0 허용) · <code>hash_code(code) -&gt; str</code>.</li>
+<li>만듦 <code>server/core/mailer.py</code> — <code>send_code(to: str, code: str, purpose: Literal["signup","reset_password"]) -&gt; None</code>. <code>SMTP_HOST</code> 있으면 smtplib(587 STARTTLS / 465 SSL / Mailpit은 TLS off), 없으면 <code>print</code> + <code>outbox: list[dict]</code>에 append. 제목 <code>[AI:ON] 인증번호 {code}</code>, 본문에 "10분 안에 입력".</li>
+<li>테스트 <code>tests/api/test_security.py</code>, <code>tests/api/test_mailer.py</code>.</li>
+</ul></dd>
+<dt>제공</dt><dd>위 함수 전부 · <code>mailer.outbox</code>(테스트가 코드를 꺼내는 곳) · 예외 <code>TokenExpired</code>·<code>TokenInvalid</code>.</dd>
+<dt>테스트</dt><dd><ul>
+<li><code>test_verify_password_ok_and_wrong</code> · <code>test_access_token_roundtrip</code> · <code>test_access_token_expired_raises</code>(now+16분) · <code>test_verify_token_purpose_mismatch_raises</code>.</li>
+<li><code>test_is_strong_password</code>: <code>"abcdefg1"</code> True · <code>"abcdefgh"</code> False · <code>"1234567a"*9</code>(72자) False · <code>"한글비밀번호12"</code> False(영문 없음).</li>
+<li><code>test_mailer_without_smtp_uses_outbox</code>: <code>outbox[-1]["to"]</code>·<code>["code"]</code>.</li>
+</ul></dd>
+<dt>완료 기준</dt><dd>테스트 통과. 커밋 <code>feat(api): BE-03 비밀번호 해시 · JWT · refresh · 인증번호 메일러</code>.</dd>
+</dl></section>
+
+<section class="task" id="BE-04">
+<header><span class="tid">BE-04</span><h3>/auth — 인증번호 · 가입 · 로그인 · 갱신 · 로그아웃 · 재설정</h3><span class="who jp">jp</span><span class="when">10-22 ~ 10-24 · 2.5일</span></header>
+<dl class="kv">
+<dt>목표</dt><dd>명세 auth 태그 7개 경로를 그대로. 오류 코드와 상태 코드는 명세 표가 정본.</dd>
+<dt>파일</dt><dd><ul>
+<li>만듦 <code>server/services/auth.py</code> — <code>school_for_email(db, email) -&gt; School|None</code>(@ 뒤 도메인 소문자 → <code>schools.email_domains</code>) · <code>issue_code(db, email, purpose, now)</code>(행 (email,purpose) 교체, <code>resend_at=now+60s</code>, <code>expires_at=now+10m</code>, <code>attempts=0</code>; <code>resend_at&gt;now</code>면 429 <code>RESEND_TOO_SOON</code> details.retry_after) · <code>check_code(db, email, purpose, code, now)</code>(없음/만료 → 410 <code>CODE_EXPIRED</code>; <code>locked_until&gt;now</code> → 429 <code>CODE_LOCKED</code>; 불일치 → attempts+1, 5회째면 <code>locked_until=now+15m</code>, 400 <code>CODE_INVALID</code> details.attempts_left; 일치 → <code>verified_at=now</code>) · <code>create_user(db, claims, body, now) -&gt; User</code>(email 소문자, <code>consent_privacy_at=now</code>, <code>consent_ai_at</code>는 동의 시) · <code>login(db, email, password, now) -&gt; User</code>(<code>locked_until&gt;now</code> → 429 <code>LOGIN_LOCKED</code>; 없거나 불일치 → <code>failed_logins+1</code>, 5면 <code>locked_until=now+15m</code>, 401 <code>INVALID_CREDENTIALS</code> 같은 메시지; 성공 → 0으로) · <code>issue_session(db, user, response, now)</code>(access 발급 + refresh 행 삽입 + 쿠키 2개) · <code>rotate_refresh(db, raw, now) -&gt; User</code>(해시로 조회; 만료 → 401 <code>REFRESH_INVALID</code>; <code>revoked_at</code>이 30초 이내면 유예로 통과(C15), 그 밖의 revoked → 401; 통과하면 옛 행 <code>revoked_at=now</code>, 새 행) · <code>revoke_all(db, user_id, now)</code>.</li>
+<li>만듦 <code>server/core/cookies.py</code> — <code>set_session_cookies(resp, access, refresh)</code> / <code>clear_session_cookies(resp)</code>: access_token <code>Path=/api Max-Age=900</code>, refresh_token <code>Path=/api/v1/auth Max-Age=1209600</code>, 둘 다 HttpOnly · SameSite=Lax · Secure=<code>settings.cookie_secure</code>.</li>
+<li>만듦 <code>server/api/auth.py</code> — 7개 경로. <code>email/verify</code>의 signup 응답에 <code>departments</code>(세션 학교의 departments → 명세 Dept: entry_years는 curricula에서, has_profile은 profile_code 유무)와 <code>entry_years</code>(학교 전체 curricula.entry_year distinct 정렬).</li>
+<li>테스트 <code>tests/api/test_auth.py</code>. 계약 테스트 PENDING에서 <code>/auth/*</code> 제거.</li>
+</ul></dd>
+<dt>사용</dt><dd>BE-01 <code>ApiError</code>·<code>get_db</code>·<code>today_dep</code>, BE-02 모델, BE-03 보안·메일러.</dd>
+<dt>제공</dt><dd><code>issue_session</code> · <code>clear_session_cookies</code> · <code>revoke_all</code>(BE-05 비밀번호 변경·탈퇴가 씀) · 테스트 헬퍼 <code>signup_and_login(client, email="t1@mjc.ac.kr", dept_id="mjc-itc", entry_year=2026) -&gt; dict</code>(conftest에 추가, 이후 모든 테스트가 씀).</dd>
+<dt>테스트</dt><dd><ul>
+<li><code>test_code_unknown_domain_400</code>(<code>SCHOOL_NOT_SUPPORTED</code>) · <code>test_code_preparing_school_403</code>(schools에 preparing 학교 삽입) · <code>test_code_taken_email_409</code> · <code>test_code_resend_too_soon_429</code>.</li>
+<li><code>test_verify_wrong_code_returns_attempts_left</code>(4) · <code>test_verify_locked_after_5_wrong</code>(429, retry_after ≤ 900) · <code>test_verify_expired_410</code>(now+11분) · <code>test_verify_signup_returns_departments_and_entry_years</code>(mjc 학과 수 = departments 표 행 수, entry_years == [2024, 2025, 2026]).</li>
+<li><code>test_signup_weak_password_400</code> · <code>test_signup_consent_required_400</code> · <code>test_signup_invalid_dept_400</code> · <code>test_signup_201_sets_two_cookies_and_returns_me</code>(Me.dept.dept_id=="mjc-itc", target_job None) · <code>test_signup_email_lowercased</code>(<code>"T1@MJC.ac.kr"</code> → users.email <code>"t1@mjc.ac.kr"</code>) · <code>test_signup_verify_token_wrong_purpose_401</code>.</li>
+<li><code>test_login_wrong_password_and_unknown_email_same_body</code> · <code>test_login_locked_after_5_failures_429</code> · <code>test_refresh_rotates_cookies</code> · <code>test_refresh_old_token_within_30s_ok_after_30s_401</code> · <code>test_logout_clears_cookies_and_revokes</code> · <code>test_password_reset_revokes_all_sessions</code>(재설정 뒤 옛 refresh로 갱신 → 401).</li>
+<li><code>test_validation_error_envelope</code>: <code>POST /auth/login</code> body <code>{}</code> → 400 <code>VALIDATION_FAILED</code>, <code>fields</code>에 <code>email</code>·<code>password</code>.</li>
+</ul></dd>
+<dt>완료 기준</dt><dd>전부 통과. Mailpit에서 가입 메일 눈으로 확인. 커밋 <code>feat(api): BE-04 /auth 인증번호·가입·로그인·갱신·로그아웃·재설정</code>.</dd>
+</dl></section>
+
+<section class="task" id="BE-05">
+<header><span class="tid">BE-05</span><h3>/me 조회·수정·탈퇴·비밀번호 · 직무 목록 서비스</h3><span class="who jp">jp</span><span class="when">10-24 ~ 10-25 · 1.5일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd><ul>
+<li>수정 <code>server/core/deps.py</code> += <code>current_user(request, db) -&gt; User</code>: 쿠키 없음 → 401 <code>UNAUTHENTICATED</code>, 만료 → 401 <code>TOKEN_EXPIRED</code>, 사용자 없음 → <code>UNAUTHENTICATED</code>.</li>
+<li>만듦 <code>server/services/jobs.py</code> — <code>job_key(name: str) -&gt; str</code>(NFKC 후 공백 전부 제거) · <code>list_jobs(db, curriculum) -&gt; list[JobOut]</code>: 과목의 <code>talent_type</code>(null 제외)을 job_key로 묶음 → <code>course_count</code>·<code>credits</code> 합. <code>name</code>은 학과 소개(<code>dept_profiles.talent_types[].name</code>)에 job_key가 같은 항목이 있으면 그 표기, 없으면 과목의 원문. <code>ncs_job</code>·<code>description</code>도 소개에서. 정렬 credits 내림차순 → name.</li>
+<li>만듦 <code>server/services/catalog.py</code> — <code>resolve_curriculum(db, dept, entry_year: int|None, user: User|None) -&gt; Curriculum</code>(B5: 요청값 있으면 같은 연도, 없으면 가장 가까운 이전 연도, 그것도 없으면 400 <code>INVALID_ENTRY_YEAR</code>; 요청값 없으면 내 학과일 때 내 입학년도(같은 규칙), 아니면 최신) · <code>dept_out(db, dept) -&gt; DeptOut</code> · <code>get_dept_or_404(db, user, dept_id) -&gt; Department</code>(다른 학교면 404).</li>
+<li>만듦 <code>server/api/me.py</code> — <code>GET /me</code>(Me: school · dept(DeptOut) · target_job은 내 교육과정 <code>list_jobs</code>에서 job_key 일치 항목, 없으면 null) · <code>PATCH /me</code>(보낸 필드만; <code>INVALID_DEPT</code>(세션 학교 밖) · <code>INVALID_ENTRY_YEAR</code>(그 학과에 정확히 그 연도가 없음) · <code>INVALID_JOB</code>; 학과 바꾸면 새 목록에 없는 target_job은 null) · <code>DELETE /me</code>(비밀번호 틀림 → 401 <code>INVALID_CREDENTIALS</code>; 삭제 → 쿠키 삭제) · <code>PUT /me/password</code>(현재 비밀번호 확인 → 변경 → <code>revoke_all</code>).</li>
+<li>테스트 <code>tests/api/test_me.py</code>, <code>tests/api/test_jobs.py</code>. PENDING 갱신.</li>
+</ul></dd>
+<dt>사용</dt><dd>BE-04 <code>signup_and_login</code>·<code>revoke_all</code>·쿠키 헬퍼.</dd>
+<dt>제공</dt><dd><code>current_user</code> · <code>job_key</code> · <code>list_jobs</code> · <code>resolve_curriculum</code> · <code>get_dept_or_404</code> · <code>dept_out</code>.</dd>
+<dt>테스트</dt><dd><ul>
+<li><code>test_job_key_strips_spaces</code>: <code>"시스템 응용 SW개발 엔지니어"</code> → <code>"시스템응용SW개발엔지니어"</code>.</li>
+<li><code>test_list_jobs_mjc_itc_2026</code>: 2개. 첫째 job_key <code>시스템응용SW개발엔지니어</code>, name <code>"시스템 응용 SW개발 엔지니어"</code>(소개 표기), ncs_job <code>"응용소프트웨어 엔지니어링"</code>, course_count 14, credits 42. 둘째 <code>시스템관리·운용엔지니어</code> 12·36.</li>
+<li><code>test_resolve_curriculum_nearest_lower</code>: mjc-itc 요청 2027 → 2026 / 2023 → 400.</li>
+<li><code>test_me_without_cookie_401_unauthenticated</code> · <code>test_me_expired_access_401_token_expired</code> · <code>test_patch_invalid_job_400</code> · <code>test_patch_job_returns_job_object</code> · <code>test_patch_dept_change_clears_job</code> · <code>test_delete_wrong_password_401</code> · <code>test_delete_cascades_tokens</code> · <code>test_change_password_old_fails_and_other_session_revoked</code>.</li>
+</ul></dd>
+<dt>완료 기준</dt><dd>통과. 커밋 <code>feat(api): BE-05 /me · 직무 목록(인재양성유형)</code>.</dd>
+</dl></section>
+
+<section class="task dj" id="FE-03">
+<header><span class="tid">FE-03</span><h3>소개 페이지 · 로그인 모달 (Figma 01 · 01b)</h3><span class="who dj">dj</span><span class="when">10-21 ~ 10-22 · 1일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd><ul>
+<li><code>src/pages/IntroPage.tsx</code> — Figma 01 본문(서비스 설명 3블록 · 지원 학교 "명지전문대학" · "학교 이메일로 가입" 안내 · 로그인 버튼). 로그인 상태면 <code>/roadmap</code>(C4).</li>
+<li><code>src/features/auth/LoginModal.tsx</code> — 이메일·비밀번호 → <code>useLogin</code>. 오류: <code>INVALID_CREDENTIALS</code> "이메일 또는 비밀번호가 맞지 않아요" · <code>LOGIN_LOCKED</code> <code>details.retry_after</code> 카운트다운 · 네트워크 "연결을 확인해 주세요". 링크 "회원가입하러가기" → <code>/signup</code>, "비밀번호를 잊으셨나요?" → <code>/reset-password</code>. 성공 → <code>?next</code> 또는 <code>/roadmap</code>.</li>
+<li><code>src/features/auth/useSession.ts</code> — <code>useMe</code> + login/logout + <code>onSessionLost</code> 연결(세션 비우고 <code>/</code>로, 모달 자동 열기).</li>
+</ul></dd>
+<dt>사용</dt><dd>FE-02 훅·Modal·Button.</dd>
+<dt>테스트</dt><dd><code>LoginModal.test.tsx</code>: 제출 시 body <code>{email, password}</code> / 401 메시지 / 429 카운트다운 표시.</dd>
+<dt>완료 기준</dt><dd>목 모드로 로그인 → 로드맵 셸. 커밋 <code>feat(web): FE-03 소개 페이지 · 로그인 모달</code>.</dd>
+</dl></section>
+
+<section class="task dj" id="FE-04">
+<header><span class="tid">FE-04</span><h3>가입 3단계</h3><span class="who dj">dj</span><span class="when">10-22 ~ 10-24 · 2일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd><ul>
+<li><code>src/pages/SignupPage.tsx</code> + <code>src/features/auth/{EmailStep,CodeStep,ProfileStep}.tsx</code>. 페이지 상태: <code>step</code>, <code>email</code>, <code>school</code>, <code>verifyToken</code>, <code>departments</code>, <code>entryYears</code>(새로고침하면 1단계부터 — 허용).</li>
+<li>EmailStep: <code>POST /auth/email/code {purpose:"signup"}</code> → "<i>학교명</i>으로 확인했어요. 인증번호를 보냈어요(10분)". 재발송 버튼은 <code>resend_after</code>초 뒤 활성. 오류 <code>SCHOOL_NOT_SUPPORTED</code> "학교 이메일만 가입할 수 있어요" · <code>SCHOOL_PREPARING</code> · <code>EMAIL_TAKEN</code>(로그인 링크) · <code>RESEND_TOO_SOON</code>.</li>
+<li>CodeStep: 6자리 입력(<code>inputmode="numeric"</code>, 6자리 되면 자동 제출). <code>CODE_INVALID</code> "남은 시도 n회" · <code>CODE_LOCKED</code> 카운트다운 · <code>CODE_EXPIRED</code> → 1단계로 + 안내.</li>
+<li>ProfileStep: 비밀번호 + 확인(규칙 8~64자·영문+숫자를 클라이언트에서도 검사) · 학과 Select(일반/전공심화/계약학과 그룹, Dept.program) · 입학년도 Select(선택 학과의 <code>entry_years</code>) · 학년/학기(선택) · 개인정보 동의(필수; 고지 문구: 수집 항목 = 학교 이메일·학과·입학년도·학년·이수 과목·일정·자격증 입력값, 보관 = 탈퇴 시 전부 삭제) · AI 전송 동의(선택, "시연 기능에서만") → <code>POST /auth/signup</code> → 201 → ["me"] 갱신 → <code>/roadmap</code>.</li>
+</ul></dd>
+<dt>테스트</dt><dd><code>SignupPage.test.tsx</code>(MSW): 3단계 완주 → <code>/roadmap</code> / 틀린 코드 → "남은 시도 4회" / 동의 미체크 → 제출 버튼 비활성.</dd>
+<dt>완료 기준</dt><dd>커밋 <code>feat(web): FE-04 가입 — 인증번호 · 학과·입학년도 · 동의</code>.</dd>
+</dl></section>
+
+<section class="task dj" id="FE-05">
+<header><span class="tid">FE-05</span><h3>비밀번호 재설정 · 마이페이지 설정 탭</h3><span class="who dj">dj</span><span class="when">10-24 ~ 10-25 · 1.5일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd><ul>
+<li><code>src/pages/ResetPasswordPage.tsx</code> — EmailStep·CodeStep을 <code>purpose="reset_password"</code>로 재사용 → 새 비밀번호 → <code>POST /auth/password/reset</code> → "바꿨어요. 다시 로그인해 주세요" → <code>/</code> + 로그인 모달.</li>
+<li><code>src/pages/MyPage.tsx</code> — 탭 "설정" | "내 진행"(Phase 5 전까지 숨김). <code>src/features/me/SettingsTab.tsx</code> — ① 프로필 폼: 학과(<code>useDepts</code>) · 입학년도(선택 학과의 entry_years) · 학년/학기 · 직무(<code>useJobs(dept, year)</code>) → 바뀐 필드만 <code>PATCH /me</code>; 학과를 바꾸면 직무 Select 초기화 + "학과를 바꾸면 직무가 초기화될 수 있어요" ② 비밀번호 변경 폼(<code>PUT /me/password</code>; 401 → "현재 비밀번호가 맞지 않아요") ③ 탈퇴: 비밀번호 입력 + "탈퇴하면 모든 데이터가 삭제돼요" + 2단계 확인(페이지 안에서) → <code>DELETE /me</code> → 세션 비움 → <code>/</code>.</li>
+<li>Header 로그아웃 → <code>POST /auth/logout</code> → <code>queryClient.clear()</code> → <code>/</code>.</li>
+</ul></dd>
+<dt>테스트</dt><dd><code>SettingsTab.test.tsx</code>: 학과 변경 시 직무 초기화 / PATCH body에 바뀐 필드만.</dd>
+<dt>완료 기준</dt><dd>커밋 <code>feat(web): FE-05 비밀번호 재설정 · 마이페이지 설정</code>.</dd>
+</dl></section>
+
+<section class="task both" id="INT-1">
+<header><span class="tid">INT-1</span><h3>통합 1 — 인증</h3><span class="who both">jp · dj</span><span class="when">10-26 일 (늦으면 10-27 오전) · 0.5일</span></header>
+<dl class="kv">
+<dt>단계</dt><dd><ol>
+<li>dj: <code>VITE_USE_MOCKS=false</code>. 둘 다 <code>docker compose up -d db api mailpit</code> → <code>alembic upgrade head</code> → <code>pipeline.load</code> → <code>npm run dev</code>.</li>
+<li>시나리오: 가입(코드는 http://localhost:8025) → 로드맵 셸 → 마이페이지에서 직무 저장 → 로그아웃 → 로그인 → 비밀번호 재설정 → 탈퇴.</li>
+<li>문제는 GitHub 이슈 라벨 <code>int-1</code>로 적고 당일 고친다. 명세와 다른 부분은 명세부터 고친다(§4).</li>
+</ol></dd>
+<dt>완료 기준</dt><dd>두 사람 컴퓨터에서 시나리오 통과. 계약 테스트 PENDING에 auth·me 경로 없음.</dd>
+</dl></section>
+
+<h3 class="phase" id="p2">Phase 2 — 로드맵 · 자격증 <span class="range">10-26 월 ~ 10-30 금</span></h3>
+
+<section class="task" id="BE-06">
+<header><span class="tid">BE-06</span><h3>/depts · /depts/{id}/jobs · /depts/{id}/roadmap</h3><span class="who jp">jp</span><span class="when">10-26 ~ 10-27 · 2일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd><ul>
+<li>만듦 <code>server/api/catalog.py</code> — <code>GET /depts</code>(세션 학교만, <code>?program</code>) · <code>GET /depts/{dept_id}/jobs</code> · <code>GET /depts/{dept_id}/roadmap</code>(<code>?entry_year</code> <code>?job</code>). 학과는 <code>get_dept_or_404</code>, 교육과정은 <code>resolve_curriculum</code>.</li>
+<li>만듦 <code>server/services/roadmap.py</code> — <code>links_for_courses(db, course_ids: list[str]) -&gt; dict[str, list[CourseHelp]]</code>(<code>course_exam_subject_links</code> ⨝ <code>exam_subjects</code> ⨝ <code>certifications</code>; 정렬 cert_name·phase·ord) · <code>build_roadmap(db, dept, curriculum, job_key: str|None, user: User|None) -&gt; RoadmapOut</code>: terms = (year 1..<code>dept.years</code>) × (semester 1,2), years가 null이면 과목의 최대 학년; 과목은 (year, semester)로 묶고 계절학기는 그 학기 안에 <code>session</code>만 표시(C13); year나 semester가 null이면 <code>unscheduled</code>; <code>job_match = job_key(course.talent_type) == job_key</code>; <code>my_status</code>는 <code>user.dept_id == dept.dept_id</code>일 때만 user_courses에서; <code>credits</code>·<code>job_credits</code> 합; <code>data_as_of.curriculum_title = curriculum.source["title"]</code>; job이 목록에 없으면 400 <code>INVALID_JOB</code>.</li>
+<li>테스트 <code>tests/api/test_catalog.py</code>. PENDING 갱신.</li>
+</ul></dd>
+<dt>사용</dt><dd>BE-05 <code>list_jobs</code>·<code>resolve_curriculum</code>·<code>get_dept_or_404</code>·<code>dept_out</code>.</dd>
+<dt>제공</dt><dd><code>links_for_courses</code>(BE-07·BE-10이 씀) · <code>build_roadmap</code>(BE-10 포트폴리오가 남은 학기에 씀).</dd>
+<dt>테스트</dt><dd><ul>
+<li><code>test_depts_only_my_school</code>(다른 학교 학과 삽입 후 목록에 없음) · <code>test_depts_program_filter</code>.</li>
+<li><code>test_roadmap_3y_has_6_terms_in_order</code>(<code>["1-1",…,"3-2"]</code>) · <code>test_roadmap_advanced_1y_has_2_terms</code>(mjc-adv-itc) · <code>test_roadmap_itc_1_2_credits_15_job_credits_6</code>(SW개발 직무) · <code>test_roadmap_job_match_flags</code>(C언어I true, 데이터통신 false) · <code>test_roadmap_c언어1_helps_qnet_2290_core</code>(subject_name "프로그래밍언어 활용", strength core, confidence estimated) · <code>test_roadmap_invalid_job_400</code> · <code>test_roadmap_entry_year_2027_falls_back_to_2026</code>(응답 entry_year 2026) · <code>test_roadmap_my_status_only_for_my_dept</code> · <code>test_roadmap_other_school_dept_404</code>.</li>
+</ul></dd>
+<dt>완료 기준</dt><dd>커밋 <code>feat(api): BE-06 학과 · 직무 · 학기별 로드맵</code>.</dd>
+</dl></section>
+
+<section class="task" id="BE-07">
+<header><span class="tid">BE-07</span><h3>자격증 카드 · 상세 · 회차 · 검색</h3><span class="who jp">jp</span><span class="when">10-27 ~ 10-29 · 2.5일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd><ul>
+<li>만듦 <code>server/services/rounds.py</code> — <code>to_range(dr) -&gt; DateRange|None</code>(daterange <code>[a,b)</code> → <code>{start:a, end:b-1일}</code>) · <code>round_status(r, today) -&gt; Literal["upcoming","open","closed"]</code>(기준 접수 = <code>written_reg</code>, 없으면 <code>practical_reg</code>; today &lt; start → upcoming, start ≤ today ≤ end → open, 그 밖 closed, 둘 다 없으면 closed) · <code>rounds_for_cert(db, cert, year: int|None, upcoming: bool, today) -&gt; list[RoundOut]</code>(<code>cert_id</code> 지정 행; 하나도 없을 때만 등급 공통 행 = <code>cert_id IS NULL</code> and <code>qualgb</code> = source가 qnet_tech면 "T" 아니면 "S" and <code>description</code>에 <code>cert.grade</code> 포함; 시험 시작일 순; <code>upcoming</code>이면 접수 end ≥ today) · <code>next_round(rounds, today) -&gt; RoundBrief|None</code>(필기·실기 접수 중 end ≥ today인 가장 이른 (회차, phase)).</li>
+<li>만듦 <code>server/services/certs.py</code> — <code>ELIGIBILITY_BY_GRADE</code>: 기능사("제한 없음 — 누구나 응시 가능", [{"제한 없음", judgeable True}]) · 산업기사(summary는 명세 예시 문장, paths: 관련학과 전문대 졸업(예정)자 True / 기능사 취득 후 동일·유사 직무분야 실무 1년 False / 동일·유사 직무분야 실무 2년 False) · 기사(관련학과 대학 졸업(예정)자 True / 2년제 졸업 후 실무 2년 False / 3년제 졸업 후 실무 1년 False / 산업기사 취득 후 실무 1년 False) · 기능장·기술사(안내만) · 그 외/None("종목별로 다름 — Q-Net 안내 참고", []) · <code>eligibility_for(cert) -&gt; EligibilityOut</code>(related_depts_text = <code>cert.related_depts</code>, judged False, source 문자열 고정) · <code>dept_cert_cards(db, dept, curriculum, job_key, today) -&gt; tuple[list[CertCardOut], str|None]</code>(<code>dept_profile_certs</code>를 ord 순으로, (raw, cert_id) 중복 제거; relevance는 <code>links_for_courses(교육과정 과목)</code>에서 그 자격의 subject 수·과목 수·job_match 과목 수; <code>has_detail</code> = 시험과목 또는 회차 존재; 정렬 A6; <code>profile_code</code>가 없으면 ([], "학과 소개 페이지가 없어 안내 자격이 없어요")) · <code>cert_detail(db, cert, dept|None, curriculum|None, job_key, year, today) -&gt; CertDetailOut</code>(subjects는 phase별 ord 순, dept가 있으면 <code>linked_courses</code>; rounds는 year 없으면 올해+내년) · <code>search_certs(db, q) -&gt; list[CertBriefOut]</code>(<code>pipeline/normalize.py</code>의 공통 정규화 함수로 q를 정규화 → <code>certifications.name</code>·<code>cert_aliases.alias_norm</code> ILIKE, 앞글자 일치 우선, 최대 20).</li>
+<li>만듦 <code>server/api/certs.py</code> — <code>GET /depts/{dept_id}/certs</code> · <code>GET /certs?q=</code> · <code>GET /certs/{cert_id}</code> · <code>GET /certs/{cert_id}/rounds</code>.</li>
+<li>테스트 <code>tests/api/test_certs.py</code>(<code>today_dep</code> override = 2026-10-18). PENDING 갱신.</li>
+</ul></dd>
+<dt>사용</dt><dd>BE-06 <code>links_for_courses</code>, BE-05 <code>job_key</code>·<code>resolve_curriculum</code>.</dd>
+<dt>제공</dt><dd><code>to_range</code> · <code>round_status</code> · <code>rounds_for_cert</code>(BE-08이 회차 검증에 씀) · <code>eligibility_for</code>.</dd>
+<dt>테스트</dt><dd><ul>
+<li><code>test_to_range_end_inclusive</code> · <code>test_round_status_2026_rounds</code>(정보처리산업기사 1회 closed · 3회 open).</li>
+<li><code>test_itc_cards_include_esdp_without_detail</code>(cert_id None, has_detail False, next_round None) · <code>test_itc_jeongbocheori_card_next_round_is_2026_3_practical_open</code> · <code>test_itc_cards_sorted_job_linked_first</code> · <code>test_dept_without_profile_returns_note</code>.</li>
+<li><code>test_search_jeongbocheori_returns_qnet_2290</code> · <code>test_search_alias_old_name_hits</code>(옛 이름 별칭 1건, <code>certifications_qnet_aliases.json</code>에서 고름).</li>
+<li><code>test_detail_qnet_2290_written_3_practical_1</code> · <code>test_detail_linked_courses_only_with_dept</code> · <code>test_detail_eligibility_sanupgisa_three_paths</code> · <code>test_rounds_upcoming_filter_2026_10_18</code>.</li>
+</ul></dd>
+<dt>완료 기준</dt><dd>커밋 <code>feat(api): BE-07 자격증 카드 · 상세 · 회차 · 검색</code>.</dd>
+</dl></section>
+
+<section class="task dj" id="FE-06">
+<header><span class="tid">FE-06</span><h3>로드맵 화면 (Figma 03a · 03b)</h3><span class="who dj">dj</span><span class="when">10-26 ~ 10-28 · 2.5일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd><ul>
+<li><code>src/lib/terms.ts</code> — <code>termLabels(years: number): string[]</code>(<code>["1-1","1-2",…]</code> years×2) · <code>defaultTerm(me): string</code>(cur_year·cur_semester 있으면 그 학기, 없으면 "1-1").</li>
+<li><code>src/features/catalog/DeptJobSelector.tsx</code> — 학과 Select(<code>useDepts</code>) · 입학년도 Select(선택 학과 entry_years) · 직무 Select(<code>useJobs</code>). 값은 URL(<code>?dept&amp;year&amp;job</code>)이 정본, 없으면 me 기본값. 자격증 화면과 공유.</li>
+<li><code>src/pages/RoadmapPage.tsx</code> + <code>src/features/roadmap/{TermChips,TermCourses,HelpChip}.tsx</code>, <code>src/components/{SemesterChip,CourseRow}.tsx</code>(Figma 5:96 · 7:116). 내 학과가 아니면 배너 "다른 학과를 보는 중이에요. 내 정보에는 저장되지 않아요"(A5). 내 학과이고 job ≠ me.target_job이면 "내 직무로 저장" 버튼 → <code>PATCH /me {target_job}</code>. 칩에 학점/직무 학점. CourseRow: 이름 · 학점 · 이수구분 · NCS/현장 배지 · '계절' 배지(session) · job_match면 강조(왼쪽 띠 + 직무 칩) · my_status '이수' 칩 · HelpChip "정보처리산업기사 · 프로그래밍언어 활용 · 핵심 · 추정"(confirmed면 '확정'). 빈 학기 "이 학기에 편성된 전공 과목이 없어요". '학기 미정 과목' 영역. 바닥에 <code>data_as_of.curriculum_title</code>.</li>
+</ul></dd>
+<dt>테스트</dt><dd><code>terms.test.ts</code>(3→6개, 2→4개, 1→2개) · <code>RoadmapPage.test.tsx</code>(칩 클릭 → 그 학기 과목만 / 직무 바꾸면 job_match 행 강조).</dd>
+<dt>완료 기준</dt><dd>커밋 <code>feat(web): FE-06 로드맵 — 선택 · 학기 칩 · 과목</code>.</dd>
+</dl></section>
+
+<section class="task dj" id="FE-07">
+<header><span class="tid">FE-07</span><h3>자격증 화면 (Figma 04)</h3><span class="who dj">dj</span><span class="when">10-28 ~ 10-30 · 2.5일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd><ul>
+<li><code>src/pages/CertsPage.tsx</code> + <code>src/features/certs/{CertCardGrid,CertDetailPanel,EligibilityBlock,SubjectsBlock,RoundsTable}.tsx</code>, <code>src/components/CertCard.tsx</code>(Figma 5:109).</li>
+<li>카드: name · grade 칩 · raw_name(다르면 작게) · "직무 과목 n · 학과 과목 m" · next_round "접수 MM.DD~MM.DD · 시험 MM.DD" + 상태 · <code>has_detail false</code>면 흐리게 + "상세 정보 준비 중", 클릭 안 됨. 선택은 <code>?cert=</code>.</li>
+<li>상세(그리드 아래, 전체 폭): 응시 요건(summary · paths에 '판정 가능/안내만' 표시 · related_depts_text · source · "학생별 응시 가능 여부는 판정하지 않아요") · 시험과목(필기/실기/기타, 각 과목의 linked_courses 칩: 학기 · 핵심/보조 · 추정/확정 · job_match 강조) · 접수일자(RoundsTable: 회차 · 필기 접수(+추가접수) · 필기 시험 · 발표 · 실기 접수 · 실기 시험 · 발표 · 상태 칩; 단계별 "캘린더에 추가" → <code>/calendar?add=cert&amp;cert_id=&amp;round_id=&amp;phase=</code>) · <code>data_as_of.note</code>.</li>
+</ul></dd>
+<dt>테스트</dt><dd><code>CertsPage.test.tsx</code>: ESDP 카드 비활성 / 정보처리산업기사 클릭 → 필기 과목 3개 표시.</dd>
+<dt>완료 기준</dt><dd>커밋 <code>feat(web): FE-07 자격증 — 카드 · 응시 요건 · 과목 · 접수일자</code>.</dd>
+</dl></section>
+
+<section class="task both" id="INT-2">
+<header><span class="tid">INT-2</span><h3>통합 2 — 로드맵 · 자격증</h3><span class="who both">jp · dj</span><span class="when">10-30 금 저녁 · 0.3일</span></header>
+<dl class="kv">
+<dt>시나리오</dt><dd>로그인 → 로드맵(내 학과·직무 기본 선택) → 2년제 학과로 바꿔 구경(칩 4개) → 내 학과로 돌아와 직무 저장 → 자격증 → 정보처리산업기사 상세 → "캘린더에 추가" 버튼이 <code>/calendar?add=…</code>로 이동(모달은 INT-3).</dd>
+<dt>완료 기준</dt><dd>통과. 예시 값과 화면 값이 명세 §5 예시와 같다.</dd>
+</dl></section>
+
+<h3 class="phase" id="p3">Phase 3 — 캘린더 <span class="range">10-29 목 ~ 11-03 화</span></h3>
+
+<section class="task" id="BE-08">
+<header><span class="tid">BE-08</span><h3>캘린더 일정 CRUD · 날짜별 겹침</h3><span class="who jp">jp</span><span class="when">10-29 ~ 10-31 · 2일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd><ul>
+<li>만듦 <code>server/services/calendar.py</code> — <code>@dataclass EventSpan(period: tuple[date, date]|None, key_date: date|None)</code> · <code>day_loads(events: Iterable[EventSpan], start: date, end: date) -&gt; list[DayLoad]</code>(순수: 날짜마다 <code>load</code> = period가 덮는 수(양끝 포함), <code>level = min(load, 4)</code>, <code>key_dates</code> = key_date가 그날인 수; B3) · <code>default_key_date(round, phase) -&gt; date|None</code>(그 phase 시험 시작일) · <code>key_date_in_round(round, phase, d) -&gt; bool</code> · <code>default_title(cert) -&gt; str</code>(<code>f"{cert.name} 준비"</code>) · <code>validate_event(body, cert, round) -&gt; dict</code>(명세 규칙 → <code>VALIDATION_FAILED</code> fields: <code>period.end</code> "종료일이 시작일보다 빠릅니다." · <code>title</code> "프로젝트 이름을 적어 주세요." · <code>period</code> "기간이나 날짜 중 하나는 필요해요." · <code>round_phase</code> "회차를 고르면 필기/실기를 정해 주세요.").</li>
+<li>만듦 <code>server/api/events.py</code> — <code>GET /me/events</code>(from·to 필수, to−from ≤ 92일 아니면 <code>RANGE_TOO_LONG</code>; period가 [from,to]와 겹치거나 key_date가 안에 있는 내 일정; kind 필터; 정렬 period.start 또는 key_date) · <code>POST</code>(cert: <code>cert_id</code>는 <code>INVALID_CERT</code>, <code>round_id</code>는 <code>rounds_for_cert</code> 안에 있어야 <code>INVALID_ROUND</code>, key_date 없으면 <code>default_key_date</code>, 있으면 <code>key_date_in_round</code> 아니면 <code>DATE_OUTSIDE_ROUND</code>; daterange는 <code>[start, end+1)</code>) · <code>PATCH</code>(null이면 지움, kind 불변) · <code>DELETE</code>(내 것 아니면 404).</li>
+<li>테스트 <code>tests/api/test_calendar_pure.py</code>, <code>tests/api/test_events.py</code>. PENDING 갱신.</li>
+</ul></dd>
+<dt>사용</dt><dd>BE-07 <code>rounds_for_cert</code>·<code>to_range</code>, BE-05 <code>current_user</code>.</dd>
+<dt>제공</dt><dd><code>day_loads</code> · <code>EventSpan</code>(순수 함수라 다른 곳에서도 재사용 가능).</dd>
+<dt>테스트</dt><dd><ul>
+<li>순수: <code>test_two_overlapping_periods_level_2</code> · <code>test_six_overlapping_capped_at_4</code> · <code>test_key_date_counted_separately_not_in_load</code> · <code>test_period_end_inclusive</code>(10-20~10-31 → 10-31 load 1, 11-01 load 0) · <code>test_days_cover_whole_range</code>(92일 → 92개, 빠짐 없음).</li>
+<li>API: <code>test_create_cert_event_with_round_fills_key_date</code>(정보처리산업기사 2026-3회 practical → key_date 2026-10-24, title "정보처리산업기사 준비") · <code>test_key_date_outside_round_400</code> · <code>test_project_without_title_fields_error</code> · <code>test_requires_period_or_key_date</code> · <code>test_period_end_before_start_fields_error</code> · <code>test_list_overlap_edges</code> · <code>test_list_range_too_long_400</code> · <code>test_patch_memo_null_clears</code> · <code>test_delete_other_users_event_404</code> · <code>test_round_not_of_cert_400</code> · <code>test_project_with_cert_id_400</code>.</li>
+</ul></dd>
+<dt>완료 기준</dt><dd>커밋 <code>feat(api): BE-08 캘린더 일정 · 날짜별 겹침</code>.</dd>
+</dl></section>
+
+<section class="task dj" id="FE-08">
+<header><span class="tid">FE-08</span><h3>캘린더 화면 (Figma 05)</h3><span class="who dj">dj</span><span class="when">10-30 ~ 11-01 · 2일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd><ul>
+<li><code>src/lib/calendar.ts</code> — <code>monthGrid(year: number, month: number): { from: string; to: string; weeks: string[][] }</code>(ISO 날짜, 일요일 시작 6주, from = 1일 당일 또는 그 전 일요일, to = from+41일; C12) · <code>heatClass(level: 0|1|2|3|4): string</code>(0 투명 → 4 진한 accent, 3부터 글자색 반전) · <code>eventsByDay(events, days): Map&lt;string, Event[]&gt;</code>.</li>
+<li><code>src/pages/CalendarPage.tsx</code> + <code>src/components/{CalendarDay,EventChip}.tsx</code>(Figma 7:136 Heat 0~4 · 7:141). 월 헤더(◀ 2026년 11월 ▶ · 오늘) · 요일 행 · 42칸(날짜, <code>days[].level</code> 배경, key_dates 마커, EventChip 2개 + "+n") · 종류 필터(전체/자격증/프로젝트) · "일정 추가" → 모달(FE-09) · 날짜 클릭 → 그날 목록 패널(수정·삭제). 범례: 겹침 0~4 · 응시일/마감일 마커. 데이터 <code>useEvents({from,to,kind})</code>, 월은 <code>?month=YYYY-MM</code>.</li>
+</ul></dd>
+<dt>테스트</dt><dd><code>calendar.test.ts</code>: <code>monthGrid(2026, 11)</code> → from 2026-11-01, to 2026-12-12, 6주 / <code>monthGrid(2026, 10)</code> → from 2026-09-27, to 2026-11-07 / <code>heatClass</code> 0과 4가 다름.</dd>
+<dt>완료 기준</dt><dd>커밋 <code>feat(web): FE-08 캘린더 — 월 그리드 · 겹침 색 · 일정 칩</code>.</dd>
+</dl></section>
+
+<section class="task dj" id="FE-09">
+<header><span class="tid">FE-09</span><h3>일정 추가 · 수정 모달</h3><span class="who dj">dj</span><span class="when">11-01 ~ 11-02 · 1.5일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd><ul>
+<li><code>src/features/calendar/EventModal.tsx</code> + <code>CertSearch.tsx</code> + <code>RoundPicker.tsx</code>. 종류 토글. 자격증: 검색(<code>useCertSearch</code>, 300ms 디바운스, 1자 이상) → 선택 → 회차(<code>useRounds(id, {upcoming:true})</code>; 회차+필기/실기 라디오, 접수·시험 날짜 표시; 없으면 "회차 정보가 없어요. 응시일을 직접 입력해 주세요") → 응시일(회차 고르면 시험 시작일 자동, 시험 기간 안에서만 수정) → 공부기간(기본 end=응시일, start=응시일−30일) → 메모(≤500). 프로젝트: 이름 · 프로젝트 기간 · 마감일(기본 period.end). 서버 <code>fields</code> 오류는 입력 아래에. 수정 모드는 바뀐 필드만 PATCH, 삭제는 모달 안 2단계 확인. <code>?add=cert&amp;cert_id=&amp;round_id=&amp;phase=</code>면 채워서 열림.</li>
+</ul></dd>
+<dt>테스트</dt><dd><code>EventModal.test.tsx</code>: 회차 고르면 응시일 채워짐 / 제출 body의 period가 양끝 포함 날짜 / 프로젝트는 제목 없으면 제출 불가.</dd>
+<dt>완료 기준</dt><dd>커밋 <code>feat(web): FE-09 일정 추가·수정 — 회차 선택 · 프로젝트</code>.</dd>
+</dl></section>
+
+<section class="task both" id="INT-3">
+<header><span class="tid">INT-3</span><h3>통합 3 — 전체 흐름 + e2e smoke</h3><span class="who both">jp · dj</span><span class="when">11-02 ~ 11-03 · 1일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd><code>web/e2e/smoke.spec.ts</code>(Playwright) — 새 이메일 가입(인증번호는 Mailpit API <code>GET http://localhost:8025/api/v1/search?query=to:&lt;email&gt;</code>에서 추출) → 로드맵 칩 6개 → 자격증 → 정보처리산업기사 상세 → 캘린더에 추가 → 모달 저장 → 캘린더에 칩·색 → 마이페이지 → 로그아웃. 실행 <code>npm run e2e</code>(compose 스택 + dev 서버). CI에는 넣지 않고 마일스톤 전에 수동.</dd>
+<dt>완료 기준</dt><dd>두 컴퓨터에서 smoke 초록. 계약 테스트 PENDING == 2부 경로만. 발견한 버그는 <code>int-3</code> 라벨.</dd>
+</dl></section>
+
+<h3 class="phase" id="p4">Phase 4 — 배포 · 중간보고 <span class="range">10-27 화(서버 준비) · 11-02 월 ~ 11-06 금</span></h3>
+
+<section class="task" id="OPS-02">
+<header><span class="tid">OPS-02</span><h3>백엔드 서버 — VM · 도메인 · HTTPS · 운영 compose (C7)</h3><span class="who jp">jp</span><span class="when">a) 10-27 ~ 10-28 · 1일 &nbsp; b) 11-03 · 0.5일</span></header>
+<dl class="kv">
+<dt>목표</dt><dd>배포 문제는 늦게 터지면 못 고친다. 서버 준비(a)를 W2에 끝내고 11-03(b)에는 최신 코드와 데이터만 올린다.</dd>
+<dt>파일</dt><dd><ul>
+<li>만듦 <code>docker-compose.prod.yml</code> — <code>db</code>(postgres:16-alpine, 볼륨, 호스트 포트 없음) · <code>api</code>(build ., <code>uvicorn server.main:app --host 0.0.0.0 --port 8000 --workers 2</code>, <code>env_file: .env</code>, <code>restart: unless-stopped</code>, 볼륨 <code>.:/app</code> — VM에 저장소를 clone해서 개발과 같은 방식) · <code>caddy</code>(caddy:2, 80·443, <code>deploy/Caddyfile</code> + <code>caddy_data</code> 볼륨).</li>
+<li>만듦 <code>deploy/Caddyfile</code> — <code>{$API_DOMAIN} { reverse_proxy api:8000 }</code>(인증서 자동).</li>
+<li>만듦 <code>docs/ops.md</code> — 처음 설치 · 갱신(<code>git pull &amp;&amp; docker compose -f docker-compose.prod.yml up -d --build api</code>) · 마이그레이션 · 적재 · 로그(<code>logs -f api</code>) · 인증번호를 로그에서 보는 법(SMTP 장애 대비) · 백업(<code>pg_dump</code> 1줄) · 롤백(이전 커밋 checkout).</li>
+</ul></dd>
+<dt>단계</dt><dd><ol>
+<li>VM 1대(Ubuntu 24.04, 2GB RAM 이상, 디스크 20GB 이상 — Chromium 이미지 때문). 후보: GitHub Student Pack의 DigitalOcean 크레딧 / Azure for Students / Oracle Always Free(ARM이면 <code>docker compose build</code>가 arm64로 돼야 함, R8). 방화벽 22·80·443.</li>
+<li>도메인: 보유 도메인의 A 레코드 또는 무료 서브도메인(DuckDNS, 예 <code>aion-api.duckdns.org</code>) → VM IP.</li>
+<li><code>.env</code>: <code>POSTGRES_PASSWORD</code>·<code>JWT_SECRET</code> 난수, <code>COOKIE_SECURE=true</code>, <code>APP_ENV=prod</code>, <code>SMTP_*</code>(DATA-01), <code>API_DOMAIN</code>.</li>
+<li><code>compose up -d db api caddy</code> → <code>alembic upgrade head</code> → <code>python -m pipeline.load</code> → <code>curl https://&lt;API_DOMAIN&gt;/api/v1/health</code> → ok.</li>
+<li>(b) 11-03: <code>git pull</code> → 재빌드 → 마이그레이션 → 적재 → health → OPS-03의 Vercel에서 로그인 확인.</li>
+</ol></dd>
+<dt>완료 기준</dt><dd>HTTPS health ok · <code>docs/ops.md</code>대로 dj도 갱신 절차를 따라 할 수 있음. 커밋 <code>ops: OPS-02 운영 compose · Caddy · 배포 문서</code>.</dd>
+</dl></section>
+
+<section class="task dj" id="OPS-03">
+<header><span class="tid">OPS-03</span><h3>Vercel 프론트 배포 · /api rewrite</h3><span class="who dj">dj</span><span class="when">10-28 설정 · 11-03 확인 · 0.5일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd><ul>
+<li>Vercel 프로젝트: Root Directory <code>web</code>, Framework Vite, Build <code>npm run build</code>, Output <code>dist</code>. main 푸시 = production, PR = preview.</li>
+<li>만듦 <code>web/vercel.json</code> — <code>rewrites</code>: ① <code>{"source":"/api/:path*","destination":"https://&lt;API_DOMAIN&gt;/api/:path*"}</code> ② <code>{"source":"/(.*)","destination":"/index.html"}</code>(SPA). 순서 중요.</li>
+</ul></dd>
+<dt>단계</dt><dd><ol>
+<li>10-28: 프로젝트 만들고 preview 배포 확인(목 모드).</li>
+<li>11-03: OPS-02b 뒤 production에서 가입·로그인 → 개발자 도구 Application에 <code>access_token</code>(Path=/api, Secure, HttpOnly) → <code>/api/v1/me</code> 200 → 15분 뒤 자동 갱신 확인. Set-Cookie가 안 넘어오면 Caddy <code>header_up Host</code>/Vercel rewrite 헤더를 확인(R6).</li>
+</ol></dd>
+<dt>완료 기준</dt><dd>production URL에서 smoke 시나리오 손으로 통과. 커밋 <code>ops(web): OPS-03 Vercel rewrites</code>.</dd>
+</dl></section>
+
+<section class="task" id="OPS-04">
+<header><span class="tid">OPS-04</span><h3>시연 데이터 · 계정</h3><span class="who jp">jp</span><span class="when">11-04 · 0.5일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd>만듦 <code>scripts/seed_demo.py</code> — 멱등. 사용자 2명(<code>demo1@mjc.ac.kr</code> 정보통신공학과 2026 3년제 · <code>demo2@mjc.ac.kr</code> 2년제 학과 1곳; 비밀번호는 env <code>DEMO_PASSWORD</code>; 동의 시각 채움; target_job 설정) · 일정 몇 개(정보처리산업기사 2026-3회 실기 준비, 캡스톤 프로젝트, 겹치는 기간 2~3개로 색 단계가 보이게). VM에서 실행. <code>docs/ops.md</code>에 명령.</dd>
+<dt>단계</dt><dd>실제 학교 메일로 가입 시연 1회 리허설(메일 도착 시간 측정). 안 오면 발표 때는 demo 계정 로그인으로, 가입은 Mailpit 화면 캡처로 대체.</dd>
+<dt>완료 기준</dt><dd>production에서 demo1 로그인 → 캘린더에 색 단계 2~3이 보임.</dd>
+</dl></section>
+
+<section class="task both" id="DOC-01">
+<header><span class="tid">DOC-01</span><h3>중간보고서 자료</h3><span class="who both">jp 작성 · dj 캡처</span><span class="when">11-04 ~ 11-05 · 1.5일 → 11-06 제출</span></header>
+<dl class="kv">
+<dt>내용</dt><dd><ul>
+<li>구조도(§3) · 데이터 수치(교과과정표 192 · 과목 3,715 · Q-Net 종목 613 · 2026 회차 713 · 과목↔시험과목 연결 641) · API 수치(엔드포인트 22 + health, 테스트 수 pytest/vitest/e2e) · 결정 목록(39~43 · A1~A7 · C1~C18).</li>
+<li>시연 시나리오 3개: ① 가입 → 로드맵(내 학과·직무) ② 자격증 상세 → 캘린더에 추가 → 색 단계 ③ 다른 학과 구경 → 내 직무 저장.</li>
+<li>화면 캡처 6장(01 · 01b · 03a · 03b · 04 · 05) — production URL에서.</li>
+<li>남은 일 = 12-11 범위(C2) + 범위 밖 항목을 "후속"으로.</li>
+<li>M4 검토표(연결 정밀도·재현율)가 표시돼 있으면 수치 포함, 아니면 "표시 전".</li>
+</ul></dd>
+<dt>완료 기준</dt><dd>11-05 저녁 초안 공유 → 11-06 제출. 11-05는 버그 수정 예비일.</dd>
+</dl></section>
+
+<h3 class="phase" id="p5">Phase 5 — 이수 체크 · 졸업요건 진행률 · 취득 자격증 <span class="range">11-09 월 ~ 11-14 토</span></h3>
+<p class="small">11-12 본선 결과와 무관하게 진행합니다(12-11 보고서는 제출). 결과가 나오면 Phase 8 착수만 정합니다.</p>
+
+<section class="task" id="BE-09">
+<header><span class="tid">BE-09</span><h3>/me/courses · /me/progress · /me/certs</h3><span class="who jp">jp</span><span class="when">11-09 ~ 11-11 · 2.5일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd><ul>
+<li>만듦 <code>server/services/progress.py</code> — <code>select_rule(db, user) -&gt; GradRule|None</code>(school · years=내 학과 years · entry_year ∈ [from, to or ∞]) · <code>completed_courses(db, user) -&gt; list[Course]</code>(user_courses completed ⨝ 내 교육과정 courses) · <code>grad_progress(db, user) -&gt; ProgressOut</code>: rule.judged의 키마다 item — <code>major_min</code>(category 전공 학점 합) · <code>liberal_required_min</code>(rule.required_courses의 이름과 같은 이수 과목 학점 합) · <code>min_semesters</code>(이수 과목의 (taken_year, taken_semester) distinct 수) · 모르는 키는 advisory로; rule.advisory 항목은 그대로 advisory; rule이 없으면 items [] + advisory "입학년도에 맞는 졸업요건이 없어요".</li>
+<li>수정 <code>server/api/me.py</code> += <code>GET/PUT /me/courses</code>(PUT: 모든 course_id가 내 교육과정에 있어야 함, 아니면 400 <code>UNKNOWN_COURSE</code> details.course_ids; 한 트랜잭션에서 전부 교체; taken_year/semester 비면 과목의 학년·학기) · <code>GET /me/progress</code> · <code>GET /me/certs</code> · <code>PUT /me/certs/{cert_id}</code>(upsert; target_round_id는 <code>rounds_for_cert</code> 안이어야 <code>INVALID_ROUND</code>; self_reported True; updated_at now) · <code>DELETE /me/certs/{cert_id}</code>.</li>
+<li>테스트 <code>tests/api/test_progress.py</code>, <code>tests/api/test_my_certs.py</code>. PENDING 갱신.</li>
+</ul></dd>
+<dt>사용</dt><dd>BE-07 <code>rounds_for_cert</code>, BE-06(my_status는 이미 user_courses를 읽음).</dd>
+<dt>제공</dt><dd><code>grad_progress</code> · <code>completed_courses</code>(BE-10이 씀).</dd>
+<dt>테스트</dt><dd><code>test_put_courses_unknown_400</code> · <code>test_put_replaces_all</code> · <code>test_progress_major_min_sum</code>(전공 4과목 완료 → done 12, required는 <code>data/schools/mjc.json</code>의 3년제 값(66), ok False) · <code>test_progress_min_semesters_counts_distinct_terms</code> · <code>test_progress_without_rule_advisory</code> · <code>test_put_cert_acquired_then_list</code> · <code>test_put_cert_invalid_round_400</code> · <code>test_delete_cert_404</code>.</dd>
+<dt>완료 기준</dt><dd>커밋 <code>feat(api): BE-09 이수 과목 · 졸업요건 진행률 · 내 자격증 상태</code>.</dd>
+</dl></section>
+
+<section class="task dj" id="FE-10">
+<header><span class="tid">FE-10</span><h3>마이페이지 '내 진행' — 이수 체크 · 진행률 · 취득 자격증 (C3 · C16)</h3><span class="who dj">dj</span><span class="when">11-09 ~ 11-13 · 3일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd><ul>
+<li><code>src/features/me/ProgressTab.tsx</code> + <code>CompletedCoursesEditor.tsx</code> + <code>AcquiredCerts.tsx</code>. 훅 추가: <code>useMyCourses</code> · <code>useReplaceMyCourses</code> · <code>useProgress</code> · <code>useMyCerts</code> · <code>usePutMyCert</code> · <code>useDeleteMyCert</code>.</li>
+<li>진행률 카드: items(label · done/required · ✓/✗ + 문구 "충족"/"n학점 남음") · advisory는 '안내만' 칩으로. 이수 체크: 내 교육과정(<code>useRoadmap</code> 내 학과·입학년도) 학기별 체크박스, 변경은 로컬에 모았다가 "저장"으로 <code>PUT /me/courses</code> 전체 전송(dirty 표시, 저장 후 ["me"]·["roadmap"]·["progress"] invalidate). 취득 자격증: 목록(이름 · 취득일 · '자기 기재' 칩 · 삭제) + 추가(CertSearch 재사용 → 취득일 → <code>PUT /me/certs/{id} {status:"acquired", acquired_on}</code>).</li>
+<li>MyPage에 '내 진행' 탭 노출. 로드맵 CourseRow의 '이수' 칩은 이미 있음(토글 없음).</li>
+</ul></dd>
+<dt>테스트</dt><dd><code>ProgressTab.test.tsx</code>: 체크 후 저장 → PUT body에 그 course_id / 자격증 추가 → PUT /me/certs/{id} body status acquired.</dd>
+<dt>완료 기준</dt><dd>커밋 <code>feat(web): FE-10 내 진행 — 이수 체크 · 진행률 · 취득 자격증</code>.</dd>
+</dl></section>
+
+<section class="task both" id="INT-4">
+<header><span class="tid">INT-4</span><h3>통합 4</h3><span class="who both">jp · dj</span><span class="when">11-14 토 · 0.3일</span></header>
+<dl class="kv"><dt>시나리오</dt><dd>이수 체크 4과목 저장 → 로드맵에 '이수' 칩 → 진행률 전공 12/66 → 취득 자격증 1개 추가 → production 반영(OPS-02 갱신 절차).</dd></dl></section>
+
+<h3 class="phase" id="p6">Phase 6 — 포트폴리오 PDF (C9) <span class="range">11-16 월 ~ 11-21 토</span></h3>
+
+<section class="task" id="BE-10">
+<header><span class="tid">BE-10</span><h3>포트폴리오 PDF — 스냅샷 · 템플릿 · Chromium 렌더</h3><span class="who jp">jp</span><span class="when">11-16 ~ 11-20 · 3일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd><ul>
+<li>수정 <code>Dockerfile</code> — <code>apt-get install -y fonts-noto-cjk</code>, 의존성 <code>playwright</code> 추가 후 <code>playwright install --with-deps chromium</code>(이미지 +약 500MB; VM 디스크 확인). ARM VM이면 arm64 Chromium 설치 확인(R8).</li>
+<li>만듦 <code>server/services/portfolio.py</code> — <code>build_snapshot(db, user, display_name: str|None, sections: list[str], today) -&gt; dict</code>: <code>profile</code>{school, dept, entry_year, target_job, display_name} · <code>courses</code>{terms:[{term, courses:[{name, credits, category, completed}]}], completed_credits} · <code>progress</code>(ProgressOut) · <code>roadmap</code>{remaining_terms: cur_year·cur_semester 이후 학기, job = target_job, 과목마다 job_match·helps} · <code>certs</code>{acquired:[{name, grade, acquired_on, self_reported}]} · <code>data_as_of</code>{curriculum_title, schedule_years, generated_on} · <code>notices</code>["학교 공식 문서가 아닙니다", "이수 과목과 취득 자격은 본인이 입력한 정보입니다"]. sections에 없는 키는 뺀다. · <code>render_pdf(snapshot: dict) -&gt; bytes</code>(Jinja2 <code>server/templates/portfolio.html</code> → <code>sync_playwright</code> chromium <code>set_content</code> → <code>pdf(format="A4", print_background=True, margin 15mm)</code>) · <code>record_export(db, user, snapshot)</code>(<code>portfolio_exports</code>에 template_version "2026-11-a", snapshot, data_as_of).</li>
+<li>만듦 <code>server/templates/portfolio.html</code> — A4 인쇄 CSS, Noto Sans CJK KR, 섹션 순서 = C9, 표마다 <code>page-break-inside: avoid</code>, 바닥글에 생성일 + 고지.</li>
+<li>만듦 <code>server/api/portfolio.py</code> — <code>POST /me/portfolio.pdf</code> → <code>Response(media_type="application/pdf")</code>, <code>Content-Disposition: attachment; filename*=UTF-8''AION_포트폴리오_YYYYMMDD.pdf</code>.</li>
+<li>테스트 <code>tests/api/test_portfolio.py</code>. PENDING 갱신.</li>
+</ul></dd>
+<dt>사용</dt><dd>BE-06 <code>build_roadmap</code>, BE-09 <code>grad_progress</code>·<code>completed_courses</code>.</dd>
+<dt>테스트</dt><dd><code>test_snapshot_has_all_sections_by_default</code> · <code>test_snapshot_sections_filter_drops_keys</code> · <code>test_render_pdf_starts_with_pdf_header</code>(Chromium 없으면 skip) · <code>test_endpoint_returns_pdf_and_records_export</code>(portfolio_exports 1행).</dd>
+<dt>완료 기준</dt><dd>로컬에서 PDF 열어 한글 깨짐 없음. 커밋 <code>feat(api): BE-10 포트폴리오 PDF</code>.</dd>
+</dl></section>
+
+<section class="task dj" id="FE-11">
+<header><span class="tid">FE-11</span><h3>포트폴리오 PDF 저장 UI</h3><span class="who dj">dj</span><span class="when">11-18 ~ 11-20 · 1일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd><code>src/features/portfolio/PortfolioModal.tsx</code> — 마이페이지 상단 "포트폴리오 PDF 저장" → 이름(≤40, 서버 저장 안 함 안내) · 섹션 체크(기본 전부) → <code>apiBlob("/me/portfolio.pdf", {method:"POST", body})</code> → object URL → <code>&lt;a download&gt;</code> 클릭 → revoke. 진행 중 "만드는 중이에요 (10초 정도)". 5xx → "지금은 만들 수 없어요. 잠시 후 다시 시도해 주세요".</dd>
+<dt>단계</dt><dd>production(Vercel rewrite)에서 실제 다운로드 확인. 바이너리가 안 넘어오면 R6 폴백(백엔드가 1회용 토큰 URL 응답 → 최상위 GET 이동)으로 명세 변경.</dd>
+<dt>완료 기준</dt><dd>커밋 <code>feat(web): FE-11 포트폴리오 PDF 저장</code>.</dd>
+</dl></section>
+
+<section class="task both" id="INT-5">
+<header><span class="tid">INT-5</span><h3>통합 5</h3><span class="who both">jp · dj</span><span class="when">11-21 토 · 0.3일</span></header>
+<dl class="kv"><dt>시나리오</dt><dd>demo1로 이수·취득 자격증 입력 → PDF 저장 → 열어서 6개 섹션 확인 → portfolio_exports 행 확인.</dd></dl></section>
+
+<h3 class="phase" id="p7">Phase 7 — 학교 공지 · 학사일정 챗봇 (C8) <span class="range">11-23 월 ~ 12-03 목</span></h3>
+
+<section class="task" id="DATA-02">
+<header><span class="tid">DATA-02</span><h3>명지 공지사항 · 학사공지 · 학사일정 수집</h3><span class="who jp">jp</span><span class="when">11-23 ~ 11-25 · 2일</span></header>
+<dl class="kv">
+<dt>출처</dt><dd>공지사항 <code>https://www.mjc.ac.kr/bbs/data/list.do?menu_idx=66</code> · 학사공지 <code>…list.do?menu_idx=169</code>(bbs_mst_idx BM0000000025) · 글 보기 <code>…/bbs/data/view.do?menu_idx=&amp;bbs_mst_idx=&amp;data_idx=</code>(교육과정 게시판과 같은 구조 → <code>mjc_board.py</code>의 목록·본문 파서 재사용) · 학사일정 <code>https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104</code>(구조 먼저 확인: 월별 파라미터 유무). robots.txt는 <code>Allow: /</code>(10-15 확인). 요청 간격 1초, UA는 기존 것.</dd>
+<dt>파일</dt><dd><ul>
+<li>만듦 <code>pipeline/sources/mjc_notices.py</code> — <code>BOARDS = {"notice": 66, "academic": 169}</code>(장학·채용 게시판은 menu_idx 확인되면 추가) · <code>collect(boards, since: date) -&gt; list[Notice]</code>(posted_on &lt; since면 중단; 기본 180일) · <code>collect_schedule(year) -&gt; list[ScheduleItem]</code>. 필드: school_id "mjc" · source · data_idx · title · body_text(본문 텍스트 + 첨부 파일명) · url · posted_on · author. 원본 HTML은 <code>data/raw/mjc/notices/</code>(gitignore).</li>
+<li><code>pipeline.run mjc-notices [--since YYYY-MM-DD]</code> → <code>data/notices/mjc/notices.json</code>, <code>schedule.json</code>.</li>
+<li>테스트 <code>tests/test_mjc_notices.py</code> + fixtures <code>tests/fixtures/mjc/notice_list_p1.html</code> · <code>notice_view.html</code> · <code>schedule.html</code>(한 번 저장).</li>
+</ul></dd>
+<dt>완료 기준</dt><dd>최근 180일 공지 적재 파일 생성, 테스트 통과. 커밋 <code>feat(pipeline): DATA-02 명지 공지·학사공지·학사일정 수집</code>. 수집은 수동(시연 전날 1회).</dd>
+</dl></section>
+
+<section class="task" id="BE-11">
+<header><span class="tid">BE-11</span><h3>/chat — 검색 + FactChat 답변 (명세 추가 C11)</h3><span class="who jp">jp</span><span class="when">11-25 ~ 12-01 · 2.5일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd><ul>
+<li>수정 <code>docs/api/openapi.yaml</code> 먼저 — <code>POST /chat</code>(tags chat): 요청 <code>{question: string ≤300, history: [{role: "user"|"assistant", content ≤500}] ≤4}</code> → 응답 <code>{mode: "ai"|"search_only", answer: string|null, sources: [{title, url, posted_on, source}]}</code>. 오류 429 <code>CHAT_RATE_LIMITED</code>(details.retry_after). PR 승인 후 dj <code>gen:api</code>.</li>
+<li>만듦 <code>server/migrations/versions/0005_school_notices.py</code> — <code>CREATE EXTENSION IF NOT EXISTS pg_trgm</code> · 표 <code>school_notices</code>(id, school_id FK, source CHECK notice|academic|scholarship|jobs|schedule, data_idx, title, body, url, posted_on, starts_on, ends_on, author, fetched_at; UNIQUE(school_id, source, data_idx); GIN gin_trgm_ops on title, body). <code>pipeline.load</code>에 upsert 추가.</li>
+<li>만듦 <code>server/services/chat.py</code> — <code>search_notices(db, school_id, question, today, limit=5) -&gt; list[NoticeHit]</code>(토큰 = 2글자 이상 어절; 점수 = <code>similarity(title, question)</code> + 본문 ILIKE 토큰 일치 수×0.2 + 60일 이내 게시 가점; 질문에 "일정·언제·기간·수강신청·등록·개강·종강·방학·시험"이 있으면 <code>ends_on ≥ today</code>인 schedule 행 5개를 함께) · <code>build_messages(question, hits, history) -&gt; list[dict]</code>(system: 발췌만 근거로 답하기 · 없으면 "공지에서 찾지 못했어요. 학사지원팀에 문의해 주세요" · 문장 끝 [번호] 출처 · 300자 이내 · 날짜는 YYYY-MM-DD) · <code>ask_factchat(messages) -&gt; str</code>(httpx POST <code>{FACTCHAT_BASE_URL}/chat/completions</code>, Bearer 키, model, temperature 0.2, max_tokens 400, timeout 20s; 로그엔 요청 id·credits·지연만) · <code>answer(db, user, body, today) -&gt; ChatOut</code>(키 없음 또는 <code>user.consent_ai_at</code> 없음 → search_only; 호출 실패도 search_only).</li>
+<li>만듦 <code>server/api/chat.py</code> — <code>POST /chat</code>, 사용자당 분당 10회(메모리 dict) 초과 429.</li>
+<li>테스트 <code>tests/api/test_chat.py</code>. PENDING 갱신.</li>
+</ul></dd>
+<dt>테스트</dt><dd><code>test_search_title_match_ranks_first</code>(fixture 공지 5건) · <code>test_search_adds_schedule_for_date_words</code> · <code>test_chat_search_only_without_key</code> · <code>test_chat_search_only_without_consent</code> · <code>test_chat_ai_mode_with_mock_transport_returns_answer_and_sources</code>(httpx MockTransport) · <code>test_chat_rate_limit_429</code>.</dd>
+<dt>완료 기준</dt><dd>커밋 <code>feat(api): BE-11 /chat 공지·학사일정 검색 + FactChat</code>. FactChat 키(이슈 #4)는 시연 때만 VM .env에.</dd>
+</dl></section>
+
+<section class="task dj" id="FE-12">
+<header><span class="tid">FE-12</span><h3>챗봇 패널</h3><span class="who dj">dj</span><span class="when">11-27 ~ 12-02 · 2.5일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd><code>src/features/chat/{ChatLauncher,ChatPanel,MessageList,SourceList}.tsx</code> — 로그인 화면 오른쪽 아래 플로팅 버튼(모달 열려 있을 땐 숨김) → 패널 380px(좁은 화면은 전체 폭). 헤더 "학교 공지 도우미" + 모드 배지(AI / 검색만). 메시지(사용자 오른쪽 · 답변 왼쪽 · 답변 아래 출처 목록: 제목 → 새 탭, 게시일, 공지/학사/일정 라벨). 입력 ≤300자, Enter 전송, Shift+Enter 줄바꿈. 요청에 최근 4턴. 추천 질문 칩 3개("수강신청 기간이 언제야?", "졸업사정 안내 알려줘", "이번 학기 학사일정"). 대화는 React 상태에만(C8), 로그아웃 시 비움. 429 "잠시 후 다시 물어봐 주세요" · search_only 배너 "AI 답변은 시연 환경에서만 켜져요. 지금은 관련 공지를 찾아 드려요"(AI 동의가 없으면 "마이페이지에서 AI 전송 동의를 켜면 AI 답변을 받을 수 있어요").</dd>
+<dt>테스트</dt><dd><code>ChatPanel.test.tsx</code>: 전송 → 메시지 2개 · 출처 렌더 / search_only → 배너.</dd>
+<dt>완료 기준</dt><dd>커밋 <code>feat(web): FE-12 학교 공지 챗봇 패널</code>.</dd>
+</dl></section>
+
+<section class="task both" id="INT-6">
+<header><span class="tid">INT-6</span><h3>통합 6</h3><span class="who both">jp · dj</span><span class="when">12-03 목 · 0.3일</span></header>
+<dl class="kv"><dt>시나리오</dt><dd>VM에 공지 적재 → 키 없이 "졸업사정" 질문 → 검색 결과 3건 → (키 있으면) AI 답 + 출처 번호 → 추천 질문 칩 → 429 확인(11회).</dd></dl></section>
+
+<h3 class="phase" id="p8">Phase 8 — 조건부: 타 학교(배화 · 숭의) 학과 <span class="range">11-16 ~ 12-04 · 조건 충족 시</span></h3>
+<section class="task" id="DATA-03">
+<header><span class="tid">DATA-03</span><h3>타 학교 교육과정 적재 · 가입 허용</h3><span class="who jp">jp 5~8일 · dj 0.5일</span><span class="when">착수 조건 충족 + 11-12 본선 결과 후 결정</span></header>
+<dl class="kv">
+<dt>착수 조건</dt><dd>① 그 학교의 교육과정 데이터(파일 또는 API)를 받음 ② 학생 이메일 도메인 확인(이슈 #2 결과 참고) ③ 결정 33(11-06은 명지만)·"타 학교는 시연 한정" 정책 유지.</dd>
+<dt>단계</dt><dd><ol>
+<li><code>data/schools/&lt;school&gt;.json</code>(email_domains, status ready, grad_rules 있으면) → schools 행.</li>
+<li><code>pipeline/sources/&lt;school&gt;_curricula.py</code> — 받은 형식에 맞춘 파서(PDF 표면 <code>mjc_curricula.py</code> 재사용 검토). departments(years) · curricula(entry_year) · courses(talent_type 있으면 그대로, 없으면 null → 직무 목록이 비므로 로드맵은 직무 없이 동작해야 함: FE-06의 "직무 없음" 상태 확인).</li>
+<li>학과 안내 자격이 있으면 dept_profiles·dept_profile_certs, 없으면 자격증 화면은 note(A6 규칙 그대로). 연결은 기존 사전(IT 5종 키워드)으로 <code>pipeline.run links</code>.</li>
+<li>dj: 소개 페이지 지원 학교 목록 갱신. 가입은 도메인 판별이 이미 일반화돼 있어 변경 없음.</li>
+</ol></dd>
+<dt>완료 기준</dt><dd>그 학교 이메일로 가입 → 로드맵 칩 수 = years×2 → 자격증 화면이 빈 목록이라도 오류 없음. 보고서에 "시연 한정" 표기.</dd>
+</dl></section>
+
+<h3 class="phase" id="p9">Phase 9 — 안정화 · 최종 <span class="range">12-01 화 ~ 12-11 금 · 본선 12-18</span></h3>
+<section class="task both" id="QA-01">
+<header><span class="tid">QA-01</span><h3>버그 배시 · 점검표</h3><span class="who both">jp · dj</span><span class="when">12-04 ~ 12-05 · 1일</span></header>
+<dl class="kv">
+<dt>점검표</dt><dd><ul>
+<li>production에서 e2e smoke 재실행 · 화면마다 빈 상태·오류 상태·세션 만료(15분 방치 후 클릭) · 새로고침 시 URL 상태 복원 · 키보드만으로 모달 조작 · 400px 폭에서 가로 스크롤 없음.</li>
+<li>성능(VM에서): 로드맵 응답 500ms 이하, 캘린더 300ms 이하, PDF 15초 이하.</li>
+<li>보안: 쿠키 플래그, 다른 사용자 event 404, 다른 학교 dept 404, 로그에 비밀번호·인증번호 없음, <code>/docs</code>가 prod에서 닫힘.</li>
+<li>데이터: 2027 Q-Net 일정 공고 시 <code>pipeline.run qnet-schedule --year 2027</code> + <code>qnet-schedule-certs</code> → 적재 → next_round 확인. 공지 재수집.</li>
+</ul></dd>
+</dl></section>
+<section class="task both" id="DOC-02">
+<header><span class="tid">DOC-02</span><h3>최종보고서 · 발표 · 리허설</h3><span class="who both">jp · dj</span><span class="when">12-07 ~ 12-10 · 리허설 12-15 · 12-17</span></header>
+<dl class="kv">
+<dt>내용</dt><dd>최종 수치(API 37개 중 구현 수 · 테스트 수 · 데이터) · 지표(M4 정밀도·재현율, 챗봇 답변 적중 체크 20문항 수동 평가) · 화면 캡처 전체 · 데이터 한계(파이프라인 문서 §8) · 범위 밖 항목 "후속" · 시연 스크립트(5분: 가입 → 로드맵 → 자격증 → 캘린더 → 내 진행 → PDF → 챗봇). 12-16 데이터 갱신 후 리허설 2회.</dd>
+</dl></section>
+
+<!-- ───────────────────────── 6 -->
+<h2 id="int">6. 통합 체크포인트</h2>
+<p class="small">통합 날에는 새 기능을 만들지 않습니다. 목을 끄고(C17) 실제 API로 시나리오를 돌리고, 어긋난 곳은 명세부터 고칩니다.</p>
+<div class="tbl"><table>
+<tr><th>#</th><th>날짜</th><th>시나리오</th><th>통과 기준</th></tr>
+<tr><td>INT-1</td><td>10-26 일</td><td>가입(Mailpit) → 로드맵 셸 → 직무 저장 → 로그아웃 → 로그인 → 재설정 → 탈퇴</td><td>두 컴퓨터에서 통과 · PENDING에 auth·me 없음</td></tr>
+<tr><td>INT-2</td><td>10-30 금</td><td>로드맵 기본 선택 → 2년제 구경(칩 4개) → 직무 저장 → 자격증 상세 → 캘린더 추가 버튼 이동</td><td>화면 값 = 명세 §5 예시 값</td></tr>
+<tr><td>INT-3</td><td>11-02~03</td><td>e2e smoke 전체(가입 → 로드맵 → 자격증 → 캘린더 저장 → 색 단계 → 로그아웃)</td><td>smoke 초록 · PENDING == 2부 경로만 · production에서도 손으로 1회</td></tr>
+<tr><td>INT-4</td><td>11-14 토</td><td>이수 체크 → 로드맵 '이수' → 진행률 → 취득 자격증</td><td>production 반영</td></tr>
+<tr><td>INT-5</td><td>11-21 토</td><td>PDF 저장 → 6개 섹션 · 한글 · portfolio_exports 행</td><td>Vercel 경유 다운로드 성공</td></tr>
+<tr><td>INT-6</td><td>12-03 목</td><td>공지 적재 → 검색만 → (키) AI 답 + 출처 → 429</td><td>search_only 폴백이 오류 없이 동작</td></tr>
+</table></div>
+
+<!-- ───────────────────────── 7 -->
+<h2 id="risks">7. 위험과 대응</h2>
+<div class="tbl"><table>
+<tr><th>#</th><th>위험</th><th>조짐</th><th>대응</th></tr>
+<tr><td>R1</td><td>학교 M365 SMTP가 막힘 (C6)</td><td>DATA-01에서 535 오류</td><td>그날 Gmail 앱 비밀번호로 확정. 시연 중 메일 장애면 <code>docs/ops.md</code>의 로그 명령으로 인증번호 확인(메일러는 SMTP 실패 시 콘솔로 폴백)</td></tr>
+<tr><td>R2</td><td>11-06까지 15근무일에 18일치</td><td>W1 끝(10-25)에 INT-1 못 함</td><td>§2 "줄이는 순서" 1→5 적용. 주말 1~2일 투입은 개인이 정한다</td></tr>
+<tr><td>R3</td><td>VM·도메인·HTTPS 지연</td><td>10-28까지 health가 HTTPS로 안 뜸</td><td>11-06은 발표자 노트북 로컬 compose로 시연(Vercel 없이 Vite 빌드 + api). 배포는 11-06 이후</td></tr>
+<tr><td>R4</td><td>Figma 05·가입 화면 미완</td><td>DES-01이 10-21 넘김</td><td>코드가 정본. 명세 예시 데이터로 구현하고 Figma는 나중에 맞춤</td></tr>
+<tr><td>R5</td><td>데이터 공백</td><td>학과 안내 자격 301종 중 130종 미해석 · 학과 소개 없는 학과 4곳 · 2027 일정 미공고</td><td>"상세 정보 준비 중" 카드(A6) · note(빈 목록) · next_round가 null이면 카드에 "2027 일정 공고 전". 11월 이후엔 2026 회차가 대부분 마감 → OPS-04 시연 일정은 실기 회차·프로젝트 위주</td></tr>
+<tr><td>R6</td><td>Vercel rewrite가 Set-Cookie나 PDF 바이너리를 못 넘김</td><td>OPS-03(11-03) · FE-11(11-20) 확인에서 실패</td><td>쿠키: Caddy <code>header_up</code>·Vercel 헤더 확인. PDF: 백엔드가 1회용 토큰 URL을 주고 프론트가 최상위 GET으로 이동(SameSite=Lax 쿠키는 최상위 이동에 실림) — 명세 변경 1건</td></tr>
+<tr><td>R7</td><td>FactChat 키(이슈 #4) 없음</td><td>11-20까지 키 없음</td><td>챗봇은 search_only로 완성·시연. 보고서에 "AI 답변은 키 발급 후" 명시</td></tr>
+<tr><td>R8</td><td>Chromium 이미지 크기 · ARM VM</td><td>빌드 실패 또는 디스크 부족</td><td>디스크 20GB 이상 VM · x86 VM 우선. 안 되면 WeasyPrint로 교체(템플릿은 그대로, 렌더 함수만)</td></tr>
+<tr><td>R9</td><td>명세와 구현이 어긋남</td><td>계약 테스트·<code>gen:api</code> diff 실패</td><td>§4 "명세가 먼저". 어긋난 채 머지 금지(CI)</td></tr>
+</table></div>
+
+<!-- ───────────────────────── 8 -->
+<h2 id="confirm">8. jp · dj가 확인할 것</h2>
+<div class="tbl"><table>
+<tr><th>누가</th><th>무엇</th><th>언제까지</th><th>어디에 기록</th></tr>
+<tr><td><span class="who jp">jp</span></td><td>PR #10 병합 · A1 확정(T0)</td><td>10-19</td><td>PR #11 코멘트</td></tr>
+<tr><td><span class="who jp">jp</span></td><td>DATA-01 메일 발신 경로 결과</td><td>10-21</td><td><code>docs/dev-setup.md</code> 메일 절</td></tr>
+<tr><td><span class="who jp">jp</span></td><td>비밀번호 해시 argon2id(B2) 유지 여부(해커톤은 bcrypt)</td><td>10-21</td><td>이견 있으면 BE-03 PR</td></tr>
+<tr><td><span class="who jp">jp</span></td><td>VM 공급자 · 도메인(OPS-02a)</td><td>10-27</td><td><code>docs/ops.md</code></td></tr>
+<tr><td><span class="who jp">jp</span></td><td><code>data/schools/mjc.json</code> grad_rules의 judged 항목·값(BE-09 테스트 값)</td><td>11-09</td><td>BE-09 PR</td></tr>
+<tr><td><span class="who jp">jp</span></td><td>FactChat 키 발급(이슈 #4) · 챗봇 모델 선택</td><td>11-20</td><td>이슈 #4</td></tr>
+<tr><td><span class="who jp">jp</span></td><td>타 학교 데이터 확보 여부 → Phase 8 착수</td><td>11-13</td><td>이슈 #2 후속</td></tr>
+<tr><td><span class="who dj">dj</span></td><td>DES-01 Figma 프레임 06~09 링크</td><td>10-21</td><td>이 문서 §9에 코멘트</td></tr>
+<tr><td><span class="who dj">dj</span></td><td>소개 페이지 문구 · 가입 동의 고지문(FE-03·FE-04)</td><td>10-22</td><td>코드(복사본은 보고서)</td></tr>
+<tr><td><span class="who dj">dj</span></td><td>Vercel 계정·프로젝트(OPS-03)</td><td>10-28</td><td>프로젝트 URL을 <code>docs/ops.md</code>에</td></tr>
+<tr><td><span class="who both">팀</span></td><td>Figma 02 홈 프레임은 헤더 참고용으로만(C4) · 범위 밖 항목(추천 엔진·대외활동·AI 초안)을 보고서에 "후속"으로</td><td>11-04</td><td>DOC-01</td></tr>
+</table></div>
+
+<!-- ───────────────────────── 9 -->
+<h2 id="refs">9. 참고</h2>
+<ul>
+  <li>명세: <a href="../api/index.html">docs/api/index.html</a> · <a href="../api/openapi.yaml">openapi.yaml</a> — 응답 모양·오류 코드의 정본</li>
+  <li>데이터: <a href="../research/2026-10-17-data-pipeline-status.html">파이프라인 현황(10-17)</a> · <a href="../research/2026-10-15-data-model-recommend.html">데이터 모델·추천 엔진 조사(10-15)</a> · <code>server/db/models.py</code></li>
+  <li>설계: <a href="../handoff/index_v2.html">인수인계 v2(결정 1~19)</a> · <a href="../design/design-5-ui-eval.html">설계 5/5 화면·평가·일정(결정 33~38)</a> · <a href="../dev-setup.md">dev-setup.md</a></li>
+  <li>Figma <code>NSgSXJ0HBRnSfnzeuK6X7Y</code>: <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=6-2">01 홈·로그아웃</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=6-79">01b 로그인 모달</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=6-149">02 헤더(로그인)</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=8-92">03a 로드맵 3년제</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=8-248">03b 2년제</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=9-273">04 자격증</a> · 컴포넌트 Button 4:21 · Select 4:22 · Logo 4:28 · NavTab 5:6 · Header 5:89 · SemesterChip 5:96 · CertCard 5:109 · CourseRow 7:116 · CalendarDay 7:136 · EventChip 7:141 · 색 변수 "AI:ON color"(accent #2C5A4E)</li>
+  <li>해커톤 코드(<b>참고만</b>, PR #9 결정): <a href="https://github.com/leedj-cmd/hackathon_mjc">leedj-cmd/hackathon_mjc</a> — <code>server/auth.py</code>·<code>mailer.py</code>·<code>security.py</code>·<code>EMAIL.md</code>(SMTP 폴백·Gmail 앱 비밀번호 절차), <code>web/src/lib/api.js</code>(오류 봉투 처리), <code>web/vite.config.js</code>(프록시)</li>
+  <li>외부 자료: 공지사항 <code>mjc.ac.kr/bbs/data/list.do?menu_idx=66</code> · 학사공지 <code>menu_idx=169</code> · 학사일정 <code>collegeService/schedule.do?menu_idx=104</code> · Vercel rewrites · Caddy 자동 HTTPS · Mailpit · openapi-typescript · MSW</li>
+</ul>
+<p class="small">이 문서는 계획이고, 날짜가 바뀌면 §1 표를 고친 커밋으로 남깁니다. 작업 카드의 파일·함수 이름을 바꾸면 그 카드와 그것을 쓰는 카드를 같이 고칩니다.</p>
+</body>
+</html>
