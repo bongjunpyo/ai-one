@@ -163,3 +163,34 @@ def test_bracketed_notice_after_list_is_a_note():
     items, notes = split_certificates([line])
     assert items == ["보건교육사", "병원행정사", "정보처리산업기사", "사무자동화산업기사", "컴퓨터/전산/인터넷 관련 자격증"]
     assert len(notes) == 1 and notes[0].startswith("유의사항 : 국시원에서") and notes[0].endswith("별도 안내 없음")
+
+
+def test_closing_prose_line_does_not_swallow_the_list():
+    # 컴퓨터그래픽디자인과(D03) 실제 줄에서 맺음말 앞 `*`만 뺀 것 — 맺음말 한 줄이 목록 전체를 메모로 만들면 안 된다
+    from pipeline.sources.mjc_faculty import split_certificates
+    lines = ["시각디자인산업기사, 컬러리스트산업기사, 멀티미디어콘텐츠제작전문가, 컴퓨터그래픽스운용기능사, 전자출판기능사, "
+             "웹디자인기능사, AI 프롬프트전문가",
+             "최근 본과의 관련 분야의 취업은 자격증 소유의 유무보다는 포트폴리오를 통한 수습 과정을 거쳐 디자이너로서의 "
+             "실체적 능력을 검증하여 취업하는 형태가 일반적이다."]
+    items, notes = split_certificates(lines)
+    assert items == ["시각디자인산업기사", "컬러리스트산업기사", "멀티미디어콘텐츠제작전문가", "컴퓨터그래픽스운용기능사",
+                     "전자출판기능사", "웹디자인기능사", "AI 프롬프트전문가"]
+    assert notes == [lines[1].rstrip(".")]
+
+
+def test_list_lines_then_prose_line():
+    from pipeline.sources.mjc_faculty import split_certificates
+    assert split_certificates(["정보처리기사", "전자계산기조직응용기사", "기타 다양한 자격증 취득이 가능합니다"]) == \
+        (["정보처리기사", "전자계산기조직응용기사"], ["기타 다양한 자격증 취득이 가능합니다"])
+
+
+def test_partners_with_closing_sentence_or_name_ending_in_da():
+    from pipeline.sources.mjc_faculty import _split_list
+    assert _split_list(["㈜가나소프트, ㈜마바테크", "이 외 다수 기업과 산학협력을 맺고 있습니다."]) == ["㈜가나소프트", "㈜마바테크"]
+    assert _split_list(["㈜가나소프트, ㈜마바테크, ㈜우리다"]) == ["㈜가나소프트", "㈜마바테크", "㈜우리다"]   # 회사명 끝 `다`는 문장이 아니다
+
+
+def test_period_inside_parentheses_is_not_a_sentence_end():
+    from pipeline.sources.mjc_faculty import split_certificates
+    assert split_certificates(["사회복지사 2급(학점 이수 시 취득 가능합니다. 실습 필수), 보육교사 2급"]) == \
+        (["사회복지사 2급(학점 이수 시 취득 가능합니다. 실습 필수)", "보육교사 2급"], [])

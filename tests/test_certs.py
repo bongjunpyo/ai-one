@@ -109,4 +109,38 @@ def test_missing_comma_between_two_names():
 
 def test_grade_after_noise_word_is_not_a_second_name():
     idx = build_index([{"cert_id": "w1", "name": "왁싱전문가 1급"}, {"cert_id": "w", "name": "왁싱전문가"}])
-    assert resolve_many("왁싱전문가 자격증 1급", idx) != ["w"]
+    assert resolve_many("왁싱전문가 자격증 1급", idx) == []
+
+
+IDX4 = build_index([
+    {"cert_id": "q-fm", "name": "소방설비기사(기계분야)"}, {"cert_id": "q-fe", "name": "소방설비기사(전기분야)"},
+    {"cert_id": "q-fmi", "name": "소방설비산업기사(기계분야)"}, {"cert_id": "q-fei", "name": "소방설비산업기사(전기분야)"},
+    {"cert_id": "q-b-hair", "name": "미용사(일반)"}, {"cert_id": "q-b-skin", "name": "미용사(피부)"},
+    {"cert_id": "q-b-nail", "name": "미용사(네일)"}, {"cert_id": "q-b-make", "name": "미용사(메이크업)"},
+    {"cert_id": "wp", "name": "워드프로세서"},
+])
+
+
+@pytest.mark.parametrize("raw, ids", [
+    ("소방설비기사(기계, 전기)", ["q-fe", "q-fm"]),
+    ("소방설비기사(기계·전기)", ["q-fe", "q-fm"]),
+    ("소방설비기사(기계/전기)", ["q-fe", "q-fm"]),            # 괄호 안 `/`는 이름을 나누지 않는다
+    ("소방설비(산업)기사(기계, 전기)", ["q-fe", "q-fei", "q-fm", "q-fmi"]),
+    ("미용사(일반, 피부)", ["q-b-hair", "q-b-skin"]),
+    ("소방설비기사(기계, 풍력)", []),                          # 하나라도 없는 분야면 판정 불가
+])
+def test_several_fields_in_parentheses(raw, ids):
+    assert resolve_many(raw, IDX4) == ids
+
+
+@pytest.mark.parametrize("raw, ids", [
+    ("미용사(국가자격)", ["q-b-hair", "q-b-make", "q-b-nail", "q-b-skin"]),   # 분류 꼬리표는 분야가 아니다
+    ("소방설비기사(국가기술자격)", ["q-fe", "q-fm"]),
+])
+def test_category_tag_is_not_a_field(raw, ids):
+    assert resolve_many(raw, IDX4) == ids
+
+
+@pytest.mark.parametrize("raw", ["워드프로세서 자격증 Ⅰ급", "워드프로세서 자격증 I급", "워드프로세서 자격증 초급"])
+def test_other_grade_forms_after_noise_word_stay_one_name(raw):
+    assert resolve_many(raw, IDX4) == []

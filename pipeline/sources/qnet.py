@@ -114,11 +114,12 @@ def _clean(s: str | None) -> str:
     return " ".join(html.unescape(s or "").replace("\r", " ").split())
 
 
-# 시험과목 본문이 끝나는 표시: 안내문(※), 응시자격, 검정방법(원문 오타 `검벙방법` 포함), 검정기준, 합격기준
-_SUBJ_END = re.compile(r"\s*(?:※|응시자격|검[정벙]\s*방법|검정기준|합격기준)")
-# 구분 표시: `필기 :` · `실기시험 :` · `필기(4과목) :` · `필기 및 면접 :` · `- 필기 1. …`(콜론 없이 번호).
-# 앞은 줄머리·`-`·공백, 뒤는 콜론이나 번호 — `(실기시험만 시행)`·`(필기시험 없음)`처럼 괄호 안 단어는 표시가 아니다
-_PHASE = re.compile(r"(?:^|(?<=[-\s]))(필기(?:\s*및\s*면접)?|실기|면접)(?:시험)?(?:\s*\(\d+\s*과목\))?\s*(?::|(?=\d+\.))")
+# 시험과목 절이 끝나는 표시: 응시자격, 검정방법(원문 오타 `검벙방법` 포함), 검정기준, 합격기준
+_SUBJ_END = re.compile(r"\s*(?:응시자격|검[정벙]\s*방법|검정기준|합격기준)")
+_NOTE = re.compile(r"\s*※")   # 안내문 — 그 구분(필기·실기) 본문만 끝낸다
+# 구분 표시: `필기 :` · `실기시험 :` · `실기과목 :` · `필기(4과목) :` · `실기(복합형) :` · `필기 및 면접 :` · `- 필기 1. …`.
+# 앞은 줄머리·`-`·공백·`:`, 뒤는 콜론이나 번호 — `(실기시험만 시행)`·`(필기시험 없음)`처럼 괄호 안 단어는 표시가 아니다
+_PHASE = re.compile(r"(?:^|(?<=[-\s:]))(필기(?:\s*및\s*면접)?|실기|면접)(?:시험|과목)?(?:\s*\([^)]*\))?\s*(?::|(?=\d+\.))")
 _NO_SUBJECT = re.compile(r"^(?:해당\s*없음|없음)")
 _TAIL = re.compile(r"^등\s*에?\s*관한\s*사항$")   # `…포함),등에 관한 사항` — 앞 과목의 꼬리
 
@@ -144,7 +145,7 @@ def _subject_list(s: str) -> list[str]:
     parts = re.split(r"\d+\.\s*", s) if re.search(r"(?:^|\s)\d+\.", s) else _split_top(s)
     out: list[str] = []
     for x in parts:
-        p = x.strip(" -,") if x.rstrip().endswith(")") else x.strip(" -,.")
+        p = x.strip(" -,.")
         if p and _TAIL.match(p) and out:
             out[-1] += p
         elif p:
@@ -160,9 +161,9 @@ def _exam_subjects(section: str) -> dict:
     for m, nxt in zip(marks, [*marks[1:], None]):
         phase = "practical" if m.group(1) == "실기" else "written" if m.group(1).startswith("필기") else None
         if phase and phase not in got:     # 면접 단독은 과목이 아니라 구간 끝으로만 쓴다
-            got[phase] = section[m.end():nxt.start() if nxt else len(section)]
+            got[phase] = _NOTE.split(section[m.end():nxt.start() if nxt else len(section)], maxsplit=1)[0]
     if not marks and "필기시험 없음" in section:   # `: 석재붙임(건식, 습식)(필기시험 없음)` — 적힌 과목은 실기
-        got["practical"] = re.sub(r"\(?\s*필기시험\s*없음\s*\)?", "", section)
+        got["practical"] = re.sub(r"\(?\s*필기시험\s*없음\s*\)?", "", _NOTE.split(section, maxsplit=1)[0])
     return {ph: _subject_list(got.get(ph, "")) for ph in ("written", "practical")}
 
 

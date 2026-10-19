@@ -202,3 +202,18 @@ def test_error_response_does_not_replace_saved_raw(tmp_path, monkeypatch):
     assert qnet.fetch(qnet.INFO_URL, {"jmCd": "2290"}, tmp_path, "info_2290") == GATEWAY_ERROR
     assert saved.read_text(encoding="utf-8") == ok                 # 같은 날 받은 정상 원문은 그대로
     assert (tmp_path / f"info_2290_{date.today():%Y%m%d}_error.xml").read_text(encoding="utf-8") == GATEWAY_ERROR
+
+
+# 다른 종목 취득방법에 실제로 나오는 구분 표기 — `실기(복합형) :`(1540 수산제조기사), `실기('18년도부터 적용):`(3380 전기기능장)
+@pytest.mark.parametrize("how, written, practical", [
+    ("시험과목 - 필기 : 수산가공학, 수산화학 - 실기(복합형) : 수산제조 실무 검정방법", ["수산가공학", "수산화학"], ["수산제조 실무"]),
+    ("시험과목 - 필기 : 전기이론, 전기기기 - 실기('18년도부터 적용): 전기에 관한 실무 검정방법",
+     ["전기이론", "전기기기"], ["전기에 관한 실무"]),
+    ("시험과목 - 필기 : 전기이론, 전기기기 - 실기과목 : 전기설비 실무 검정방법", ["전기이론", "전기기기"], ["전기설비 실무"]),
+    ("시험과목:필기 : 전기이론, 전기기기 - 실기 : 전기설비 실무", ["전기이론", "전기기기"], ["전기설비 실무"]),
+    # ※ 안내는 그 구분 본문만 끝낸다 — 뒤의 실기를 버리지 않는다
+    ("시험과목 - 필기 : 전기이론, 전기기기 ※ 2027년부터 과목 개편 - 실기 : 전기설비 실무 검정방법",
+     ["전기이론", "전기기기"], ["전기설비 실무"]),
+])
+def test_subjects_label_variants(how, written, practical):
+    assert _how(how) == {"written": written, "practical": practical}

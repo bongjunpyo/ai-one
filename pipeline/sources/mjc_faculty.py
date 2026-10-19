@@ -37,21 +37,33 @@ def _find(secs: dict[str, str], key: str) -> str | None:
 
 
 _LABEL = re.compile(r"(응시|취득)\s*가능\s*자격증\s*:?$")
-_SENTENCE_END = re.compile(r"(?<=다)\.(?:\s+|$)")             # `…있습니다. 자격증의 종류로는 …`
 _ENUM = re.compile(r"(?:으로는|로는)\s+(.+?)\s+등(?:\s|$)")   # 문장 속 나열: `종류로는 A, B, C 등 …`
+# 문장 끝 = 서술 어미. 아무 `다`나 보지 않는다 — 회사명(`㈜우리다`)도 `다`로 끝난다
+_PROSE_END = re.compile(r"(?:니다|[있없한하이된되았었였했겠]다)\.?$")
 
 
 def _split_outside_parens(text: str) -> list[str]:
-    """쉼표로 나누되 괄호 안 쉼표(`조종자(1종, 2종)`)는 나누지 않는다."""
+    """쉼표(와 `A. B`의 마침표)로 나누되 괄호 안(`조종자(1종, 2종)`)에서는 나누지 않는다."""
     parts, depth, cur = [], 0, ""
-    for ch in text:
+    for i, ch in enumerate(text):
         depth += {"(": 1, ")": -1}.get(ch, 0)
-        if ch in ",、" and depth <= 0:
+        if depth <= 0 and (ch in ",、" or (ch == "." and re.match(r"\s+[가-힣]", text[i + 1:]))):
             parts.append(cur)
             cur, depth = "", 0
         else:
             cur += ch
     return parts + [cur]
+
+
+def _sentences(line: str) -> list[str]:
+    """한 줄 → 문장들. `…다.` 뒤에서 나누되 괄호 안 마침표(`(…가능합니다. 실습 필수)`)는 그대로 둔다."""
+    out, depth, start = [], 0, 0
+    for i, ch in enumerate(line):
+        depth = max(depth + {"(": 1, ")": -1}.get(ch, 0), 0)
+        if ch == "." and depth == 0 and line[i - 1:i] == "다" and (i + 1 == len(line) or line[i + 1].isspace()):
+            out.append(line[start:i + 1])
+            start = i + 1
+    return [x for x in out + [line[start:]] if x.strip()]
 
 
 def _raw_items(lines: list[str]) -> tuple[list[str], list[str]]:
@@ -66,8 +78,8 @@ def _raw_items(lines: list[str]) -> tuple[list[str], list[str]]:
     notes = [n.strip() for ln in lines for n in re.findall(r"\[([^\]]*)\]", ln)]
     lines = [re.sub(r"\s*\[[^\]]*\]", "", ln) for ln in lines]
     items: list[str] = []
-    for sent in _SENTENCE_END.split(", ".join(lines)):
-        if sent.rstrip(" .").endswith("다"):   # 문장 → 메모. 그 안의 나열(`종류로는 A, B 등`)만 항목
+    for sent in (x.strip() for ln in lines for x in _sentences(ln)):   # 줄마다 — 맺음말 한 줄이 목록을 삼키지 않게
+        if _PROSE_END.search(sent):   # 문장 → 메모. 그 안의 나열(`종류로는 A, B 등`)만 항목
             enum = _ENUM.search(sent)
             items += _split_outside_parens(enum.group(1)) if enum else []
             notes.append(sent.rstrip(" ."))
@@ -79,7 +91,7 @@ def _raw_items(lines: list[str]) -> tuple[list[str], list[str]]:
 def _items_of(text: str) -> list[str]:
     """`A, B. C 등` → [A, B, C] — 마침표로 이은 항목도 나눈다."""
     items: list[str] = []
-    for i in _split_outside_parens(re.sub(r"\.\s+(?=[가-힣])", ", ", text)):
+    for i in _split_outside_parens(text):
         i = re.sub(r"\s+등(\s.*)?$", "", i.strip(" -•"))
         if items and re.fullmatch(r"[A-Z0-9]{1,2}", i):  # `Module A, B, C`의 조각
             items[-1] += f", {i}"
@@ -93,7 +105,7 @@ def split_certificates(lines: list[str]) -> tuple[list[str], list[str]]:
     raw, notes = _raw_items(lines)
     items: list[str] = []
     for i in raw:
-        (notes if re.search(r"(다|다\.)$", i) else items).append(i.rstrip("."))
+        (notes if _PROSE_END.search(i) else items).append(i.rstrip("."))
     return items, notes
 
 
