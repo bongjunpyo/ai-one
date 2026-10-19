@@ -164,7 +164,7 @@
     "subject": "written:2",
     "subject_name": "측량 및 토질",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
@@ -177,10 +177,23 @@
     "subject": "written:2",
     "subject_name": "측량 및 토질",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
+    ],
+    "dept_id": "mjc-adv-civil"
+  },
+  {
+    "course_id": "mjc-adv-civil-강교설계및해석실무",
+    "cert_id": "qnet-2240",
+    "subject": "written:1",
+    "subject_name": "구조설계",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "강교설계"
     ],
     "dept_id": "mjc-adv-civil"
   },
@@ -190,10 +203,10 @@
     "subject": "written:4",
     "subject_name": "콘크리트 구조 및 유지관리",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "구조"
+      "구조설계"
     ],
     "dept_id": "mjc-adv-civil"
   },
@@ -202,8 +215,21 @@
     "cert_id": "qnet-2240",
     "subject": "written:1",
     "subject_name": "구조설계",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "구조설계"
+    ],
+    "dept_id": "mjc-adv-civil"
+  },
+  {
+    "course_id": "mjc-adv-civil-구조설계실무",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "구조설계"
@@ -212,14 +238,66 @@
   },
   {
     "course_id": "mjc-adv-civil-내진구조해석및설계실무",
-    "cert_id": "qnet-2048",
-    "subject": "written:4",
-    "subject_name": "콘크리트 구조 및 유지관리",
+    "cert_id": "qnet-2240",
+    "subject": "written:1",
+    "subject_name": "구조설계",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "구조"
+      "구조해석"
+    ],
+    "dept_id": "mjc-adv-civil"
+  },
+  {
+    "course_id": "mjc-adv-civil-도로포장실무",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "도로"
+    ],
+    "dept_id": "mjc-adv-civil"
+  },
+  {
+    "course_id": "mjc-adv-civil-수공설계실무",
+    "cert_id": "qnet-2240",
+    "subject": "written:3",
+    "subject_name": "수자원설계",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "수공설계"
+    ],
+    "dept_id": "mjc-adv-civil"
+  },
+  {
+    "course_id": "mjc-adv-civil-수공설계실무",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "수공설계"
+    ],
+    "dept_id": "mjc-adv-civil"
+  },
+  {
+    "course_id": "mjc-adv-civil-수자원시스템계획",
+    "cert_id": "qnet-2240",
+    "subject": "written:3",
+    "subject_name": "수자원설계",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "수자원"
     ],
     "dept_id": "mjc-adv-civil"
   },
@@ -229,7 +307,7 @@
     "subject": "practical:1",
     "subject_name": "토목설계 및 시공실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "토목설계"
@@ -238,24 +316,11 @@
   },
   {
     "course_id": "mjc-adv-civil-시공측량및실습",
-    "cert_id": "qnet-2048",
-    "subject": "written:3",
-    "subject_name": "콘크리트의 시공",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "시공"
-    ],
-    "dept_id": "mjc-adv-civil"
-  },
-  {
-    "course_id": "mjc-adv-civil-시공측량및실습",
     "cert_id": "qnet-2240",
     "subject": "written:2",
     "subject_name": "측량 및 토질",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
@@ -264,22 +329,94 @@
   },
   {
     "course_id": "mjc-adv-civil-시공측량및실습",
-    "cert_id": "qnet-2390",
-    "subject": "written:3",
-    "subject_name": "건설재료 및 시공",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "시공"
+      "시공측량"
     ],
-    "dept_id": "mjc-adv-civil",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": false,
-      "subclass": []
-    }
+    "dept_id": "mjc-adv-civil"
+  },
+  {
+    "course_id": "mjc-adv-civil-지반설계",
+    "cert_id": "qnet-2240",
+    "subject": "written:2",
+    "subject_name": "측량 및 토질",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지반"
+    ],
+    "dept_id": "mjc-adv-civil"
+  },
+  {
+    "course_id": "mjc-adv-civil-지반설계",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지반설계"
+    ],
+    "dept_id": "mjc-adv-civil"
+  },
+  {
+    "course_id": "mjc-adv-civil-지반설계",
+    "cert_id": "qnet-2600",
+    "subject": "written:4",
+    "subject_name": "토질 및 기초",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지반"
+    ],
+    "dept_id": "mjc-adv-civil"
+  },
+  {
+    "course_id": "mjc-adv-civil-지반환경실무",
+    "cert_id": "qnet-2240",
+    "subject": "written:2",
+    "subject_name": "측량 및 토질",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지반"
+    ],
+    "dept_id": "mjc-adv-civil"
+  },
+  {
+    "course_id": "mjc-adv-civil-지반환경실무",
+    "cert_id": "qnet-2600",
+    "subject": "written:4",
+    "subject_name": "토질 및 기초",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지반"
+    ],
+    "dept_id": "mjc-adv-civil"
+  },
+  {
+    "course_id": "mjc-adv-civil-철도노반설계",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "철도"
+    ],
+    "dept_id": "mjc-adv-civil"
   },
   {
     "course_id": "mjc-adv-civil-측량설계실무",
@@ -287,10 +424,36 @@
     "subject": "written:2",
     "subject_name": "측량 및 토질",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
+    ],
+    "dept_id": "mjc-adv-civil"
+  },
+  {
+    "course_id": "mjc-adv-civil-친수공간설계",
+    "cert_id": "qnet-2240",
+    "subject": "written:3",
+    "subject_name": "수자원설계",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "친수공간"
+    ],
+    "dept_id": "mjc-adv-civil"
+  },
+  {
+    "course_id": "mjc-adv-civil-해안공학실습",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "해안"
     ],
     "dept_id": "mjc-adv-civil"
   },
@@ -599,25 +762,6 @@
   {
     "course_id": "mjc-adv-electrical-전기설비시스템응용1",
     "cert_id": "qnet-1431",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기설비시스템응용1",
-    "cert_id": "qnet-1431",
     "subject": "written:4",
     "subject_name": "전기설비 안전 관리",
     "strength": "support",
@@ -644,44 +788,6 @@
     "confidence": "estimated",
     "matched": [
       "전기설비"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기설비시스템응용1",
-    "cert_id": "qnet-2381",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기설비시스템응용1",
-    "cert_id": "qnet-2381",
-    "subject": "written:4",
-    "subject_name": "전기 및 화학설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "전기"
     ],
     "dept_id": "mjc-adv-electrical",
     "ncs": {
@@ -707,25 +813,6 @@
   {
     "course_id": "mjc-adv-electrical-전기설비시스템응용2",
     "cert_id": "qnet-1431",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기설비시스템응용2",
-    "cert_id": "qnet-1431",
     "subject": "written:4",
     "subject_name": "전기설비 안전 관리",
     "strength": "support",
@@ -752,274 +839,6 @@
     "confidence": "estimated",
     "matched": [
       "전기설비"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기설비시스템응용2",
-    "cert_id": "qnet-2381",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기설비시스템응용2",
-    "cert_id": "qnet-2381",
-    "subject": "written:4",
-    "subject_name": "전기 및 화학설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "전기"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기소방설비",
-    "cert_id": "qnet-1431",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "23060102"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기소방설비",
-    "cert_id": "qnet-2381",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "23060102"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기소방설비",
-    "cert_id": "qnet-2381",
-    "subject": "written:4",
-    "subject_name": "전기 및 화학설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "전기"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "23060102"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기안전공학",
-    "cert_id": "qnet-1431",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "23060102"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기안전공학",
-    "cert_id": "qnet-1431",
-    "subject": "written:4",
-    "subject_name": "전기설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "23060102"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기안전공학",
-    "cert_id": "qnet-1431",
-    "subject": "written:5",
-    "subject_name": "화학설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "23060102"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기안전공학",
-    "cert_id": "qnet-1431",
-    "subject": "written:6",
-    "subject_name": "건설공사 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "23060102"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기안전공학",
-    "cert_id": "qnet-2381",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "23060102"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기안전공학",
-    "cert_id": "qnet-2381",
-    "subject": "written:4",
-    "subject_name": "전기 및 화학설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "전기",
-      "안전"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "23060102"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기안전공학",
-    "cert_id": "qnet-2381",
-    "subject": "written:5",
-    "subject_name": "건설공사 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "23060102"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기자동차공학",
-    "cert_id": "qnet-2381",
-    "subject": "written:4",
-    "subject_name": "전기 및 화학설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "전기"
     ],
     "dept_id": "mjc-adv-electrical",
     "ncs": {
@@ -1067,27 +886,6 @@
       "전기철도"
     ],
     "dept_id": "mjc-adv-electrical"
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기철도응용",
-    "cert_id": "qnet-2381",
-    "subject": "written:4",
-    "subject_name": "전기 및 화학설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "전기"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "23060102"
-      ]
-    }
   },
   {
     "course_id": "mjc-adv-electrical-전력전자공학",
@@ -1456,15 +1254,187 @@
     }
   },
   {
-    "course_id": "mjc-adv-jijuk-gis실습",
+    "course_id": "mjc-adv-jijuk-3d공간정보구축",
+    "cert_id": "qnet-1380",
+    "subject": "written:4",
+    "subject_name": "지리정보시스템",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "3D공간정보"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-3d공간정보구축",
+    "cert_id": "qnet-1380",
+    "subject": "practical:1",
+    "subject_name": "측량및지형공간정보실무",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-3d공간정보구축",
     "cert_id": "qnet-2330",
     "subject": "written:3",
     "subject_name": "지리정보시스템(GIS) 및 위성측위시스템(GNSS)",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "gis"
+      "3D공간정보"
+    ],
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-adv-jijuk-3d공간정보구축",
+    "cert_id": "qnet-2330",
+    "subject": "practical:1",
+    "subject_name": "측량및지형공간정보 실무",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-adv-jijuk-gis실습",
+    "cert_id": "qnet-1380",
+    "subject": "written:4",
+    "subject_name": "지리정보시스템",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "GIS"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-gis실습",
+    "cert_id": "qnet-1390",
+    "subject": "written:3",
+    "subject_name": "토지정보체계론",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "GIS"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-gis실습",
+    "cert_id": "qnet-2330",
+    "subject": "written:3",
+    "subject_name": "지리정보시스템(GIS) 및 위성측위시스템(GNSS)",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "GIS"
+    ],
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-adv-jijuk-gis실습",
+    "cert_id": "qnet-2340",
+    "subject": "written:3",
+    "subject_name": "토지정보체계론",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "GIS"
+    ],
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "공간정보 분석"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-adv-jijuk-gis프로젝트",
+    "cert_id": "qnet-1380",
+    "subject": "written:4",
+    "subject_name": "지리정보시스템",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "GIS"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-gis프로젝트",
+    "cert_id": "qnet-1390",
+    "subject": "written:3",
+    "subject_name": "토지정보체계론",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "GIS"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-gis프로젝트",
+    "cert_id": "qnet-2330",
+    "subject": "written:3",
+    "subject_name": "지리정보시스템(GIS) 및 위성측위시스템(GNSS)",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "GIS"
     ],
     "dept_id": "mjc-adv-jijuk",
     "ncs": {
@@ -1480,14 +1450,150 @@
   },
   {
     "course_id": "mjc-adv-jijuk-gis프로젝트",
+    "cert_id": "qnet-2340",
+    "subject": "written:3",
+    "subject_name": "토지정보체계론",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "GIS"
+    ],
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-adv-jijuk-공간분석론및실습",
+    "cert_id": "qnet-1380",
+    "subject": "written:4",
+    "subject_name": "지리정보시스템",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "공간분석"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-공간분석론및실습",
+    "cert_id": "qnet-1390",
+    "subject": "written:3",
+    "subject_name": "토지정보체계론",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "공간분석"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-공간분석론및실습",
     "cert_id": "qnet-2330",
     "subject": "written:3",
     "subject_name": "지리정보시스템(GIS) 및 위성측위시스템(GNSS)",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "gis"
+      "공간분석"
+    ],
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-adv-jijuk-공간분석론및실습",
+    "cert_id": "qnet-2340",
+    "subject": "written:3",
+    "subject_name": "토지정보체계론",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "공간분석"
+    ],
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "공간정보 분석"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-adv-jijuk-지적문제탐구",
+    "cert_id": "qnet-1380",
+    "subject": "practical:1",
+    "subject_name": "측량및지형공간정보실무",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-지적문제탐구",
+    "cert_id": "qnet-1390",
+    "subject": "written:1",
+    "subject_name": "지적측량",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "지적측량"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-지적문제탐구",
+    "cert_id": "qnet-1390",
+    "subject": "practical:1",
+    "subject_name": "기초측량 및 세부측량",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "지적측량"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-지적문제탐구",
+    "cert_id": "qnet-2330",
+    "subject": "practical:1",
+    "subject_name": "측량및지형공간정보 실무",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
     ],
     "dept_id": "mjc-adv-jijuk",
     "ncs": {
@@ -1503,24 +1609,11 @@
   },
   {
     "course_id": "mjc-adv-jijuk-지적문제탐구",
-    "cert_id": "qnet-1390",
-    "subject": "written:1",
-    "subject_name": "지적측량",
-    "strength": "support",
-    "basis": "keyword_auto_description",
-    "confidence": "estimated",
-    "matched": [
-      "지적측량"
-    ],
-    "dept_id": "mjc-adv-jijuk"
-  },
-  {
-    "course_id": "mjc-adv-jijuk-지적문제탐구",
     "cert_id": "qnet-2340",
     "subject": "written:1",
     "subject_name": "지적측량",
     "strength": "support",
-    "basis": "keyword_auto_description",
+    "basis": "keyword_manual_description",
     "confidence": "estimated",
     "matched": [
       "지적측량"
@@ -1540,12 +1633,149 @@
     }
   },
   {
-    "course_id": "mjc-adv-jijuk-지적학세미나",
+    "course_id": "mjc-adv-jijuk-지적문제탐구",
+    "cert_id": "qnet-2340",
+    "subject": "practical:1",
+    "subject_name": "기초측량 및 세부측량",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "지적측량"
+    ],
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "공간정보 분석"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-adv-jijuk-지적실기",
+    "cert_id": "qnet-1390",
+    "subject": "practical:1",
+    "subject_name": "기초측량 및 세부측량",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적실기"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-지적실기",
+    "cert_id": "qnet-2340",
+    "subject": "practical:1",
+    "subject_name": "기초측량 및 세부측량",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적실기"
+    ],
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "공간정보 분석"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-adv-jijuk-지적연습",
     "cert_id": "qnet-1390",
     "subject": "written:4",
     "subject_name": "지적학",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "지적조사"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-지적연습",
+    "cert_id": "qnet-2340",
+    "subject": "written:4",
+    "subject_name": "지적학",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "지적조사"
+    ],
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-adv-jijuk-지적조사론",
+    "cert_id": "qnet-1390",
+    "subject": "written:4",
+    "subject_name": "지적학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적조사"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-지적조사론",
+    "cert_id": "qnet-2340",
+    "subject": "written:4",
+    "subject_name": "지적학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적조사"
+    ],
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "지적공부 관리"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-adv-jijuk-지적학세미나",
+    "cert_id": "qnet-1390",
+    "subject": "written:4",
+    "subject_name": "지적학",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "지적학"
@@ -1557,8 +1787,8 @@
     "cert_id": "qnet-2340",
     "subject": "written:4",
     "subject_name": "지적학",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "지적학"
@@ -1578,12 +1808,61 @@
     }
   },
   {
+    "course_id": "mjc-adv-jijuk-지적행정론",
+    "cert_id": "qnet-1390",
+    "subject": "written:4",
+    "subject_name": "지적학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적행정"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-지적행정론",
+    "cert_id": "qnet-2340",
+    "subject": "written:4",
+    "subject_name": "지적학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적행정"
+    ],
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-adv-jijuk-측량문제탐구",
+    "cert_id": "qnet-1380",
+    "subject": "written:5",
+    "subject_name": "측량학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량문제탐구"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
     "course_id": "mjc-adv-jijuk-측량문제탐구",
     "cert_id": "qnet-1380",
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
@@ -1593,15 +1872,51 @@
   {
     "course_id": "mjc-adv-jijuk-측량문제탐구",
     "cert_id": "qnet-1390",
+    "subject": "written:1",
+    "subject_name": "지적측량",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량문제탐구"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-측량문제탐구",
+    "cert_id": "qnet-1390",
     "subject": "practical:1",
     "subject_name": "기초측량 및 세부측량",
     "strength": "support",
-    "basis": "keyword_auto_description",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "기초측량"
+      "측량문제탐구"
     ],
     "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-측량문제탐구",
+    "cert_id": "qnet-2330",
+    "subject": "written:4",
+    "subject_name": "측량학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량문제탐구"
+    ],
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-adv-jijuk-측량문제탐구",
@@ -1609,7 +1924,7 @@
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보 실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
@@ -1629,13 +1944,38 @@
   {
     "course_id": "mjc-adv-jijuk-측량문제탐구",
     "cert_id": "qnet-2340",
+    "subject": "written:1",
+    "subject_name": "지적측량",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량문제탐구"
+    ],
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "공간정보 분석"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-adv-jijuk-측량문제탐구",
+    "cert_id": "qnet-2340",
     "subject": "practical:1",
     "subject_name": "기초측량 및 세부측량",
     "strength": "support",
-    "basis": "keyword_auto_description",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "기초측량"
+      "측량문제탐구"
     ],
     "dept_id": "mjc-adv-jijuk",
     "ncs": {
@@ -1657,7 +1997,7 @@
     "subject": "written:3",
     "subject_name": "사진측량 및 원격탐사",
     "strength": "support",
-    "basis": "keyword_auto_description",
+    "basis": "keyword_manual_description",
     "confidence": "estimated",
     "matched": [
       "사진측량",
@@ -1668,10 +2008,23 @@
   {
     "course_id": "mjc-adv-jijuk-측량및공간정보학",
     "cert_id": "qnet-1380",
+    "subject": "written:5",
+    "subject_name": "측량학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량및공간정보"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-측량및공간정보학",
+    "cert_id": "qnet-1380",
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
@@ -1684,7 +2037,7 @@
     "subject": "written:2",
     "subject_name": "사진측량 및 원격탐사",
     "strength": "support",
-    "basis": "keyword_auto_description",
+    "basis": "keyword_manual_description",
     "confidence": "estimated",
     "matched": [
       "사진측량",
@@ -1707,10 +2060,35 @@
   {
     "course_id": "mjc-adv-jijuk-측량및공간정보학",
     "cert_id": "qnet-2330",
+    "subject": "written:4",
+    "subject_name": "측량학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량및공간정보"
+    ],
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "항공사진측량"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-adv-jijuk-측량및공간정보학",
+    "cert_id": "qnet-2330",
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보 실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
@@ -1731,14 +2109,40 @@
   },
   {
     "course_id": "mjc-adv-jijuk-토지정보관리론",
+    "cert_id": "qnet-1380",
+    "subject": "written:4",
+    "subject_name": "지리정보시스템",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토지정보관리"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-토지정보관리론",
+    "cert_id": "qnet-1390",
+    "subject": "written:3",
+    "subject_name": "토지정보체계론",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토지정보관리"
+    ],
+    "dept_id": "mjc-adv-jijuk"
+  },
+  {
+    "course_id": "mjc-adv-jijuk-토지정보관리론",
     "cert_id": "qnet-2330",
     "subject": "written:3",
     "subject_name": "지리정보시스템(GIS) 및 위성측위시스템(GNSS)",
     "strength": "support",
-    "basis": "keyword_auto_description",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "gis"
+      "토지정보관리"
     ],
     "dept_id": "mjc-adv-jijuk",
     "ncs": {
@@ -1748,6 +2152,29 @@
       "subclass": [
         "14020302",
         "14020303",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-adv-jijuk-토지정보관리론",
+    "cert_id": "qnet-2340",
+    "subject": "written:3",
+    "subject_name": "토지정보체계론",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토지정보관리"
+    ],
+    "dept_id": "mjc-adv-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
         "14020304"
       ]
     }
@@ -2607,10 +3034,23 @@
     "subject": "practical:1",
     "subject_name": "토목설계 및 시공실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "토목설계"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-ai빔설계캡스톤디자인",
+    "cert_id": "qnet-2240",
+    "subject": "written:1",
+    "subject_name": "구조설계",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "빔설계"
     ],
     "dept_id": "mjc-civil"
   },
@@ -2620,7 +3060,7 @@
     "subject": "written:2",
     "subject_name": "측량 및 토질",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
@@ -2633,10 +3073,62 @@
     "subject": "written:4",
     "subject_name": "콘크리트 구조 및 유지관리",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "구조"
+      "구조역학"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-구조역학및연습",
+    "cert_id": "qnet-2240",
+    "subject": "written:1",
+    "subject_name": "구조설계",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "구조역학"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-도로설계및연습1",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "도로"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-도로설계및연습2",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "도로"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-도로설계캡스톤디자인",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "도로"
     ],
     "dept_id": "mjc-civil"
   },
@@ -2646,10 +3138,114 @@
     "subject": "written:2",
     "subject_name": "측량 및 토질",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-상수도설계",
+    "cert_id": "qnet-2240",
+    "subject": "written:3",
+    "subject_name": "수자원설계",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "상수도"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-수리실험실습",
+    "cert_id": "qnet-2240",
+    "subject": "written:3",
+    "subject_name": "수자원설계",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "수리실험"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-수리학1",
+    "cert_id": "qnet-2240",
+    "subject": "written:3",
+    "subject_name": "수자원설계",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "수리학"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-수리학2",
+    "cert_id": "qnet-2240",
+    "subject": "written:3",
+    "subject_name": "수자원설계",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "수리학"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-수문및하천공학",
+    "cert_id": "qnet-2240",
+    "subject": "written:3",
+    "subject_name": "수자원설계",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "수문및하천"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-수문및하천공학",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "하천"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-응용역학1",
+    "cert_id": "qnet-2240",
+    "subject": "written:1",
+    "subject_name": "구조설계",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "응용역학"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-응용역학2",
+    "cert_id": "qnet-2240",
+    "subject": "written:1",
+    "subject_name": "구조설계",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "응용역학"
     ],
     "dept_id": "mjc-civil"
   },
@@ -2659,7 +3255,7 @@
     "subject": "written:2",
     "subject_name": "측량 및 토질",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
@@ -2668,27 +3264,27 @@
   },
   {
     "course_id": "mjc-civil-지반조사및시험",
-    "cert_id": "qnet-2048",
+    "cert_id": "qnet-2240",
     "subject": "written:2",
-    "subject_name": "콘크리트제조, 시험 및 품질관리",
+    "subject_name": "측량 및 토질",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "시험"
+      "지반"
     ],
     "dept_id": "mjc-civil"
   },
   {
     "course_id": "mjc-civil-지반조사및시험",
     "cert_id": "qnet-2600",
-    "subject": "written:2",
-    "subject_name": "건설재료 및 시험",
+    "subject": "written:4",
+    "subject_name": "토질 및 기초",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "시험"
+      "지반"
     ],
     "dept_id": "mjc-civil"
   },
@@ -2698,72 +3294,20 @@
     "subject": "practical:1",
     "subject_name": "토질 및 건설재료 시험",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "시험"
+      "지반조사"
     ],
     "dept_id": "mjc-civil"
   },
   {
     "course_id": "mjc-civil-철근콘크리트공학1",
     "cert_id": "qnet-2048",
-    "subject": "written:3",
-    "subject_name": "콘크리트의 시공",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "콘크리트"
-    ],
-    "dept_id": "mjc-civil"
-  },
-  {
-    "course_id": "mjc-civil-철근콘크리트공학1",
-    "cert_id": "qnet-2048",
-    "subject": "written:4",
-    "subject_name": "콘크리트 구조 및 유지관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "콘크리트"
-    ],
-    "dept_id": "mjc-civil"
-  },
-  {
-    "course_id": "mjc-civil-철근콘크리트공학1",
-    "cert_id": "qnet-2048",
-    "subject": "practical:1",
-    "subject_name": "콘크리트 일반 작업",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "콘크리트"
-    ],
-    "dept_id": "mjc-civil"
-  },
-  {
-    "course_id": "mjc-civil-철근콘크리트공학1",
-    "cert_id": "qnet-2600",
     "subject": "written:1",
-    "subject_name": "콘크리트공학",
+    "subject_name": "콘크리트재료 및 배합",
     "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "콘크리트공학"
-    ],
-    "dept_id": "mjc-civil"
-  },
-  {
-    "course_id": "mjc-civil-철근콘크리트공학2",
-    "cert_id": "qnet-2048",
-    "subject": "written:3",
-    "subject_name": "콘크리트의 시공",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "콘크리트"
@@ -2771,80 +3315,80 @@
     "dept_id": "mjc-civil"
   },
   {
-    "course_id": "mjc-civil-철근콘크리트공학2",
+    "course_id": "mjc-civil-철근콘크리트공학1",
     "cert_id": "qnet-2048",
-    "subject": "written:4",
-    "subject_name": "콘크리트 구조 및 유지관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "콘크리트"
-    ],
-    "dept_id": "mjc-civil"
-  },
-  {
-    "course_id": "mjc-civil-철근콘크리트공학2",
-    "cert_id": "qnet-2048",
-    "subject": "practical:1",
-    "subject_name": "콘크리트 일반 작업",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "콘크리트"
-    ],
-    "dept_id": "mjc-civil"
-  },
-  {
-    "course_id": "mjc-civil-철근콘크리트공학2",
-    "cert_id": "qnet-2600",
-    "subject": "written:1",
-    "subject_name": "콘크리트공학",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "콘크리트공학"
-    ],
-    "dept_id": "mjc-civil"
-  },
-  {
-    "course_id": "mjc-civil-측량학및실습",
-    "cert_id": "qnet-2240",
     "subject": "written:2",
-    "subject_name": "측량 및 토질",
+    "subject_name": "콘크리트제조, 시험 및 품질관리",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "측량"
+      "콘크리트"
     ],
     "dept_id": "mjc-civil"
   },
   {
-    "course_id": "mjc-civil-토목시공학",
+    "course_id": "mjc-civil-철근콘크리트공학1",
     "cert_id": "qnet-2048",
     "subject": "written:3",
     "subject_name": "콘크리트의 시공",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "시공"
+      "콘크리트"
     ],
     "dept_id": "mjc-civil"
   },
   {
-    "course_id": "mjc-civil-토목시공학",
+    "course_id": "mjc-civil-철근콘크리트공학1",
+    "cert_id": "qnet-2048",
+    "subject": "written:4",
+    "subject_name": "콘크리트 구조 및 유지관리",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "철근콘크리트"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-철근콘크리트공학1",
+    "cert_id": "qnet-2048",
+    "subject": "practical:1",
+    "subject_name": "콘크리트 일반 작업",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "콘크리트"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-철근콘크리트공학1",
+    "cert_id": "qnet-2240",
+    "subject": "written:1",
+    "subject_name": "구조설계",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "철근콘크리트"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-철근콘크리트공학1",
     "cert_id": "qnet-2390",
     "subject": "written:3",
     "subject_name": "건설재료 및 시공",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "시공"
+      "콘크리트"
     ],
     "dept_id": "mjc-civil",
     "ncs": {
@@ -2855,41 +3399,319 @@
     }
   },
   {
-    "course_id": "mjc-civil-토질시험",
+    "course_id": "mjc-civil-철근콘크리트공학1",
+    "cert_id": "qnet-2600",
+    "subject": "written:1",
+    "subject_name": "콘크리트공학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "콘크리트"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-철근콘크리트공학2",
+    "cert_id": "qnet-2048",
+    "subject": "written:1",
+    "subject_name": "콘크리트재료 및 배합",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "콘크리트"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-철근콘크리트공학2",
     "cert_id": "qnet-2048",
     "subject": "written:2",
     "subject_name": "콘크리트제조, 시험 및 품질관리",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "시험"
+      "콘크리트"
     ],
     "dept_id": "mjc-civil"
   },
   {
-    "course_id": "mjc-civil-토질시험",
+    "course_id": "mjc-civil-철근콘크리트공학2",
+    "cert_id": "qnet-2048",
+    "subject": "written:3",
+    "subject_name": "콘크리트의 시공",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "콘크리트"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-철근콘크리트공학2",
+    "cert_id": "qnet-2048",
+    "subject": "written:4",
+    "subject_name": "콘크리트 구조 및 유지관리",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "철근콘크리트"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-철근콘크리트공학2",
+    "cert_id": "qnet-2048",
+    "subject": "practical:1",
+    "subject_name": "콘크리트 일반 작업",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "콘크리트"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-철근콘크리트공학2",
+    "cert_id": "qnet-2240",
+    "subject": "written:1",
+    "subject_name": "구조설계",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "철근콘크리트"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-철근콘크리트공학2",
+    "cert_id": "qnet-2390",
+    "subject": "written:3",
+    "subject_name": "건설재료 및 시공",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "콘크리트"
+    ],
+    "dept_id": "mjc-civil",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
+  },
+  {
+    "course_id": "mjc-civil-철근콘크리트공학2",
+    "cert_id": "qnet-2600",
+    "subject": "written:1",
+    "subject_name": "콘크리트공학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "콘크리트"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-측량학및실습",
     "cert_id": "qnet-2240",
     "subject": "written:2",
     "subject_name": "측량 및 토질",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "토질"
+      "측량학및실습"
     ],
     "dept_id": "mjc-civil"
   },
   {
-    "course_id": "mjc-civil-토질시험",
+    "course_id": "mjc-civil-컴퓨터활용설계",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "컴퓨터활용설계"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-토목시공학",
+    "cert_id": "qnet-2048",
+    "subject": "written:3",
+    "subject_name": "콘크리트의 시공",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토목시공"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-토목시공학",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토목시공"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-토목시공학",
+    "cert_id": "qnet-2390",
+    "subject": "written:3",
+    "subject_name": "건설재료 및 시공",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토목시공"
+    ],
+    "dept_id": "mjc-civil",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
+  },
+  {
+    "course_id": "mjc-civil-토목시공학",
+    "cert_id": "qnet-2600",
+    "subject": "written:3",
+    "subject_name": "건설시공학",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토목시공"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-토목재료실험실습",
+    "cert_id": "qnet-2048",
+    "subject": "written:1",
+    "subject_name": "콘크리트재료 및 배합",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토목재료"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-토목재료실험실습",
+    "cert_id": "qnet-2048",
+    "subject": "written:2",
+    "subject_name": "콘크리트제조, 시험 및 품질관리",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토목재료실험"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-토목재료실험실습",
+    "cert_id": "qnet-2048",
+    "subject": "practical:1",
+    "subject_name": "콘크리트 일반 작업",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토목재료실험"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-토목재료실험실습",
+    "cert_id": "qnet-2390",
+    "subject": "written:3",
+    "subject_name": "건설재료 및 시공",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토목재료"
+    ],
+    "dept_id": "mjc-civil",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
+  },
+  {
+    "course_id": "mjc-civil-토목재료실험실습",
+    "cert_id": "qnet-2600",
+    "subject": "written:1",
+    "subject_name": "콘크리트공학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토목재료"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-토목재료실험실습",
     "cert_id": "qnet-2600",
     "subject": "written:2",
     "subject_name": "건설재료 및 시험",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "시험"
+      "토목재료"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-토목재료실험실습",
+    "cert_id": "qnet-2600",
+    "subject": "practical:1",
+    "subject_name": "토질 및 건설재료 시험",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토목재료실험"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-토질시험",
+    "cert_id": "qnet-2240",
+    "subject": "written:2",
+    "subject_name": "측량 및 토질",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토질"
     ],
     "dept_id": "mjc-civil"
   },
@@ -2899,7 +3721,7 @@
     "subject": "written:4",
     "subject_name": "토질 및 기초",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "토질"
@@ -2911,12 +3733,11 @@
     "cert_id": "qnet-2600",
     "subject": "practical:1",
     "subject_name": "토질 및 건설재료 시험",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "토질",
-      "시험"
+      "토질시험"
     ],
     "dept_id": "mjc-civil"
   },
@@ -2926,7 +3747,7 @@
     "subject": "written:2",
     "subject_name": "측량 및 토질",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "토질"
@@ -2939,7 +3760,7 @@
     "subject": "written:4",
     "subject_name": "토질 및 기초",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "토질"
@@ -2951,11 +3772,11 @@
     "cert_id": "qnet-2600",
     "subject": "practical:1",
     "subject_name": "토질 및 건설재료 시험",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "토질"
+      "토질실험"
     ],
     "dept_id": "mjc-civil"
   },
@@ -2964,11 +3785,11 @@
     "cert_id": "qnet-2240",
     "subject": "written:2",
     "subject_name": "측량 및 토질",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "토질"
+      "토질역학"
     ],
     "dept_id": "mjc-civil"
   },
@@ -2977,24 +3798,11 @@
     "cert_id": "qnet-2600",
     "subject": "written:4",
     "subject_name": "토질 및 기초",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "토질"
-    ],
-    "dept_id": "mjc-civil"
-  },
-  {
-    "course_id": "mjc-civil-토질역학1",
-    "cert_id": "qnet-2600",
-    "subject": "practical:1",
-    "subject_name": "토질 및 건설재료 시험",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "토질"
+      "토질역학"
     ],
     "dept_id": "mjc-civil"
   },
@@ -3003,11 +3811,11 @@
     "cert_id": "qnet-2240",
     "subject": "written:2",
     "subject_name": "측량 및 토질",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "토질"
+      "토질역학"
     ],
     "dept_id": "mjc-civil"
   },
@@ -3016,24 +3824,50 @@
     "cert_id": "qnet-2600",
     "subject": "written:4",
     "subject_name": "토질 및 기초",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "토질"
+      "토질역학"
     ],
     "dept_id": "mjc-civil"
   },
   {
-    "course_id": "mjc-civil-토질역학2",
-    "cert_id": "qnet-2600",
-    "subject": "practical:1",
-    "subject_name": "토질 및 건설재료 시험",
+    "course_id": "mjc-civil-하수도설계",
+    "cert_id": "qnet-2240",
+    "subject": "written:3",
+    "subject_name": "수자원설계",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "토질"
+      "하수도"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-항만공학",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "항만"
+    ],
+    "dept_id": "mjc-civil"
+  },
+  {
+    "course_id": "mjc-civil-항만배후단지설계",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "항만"
     ],
     "dept_id": "mjc-civil"
   },
@@ -3774,6 +4608,1046 @@
       "프로그래밍"
     ],
     "dept_id": "mjc-con-ai-service",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
+  },
+  {
+    "course_id": "mjc-con-smart-construction-bim설계실무",
+    "cert_id": "qnet-1250",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공 실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "BIM설계"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-bim설계실무",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "BIM설계"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-교량설계실무",
+    "cert_id": "qnet-1250",
+    "subject": "written:4",
+    "subject_name": "철근콘크리트 및 강구조",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "교량설계"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-교량설계실무",
+    "cert_id": "qnet-1250",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공 실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "교량"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-교량설계실무",
+    "cert_id": "qnet-2240",
+    "subject": "written:1",
+    "subject_name": "구조설계",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "교량설계"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-교량설계실무",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "교량"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-구조역학",
+    "cert_id": "qnet-1250",
+    "subject": "written:1",
+    "subject_name": "응용역학",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "구조역학"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-구조역학",
+    "cert_id": "qnet-2240",
+    "subject": "written:1",
+    "subject_name": "구조설계",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "구조역학"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-기준점측량및실습",
+    "cert_id": "qnet-1250",
+    "subject": "written:2",
+    "subject_name": "측량학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-기준점측량및실습",
+    "cert_id": "qnet-1380",
+    "subject": "written:1",
+    "subject_name": "측지학 및 위성측위시스템(GNSS)",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "기준점측량"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-기준점측량및실습",
+    "cert_id": "qnet-1380",
+    "subject": "written:5",
+    "subject_name": "측량학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "기준점측량"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-기준점측량및실습",
+    "cert_id": "qnet-1380",
+    "subject": "practical:1",
+    "subject_name": "측량및지형공간정보실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-기준점측량및실습",
+    "cert_id": "qnet-2240",
+    "subject": "written:2",
+    "subject_name": "측량 및 토질",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-기준점측량및실습",
+    "cert_id": "qnet-2330",
+    "subject": "written:4",
+    "subject_name": "측량학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "기준점측량"
+    ],
+    "dept_id": "mjc-con-smart-construction",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
+  },
+  {
+    "course_id": "mjc-con-smart-construction-기준점측량및실습",
+    "cert_id": "qnet-2330",
+    "subject": "practical:1",
+    "subject_name": "측량및지형공간정보 실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-con-smart-construction",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
+  },
+  {
+    "course_id": "mjc-con-smart-construction-도로공학",
+    "cert_id": "qnet-1250",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공 실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "도로"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-도로공학",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "도로"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-도로설계실무",
+    "cert_id": "qnet-1250",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공 실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "도로"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-도로설계실무",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "도로"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-도로종합설계실무",
+    "cert_id": "qnet-1250",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공 실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "도로"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-도로종합설계실무",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "도로"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-드론사진측량학",
+    "cert_id": "qnet-1250",
+    "subject": "written:2",
+    "subject_name": "측량학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-드론사진측량학",
+    "cert_id": "qnet-1380",
+    "subject": "written:3",
+    "subject_name": "사진측량 및 원격탐사",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "사진측량"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-드론사진측량학",
+    "cert_id": "qnet-1380",
+    "subject": "written:5",
+    "subject_name": "측량학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량학"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-드론사진측량학",
+    "cert_id": "qnet-1380",
+    "subject": "practical:1",
+    "subject_name": "측량및지형공간정보실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-드론사진측량학",
+    "cert_id": "qnet-2240",
+    "subject": "written:2",
+    "subject_name": "측량 및 토질",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-드론사진측량학",
+    "cert_id": "qnet-2330",
+    "subject": "written:2",
+    "subject_name": "사진측량 및 원격탐사",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "사진측량"
+    ],
+    "dept_id": "mjc-con-smart-construction",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
+  },
+  {
+    "course_id": "mjc-con-smart-construction-드론사진측량학",
+    "cert_id": "qnet-2330",
+    "subject": "written:4",
+    "subject_name": "측량학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량학"
+    ],
+    "dept_id": "mjc-con-smart-construction",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
+  },
+  {
+    "course_id": "mjc-con-smart-construction-드론사진측량학",
+    "cert_id": "qnet-2330",
+    "subject": "practical:1",
+    "subject_name": "측량및지형공간정보 실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-con-smart-construction",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
+  },
+  {
+    "course_id": "mjc-con-smart-construction-드론영상3d모델링설계실무",
+    "cert_id": "qnet-1380",
+    "subject": "written:3",
+    "subject_name": "사진측량 및 원격탐사",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "드론영상3D"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-드론영상3d모델링설계실무",
+    "cert_id": "qnet-2330",
+    "subject": "written:2",
+    "subject_name": "사진측량 및 원격탐사",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "드론영상3D"
+    ],
+    "dept_id": "mjc-con-smart-construction",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
+  },
+  {
+    "course_id": "mjc-con-smart-construction-드론영상3d해석",
+    "cert_id": "qnet-1380",
+    "subject": "written:3",
+    "subject_name": "사진측량 및 원격탐사",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "드론영상3D"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-드론영상3d해석",
+    "cert_id": "qnet-2330",
+    "subject": "written:2",
+    "subject_name": "사진측량 및 원격탐사",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "드론영상3D"
+    ],
+    "dept_id": "mjc-con-smart-construction",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
+  },
+  {
+    "course_id": "mjc-con-smart-construction-마이다스구조해석실무",
+    "cert_id": "qnet-1250",
+    "subject": "written:1",
+    "subject_name": "응용역학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "구조해석"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-마이다스구조해석실무",
+    "cert_id": "qnet-1250",
+    "subject": "written:4",
+    "subject_name": "철근콘크리트 및 강구조",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "구조해석"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-마이다스구조해석실무",
+    "cert_id": "qnet-2240",
+    "subject": "written:1",
+    "subject_name": "구조설계",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "구조해석"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-마이다스구조해석실무동계",
+    "cert_id": "qnet-1250",
+    "subject": "written:1",
+    "subject_name": "응용역학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "구조해석"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-마이다스구조해석실무동계",
+    "cert_id": "qnet-1250",
+    "subject": "written:4",
+    "subject_name": "철근콘크리트 및 강구조",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "구조해석"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-마이다스구조해석실무동계",
+    "cert_id": "qnet-2240",
+    "subject": "written:1",
+    "subject_name": "구조설계",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "구조해석"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-마이다스지반해석실무",
+    "cert_id": "qnet-1250",
+    "subject": "written:5",
+    "subject_name": "토질 및 기초",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지반"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-마이다스지반해석실무",
+    "cert_id": "qnet-1750",
+    "subject": "written:4",
+    "subject_name": "토질 및 기초",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지반"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-마이다스지반해석실무",
+    "cert_id": "qnet-2240",
+    "subject": "written:2",
+    "subject_name": "측량 및 토질",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지반"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-마이다스지반해석실무동계",
+    "cert_id": "qnet-1250",
+    "subject": "written:5",
+    "subject_name": "토질 및 기초",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지반"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-마이다스지반해석실무동계",
+    "cert_id": "qnet-1750",
+    "subject": "written:4",
+    "subject_name": "토질 및 기초",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지반"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-마이다스지반해석실무동계",
+    "cert_id": "qnet-2240",
+    "subject": "written:2",
+    "subject_name": "측량 및 토질",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지반"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-연약지반개량및지반설계실무",
+    "cert_id": "qnet-1250",
+    "subject": "written:5",
+    "subject_name": "토질 및 기초",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지반"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-연약지반개량및지반설계실무",
+    "cert_id": "qnet-1250",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공 실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지반설계"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-연약지반개량및지반설계실무",
+    "cert_id": "qnet-1750",
+    "subject": "written:4",
+    "subject_name": "토질 및 기초",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지반"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-연약지반개량및지반설계실무",
+    "cert_id": "qnet-2240",
+    "subject": "written:2",
+    "subject_name": "측량 및 토질",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지반"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-연약지반개량및지반설계실무",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지반설계"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-응용측량및실습하계",
+    "cert_id": "qnet-1250",
+    "subject": "written:2",
+    "subject_name": "측량학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-응용측량및실습하계",
+    "cert_id": "qnet-1380",
+    "subject": "written:2",
+    "subject_name": "응용측량",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "응용측량"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-응용측량및실습하계",
+    "cert_id": "qnet-1380",
+    "subject": "practical:1",
+    "subject_name": "측량및지형공간정보실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-응용측량및실습하계",
+    "cert_id": "qnet-2240",
+    "subject": "written:2",
+    "subject_name": "측량 및 토질",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-응용측량및실습하계",
+    "cert_id": "qnet-2330",
+    "subject": "written:1",
+    "subject_name": "응용측량",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "응용측량"
+    ],
+    "dept_id": "mjc-con-smart-construction",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
+  },
+  {
+    "course_id": "mjc-con-smart-construction-응용측량및실습하계",
+    "cert_id": "qnet-2330",
+    "subject": "practical:1",
+    "subject_name": "측량및지형공간정보 실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-con-smart-construction",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
+  },
+  {
+    "course_id": "mjc-con-smart-construction-지반공학",
+    "cert_id": "qnet-1250",
+    "subject": "written:5",
+    "subject_name": "토질 및 기초",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지반공학"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-지반공학",
+    "cert_id": "qnet-1750",
+    "subject": "written:4",
+    "subject_name": "토질 및 기초",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지반공학"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-지반공학",
+    "cert_id": "qnet-2240",
+    "subject": "written:2",
+    "subject_name": "측량 및 토질",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지반"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-측량학및실습",
+    "cert_id": "qnet-1250",
+    "subject": "written:2",
+    "subject_name": "측량학",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량학및실습"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-측량학및실습",
+    "cert_id": "qnet-1380",
+    "subject": "written:5",
+    "subject_name": "측량학",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량학및실습"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-측량학및실습",
+    "cert_id": "qnet-1380",
+    "subject": "practical:1",
+    "subject_name": "측량및지형공간정보실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-측량학및실습",
+    "cert_id": "qnet-2240",
+    "subject": "written:2",
+    "subject_name": "측량 및 토질",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량학및실습"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-측량학및실습",
+    "cert_id": "qnet-2330",
+    "subject": "written:4",
+    "subject_name": "측량학",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량학및실습"
+    ],
+    "dept_id": "mjc-con-smart-construction",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
+  },
+  {
+    "course_id": "mjc-con-smart-construction-측량학및실습",
+    "cert_id": "qnet-2330",
+    "subject": "practical:1",
+    "subject_name": "측량및지형공간정보 실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-con-smart-construction",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
+  },
+  {
+    "course_id": "mjc-con-smart-construction-터널설계공학",
+    "cert_id": "qnet-1250",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공 실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "터널"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-터널설계공학",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "터널"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-터널해석실무",
+    "cert_id": "qnet-1250",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공 실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "터널"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-터널해석실무",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "터널"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-토목시공학하계",
+    "cert_id": "qnet-1250",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공 실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토목시공"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-토목시공학하계",
+    "cert_id": "qnet-1440",
+    "subject": "written:4",
+    "subject_name": "건설시공",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토목시공"
+    ],
+    "dept_id": "mjc-con-smart-construction",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": false,
+      "subclass": []
+    }
+  },
+  {
+    "course_id": "mjc-con-smart-construction-토목시공학하계",
+    "cert_id": "qnet-1750",
+    "subject": "written:2",
+    "subject_name": "건설시공 및 관리",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토목시공"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-토목시공학하계",
+    "cert_id": "qnet-2240",
+    "subject": "practical:1",
+    "subject_name": "토목설계 및 시공실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토목시공"
+    ],
+    "dept_id": "mjc-con-smart-construction"
+  },
+  {
+    "course_id": "mjc-con-smart-construction-토목시공학하계",
+    "cert_id": "qnet-2390",
+    "subject": "written:3",
+    "subject_name": "건설재료 및 시공",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토목시공"
+    ],
+    "dept_id": "mjc-con-smart-construction",
     "ncs": {
       "units": [],
       "units_description": [],
@@ -5726,15 +7600,81 @@
     }
   },
   {
-    "course_id": "mjc-droneinfo-gis및gnss",
+    "course_id": "mjc-droneinfo-gis",
     "cert_id": "qnet-1380",
     "subject": "written:1",
     "subject_name": "측지학 및 위성측위시스템(GNSS)",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual_description",
     "confidence": "estimated",
     "matched": [
-      "gnss"
+      "GPS",
+      "기준점측량"
+    ],
+    "dept_id": "mjc-droneinfo"
+  },
+  {
+    "course_id": "mjc-droneinfo-gis",
+    "cert_id": "qnet-1380",
+    "subject": "written:4",
+    "subject_name": "지리정보시스템",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "GIS"
+    ],
+    "dept_id": "mjc-droneinfo"
+  },
+  {
+    "course_id": "mjc-droneinfo-gis",
+    "cert_id": "qnet-1380",
+    "subject": "written:5",
+    "subject_name": "측량학",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "기준점측량"
+    ],
+    "dept_id": "mjc-droneinfo"
+  },
+  {
+    "course_id": "mjc-droneinfo-gis",
+    "cert_id": "qnet-1380",
+    "subject": "practical:1",
+    "subject_name": "측량및지형공간정보실무",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-droneinfo"
+  },
+  {
+    "course_id": "mjc-droneinfo-gis및gnss",
+    "cert_id": "qnet-1380",
+    "subject": "written:1",
+    "subject_name": "측지학 및 위성측위시스템(GNSS)",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "GNSS"
+    ],
+    "dept_id": "mjc-droneinfo"
+  },
+  {
+    "course_id": "mjc-droneinfo-gis및gnss",
+    "cert_id": "qnet-1380",
+    "subject": "written:4",
+    "subject_name": "지리정보시스템",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "GIS"
     ],
     "dept_id": "mjc-droneinfo"
   },
@@ -5743,11 +7683,24 @@
     "cert_id": "qnet-1380",
     "subject": "written:1",
     "subject_name": "측지학 및 위성측위시스템(GNSS)",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "gnss"
+      "GNSS"
+    ],
+    "dept_id": "mjc-droneinfo"
+  },
+  {
+    "course_id": "mjc-droneinfo-gnss및지상기준점측량",
+    "cert_id": "qnet-1380",
+    "subject": "written:5",
+    "subject_name": "측량학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "기준점측량"
     ],
     "dept_id": "mjc-droneinfo"
   },
@@ -5757,10 +7710,36 @@
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
+    ],
+    "dept_id": "mjc-droneinfo"
+  },
+  {
+    "course_id": "mjc-droneinfo-드론영상3차원모델링",
+    "cert_id": "qnet-1380",
+    "subject": "written:3",
+    "subject_name": "사진측량 및 원격탐사",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "드론영상3차원"
+    ],
+    "dept_id": "mjc-droneinfo"
+  },
+  {
+    "course_id": "mjc-droneinfo-드론영상수치도화실습",
+    "cert_id": "qnet-1380",
+    "subject": "written:3",
+    "subject_name": "사진측량 및 원격탐사",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "수치도화"
     ],
     "dept_id": "mjc-droneinfo"
   },
@@ -5769,8 +7748,8 @@
     "cert_id": "qnet-1380",
     "subject": "written:3",
     "subject_name": "사진측량 및 원격탐사",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "사진측량",
@@ -5784,7 +7763,7 @@
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
@@ -5796,8 +7775,8 @@
     "cert_id": "qnet-1380",
     "subject": "written:3",
     "subject_name": "사진측량 및 원격탐사",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "사진측량"
@@ -5810,7 +7789,7 @@
     "subject": "written:5",
     "subject_name": "측량학",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량학"
@@ -5823,7 +7802,7 @@
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
@@ -5835,11 +7814,12 @@
     "cert_id": "qnet-1380",
     "subject": "written:1",
     "subject_name": "측지학 및 위성측위시스템(GNSS)",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "gnss"
+      "GNSS",
+      "위성측량"
     ],
     "dept_id": "mjc-droneinfo"
   },
@@ -5849,7 +7829,7 @@
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
@@ -5861,8 +7841,8 @@
     "cert_id": "qnet-1380",
     "subject": "written:2",
     "subject_name": "응용측량",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "응용측량"
@@ -5875,7 +7855,7 @@
     "subject": "written:3",
     "subject_name": "사진측량 및 원격탐사",
     "strength": "support",
-    "basis": "keyword_auto_description",
+    "basis": "keyword_manual_description",
     "confidence": "estimated",
     "matched": [
       "사진측량"
@@ -5888,10 +7868,50 @@
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
+    ],
+    "dept_id": "mjc-droneinfo"
+  },
+  {
+    "course_id": "mjc-droneinfo-지리정보공학gis",
+    "cert_id": "qnet-1380",
+    "subject": "written:4",
+    "subject_name": "지리정보시스템",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지리정보공학",
+      "GIS"
+    ],
+    "dept_id": "mjc-droneinfo"
+  },
+  {
+    "course_id": "mjc-droneinfo-지상기준점측량및실습",
+    "cert_id": "qnet-1380",
+    "subject": "written:1",
+    "subject_name": "측지학 및 위성측위시스템(GNSS)",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "기준점측량"
+    ],
+    "dept_id": "mjc-droneinfo"
+  },
+  {
+    "course_id": "mjc-droneinfo-지상기준점측량및실습",
+    "cert_id": "qnet-1380",
+    "subject": "written:5",
+    "subject_name": "측량학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "기준점측량"
     ],
     "dept_id": "mjc-droneinfo"
   },
@@ -5901,7 +7921,7 @@
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
@@ -5913,11 +7933,11 @@
     "cert_id": "qnet-1380",
     "subject": "written:5",
     "subject_name": "측량학",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "측량학"
+      "측량학및실습"
     ],
     "dept_id": "mjc-droneinfo"
   },
@@ -5927,7 +7947,7 @@
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
@@ -6126,25 +8146,6 @@
   {
     "course_id": "mjc-electrical-전기설비설계실습",
     "cert_id": "qnet-1431",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
-    ],
-    "dept_id": "mjc-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-electrical-전기설비설계실습",
-    "cert_id": "qnet-1431",
     "subject": "written:4",
     "subject_name": "전기설비 안전 관리",
     "strength": "support",
@@ -6184,25 +8185,6 @@
     "confidence": "estimated",
     "matched": [
       "전기설비"
-    ],
-    "dept_id": "mjc-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-electrical-전기설비설계실습",
-    "cert_id": "qnet-2381",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
     ],
     "dept_id": "mjc-electrical",
     "ncs": {
@@ -6776,82 +8758,6 @@
     }
   },
   {
-    "course_id": "mjc-idm-설비관리",
-    "cert_id": "qnet-2381",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
-    ],
-    "dept_id": "mjc-idm",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-idm-안전경영",
-    "cert_id": "qnet-2381",
-    "subject": "written:3",
-    "subject_name": "기계·기구 및 설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-idm",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-idm-안전경영",
-    "cert_id": "qnet-2381",
-    "subject": "written:4",
-    "subject_name": "전기 및 화학설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-idm",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-idm-안전경영",
-    "cert_id": "qnet-2381",
-    "subject": "written:5",
-    "subject_name": "건설공사 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-idm",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
     "course_id": "mjc-idm-인간공학",
     "cert_id": "qnet-2381",
     "subject": "written:2",
@@ -7236,8 +9142,7 @@
     "basis": "keyword_auto",
     "confidence": "estimated",
     "matched": [
-      "시공",
-      "재료"
+      "시공"
     ],
     "dept_id": "mjc-iid",
     "ncs": {
@@ -9303,8 +11208,8 @@
     "cert_id": "qnet-1390",
     "subject": "written:4",
     "subject_name": "지적학",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "지적학"
@@ -9316,8 +11221,8 @@
     "cert_id": "qnet-2340",
     "subject": "written:4",
     "subject_name": "지적학",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "지적학"
@@ -9339,11 +11244,37 @@
   },
   {
     "course_id": "mjc-jijuk-gps",
+    "cert_id": "qnet-1380",
+    "subject": "written:1",
+    "subject_name": "측지학 및 위성측위시스템(GNSS)",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "GPS"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-gps",
+    "cert_id": "qnet-1380",
+    "subject": "practical:1",
+    "subject_name": "측량및지형공간정보실무",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-gps",
     "cert_id": "qnet-1390",
     "subject": "written:1",
     "subject_name": "지적측량",
     "strength": "support",
-    "basis": "keyword_auto_description",
+    "basis": "keyword_manual_description",
     "confidence": "estimated",
     "matched": [
       "지적측량"
@@ -9352,11 +11283,70 @@
   },
   {
     "course_id": "mjc-jijuk-gps",
+    "cert_id": "qnet-1390",
+    "subject": "practical:1",
+    "subject_name": "기초측량 및 세부측량",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "지적측량"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-gps",
+    "cert_id": "qnet-2330",
+    "subject": "written:3",
+    "subject_name": "지리정보시스템(GIS) 및 위성측위시스템(GNSS)",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "GPS"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-gps",
+    "cert_id": "qnet-2330",
+    "subject": "practical:1",
+    "subject_name": "측량및지형공간정보 실무",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-gps",
     "cert_id": "qnet-2340",
     "subject": "written:1",
     "subject_name": "지적측량",
     "strength": "support",
-    "basis": "keyword_auto_description",
+    "basis": "keyword_manual_description",
     "confidence": "estimated",
     "matched": [
       "지적측량"
@@ -9376,12 +11366,202 @@
     }
   },
   {
+    "course_id": "mjc-jijuk-gps",
+    "cert_id": "qnet-2340",
+    "subject": "practical:1",
+    "subject_name": "기초측량 및 세부측량",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "지적측량"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "공간정보 분석"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-공간정보cad",
+    "cert_id": "qnet-1390",
+    "subject": "written:1",
+    "subject_name": "지적측량",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "지적CAD"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-공간정보cad",
+    "cert_id": "qnet-1390",
+    "subject": "practical:1",
+    "subject_name": "기초측량 및 세부측량",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "지적CAD"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-공간정보cad",
+    "cert_id": "qnet-2340",
+    "subject": "written:1",
+    "subject_name": "지적측량",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "지적CAD"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [
+        "공간정보 분석"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-공간정보cad",
+    "cert_id": "qnet-2340",
+    "subject": "practical:1",
+    "subject_name": "기초측량 및 세부측량",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "지적CAD"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [
+        "공간정보 분석"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-공간정보관리법",
+    "cert_id": "qnet-1390",
+    "subject": "written:5",
+    "subject_name": "지적관계법규",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "공간정보관리법"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-공간정보관리법",
+    "cert_id": "qnet-2340",
+    "subject": "written:5",
+    "subject_name": "지적관계법규",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "공간정보관리법"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [
+        "공간정보 분석"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-공간정보관리법디자인씽킹",
+    "cert_id": "qnet-1390",
+    "subject": "written:5",
+    "subject_name": "지적관계법규",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "공간정보관리법"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-공간정보관리법디자인씽킹",
+    "cert_id": "qnet-2340",
+    "subject": "written:5",
+    "subject_name": "지적관계법규",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "공간정보관리법"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [
+        "공간정보 분석"
+      ],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-기초측량및실습",
+    "cert_id": "qnet-1380",
+    "subject": "written:5",
+    "subject_name": "측량학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "기초측량"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
     "course_id": "mjc-jijuk-기초측량및실습",
     "cert_id": "qnet-1380",
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
@@ -9391,10 +11571,23 @@
   {
     "course_id": "mjc-jijuk-기초측량및실습",
     "cert_id": "qnet-1390",
+    "subject": "written:1",
+    "subject_name": "지적측량",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "기초측량"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-기초측량및실습",
+    "cert_id": "qnet-1390",
     "subject": "practical:1",
     "subject_name": "기초측량 및 세부측량",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "기초측량"
@@ -9404,10 +11597,33 @@
   {
     "course_id": "mjc-jijuk-기초측량및실습",
     "cert_id": "qnet-2330",
+    "subject": "written:4",
+    "subject_name": "측량학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "기초측량"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-기초측량및실습",
+    "cert_id": "qnet-2330",
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보 실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
@@ -9427,10 +11643,36 @@
   {
     "course_id": "mjc-jijuk-기초측량및실습",
     "cert_id": "qnet-2340",
+    "subject": "written:1",
+    "subject_name": "지적측량",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "기초측량"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "공간정보 분석",
+        "지적공부 관리"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-기초측량및실습",
+    "cert_id": "qnet-2340",
     "subject": "practical:1",
     "subject_name": "기초측량 및 세부측량",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "기초측량"
@@ -9533,8 +11775,8 @@
     "cert_id": "qnet-1380",
     "subject": "written:3",
     "subject_name": "사진측량 및 원격탐사",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "사진측량"
@@ -9547,7 +11789,7 @@
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
@@ -9559,8 +11801,8 @@
     "cert_id": "qnet-2330",
     "subject": "written:2",
     "subject_name": "사진측량 및 원격탐사",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "사진측량"
@@ -9583,7 +11825,7 @@
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보 실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
@@ -9605,8 +11847,8 @@
     "cert_id": "qnet-1380",
     "subject": "written:2",
     "subject_name": "응용측량",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "응용측량"
@@ -9619,7 +11861,7 @@
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
@@ -9631,8 +11873,8 @@
     "cert_id": "qnet-1390",
     "subject": "written:2",
     "subject_name": "응용측량",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "응용측량"
@@ -9644,8 +11886,8 @@
     "cert_id": "qnet-2330",
     "subject": "written:1",
     "subject_name": "응용측량",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "응용측량"
@@ -9668,7 +11910,7 @@
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보 실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
@@ -9690,11 +11932,89 @@
     "cert_id": "qnet-2340",
     "subject": "written:2",
     "subject_name": "응용측량",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "응용측량"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "공간정보 분석",
+        "지적공부 관리"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-제도및면적",
+    "cert_id": "qnet-1390",
+    "subject": "written:1",
+    "subject_name": "지적측량",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "제도및면적"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-제도및면적",
+    "cert_id": "qnet-1390",
+    "subject": "practical:1",
+    "subject_name": "기초측량 및 세부측량",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "제도및면적"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-제도및면적",
+    "cert_id": "qnet-2340",
+    "subject": "written:1",
+    "subject_name": "지적측량",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "제도및면적"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "공간정보 분석",
+        "지적공부 관리"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-제도및면적",
+    "cert_id": "qnet-2340",
+    "subject": "practical:1",
+    "subject_name": "기초측량 및 세부측량",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "제도및면적"
     ],
     "dept_id": "mjc-jijuk",
     "ncs": {
@@ -9716,8 +12036,21 @@
     "cert_id": "qnet-1380",
     "subject": "written:4",
     "subject_name": "지리정보시스템",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지리정보시스템"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-지리정보시스템",
+    "cert_id": "qnet-1390",
+    "subject": "written:3",
+    "subject_name": "토지정보체계론",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "지리정보시스템"
@@ -9729,8 +12062,8 @@
     "cert_id": "qnet-2330",
     "subject": "written:3",
     "subject_name": "지리정보시스템(GIS) 및 위성측위시스템(GNSS)",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "지리정보시스템"
@@ -9748,15 +12081,139 @@
     }
   },
   {
+    "course_id": "mjc-jijuk-지리정보시스템",
+    "cert_id": "qnet-2340",
+    "subject": "written:3",
+    "subject_name": "토지정보체계론",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지리정보시스템"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "공간정보 분석",
+        "지적공부 관리"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-지적cad",
+    "cert_id": "qnet-1390",
+    "subject": "written:1",
+    "subject_name": "지적측량",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적CAD"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-지적cad",
+    "cert_id": "qnet-1390",
+    "subject": "practical:1",
+    "subject_name": "기초측량 및 세부측량",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적CAD"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-지적cad",
+    "cert_id": "qnet-2340",
+    "subject": "written:1",
+    "subject_name": "지적측량",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적CAD"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-지적cad",
+    "cert_id": "qnet-2340",
+    "subject": "practical:1",
+    "subject_name": "기초측량 및 세부측량",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적CAD"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
     "course_id": "mjc-jijuk-지적도근측량및실습",
     "cert_id": "qnet-1380",
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-지적도근측량및실습",
+    "cert_id": "qnet-1390",
+    "subject": "written:1",
+    "subject_name": "지적측량",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적도근측량"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-지적도근측량및실습",
+    "cert_id": "qnet-1390",
+    "subject": "practical:1",
+    "subject_name": "기초측량 및 세부측량",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적도근측량"
     ],
     "dept_id": "mjc-jijuk"
   },
@@ -9766,7 +12223,121 @@
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보 실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-지적도근측량및실습",
+    "cert_id": "qnet-2340",
+    "subject": "written:1",
+    "subject_name": "지적측량",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적도근측량"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "공간정보 분석",
+        "지적공부 관리"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-지적도근측량및실습",
+    "cert_id": "qnet-2340",
+    "subject": "practical:1",
+    "subject_name": "기초측량 및 세부측량",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적도근측량"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "공간정보 분석",
+        "지적공부 관리"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-지적삼각측량및실습",
+    "cert_id": "qnet-1380",
+    "subject": "practical:1",
+    "subject_name": "측량및지형공간정보실무",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "측량"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-지적삼각측량및실습",
+    "cert_id": "qnet-1390",
+    "subject": "written:1",
+    "subject_name": "지적측량",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적삼각측량"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-지적삼각측량및실습",
+    "cert_id": "qnet-1390",
+    "subject": "practical:1",
+    "subject_name": "기초측량 및 세부측량",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적삼각측량"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-지적삼각측량및실습",
+    "cert_id": "qnet-2330",
+    "subject": "practical:1",
+    "subject_name": "측량및지형공간정보 실무",
+    "strength": "support",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
@@ -9785,27 +12356,14 @@
   },
   {
     "course_id": "mjc-jijuk-지적삼각측량및실습",
-    "cert_id": "qnet-1380",
-    "subject": "practical:1",
-    "subject_name": "측량및지형공간정보실무",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "cert_id": "qnet-2340",
+    "subject": "written:1",
+    "subject_name": "지적측량",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "측량"
-    ],
-    "dept_id": "mjc-jijuk"
-  },
-  {
-    "course_id": "mjc-jijuk-지적삼각측량및실습",
-    "cert_id": "qnet-2330",
-    "subject": "practical:1",
-    "subject_name": "측량및지형공간정보 실무",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "측량"
+      "지적삼각측량"
     ],
     "dept_id": "mjc-jijuk",
     "ncs": {
@@ -9813,8 +12371,106 @@
       "units_description": [],
       "talent_mapped": true,
       "subclass": [
+        "14020301",
         "14020302",
-        "14020303",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-지적삼각측량및실습",
+    "cert_id": "qnet-2340",
+    "subject": "practical:1",
+    "subject_name": "기초측량 및 세부측량",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적삼각측량"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-지적재조사",
+    "cert_id": "qnet-1390",
+    "subject": "written:5",
+    "subject_name": "지적관계법규",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적재조사"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-지적재조사",
+    "cert_id": "qnet-2340",
+    "subject": "written:5",
+    "subject_name": "지적관계법규",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적재조사"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-지적전산",
+    "cert_id": "qnet-1390",
+    "subject": "written:3",
+    "subject_name": "토지정보체계론",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적전산"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-지적전산",
+    "cert_id": "qnet-2340",
+    "subject": "written:3",
+    "subject_name": "토지정보체계론",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적전산"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "공간정보 분석",
+        "지적공부 관리"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
         "14020304"
       ]
     }
@@ -9824,8 +12480,8 @@
     "cert_id": "qnet-1390",
     "subject": "written:4",
     "subject_name": "지적학",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "지적학"
@@ -9837,8 +12493,8 @@
     "cert_id": "qnet-2340",
     "subject": "written:4",
     "subject_name": "지적학",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "지적학"
@@ -9861,10 +12517,36 @@
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-지적확정측량",
+    "cert_id": "qnet-1390",
+    "subject": "written:1",
+    "subject_name": "지적측량",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적확정측량"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-지적확정측량",
+    "cert_id": "qnet-1390",
+    "subject": "practical:1",
+    "subject_name": "기초측량 및 세부측량",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적확정측량"
     ],
     "dept_id": "mjc-jijuk"
   },
@@ -9874,7 +12556,7 @@
     "subject": "practical:1",
     "subject_name": "측량및지형공간정보 실무",
     "strength": "support",
-    "basis": "keyword_auto",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "측량"
@@ -9892,28 +12574,191 @@
     }
   },
   {
+    "course_id": "mjc-jijuk-지적확정측량",
+    "cert_id": "qnet-2340",
+    "subject": "written:1",
+    "subject_name": "지적측량",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적확정측량"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "공간정보 분석",
+        "지적공부 관리"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-지적확정측량",
+    "cert_id": "qnet-2340",
+    "subject": "practical:1",
+    "subject_name": "기초측량 및 세부측량",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "지적확정측량"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "공간정보 분석",
+        "지적공부 관리"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-토지정보시스템",
+    "cert_id": "qnet-1380",
+    "subject": "written:4",
+    "subject_name": "지리정보시스템",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토지정보시스템"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-토지정보시스템",
+    "cert_id": "qnet-1390",
+    "subject": "written:3",
+    "subject_name": "토지정보체계론",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토지정보시스템"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-토지정보시스템",
+    "cert_id": "qnet-2330",
+    "subject": "written:3",
+    "subject_name": "지리정보시스템(GIS) 및 위성측위시스템(GNSS)",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토지정보시스템"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-토지정보시스템",
+    "cert_id": "qnet-2340",
+    "subject": "written:3",
+    "subject_name": "토지정보체계론",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토지정보시스템"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [
+        "공간정보 분석",
+        "지적공부 관리"
+      ],
+      "talent_mapped": true,
+      "subclass": [
+        "14020301",
+        "14020302",
+        "14020304"
+      ]
+    }
+  },
+  {
+    "course_id": "mjc-jijuk-토지정보체계론",
+    "cert_id": "qnet-1380",
+    "subject": "written:4",
+    "subject_name": "지리정보시스템",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토지정보체계"
+    ],
+    "dept_id": "mjc-jijuk"
+  },
+  {
     "course_id": "mjc-jijuk-토지정보체계론",
     "cert_id": "qnet-1390",
     "subject": "written:3",
     "subject_name": "토지정보체계론",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "토지정보체계론"
+      "토지정보체계"
     ],
     "dept_id": "mjc-jijuk"
+  },
+  {
+    "course_id": "mjc-jijuk-토지정보체계론",
+    "cert_id": "qnet-2330",
+    "subject": "written:3",
+    "subject_name": "지리정보시스템(GIS) 및 위성측위시스템(GNSS)",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "토지정보체계"
+    ],
+    "dept_id": "mjc-jijuk",
+    "ncs": {
+      "units": [],
+      "units_description": [],
+      "talent_mapped": true,
+      "subclass": [
+        "14020302",
+        "14020303",
+        "14020304"
+      ]
+    }
   },
   {
     "course_id": "mjc-jijuk-토지정보체계론",
     "cert_id": "qnet-2340",
     "subject": "written:3",
     "subject_name": "토지정보체계론",
-    "strength": "support",
-    "basis": "keyword_auto",
+    "strength": "core",
+    "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
-      "토지정보체계론"
+      "토지정보체계"
     ],
     "dept_id": "mjc-jijuk",
     "ncs": {
@@ -10052,100 +12897,6 @@
     }
   },
   {
-    "course_id": "mjc-mee-aidx기계설비실습",
-    "cert_id": "qnet-2011",
-    "subject": "written:1",
-    "subject_name": "기계·공구 조립",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "기계"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "15030102",
-        "15030103"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-mee-aidx기계설비실습",
-    "cert_id": "qnet-7114",
-    "subject": "practical:1",
-    "subject_name": "태양광발전 설비 실무",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
-    ],
-    "dept_id": "mjc-mee"
-  },
-  {
-    "course_id": "mjc-mee-기게동력전달장치실습",
-    "cert_id": "qnet-2177",
-    "subject": "written:2",
-    "subject_name": "3D프린터 장치",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "장치"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-기계공학기초",
-    "cert_id": "qnet-2011",
-    "subject": "written:1",
-    "subject_name": "기계·공구 조립",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "기계"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": false,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-기계도면해독",
-    "cert_id": "qnet-2011",
-    "subject": "written:1",
-    "subject_name": "기계·공구 조립",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "기계"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [
-        "도면해독"
-      ],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
     "course_id": "mjc-mee-기계도면해독",
     "cert_id": "qnet-2025",
     "subject": "written:1",
@@ -10310,135 +13061,6 @@
     "confidence": "estimated",
     "matched": [
       "도면해독"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-기계디자인씽킹",
-    "cert_id": "qnet-2011",
-    "subject": "written:1",
-    "subject_name": "기계·공구 조립",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "기계"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-기계설비",
-    "cert_id": "qnet-2011",
-    "subject": "written:1",
-    "subject_name": "기계·공구 조립",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "기계"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "15030101"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-mee-기계설비",
-    "cert_id": "qnet-7114",
-    "subject": "practical:1",
-    "subject_name": "태양광발전 설비 실무",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
-    ],
-    "dept_id": "mjc-mee"
-  },
-  {
-    "course_id": "mjc-mee-기계정비실습",
-    "cert_id": "qnet-2011",
-    "subject": "written:1",
-    "subject_name": "기계·공구 조립",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "기계"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-기계정비실습",
-    "cert_id": "qnet-6281",
-    "subject": "written:3",
-    "subject_name": "전기·전자장치 정비및 안전관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "정비"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-기계정비실습",
-    "cert_id": "qnet-6298",
-    "subject": "written:1",
-    "subject_name": "건설기계점검 및 정비",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "정비"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-기계제도실습",
-    "cert_id": "qnet-2011",
-    "subject": "written:1",
-    "subject_name": "기계·공구 조립",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "기계"
     ],
     "dept_id": "mjc-mee",
     "ncs": {
@@ -10473,28 +13095,6 @@
     }
   },
   {
-    "course_id": "mjc-mee-기계제작실습",
-    "cert_id": "qnet-2011",
-    "subject": "written:1",
-    "subject_name": "기계·공구 조립",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "기계"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "15030102",
-        "15030103"
-      ]
-    }
-  },
-  {
     "course_id": "mjc-mee-도면해독실습",
     "cert_id": "qnet-2025",
     "subject": "written:1",
@@ -10659,38 +13259,6 @@
     "confidence": "estimated",
     "matched": [
       "도면해독"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-스마트설비실무실습",
-    "cert_id": "qnet-7114",
-    "subject": "practical:1",
-    "subject_name": "태양광발전 설비 실무",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "설비"
-    ],
-    "dept_id": "mjc-mee"
-  },
-  {
-    "course_id": "mjc-mee-승강기구및실습사회맞춤형",
-    "cert_id": "qnet-2177",
-    "subject": "written:1",
-    "subject_name": "3D프린터 회로 및 기구",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "기구"
     ],
     "dept_id": "mjc-mee",
     "ncs": {
@@ -10740,25 +13308,6 @@
       "subclass": [
         "15050107"
       ]
-    }
-  },
-  {
-    "course_id": "mjc-mee-승강기구조및실습사회맞춤형",
-    "cert_id": "qnet-2177",
-    "subject": "written:1",
-    "subject_name": "3D프린터 회로 및 기구",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "기구"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
     }
   },
   {
@@ -10867,63 +13416,6 @@
   },
   {
     "course_id": "mjc-mee-승강기유지및안전관리",
-    "cert_id": "qnet-2035",
-    "subject": "written:3",
-    "subject_name": "기계보전, 용접 및 안전",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-승강기유지및안전관리",
-    "cert_id": "qnet-2381",
-    "subject": "written:4",
-    "subject_name": "전기 및 화학설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-승강기유지및안전관리",
-    "cert_id": "qnet-2381",
-    "subject": "written:5",
-    "subject_name": "건설공사 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-승강기유지및안전관리",
     "cert_id": "qnet-2395",
     "subject": "practical:1",
     "subject_name": "승강기 실무",
@@ -10942,19 +13434,6 @@
         "15050107"
       ]
     }
-  },
-  {
-    "course_id": "mjc-mee-승강기유지및안전관리",
-    "cert_id": "qnet-6051",
-    "subject": "written:3",
-    "subject_name": "일반기계공학 및 안전",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "안전"
-    ],
-    "dept_id": "mjc-mee"
   },
   {
     "course_id": "mjc-mee-승강기유지및안전관리",
@@ -11187,44 +13666,6 @@
   },
   {
     "course_id": "mjc-mee-재료역학",
-    "cert_id": "qnet-2028",
-    "subject": "written:3",
-    "subject_name": "사출금형측정 및 재료",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "재료"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-재료역학",
-    "cert_id": "qnet-2029",
-    "subject": "written:3",
-    "subject_name": "프레스금형 측정 및 재료",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "재료"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-재료역학",
     "cert_id": "qnet-2040",
     "subject": "written:2",
     "subject_name": "재료역학",
@@ -11235,63 +13676,6 @@
       "재료역학"
     ],
     "dept_id": "mjc-mee"
-  },
-  {
-    "course_id": "mjc-mee-전기전자제어공학실습",
-    "cert_id": "qnet-2070",
-    "subject": "written:3",
-    "subject_name": "자동차 전기·전자장치정비",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "전기"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-전기전자제어공학실습",
-    "cert_id": "qnet-2381",
-    "subject": "written:4",
-    "subject_name": "전기 및 화학설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "전기"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-mee-전기전자제어공학실습",
-    "cert_id": "qnet-6281",
-    "subject": "written:3",
-    "subject_name": "전기·전자장치 정비및 안전관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "전기"
-    ],
-    "dept_id": "mjc-mee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
   },
   {
     "course_id": "mjc-mjcd-ux기획",

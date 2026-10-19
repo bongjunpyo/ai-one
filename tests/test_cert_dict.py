@@ -50,3 +50,14 @@ def test_coursework_and_other_national(raw, cert_id):
 def test_coursework_kind():
     e = {x["cert_id"]: x for x in load_cert_dict(Path(__file__).resolve().parent.parent / "data" / "dict")}
     assert e["mohw-social-worker-2"]["kind"] == "coursework"
+
+
+@pytest.mark.parametrize("raw, cert_id", [
+    ("측량 및 지형정보산업기사", "qnet-2330"),      # 공식명 측량및지형공간정보산업기사
+    ("측량 및 지형정보기사", "qnet-1380"),          # 공식명 측량및지형공간정보기사
+    ("건설재료기사", "qnet-1750"),                  # 공식명 건설재료시험기사
+])
+def test_school_page_notation_resolves_to_official_qnet_cert(raw, cert_id):
+    """학과 페이지(스마트건설공학과 F01)가 쓰는 표기 ↔ Q-Net 공식 종목명 — 사용자 확정 2026-10-19."""
+    from pipeline.certs import resolve_many
+    assert resolve_many(raw, IDX) == [cert_id]
