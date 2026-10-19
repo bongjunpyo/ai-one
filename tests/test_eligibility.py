@@ -43,11 +43,22 @@ def test_path_wrapped_inside_parentheses_is_one_path():
 
 def test_definitions_split_per_term():
     d = _grade(31)["definitions"]
-    assert [x.split("”")[0].lstrip("“「") for x in d][:2] == ["졸업자등", "졸업예정자"]
-    assert any(x.startswith("「고등교육법」 제50조의2") for x in d)      # 전공심화 학사 = 대학졸업자
-    grad = next(x for x in d if x.startswith("“졸업예정자”"))
+    assert all(set(x) == {"term", "text"} for x in d)
+    assert [x["term"] for x in d] == ["졸업자등", "졸업예정자", None, "이수자", "이수예정자"]     # 따옴표 용어가 없는 문장은 null
+    assert all(x["text"].startswith("“" + x["term"] + "”") for x in d if x["term"])        # 문장은 원문 그대로 둔다(용어를 떼지 않음)
+    assert next(x for x in d if x["term"] is None)["text"].startswith("「고등교육법」 제50조의2")   # 전공심화 학사 = 대학졸업자
+    grad = next(x["text"] for x in d if x["term"] == "졸업예정자")
     assert "필기시험일" in grad and "최종 학년에 재학 중인 사람" in grad
     assert len(d) == 5
+
+
+def test_definition_term_only_from_leading_quote():
+    from pipeline.sources.eligibility import split_definition
+    assert split_definition("“졸업예정자”란 국가기술자격 검정의 …") == {"term": "졸업예정자", "text": "“졸업예정자”란 국가기술자격 검정의 …"}
+    assert split_definition("“이수자”이란 …")["term"] == "이수자"                 # 이란/란 둘 다
+    assert split_definition("「고등교육법」 제50조의2에 따른 …")["term"] is None
+    # 문장 가운데의 따옴표 용어(예: “대학등”이라 한다)는 정의 대상이 아니다
+    assert split_definition("대학(수업연한이 4년 이상인 학교, 이하 “대학등”이라 한다)을 말한다.")["term"] is None
 
 
 def test_no_restriction_grade():
