@@ -178,7 +178,7 @@ def test_cert_rounds_unique_per_cert_and_seq(engine):
 def test_school_email_domain_loaded(engine):
     load_all(engine)
     with engine.connect() as c:
-        assert c.execute(text("SELECT email_domains FROM schools WHERE school_id='mjc'")).scalar() == ["itc.mjc.ac.kr"]
+        assert c.execute(text("SELECT email_domains FROM schools WHERE school_id='mjc'")).scalar() == ["mjc.ac.kr"]
 
 
 def test_excluded_free_major_departments_not_loaded(engine):
@@ -202,7 +202,7 @@ def test_reload_removes_departments_gone_from_files(engine):
         c.execute(text("INSERT INTO course_exam_subject_links (course_id, subject_id, strength, basis, evidence, confidence) "
                        "VALUES ('mjc-gone-x', :s, 'support', 'keyword_auto', '{}', 'estimated')"), {"s": sid})
         c.execute(text("INSERT INTO users (school_id, dept_id, email, entry_year, consent_privacy_at) "
-                       "VALUES ('mjc', 'mjc-kept', 'a@itc.mjc.ac.kr', 2026, now())"))
+                       "VALUES ('mjc', 'mjc-kept', 'a@mjc.ac.kr', 2026, now())"))
     stats = load_all(engine)
     with engine.connect() as c:
         left = {r[0] for r in c.execute(text("SELECT dept_id FROM departments WHERE dept_id IN ('mjc-gone','mjc-kept')"))}

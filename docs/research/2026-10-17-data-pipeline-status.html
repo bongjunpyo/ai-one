@@ -341,7 +341,7 @@
 <p>동제의 API 명세(PR #11, 엔드포인트 37개)를 이 레포의 스키마·데이터와 대조했습니다. 응답 예시의 값(정보통신공학과 직무별 14과목/42학점·12과목/36학점, 「C언어I」 연결, 정보처리산업기사 2026 회차)은 DB와 일치했습니다.</p>
 <div class="tbl"><table>
 <tr><th>주제</th><th>결정·결과</th><th>반영</th></tr>
-<tr><td>학생 메일 도메인</td><td><code>itc.mjc.ac.kr</code> (사용자 확인)</td><td><code>schools.email_domains</code></td></tr>
+<tr><td>학생 메일 도메인</td><td><code>mjc.ac.kr</code> (사용자 확인, 10-19 정정: 처음 적은 itc.mjc.ac.kr 아님)</td><td><code>schools.email_domains</code></td></tr>
 <tr><td>자유전공 3개</td><td>서비스에서 제외 (팀 회의)</td><td><code>mjc_units.json</code> <code>excluded</code> → 변환·적재에서 제외, 적재는 파일에서 사라진 학과를 지움(가입 학생이 있으면 남김)</td></tr>
 <tr><td>자격 단계 구성</td><td>기능사 → 산업기사 → 기사 (정보처리산업기사는 정보처리기사의 전 단계)</td><td><code>certifications.ladder_key</code> (마이그레이션 0004), 사다리 97개 · 222종. 정보처리 = 프로그래밍기능사(옛 정보처리기능사) → 정보처리산업기사 → 정보처리기사. KCA 산업기사 5종은 등급 표기를 채움(정보통신기사는 사전에 없어 단계 하나)</td></tr>
 <tr><td>시험일정 없는 자격</td><td>사용자가 일정을 직접 추가</td><td>명세 A7 그대로 — 추가 작업 없음</td></tr>

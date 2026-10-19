@@ -29,7 +29,7 @@
 - 학과 페이지 연결: 같은 학과(일반·계약) → 전공심화는 같은 슬러그의 일반 학과 → 예외는 `mjc_units.json`의 `profile_overrides`(뷰티 4개 전공 → 뷰티매니지먼트과 등).
 - 서비스에서 뺀 학과: `data/schools/mjc_units.json`의 `excluded`(dept_id 목록, 현재 자유전공 3개 — 팀 결정 2026-10-19). 변환 단계가 건너뛰고, 적재는 파일에서 사라진 학과·교육과정을 지운다(가입 학생·사람 확인 연결이 걸린 학과는 남기고 보고).
 - 자격 사다리(`pipeline/ladders.py` → `certifications.ladder_key`): 이름에서 등급 꼬리를 뗀 이름이 같으면 같은 직무의 기능사 → 산업기사 → 기사. 이름이 바뀐 자격은 Q-Net 본문의 옛 이름으로 잇는다(프로그래밍기능사 ← 정보처리기능사). 한 등급에 둘 이상이면 묶지 않는다.
-- 학교 메일 도메인: `data/schools/mjc.json`의 `email_domains`(itc.mjc.ac.kr).
+- 학교 메일 도메인: `data/schools/mjc.json`의 `email_domains`(mjc.ac.kr — 정확 일치, 서브도메인은 따로 적어야 함).
 - 학과 코드: `data/schools/mjc_units.json` — 과정별 `{슬러그: [제목·표기들]}`. 이름이 바뀐 학과는 같은 슬러그에 묶는다(과목 ID가 연도를 넘어 이어짐).
 - 학기 표기: `1학기(하계)`→ semester 1 + session summer, `1,2학기`→ semester 1 + offered_semesters [1,2]. 이수구분 `전공(교직)과정`→ 전공 + teaching.
 - 학교 설정: `data/schools/mjc.json` (졸업요건 — 확인 안 된 항목은 `unverified`에 둔다).

@@ -2,8 +2,8 @@
   "school_id": "mjc",
   "name": "명지전문대학",
   "school_type": "junior_college",
-  "email_domains": ["itc.mjc.ac.kr"],
-  "email_domains_note": "학생 메일 도메인 — 봉준표(사용자) 확인 2026-10-19: itc.mjc.ac.kr이 실제 학생 메일 도메인",
+  "email_domains": ["mjc.ac.kr"],
+  "email_domains_note": "학생 메일 도메인 — 봉준표(사용자) 확인 2026-10-19: mjc.ac.kr (같은 날 앞서 적은 itc.mjc.ac.kr은 정정됨). 판별은 @ 뒤 도메인 정확 일치",
   "status": "ready",
   "grad_rules": [
     {
