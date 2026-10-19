@@ -148,7 +148,7 @@
 <tr><td>C17</td><td>목 서버</td><td>프론트는 MSW 목(명세 예시 데이터)으로 먼저 만들고, INT-1부터 실제 API</td><td>FE-02</td></tr>
 <tr><td>C18</td><td>Git</td><td>브랜치 <code>feat/BE-04-auth</code>처럼 ID 포함 → PR 제목에 ID → 상대가 24시간 안에 리뷰 → squash merge. force push 금지 유지</td><td>§4</td></tr>
 <tr><td>C19</td><td>next_round 규칙</td><td>필기 접수가 남은 가장 이른 회차가 기본. 실기는 내 자격 상태가 <code>written_passed</code>일 때만 후보(카드 목록도 로그인 사용자 상태 반영). 실기만 있는 종목은 실기 기준. 필기 합격 유효기간은 판정 안 함</td><td>BE-07, FE-07, 명세 CertCard.next_round. jp 10-19</td></tr>
-<tr><td>C20</td><td>jp 결정(10-19)</td><td>학생 메일 도메인 <code>mjc.ac.kr</code>(PR #10 병합 후 <code>schools.email_domains</code>에) · 응시 요건은 코드 상수(<code>data/exam/qnet_eligibility.json</code> 원문 8·10경로) · 마이그레이션 BE-02 = 0006, BE-11 = 0007 · 필기를 통과해야 실기</td><td>BE-02, BE-04, BE-07, BE-11</td></tr>
+<tr><td>C20</td><td>jp 결정(10-19)</td><td>학생 메일 도메인 <code>mjc.ac.kr</code>(main의 <code>schools.email_domains</code>, PR #10 병합됨 <code>78eb05d</code>) · 응시 요건은 DB 표 <code>grade_eligibility</code>(Q-Net 원문 8·10경로; 05:14의 코드 상수 안은 철회) · 마이그레이션 BE-02 = 0006, BE-11 = 0007(main alembic head 0005) · 필기를 통과해야 실기 · A1 확정(비밀번호 필수)</td><td>BE-02, BE-04, BE-07, BE-11</td></tr>
 </table></div>
 
 <h3>11-06이 밀릴 때 줄이는 순서</h3>
@@ -159,7 +159,7 @@
   <li>자격증 이름 검색(<code>/certs?q=</code>) → 학과 안내 자격 목록에서 고르기</li>
   <li>캘린더 종류 필터, 월 범위 밖 날짜 표시</li>
 </ol>
-<div class="box warn"><b>A1(비밀번호 로그인)은 v2 결정 9를 바꾸는 것</b>이라 jp 확정이 먼저입니다(T0). 만약 "로그인도 인증번호로"로 되돌리면: BE-04에서 비밀번호 관련 경로 3개가 빠지고 <code>/auth/login</code>이 인증번호 확인으로 바뀌며, FE-03 로그인 모달이 이메일 → 인증번호 2단계가 됩니다. 나머지 작업은 그대로입니다.</div>
+<div class="box"><b>A1 확정</b>(jp 10-19, PR #11 코멘트): 이메일 + 비밀번호 로그인, 비밀번호 필수 입력. 인증번호는 가입·비밀번호 재설정의 이메일 소유 확인에만 쓴다. v2 결정 9는 이렇게 수정된 것으로 기록한다.</div>
 
 <!-- ───────────────────────── 3 -->
 <h2 id="arch">3. 구조</h2>
@@ -256,11 +256,11 @@
 <dl class="kv">
 <dt>목표</dt><dd>main이 파이프라인 + 명세를 갖게 한다. 이후 모든 브랜치는 main에서 딴다.</dd>
 <dt>단계</dt><dd><ol>
-<li>PR #10 <code>feat/data-pipeline</code> → main squash merge (리뷰: dj가 <code>docs/dev-setup.md</code>대로 띄워 보고 189 테스트 통과 확인).</li>
-<li>PR #11 <code>docs/api-spec</code>: A1(이메일+비밀번호 로그인)에 jp가 코멘트로 확정 → merge. 반대면 §2 상자대로 BE-04·FE-03 범위를 바꾼다.</li>
+<li><b>완료</b> — PR #10 병합(<code>78eb05d</code>, 10-19). main에 ladder_key(0004) · grade_eligibility(0005) · <code>schools.email_domains = ["mjc.ac.kr"]</code> · <code>data/exam/qnet_eligibility.json</code>.</li>
+<li><b>완료</b> — A1 확정(jp 10-19, PR #11 코멘트): 이메일 + 비밀번호 로그인, 비밀번호 필수. PR #11은 main 병합(충돌 해소) 뒤 merge.</li>
 <li>이 문서 PR(<code>docs/impl-plan</code>) merge. <code>docs/index.html</code> 목차에 링크.</li>
 </ol></dd>
-<dt>완료 기준</dt><dd>main에서 <code>docker compose run --rm app pytest -q</code> → 테스트 통과(PR #10 push 기준 호스트 266 / 컨테이너 290). <code>docs/api/openapi.yaml</code> 존재.</dd>
+<dt>완료 기준</dt><dd>main에서 <code>docker compose run --rm app pytest -q</code> → 컨테이너 290 / 호스트 266(<code>--ignore=tests/db</code>) 통과(main 기준). <code>docs/api/openapi.yaml</code> 존재.</dd>
 </dl></section>
 
 <section class="task" id="BE-01">
@@ -397,7 +397,7 @@
 <section class="task" id="BE-04">
 <header><span class="tid">BE-04</span><h3>/auth — 인증번호 · 가입 · 로그인 · 갱신 · 로그아웃 · 재설정</h3><span class="who jp">jp</span><span class="when">10-22 ~ 10-24 · 2.5일</span></header>
 <dl class="kv">
-<dt>목표</dt><dd>명세 auth 태그 7개 경로를 그대로. 오류 코드와 상태 코드는 명세 표가 정본. 학생 메일 도메인은 <code>mjc.ac.kr</code>(jp 결정 10-19, C20) — <code>schools.email_domains</code>는 PR #10 병합 후 채워지므로 그 전엔 가입이 <code>SCHOOL_NOT_SUPPORTED</code>로 막힌다.</dd>
+<dt>목표</dt><dd>명세 auth 태그 7개 경로를 그대로. 오류 코드와 상태 코드는 명세 표가 정본. 학생 메일 도메인은 <code>mjc.ac.kr</code>(C20; main의 <code>schools.email_domains = ["mjc.ac.kr"]</code>). 비밀번호는 필수(A1 확정) — 가입·로그인 모두 비어 있으면 <code>VALIDATION_FAILED</code>.</dd>
 <dt>파일</dt><dd><ul>
 <li>만듦 <code>server/services/auth.py</code> — <code>school_for_email(db, email) -&gt; School|None</code>(@ 뒤 도메인 소문자 → <code>schools.email_domains</code>) · <code>issue_code(db, email, purpose, now)</code>(행 (email,purpose) 교체, <code>resend_at=now+60s</code>, <code>expires_at=now+10m</code>, <code>attempts=0</code>; <code>resend_at&gt;now</code>면 429 <code>RESEND_TOO_SOON</code> details.retry_after) · <code>check_code(db, email, purpose, code, now)</code>(없음/만료 → 410 <code>CODE_EXPIRED</code>; <code>locked_until&gt;now</code> → 429 <code>CODE_LOCKED</code>; 불일치 → attempts+1, 5회째면 <code>locked_until=now+15m</code>, 400 <code>CODE_INVALID</code> details.attempts_left; 일치 → <code>verified_at=now</code>) · <code>create_user(db, claims, body, now) -&gt; User</code>(email 소문자, <code>consent_privacy_at=now</code>, <code>consent_ai_at</code>는 동의 시) · <code>login(db, email, password, now) -&gt; User</code>(<code>locked_until&gt;now</code> → 429 <code>LOGIN_LOCKED</code>; 없거나 불일치 → <code>failed_logins+1</code>, 5면 <code>locked_until=now+15m</code>, 401 <code>INVALID_CREDENTIALS</code> 같은 메시지; 성공 → 0으로) · <code>issue_session(db, user, response, now)</code>(access 발급 + refresh 행 삽입 + 쿠키 2개) · <code>rotate_refresh(db, raw, now) -&gt; User</code>(해시로 조회; 만료 → 401 <code>REFRESH_INVALID</code>; <code>revoked_at</code>이 30초 이내면 유예로 통과(C15), 그 밖의 revoked → 401; 통과하면 옛 행 <code>revoked_at=now</code>, 새 행) · <code>revoke_all(db, user_id, now)</code>.</li>
 <li>만듦 <code>server/core/cookies.py</code> — <code>set_session_cookies(resp, access, refresh)</code> / <code>clear_session_cookies(resp)</code>: access_token <code>Path=/api Max-Age=900</code>, refresh_token <code>Path=/api/v1/auth Max-Age=1209600</code>, 둘 다 HttpOnly · SameSite=Lax · Secure=<code>settings.cookie_secure</code>.</li>
@@ -510,7 +510,7 @@
 <dl class="kv">
 <dt>파일</dt><dd><ul>
 <li>만듦 <code>server/services/rounds.py</code> — <code>to_range(dr) -&gt; DateRange|None</code>(daterange <code>[a,b)</code> → <code>{start:a, end:b-1일}</code>) · <code>round_status(r, today) -&gt; Literal["upcoming","open","closed"]</code>(기준 접수 = <code>written_reg</code>, 없으면 <code>practical_reg</code>; today &lt; start → upcoming, start ≤ today ≤ end → open, 그 밖 closed, 둘 다 없으면 closed) · <code>rounds_for_cert(db, cert, year: int|None, upcoming: bool, today) -&gt; list[RoundOut]</code>(<code>cert_id</code> 지정 행이 있으면 <b>그것만</b> — 등급 공통 행과 합치지 않음(합치면 정보처리산업기사 3건 중복, 10-19 jp). 지정 행이 하나도 없을 때만: grade가 산업기사면 「기사」 등급 공통 행(<code>cert_id IS NULL</code>, qualgb "T", description에 "기사"), 기능사·그 외는 빈 목록(종목마다 회차가 달라 등급 회차를 쓸 수 없음); 시험 시작일 순; <code>upcoming</code>이면 접수 end ≥ today) · <code>next_round(rounds, today, written_passed: bool = False) -&gt; RoundBrief|None</code>(C19: 필기 접수 end ≥ today인 가장 이른 회차의 필기. 필기가 없는 종목(실기만)은 실기 접수 기준. <code>written_passed</code>면 실기 접수가 남은 회차도 후보 — 필기를 통과해야 실기를 볼 수 있다(jp 10-19). 필기 합격 유효기간(필기 면제)은 데이터에 없어 판정하지 않음).</li>
-<li>만듦 <code>server/services/certs.py</code> — <code>ELIGIBILITY_BY_GRADE</code>(코드 상수, jp 결정 10-19): <code>data/exam/qnet_eligibility.json</code>(PR #10)의 Q-Net 원문 경로를 그대로 옮긴다 — 기능사 제한 없음 · 산업기사 8경로 · 기사 10경로 · 기능장·기술사 안내만 · 그 외/None은 summary "종목별로 다름 — Q-Net 안내 참고", paths []. 경로마다 kind(education/cert/experience/training/competition/foreign)·judgeable, definitions(졸업예정자 = 필기시험일 현재 최종 학년 재학), source(출처 URL·확인일). 기사 summary에는 "전문대 졸업(예정)자만으로는 응시할 수 없다"를 넣는다 · <code>eligibility_for(cert) -&gt; EligibilityOut</code>(related_depts_text = <code>cert.related_depts</code>, judged False) · <code>ladder_for(db, cert) -&gt; list[LadderItem]</code>(<code>certifications.ladder_key</code>가 같은 종목을 기능사→산업기사→기사 순으로, NULL이면 []) · <code>dept_cert_cards(db, dept, curriculum, job_key, user, today) -&gt; tuple[list[CertCardOut], str|None]</code>(<code>dept_profile_certs</code>를 ord 순으로, (raw, cert_id) 중복 제거; relevance는 <code>links_for_courses(교육과정 과목)</code>에서 그 자격의 subject 수·과목 수·job_match 과목 수; <code>has_detail</code> = 시험과목 또는 회차 존재; <code>next_round</code>는 <code>next_round(rounds, today, written_passed = 그 자격의 user_certs.status == "written_passed")</code>(C19); 정렬 A6; <code>profile_code</code>가 없으면 ([], "학과 소개 페이지가 없어 안내 자격이 없어요")) · <code>cert_detail(db, cert, dept|None, curriculum|None, job_key, year, today) -&gt; CertDetailOut</code>(subjects는 phase별 ord 순, dept가 있으면 <code>linked_courses</code>; rounds는 year 없으면 올해+내년) · <code>search_certs(db, q) -&gt; list[CertBriefOut]</code>(<code>pipeline/normalize.py</code>의 공통 정규화 함수로 q를 정규화 → <code>certifications.name</code>·<code>cert_aliases.alias_norm</code> ILIKE, 앞글자 일치 우선, 최대 20).</li>
+<li>만듦 <code>server/services/certs.py</code> — <code>eligibility_for(db, cert) -&gt; EligibilityOut</code>(jp 최종 10-19): DB 표 <code>grade_eligibility</code>(등급 = <code>certifications.grade</code>, main 0005)에서 <code>summary</code> · <code>paths</code>(원문 label, kind, judgeable) · <code>definitions</code>(<code>{term, text}</code>, term은 null 가능 — jp가 파이프라인 PR로 모양을 바꿈) · <code>source_url</code>·<code>checked_at</code>를 읽는다(기능사 제한 없음 · 산업기사 8경로 · 기사 10경로, 기사 summary에 "전문대 졸업(예정)자만으로는 응시할 수 없다"가 이미 들어 있음). 등급 행이 없으면 summary "종목별로 다름 — Q-Net 안내 참고", paths []. related_depts_text = <code>cert.related_depts</code>, judged False. 코드 상수는 두지 않는다 · <code>ladder_for(db, cert) -&gt; list[LadderItem]</code>(<code>certifications.ladder_key</code>가 같은 종목을 기능사→산업기사→기사 순으로, NULL이면 []) · <code>dept_cert_cards(db, dept, curriculum, job_key, user, today) -&gt; tuple[list[CertCardOut], str|None]</code>(<code>dept_profile_certs</code>를 ord 순으로, (raw, cert_id) 중복 제거; relevance는 <code>links_for_courses(교육과정 과목)</code>에서 그 자격의 subject 수·과목 수·job_match 과목 수; <code>has_detail</code> = 시험과목 또는 회차 존재; <code>next_round</code>는 <code>next_round(rounds, today, written_passed = 그 자격의 user_certs.status == "written_passed")</code>(C19); 정렬 A6; <code>profile_code</code>가 없으면 ([], "학과 소개 페이지가 없어 안내 자격이 없어요")) · <code>cert_detail(db, cert, dept|None, curriculum|None, job_key, year, today) -&gt; CertDetailOut</code>(subjects는 phase별 ord 순, dept가 있으면 <code>linked_courses</code>; rounds는 year 없으면 올해+내년) · <code>search_certs(db, q) -&gt; list[CertBriefOut]</code>(<code>pipeline/normalize.py</code>의 공통 정규화 함수로 q를 정규화 → <code>certifications.name</code>·<code>cert_aliases.alias_norm</code> ILIKE, 앞글자 일치 우선, 최대 20).</li>
 <li>만듦 <code>server/api/certs.py</code> — <code>GET /depts/{dept_id}/certs</code> · <code>GET /certs?q=</code> · <code>GET /certs/{cert_id}</code> · <code>GET /certs/{cert_id}/rounds</code>.</li>
 <li>테스트 <code>tests/api/test_certs.py</code>(<code>today_dep</code> override = 2026-10-18). PENDING 갱신.</li>
 </ul></dd>
@@ -520,7 +520,7 @@
 <li><code>test_to_range_end_inclusive</code> · <code>test_round_status_2026_rounds</code>(정보처리산업기사 1~3회 모두 closed — 3회 필기 접수는 07-20~07-23; 필기 접수 기준이라 실기 접수 중이어도 open 아님).</li>
 <li><code>test_itc_cards_include_esdp_without_detail</code>(cert_id None, has_detail False, next_round None) · <code>test_itc_jeongbocheori_card_next_round_null_on_2026_10_18</code>(필기 접수가 남은 2026 회차 없음 → null) · <code>test_next_round_includes_practical_when_written_passed</code>(user_certs written_passed → 2026-3회 practical, 접수 ~10-19) · <code>test_itc_cards_sorted_job_linked_first</code> · <code>test_dept_without_profile_returns_note</code>.</li>
 <li><code>test_search_jeongbocheori_returns_qnet_2290</code> · <code>test_search_alias_old_name_hits</code>(옛 이름 별칭 1건, <code>certifications_qnet_aliases.json</code>에서 고름).</li>
-<li><code>test_detail_qnet_2290_written_3_practical_1</code> · <code>test_detail_linked_courses_only_with_dept</code> · <code>test_detail_eligibility_sanupgisa_eight_paths</code> · <code>test_rounds_upcoming_filter_2026_10_18</code> · <code>test_rounds_own_rows_only_no_duplicates</code>(정보처리산업기사 2026 회차 3건, 중복 없음) · <code>test_rounds_sanupgisa_without_own_rows_uses_gisa_grade</code>(스마트공장산업기사) · <code>test_rounds_gineungsa_without_own_rows_is_empty</code>(스마트공장기능사) · <code>test_detail_ladder_jeongbocheori_three_steps</code>(프로그래밍기능사 → 정보처리산업기사 → 정보처리기사) · <code>test_detail_eligibility_gisa_ten_paths</code>.</li>
+<li><code>test_detail_qnet_2290_written_3_practical_1</code> · <code>test_detail_linked_courses_only_with_dept</code> · <code>test_detail_eligibility_sanupgisa_eight_paths_from_db</code> · <code>test_rounds_upcoming_filter_2026_10_18</code> · <code>test_rounds_own_rows_only_no_duplicates</code>(정보처리산업기사 2026 회차 3건, 중복 없음) · <code>test_rounds_sanupgisa_without_own_rows_uses_gisa_grade</code>(스마트공장산업기사) · <code>test_rounds_gineungsa_without_own_rows_is_empty</code>(스마트공장기능사) · <code>test_detail_ladder_jeongbocheori_three_steps</code>(프로그래밍기능사 → 정보처리산업기사 → 정보처리기사) · <code>test_detail_eligibility_gisa_ten_paths</code>.</li>
 </ul></dd>
 <dt>완료 기준</dt><dd>커밋 <code>feat(api): BE-07 자격증 카드 · 상세 · 회차 · 검색</code>.</dd>
 </dl></section>
@@ -824,7 +824,7 @@
 <h2 id="confirm">8. jp · dj가 확인할 것</h2>
 <div class="tbl"><table>
 <tr><th>누가</th><th>무엇</th><th>언제까지</th><th>어디에 기록</th></tr>
-<tr><td><span class="who jp">jp</span></td><td>PR #10 병합 · A1 확정(T0)</td><td>10-19</td><td>PR #11 코멘트</td></tr>
+<tr><td><span class="who jp">jp</span></td><td>PR #10 병합 · A1 확정(T0) — <b>완료</b></td><td>10-19</td><td>PR #11 코멘트 · <code>78eb05d</code></td></tr>
 <tr><td><span class="who jp">jp</span></td><td>DATA-01 메일 발신 경로 결과</td><td>10-21</td><td><code>docs/dev-setup.md</code> 메일 절</td></tr>
 <tr><td><span class="who jp">jp</span></td><td>비밀번호 해시 argon2id(B2) 유지 여부(해커톤은 bcrypt)</td><td>10-21</td><td>이견 있으면 BE-03 PR</td></tr>
 <tr><td><span class="who jp">jp</span></td><td>VM 공급자 · 도메인(OPS-02a)</td><td>10-27</td><td><code>docs/ops.md</code></td></tr>
