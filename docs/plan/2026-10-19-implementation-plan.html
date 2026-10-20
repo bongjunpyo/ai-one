@@ -136,7 +136,7 @@
 <tr><td>C5</td><td>프론트 언어</td><td><b>TypeScript</b>. <code>docs/api/openapi.yaml</code> → <code>openapi-typescript</code>로 타입 생성, CI에서 동기화 검사</td><td>FE-01, OPS-01</td></tr>
 <tr><td>C6</td><td>인증 메일</td><td>발신 = <b>학교 Microsoft 365 계정 SMTP</b> 시도 → 안 되면 Gmail 앱 비밀번호. 개발은 Mailpit(가짜 메일함), SMTP 설정 없으면 콘솔 출력</td><td>DATA-01, BE-03. 위험 R1</td></tr>
 <tr><td>C7</td><td>배포</td><td><b>프론트 Vercel + 백엔드 VM 1대</b> <span class="small">(10-20: VM → Raspberry Pi 4, C21)</span>(docker compose: db·api·caddy). Vercel rewrites로 <code>/api/*</code>를 VM으로 넘겨 같은 출처 쿠키 인증을 명세 그대로 유지</td><td>OPS-02, OPS-03. 위험 R3·R6</td></tr>
-<tr><td>C8</td><td>챗봇</td><td><b>명지 공지사항·학사공지·학사일정 Q&amp;A</b>. 수집(파이프라인) → 검색(pg_trgm) → FactChat이 발췌만 근거로 답 + 출처 <span class="small">(10-20: 답변 OpenAI · 검색 pg_trgm + pgvector, C22·C23)</span>. 대화 저장 안 함. AI 답변은 키 + AI 전송 동의가 있을 때만, 아니면 검색 결과만</td><td>DATA-02, BE-11, FE-12. 결정 42(시연 때만 AI) 유지</td></tr>
+<tr><td>C8</td><td>챗봇</td><td><b>명지 공지사항·학사공지·학사일정 Q&amp;A</b>. 수집(파이프라인) → 검색(pg_trgm) → FactChat이 발췌만 근거로 답 + 출처 <span class="small">(10-20: 답변 OpenAI · 검색 pg_trgm + pgvector, C22·C23)</span>. 대화 저장 안 함. AI 답변은 키 + AI 전송 동의가 있을 때만, 아니면 검색 결과만</td><td>DATA-02, BE-11, FE-12. 결정 42 개정(C22) — AI 답변은 운영 중에도, 로그인 후 · AI 전송 동의 있을 때만</td></tr>
 <tr><td>C9</td><td>포트폴리오 PDF</td><td>내용 = 기본 정보 · 이수 과목(학기별) · 졸업요건 진행률 · 남은 학기 로드맵 · <b>취득 자격증</b> · 고지. 렌더 = 서버 Jinja2 → Chromium(Playwright). 파일은 보관하지 않고 스냅샷만</td><td>취득 자격증 입력(PUT /me/certs)이 12-11 범위에 들어옴 → BE-09, FE-10</td></tr>
 <tr><td>C10</td><td>B10 확정</td><td>캘린더 자격증 일정 ↔ 내 자격증 상태 <b>연동 안 함</b></td><td>작업 없음</td></tr>
 <tr><td>C11</td><td>명세 추가</td><td><code>GET /health</code>(system), <code>POST /chat</code>. <b>openapi.yaml을 먼저 고치고</b> 구현</td><td>BE-01, BE-11</td></tr>
