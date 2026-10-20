@@ -125,7 +125,7 @@
 
 <!-- ───────────────────────── 2 -->
 <h2 id="decisions">2. 범위와 결정</h2>
-<h3>오늘(10-19) 정한 것 C1~C20</h3>
+<h3>오늘(10-19) 정한 것 C1~C20 · 10-20 추가 C21~C25</h3>
 <p class="small">C1~C9는 dj가 답한 것, C10~C18은 계획을 짜며 정한 기본값입니다. 기본값에 이의가 있으면 PR 코멘트로 바꿉니다.</p>
 <div class="tbl"><table>
 <tr><th>#</th><th>주제</th><th>결정</th><th>영향</th></tr>
@@ -135,8 +135,8 @@
 <tr><td>C4</td><td>로그인 후 홈</td><td><b>홈 없음</b>. 로그인하면 <code>/roadmap</code>. 로고 클릭 = 로그인 중이면 <code>/roadmap</code>, 아니면 <code>/</code>(소개)</td><td>Figma 02 프레임은 헤더 상태만 참고. 라우트 §3</td></tr>
 <tr><td>C5</td><td>프론트 언어</td><td><b>TypeScript</b>. <code>docs/api/openapi.yaml</code> → <code>openapi-typescript</code>로 타입 생성, CI에서 동기화 검사</td><td>FE-01, OPS-01</td></tr>
 <tr><td>C6</td><td>인증 메일</td><td>발신 = <b>학교 Microsoft 365 계정 SMTP</b> 시도 → 안 되면 Gmail 앱 비밀번호. 개발은 Mailpit(가짜 메일함), SMTP 설정 없으면 콘솔 출력</td><td>DATA-01, BE-03. 위험 R1</td></tr>
-<tr><td>C7</td><td>배포</td><td><b>프론트 Vercel + 백엔드 VM 1대</b>(docker compose: db·api·caddy). Vercel rewrites로 <code>/api/*</code>를 VM으로 넘겨 같은 출처 쿠키 인증을 명세 그대로 유지</td><td>OPS-02, OPS-03. 위험 R3·R6</td></tr>
-<tr><td>C8</td><td>챗봇</td><td><b>명지 공지사항·학사공지·학사일정 Q&amp;A</b>. 수집(파이프라인) → 검색(pg_trgm) → FactChat이 발췌만 근거로 답 + 출처. 대화 저장 안 함. AI 답변은 키 + AI 전송 동의가 있을 때만, 아니면 검색 결과만</td><td>DATA-02, BE-11, FE-12. 결정 42(시연 때만 AI) 유지</td></tr>
+<tr><td>C7</td><td>배포</td><td><b>프론트 Vercel + 백엔드 VM 1대</b> <span class="small">(10-20: VM → Raspberry Pi 4, C21)</span>(docker compose: db·api·caddy). Vercel rewrites로 <code>/api/*</code>를 VM으로 넘겨 같은 출처 쿠키 인증을 명세 그대로 유지</td><td>OPS-02, OPS-03. 위험 R3·R6</td></tr>
+<tr><td>C8</td><td>챗봇</td><td><b>명지 공지사항·학사공지·학사일정 Q&amp;A</b>. 수집(파이프라인) → 검색(pg_trgm) → FactChat이 발췌만 근거로 답 + 출처 <span class="small">(10-20: 답변 OpenAI · 검색 pg_trgm + pgvector, C22·C23)</span>. 대화 저장 안 함. AI 답변은 키 + AI 전송 동의가 있을 때만, 아니면 검색 결과만</td><td>DATA-02, BE-11, FE-12. 결정 42(시연 때만 AI) 유지</td></tr>
 <tr><td>C9</td><td>포트폴리오 PDF</td><td>내용 = 기본 정보 · 이수 과목(학기별) · 졸업요건 진행률 · 남은 학기 로드맵 · <b>취득 자격증</b> · 고지. 렌더 = 서버 Jinja2 → Chromium(Playwright). 파일은 보관하지 않고 스냅샷만</td><td>취득 자격증 입력(PUT /me/certs)이 12-11 범위에 들어옴 → BE-09, FE-10</td></tr>
 <tr><td>C10</td><td>B10 확정</td><td>캘린더 자격증 일정 ↔ 내 자격증 상태 <b>연동 안 함</b></td><td>작업 없음</td></tr>
 <tr><td>C11</td><td>명세 추가</td><td><code>GET /health</code>(system), <code>POST /chat</code>. <b>openapi.yaml을 먼저 고치고</b> 구현</td><td>BE-01, BE-11</td></tr>
@@ -149,6 +149,11 @@
 <tr><td>C18</td><td>Git</td><td>브랜치 <code>feat/BE-04-auth</code>처럼 ID 포함 → PR 제목에 ID → 상대가 24시간 안에 리뷰 → squash merge. force push 금지 유지</td><td>§4</td></tr>
 <tr><td>C19</td><td>next_round 규칙</td><td>필기 접수가 남은 가장 이른 회차가 기본. 실기는 내 자격 상태가 <code>written_passed</code>일 때만 후보(카드 목록도 로그인 사용자 상태 반영). 실기만 있는 종목은 실기 기준. 필기 합격 유효기간은 판정 안 함</td><td>BE-07, FE-07, 명세 CertCard.next_round. jp 10-19</td></tr>
 <tr><td>C20</td><td>jp 결정(10-19)</td><td>학생 메일 도메인 <code>mjc.ac.kr</code>(main의 <code>schools.email_domains</code>, PR #10 병합됨 <code>78eb05d</code>) · 응시 요건은 DB 표 <code>grade_eligibility</code>(Q-Net 원문 8·10경로; 05:14의 코드 상수 안은 철회) · 마이그레이션 BE-02 = 0006, BE-11 = 0007(main alembic head 0005) · 필기를 통과해야 실기 · A1 확정(비밀번호 필수)</td><td>BE-02, BE-04, BE-07, BE-11</td></tr>
+<tr><td>C21</td><td>운영 서버</td><td><b>Raspberry Pi 4</b>(ARM64, Raspberry Pi OS Lite 64-bit) — VM 대신. docker compose(db·api·Caddy) 그대로, 외부 노출은 고정 주소 터널, 관리는 Tailscale 안 SSH(키만). 같은 날 바꿨던 Windows 노트북은 블루스크린 반복으로 철회. 근거·요구사항은 <a href="../api/data-flow.html#multi">데이터 흐름도 §9</a></td><td>OPS-02, OPS-03, BE-10(R8). jp 10-20</td></tr>
+<tr><td>C22</td><td>AI 사용처 (결정 42 개정, PR #21)</td><td><b>챗봇 답변 = OpenAI</b>(저가 모델, 로그인 후 · AI 전송 동의 있을 때만, Responses API <code>store: false</code>). <b>FactChat = 과목↔시험과목 연결 최종 검증</b>(파이프라인, 판정은 사람). 키가 없어도 모든 기능 동작</td><td>BE-11, FE-12, 이슈 #26(동의 팝업). jp 10-20</td></tr>
+<tr><td>C23</td><td>검색 · 벡터</td><td>공지 검색 = <b>pg_trgm 글자 유사도 + pgvector 의미 유사도</b> 합산(벡터 없으면 글자만). 임베딩 <code>intfloat/multilingual-e5-small</code>(384차원). DB 이미지 <code>pgvector/pgvector:0.8.1-pg16</code>(amd64·arm64). 벡터로 찾은 과목 연결은 "추천"(근거 같이 표시, confidence 값 추가는 명세 PR)</td><td>BE-11(0007), 연결 엔진. jp 10-20</td></tr>
+<tr><td>C24</td><td>로그인 전 범위</td><td>로그인 전 = 공통 자료(자격증 검색·상세·시험일정) + 소개 페이지만. 학교별 자료(학과·로드맵·학과 안내 자격·"이 학과 관련 과목")와 챗봇은 로그인 후</td><td>명세 PR(catalog 보안) → BE-06·BE-07, FE-03·FE-06. jp 10-20</td></tr>
+<tr><td>C25</td><td>크롤링 감지</td><td>코드로 판정(IP·세션별 요청 수, <code>/certs/{id}</code> 순차 열람) → 429 + 오류 코드 → 화면은 경고 팝업</td><td>명세 PR(<code>RATE_LIMITED</code> · <code>details.retry_after</code>) → 서버 미들웨어 · FE. jp 10-20</td></tr>
 </table></div>
 
 <h3>11-06이 밀릴 때 줄이는 순서</h3>
@@ -196,7 +201,7 @@
                                          └─ 메일 → Mailpit 1025 (받은 메일은 http://localhost:8025)
 운영   브라우저 → Vercel(web 정적 빌드) ──rewrite /api/*──▶ https://&lt;api-domain&gt; Caddy 443 ──▶ api 8000 ──▶ db
                                                                                             └─ 메일 → SMTP (C6)
-                                                                                            └─ 챗봇 → FactChat 게이트웨이
+                                                                                            └─ 챗봇 → OpenAI (C22)
 쿠키   access_token(Path=/api, 15분) · refresh_token(Path=/api/v1/auth, 14일) — 두 환경 모두 브라우저 입장에선 같은 출처</pre>
 
 <h3>인증 흐름 (A1 · B2 · C15)</h3>
@@ -233,13 +238,14 @@
 
 <h3>환경변수 (백엔드)</h3>
 <div class="tbl"><table>
-<tr><th>키</th><th>개발(compose)</th><th>운영(VM .env)</th><th>쓰는 곳</th></tr>
+<tr><th>키</th><th>개발(compose)</th><th>운영(서버 .env)</th><th>쓰는 곳</th></tr>
 <tr><td class="m">DATABASE_URL · TEST_DATABASE_URL</td><td>있음</td><td>db 컨테이너 + 임의 비밀번호</td><td>deps.get_db · tests</td></tr>
 <tr><td class="m">JWT_SECRET</td><td>dev 고정값</td><td>32바이트 난수</td><td>security</td></tr>
 <tr><td class="m">COOKIE_SECURE</td><td>false</td><td>true</td><td>cookies</td></tr>
 <tr><td class="m">ACCESS_TTL_SECONDS=900 · REFRESH_TTL_SECONDS=1209600 · REFRESH_GRACE_SECONDS=30</td><td>기본값</td><td>기본값</td><td>security · auth</td></tr>
 <tr><td class="m">SMTP_HOST · SMTP_PORT · SMTP_USER · SMTP_PASSWORD · SMTP_FROM · SMTP_FROM_NAME · SMTP_USE_TLS</td><td>mailpit · 1025 · TLS off</td><td>DATA-01 결과</td><td>mailer. HOST 비면 콘솔 출력</td></tr>
-<tr><td class="m">FACTCHAT_BASE_URL · FACTCHAT_API_KEY · FACTCHAT_MODEL</td><td>비움(AI 꺼짐)</td><td>시연 때만(결정 42)</td><td>services/chat</td></tr>
+<tr><td class="m">OPENAI_API_KEY · OPENAI_MODEL</td><td>비움(AI 꺼짐)</td><td>키 소유·월 한도 정한 뒤(§8)</td><td>services/chat (C22)</td></tr>
+<tr><td class="m">FACTCHAT_BASE_URL · FACTCHAT_API_KEY · FACTCHAT_MODEL</td><td>연결 검증 때만</td><td>넣지 않음</td><td>pipeline 연결 검증 (C22)</td></tr>
 <tr><td class="m">APP_ENV</td><td>dev</td><td>prod</td><td>/docs 노출 여부(prod에서는 끔)</td></tr>
 <tr><td class="m">DATA_GO_KR_KEY</td><td>수집 때만</td><td>수집 때만</td><td>pipeline</td></tr>
 </table></div>
@@ -607,17 +613,17 @@
 <h3 class="phase" id="p4">Phase 4 — 배포 · 중간보고 <span class="range">10-27 화(서버 준비) · 11-02 월 ~ 11-06 금</span></h3>
 
 <section class="task" id="OPS-02">
-<header><span class="tid">OPS-02</span><h3>백엔드 서버 — VM · 도메인 · HTTPS · 운영 compose (C7)</h3><span class="who jp">jp</span><span class="when">a) 10-27 ~ 10-28 · 1일 &nbsp; b) 11-03 · 0.5일</span></header>
+<header><span class="tid">OPS-02</span><h3>백엔드 서버 — Raspberry Pi 4 · 터널 · HTTPS · 운영 compose (C7 · C21)</h3><span class="who jp">jp</span><span class="when">a) 10-27 ~ 10-28 · 1일 &nbsp; b) 11-03 · 0.5일</span></header>
 <dl class="kv">
 <dt>목표</dt><dd>배포 문제는 늦게 터지면 못 고친다. 서버 준비(a)를 W2에 끝내고 11-03(b)에는 최신 코드와 데이터만 올린다.</dd>
 <dt>파일</dt><dd><ul>
-<li>만듦 <code>docker-compose.prod.yml</code> — <code>db</code>(postgres:16-alpine, 볼륨, 호스트 포트 없음) · <code>api</code>(build ., <code>uvicorn server.main:app --host 0.0.0.0 --port 8000 --workers 2</code>, <code>env_file: .env</code>, <code>restart: unless-stopped</code>, 볼륨 <code>.:/app</code> — VM에 저장소를 clone해서 개발과 같은 방식) · <code>caddy</code>(caddy:2, 80·443, <code>deploy/Caddyfile</code> + <code>caddy_data</code> 볼륨).</li>
+<li>만듦 <code>docker-compose.prod.yml</code> — <code>db</code>(<code>pgvector/pgvector:0.8.1-pg16</code>, C23, 볼륨, 호스트 포트 없음) · <code>api</code>(build ., <code>uvicorn server.main:app --host 0.0.0.0 --port 8000 --workers 2</code>, <code>env_file: .env</code>, <code>restart: unless-stopped</code>, 볼륨 <code>.:/app</code> — Pi에 저장소를 clone해서 개발과 같은 방식) · <code>caddy</code>(caddy:2, 80·443, <code>deploy/Caddyfile</code> + <code>caddy_data</code> 볼륨).</li>
 <li>만듦 <code>deploy/Caddyfile</code> — <code>{$API_DOMAIN} { reverse_proxy api:8000 }</code>(인증서 자동).</li>
 <li>만듦 <code>docs/ops.md</code> — 처음 설치 · 갱신(<code>git pull &amp;&amp; docker compose -f docker-compose.prod.yml up -d --build api</code>) · 마이그레이션 · 적재 · 로그(<code>logs -f api</code>) · 인증번호를 로그에서 보는 법(SMTP 장애 대비) · 백업(<code>pg_dump</code> 1줄) · 롤백(이전 커밋 checkout).</li>
 </ul></dd>
 <dt>단계</dt><dd><ol>
-<li>VM 1대(Ubuntu 24.04, 2GB RAM 이상, 디스크 20GB 이상 — Chromium 이미지 때문). 후보: GitHub Student Pack의 DigitalOcean 크레딧 / Azure for Students / Oracle Always Free(ARM이면 <code>docker compose build</code>가 arm64로 돼야 함, R8). 방화벽 22·80·443.</li>
-<li>도메인: 보유 도메인의 A 레코드 또는 무료 서브도메인(DuckDNS, 예 <code>aion-api.duckdns.org</code>) → VM IP.</li>
+<li>Raspberry Pi 4(C21) — Raspberry Pi OS Lite 64-bit, USB SSD 권장(SD보다), 5V 3A 어댑터, Wi-Fi. RAM은 설치 때 확인해 <a href="../api/data-flow.html#multi">데이터 흐름도 §9</a>에 적고 compose·임베딩 모델 메모리 사용량을 측정. 이미지는 모두 arm64(R8). systemd로 부팅 시 자동 시작 + <code>restart: unless-stopped</code>. SSH는 Tailscale 안에서 키로만, 22번을 인터넷에 열지 않음.</li>
+<li>외부 노출: 포트 개방 없이 HTTPS 터널, <b>고정 주소</b>(실행마다 바뀌는 임시 주소 금지 — OPS-03 <code>vercel.json</code> rewrite에 넣음).</li>
 <li><code>.env</code>: <code>POSTGRES_PASSWORD</code>·<code>JWT_SECRET</code> 난수, <code>COOKIE_SECURE=true</code>, <code>APP_ENV=prod</code>, <code>SMTP_*</code>(DATA-01), <code>API_DOMAIN</code>.</li>
 <li><code>compose up -d db api caddy</code> → <code>alembic upgrade head</code> → <code>python -m pipeline.load</code> → <code>curl https://&lt;API_DOMAIN&gt;/api/v1/health</code> → ok.</li>
 <li>(b) 11-03: <code>git pull</code> → 재빌드 → 마이그레이션 → 적재 → health → OPS-03의 Vercel에서 로그인 확인.</li>
@@ -642,7 +648,7 @@
 <section class="task" id="OPS-04">
 <header><span class="tid">OPS-04</span><h3>시연 데이터 · 계정</h3><span class="who jp">jp</span><span class="when">11-04 · 0.5일</span></header>
 <dl class="kv">
-<dt>파일</dt><dd>만듦 <code>scripts/seed_demo.py</code> — 멱등. 사용자 2명(<code>demo1@mjc.ac.kr</code> 정보통신공학과 2026 3년제 · <code>demo2@mjc.ac.kr</code> 2년제 학과 1곳; 비밀번호는 env <code>DEMO_PASSWORD</code>; 동의 시각 채움; target_job 설정) · 일정 몇 개(정보처리산업기사 2026-3회 실기 준비, 캡스톤 프로젝트, 겹치는 기간 2~3개로 색 단계가 보이게). VM에서 실행. <code>docs/ops.md</code>에 명령.</dd>
+<dt>파일</dt><dd>만듦 <code>scripts/seed_demo.py</code> — 멱등. 사용자 2명(<code>demo1@mjc.ac.kr</code> 정보통신공학과 2026 3년제 · <code>demo2@mjc.ac.kr</code> 2년제 학과 1곳; 비밀번호는 env <code>DEMO_PASSWORD</code>; 동의 시각 채움; target_job 설정) · 일정 몇 개(정보처리산업기사 2026-3회 실기 준비, 캡스톤 프로젝트, 겹치는 기간 2~3개로 색 단계가 보이게). 운영 서버(Pi)에서 실행. <code>docs/ops.md</code>에 명령.</dd>
 <dt>단계</dt><dd>실제 학교 메일로 가입 시연 1회 리허설(메일 도착 시간 측정). 안 오면 발표 때는 demo 계정 로그인으로, 가입은 Mailpit 화면 캡처로 대체.</dd>
 <dt>완료 기준</dt><dd>production에서 demo1 로그인 → 캘린더에 색 단계 2~3이 보임.</dd>
 </dl></section>
@@ -699,7 +705,7 @@
 <header><span class="tid">BE-10</span><h3>포트폴리오 PDF — 스냅샷 · 템플릿 · Chromium 렌더</h3><span class="who jp">jp</span><span class="when">11-16 ~ 11-20 · 3일</span></header>
 <dl class="kv">
 <dt>파일</dt><dd><ul>
-<li>수정 <code>Dockerfile</code> — <code>apt-get install -y fonts-noto-cjk</code>, 의존성 <code>playwright</code> 추가 후 <code>playwright install --with-deps chromium</code>(이미지 +약 500MB; VM 디스크 확인). ARM VM이면 arm64 Chromium 설치 확인(R8).</li>
+<li>수정 <code>Dockerfile</code> — <code>apt-get install -y fonts-noto-cjk</code>, 의존성 <code>playwright</code> 추가 후 <code>playwright install --with-deps chromium</code>(이미지 +약 500MB; Pi 디스크 확인). Pi 4는 ARM이라 arm64 Chromium 설치 확인(R8, C21).</li>
 <li>만듦 <code>server/services/portfolio.py</code> — <code>build_snapshot(db, user, display_name: str|None, sections: list[str], today) -&gt; dict</code>: <code>profile</code>{school, dept, entry_year, target_job, display_name} · <code>courses</code>{terms:[{term, courses:[{name, credits, category, completed}]}], completed_credits} · <code>progress</code>(ProgressOut) · <code>roadmap</code>{remaining_terms: cur_year·cur_semester 이후 학기, job = target_job, 과목마다 job_match·helps} · <code>certs</code>{acquired:[{name, grade, acquired_on, self_reported}]} · <code>data_as_of</code>{curriculum_title, schedule_years, generated_on} · <code>notices</code>["학교 공식 문서가 아닙니다", "이수 과목과 취득 자격은 본인이 입력한 정보입니다"]. sections에 없는 키는 뺀다. · <code>render_pdf(snapshot: dict) -&gt; bytes</code>(Jinja2 <code>server/templates/portfolio.html</code> → <code>sync_playwright</code> chromium <code>set_content</code> → <code>pdf(format="A4", print_background=True, margin 15mm)</code>) · <code>record_export(db, user, snapshot)</code>(<code>portfolio_exports</code>에 template_version "2026-11-a", snapshot, data_as_of).</li>
 <li>만듦 <code>server/templates/portfolio.html</code> — A4 인쇄 CSS, Noto Sans CJK KR, 섹션 순서 = C9, 표마다 <code>page-break-inside: avoid</code>, 바닥글에 생성일 + 고지.</li>
 <li>만듦 <code>server/api/portfolio.py</code> — <code>POST /me/portfolio.pdf</code> → <code>Response(media_type="application/pdf")</code>, <code>Content-Disposition: attachment; filename*=UTF-8''AION_포트폴리오_YYYYMMDD.pdf</code>.</li>
@@ -737,17 +743,17 @@
 </dl></section>
 
 <section class="task" id="BE-11">
-<header><span class="tid">BE-11</span><h3>/chat — 검색 + FactChat 답변 (명세 추가 C11)</h3><span class="who jp">jp</span><span class="when">11-25 ~ 12-01 · 2.5일</span></header>
+<header><span class="tid">BE-11</span><h3>/chat — 검색 + OpenAI 답변 (명세 추가 C11 · C22 · C23)</h3><span class="who jp">jp</span><span class="when">11-25 ~ 12-01 · 2.5일</span></header>
 <dl class="kv">
 <dt>파일</dt><dd><ul>
 <li>수정 <code>docs/api/openapi.yaml</code> 먼저 — <code>POST /chat</code>(tags chat): 요청 <code>{question: string ≤300, history: [{role: "user"|"assistant", content ≤500}] ≤4}</code> → 응답 <code>{mode: "ai"|"search_only", answer: string|null, sources: [{title, url, posted_on, source}]}</code>. 오류 429 <code>CHAT_RATE_LIMITED</code>(details.retry_after). PR 승인 후 dj <code>gen:api</code>.</li>
-<li>만듦 <code>server/migrations/versions/0007_school_notices.py</code> — <code>CREATE EXTENSION IF NOT EXISTS pg_trgm</code> · 표 <code>school_notices</code>(id, school_id FK, source CHECK notice|academic|scholarship|jobs|schedule, data_idx, title, body, url, posted_on, starts_on, ends_on, author, fetched_at; UNIQUE(school_id, source, data_idx); GIN gin_trgm_ops on title, body). <code>pipeline.load</code>에 upsert 추가.</li>
+<li>만듦 <code>server/migrations/versions/0007_school_notices.py</code> — <code>CREATE EXTENSION IF NOT EXISTS pg_trgm</code> · <code>vector</code>(C23, DB 이미지 pgvector로 교체) · 표 <code>school_notices</code>(id, school_id FK, source CHECK notice|academic|scholarship|jobs|schedule, data_idx, title, body, url, posted_on, starts_on, ends_on, author, fetched_at; UNIQUE(school_id, source, data_idx); GIN gin_trgm_ops on title, body; 임베딩 <code>vector(384)</code>는 multilingual-e5-small, C23 — 칼럼 모양은 이 PR에서 정함). <code>pipeline.load</code>에 upsert 추가.</li>
 <li>만듦 <code>server/services/chat.py</code> — <code>search_notices(db, school_id, question, today, limit=5) -&gt; list[NoticeHit]</code>(토큰 = 2글자 이상 어절; 점수 = <code>similarity(title, question)</code> + 본문 ILIKE 토큰 일치 수×0.2 + 60일 이내 게시 가점; 질문에 "일정·언제·기간·수강신청·등록·개강·종강·방학·시험"이 있으면 <code>ends_on ≥ today</code>인 schedule 행 5개를 함께) · <code>build_messages(question, hits, history) -&gt; list[dict]</code>(system: 발췌만 근거로 답하기 · 없으면 "공지에서 찾지 못했어요. 학사지원팀에 문의해 주세요" · 문장 끝 [번호] 출처 · 300자 이내 · 날짜는 YYYY-MM-DD) · <code>ask_factchat(messages) -&gt; str</code>(httpx POST <code>{FACTCHAT_BASE_URL}/chat/completions</code>, Bearer 키, model, temperature 0.2, max_tokens 400, timeout 20s; 로그엔 요청 id·credits·지연만) · <code>answer(db, user, body, today) -&gt; ChatOut</code>(키 없음 또는 <code>user.consent_ai_at</code> 없음 → search_only; 호출 실패도 search_only).</li>
 <li>만듦 <code>server/api/chat.py</code> — <code>POST /chat</code>, 사용자당 분당 10회(메모리 dict) 초과 429.</li>
 <li>테스트 <code>tests/api/test_chat.py</code>. PENDING 갱신.</li>
 </ul></dd>
 <dt>테스트</dt><dd><code>test_search_title_match_ranks_first</code>(fixture 공지 5건) · <code>test_search_adds_schedule_for_date_words</code> · <code>test_chat_search_only_without_key</code> · <code>test_chat_search_only_without_consent</code> · <code>test_chat_ai_mode_with_mock_transport_returns_answer_and_sources</code>(httpx MockTransport) · <code>test_chat_rate_limit_429</code>.</dd>
-<dt>완료 기준</dt><dd>커밋 <code>feat(api): BE-11 /chat 공지·학사일정 검색 + FactChat</code>. FactChat 키(이슈 #4)는 시연 때만 VM .env에.</dd>
+<dt>완료 기준</dt><dd>커밋 <code>feat(api): BE-11 /chat 공지·학사일정 검색 + OpenAI</code>. OpenAI 키는 소유·월 한도를 정한 뒤(§8) 서버 .env에. 아래 <code>ask_factchat</code>은 <code>ask_openai</code>(Responses API, <code>store: false</code>)로 읽는다.</dd>
 </dl></section>
 
 <section class="task dj" id="FE-12">
@@ -760,7 +766,7 @@
 
 <section class="task both" id="INT-6">
 <header><span class="tid">INT-6</span><h3>통합 6</h3><span class="who both">jp · dj</span><span class="when">12-03 목 · 0.3일</span></header>
-<dl class="kv"><dt>시나리오</dt><dd>VM에 공지 적재 → 키 없이 "졸업사정" 질문 → 검색 결과 3건 → (키 있으면) AI 답 + 출처 번호 → 추천 질문 칩 → 429 확인(11회).</dd></dl></section>
+<dl class="kv"><dt>시나리오</dt><dd>운영 서버(Pi)에 공지 적재 → 키 없이 "졸업사정" 질문 → 검색 결과 3건 → (키 있으면) AI 답 + 출처 번호 → 추천 질문 칩 → 429 확인(11회).</dd></dl></section>
 
 <h3 class="phase" id="p8">Phase 8 — 조건부: 타 학교(배화 · 숭의) 학과 <span class="range">11-16 ~ 12-04 · 조건 충족 시</span></h3>
 <section class="task" id="DATA-03">
@@ -782,7 +788,7 @@
 <dl class="kv">
 <dt>점검표</dt><dd><ul>
 <li>production에서 e2e smoke 재실행 · 화면마다 빈 상태·오류 상태·세션 만료(15분 방치 후 클릭) · 새로고침 시 URL 상태 복원 · 키보드만으로 모달 조작 · 400px 폭에서 가로 스크롤 없음.</li>
-<li>성능(VM에서): 로드맵 응답 500ms 이하, 캘린더 300ms 이하, PDF 15초 이하.</li>
+<li>성능(운영 서버 Pi에서, C21 — 기준은 Pi 측정 후 다시 정함): 로드맵 응답 500ms 이하, 캘린더 300ms 이하, PDF 15초 이하.</li>
 <li>보안: 쿠키 플래그, 다른 사용자 event 404, 다른 학교 dept 404, 로그에 비밀번호·인증번호 없음, <code>/docs</code>가 prod에서 닫힘.</li>
 <li>데이터: 2027 Q-Net 일정 공고 시 <code>pipeline.run qnet-schedule --year 2027</code> + <code>qnet-schedule-certs</code> → 적재 → next_round 확인. 공지 재수집.</li>
 </ul></dd>
@@ -812,12 +818,12 @@
 <tr><th>#</th><th>위험</th><th>조짐</th><th>대응</th></tr>
 <tr><td>R1</td><td>학교 M365 SMTP가 막힘 (C6)</td><td>DATA-01에서 535 오류</td><td>그날 Gmail 앱 비밀번호로 확정. 시연 중 메일 장애면 <code>docs/ops.md</code>의 로그 명령으로 인증번호 확인(메일러는 SMTP 실패 시 콘솔로 폴백)</td></tr>
 <tr><td>R2</td><td>11-06까지 15근무일에 18일치</td><td>W1 끝(10-25)에 INT-1 못 함</td><td>§2 "줄이는 순서" 1→5 적용. 주말 1~2일 투입은 개인이 정한다</td></tr>
-<tr><td>R3</td><td>VM·도메인·HTTPS 지연</td><td>10-28까지 health가 HTTPS로 안 뜸</td><td>11-06은 발표자 노트북 로컬 compose로 시연(Vercel 없이 Vite 빌드 + api). 배포는 11-06 이후</td></tr>
+<tr><td>R3</td><td>Pi·터널·HTTPS 지연</td><td>10-28까지 health가 HTTPS로 안 뜸</td><td>11-06은 발표자 노트북 로컬 compose로 시연(Vercel 없이 Vite 빌드 + api). 배포는 11-06 이후</td></tr>
 <tr><td>R4</td><td>Figma 05·가입 화면 미완</td><td>DES-01이 10-21 넘김</td><td>코드가 정본. 명세 예시 데이터로 구현하고 Figma는 나중에 맞춤</td></tr>
 <tr><td>R5</td><td>데이터 공백</td><td>학과 안내 자격 257종 중 98종 미해석 · 학과 소개 없는 학과 1곳(전공심화 엔터비즈니스; 자유전공 3개·계약학과 7개는 데이터에서 제외) · 2027 일정 미공고</td><td>"상세 정보 준비 중" 카드(A6) · note(빈 목록) · next_round가 null이면 카드에 "2027 일정 공고 전". 11월 이후엔 2026 회차가 대부분 마감 → OPS-04 시연 일정은 실기 회차·프로젝트 위주</td></tr>
 <tr><td>R6</td><td>Vercel rewrite가 Set-Cookie나 PDF 바이너리를 못 넘김</td><td>OPS-03(11-03) · FE-11(11-20) 확인에서 실패</td><td>쿠키: Caddy <code>header_up</code>·Vercel 헤더 확인. PDF: 백엔드가 1회용 토큰 URL을 주고 프론트가 최상위 GET으로 이동(SameSite=Lax 쿠키는 최상위 이동에 실림) — 명세 변경 1건</td></tr>
-<tr><td>R7</td><td>FactChat 키(이슈 #4) 없음</td><td>11-20까지 키 없음</td><td>챗봇은 search_only로 완성·시연. 보고서에 "AI 답변은 키 발급 후" 명시</td></tr>
-<tr><td>R8</td><td>Chromium 이미지 크기 · ARM VM</td><td>빌드 실패 또는 디스크 부족</td><td>디스크 20GB 이상 VM · x86 VM 우선. 안 되면 WeasyPrint로 교체(템플릿은 그대로, 렌더 함수만)</td></tr>
+<tr><td>R7</td><td>OpenAI 키(소유·월 한도) 미정 (C22)</td><td>11-20까지 키 없음</td><td>챗봇은 search_only로 완성·시연. 보고서에 "AI 답변은 키 발급 후" 명시</td></tr>
+<tr><td>R8</td><td>Chromium 이미지 크기 · ARM(Pi 4, C21)</td><td>빌드 실패 · 디스크·메모리 부족</td><td>USB SSD · arm64 Chromium 설치를 BE-10 전에 Pi에서 먼저 확인. 안 되면 WeasyPrint로 교체(템플릿은 그대로, 렌더 함수만)</td></tr>
 <tr><td>R9</td><td>명세와 구현이 어긋남</td><td>계약 테스트·<code>gen:api</code> diff 실패</td><td>§4 "명세가 먼저". 어긋난 채 머지 금지(CI)</td></tr>
 </table></div>
 
@@ -828,9 +834,10 @@
 <tr><td><span class="who jp">jp</span></td><td>PR #10 병합 · A1 확정(T0) — <b>완료</b></td><td>10-19</td><td>PR #11 코멘트 · <code>78eb05d</code></td></tr>
 <tr><td><span class="who jp">jp</span></td><td>DATA-01 메일 발신 경로 결과</td><td>10-21</td><td><code>docs/dev-setup.md</code> 메일 절</td></tr>
 <tr><td><span class="who jp">jp</span></td><td>비밀번호 해시 argon2id(B2) 유지 여부(해커톤은 bcrypt)</td><td>10-21</td><td>이견 있으면 BE-03 PR</td></tr>
-<tr><td><span class="who jp">jp</span></td><td>VM 공급자 · 도메인(OPS-02a)</td><td>10-27</td><td><code>docs/ops.md</code></td></tr>
+<tr><td><span class="who jp">jp</span></td><td>Pi 4 RAM · SSD · 터널 고정 주소(OPS-02a, C21)</td><td>10-27</td><td><code>docs/ops.md</code></td></tr>
 <tr><td><span class="who jp">jp</span></td><td><code>data/schools/mjc.json</code> grad_rules의 judged 항목·값(BE-09 테스트 값)</td><td>11-09</td><td>BE-09 PR</td></tr>
-<tr><td><span class="who jp">jp</span></td><td>FactChat 키 발급(이슈 #4) · 챗봇 모델 선택</td><td>11-20</td><td>이슈 #4</td></tr>
+<tr><td><span class="who jp">jp</span></td><td>OpenAI 키 소유 · 월 한도 · 비용 부담 · 챗봇 모델(C22)</td><td>11-20</td><td>BE-11 PR</td></tr>
+<tr><td><span class="who jp">jp</span></td><td>FactChat 키 발급(이슈 #4) — 연결 검증용</td><td>11-20</td><td>이슈 #4</td></tr>
 <tr><td><span class="who jp">jp</span></td><td>타 학교 데이터 확보 여부 → Phase 8 착수</td><td>11-13</td><td>이슈 #2 후속</td></tr>
 <tr><td><span class="who dj">dj</span></td><td>DES-01 Figma 프레임 05~09 링크 — <b>완료</b> 10-20</td><td>10-21</td><td>이 문서 §9</td></tr>
 <tr><td><span class="who dj">dj</span></td><td>소개 페이지 문구 · 가입 동의 고지문(FE-03·FE-04)</td><td>10-22</td><td>코드(복사본은 보고서)</td></tr>
