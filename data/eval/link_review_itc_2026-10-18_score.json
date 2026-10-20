@@ -1,0 +1,27 @@
+{
+  "links": 113,
+  "judged": 113,
+  "correct": 113,
+  "precision": 1.0,
+  "missing": 0,
+  "recall": 1.0,
+  "by_dept": {
+    "mjc-adv-itc": {
+      "judged": 4,
+      "correct": 4,
+      "missing": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "mjc-itc": {
+      "judged": 109,
+      "correct": 109,
+      "missing": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "unknown_course_names": [],
+  "already_linked_names": [],
+  "unrecognized_verdicts": []
+}

@@ -20,7 +20,10 @@ docker compose run --rm app python -m pipeline.load   # data/ 파일 → DB 적�
 
 | 하는 일 | 명령 |
 |---|---|
+| API 서버 띄우기 (코드 고치면 자동 재시작) | `docker compose up -d db api mailpit` → http://localhost:8000/api/v1/health · 문서 http://localhost:8000/api/v1/docs · 메일함 http://localhost:8025 |
+| API 서버 로그 / 끄기 | `docker compose logs -f api` / `docker compose stop api mailpit` |
 | 테스트 전체 (DB 포함) | `docker compose run --rm app pytest -q` |
+| API 테스트만 | `docker compose run --rm app pytest tests/api -q` |
 | 스키마 변경 반영 | `docker compose run --rm app alembic upgrade head` |
 | 의존성 변경 반영 (`pyproject.toml`·`uv.lock`을 pull로 받았을 때) | `docker compose build app` |
 | 데이터 다시 적재 (사용자 데이터 유지) | `docker compose run --rm app python -m pipeline.load` |
@@ -38,9 +41,10 @@ docker compose run --rm app python -m pipeline.load   # data/ 파일 → DB 적�
 ## 4. 구조
 
 ```
-docker-compose.yml   db(PostgreSQL 16, 볼륨 pgdata) + app(Python, 코드는 호스트 폴더 공유)
+docker-compose.yml   db(PostgreSQL 16, 볼륨 pgdata) + app(Python, 코드는 호스트 폴더 공유) + api(uvicorn 8000) + mailpit(개발 메일 8025·1025)
 Dockerfile           app 이미지. 가상환경은 /opt/venv (호스트 .venv와 섞이지 않음)
 alembic.ini          마이그레이션 설정 → server/migrations/
+server/main.py       FastAPI 앱 — 라우터는 server/api/<이름>.py, 공용은 server/core/(settings·errors·deps)
 server/db/models.py  DB 스키마 (표 17개)
 pipeline/            수집·변환·적재 (pipeline/README.md)
 data/                기준 데이터 정본 (Git). DB는 이 파일의 적재 사본

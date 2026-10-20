@@ -179,6 +179,7 @@
 <h3>1부 — 화면 01~05</h3>
 <div class="tbl"><table>
 <tr><th>메서드</th><th>경로</th><th>하는 일</th><th>화면</th><th>🔒</th></tr>
+<tr><td class="m GET">GET</td><td class="m">/health</td><td>서버 상태 확인 — DB 안 돼도 200 + <code>db:false</code> (계획 C11)</td><td>운영</td><td></td></tr>
 <tr><td class="m POST">POST</td><td class="m">/auth/email/code</td><td>학교 이메일로 인증번호 (signup · reset_password)</td><td>가입</td><td></td></tr>
 <tr><td class="m POST">POST</td><td class="m">/auth/email/verify</td><td>인증번호 확인 → verify_token (+ 학과·입학년도 목록)</td><td>가입</td><td></td></tr>
 <tr><td class="m POST">POST</td><td class="m">/auth/signup</td><td>가입 + 바로 로그인 (동의 필수)</td><td>가입</td><td></td></tr>
