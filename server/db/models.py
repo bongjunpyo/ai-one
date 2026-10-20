@@ -12,6 +12,9 @@ from sqlalchemy import (ARRAY, BigInteger, Boolean, CheckConstraint, Date, DateT
                         Index, Integer, SmallInteger, String, Text, UniqueConstraint, func, text)
 from sqlalchemy.dialects.postgresql import DATERANGE, JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from pgvector.sqlalchemy import Vector
+
+EMBED_DIM = 384          # intfloat/multilingual-e5-small (C23)
 
 
 class Base(DeclarativeBase):
@@ -216,6 +219,46 @@ class CourseExamSubjectLink(Base):
     basis: Mapped[str] = mapped_column(String(32))
     evidence: Mapped[dict] = mapped_column(JSONB)
     confidence: Mapped[str] = mapped_column(String(16))                            # confirmed | estimated
+
+
+# ④ 학교 공지 · 학사일정 (챗봇 C8 · 검색 C23) — 수집(DATA-02) 적재 사본. 0007 ---------------
+
+class SchoolNotice(Base):
+    """공지사항 · 학사공지 · 학사일정 1건 = 1행. 글자 검색은 pg_trgm(title · body)."""
+    __tablename__ = "school_notices"
+    notice_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    school_id: Mapped[str] = mapped_column(ForeignKey("schools.school_id"))
+    source: Mapped[str] = mapped_column(String(16))                                # notice | academic | … | schedule
+    data_idx: Mapped[str] = mapped_column(String(64))                              # 게시판 글 번호(학사일정은 수집기가 만든 키)
+    title: Mapped[str] = mapped_column(Text)
+    body: Mapped[str] = mapped_column(Text, server_default=text("''"))
+    url: Mapped[str | None] = mapped_column(Text)
+    posted_on: Mapped[date | None] = mapped_column(Date)
+    starts_on: Mapped[date | None] = mapped_column(Date)                           # 학사일정 기간
+    ends_on: Mapped[date | None] = mapped_column(Date)
+    author: Mapped[str | None] = mapped_column(Text)
+    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    __table_args__ = (
+        UniqueConstraint("school_id", "source", "data_idx", name="uq_school_notices_source_idx"),
+        CheckConstraint("source IN ('notice','academic','scholarship','jobs','schedule')",
+                        name="ck_school_notices_source"),
+        CheckConstraint("ends_on IS NULL OR starts_on IS NULL OR ends_on >= starts_on", name="ck_school_notices_period"),
+        Index("ix_school_notices_title_trgm", "title", postgresql_using="gin", postgresql_ops={"title": "gin_trgm_ops"}),
+        Index("ix_school_notices_body_trgm", "body", postgresql_using="gin", postgresql_ops={"body": "gin_trgm_ops"}),
+    )
+
+
+class SchoolNoticeChunk(Base):
+    """공지 본문 조각 + 임베딩. me5-small은 앞 512토큰만 읽어서 본문을 조각낸다(C23). 임베딩은 계산 전 NULL."""
+    __tablename__ = "school_notice_chunks"
+    notice_id: Mapped[int] = mapped_column(ForeignKey("school_notices.notice_id", ondelete="CASCADE"), primary_key=True)
+    ord: Mapped[int] = mapped_column(SmallInteger, primary_key=True)               # 0부터
+    content: Mapped[str] = mapped_column(Text)                                     # 제목 + 본문 조각
+    embedding = mapped_column(Vector(EMBED_DIM), nullable=True)                    # multilingual-e5-small, 정규화 후 저장
+    __table_args__ = (
+        Index("ix_school_notice_chunks_embedding", "embedding", postgresql_using="hnsw",
+              postgresql_ops={"embedding": "vector_cosine_ops"}),
+    )
 
 
 # ③ 사용자 데이터 (결정 41: 가입 시 동의, 탈퇴 시 전부 삭제) -----------------------
