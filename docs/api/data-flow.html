@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API 데이터 흐름도</title>
+<style>
+  :root { --ink:#1f2328; --muted:#59636e; --line:#d0d7de; --bg:#ffffff; --soft:#f6f8fa;
+          --ok:#1a7f37; --ok-bg:#dafbe1; --draft:#9a6700; --draft-bg:#fff8c5;
+          --todo:#cf222e; --todo-bg:#ffebe9; --fact:#0969da; --fact-bg:#ddf4ff;
+          --purple:#8250df; --purple-bg:#fbefff; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --ink:#e6edf3; --muted:#9198a1; --line:#3d444d; --bg:#0d1117; --soft:#161b22;
+          --ok:#3fb950; --ok-bg:#12261e; --draft:#d29922; --draft-bg:#272115; --todo:#f85149; --todo-bg:#2d1517;
+          --fact:#4493f8; --fact-bg:#121d2f; --purple:#ab7df8; --purple-bg:#1f1630; }
+  }
+  :root[data-theme="dark"] { --ink:#e6edf3; --muted:#9198a1; --line:#3d444d; --bg:#0d1117; --soft:#161b22;
+          --ok:#3fb950; --ok-bg:#12261e; --draft:#d29922; --draft-bg:#272115; --todo:#f85149; --todo-bg:#2d1517;
+          --fact:#4493f8; --fact-bg:#121d2f; --purple:#ab7df8; --purple-bg:#1f1630; }
+  * { box-sizing:border-box; }
+  body { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+         color:var(--ink); background:var(--bg); line-height:1.65; max-width:1040px; margin:0 auto; padding:32px 16px 80px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  h2 { font-size:20px; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:16px; margin:26px 0 8px; }
+  p, li { font-size:15px; }
+  .meta { color:var(--muted); font-size:14px; margin-bottom:18px; }
+  .badge { display:inline-block; font-size:12px; font-weight:600; padding:1px 8px; border-radius:999px; white-space:nowrap; }
+  .ok { background:var(--ok-bg); color:var(--ok); }
+  .draft { background:var(--draft-bg); color:var(--draft); }
+  .todo { background:var(--todo-bg); color:var(--todo); }
+  .fact { background:var(--fact-bg); color:var(--fact); }
+  .pur { background:var(--purple-bg); color:var(--purple); }
+  .tbl { overflow-x:auto; margin:12px 0 18px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); font-weight:600; white-space:nowrap; }
+  td.m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12.5px; white-space:nowrap; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12.5px;
+         background:var(--soft); padding:1px 5px; border-radius:4px; word-break:break-all; }
+  pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12.5px; line-height:1.5;
+        background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:12px 14px; overflow-x:auto; }
+  .box { border:1px solid var(--line); border-left:4px solid var(--fact); background:var(--soft); padding:12px 16px; border-radius:6px; margin:14px 0; font-size:14px; }
+  .box.warn { border-left-color:var(--draft); }
+  .box.danger { border-left-color:var(--todo); }
+  .toc { background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:12px 20px; font-size:14px; }
+  .toc ol { margin:6px 0; padding-left:20px; }
+  .small { font-size:13px; color:var(--muted); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin:16px 0; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:12px 14px; background:var(--soft); }
+  .card .n { font-size:24px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .card .l { font-size:13px; color:var(--muted); }
+  .GET { color:var(--fact); font-weight:700; } .POST { color:var(--ok); font-weight:700; }
+  .PUT, .PATCH { color:var(--draft); font-weight:700; } .DELETE { color:var(--todo); font-weight:700; }
+</style>
+
+</head>
+<body>
+<p class="meta">작성 2026-10-19 · 브랜치 <code>docs/api-data-flow</code> · 기준: <a href="openapi.yaml"><code>openapi.yaml</code></a>(29경로 · 37작업) · <code>server/db/models.py</code> 18개 표(head 0005) · <a href="index.html">명세 설명 §6</a>(0006 제안) · <code>pipeline/README.md</code></p>
+<h1>데이터 흐름도 — API 명세 기준</h1>
+<p>명세의 엔드포인트 37개가 <b>어느 표를 읽고 쓰는지</b>, 그 표는 <b>어느 자료에서 채워지는지</b>를 한 장에 정리했습니다. 새 사실은 없고 명세·모델·파이프라인 문서를 이어 붙인 지도입니다. 경로·필드가 이 문서와 다르면 <code>openapi.yaml</code>, 표·칼럼이 다르면 <code>models.py</code>가 맞습니다.</p>
+
+<div class="cards">
+  <div class="card"><div class="n">37</div><div class="l">명세 작업 (29경로)</div></div>
+  <div class="card"><div class="n">18</div><div class="l">지금 있는 표 (0005)</div></div>
+  <div class="card"><div class="n">3</div><div class="l">0006에서 생길 표</div></div>
+  <div class="card"><div class="n">2</div><div class="l">쓰는 쪽 — pipeline · API</div></div>
+  <div class="card"><div class="n">0</div><div class="l">AI가 판정에 쓰는 경로</div></div>
+</div>
+
+<p>상태 표시: <span class="badge ok">표 있음</span> 0005까지 만든 표 · <span class="badge draft">0006</span> 명세 §6에서 제안, 아직 없음 · <span class="badge todo">명세 밖</span> 계획서에는 있으나 <code>openapi.yaml</code>에 아직 없음 · <span class="badge pur">AI 선택</span> FactChat, 키 없으면 꺼짐</p>
+
+<div class="toc"><b>목차</b>
+<ol>
+  <li><a href="#big">전체 그림</a></li>
+  <li><a href="#offline">기준 데이터 — 자료 → 파일 → DB</a></li>
+  <li><a href="#request">요청 경로와 인증</a></li>
+  <li><a href="#matrix">엔드포인트 → 표 (읽기·쓰기)</a></li>
+  <li><a href="#flows">주요 흐름 5개</a></li>
+  <li><a href="#owner">누가 어느 표를 쓰는가</a></li>
+  <li><a href="#delete">탈퇴 — 지워지는 것</a></li>
+  <li><a href="#open">아직 비어 있는 곳</a></li>
+  <li><a href="#multi">다른 학교 확장 — 중간보고 이후</a></li>
+</ol></div>
+
+<!-- ───────────────────────── 1 -->
+<h2 id="big">1. 전체 그림</h2>
+<p>위 줄은 <b>사람이 실행하는 오프라인 적재</b>(자동 갱신 없음), 아래 줄은 <b>사용자 요청</b>입니다. 둘은 PostgreSQL에서만 만납니다. API는 기준 데이터 표를 읽기만 하고, 파이프라인은 사용자 표를 건드리지 않습니다.</p>
+<div class="tbl">
+<svg viewBox="0 0 1000 380" width="100%" role="img" aria-label="수집원에서 파이프라인, data 폴더, 적재를 거쳐 PostgreSQL로 가는 흐름과 브라우저에서 Vercel, Caddy, FastAPI를 거쳐 PostgreSQL로 가는 흐름" style="min-width:760px">
+  <style>
+    .bx{fill:var(--soft);stroke:var(--line);stroke-width:1.2}
+    .db{fill:var(--fact-bg);stroke:var(--fact);stroke-width:1.5}
+    .ai{fill:var(--purple-bg);stroke:var(--purple);stroke-width:1.2;stroke-dasharray:5 4}
+    .t{fill:var(--ink);font-size:13px;font-weight:600}
+    .s{fill:var(--muted);font-size:11px}
+    .ln{stroke:var(--muted);stroke-width:1.4;fill:none;marker-end:url(#ar)}
+    .la{stroke:var(--purple);stroke-width:1.2;fill:none;stroke-dasharray:5 4;marker-end:url(#ar)}
+    .lb{fill:var(--muted);font-size:11px}
+  </style>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+
+  <text x="10" y="22" class="s">오프라인 · 사람이 실행 · 멱등</text>
+  <rect x="10" y="34" width="170" height="120" rx="8" class="bx"/>
+  <text x="22" y="56" class="t">수집원</text>
+  <text x="22" y="76" class="s">명지 교과과정표 PDF</text>
+  <text x="22" y="92" class="s">명지 학과 소개 페이지</text>
+  <text x="22" y="108" class="s">Q-Net API · 출제기준 · 응시자격</text>
+  <text x="22" y="124" class="s">NCS CSV · 교육부 XLSX</text>
+  <text x="22" y="140" class="s">Q-Net 밖 자격 원문(수동)</text>
+
+  <rect x="220" y="64" width="150" height="60" rx="8" class="bx"/>
+  <text x="232" y="88" class="t">pipeline.run</text>
+  <text x="232" y="106" class="s">수집 · 변환 · links</text>
+
+  <rect x="410" y="54" width="160" height="80" rx="8" class="bx"/>
+  <text x="422" y="78" class="t">data/ (Git 정본)</text>
+  <text x="422" y="96" class="s">curricula · depts · exam</text>
+  <text x="422" y="112" class="s">dict · links · schools</text>
+  <text x="422" y="126" class="s">원본은 data/raw (Git 밖)</text>
+
+  <rect x="610" y="64" width="140" height="60" rx="8" class="bx"/>
+  <text x="622" y="88" class="t">pipeline.load</text>
+  <text x="622" y="106" class="s">자연키 upsert</text>
+
+  <rect x="800" y="40" width="190" height="300" rx="10" class="db"/>
+  <text x="814" y="64" class="t">PostgreSQL 16</text>
+  <text x="814" y="88" class="s">기준 데이터 13표</text>
+  <text x="814" y="104" class="s">schools · departments</text>
+  <text x="814" y="118" class="s">curricula · courses · grad_rules</text>
+  <text x="814" y="132" class="s">certifications · exam_subjects</text>
+  <text x="814" y="146" class="s">exam_rounds · grade_eligibility</text>
+  <text x="814" y="160" class="s">course_exam_subject_links …</text>
+  <line x1="814" y1="176" x2="976" y2="176" stroke="var(--fact)" stroke-dasharray="3 3"/>
+  <text x="814" y="198" class="s">사용자 데이터 5표 (+0006 3표)</text>
+  <text x="814" y="214" class="s">users · user_courses · user_certs</text>
+  <text x="814" y="228" class="s">user_activities · portfolio_exports</text>
+  <text x="814" y="242" class="s">+ user_events · auth_refresh_tokens</text>
+  <text x="814" y="256" class="s">+ email_verifications</text>
+  <text x="814" y="290" class="s">모든 조회는 세션 school_id로</text>
+
+  <path d="M180 94 H218" class="ln"/>
+  <path d="M370 94 H408" class="ln"/>
+  <path d="M570 94 H608" class="ln"/>
+  <path d="M750 94 H798" class="ln"/>
+  <text x="756" y="86" class="lb">쓰기</text>
+
+  <text x="10" y="222" class="s">온라인 · 사용자 요청</text>
+  <rect x="10" y="234" width="130" height="64" rx="8" class="bx"/>
+  <text x="22" y="258" class="t">브라우저</text>
+  <text x="22" y="276" class="s">React · /api/…</text>
+  <text x="22" y="290" class="s">httpOnly 쿠키</text>
+
+  <rect x="180" y="234" width="130" height="64" rx="8" class="bx"/>
+  <text x="192" y="258" class="t">Vercel</text>
+  <text x="192" y="276" class="s">/api rewrite</text>
+  <text x="192" y="290" class="s">같은 출처</text>
+
+  <rect x="350" y="234" width="120" height="64" rx="8" class="bx"/>
+  <text x="362" y="258" class="t">Caddy (VM)</text>
+  <text x="362" y="276" class="s">HTTPS</text>
+
+  <rect x="510" y="226" width="190" height="80" rx="8" class="bx"/>
+  <text x="522" y="250" class="t">FastAPI</text>
+  <text x="522" y="268" class="s">라우터 → 판정·계산(코드)</text>
+  <text x="522" y="284" class="s">→ SQLAlchemy 2</text>
+  <text x="522" y="298" class="s">PDF 생성(보관 안 함)</text>
+
+  <path d="M140 266 H178" class="ln"/>
+  <path d="M310 266 H348" class="ln"/>
+  <path d="M470 266 H508" class="ln"/>
+  <path d="M700 258 H798" class="ln"/>
+  <path d="M798 284 H702" class="ln"/>
+  <text x="716" y="250" class="lb">기준 읽기</text>
+  <text x="716" y="300" class="lb">사용자 읽기·쓰기</text>
+
+  <rect x="510" y="330" width="190" height="42" rx="8" class="ai"/>
+  <text x="522" y="350" class="t">FactChat</text>
+  <text x="522" y="365" class="s">문장 정리만 · 시연 때만</text>
+  <path d="M605 306 V328" class="la"/>
+</svg>
+</div>
+
+<!-- ───────────────────────── 2 -->
+<h2 id="offline">2. 기준 데이터 — 자료 → 파일 → DB</h2>
+<p>API가 읽는 기준 데이터는 전부 이 경로로만 들어옵니다. 수치는 <code>data/**/_report.json</code>이 원천이라 여기 쓰지 않습니다(<a href="../research/2026-10-17-data-pipeline-status.html">파이프라인 현황</a>).</p>
+<div class="tbl"><table>
+<tr><th>자료</th><th>pipeline 단계</th><th>data/ 파일</th><th>DB 표</th><th>읽는 API</th></tr>
+<tr><td>학교 설정(수동)</td><td>—</td><td class="m">schools/mjc.json</td><td>schools · grad_rules</td><td>/me/progress · 가입 도메인 확인</td></tr>
+<tr><td>명지 교과과정표 PDF</td><td class="m">mjc-board → mjc-curricula</td><td class="m">curricula/mjc/{연도}/…</td><td>departments · curricula · courses</td><td>/depts · /depts/{id}/roadmap · /me/courses</td></tr>
+<tr><td>교육부 교과목해설 XLSX</td><td class="m">moe-descriptions</td><td class="m">descriptions/mjc_moe.json</td><td>courses(설명)</td><td>/depts/{id}/roadmap</td></tr>
+<tr><td>명지 학과 소개 페이지</td><td class="m">mjc-faculty</td><td class="m">depts/mjc/{코드}.json</td><td>dept_profiles · dept_profile_certs</td><td>/depts/{id}/jobs · /depts/{id}/certs</td></tr>
+<tr><td>Q-Net 종목·자격정보</td><td class="m">qnet-list · qnet-info</td><td class="m">dict/certifications*.json · exam/qnet_info.json</td><td>certifications · cert_aliases · exam_subjects</td><td>/certs · /certs/{id}</td></tr>
+<tr><td>Q-Net 응시자격(수동 저장)</td><td class="m">qnet-eligibility</td><td class="m">exam/qnet_eligibility.json</td><td>grade_eligibility</td><td>/certs/{id} (eligibility)</td></tr>
+<tr><td>Q-Net 시험일정</td><td class="m">qnet-schedule(-certs)</td><td class="m">exam/qnet_schedule_*.json</td><td>exam_rounds</td><td>/certs/{id}/rounds · /me/events · /me/todo</td></tr>
+<tr><td>출제기준 · NCS · 수동 사전</td><td class="m">qnet-criteria · ncs · links</td><td class="m">links/mjc_course_subject_links.json</td><td>course_exam_subject_links (전부 추정)</td><td>roadmap(helps) · /certs/{id}(linked_courses) · /me/recommendations</td></tr>
+<tr><td>사람 검토표(M4)</td><td class="m">review score</td><td class="m">links/human_review.json</td><td>course_exam_subject_links(basis=human)</td><td>위와 같음 — 확정 표시</td></tr>
+</table></div>
+<p class="small">적재 규칙: 규칙 연결은 매번 파일대로 교체하고 <code>basis='human'</code>만 남긴다. 파일에서 사라진 시험과목·회차는 지운다. 사용자 표는 건드리지 않는다(<code>pipeline/README.md</code>).</p>
+
+<!-- ───────────────────────── 3 -->
+<h2 id="request">3. 요청 경로와 인증</h2>
+<pre>브라우저 ──/api/*──▶ Vercel rewrite ──▶ Caddy(VM, HTTPS) ──▶ FastAPI ──▶ PostgreSQL
+           쿠키: access_token(짧음) · refresh_token(회전)      cookieAuth — 명세 기본 보안</pre>
+<div class="tbl"><table>
+<tr><th>단계</th><th>엔드포인트</th><th>읽기</th><th>쓰기</th><th>상태</th></tr>
+<tr><td>① 인증번호</td><td class="m">POST /auth/email/code</td><td>schools.email_domains</td><td>email_verifications (code_hash, 10분)</td><td><span class="badge draft">0006</span></td></tr>
+<tr><td>② 확인</td><td class="m">POST /auth/email/verify</td><td>email_verifications</td><td>email_verifications.verified_at → verify_token</td><td><span class="badge draft">0006</span></td></tr>
+<tr><td>③ 가입</td><td class="m">POST /auth/signup</td><td>departments (dept_id 검증)</td><td>users(+password_hash) · auth_refresh_tokens · 쿠키</td><td><span class="badge draft">0006</span></td></tr>
+<tr><td>로그인</td><td class="m">POST /auth/login</td><td>users</td><td>auth_refresh_tokens · 쿠키</td><td><span class="badge draft">0006</span></td></tr>
+<tr><td>갱신</td><td class="m">POST /auth/refresh</td><td>auth_refresh_tokens</td><td>이전 토큰 revoked_at · 새 토큰</td><td><span class="badge draft">0006</span></td></tr>
+<tr><td>로그아웃</td><td class="m">POST /auth/logout</td><td>—</td><td>auth_refresh_tokens.revoked_at · 쿠키 삭제</td><td><span class="badge draft">0006</span></td></tr>
+<tr><td>재설정</td><td class="m">POST /auth/password/reset</td><td>email_verifications(reset_password)</td><td>users.password_hash · 토큰 전부 폐기</td><td><span class="badge draft">0006</span></td></tr>
+</table></div>
+<p class="small">로그인 뒤 모든 요청: 쿠키 → user_id·school_id. 요청 본문의 학교 값은 쓰지 않는다(제품 원칙 §6). 로그에 비밀번호·인증번호 금지(결정 41).</p>
+
+<!-- ───────────────────────── 4 -->
+<h2 id="matrix">4. 엔드포인트 → 표 (읽기·쓰기)</h2>
+<p>R = 읽기, <b>W</b> = 쓰기. 기준 데이터 표에 <b>W</b>가 있는 API는 없습니다.</p>
+<div class="tbl"><table>
+<tr><th>태그</th><th>엔드포인트</th><th>기준 데이터 (R)</th><th>사용자 데이터</th><th>상태</th></tr>
+<tr><td rowspan="4">me</td><td class="m"><span class="GET">GET</span> /me</td><td>departments</td><td>users R</td><td><span class="badge ok">표 있음</span></td></tr>
+<tr><td class="m"><span class="PATCH">PATCH</span> /me</td><td>departments (dept_id 검증)</td><td>users <b>W</b></td><td><span class="badge ok">표 있음</span></td></tr>
+<tr><td class="m"><span class="DELETE">DELETE</span> /me</td><td>—</td><td>users <b>W</b> → CASCADE (§7)</td><td><span class="badge ok">표 있음</span></td></tr>
+<tr><td class="m"><span class="PUT">PUT</span> /me/password</td><td>—</td><td>users.password_hash <b>W</b> · auth_refresh_tokens <b>W</b></td><td><span class="badge draft">0006</span></td></tr>
+<tr><td rowspan="7">catalog</td><td class="m"><span class="GET">GET</span> /depts</td><td>departments · curricula</td><td>—</td><td><span class="badge ok">표 있음</span></td></tr>
+<tr><td class="m"><span class="GET">GET</span> /depts/{id}/jobs</td><td>courses.talent_type · dept_profiles.talent_types</td><td>—</td><td><span class="badge ok">표 있음</span></td></tr>
+<tr><td class="m"><span class="GET">GET</span> /depts/{id}/roadmap</td><td>courses · links ⨝ exam_subjects ⨝ certifications</td><td>user_courses R (내 학과일 때 my_status)</td><td><span class="badge ok">표 있음</span></td></tr>
+<tr><td class="m"><span class="GET">GET</span> /depts/{id}/certs</td><td>dept_profile_certs ⨝ certifications · links 집계</td><td>—</td><td><span class="badge ok">표 있음</span></td></tr>
+<tr><td class="m"><span class="GET">GET</span> /certs?q</td><td>certifications · cert_aliases</td><td>—</td><td><span class="badge ok">표 있음</span></td></tr>
+<tr><td class="m"><span class="GET">GET</span> /certs/{id}</td><td>certifications(ladder_key) · grade_eligibility · exam_subjects · links · exam_rounds</td><td>—</td><td><span class="badge ok">표 있음</span></td></tr>
+<tr><td class="m"><span class="GET">GET</span> /certs/{id}/rounds</td><td>exam_rounds (종목 회차, 없으면 등급 공통)</td><td>—</td><td><span class="badge ok">표 있음</span></td></tr>
+<tr><td rowspan="4">calendar</td><td class="m"><span class="GET">GET</span> /me/events</td><td>—</td><td>user_events R → DayLoad 계산(B3)</td><td><span class="badge draft">0006</span></td></tr>
+<tr><td class="m"><span class="POST">POST</span> /me/events</td><td>certifications · exam_rounds (key_date 복사)</td><td>user_events <b>W</b></td><td><span class="badge draft">0006</span></td></tr>
+<tr><td class="m"><span class="PATCH">PATCH</span> /me/events/{id}</td><td>exam_rounds</td><td>user_events <b>W</b></td><td><span class="badge draft">0006</span></td></tr>
+<tr><td class="m"><span class="DELETE">DELETE</span> /me/events/{id}</td><td>—</td><td>user_events <b>W</b></td><td><span class="badge draft">0006</span></td></tr>
+<tr><td rowspan="5">progress</td><td class="m"><span class="GET">GET</span> /me/courses</td><td>courses</td><td>user_courses R</td><td><span class="badge ok">표 있음</span></td></tr>
+<tr><td class="m"><span class="PUT">PUT</span> /me/courses</td><td>courses (course_id 검증, 이름 문자열 금지)</td><td>user_courses <b>W</b> 통째 교체</td><td><span class="badge ok">표 있음</span></td></tr>
+<tr><td class="m"><span class="GET">GET</span> /me/progress</td><td>grad_rules · courses(학점·이수구분)</td><td>users · user_courses R</td><td><span class="badge ok">표 있음</span></td></tr>
+<tr><td class="m"><span class="GET">GET</span> /me/recommendations</td><td>courses · links · exam_subjects · grade_eligibility · exam_rounds</td><td>users · user_courses · user_certs R</td><td><span class="badge ok">표 있음</span></td></tr>
+<tr><td class="m"><span class="GET">GET</span> /me/todo</td><td>exam_rounds</td><td>user_certs · user_events R</td><td><span class="badge draft">0006</span> (일정 부분)</td></tr>
+<tr><td rowspan="3">my-certs</td><td class="m"><span class="GET">GET</span> /me/certs</td><td>certifications · exam_rounds</td><td>user_certs R</td><td><span class="badge ok">표 있음</span></td></tr>
+<tr><td class="m"><span class="PUT">PUT</span> /me/certs/{id}</td><td>certifications · exam_rounds(target_round_id)</td><td>user_certs <b>W</b> (self_reported)</td><td><span class="badge ok">표 있음</span></td></tr>
+<tr><td class="m"><span class="DELETE">DELETE</span> /me/certs/{id}</td><td>—</td><td>user_certs <b>W</b></td><td><span class="badge ok">표 있음</span></td></tr>
+<tr><td rowspan="6">activities</td><td class="m"><span class="GET">GET</span> /me/activities</td><td>—</td><td>user_activities R</td><td><span class="badge ok">표 있음</span></td></tr>
+<tr><td class="m"><span class="POST">POST</span> /me/activities</td><td>—</td><td>user_activities <b>W</b></td><td><span class="badge ok">표 있음</span></td></tr>
+<tr><td class="m"><span class="PATCH">PATCH</span> /me/activities/{id}</td><td>—</td><td>user_activities <b>W</b> (summary_source)</td><td><span class="badge ok">표 있음</span></td></tr>
+<tr><td class="m"><span class="DELETE">DELETE</span> /me/activities/{id}</td><td>—</td><td>user_activities <b>W</b></td><td><span class="badge ok">표 있음</span></td></tr>
+<tr><td class="m"><span class="POST">POST</span> /me/activities/draft</td><td>—</td><td>저장 안 함 → FactChat</td><td><span class="badge pur">AI 선택</span></td></tr>
+<tr><td class="m"><span class="POST">POST</span> /me/activities/{id}/polish</td><td>—</td><td>user_activities R → FactChat, 저장 안 함</td><td><span class="badge pur">AI 선택</span></td></tr>
+<tr><td>portfolio</td><td class="m"><span class="POST">POST</span> /me/portfolio.pdf</td><td>departments · courses · certifications · links</td><td>users · user_courses · user_certs · user_activities R → portfolio_exports <b>W</b>(스냅샷만)</td><td><span class="badge ok">표 있음</span></td></tr>
+</table></div>
+<p class="small">auth 7개는 §3. 합계 7 + 4 + 7 + 4 + 5 + 3 + 6 + 1 = 37. "links" = course_exam_subject_links.</p>
+
+<!-- ───────────────────────── 5 -->
+<h2 id="flows">5. 주요 흐름 5개</h2>
+
+<h3>① 로드맵 → 자격증 상세 (화면 02~04, 로그인 없이도 되는 읽기)</h3>
+<pre>GET /depts ─▶ GET /depts/{id}/jobs ─▶ GET /depts/{id}/roadmap?job=
+                                        courses (학기 칩 1-1…3-2)
+                                        + helps ← links ⨝ exam_subjects ⨝ certifications
+                                                  basis·status 그대로 → "추정" / "확정"
+          ─▶ GET /depts/{id}/certs?job= ─▶ GET /certs/{cert_id}?dept_id=&job=
+                                             eligibility ← grade_eligibility (원문 경로, judged)
+                                             ladder      ← certifications.ladder_key
+                                             subjects    ← exam_subjects + 이 학과 linked_courses
+                                             rounds      ← exam_rounds (status = 오늘 기준 계산)</pre>
+
+<h3>② 자격증 일정을 캘린더에 (화면 05, 데모 핵심)</h3>
+<pre>GET /certs?q=정보처리 ─▶ GET /certs/{id}/rounds?upcoming=true
+   ─▶ POST /me/events {kind:"cert", cert_id, round_id, round_phase, period}
+        서버: exam_rounds에서 key_date 복사 → user_events INSERT
+              (회차가 재적재로 지워져도 key_date는 남음 — round_id SET NULL)
+   ─▶ GET /me/events?from=&to=  → 일정 + DayLoad(겹침 단계, 서버 계산)
+   ─▶ GET /me/todo              → 접수 중·임박 회차 + 7일 안 마감</pre>
+
+<h3>③ 이수 체크 → 졸업요건 → 추천</h3>
+<pre>PUT /me/courses [course_id…]   (이름 문자열 거부)
+   ─▶ GET /me/progress          grad_rules(입학년도·수업연한) × user_courses ⨝ courses
+                                판정 항목만 ✓ · 확인 못 한 요건은 judged:false 안내
+   ─▶ GET /me/recommendations   남은 학기 courses × links → "이 과목 → 이 시험과목"
+                                + 첫 응시 가능 회차 ← grade_eligibility × exam_rounds</pre>
+
+<h3>④ 포트폴리오 PDF</h3>
+<pre>POST /me/portfolio.pdf {sections:[profile,courses,certs,activities,roadmap]}
+   users · user_courses · user_certs · user_activities + 기준 데이터 읽기
+   → PDF 바로 응답(파일 보관 안 함) → portfolio_exports에 스냅샷만 INSERT
+   PDF에 "학교 공식 문서가 아님" · 데이터 기준일 · 자기 기재 표시 (제품 원칙 §3)</pre>
+
+<h3>⑤ AI 보조 (선택)</h3>
+<pre>POST /me/activities/draft      메모 → FactChat → 폼 초안 (저장 안 함)
+POST /me/activities/{id}/polish 설명 → FactChat → 1~2문장 (저장 안 함)
+   사용자가 확인하면 PATCH /me/activities/{id} {summary, summary_source:"ai_edited_confirmed"}
+   조건: consent_ai_at 있음 + 키 있음. 키가 없어도 다른 36개는 그대로 동작</pre>
+
+<!-- ───────────────────────── 6 -->
+<h2 id="owner">6. 누가 어느 표를 쓰는가</h2>
+<div class="tbl"><table>
+<tr><th>표</th><th>쓰는 쪽</th><th>읽는 쪽</th></tr>
+<tr><td>schools · grad_rules · dept_profiles · departments · curricula · courses</td><td>pipeline.load</td><td>API</td></tr>
+<tr><td>certifications · cert_aliases · grade_eligibility · exam_subjects · exam_rounds · dept_profile_certs</td><td>pipeline.load</td><td>API</td></tr>
+<tr><td>course_exam_subject_links</td><td>pipeline.load (규칙 = 교체, human = 유지)</td><td>API</td></tr>
+<tr><td>users · user_courses · user_certs · user_activities · portfolio_exports</td><td>API</td><td>API</td></tr>
+<tr><td>email_verifications · auth_refresh_tokens · user_events <span class="badge draft">0006</span></td><td>API</td><td>API</td></tr>
+</table></div>
+<p class="small">경계가 섞이는 곳: 사용자 표가 기준 데이터를 가리킨다 — user_certs.target_round_id · user_events.round_id는 FK(재적재로 회차가 지워지면 SET NULL), user_courses.course_id는 FK 없는 문자열 id(연도와 무관). 학과는 가입 학생이 있으면 지우지 않고 보고한다.</p>
+
+<!-- ───────────────────────── 7 -->
+<h2 id="delete">7. 탈퇴 — 지워지는 것 (결정 41)</h2>
+<pre>DELETE /me (비밀번호 확인)
+  users ─┬─ user_courses        CASCADE
+         ├─ user_certs          CASCADE
+         ├─ user_activities     CASCADE
+         ├─ portfolio_exports   CASCADE
+         ├─ user_events         CASCADE  (0006)
+         └─ auth_refresh_tokens CASCADE  (0006)
+  email_verifications: users와 FK 없음 → 같은 email 행을 서버가 함께 삭제</pre>
+<p class="small">0005 기준 4개 표의 CASCADE는 <code>models.py</code>에서 확인. 0006 2개 표는 명세 §6 제안대로.</p>
+
+<!-- ───────────────────────── 8 -->
+<h2 id="open">8. 아직 비어 있는 곳</h2>
+<div class="tbl"><table>
+<tr><th>무엇</th><th>지금</th><th>필요한 일</th></tr>
+<tr><td>FastAPI 앱</td><td><code>server/</code>에 db·migrations만, 라우터 없음</td><td>BE-01 뼈대 · 오류 형식 · 계약 테스트</td></tr>
+<tr><td>로그인·캘린더 표</td><td>head 0005</td><td>BE-02 0006 (§3·calendar 11개 작업이 기다림)</td></tr>
+<tr><td><code>GET /health</code></td><td><span class="badge todo">명세 밖</span></td><td>명세 PR 먼저</td></tr>
+<tr><td><code>POST /chat</code> · school_notices</td><td><span class="badge todo">명세 밖</span> · 표 없음(0007 계획)</td><td>공지 수집 → 명세 → 0007 → 구현</td></tr>
+<tr><td>2024·2025 입학 졸업요건</td><td>grad_rules는 2026 입학만, <code>unverified</code>에 남음</td><td>학칙 확인 → grad_rules 추가. 그 전 응답 방식(전부 judged:false 등)은 명세에서 정할 것</td></tr>
+<tr><td>2027 시험일정</td><td>exam_rounds는 2026만</td><td>qnet-schedule --year 2027 재수집(공고 후) — 없으면 시연 기준일 고정</td></tr>
+</table></div>
+
+<!-- ───────────────────────── 9 -->
+<h2 id="multi">9. 다른 학교 확장 — 중간보고 이후</h2>
+<p><b>팀장 결정 2026-10-19</b> (dj 확인 전): 다른 학교를 실제로 넣는 일은 11-06 중간보고 이후. 지금은 구조만 학교별로 나눌 수 있게 둔다. 아래는 그때의 흐름이다.</p>
+
+<h3>자료를 두 종류로 나눈다</h3>
+<div class="tbl"><table>
+<tr><th></th><th>학교별 자료</th><th>한국 공통 자료</th></tr>
+<tr><td>무엇</td><td>교과과정표 → departments · curricula · courses<br>학과 소개 페이지 → dept_profiles · dept_profile_certs<br>졸업요건 → grad_rules<br>교육부 교과목해설 중 그 학교 행</td><td>Q-Net 종목 · 시험과목 · 응시자격 · 시험일정<br>출제기준 · NCS · 자격 사전<br>교육부 교과목해설 원본(전국 전문대 파일)</td></tr>
+<tr><td>누가 보나</td><td>그 학교 메일 도메인으로 가입한 회원만 (세션 school_id)</td><td>모두</td></tr>
+<tr><td>언제 다시 수집</td><td>학교 자료가 바뀔 때 (교과과정표는 입학년도별)</td><td>매년 말·초 1회 (다음 해 Q-Net 일정 공고 시점)</td></tr>
+</table></div>
+<p class="small">연 1회로 못 따라가는 것: 출제기준은 적용 기간별 버전이 바뀌고, 응시자격은 법 개정 때 바뀐다 — 연 1회 수집 때 버전·확인일을 같이 본다.</p>
+
+<h3>엔진은 학교 설정으로 돈다</h3>
+<pre>학교 설정(schools: email_domains · 졸업요건)
+  + 그 학교 교과과정표 · 교과목 해설
+  + 공통 시험과목 · 출제기준 · NCS
+  ──▶ 같은 연결 엔진 ──▶ 그 학교 과목 ↔ 공통 시험과목 연결
+학교마다 코드를 따로 두지 않는다.</pre>
+
+<h3>벡터 연결은 "추천"</h3>
+<p>수동 키워드 사전은 학교가 늘면 따라가지 못한다. 과목명·해설과 시험과목·출제기준을 벡터로 만들어 비교해 연결을 찾는다. 로컬 임베딩 계산이라 FactChat 판정이 아니다(결정 42와 충돌 없음).</p>
+<div class="tbl"><table>
+<tr><th>찾은 방법</th><th>화면 표시</th><th>지금 응답 값</th></tr>
+<tr><td>사람 확인</td><td><span class="badge ok">확정</span></td><td><code>confirmed</code></td></tr>
+<tr><td>규칙(키워드·핵심어·출제기준·NCS)</td><td><span class="badge draft">추정</span></td><td><code>estimated</code></td></tr>
+<tr><td>벡터 유사도</td><td><span class="badge fact">추천</span> — 근거(겹친 용어·유사도)를 같이 보여 준다</td><td><span class="badge todo">명세 밖</span> — <code>confidence</code> enum에 값 추가 필요</td></tr>
+</table></div>
+
+<h3>그때 바꿀 계약</h3>
+<div class="tbl"><table>
+<tr><th>무엇</th><th>바꿀 곳</th><th>순서</th></tr>
+<tr><td>로그인 전 화면 — 공통 자료(자격증 검색·상세·시험일정) + 소개 페이지만. 학교별 자료(학과·로드맵·학과 안내 자격·자격증 상세의 "이 학과 관련 과목")는 로그인 후 (팀장 결정 2026-10-20)</td><td><code>openapi.yaml</code> catalog 보안 · 소개 페이지는 web/Figma(dj)</td><td>명세 PR → 양쪽 승인</td></tr>
+<tr><td>챗봇 — 로그인 후에만. LLM은 OpenAI 저가 모델(가격표 2026-10-20: gpt-5-nano 입력 $0.05 · 출력 $0.40 / 100만 토큰). 공지 검색 = pg_trgm 글자 유사도 + pgvector 의미 유사도 합산, 키가 없으면 글자 유사도만 (팀장 결정 2026-10-20)</td><td><code>openapi.yaml</code> /chat · BE-11 · 0007</td><td>결정 42(FactChat·시연 한정) 변경 → 거버넌스 제안(CLAUDE.md는 팀장 승인) · AI 동의 문구에 해외 전송 명시</td></tr>
+<tr><td>크롤링 감지 — 코드로 판정: IP·세션별 요청 수, <code>/certs/{id}</code> 순차 열람 패턴 → 429 + 오류 코드 → 화면은 429를 받으면 경고 팝업 (팀장 결정 2026-10-20)</td><td><code>openapi.yaml</code> 공통 오류 · 서버 미들웨어 · web 팝업(dj)</td><td>명세 PR → 구현</td></tr>
+<tr><td>운영 서버 — <strong>Raspberry Pi 4</strong>(ARM64, Raspberry Pi OS Lite 64-bit) (계획서의 VM 대신, 팀장 결정 2026-10-20). 같은 날 서버 전용 Windows 노트북(RAM 16GB)으로 바꿨다가 <strong>다시 Pi 4로 되돌림</strong> — 노트북이 블루스크린으로 반복해 꺼짐: 09-14 이후 9회(10월 7회), 10-20 03:35에도 0xD1로 종료 후 재부팅돼 로그인 화면에서 멈춰 db·api가 내려감. 오류 코드가 매번 달라(0x119·0x50·0xF7·0xBE·0x3D·0x7E·0xD1) 메모리·드라이버 문제로 추정(미확인). Pi 4 RAM은 설치 때 확인해 이 행에 적고, compose(db·api·Caddy·터널)와 임베딩 모델의 실제 메모리 사용량을 측정해 남긴다. docker compose + Caddy 그대로(이미지는 arm64 — postgres·pgvector·python·mailpit 모두 있음), 외부 노출은 터널(포트 개방 없이 HTTPS) — <strong>고정 주소</strong>(실행마다 바뀌는 임시 주소 금지, OPS-03 <code>vercel.json</code> rewrite에 넣음), 관리 접속은 SSH — VPN(Tailscale) 안에서만, 22번 포트를 인터넷에 열지 않고 비밀번호 대신 키 로그인. 필수 설정: 부팅 시 Docker·컨테이너·터널 자동 시작(systemd, <code>restart: unless-stopped</code>) · 무선(Wi-Fi) 자동 연결 · DB 데이터는 SD카드 대신 USB SSD 권장(쓰기 수명) · 정상 전원 어댑터(5V 3A). 본선(12-18)에도 Pi는 집에 두고 원격으로 운영 — 집 정전·인터넷 장애 때 jp Mac에서 같은 compose를 띄우고 터널·주소를 넘기는 절차를 <code>docs/ops.md</code>에 (팀장 결정 2026-10-20)</td><td>계획서 OPS-02 · <code>docs/ops.md</code></td><td>계획서 errata</td></tr>
+<tr><td>벡터 연결 표시 "추천"</td><td><code>openapi.yaml</code> confidence enum · links.basis</td><td>명세 PR → 마이그레이션 → 구현</td></tr>
+<tr><td>벡터 저장 위치 — DB(pgvector, 공식 이미지 <code>pgvector/pgvector:0.8.1-pg16</code>, amd64·arm64 이미지 있음) (팀장 결정 2026-10-20).<br>임베딩 모델 — <code>intfloat/multilingual-e5-small</code>(1.2억 · 384차원 · MIT)로 연결 엔진과 챗봇 검색을 같이 (팀장 결정 2026-10-20). 근거 <a href="../../data/eval/embed_compare_2026-10-20.json"><code>data/eval/embed_compare_2026-10-20.json</code></a>: 사람 확인 113개 기준 상위 5위 적중 0.416 — 다른 5.6~5.7억 모델 4개(0.363~0.425)와 오차(±0.046) 안에서 구분 안 됨, CPU 4스레드 질문 1건 5ms(bge-m3 42ms). 정답이 규칙 연결이라 "규칙이 못 잡은 연결" 능력은 못 잰다. 공지 검색은 공지 수집(DATA-02) 뒤 질문 30~50개로 다시 비교. 5ms는 Apple M5 측정값이라 Pi 4(ARM CPU)에서는 다시 잰다(미측정). 더 큰 모델은 Pi 4의 RAM·속도를 잰 뒤 공지 검색 재비교 때 같이 본다</td><td><code>models.py</code> · 마이그레이션 · compose 이미지</td><td>jp</td></tr>
+<tr><td>연 1회 공통 수집</td><td><code>docs/ops.md</code></td><td>OPS 작업</td></tr>
+</table></div>
+</body>
+</html>

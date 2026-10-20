@@ -1,0 +1,331 @@
+{
+  "date": "2026-10-20",
+  "task": "시험과목(질문) → 같은 학과 과목(문서) 순위. 과목 1,446 · 시험과목 426 (pipeline.embed와 같은 문장)",
+  "gold": {
+    "human113": "M4 정보통신 검토 O 113건 (PR #19 human_review.json) — 시험과목 21개, hit5 최대 0.726",
+    "rules808": "data/links/mjc_course_subject_links.json 전체 (규칙 추정)",
+    "rules_core": "strength=core",
+    "rules_description": "basis에 description 포함"
+  },
+  "metrics": "hitK = 정답 과목이 상위 K 안 비율, mrr = 1/순위 평균, mean_z = 학과 안 상대 점수 평균",
+  "speed": "mps_encode_s = Apple M5 MPS로 전체 1,872문장, cpu4_query_ms = CPU 4스레드 질문 1건 평균(Mac, Pi 값 아님)",
+  "caveat": "정답이 모두 규칙 연결에서 나와 글자 겹침에 유리. n=113의 hit5 표준오차 약 0.046",
+  "decision": "intfloat/multilingual-e5-small (팀장 결정 2026-10-20)",
+  "models": {
+    "arctic-ko": {
+      "model": "dragonkue/snowflake-arctic-embed-l-v2.0-ko",
+      "params_m": 568,
+      "dim": 1024,
+      "load_s": 222.2,
+      "mps_encode_s": 17.5,
+      "texts": 1872,
+      "human113": {
+        "n": 113,
+        "hit1": 0.115,
+        "hit5": 0.398,
+        "hit10": 0.602,
+        "mrr": 0.258,
+        "median_rank": 7.0,
+        "mean_z": 0.77
+      },
+      "rules808": {
+        "n": 808,
+        "hit1": 0.212,
+        "hit5": 0.598,
+        "hit10": 0.783,
+        "mrr": 0.389,
+        "median_rank": 4.0,
+        "mean_z": 1.26
+      },
+      "rules_core": {
+        "n": 224,
+        "hit1": 0.25,
+        "hit5": 0.576,
+        "hit10": 0.772,
+        "mrr": 0.403,
+        "median_rank": 4.0,
+        "mean_z": 1.26
+      },
+      "rules_description": {
+        "n": 85,
+        "hit1": 0.059,
+        "hit5": 0.329,
+        "hit10": 0.624,
+        "mrr": 0.217,
+        "median_rank": 8.0,
+        "mean_z": 0.83
+      },
+      "cpu4_query_ms": 53
+    },
+    "bge-m3": {
+      "model": "BAAI/bge-m3",
+      "params_m": 568,
+      "dim": 1024,
+      "load_s": 7.6,
+      "mps_encode_s": 19.7,
+      "texts": 1872,
+      "human113": {
+        "n": 113,
+        "hit1": 0.124,
+        "hit5": 0.389,
+        "hit10": 0.619,
+        "mrr": 0.262,
+        "median_rank": 8.0,
+        "mean_z": 0.74
+      },
+      "rules808": {
+        "n": 808,
+        "hit1": 0.215,
+        "hit5": 0.58,
+        "hit10": 0.781,
+        "mrr": 0.383,
+        "median_rank": 4.0,
+        "mean_z": 1.2
+      },
+      "rules_core": {
+        "n": 224,
+        "hit1": 0.241,
+        "hit5": 0.594,
+        "hit10": 0.812,
+        "mrr": 0.397,
+        "median_rank": 4.0,
+        "mean_z": 1.21
+      },
+      "rules_description": {
+        "n": 85,
+        "hit1": 0.094,
+        "hit5": 0.376,
+        "hit10": 0.624,
+        "mrr": 0.233,
+        "median_rank": 8.0,
+        "mean_z": 0.77
+      },
+      "cpu4_query_ms": 42
+    },
+    "koe5": {
+      "model": "nlpai-lab/KoE5",
+      "params_m": 560,
+      "dim": 1024,
+      "load_s": 197.8,
+      "mps_encode_s": 17.8,
+      "texts": 1872,
+      "human113": {
+        "n": 113,
+        "hit1": 0.124,
+        "hit5": 0.425,
+        "hit10": 0.584,
+        "mrr": 0.267,
+        "median_rank": 8.0,
+        "mean_z": 0.76
+      },
+      "rules808": {
+        "n": 808,
+        "hit1": 0.21,
+        "hit5": 0.587,
+        "hit10": 0.754,
+        "mrr": 0.383,
+        "median_rank": 4.0,
+        "mean_z": 1.16
+      },
+      "rules_core": {
+        "n": 224,
+        "hit1": 0.237,
+        "hit5": 0.589,
+        "hit10": 0.714,
+        "mrr": 0.393,
+        "median_rank": 4.0,
+        "mean_z": 1.14
+      },
+      "rules_description": {
+        "n": 85,
+        "hit1": 0.094,
+        "hit5": 0.353,
+        "hit10": 0.518,
+        "mrr": 0.232,
+        "median_rank": 10.0,
+        "mean_z": 0.7
+      },
+      "cpu4_query_ms": 78
+    },
+    "kure-v1": {
+      "model": "nlpai-lab/KURE-v1",
+      "params_m": 568,
+      "dim": 1024,
+      "load_s": 199.9,
+      "mps_encode_s": 17.7,
+      "texts": 1872,
+      "human113": {
+        "n": 113,
+        "hit1": 0.124,
+        "hit5": 0.363,
+        "hit10": 0.611,
+        "mrr": 0.259,
+        "median_rank": 8.0,
+        "mean_z": 0.74
+      },
+      "rules808": {
+        "n": 808,
+        "hit1": 0.205,
+        "hit5": 0.579,
+        "hit10": 0.775,
+        "mrr": 0.377,
+        "median_rank": 4.0,
+        "mean_z": 1.2
+      },
+      "rules_core": {
+        "n": 224,
+        "hit1": 0.237,
+        "hit5": 0.571,
+        "hit10": 0.795,
+        "mrr": 0.394,
+        "median_rank": 4.0,
+        "mean_z": 1.21
+      },
+      "rules_description": {
+        "n": 85,
+        "hit1": 0.071,
+        "hit5": 0.376,
+        "hit10": 0.576,
+        "mrr": 0.226,
+        "median_rank": 8.0,
+        "mean_z": 0.78
+      },
+      "cpu4_query_ms": 53
+    },
+    "me5-large": {
+      "model": "intfloat/multilingual-e5-large",
+      "params_m": 560,
+      "dim": 1024,
+      "load_s": 164.9,
+      "mps_encode_s": 17.5,
+      "texts": 1872,
+      "human113": {
+        "n": 113,
+        "hit1": 0.097,
+        "hit5": 0.31,
+        "hit10": 0.522,
+        "mrr": 0.223,
+        "median_rank": 10.0,
+        "mean_z": 0.48
+      },
+      "rules808": {
+        "n": 808,
+        "hit1": 0.181,
+        "hit5": 0.536,
+        "hit10": 0.71,
+        "mrr": 0.349,
+        "median_rank": 5.0,
+        "mean_z": 0.96
+      },
+      "rules_core": {
+        "n": 224,
+        "hit1": 0.214,
+        "hit5": 0.558,
+        "hit10": 0.692,
+        "mrr": 0.374,
+        "median_rank": 4.0,
+        "mean_z": 0.97
+      },
+      "rules_description": {
+        "n": 85,
+        "hit1": 0.082,
+        "hit5": 0.2,
+        "hit10": 0.365,
+        "mrr": 0.176,
+        "median_rank": 14.0,
+        "mean_z": 0.31
+      },
+      "cpu4_query_ms": 43
+    },
+    "me5-small": {
+      "model": "intfloat/multilingual-e5-small",
+      "params_m": 118,
+      "dim": 384,
+      "load_s": 46.3,
+      "mps_encode_s": 4.0,
+      "texts": 1872,
+      "human113": {
+        "n": 113,
+        "hit1": 0.115,
+        "hit5": 0.416,
+        "hit10": 0.611,
+        "mrr": 0.264,
+        "median_rank": 7.0,
+        "mean_z": 0.81
+      },
+      "rules808": {
+        "n": 808,
+        "hit1": 0.187,
+        "hit5": 0.568,
+        "hit10": 0.759,
+        "mrr": 0.361,
+        "median_rank": 4.0,
+        "mean_z": 1.08
+      },
+      "rules_core": {
+        "n": 224,
+        "hit1": 0.237,
+        "hit5": 0.603,
+        "hit10": 0.759,
+        "mrr": 0.395,
+        "median_rank": 4.0,
+        "mean_z": 1.17
+      },
+      "rules_description": {
+        "n": 85,
+        "hit1": 0.071,
+        "hit5": 0.306,
+        "hit10": 0.624,
+        "mrr": 0.214,
+        "median_rank": 9.0,
+        "mean_z": 0.67
+      },
+      "cpu4_query_ms": 5
+    },
+    "qwen3-0.6b": {
+      "model": "Qwen/Qwen3-Embedding-0.6B",
+      "params_m": 596,
+      "dim": 1024,
+      "load_s": 111.6,
+      "mps_encode_s": 30.4,
+      "texts": 1872,
+      "human113": {
+        "n": 113,
+        "hit1": 0.088,
+        "hit5": 0.327,
+        "hit10": 0.549,
+        "mrr": 0.219,
+        "median_rank": 9.0,
+        "mean_z": 0.56
+      },
+      "rules808": {
+        "n": 808,
+        "hit1": 0.189,
+        "hit5": 0.538,
+        "hit10": 0.729,
+        "mrr": 0.356,
+        "median_rank": 5.0,
+        "mean_z": 1.02
+      },
+      "rules_core": {
+        "n": 224,
+        "hit1": 0.214,
+        "hit5": 0.496,
+        "hit10": 0.688,
+        "mrr": 0.36,
+        "median_rank": 6.0,
+        "mean_z": 1.0
+      },
+      "rules_description": {
+        "n": 85,
+        "hit1": 0.094,
+        "hit5": 0.447,
+        "hit10": 0.706,
+        "mrr": 0.256,
+        "median_rank": 6.0,
+        "mean_z": 0.82
+      },
+      "cpu4_query_ms": 278
+    }
+  }
+}
