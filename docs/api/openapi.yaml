@@ -33,11 +33,35 @@ tags:
     description: 2부 — 대외활동·공모전 (화면 없음)
   - name: portfolio
     description: 2부 — 포트폴리오 PDF (화면 없음)
+  - name: system
+    description: 운영 — 상태 확인 (화면 없음, 계획 C11)
 
 security:
   - cookieAuth: []
 
 paths:
+  # ───────────────────────── system ─────────────────────────
+  /health:
+    get:
+      operationId: getHealth
+      tags: [system]
+      summary: 서버 상태 확인 (배포·모니터링용)
+      description: |
+        인증 없음. DB에 `SELECT 1`을 보내 본다. DB가 안 돼도 200을 주고 `db: false`로 알린다(서버 프로세스 생존과 DB 상태를 나눠 보기 위해).
+      security: []
+      responses:
+        '200':
+          description: 서버 응답
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, db]
+                properties:
+                  status: { type: string, enum: [ok] }
+                  db: { type: boolean, description: 'DB SELECT 1 성공 여부' }
+              example: { status: ok, db: true }
+
   # ───────────────────────── auth ─────────────────────────
   /auth/email/code:
     post:
