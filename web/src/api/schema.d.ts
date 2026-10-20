@@ -4,6 +4,26 @@
  */
 
 export interface paths {
+    "/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 서버 상태 확인 (배포·모니터링용)
+         * @description 인증 없음. DB에 `SELECT 1`을 보내 본다. DB가 안 돼도 200을 주고 `db: false`로 알린다(서버 프로세스 생존과 DB 상태를 나눠 보기 위해).
+         */
+        get: operations["getHealth"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/auth/email/code": {
         parameters: {
             query?: never;
@@ -1248,6 +1268,37 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    getHealth: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 서버 응답 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "status": "ok",
+                     *       "db": true
+                     *     }
+                     */
+                    "application/json": {
+                        /** @enum {string} */
+                        status: "ok";
+                        /** @description DB SELECT 1 성공 여부 */
+                        db: boolean;
+                    };
+                };
+            };
+        };
+    };
     sendEmailCode: {
         parameters: {
             query?: never;

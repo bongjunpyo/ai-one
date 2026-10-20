@@ -1,5 +1,35 @@
-import { createBrowserRouter } from "react-router";
-import { Placeholder } from "@/app/Placeholder";
+import { createBrowserRouter, type RouteObject } from "react-router";
+import { AppShell } from "./AppShell";
+import { RedirectIfAuthed, RequireAuth } from "./guards";
+import {
+  CalendarPage, CertsPage, IntroPage, MyPage, NotFoundPage, ResetPasswordPage, RoadmapPage, SignupPage,
+} from "@/pages/placeholders";
 
-// FE-02에서 / · /signup · /reset-password · /roadmap · /certs · /calendar · /me 로 늘어난다 (계획 §3 라우트).
-export const router = createBrowserRouter([{ path: "/", element: <Placeholder /> }]);
+// 계획서 §3 라우트. 화면 상태(학과·직무·학기·월)는 URL 쿼리가 정본이다.
+export const routes: RouteObject[] = [
+  {
+    element: <AppShell />,
+    children: [
+      {
+        element: <RedirectIfAuthed />,
+        children: [
+          { path: "/", element: <IntroPage /> },
+          { path: "/signup", element: <SignupPage /> },
+          { path: "/reset-password", element: <ResetPasswordPage /> },
+        ],
+      },
+      {
+        element: <RequireAuth />,
+        children: [
+          { path: "/roadmap", element: <RoadmapPage /> },
+          { path: "/certs", element: <CertsPage /> },
+          { path: "/calendar", element: <CalendarPage /> },
+          { path: "/me", element: <MyPage /> },
+        ],
+      },
+      { path: "*", element: <NotFoundPage /> },
+    ],
+  },
+];
+
+export const createAppRouter = () => createBrowserRouter(routes);

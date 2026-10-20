@@ -11,7 +11,9 @@
     "lint": "oxlint src",
     "format": "prettier --write .",
     "gen:api": "openapi-typescript ../docs/api/openapi.yaml -o src/api/schema.d.ts",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "dev:mock": "vite --mode mock",
+    "mock:data": "node scripts/build-mock-data.mjs"
   },
   "keywords": [],
   "author": "",
@@ -44,5 +46,10 @@
     "typescript": "^5.9.3",
     "vite": "^8.3.4",
     "vitest": "^5.0.5"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
   }
 }

@@ -1,0 +1,183 @@
+// TanStack Query 훅. 경로·모양은 docs/api/openapi.yaml(→ schema.d.ts)이 정본이다.
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { api, ApiError, qs } from "./client";
+import type {
+  CalendarEvent, CertBrief, CertCard, CertDetail, DayLoad, Dept, EventInput, EventPatch, Job, Me, Roadmap, Round, operations,
+} from "./types";
+
+/** 명세 operationId의 JSON 요청 본문 타입. */
+type Body<O extends keyof operations> = operations[O] extends { requestBody?: { content: { "application/json": infer B } } } ? B : never;
+
+export type LoginBody = Body<"login">;
+export type SignupBody = Body<"signup">;
+export type MePatch = Body<"updateMe">;
+
+export type RoadmapParams = { deptId: string; entryYear?: number; job?: string | null };
+export type CertParams = { deptId?: string; entryYear?: number; job?: string | null; year?: number };
+export type EventsParams = { from: string; to: string; kind?: "cert" | "project" };
+export type EventsResponse = { from: string; to: string; events: CalendarEvent[]; days: DayLoad[] };
+
+export const qk = {
+  me: ["me"] as const,
+  depts: (program?: string) => ["depts", program ?? "all"] as const,
+  jobs: (deptId: string, entryYear?: number) => ["jobs", deptId, entryYear ?? null] as const,
+  roadmap: (p: RoadmapParams) => ["roadmap", p.deptId, p.entryYear ?? null, p.job ?? null] as const,
+  deptCerts: (p: RoadmapParams) => ["deptCerts", p.deptId, p.entryYear ?? null, p.job ?? null] as const,
+  cert: (certId: string, p: CertParams) => ["cert", certId, p.deptId ?? null, p.entryYear ?? null, p.job ?? null, p.year ?? null] as const,
+  rounds: (certId: string, p: { year?: number; upcoming?: boolean }) => ["rounds", certId, p.year ?? null, !!p.upcoming] as const,
+  certSearch: (q: string) => ["certSearch", q] as const,
+  events: (p: EventsParams) => ["events", p.from, p.to, p.kind ?? null] as const,
+};
+
+/** 로그인한 사용자. 로그아웃 상태면 null (401은 오류가 아니라 상태). */
+export function useMe() {
+  return useQuery({
+    queryKey: qk.me,
+    queryFn: async () => {
+      try {
+        return await api<Me>("/me");
+      } catch (e) {
+        if (e instanceof ApiError && e.status === 401) return null;
+        throw e;
+      }
+    },
+    staleTime: 5 * 60_000,
+  });
+}
+
+export function useDepts(program?: Dept["program"]) {
+  return useQuery({
+    queryKey: qk.depts(program),
+    queryFn: () => api<{ items: Dept[] }>(`/depts${qs({ program })}`).then((r) => r.items),
+  });
+}
+
+export function useJobs(deptId: string | undefined, entryYear?: number) {
+  return useQuery({
+    queryKey: qk.jobs(deptId ?? "", entryYear),
+    queryFn: () =>
+      api<{ dept_id: string; entry_year: number; items: Job[] }>(`/depts/${encodeURIComponent(deptId!)}/jobs${qs({ entry_year: entryYear })}`),
+    enabled: !!deptId,
+  });
+}
+
+export function useRoadmap(p: RoadmapParams | null) {
+  return useQuery({
+    queryKey: p ? qk.roadmap(p) : ["roadmap", "off"],
+    queryFn: () => api<Roadmap>(`/depts/${encodeURIComponent(p!.deptId)}/roadmap${qs({ entry_year: p!.entryYear, job: p!.job })}`),
+    enabled: !!p,
+  });
+}
+
+export function useDeptCerts(p: RoadmapParams | null) {
+  return useQuery({
+    queryKey: p ? qk.deptCerts(p) : ["deptCerts", "off"],
+    queryFn: () =>
+      api<{ dept_id: string; entry_year: number; job: Job | null; note?: string | null; items: CertCard[] }>(
+        `/depts/${encodeURIComponent(p!.deptId)}/certs${qs({ entry_year: p!.entryYear, job: p!.job })}`,
+      ),
+    enabled: !!p,
+  });
+}
+
+export function useCert(certId: string | null | undefined, p: CertParams = {}) {
+  return useQuery({
+    queryKey: qk.cert(certId ?? "", p),
+    queryFn: () =>
+      api<CertDetail>(`/certs/${encodeURIComponent(certId!)}${qs({ dept_id: p.deptId, entry_year: p.entryYear, job: p.job, year: p.year })}`),
+    enabled: !!certId,
+  });
+}
+
+export function useRounds(certId: string | null | undefined, p: { year?: number; upcoming?: boolean } = {}) {
+  return useQuery({
+    queryKey: qk.rounds(certId ?? "", p),
+    queryFn: () => api<{ cert_id: string; items: Round[] }>(`/certs/${encodeURIComponent(certId!)}/rounds${qs({ year: p.year, upcoming: p.upcoming })}`).then((r) => r.items),
+    enabled: !!certId,
+  });
+}
+
+export function useCertSearch(q: string) {
+  const term = q.trim();
+  return useQuery({
+    queryKey: qk.certSearch(term),
+    queryFn: () => api<{ items: CertBrief[] }>(`/certs${qs({ q: term })}`).then((r) => r.items),
+    enabled: term.length >= 1,
+    staleTime: 60_000,
+  });
+}
+
+export function useEvents(p: EventsParams) {
+  return useQuery({
+    queryKey: qk.events(p),
+    queryFn: () => api<EventsResponse>(`/me/events${qs({ from: p.from, to: p.to, kind: p.kind })}`),
+  });
+}
+
+// ── 변경 ────────────────────────────────────────────────
+
+export function useLogin() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: LoginBody) => api<Me>("/auth/login", { method: "POST", body }),
+    onSuccess: (me) => qc.setQueryData(qk.me, me),
+  });
+}
+
+export function useSignup() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: SignupBody) => api<Me>("/auth/signup", { method: "POST", body }),
+    onSuccess: (me) => qc.setQueryData(qk.me, me),
+  });
+}
+
+export function useLogout() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api<void>("/auth/logout", { method: "POST" }),
+    // 서버가 실패해도 화면의 세션은 비운다 — 남의 캐시가 다음 사용자에게 보이지 않게
+    onSettled: () => {
+      qc.clear();
+      qc.setQueryData(qk.me, null);
+    },
+  });
+}
+
+export function usePatchMe() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: MePatch) => api<Me>("/me", { method: "PATCH", body }),
+    onSuccess: (me, body) => {
+      qc.setQueryData(qk.me, me);
+      if (body.dept_id !== undefined || body.entry_year !== undefined) {
+        qc.invalidateQueries({ queryKey: ["roadmap"] });
+        qc.invalidateQueries({ queryKey: ["deptCerts"] });
+      }
+    },
+  });
+}
+
+export function useCreateEvent() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: EventInput) => api<CalendarEvent>("/me/events", { method: "POST", body }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["events"] }),
+  });
+}
+
+export function useUpdateEvent() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, patch }: { id: number; patch: EventPatch }) => api<CalendarEvent>(`/me/events/${id}`, { method: "PATCH", body: patch }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["events"] }),
+  });
+}
+
+export function useDeleteEvent() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) => api<void>(`/me/events/${id}`, { method: "DELETE" }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["events"] }),
+  });
+}

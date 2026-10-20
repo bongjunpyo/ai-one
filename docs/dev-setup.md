@@ -72,6 +72,7 @@ npm run lint                # oxlint
 
 | 하는 일 | 명령 |
 |---|---|
-| 목 서버로만 개발 (백엔드 없이, 계획 C17) | `web/.env.development`에 `VITE_USE_MOCKS=true` (FE-02부터) |
+| 목 서버로만 개발 (백엔드 없이, 계획 C17) | `npm run dev:mock` — 화면 왼쪽 아래에 "목 데이터" 표시. 시연 계정 `hong@mjc.ac.kr` / `aion1234`, 인증번호는 항상 `123456`, 목의 "오늘"은 2026-10-18 (`web/src/mocks/`) |
+| 목 데이터 다시 만들기 (`data/`가 바뀌었을 때) | `npm run mock:data` → `web/src/mocks/data/catalog.json` (생성 파일 — 손으로 고치지 않는다) |
 | 가입 인증번호 확인 | Mailpit http://localhost:8025 |
 | e2e smoke (INT-3부터) | compose 스택 + `npm run dev` 띄운 뒤 `npm run e2e` |
