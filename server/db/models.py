@@ -8,8 +8,8 @@
 
 from datetime import date, datetime
 
-from sqlalchemy import (ARRAY, Boolean, CheckConstraint, Date, DateTime, ForeignKey, ForeignKeyConstraint,
-                        Integer, SmallInteger, String, Text, UniqueConstraint, func, text)
+from sqlalchemy import (ARRAY, BigInteger, Boolean, CheckConstraint, Date, DateTime, ForeignKey, ForeignKeyConstraint,
+                        Index, Integer, SmallInteger, String, Text, UniqueConstraint, func, text)
 from sqlalchemy.dialects.postgresql import DATERANGE, JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -231,8 +231,62 @@ class User(Base):
     cur_semester: Mapped[int | None] = mapped_column(SmallInteger)
     target_job: Mapped[str | None] = mapped_column(Text)
     consent_privacy_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))  # 가입 필수
-    consent_ai_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # FactChat 전송(시연 한정)
+    consent_ai_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # AI 전송 동의 (결정 42)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    # 0006 — 로그인 (A1: 이메일 + 비밀번호) · 5회 실패 잠금 (C14). email은 서버가 소문자로 저장
+    password_hash: Mapped[str] = mapped_column(String(255))                        # argon2id
+    failed_logins: Mapped[int] = mapped_column(SmallInteger, server_default=text("0"))
+    locked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class EmailVerification(Base):
+    """인증번호 (가입 · 비밀번호 재설정). 가입 전이라 users와 FK 없음 — 탈퇴 때는 서버가 같은 email 행을 지운다."""
+    __tablename__ = "email_verifications"
+    email: Mapped[str] = mapped_column(String(255), primary_key=True)
+    purpose: Mapped[str] = mapped_column(String(16), primary_key=True)
+    code_hash: Mapped[str] = mapped_column(String(255))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))           # 발급 + 10분
+    attempts: Mapped[int] = mapped_column(SmallInteger, server_default=text("0"))  # 5회 → locked_until
+    resend_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))            # 발급 + 60초
+    locked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    __table_args__ = (CheckConstraint("purpose IN ('signup','reset_password')", name="ck_email_verifications_purpose"),)
+
+
+class AuthRefreshToken(Base):
+    """refresh 토큰 (회전 · 로그아웃 · 비밀번호 바꾸면 전부 폐기). 원문은 쿠키에만, DB엔 해시만."""
+    __tablename__ = "auth_refresh_tokens"
+    token_id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.user_id", ondelete="CASCADE"), index=True)
+    token_hash: Mapped[str] = mapped_column(String(255), unique=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class UserEvent(Base):
+    """캘린더 일정 (화면 05). 회차가 재적재로 지워져도 key_date는 남는다(round_id SET NULL)."""
+    __tablename__ = "user_events"
+    event_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.user_id", ondelete="CASCADE"), index=True)
+    kind: Mapped[str] = mapped_column(String(16))                                   # cert | project
+    title: Mapped[str] = mapped_column(Text)
+    cert_id: Mapped[str | None] = mapped_column(ForeignKey("certifications.cert_id", ondelete="SET NULL"))
+    round_id: Mapped[int | None] = mapped_column(ForeignKey("exam_rounds.round_id", ondelete="SET NULL"))
+    round_phase: Mapped[str | None] = mapped_column(String(16))                     # written | practical
+    period = mapped_column(DATERANGE)                                              # 공부 기간 / 프로젝트 기간
+    key_date: Mapped[date | None] = mapped_column(Date)                            # 응시일 / 마감일
+    memo: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(),
+                                                 onupdate=func.now())
+    __table_args__ = (
+        CheckConstraint("kind IN ('cert','project')", name="ck_user_events_kind"),
+        CheckConstraint("round_phase IN ('written','practical')", name="ck_user_events_round_phase"),
+        CheckConstraint("period IS NOT NULL OR key_date IS NOT NULL", name="ck_user_events_when"),
+        CheckConstraint("kind = 'cert' OR (cert_id IS NULL AND round_id IS NULL)", name="ck_user_events_project_no_cert"),
+        Index("ix_user_events_period", "period", postgresql_using="gist"),
+    )
 
 
 class UserCourse(Base):

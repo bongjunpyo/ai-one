@@ -28,8 +28,8 @@ from tests.api.dbutil import UNREACHABLE, override_db, session_factory
 ROOT = Path(__file__).resolve().parents[2]
 URL = os.environ.get("TEST_DATABASE_URL")
 TODAY = date(2026, 10, 18)          # 계획서 §4 테스트 기준일
-# 사용자 표는 users에서 CASCADE로 따라 지워진다. 0006 뒤 email_verifications(users와 FK 없음)를 더한다
-USER_TABLES = ("users",)
+# 사용자 표는 users에서 CASCADE로 따라 지워진다. email_verifications는 users와 FK가 없어 따로 비운다
+USER_TABLES = ("users", "email_verifications")
 
 
 @pytest.fixture(scope="session")

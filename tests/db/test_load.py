@@ -30,8 +30,9 @@ def test_reload_keeps_user_data(engine):
     load_all(engine)
     with engine.begin() as c:
         rid = c.execute(text("SELECT round_id FROM exam_rounds WHERE cert_id='qnet-2290' LIMIT 1")).scalar()
-        uid = c.execute(text("INSERT INTO users (school_id, dept_id, email, entry_year, consent_privacy_at) "
-                             "VALUES ('mjc','mjc-itc','t@mjc.ac.kr',2026, now()) RETURNING user_id")).scalar()
+        uid = c.execute(text("INSERT INTO users (school_id, dept_id, email, entry_year, consent_privacy_at, "
+                             "password_hash) VALUES ('mjc','mjc-itc','t@mjc.ac.kr',2026, now(), 'x') "
+                             "RETURNING user_id")).scalar()
         c.execute(text("INSERT INTO user_certs (user_id, cert_id, status, target_round_id) "
                        "VALUES (:u,'qnet-2290','preparing',:r)"), {"u": uid, "r": rid})
     load_all(engine)
@@ -201,8 +202,8 @@ def test_reload_removes_departments_gone_from_files(engine):
         sid = c.execute(text("SELECT subject_id FROM exam_subjects WHERE cert_id='qnet-2290' LIMIT 1")).scalar()
         c.execute(text("INSERT INTO course_exam_subject_links (course_id, subject_id, strength, basis, evidence, confidence) "
                        "VALUES ('mjc-gone-x', :s, 'support', 'keyword_auto', '{}', 'estimated')"), {"s": sid})
-        c.execute(text("INSERT INTO users (school_id, dept_id, email, entry_year, consent_privacy_at) "
-                       "VALUES ('mjc', 'mjc-kept', 'a@mjc.ac.kr', 2026, now())"))
+        c.execute(text("INSERT INTO users (school_id, dept_id, email, entry_year, consent_privacy_at, password_hash) "
+                       "VALUES ('mjc', 'mjc-kept', 'a@mjc.ac.kr', 2026, now(), 'x')"))
     stats = load_all(engine)
     with engine.connect() as c:
         left = {r[0] for r in c.execute(text("SELECT dept_id FROM departments WHERE dept_id IN ('mjc-gone','mjc-kept')"))}
@@ -265,8 +266,8 @@ def test_reload_removes_profile_pages_gone_from_files_unless_a_kept_department_u
                       {"c": code, "n": f"{code} 학과"})
         c.execute(text("INSERT INTO departments (dept_id, school_id, name, program, years, profile_code) "
                        "VALUES ('mjc-kept2', 'mjc', 'x', 'regular', 2, 'Z98')"))
-        c.execute(text("INSERT INTO users (school_id, dept_id, email, entry_year, consent_privacy_at) "
-                       "VALUES ('mjc', 'mjc-kept2', 'b@mjc.ac.kr', 2026, now())"))
+        c.execute(text("INSERT INTO users (school_id, dept_id, email, entry_year, consent_privacy_at, password_hash) "
+                       "VALUES ('mjc', 'mjc-kept2', 'b@mjc.ac.kr', 2026, now(), 'x')"))
     stats = load_all(engine)
     with engine.connect() as c:
         left = {r[0] for r in c.execute(text("SELECT code FROM dept_profiles WHERE code IN ('Z98','Z99')"))}
