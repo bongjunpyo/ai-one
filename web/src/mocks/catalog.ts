@@ -90,13 +90,20 @@ export function buildRoadmap(dept: Dept, entryYear: number, job: Job | null, myS
 
 // ── 회차 ────────────────────────────────────────────────
 
-/** 기준 접수 = 필기 접수, 없으면 실기 접수 (BE-07). */
+/** 회차의 접수 창. 필기 접수 + 빈자리 추가접수(jp 결정 10-22: 추가접수도 "접수 중"), 필기가 없으면 실기 접수 (BE-07). */
+const regWindows = (r: RawRound): DateRange[] =>
+  r.written_reg ? [r.written_reg, r.written_reg_extra].filter((w): w is DateRange => !!w) : r.practical_reg ? [r.practical_reg] : [];
+
+/** 창 안이면 open, 아직 올 창이 있으면 upcoming(정기·추가 사이 포함), 다 지났으면 closed. */
 export function roundStatus(r: RawRound, today = MOCK_TODAY): Round["status"] {
-  const reg = r.written_reg ?? r.practical_reg;
-  if (!reg) return "closed";
-  if (today < reg.start) return "upcoming";
-  return today <= reg.end ? "open" : "closed";
+  const ws = regWindows(r);
+  if (ws.some((w) => w.start <= today && today <= w.end)) return "open";
+  return ws.some((w) => today < w.start) ? "upcoming" : "closed";
 }
+
+/** 지금 열려 있거나 다음에 열릴 필기 접수 창 — 정기 접수가 끝났으면 추가접수 기간을 보여 준다. */
+const currentWrittenReg = (r: RawRound, today: string) =>
+  r.written_reg && today > r.written_reg.end && r.written_reg_extra ? r.written_reg_extra : r.written_reg;
 
 const withStatus = (r: RawRound, today: string): Round => ({ ...r, status: roundStatus(r, today) });
 
@@ -106,7 +113,7 @@ export function nextRound(rounds: RawRound[], writtenPassed: boolean, today = MO
   for (const r of rounds) {
     const wEnd = [r.written_reg?.end, r.written_reg_extra?.end].filter(Boolean).sort().at(-1);
     if (r.written_reg && wEnd && wEnd >= today)
-      cands.push({ round_id: r.round_id, label: r.label, phase: "written", reg: r.written_reg, exam: r.written_exam ?? null, at: r.written_exam?.start ?? r.written_reg.start });
+      cands.push({ round_id: r.round_id, label: r.label, phase: "written", reg: currentWrittenReg(r, today)!, exam: r.written_exam ?? null, at: r.written_exam?.start ?? r.written_reg.start });
     if (r.practical_reg && r.practical_reg.end >= today && (!r.written_reg || writtenPassed))
       cands.push({ round_id: r.round_id, label: r.label, phase: "practical", reg: r.practical_reg, exam: r.practical_exam ?? null, at: r.practical_exam?.start ?? r.practical_reg.start });
   }

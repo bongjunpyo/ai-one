@@ -54,6 +54,13 @@ describe("회차 · 자격증", () => {
     expect(rounds.map((r) => roundStatus(r, "2026-10-18"))).toEqual(["closed", "closed", "closed"]);
   });
 
+  test("빈자리 추가접수도 접수 중 (jp 결정 10-22) — 3회: 정기 07-20~23 · 추가 08-01~02", () => {
+    const r3 = rounds[2];
+    expect(["2026-07-21", "2026-07-27", "2026-08-01", "2026-08-03"].map((d) => roundStatus(r3, d))).toEqual(["open", "upcoming", "open", "closed"]);
+    expect(nextRound(rounds, false, "2026-08-01")).toMatchObject({ phase: "written", reg: { start: "2026-08-01", end: "2026-08-02" } });
+    expect(nextRound(rounds, false, "2026-07-21")).toMatchObject({ phase: "written", reg: { start: "2026-07-20", end: "2026-07-23" } });
+  });
+
   test("next_round C19: 필기 접수 남은 회차 없음 → null, 필기 합격이면 3회 실기", () => {
     expect(nextRound(rounds, false, "2026-10-18")).toBeNull();
     expect(nextRound(rounds, true, "2026-10-18")).toMatchObject({ phase: "practical", reg: { start: "2026-09-21", end: "2026-10-19" }, exam: { start: "2026-10-24" } });
