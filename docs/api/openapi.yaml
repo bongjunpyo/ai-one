@@ -159,7 +159,7 @@ paths:
       tags: [auth]
       summary: 가입 (성공 시 바로 로그인)
       description: |
-        개인정보 수집 동의는 필수(결정 41 → users.consent_privacy_at). AI 전송 동의는 선택(consent_ai_at, 시연 한정 기능).
+        개인정보 수집 동의는 필수(결정 41 → users.consent_privacy_at). AI 전송 동의는 선택(consent_ai_at) — 챗봇 질문을 OpenAI(미국)로 보내 답변을 받는 데 대한 동의. 동의하지 않으면 챗봇은 공지 검색 결과만(결정 42 개정 2026-10-20 · 이슈 #26).
         비밀번호 규칙: 8~64자, 영문과 숫자 포함.
       security: []
       requestBody:
@@ -820,7 +820,7 @@ paths:
       operationId: draftActivity
       tags: [activities]
       summary: AI ② — 활동 메모를 폼 초안으로 정리 (저장 안 함, 사용자가 확인 후 POST)
-      description: FactChat 키가 없거나 consent_ai가 false면 503 `AI_DISABLED` → 빈 폼으로 진행(결정 42).
+      description: 12-11 범위 밖(C2) — 결정 42 개정(2026-10-20)의 AI 사용처에 없음. 범위에 다시 넣을 때 AI 제공자를 정한다. AI 키가 없거나 consent_ai가 false면 503 `AI_DISABLED` → 빈 폼으로 진행.
       requestBody:
         required: true
         content:
