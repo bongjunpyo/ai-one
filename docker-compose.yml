@@ -1,7 +1,8 @@
 # 개발 환경 통일 (macOS·Windows). 사용법은 docs/dev-setup.md
+name: ai-one          # 컨테이너·볼륨 이름을 폴더 이름과 상관없이 ai-one-… 으로 고정
 services:
   db:
-    image: postgres:16-alpine
+    image: pgvector/pgvector:0.8.1-pg16   # PostgreSQL 16 + pgvector (계획 C23, amd64·arm64)
     environment:
       POSTGRES_USER: aione
       POSTGRES_PASSWORD: aione          # 로컬 개발용. 배포 시 .env로 교체
