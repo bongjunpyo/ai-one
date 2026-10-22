@@ -1,0 +1,59 @@
+# 프론트(web/) CI — 계획서 OPS-01 · CLAUDE.md "검증은 숫자로 남긴다"
+# 명세(docs/api/openapi.yaml)가 바뀌면 web PR이 아니어도 돈다: 생성 타입(schema.d.ts)이 어긋나면 여기서 막힌다.
+name: web
+
+on:
+  pull_request:
+    paths:
+      - "web/**"
+      - "docs/api/openapi.yaml"
+      - ".github/workflows/web.yml"
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - "docs/api/openapi.yaml"
+      - ".github/workflows/web.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: 의존성
+        run: npm ci
+
+      - name: 명세 ↔ 타입 동기화 (schema.d.ts는 npm run gen:api로만)
+        run: |
+          npm run gen:api
+          if ! git diff --exit-code -- src/api/schema.d.ts; then
+            echo "::error file=web/src/api/schema.d.ts::docs/api/openapi.yaml과 생성 타입이 다릅니다. web 폴더에서 npm run gen:api를 돌리고 schema.d.ts를 커밋하세요."
+            exit 1
+          fi
+
+      - name: 린트
+        run: npm run lint
+
+      - name: 테스트
+        run: npm run test
+
+      - name: 타입 검사 + 빌드
+        run: npm run build
