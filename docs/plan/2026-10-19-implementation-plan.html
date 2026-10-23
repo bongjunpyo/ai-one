@@ -136,7 +136,7 @@
 <tr><td>C5</td><td>프론트 언어</td><td><b>TypeScript</b>. <code>docs/api/openapi.yaml</code> → <code>openapi-typescript</code>로 타입 생성, CI에서 동기화 검사</td><td>FE-01, OPS-01</td></tr>
 <tr><td>C6</td><td>인증 메일</td><td>발신 = <b>학교 Microsoft 365 계정 SMTP</b> 시도 → 안 되면 Gmail 앱 비밀번호. 개발은 Mailpit(가짜 메일함), SMTP 설정 없으면 콘솔 출력</td><td>DATA-01, BE-03. 위험 R1</td></tr>
 <tr><td>C7</td><td>배포</td><td><b>프론트 Vercel + 백엔드 VM 1대</b> <span class="small">(10-20: VM → Raspberry Pi 4, C21)</span>(docker compose: db·api·caddy). Vercel rewrites로 <code>/api/*</code>를 VM으로 넘겨 같은 출처 쿠키 인증을 명세 그대로 유지</td><td>OPS-02, OPS-03. 위험 R3·R6</td></tr>
-<tr><td>C8</td><td>챗봇</td><td><b>명지 공지사항·학사공지·학사일정 Q&amp;A</b>. 수집(파이프라인) → 검색(pg_trgm) → FactChat이 발췌만 근거로 답 + 출처 <span class="small">(10-20: 답변 OpenAI · 검색 pg_trgm + pgvector, C22·C23)</span>. 대화 저장 안 함. AI 답변은 키 + AI 전송 동의가 있을 때만, 아니면 검색 결과만</td><td>DATA-02, BE-11, FE-12. 결정 42(시연 때만 AI) 유지</td></tr>
+<tr><td>C8</td><td>챗봇</td><td><b>명지 공지사항·학사공지·학사일정 Q&amp;A</b>. 수집(파이프라인) → 검색(pg_trgm) → FactChat이 발췌만 근거로 답 + 출처 <span class="small">(10-20: 답변 OpenAI · 검색 pg_trgm + pgvector, C22·C23)</span>. 대화 저장 안 함. AI 답변은 키 + AI 전송 동의가 있을 때만, 아니면 검색 결과만</td><td>DATA-02, BE-11, FE-12. 결정 42 개정(C22) — AI 답변은 운영 중에도, 로그인 후 · AI 전송 동의 있을 때만</td></tr>
 <tr><td>C9</td><td>포트폴리오 PDF</td><td>내용 = 기본 정보 · 이수 과목(학기별) · 졸업요건 진행률 · 남은 학기 로드맵 · <b>취득 자격증</b> · 고지. 렌더 = 서버 Jinja2 → Chromium(Playwright). 파일은 보관하지 않고 스냅샷만</td><td>취득 자격증 입력(PUT /me/certs)이 12-11 범위에 들어옴 → BE-09, FE-10</td></tr>
 <tr><td>C10</td><td>B10 확정</td><td>캘린더 자격증 일정 ↔ 내 자격증 상태 <b>연동 안 함</b></td><td>작업 없음</td></tr>
 <tr><td>C11</td><td>명세 추가</td><td><code>GET /health</code>(system), <code>POST /chat</code>. <b>openapi.yaml을 먼저 고치고</b> 구현</td><td>BE-01, BE-11</td></tr>
@@ -353,10 +353,11 @@
 <dt>목표</dt><dd>Figma에 없는 화면 4개를 기존 컴포넌트(Button 4:21 · Select 4:22 · Header 5:89)로 빠르게 그린다. 코드가 정본이고 Figma는 참고다 — Figma가 늦어도 FE 작업은 명세 예시 데이터로 진행한다.</dd>
 <dt>단계</dt><dd><ol>
 <li>Screens 페이지에 06 가입(3단계: 이메일 → 인증번호 → 비밀번호·학과·입학년도·동의), 07 비밀번호 재설정, 08 마이페이지(설정 | 내 진행 탭), 09 일정 추가 모달(자격증/프로젝트 토글, 회차 선택, 기간, 응시일/마감일).</li>
-<li>05 캘린더: 메모리 폴더의 <code>figma-calendar-build.js</code>를 <code>use_figma</code>로 실행(Starter 플랜 호출 한도에 걸리면 건너뜀).</li>
+<li>05 캘린더: 일요일 시작 6주(C12) · 겹침 색 0~4(B3) · 날짜 선택 패널 · 범례.</li>
 <li>프레임 링크를 이 문서 §9에 PR 코멘트로 추가.</li>
 </ol></dd>
 <dt>완료 기준</dt><dd>06~09 프레임 존재. FE-04·FE-05·FE-09가 참고할 수 있다.</dd>
+<dt>결과</dt><dd><b>완료 2026-10-20</b> — 프레임 링크는 §9. <ul><li>CalendarDay(7:136) 겹침 단계 색을 색 변수 <code>color/heat-1~4</code>로 묶음 — 값은 <code>web/src/index.css</code>의 <code>--color-heat-1~4</code>와 같다(#CFE3DA · #9FC7B6 · #5F9C86 · #2C5A4E). 색 변수에 묶인 칠은 투명도가 무시돼서, 투명도 대신 단계별 변수를 쓴다.</li><li>색 변수 <code>color/bad</code> · <code>color/bad-soft</code> 추가(= <code>--color-bad</code> · <code>--color-bad-soft</code>) — 오류·탈퇴.</li><li>01b 로그인 모달 라벨 "아이디" → "학교 이메일"(A1).</li><li>날짜 글자는 <b>4단계에서만</b> 흰색(3단계 #5F9C86 위 흰 글씨는 대비가 약함) → FE-08 <code>heatClass</code> 반영.</li><li>CalendarDay 칩 자리는 1개뿐 — C12의 "칩 2개 + '+n'"은 코드가 기준(Figma 미반영).</li></ul></dd>
 </dl></section>
 
 <section class="task both" id="OPS-01">
@@ -585,7 +586,7 @@
 <header><span class="tid">FE-08</span><h3>캘린더 화면 (Figma 05)</h3><span class="who dj">dj</span><span class="when">10-30 ~ 11-01 · 2일</span></header>
 <dl class="kv">
 <dt>파일</dt><dd><ul>
-<li><code>src/lib/calendar.ts</code> — <code>monthGrid(year: number, month: number): { from: string; to: string; weeks: string[][] }</code>(ISO 날짜, 일요일 시작 6주, from = 1일 당일 또는 그 전 일요일, to = from+41일; C12) · <code>heatClass(level: 0|1|2|3|4): string</code>(0 투명 → 4 진한 accent, 3부터 글자색 반전) · <code>eventsByDay(events, days): Map&lt;string, Event[]&gt;</code>.</li>
+<li><code>src/lib/calendar.ts</code> — <code>monthGrid(year: number, month: number): { from: string; to: string; weeks: string[][] }</code>(ISO 날짜, 일요일 시작 6주, from = 1일 당일 또는 그 전 일요일, to = from+41일; C12) · <code>heatClass(level: 0|1|2|3|4): string</code>(0 투명 → 1~4는 <code>bg-heat-1</code>~<code>bg-heat-4</code> 토큰, <b>4단계만</b> 글자색 반전 — DES-01에서 3단계 흰 글씨는 대비가 약해 바꿈) · <code>eventsByDay(events, days): Map&lt;string, Event[]&gt;</code>.</li>
 <li><code>src/pages/CalendarPage.tsx</code> + <code>src/components/{CalendarDay,EventChip}.tsx</code>(Figma 7:136 Heat 0~4 · 7:141). 월 헤더(◀ 2026년 11월 ▶ · 오늘) · 요일 행 · 42칸(날짜, <code>days[].level</code> 배경, key_dates 마커, EventChip 2개 + "+n") · 종류 필터(전체/자격증/프로젝트) · "일정 추가" → 모달(FE-09) · 날짜 클릭 → 그날 목록 패널(수정·삭제). 범례: 겹침 0~4 · 응시일/마감일 마커. 데이터 <code>useEvents({from,to,kind})</code>, 월은 <code>?month=YYYY-MM</code>.</li>
 </ul></dd>
 <dt>테스트</dt><dd><code>calendar.test.ts</code>: <code>monthGrid(2026, 11)</code> → from 2026-11-01, to 2026-12-12, 6주 / <code>monthGrid(2026, 10)</code> → from 2026-09-27, to 2026-11-07 / <code>heatClass</code> 0과 4가 다름.</dd>
@@ -838,7 +839,7 @@
 <tr><td><span class="who jp">jp</span></td><td>OpenAI 키 소유 · 월 한도 · 비용 부담 · 챗봇 모델(C22)</td><td>11-20</td><td>BE-11 PR</td></tr>
 <tr><td><span class="who jp">jp</span></td><td>FactChat 키 발급(이슈 #4) — 연결 검증용</td><td>11-20</td><td>이슈 #4</td></tr>
 <tr><td><span class="who jp">jp</span></td><td>타 학교 데이터 확보 여부 → Phase 8 착수</td><td>11-13</td><td>이슈 #2 후속</td></tr>
-<tr><td><span class="who dj">dj</span></td><td>DES-01 Figma 프레임 06~09 링크</td><td>10-21</td><td>이 문서 §9에 코멘트</td></tr>
+<tr><td><span class="who dj">dj</span></td><td>DES-01 Figma 프레임 05~09 링크 — <b>완료</b> 10-20</td><td>10-21</td><td>이 문서 §9</td></tr>
 <tr><td><span class="who dj">dj</span></td><td>소개 페이지 문구 · 가입 동의 고지문(FE-03·FE-04)</td><td>10-22</td><td>코드(복사본은 보고서)</td></tr>
 <tr><td><span class="who dj">dj</span></td><td>Vercel 계정·프로젝트(OPS-03)</td><td>10-28</td><td>프로젝트 URL을 <code>docs/ops.md</code>에</td></tr>
 <tr><td><span class="who both">팀</span></td><td>Figma 02 홈 프레임은 헤더 참고용으로만(C4) · 범위 밖 항목(추천 엔진·대외활동·AI 초안)을 보고서에 "후속"으로</td><td>11-04</td><td>DOC-01</td></tr>
@@ -850,7 +851,7 @@
   <li>명세: <a href="../api/index.html">docs/api/index.html</a> · <a href="../api/openapi.yaml">openapi.yaml</a> — 응답 모양·오류 코드의 정본</li>
   <li>데이터: <a href="../research/2026-10-17-data-pipeline-status.html">파이프라인 현황(10-17)</a> · <a href="../research/2026-10-15-data-model-recommend.html">데이터 모델·추천 엔진 조사(10-15)</a> · <code>server/db/models.py</code></li>
   <li>설계: <a href="../handoff/index_v2.html">인수인계 v2(결정 1~19)</a> · <a href="../design/design-5-ui-eval.html">설계 5/5 화면·평가·일정(결정 33~38)</a> · <a href="../dev-setup.md">dev-setup.md</a></li>
-  <li>Figma <code>NSgSXJ0HBRnSfnzeuK6X7Y</code>: <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=6-2">01 홈·로그아웃</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=6-79">01b 로그인 모달</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=6-149">02 헤더(로그인)</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=8-92">03a 로드맵 3년제</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=8-248">03b 2년제</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=9-273">04 자격증</a> · 컴포넌트 Button 4:21 · Select 4:22 · Logo 4:28 · NavTab 5:6 · Header 5:89 · SemesterChip 5:96 · CertCard 5:109 · CourseRow 7:116 · CalendarDay 7:136 · EventChip 7:141 · 색 변수 "AI:ON color"(accent #2C5A4E)</li>
+  <li>Figma <code>NSgSXJ0HBRnSfnzeuK6X7Y</code>: <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=6-2">01 홈·로그아웃</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=6-79">01b 로그인 모달</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=6-149">02 헤더(로그인)</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=8-92">03a 로드맵 3년제</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=8-248">03b 2년제</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=9-273">04 자격증</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=47-330">05 캘린더</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=50-677">06a 가입 · 학교 이메일</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=50-719">06b 가입 · 인증번호(오류)</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=50-777">06c 가입 · 정보 입력</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=50-858">07 비밀번호 재설정</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=51-730">08a 마이페이지 · 설정</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=51-840">08b 마이페이지 · 내 진행</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=49-451">09a 일정 추가 · 자격증</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=49-683">09b 일정 추가 · 프로젝트</a> · 컴포넌트 Button 4:21 · Select 4:22 · Logo 4:28 · NavTab 5:6 · Header 5:89 · SemesterChip 5:96 · CertCard 5:109 · CourseRow 7:116 · CalendarDay 7:136 · EventChip 7:141 · 색 변수 "AI:ON color"(accent #2C5A4E · heat-1~4 · bad · bad-soft = <code>web/src/index.css</code> 토큰)</li>
   <li>해커톤 코드(<b>참고만</b>, PR #9 결정): <a href="https://github.com/leedj-cmd/hackathon_mjc">leedj-cmd/hackathon_mjc</a> — <code>server/auth.py</code>·<code>mailer.py</code>·<code>security.py</code>·<code>EMAIL.md</code>(SMTP 폴백·Gmail 앱 비밀번호 절차), <code>web/src/lib/api.js</code>(오류 봉투 처리), <code>web/vite.config.js</code>(프록시)</li>
   <li>외부 자료: 공지사항 <code>mjc.ac.kr/bbs/data/list.do?menu_idx=66</code> · 학사공지 <code>menu_idx=169</code> · 학사일정 <code>collegeService/schedule.do?menu_idx=104</code> · Vercel rewrites · Caddy 자동 HTTPS · Mailpit · openapi-typescript · MSW</li>
 </ul>
