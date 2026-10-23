@@ -68,7 +68,7 @@
   <div class="card"><div class="n">0</div><div class="l">AI가 판정에 쓰는 경로</div></div>
 </div>
 
-<p>상태 표시: <span class="badge ok">표 있음</span> 0005까지 만든 표 · <span class="badge draft">0006</span> 명세 §6에서 제안, 아직 없음 · <span class="badge todo">명세 밖</span> 계획서에는 있으나 <code>openapi.yaml</code>에 아직 없음 · <span class="badge pur">AI 선택</span> FactChat, 키 없으면 꺼짐</p>
+<p>상태 표시: <span class="badge ok">표 있음</span> 0005까지 만든 표 · <span class="badge draft">0006</span> 명세 §6에서 제안, 아직 없음 · <span class="badge todo">명세 밖</span> 계획서에는 있으나 <code>openapi.yaml</code>에 아직 없음 · <span class="badge pur">AI 선택</span> AI가 꺼져 있으면 AI 없이 동작</p>
 
 <div class="toc"><b>목차</b>
 <ol>
@@ -87,7 +87,7 @@
 <h2 id="big">1. 전체 그림</h2>
 <p>위 줄은 <b>사람이 실행하는 오프라인 적재</b>(자동 갱신 없음), 아래 줄은 <b>사용자 요청</b>입니다. 둘은 PostgreSQL에서만 만납니다. API는 기준 데이터 표를 읽기만 하고, 파이프라인은 사용자 표를 건드리지 않습니다.</p>
 <div class="tbl">
-<svg viewBox="0 0 1000 380" width="100%" role="img" aria-label="수집원에서 파이프라인, data 폴더, 적재를 거쳐 PostgreSQL로 가는 흐름과 브라우저에서 Vercel, Caddy, FastAPI를 거쳐 PostgreSQL로 가는 흐름" style="min-width:760px">
+<svg viewBox="0 0 1000 380" width="100%" role="img" aria-label="수집원에서 파이프라인, data 폴더, 적재를 거쳐 PostgreSQL로 가는 흐름과 브라우저에서 Cloudflare Pages, 터널, FastAPI를 거쳐 PostgreSQL로 가는 흐름" style="min-width:760px">
   <style>
     .bx{fill:var(--soft);stroke:var(--line);stroke-width:1.2}
     .db{fill:var(--fact-bg);stroke:var(--fact);stroke-width:1.5}
@@ -152,13 +152,13 @@
   <text x="22" y="290" class="s">httpOnly 쿠키</text>
 
   <rect x="180" y="234" width="130" height="64" rx="8" class="bx"/>
-  <text x="192" y="258" class="t">Vercel</text>
-  <text x="192" y="276" class="s">/api rewrite</text>
+  <text x="192" y="258" class="t">CF Pages</text>
+  <text x="192" y="276" class="s">/api Functions</text>
   <text x="192" y="290" class="s">같은 출처</text>
 
   <rect x="350" y="234" width="120" height="64" rx="8" class="bx"/>
-  <text x="362" y="258" class="t">Caddy (VM)</text>
-  <text x="362" y="276" class="s">HTTPS</text>
+  <text x="362" y="258" class="t">터널 (Pi)</text>
+  <text x="362" y="276" class="s">cloudflared</text>
 
   <rect x="510" y="226" width="190" height="80" rx="8" class="bx"/>
   <text x="522" y="250" class="t">FastAPI</text>
@@ -175,8 +175,8 @@
   <text x="716" y="300" class="lb">사용자 읽기·쓰기</text>
 
   <rect x="510" y="330" width="190" height="42" rx="8" class="ai"/>
-  <text x="522" y="350" class="t">FactChat</text>
-  <text x="522" y="365" class="s">문장 정리만 · 시연 때만</text>
+  <text x="522" y="350" class="t">Gemma (맥)</text>
+  <text x="522" y="365" class="s">챗봇 답변만 · 꺼지면 검색만</text>
   <path d="M605 306 V328" class="la"/>
 </svg>
 </div>
@@ -200,7 +200,7 @@
 
 <!-- ───────────────────────── 3 -->
 <h2 id="request">3. 요청 경로와 인증</h2>
-<pre>브라우저 ──/api/*──▶ Vercel rewrite ──▶ Caddy(VM, HTTPS) ──▶ FastAPI ──▶ PostgreSQL
+<pre>브라우저 ──/api/*──▶ Cloudflare Pages Functions ──▶ 터널(HTTPS) ──▶ Pi cloudflared ──▶ FastAPI ──▶ PostgreSQL   (10-22, 계획 C26)
            쿠키: access_token(짧음) · refresh_token(회전)      cookieAuth — 명세 기본 보안</pre>
 <div class="tbl"><table>
 <tr><th>단계</th><th>엔드포인트</th><th>읽기</th><th>쓰기</th><th>상태</th></tr>
@@ -362,11 +362,11 @@ POST /me/activities/{id}/polish 설명 → FactChat → 1~2문장 (저장 안 �
 <div class="tbl"><table>
 <tr><th>무엇</th><th>바꿀 곳</th><th>순서</th></tr>
 <tr><td>로그인 전 화면 — 공통 자료(자격증 검색·상세·시험일정) + 소개 페이지만. 학교별 자료(학과·로드맵·학과 안내 자격·자격증 상세의 "이 학과 관련 과목")는 로그인 후 (팀장 결정 2026-10-20)</td><td><code>openapi.yaml</code> catalog 보안 · 소개 페이지는 web/Figma(dj)</td><td>명세 PR → 양쪽 승인</td></tr>
-<tr><td>챗봇 — 로그인 후에만. LLM은 OpenAI 저가 모델(가격표 2026-10-20: gpt-5-nano 입력 $0.05 · 출력 $0.40 / 100만 토큰). 공지 검색 = pg_trgm 글자 유사도 + pgvector 의미 유사도 합산, 키가 없으면 글자 유사도만 (팀장 결정 2026-10-20)</td><td><code>openapi.yaml</code> /chat · BE-11 · 0007</td><td>결정 42(FactChat·시연 한정) 변경 → 거버넌스 제안(CLAUDE.md는 팀장 승인) · AI 동의 문구에 해외 전송 명시</td></tr>
+<tr><td>챗봇 — 로그인 후에만. LLM은 <strong>로컬 Gemma</strong> — 질문이 외부로 나가지 않음. 지금은 jp 맥에서 실행하고 Pi의 api가 Tailscale로 부른다. 맥이 꺼지면 검색 결과만. 서버를 더 좋은 기기로 바꿀 때 서버로 옮긴다 (팀장 결정 2026-10-23 — 10-20의 OpenAI 저가 모델은 철회). 공지 검색 = pg_trgm 글자 유사도 + pgvector 의미 유사도 합산, 벡터가 없으면 글자 유사도만 (팀장 결정 2026-10-20)</td><td><code>openapi.yaml</code> /chat · BE-11 · 0007</td><td>결정 42 재개정 · 계획 C27 · AI 동의 문구(이슈 #26)</td></tr>
 <tr><td>크롤링 감지 — 코드로 판정: IP·세션별 요청 수, <code>/certs/{id}</code> 순차 열람 패턴 → 429 + 오류 코드 → 화면은 429를 받으면 경고 팝업 (팀장 결정 2026-10-20)</td><td><code>openapi.yaml</code> 공통 오류 · 서버 미들웨어 · web 팝업(dj)</td><td>명세 PR → 구현</td></tr>
-<tr><td>운영 서버 — <strong>Raspberry Pi 4</strong>(ARM64, Raspberry Pi OS Lite 64-bit) (계획서의 VM 대신, 팀장 결정 2026-10-20). 같은 날 서버 전용 Windows 노트북(RAM 16GB)으로 바꿨다가 <strong>다시 Pi 4로 되돌림</strong> — 노트북이 블루스크린으로 반복해 꺼짐: 09-14 이후 9회(10월 7회), 10-20 03:35에도 0xD1로 종료 후 재부팅돼 로그인 화면에서 멈춰 db·api가 내려감. 오류 코드가 매번 달라(0x119·0x50·0xF7·0xBE·0x3D·0x7E·0xD1) 메모리·드라이버 문제로 추정(미확인). Pi 4 RAM은 설치 때 확인해 이 행에 적고, compose(db·api·Caddy·터널)와 임베딩 모델의 실제 메모리 사용량을 측정해 남긴다. docker compose + Caddy 그대로(이미지는 arm64 — postgres·pgvector·python·mailpit 모두 있음), 외부 노출은 터널(포트 개방 없이 HTTPS) — <strong>고정 주소</strong>(실행마다 바뀌는 임시 주소 금지, OPS-03 <code>vercel.json</code> rewrite에 넣음), 관리 접속은 SSH — VPN(Tailscale) 안에서만, 22번 포트를 인터넷에 열지 않고 비밀번호 대신 키 로그인. 필수 설정: 부팅 시 Docker·컨테이너·터널 자동 시작(systemd, <code>restart: unless-stopped</code>) · 무선(Wi-Fi) 자동 연결 · DB 데이터는 SD카드 대신 USB SSD 권장(쓰기 수명) · 정상 전원 어댑터(5V 3A). 본선(12-18)에도 Pi는 집에 두고 원격으로 운영 — 집 정전·인터넷 장애 때 jp Mac에서 같은 compose를 띄우고 터널·주소를 넘기는 절차를 <code>docs/ops.md</code>에 (팀장 결정 2026-10-20)</td><td>계획서 OPS-02 · <code>docs/ops.md</code></td><td>계획서 errata</td></tr>
+<tr><td>운영 서버 — <strong>Raspberry Pi 4</strong>(ARM64, Raspberry Pi OS Lite 64-bit) (계획서의 VM 대신, 팀장 결정 2026-10-20). 같은 날 서버 전용 Windows 노트북(RAM 16GB)으로 바꿨다가 <strong>다시 Pi 4로 되돌림</strong> — 노트북이 블루스크린으로 반복해 꺼짐: 09-14 이후 9회(10월 7회), 10-20 03:35에도 0xD1로 종료 후 재부팅돼 로그인 화면에서 멈춰 db·api가 내려감. 오류 코드가 매번 달라(0x119·0x50·0xF7·0xBE·0x3D·0x7E·0xD1) 메모리·드라이버 문제로 추정(미확인). <strong>10-22 확인: Pi 4 Model B Rev 1.5 · RAM 4GB · SD 58GB · Debian 13 64비트 · Docker 29.9 · Tailscale · SSH 키 전용.</strong> compose(db·api·터널)와 질문 임베딩 모델의 실제 메모리 사용량은 띄운 뒤 측정해 남긴다. docker compose 그대로, <strong>Caddy는 뺌</strong>(HTTPS는 Cloudflare, 계획 C26 · 이미지는 arm64 — postgres·pgvector·python 모두 있음), 외부 노출은 터널(포트 개방 없이 HTTPS) — <strong>고정 주소</strong>(실행마다 바뀌는 임시 주소 금지, OPS-03 Cloudflare Pages Functions가 넘길 숨은 주소). 사이트 주소는 <code>futurenavi.stdrd.store</code>(Cloudflare Pages, 도메인 <code>stdrd.store</code> — 루트는 비움, 10-22), 관리 접속은 SSH — VPN(Tailscale) 안에서만, 22번 포트를 인터넷에 열지 않고 비밀번호 대신 키 로그인. 필수 설정: 부팅 시 Docker·컨테이너·터널 자동 시작(systemd, <code>restart: unless-stopped</code>) · 무선(Wi-Fi) 자동 연결 · DB 데이터는 SD카드 대신 USB SSD 권장(쓰기 수명) · 정상 전원 어댑터(5V 3A). 본선(12-18)에도 Pi는 집에 두고 원격으로 운영 — 집 정전·인터넷 장애 때 jp Mac에서 같은 compose를 띄우고 터널·주소를 넘기는 절차를 <code>docs/ops.md</code>에 (팀장 결정 2026-10-20)</td><td>계획서 OPS-02 · <code>docs/ops.md</code></td><td>계획서 errata</td></tr>
 <tr><td>벡터 연결 표시 "추천"</td><td><code>openapi.yaml</code> confidence enum · links.basis</td><td>명세 PR → 마이그레이션 → 구현</td></tr>
-<tr><td>벡터 저장 위치 — DB(pgvector, 공식 이미지 <code>pgvector/pgvector:0.8.1-pg16</code>, amd64·arm64 이미지 있음) (팀장 결정 2026-10-20).<br>임베딩 모델 — <code>intfloat/multilingual-e5-small</code>(1.2억 · 384차원 · MIT)로 연결 엔진과 챗봇 검색을 같이 (팀장 결정 2026-10-20). 근거 <a href="../../data/eval/embed_compare_2026-10-20.json"><code>data/eval/embed_compare_2026-10-20.json</code></a>: 사람 확인 113개 기준 상위 5위 적중 0.416 — 다른 5.6~5.7억 모델 4개(0.363~0.425)와 오차(±0.046) 안에서 구분 안 됨, CPU 4스레드 질문 1건 5ms(bge-m3 42ms). 정답이 규칙 연결이라 "규칙이 못 잡은 연결" 능력은 못 잰다. 공지 검색은 공지 수집(DATA-02) 뒤 질문 30~50개로 다시 비교. 5ms는 Apple M5 측정값이라 Pi 4(ARM CPU)에서는 다시 잰다(미측정). 더 큰 모델은 Pi 4의 RAM·속도를 잰 뒤 공지 검색 재비교 때 같이 본다</td><td><code>models.py</code> · 마이그레이션 · compose 이미지</td><td>jp</td></tr>
+<tr><td>벡터 저장 위치 — DB(pgvector, 공식 이미지 <code>pgvector/pgvector:0.8.1-pg16</code>, amd64·arm64 이미지 있음) (팀장 결정 2026-10-20).<br>임베딩 모델 — <code>intfloat/multilingual-e5-small</code>(1.2억 · 384차원 · MIT)로 연결 엔진과 챗봇 검색을 같이 (팀장 결정 2026-10-20). 근거 <a href="../../data/eval/embed_compare_2026-10-20.json"><code>data/eval/embed_compare_2026-10-20.json</code></a>: 사람 확인 113개 기준 상위 5위 적중 0.416 — 다른 5.6~5.7억 모델 4개(0.363~0.425)와 오차(±0.046) 안에서 구분 안 됨, CPU 4스레드 질문 1건 5ms(bge-m3 42ms). 정답이 규칙 연결이라 "규칙이 못 잡은 연결" 능력은 못 잰다. 공지 검색은 공지 수집(DATA-02) 뒤 질문 30~50개로 다시 비교. 5ms는 Apple M5 측정값이라 Pi 4(ARM CPU)에서는 다시 잰다(미측정). 더 큰 모델은 Pi 4의 RAM·속도를 잰 뒤 공지 검색 재비교 때 같이 본다.<br><strong>분담(10-22, 계획 C28)</strong> — 문서(공지 조각·과목 연결) 임베딩은 맥에서 일괄 계산해 적재, 질문 임베딩은 Pi api에서 같은 me5-small. 재비교 후보에 EmbeddingGemma 2(10-06 공개, 768차원 — 바꾸면 칼럼 차원 변경 마이그레이션)</td><td><code>models.py</code> · 마이그레이션 · compose 이미지</td><td>jp</td></tr>
 <tr><td>연 1회 공통 수집</td><td><code>docs/ops.md</code></td><td>OPS 작업</td></tr>
 </table></div>
 </body>
