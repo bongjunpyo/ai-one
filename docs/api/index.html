@@ -106,7 +106,7 @@
 <tr><th>항목</th><th>규칙</th></tr>
 <tr><td>기본 경로</td><td><code>/api/v1</code>. JSON(UTF-8). 포트폴리오만 <code>application/pdf</code></td></tr>
 <tr><td>인증</td><td>httpOnly 쿠키 두 개 — <code>access_token</code>(15분) · <code>refresh_token</code>(14일, 쓸 때마다 새로 발급). Secure · SameSite=Lax. 프론트는 같은 출처로 부르고(개발은 Vite 프록시) <code>fetch(…, {credentials:"include"})</code>. 토큰을 JS에서 만질 일 없음</td></tr>
-<tr><td>401 처리</td><td><code>TOKEN_EXPIRED</code> → <code>POST /auth/refresh</code> 한 번 → 원래 요청 재시도. refresh도 401이면 소개 페이지 + 로그인 모달. <code>UNAUTHENTICATED</code>는 바로 로그인 모달</td></tr>
+<tr><td>401 처리</td><td><code>/auth/*</code> 밖의 401(<code>TOKEN_EXPIRED</code>·<code>UNAUTHENTICATED</code> 둘 다) → <code>POST /auth/refresh</code> 한 번(동시 요청도 한 번, C15) → 원래 요청 재시도. refresh도 401이면 소개 페이지 + 로그인 모달. <code>UNAUTHENTICATED</code>도 시도하는 이유: access 쿠키 <code>Max-Age</code>가 토큰 수명(15분)과 같으면 만료 순간 브라우저가 쿠키를 지워 서버는 <code>TOKEN_EXPIRED</code> 대신 <code>UNAUTHENTICATED</code>를 본다 (errata 10-21, FE-02)</td></tr>
 <tr><td>게스트 모드</td><td>없음(v2 결정 9). 로그인 없이 되는 건 <code>/auth/*</code>(로그아웃 제외)뿐</td></tr>
 <tr><td>학교 섞임 방지</td><td>학교는 항상 세션의 <code>school_id</code>. 요청에 학교 값을 받지 않음. 다른 학교 <code>dept_id</code>·다른 사람 <code>event_id</code>는 404(존재 여부도 숨김)</td></tr>
 <tr><td>날짜 · 기간</td><td>날짜 <code>YYYY-MM-DD</code>. 기간은 <code>{"start","end"}</code>이고 <b>end 포함</b>. DB <code>daterange</code>는 <code>[start, end+1)</code>이라 변환은 서버가 함</td></tr>

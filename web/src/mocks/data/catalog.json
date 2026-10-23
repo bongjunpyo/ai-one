@@ -1,0 +1,6632 @@
+{
+ "_note": "생성 파일 — web/scripts/build-mock-data.mjs. 손으로 고치지 않는다.",
+ "school": {
+  "school_id": "mjc",
+  "name": "명지전문대학",
+  "email_domains": [
+   "mjc.ac.kr"
+  ]
+ },
+ "depts": [
+  {
+   "dept_id": "mjc-itc",
+   "name": "정보통신공학과",
+   "program": "regular",
+   "years": 3,
+   "has_profile": true,
+   "entry_years": [
+    2024,
+    2025,
+    2026
+   ]
+  },
+  {
+   "dept_id": "mjc-electrical",
+   "name": "전기공학과",
+   "program": "regular",
+   "years": 2,
+   "has_profile": true,
+   "entry_years": [
+    2024,
+    2025,
+    2026
+   ]
+  },
+  {
+   "dept_id": "mjc-adv-itc",
+   "name": "정보통신공학과",
+   "program": "advanced",
+   "years": 1,
+   "has_profile": true,
+   "entry_years": [
+    2024,
+    2025,
+    2026
+   ]
+  }
+ ],
+ "curricula": {
+  "mjc-itc": {
+   "2024": {
+    "title": "2024학년도 교과과정표(정보통신공학과)",
+    "courses": [
+     {
+      "course_id": "mjc-itc-시스템프로그래밍",
+      "name": "시스템프로그래밍",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-프로그래밍언어실습",
+      "name": "프로그래밍언어실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-디지털공학개론",
+      "name": "디지털공학개론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-정보통신개론",
+      "name": "정보통신개론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-정보통신회로",
+      "name": "정보통신회로",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-데이터통신",
+      "name": "데이터통신",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-멀티미디어개론",
+      "name": "멀티미디어개론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-인터넷프로그래밍",
+      "name": "인터넷프로그래밍",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-c언어1",
+      "name": "C언어I",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-전자계산기구조",
+      "name": "전자계산기구조",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-임베디드시스템개론",
+      "name": "임베디드시스템개론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-네트워크1",
+      "name": "네트워크I",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-ios프로그래밍",
+      "name": "iOS프로그래밍",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-객체지향언어",
+      "name": "객체지향언어",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-운영체제",
+      "name": "운영체제",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-데이터베이스",
+      "name": "데이터베이스",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-네트워크2",
+      "name": "네트워크II",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-멀티미디어응용",
+      "name": "멀티미디어응용",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-객체지향언어실습",
+      "name": "객체지향언어실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-인공지능기초",
+      "name": "인공지능기초",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-정보통신기기실습",
+      "name": "정보통신기기실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-무선네트워크",
+      "name": "무선네트워크",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-모바일프로그래밍",
+      "name": "모바일프로그래밍",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-웹프로그래밍실습",
+      "name": "웹프로그래밍실습",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-인공지능실습",
+      "name": "인공지능실습",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-홈네트워크",
+      "name": "홈네트워크",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-ict최신기술",
+      "name": "ICT최신기술",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-ios프로그래밍고급",
+      "name": "iOS프로그래밍고급",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-캡스톤디자인",
+      "name": "캡스톤디자인",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "credits": 4,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 4,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-컴퓨터구조실습",
+      "name": "컴퓨터구조실습",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     }
+    ]
+   },
+   "2025": {
+    "title": "2025학년도 교과과정표_정보통신공학과",
+    "courses": [
+     {
+      "course_id": "mjc-itc-인터넷프로그래밍",
+      "name": "인터넷프로그래밍",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-프로그래밍언어실습",
+      "name": "프로그래밍언어실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-디지털공학개론",
+      "name": "디지털공학개론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-정보통신개론",
+      "name": "정보통신개론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-c언어1",
+      "name": "C언어I",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-전자계산기구조",
+      "name": "전자계산기구조",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-임베디드시스템개론",
+      "name": "임베디드시스템개론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-데이터통신",
+      "name": "데이터통신",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-객체지향언어",
+      "name": "객체지향언어",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-ios프로그래밍",
+      "name": "iOS프로그래밍",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-객체지향언어실습",
+      "name": "객체지향언어실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-운영체제",
+      "name": "운영체제",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-데이터베이스",
+      "name": "데이터베이스",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-네트워크1",
+      "name": "네트워크I",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-네트워크2",
+      "name": "네트워크II",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-웹프로그래밍실습",
+      "name": "웹프로그래밍실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-인공지능기초",
+      "name": "인공지능기초",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-정보통신기기실습",
+      "name": "정보통신기기실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-무선네트워크",
+      "name": "무선네트워크",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-모바일프로그래밍",
+      "name": "모바일프로그래밍",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-컴퓨터구조실습",
+      "name": "컴퓨터구조실습",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-인공지능실습",
+      "name": "인공지능실습",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-캡스톤디자인1",
+      "name": "캡스톤디자인I",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-ict최신기술",
+      "name": "ICT최신기술",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-ios프로그래밍고급",
+      "name": "iOS프로그래밍고급",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-캡스톤디자인2",
+      "name": "캡스톤디자인II",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     }
+    ]
+   },
+   "2026": {
+    "title": "2026학년도 교과과정표_정보통신공학과",
+    "courses": [
+     {
+      "course_id": "mjc-itc-인터넷프로그래밍",
+      "name": "인터넷프로그래밍",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-프로그래밍언어실습",
+      "name": "프로그래밍언어실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-디지털공학개론",
+      "name": "디지털공학개론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-정보통신개론",
+      "name": "정보통신개론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-c언어1",
+      "name": "C언어I",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-ai전자계산기구조",
+      "name": "AI전자계산기구조",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-임베디드시스템개론",
+      "name": "임베디드시스템개론",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-데이터통신",
+      "name": "데이터통신",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-객체지향언어",
+      "name": "객체지향언어",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-ios프로그래밍",
+      "name": "iOS프로그래밍",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-객체지향언어실습",
+      "name": "객체지향언어실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-운영체제",
+      "name": "운영체제",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-데이터베이스",
+      "name": "데이터베이스",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-네트워크1",
+      "name": "네트워크I",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-네트워크2",
+      "name": "네트워크II",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-웹프로그래밍실습",
+      "name": "웹프로그래밍실습",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-인공지능기초",
+      "name": "인공지능기초",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-aiot",
+      "name": "AIoT",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-무선네트워크",
+      "name": "무선네트워크",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-모바일프로그래밍",
+      "name": "모바일프로그래밍",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-컴퓨터구조실습",
+      "name": "컴퓨터구조실습",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-인공지능실습",
+      "name": "인공지능실습",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-캡스톤디자인1",
+      "name": "캡스톤디자인I",
+      "year": 3,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-ict최신기술",
+      "name": "ICT최신기술",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-ios프로그래밍응용",
+      "name": "iOS프로그래밍응용",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-itc-캡스톤디자인2",
+      "name": "캡스톤디자인II",
+      "year": 3,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     }
+    ]
+   }
+  },
+  "mjc-electrical": {
+   "2024": {
+    "title": "2024학년도 교과과정표(전기공학과)",
+    "courses": [
+     {
+      "course_id": "mjc-electrical-전기수학",
+      "name": "전기수학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 2,
+      "category": "전공",
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-회로이론1",
+      "name": "회로이론 I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-회로이론실습",
+      "name": "회로이론실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전기자기학1",
+      "name": "전기자기학 I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-디지털ai개론",
+      "name": "디지털 AI 개론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "ICT-AI 응용제어운용사",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-c언어",
+      "name": "C언어",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "ICT-AI 응용제어운용사",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-회로이론2",
+      "name": "회로이론 II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전기자기학2",
+      "name": "전기자기학 II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전력공학1",
+      "name": "전력공학 I",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전기기기",
+      "name": "전기기기",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-마이크로프로세서",
+      "name": "마이크로프로세서",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전력변환시뮬레이션",
+      "name": "전력변환시뮬레이션",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전력공학2",
+      "name": "전력공학 II",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전기설비설계실습",
+      "name": "전기설비설계실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전력계통해석및설계사",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전기기기실습",
+      "name": "전기기기실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전기설계cad",
+      "name": "전기설계CAD",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원전력계통해석및설계사",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-데이터통신",
+      "name": "데이터통신",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "ICT-AI 응용제어운용사",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-시퀀스제어",
+      "name": "시퀀스제어",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전기창업과취업",
+      "name": "전기창업과취업",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 2,
+      "category": "전공",
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-인공지능프로그래밍",
+      "name": "인공지능 프로그래밍",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "ICT-AI 응용제어운용사",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-plc제어기술",
+      "name": "PLC제어기술",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-캡스톤디자인1",
+      "name": "캡스톤디자인 I",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원",
+      "description": null
+     }
+    ]
+   },
+   "2025": {
+    "title": "2025학년도 교과과정표_전기공학과",
+    "courses": [
+     {
+      "course_id": "mjc-electrical-전기수학",
+      "name": "전기수학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 2,
+      "category": "전공",
+      "theory_hours": 2,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-회로이론1",
+      "name": "회로이론 I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-회로이론실습",
+      "name": "회로이론실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전기자기학1",
+      "name": "전기자기학 I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-디지털ai개론",
+      "name": "디지털 AI 개론",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "ICT-AI 응용제어운용사",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-c언어",
+      "name": "C언어",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "ICT-AI 응용제어운용사",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-회로이론2",
+      "name": "회로이론 II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전기자기학2",
+      "name": "전기자기학 II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전력공학1",
+      "name": "전력공학 I",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전기기기",
+      "name": "전기기기",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-마이크로프로세서",
+      "name": "마이크로프로세서",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전력공학2",
+      "name": "전력공학 II",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전기설비설계실습",
+      "name": "전기설비설계실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 1,
+      "practice_hours": 2,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전력계통해석및설계사",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전기기기실습",
+      "name": "전기기기실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-데이터통신",
+      "name": "데이터통신",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "ICT-AI 응용제어운용사",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-시퀀스제어",
+      "name": "시퀀스제어",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전기창업과취업",
+      "name": "전기창업과취업",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-인공지능프로그래밍",
+      "name": "인공지능 프로그래밍",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "ICT-AI 응용제어운용사",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-plc제어기술",
+      "name": "PLC제어기술",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-캡스톤디자인1",
+      "name": "캡스톤디자인 I",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원",
+      "description": null
+     }
+    ]
+   },
+   "2026": {
+    "title": "2026학년도 교과과정표_전기공학과",
+    "courses": [
+     {
+      "course_id": "mjc-electrical-회로이론1",
+      "name": "회로이론I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-회로이론실습",
+      "name": "회로이론실습",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전기자기학1",
+      "name": "전기자기학I",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-디지털공학",
+      "name": "디지털공학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-c언어",
+      "name": "C언어",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "ICT-AI 응용제어운용사",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-ai전기디자인씽킹",
+      "name": "AI전기디자인씽킹",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 2,
+      "category": "전공",
+      "theory_hours": 1,
+      "practice_hours": 1,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "ICT-AI 응용제어운용사",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-회로이론2",
+      "name": "회로이론II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전기자기학2",
+      "name": "전기자기학II",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전력공학1",
+      "name": "전력공학I",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전기기기",
+      "name": "전기기기",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-마이크로프로세서",
+      "name": "마이크로프로세서",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전력공학2",
+      "name": "전력공학II",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 3,
+      "practice_hours": 0,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전기설비설계실습",
+      "name": "전기설비설계실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 2,
+      "practice_hours": 1,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전력계통해석및설계사",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-전기기기실습",
+      "name": "전기기기실습",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전기설비시스템실무전문가",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-데이터통신",
+      "name": "데이터통신",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "ICT-AI 응용제어운용사",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-시퀀스제어",
+      "name": "시퀀스제어",
+      "year": 2,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-인공지능프로그래밍",
+      "name": "인공지능프로그래밍",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "ICT-AI 응용제어운용사",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-plc제어기술",
+      "name": "PLC제어기술",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": true,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원",
+      "description": null
+     },
+     {
+      "course_id": "mjc-electrical-캡스톤디자인1",
+      "name": "캡스톤디자인I",
+      "year": 2,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "전기제어설계설비원",
+      "description": null
+     }
+    ]
+   }
+  },
+  "mjc-adv-itc": {
+   "2024": {
+    "title": "2024학년도 전공심화 교과과정표(정보통신공학과)",
+    "courses": [
+     {
+      "course_id": "mjc-adv-itc-스마트로봇프로그래밍",
+      "name": "스마트로봇프로그래밍",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-adv-itc-소프트웨어공학",
+      "name": "소프트웨어공학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-adv-itc-자료구조",
+      "name": "자료구조",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-adv-itc-ict고급기술",
+      "name": "ICT고급기술",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-adv-itc-임베디드소프트웨어응용",
+      "name": "임베디드소프트웨어응용",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-adv-itc-졸업프로젝트",
+      "name": "졸업프로젝트",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     }
+    ]
+   },
+   "2025": {
+    "title": "2025학년도 전공심화 교과과정표(정보통신공학과)",
+    "courses": [
+     {
+      "course_id": "mjc-adv-itc-스마트로봇프로그래밍",
+      "name": "스마트로봇프로그래밍",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-adv-itc-ict고급기술",
+      "name": "ICT고급기술",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-adv-itc-소프트웨어공학",
+      "name": "소프트웨어공학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-adv-itc-자료구조",
+      "name": "자료구조",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-adv-itc-임베디드소프트웨어응용",
+      "name": "임베디드소프트웨어응용",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-adv-itc-졸업프로젝트",
+      "name": "졸업프로젝트",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     }
+    ]
+   },
+   "2026": {
+    "title": "2026학년도_전공심화 교과과정표_정보통신공학과",
+    "courses": [
+     {
+      "course_id": "mjc-adv-itc-스마트로봇프로그래밍",
+      "name": "스마트로봇프로그래밍",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-adv-itc-ict고급기술",
+      "name": "ICT고급기술",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-adv-itc-소프트웨어공학",
+      "name": "소프트웨어공학",
+      "year": 1,
+      "semester": 1,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-adv-itc-자료구조",
+      "name": "자료구조",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-adv-itc-임베디드소프트웨어응용",
+      "name": "임베디드소프트웨어응용",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템관리·운용엔지니어",
+      "description": null
+     },
+     {
+      "course_id": "mjc-adv-itc-졸업프로젝트",
+      "name": "졸업프로젝트",
+      "year": 1,
+      "semester": 2,
+      "session": null,
+      "credits": 3,
+      "category": "전공",
+      "theory_hours": 0,
+      "practice_hours": 3,
+      "ncs": false,
+      "field_based": false,
+      "talent_type": "시스템응용SW개발엔지니어",
+      "description": null
+     }
+    ]
+   }
+  }
+ },
+ "profiles": {
+  "mjc-itc": [
+   {
+    "name": "시스템 응용 SW개발 엔지니어",
+    "ncs_job": "응용소프트웨어 엔지니어링",
+    "description": "컴퓨터 프로그래밍 언어로 각 업무에 맞는 소프트웨어의 기능에 관한 설계, 구현 및 테스트를 수행하고, 사용자에게 배포하며, 버전관리를 통해 제품의 성능 및 서비스를 개선하는 일이다."
+   },
+   {
+    "name": "시스템 관리·운용 엔지니어",
+    "ncs_job": "임베디드SW엔지니어링",
+    "description": "하드웨어 플랫폼에 대한 이해를 바탕으로 플랫폼별로 운영체제 이식과 펌웨어, 디바이스 드라이버, 애플리케이션 등 임베디드 소프트웨어를 개발하고, 하드웨어 플랫폼에 최적화를 수행하는 일이다."
+   }
+  ],
+  "mjc-electrical": [
+   {
+    "name": "전기설비 시스템 실무 전문가",
+    "ncs_job": null,
+    "description": "전기설비 시스템 운용 직무는 전력발전 변전 송전 등 전력계통과 전동기 등의 전기설비의 제조 , 유지보수 , 운용 제어를 수행 하는 일이다 ."
+   },
+   {
+    "name": "전력계통해석 및 설계사",
+    "ncs_job": null,
+    "description": "전력계통해석 및 설계 직무는 전력계통 요소의 모델링 , 시뮬레이션 및 설계를 수행하는 일이다 ."
+   },
+   {
+    "name": "전기제어설계 설비원",
+    "ncs_job": null,
+    "description": "전기제어 시스템 설계 직무는 I CT 및 인공지능 기술을 전기 산업 시설 전반에 적용 및 활용하여 시스템을 제어하고 운용하는 일이다."
+   },
+   {
+    "name": "ICT-AI 응용제어 운용사",
+    "ncs_job": null,
+    "description": "I CT-AI 응용제어 운용 직무는 ICT 및 인공지능 기술을 전기 산업 시설 전반에 적용 및 활용하여 시스템을 제어하고 운용하는 일이다."
+   }
+  ],
+  "mjc-adv-itc": [
+   {
+    "name": "시스템 응용 SW개발 엔지니어",
+    "ncs_job": "응용소프트웨어 엔지니어링",
+    "description": "컴퓨터 프로그래밍 언어로 각 업무에 맞는 소프트웨어의 기능에 관한 설계, 구현 및 테스트를 수행하고, 사용자에게 배포하며, 버전관리를 통해 제품의 성능 및 서비스를 개선하는 일이다."
+   },
+   {
+    "name": "시스템 관리·운용 엔지니어",
+    "ncs_job": "임베디드SW엔지니어링",
+    "description": "하드웨어 플랫폼에 대한 이해를 바탕으로 플랫폼별로 운영체제 이식과 펌웨어, 디바이스 드라이버, 애플리케이션 등 임베디드 소프트웨어를 개발하고, 하드웨어 플랫폼에 최적화를 수행하는 일이다."
+   }
+  ]
+ },
+ "deptCerts": {
+  "mjc-itc": [
+   {
+    "raw_name": "정보처리 산업기사",
+    "cert_id": "qnet-2290"
+   },
+   {
+    "raw_name": "정보통신 산업기사",
+    "cert_id": "kca-infocomm-industrial"
+   },
+   {
+    "raw_name": "MCSE",
+    "cert_id": "vendor-ms-mcse"
+   },
+   {
+    "raw_name": "CCNA",
+    "cert_id": "vendor-cisco-ccna"
+   },
+   {
+    "raw_name": "CCNP",
+    "cert_id": "vendor-cisco-ccnp"
+   },
+   {
+    "raw_name": "CCIE",
+    "cert_id": "vendor-cisco-ccie"
+   },
+   {
+    "raw_name": "ESDP",
+    "cert_id": "private-esdp"
+   },
+   {
+    "raw_name": "전자상거래 관리사",
+    "cert_id": "korcham-ecommerce"
+   },
+   {
+    "raw_name": "웹마스터전문가",
+    "cert_id": null
+   },
+   {
+    "raw_name": "웹 프로그래머",
+    "cert_id": null
+   },
+   {
+    "raw_name": "웹서버관리사(WSMC)",
+    "cert_id": null
+   },
+   {
+    "raw_name": "네트워크 관리사",
+    "cert_id": "icqa-network"
+   },
+   {
+    "raw_name": "리눅스 마스터",
+    "cert_id": "kait-linux"
+   },
+   {
+    "raw_name": "OJCP",
+    "cert_id": "vendor-oracle-java"
+   },
+   {
+    "raw_name": "정보처리 기능사",
+    "cert_id": "qnet-6921"
+   },
+   {
+    "raw_name": "PC 정비사",
+    "cert_id": "icqa-pc"
+   }
+  ],
+  "mjc-electrical": [
+   {
+    "raw_name": "전기(산업)기사",
+    "cert_id": "qnet-1150"
+   },
+   {
+    "raw_name": "전기(산업)기사",
+    "cert_id": "qnet-2140"
+   },
+   {
+    "raw_name": "전기공사(산업)기사",
+    "cert_id": "qnet-1160"
+   },
+   {
+    "raw_name": "전기공사(산업)기사",
+    "cert_id": "qnet-2150"
+   },
+   {
+    "raw_name": "소방설비(산업)기사",
+    "cert_id": "qnet-1900"
+   },
+   {
+    "raw_name": "소방설비(산업)기사",
+    "cert_id": "qnet-1910"
+   },
+   {
+    "raw_name": "소방설비(산업)기사",
+    "cert_id": "qnet-2900"
+   },
+   {
+    "raw_name": "소방설비(산업)기사",
+    "cert_id": "qnet-2910"
+   },
+   {
+    "raw_name": "전기철도(산업)기사",
+    "cert_id": "qnet-1741"
+   },
+   {
+    "raw_name": "전기철도(산업)기사",
+    "cert_id": "qnet-2036"
+   },
+   {
+    "raw_name": "신재생에너지발전설비(산업)기사",
+    "cert_id": "qnet-1114"
+   },
+   {
+    "raw_name": "신재생에너지발전설비(산업)기사",
+    "cert_id": "qnet-2114"
+   },
+   {
+    "raw_name": "산업안전(산업)기사",
+    "cert_id": "qnet-1431"
+   },
+   {
+    "raw_name": "산업안전(산업)기사",
+    "cert_id": "qnet-2381"
+   },
+   {
+    "raw_name": "철도신호(산업)기사",
+    "cert_id": "qnet-1740"
+   },
+   {
+    "raw_name": "철도신호(산업)기사",
+    "cert_id": "qnet-2160"
+   }
+  ],
+  "mjc-adv-itc": [
+   {
+    "raw_name": "정보처리 산업기사",
+    "cert_id": "qnet-2290"
+   },
+   {
+    "raw_name": "정보통신 산업기사",
+    "cert_id": "kca-infocomm-industrial"
+   },
+   {
+    "raw_name": "MCSE",
+    "cert_id": "vendor-ms-mcse"
+   },
+   {
+    "raw_name": "CCNA",
+    "cert_id": "vendor-cisco-ccna"
+   },
+   {
+    "raw_name": "CCNP",
+    "cert_id": "vendor-cisco-ccnp"
+   },
+   {
+    "raw_name": "CCIE",
+    "cert_id": "vendor-cisco-ccie"
+   },
+   {
+    "raw_name": "ESDP",
+    "cert_id": "private-esdp"
+   },
+   {
+    "raw_name": "전자상거래 관리사",
+    "cert_id": "korcham-ecommerce"
+   },
+   {
+    "raw_name": "웹마스터전문가",
+    "cert_id": null
+   },
+   {
+    "raw_name": "웹 프로그래머",
+    "cert_id": null
+   },
+   {
+    "raw_name": "웹서버관리사(WSMC)",
+    "cert_id": null
+   },
+   {
+    "raw_name": "네트워크 관리사",
+    "cert_id": "icqa-network"
+   },
+   {
+    "raw_name": "리눅스 마스터",
+    "cert_id": "kait-linux"
+   },
+   {
+    "raw_name": "OJCP",
+    "cert_id": "vendor-oracle-java"
+   },
+   {
+    "raw_name": "정보처리 기능사",
+    "cert_id": "qnet-6921"
+   },
+   {
+    "raw_name": "PC 정비사",
+    "cert_id": "icqa-pc"
+   }
+  ]
+ },
+ "helps": {
+  "mjc-adv-itc-스마트로봇프로그래밍": [
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "프로그래밍언어 활용",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "프로그래밍 언어",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-adv-itc-자료구조": [
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "프로그래밍언어 활용",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "응용SW기초기술",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-electrical-시퀀스제어": [
+   {
+    "cert_id": "qnet-1150",
+    "cert_name": "전기기사",
+    "phase": "written",
+    "subject_name": "회로이론 및 제어공학",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-electrical-전기기기": [
+   {
+    "cert_id": "qnet-1150",
+    "cert_name": "전기기사",
+    "phase": "written",
+    "subject_name": "전기기기",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-1150",
+    "cert_name": "전기기사",
+    "phase": "written",
+    "subject_name": "전기설비기술기준",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-1160",
+    "cert_name": "전기공사기사",
+    "phase": "written",
+    "subject_name": "전기기기",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2140",
+    "cert_name": "전기산업기사",
+    "phase": "written",
+    "subject_name": "전기기기",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2150",
+    "cert_name": "전기공사산업기사",
+    "phase": "written",
+    "subject_name": "전기기기",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-electrical-전기기기실습": [
+   {
+    "cert_id": "qnet-1150",
+    "cert_name": "전기기사",
+    "phase": "written",
+    "subject_name": "전기기기",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-1150",
+    "cert_name": "전기기사",
+    "phase": "written",
+    "subject_name": "전기설비기술기준",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-1160",
+    "cert_name": "전기공사기사",
+    "phase": "written",
+    "subject_name": "전기기기",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2140",
+    "cert_name": "전기산업기사",
+    "phase": "written",
+    "subject_name": "전기기기",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2150",
+    "cert_name": "전기공사산업기사",
+    "phase": "written",
+    "subject_name": "전기기기",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-electrical-전기설비설계실습": [
+   {
+    "cert_id": "qnet-1150",
+    "cert_name": "전기기사",
+    "phase": "practical",
+    "subject_name": "전기설비설계 및 관리",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-1160",
+    "cert_name": "전기공사기사",
+    "phase": "practical",
+    "subject_name": "전기설비 견적 및 시공",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-1431",
+    "cert_name": "산업안전기사",
+    "phase": "written",
+    "subject_name": "전기설비 안전 관리",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2140",
+    "cert_name": "전기산업기사",
+    "phase": "practical",
+    "subject_name": "전기설비설계 및 관리",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2150",
+    "cert_name": "전기공사산업기사",
+    "phase": "practical",
+    "subject_name": "전기설비 견적 및 시공",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-electrical-전기자기학1": [
+   {
+    "cert_id": "qnet-1150",
+    "cert_name": "전기기사",
+    "phase": "written",
+    "subject_name": "전기자기학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-1741",
+    "cert_name": "전기철도기사",
+    "phase": "written",
+    "subject_name": "전기자기학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2036",
+    "cert_name": "전기철도산업기사",
+    "phase": "written",
+    "subject_name": "전기자기학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2140",
+    "cert_name": "전기산업기사",
+    "phase": "written",
+    "subject_name": "전기자기학",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-electrical-전기자기학2": [
+   {
+    "cert_id": "qnet-1150",
+    "cert_name": "전기기사",
+    "phase": "written",
+    "subject_name": "전기자기학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-1741",
+    "cert_name": "전기철도기사",
+    "phase": "written",
+    "subject_name": "전기자기학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2036",
+    "cert_name": "전기철도산업기사",
+    "phase": "written",
+    "subject_name": "전기자기학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2140",
+    "cert_name": "전기산업기사",
+    "phase": "written",
+    "subject_name": "전기자기학",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-electrical-전력공학1": [
+   {
+    "cert_id": "qnet-1150",
+    "cert_name": "전기기사",
+    "phase": "written",
+    "subject_name": "전력공학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-1160",
+    "cert_name": "전기공사기사",
+    "phase": "written",
+    "subject_name": "전력공학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-1741",
+    "cert_name": "전기철도기사",
+    "phase": "written",
+    "subject_name": "전력공학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2036",
+    "cert_name": "전기철도산업기사",
+    "phase": "written",
+    "subject_name": "전력공학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2140",
+    "cert_name": "전기산업기사",
+    "phase": "written",
+    "subject_name": "전력공학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2150",
+    "cert_name": "전기공사산업기사",
+    "phase": "written",
+    "subject_name": "전력공학",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-electrical-전력공학2": [
+   {
+    "cert_id": "qnet-1150",
+    "cert_name": "전기기사",
+    "phase": "written",
+    "subject_name": "전력공학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-1160",
+    "cert_name": "전기공사기사",
+    "phase": "written",
+    "subject_name": "전력공학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-1741",
+    "cert_name": "전기철도기사",
+    "phase": "written",
+    "subject_name": "전력공학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2036",
+    "cert_name": "전기철도산업기사",
+    "phase": "written",
+    "subject_name": "전력공학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2140",
+    "cert_name": "전기산업기사",
+    "phase": "written",
+    "subject_name": "전력공학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2150",
+    "cert_name": "전기공사산업기사",
+    "phase": "written",
+    "subject_name": "전력공학",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-electrical-회로이론1": [
+   {
+    "cert_id": "qnet-1150",
+    "cert_name": "전기기사",
+    "phase": "written",
+    "subject_name": "회로이론 및 제어공학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-1160",
+    "cert_name": "전기공사기사",
+    "phase": "written",
+    "subject_name": "회로이론 및 제어공학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-1740",
+    "cert_name": "철도신호기사",
+    "phase": "written",
+    "subject_name": "회로이론 및 제어공학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2140",
+    "cert_name": "전기산업기사",
+    "phase": "written",
+    "subject_name": "회로이론",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2150",
+    "cert_name": "전기공사산업기사",
+    "phase": "written",
+    "subject_name": "회로이론",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2160",
+    "cert_name": "철도신호산업기사",
+    "phase": "written",
+    "subject_name": "회로이론",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-electrical-회로이론2": [
+   {
+    "cert_id": "qnet-1150",
+    "cert_name": "전기기사",
+    "phase": "written",
+    "subject_name": "회로이론 및 제어공학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-1160",
+    "cert_name": "전기공사기사",
+    "phase": "written",
+    "subject_name": "회로이론 및 제어공학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-1740",
+    "cert_name": "철도신호기사",
+    "phase": "written",
+    "subject_name": "회로이론 및 제어공학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2140",
+    "cert_name": "전기산업기사",
+    "phase": "written",
+    "subject_name": "회로이론",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2150",
+    "cert_name": "전기공사산업기사",
+    "phase": "written",
+    "subject_name": "회로이론",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2160",
+    "cert_name": "철도신호산업기사",
+    "phase": "written",
+    "subject_name": "회로이론",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-electrical-회로이론실습": [
+   {
+    "cert_id": "qnet-1150",
+    "cert_name": "전기기사",
+    "phase": "written",
+    "subject_name": "회로이론 및 제어공학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-1160",
+    "cert_name": "전기공사기사",
+    "phase": "written",
+    "subject_name": "회로이론 및 제어공학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-1740",
+    "cert_name": "철도신호기사",
+    "phase": "written",
+    "subject_name": "회로이론 및 제어공학",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2140",
+    "cert_name": "전기산업기사",
+    "phase": "written",
+    "subject_name": "회로이론",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2150",
+    "cert_name": "전기공사산업기사",
+    "phase": "written",
+    "subject_name": "회로이론",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2160",
+    "cert_name": "철도신호산업기사",
+    "phase": "written",
+    "subject_name": "회로이론",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-aiot": [
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "written",
+    "subject_name": "정보통신설비",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-ai전자계산기구조": [
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "written",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "정보시스템 기초기술",
+    "strength": "core",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-c언어1": [
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "프로그래밍언어 활용",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "practical",
+    "subject_name": "정보처리 실무",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "프로그래밍 언어",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "practical",
+    "subject_name": "기초프로그래밍 실무",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-ios프로그래밍": [
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "프로그래밍언어 활용",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "프로그래밍 언어",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-ios프로그래밍고급": [
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "프로그래밍언어 활용",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "프로그래밍 언어",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-ios프로그래밍응용": [
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "프로그래밍언어 활용",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "프로그래밍 언어",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-객체지향언어": [
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "프로그래밍언어 활용",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "practical",
+    "subject_name": "정보처리 실무",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "프로그래밍 언어",
+    "strength": "core",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-객체지향언어실습": [
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "프로그래밍언어 활용",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "practical",
+    "subject_name": "정보처리 실무",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "프로그래밍 언어",
+    "strength": "core",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-네트워크1": [
+   {
+    "cert_id": "icqa-network",
+    "cert_name": "네트워크관리사",
+    "phase": "written",
+    "subject_name": "네트워크일반",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "icqa-network",
+    "cert_name": "네트워크관리사",
+    "phase": "written",
+    "subject_name": "TCP/IP",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "icqa-network",
+    "cert_name": "네트워크관리사",
+    "phase": "written",
+    "subject_name": "네트워크 운용기기",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "icqa-network",
+    "cert_name": "네트워크관리사",
+    "phase": "practical",
+    "subject_name": "실기",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "written",
+    "subject_name": "정보통신",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "practical",
+    "subject_name": "정보통신실무",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "응용SW기초기술",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "정보시스템 기초기술",
+    "strength": "core",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-네트워크2": [
+   {
+    "cert_id": "icqa-network",
+    "cert_name": "네트워크관리사",
+    "phase": "written",
+    "subject_name": "네트워크일반",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "icqa-network",
+    "cert_name": "네트워크관리사",
+    "phase": "written",
+    "subject_name": "TCP/IP",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "icqa-network",
+    "cert_name": "네트워크관리사",
+    "phase": "written",
+    "subject_name": "네트워크 운용기기",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "icqa-network",
+    "cert_name": "네트워크관리사",
+    "phase": "practical",
+    "subject_name": "실기",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "written",
+    "subject_name": "정보통신",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "practical",
+    "subject_name": "정보통신실무",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "응용SW기초기술",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "정보시스템 기초기술",
+    "strength": "core",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-데이터베이스": [
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "데이터베이스 활용",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "practical",
+    "subject_name": "정보처리 실무",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "SQL 활용",
+    "strength": "core",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-데이터통신": [
+   {
+    "cert_id": "icqa-network",
+    "cert_name": "네트워크관리사",
+    "phase": "written",
+    "subject_name": "네트워크일반",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "icqa-network",
+    "cert_name": "네트워크관리사",
+    "phase": "written",
+    "subject_name": "TCP/IP",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "icqa-network",
+    "cert_name": "네트워크관리사",
+    "phase": "written",
+    "subject_name": "네트워크 운용기기",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "written",
+    "subject_name": "정보전송일반",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "written",
+    "subject_name": "정보통신",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "정보시스템 기초기술",
+    "strength": "core",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-디지털공학개론": [
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "written",
+    "subject_name": "정보전송일반",
+    "strength": "core",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-모바일프로그래밍": [
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "프로그래밍언어 활용",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "프로그래밍 언어",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-무선네트워크": [
+   {
+    "cert_id": "icqa-network",
+    "cert_name": "네트워크관리사",
+    "phase": "written",
+    "subject_name": "네트워크일반",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "icqa-network",
+    "cert_name": "네트워크관리사",
+    "phase": "written",
+    "subject_name": "TCP/IP",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "icqa-network",
+    "cert_name": "네트워크관리사",
+    "phase": "written",
+    "subject_name": "네트워크 운용기기",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "icqa-network",
+    "cert_name": "네트워크관리사",
+    "phase": "practical",
+    "subject_name": "실기",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "written",
+    "subject_name": "정보통신설비",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "written",
+    "subject_name": "정보통신",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "practical",
+    "subject_name": "정보통신실무",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "응용SW기초기술",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "정보시스템 기초기술",
+    "strength": "core",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-시스템프로그래밍": [
+   {
+    "cert_id": "kait-linux",
+    "cert_name": "리눅스마스터",
+    "phase": "written",
+    "subject_name": "리눅스 일반",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "kait-linux",
+    "cert_name": "리눅스마스터",
+    "phase": "written",
+    "subject_name": "리눅스 운영 및 관리",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "written",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "프로그래밍언어 활용",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "프로그래밍 언어",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-운영체제": [
+   {
+    "cert_id": "icqa-network",
+    "cert_name": "네트워크관리사",
+    "phase": "written",
+    "subject_name": "NOS",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "icqa-network",
+    "cert_name": "네트워크관리사",
+    "phase": "practical",
+    "subject_name": "실기",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "kait-linux",
+    "cert_name": "리눅스마스터",
+    "phase": "written",
+    "subject_name": "리눅스 일반",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "kait-linux",
+    "cert_name": "리눅스마스터",
+    "phase": "written",
+    "subject_name": "리눅스 운영 및 관리",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "written",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "응용SW기초기술",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "정보시스템 기초기술",
+    "strength": "core",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-웹프로그래밍실습": [
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "프로그래밍언어 활용",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "프로그래밍 언어",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-인터넷프로그래밍": [
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "프로그래밍언어 활용",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "프로그래밍 언어",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-전자계산기구조": [
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "written",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "정보시스템 기초기술",
+    "strength": "core",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-정보통신개론": [
+   {
+    "cert_id": "icqa-network",
+    "cert_name": "네트워크관리사",
+    "phase": "written",
+    "subject_name": "네트워크일반",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "written",
+    "subject_name": "정보전송일반",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "written",
+    "subject_name": "정보통신설비",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "written",
+    "subject_name": "정보통신",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "정보시스템 기초기술",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-정보통신기기실습": [
+   {
+    "cert_id": "icqa-network",
+    "cert_name": "네트워크관리사",
+    "phase": "written",
+    "subject_name": "네트워크 운용기기",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "written",
+    "subject_name": "정보통신설비",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "practical",
+    "subject_name": "정보통신실무",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-정보통신회로": [
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "written",
+    "subject_name": "정보전송일반",
+    "strength": "core",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-컴퓨터구조실습": [
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "written",
+    "subject_name": "컴퓨터 일반 및 정보설비 기준",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "정보시스템 기초기술",
+    "strength": "core",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-프로그래밍언어실습": [
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "프로그래밍언어 활용",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "practical",
+    "subject_name": "정보처리 실무",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "프로그래밍 언어",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "practical",
+    "subject_name": "기초프로그래밍 실무",
+    "strength": "support",
+    "confidence": "estimated"
+   }
+  ],
+  "mjc-itc-홈네트워크": [
+   {
+    "cert_id": "icqa-network",
+    "cert_name": "네트워크관리사",
+    "phase": "written",
+    "subject_name": "네트워크일반",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "icqa-network",
+    "cert_name": "네트워크관리사",
+    "phase": "written",
+    "subject_name": "네트워크 운용기기",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "icqa-network",
+    "cert_name": "네트워크관리사",
+    "phase": "practical",
+    "subject_name": "실기",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "written",
+    "subject_name": "정보통신설비",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "written",
+    "subject_name": "정보통신",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "kca-infocomm-industrial",
+    "cert_name": "정보통신산업기사",
+    "phase": "practical",
+    "subject_name": "정보통신실무",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-2290",
+    "cert_name": "정보처리산업기사",
+    "phase": "written",
+    "subject_name": "정보시스템 기반 기술",
+    "strength": "core",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "응용SW기초기술",
+    "strength": "support",
+    "confidence": "estimated"
+   },
+   {
+    "cert_id": "qnet-6921",
+    "cert_name": "프로그래밍기능사",
+    "phase": "written",
+    "subject_name": "정보시스템 기초기술",
+    "strength": "core",
+    "confidence": "estimated"
+   }
+  ]
+ },
+ "certs": {
+  "icqa-network": {
+   "cert_id": "icqa-network",
+   "name": "네트워크관리사",
+   "grade": null,
+   "kind": "exam",
+   "source": "private_certified",
+   "issuer": "한국정보통신자격협회",
+   "issuer_checked": false,
+   "aliases": [],
+   "related_depts": null,
+   "ladder_key": null,
+   "subjects": {
+    "written": [
+     "네트워크일반",
+     "TCP/IP",
+     "NOS",
+     "네트워크 운용기기"
+    ],
+    "practical": [
+     "실기"
+    ]
+   },
+   "rounds": []
+  },
+  "icqa-pc": {
+   "cert_id": "icqa-pc",
+   "name": "PC정비사",
+   "grade": null,
+   "kind": "exam",
+   "source": "private_certified",
+   "issuer": "한국정보통신자격협회",
+   "issuer_checked": false,
+   "aliases": [],
+   "related_depts": null,
+   "ladder_key": null,
+   "subjects": {
+    "written": [],
+    "practical": []
+   },
+   "rounds": []
+  },
+  "kait-linux": {
+   "cert_id": "kait-linux",
+   "name": "리눅스마스터",
+   "grade": null,
+   "kind": "exam",
+   "source": "private_certified",
+   "issuer": "한국정보통신진흥협회(KAIT)",
+   "issuer_checked": false,
+   "aliases": [],
+   "related_depts": null,
+   "ladder_key": null,
+   "subjects": {
+    "written": [
+     "리눅스 일반",
+     "리눅스 운영 및 관리",
+     "리눅스 활용"
+    ],
+    "practical": []
+   },
+   "rounds": []
+  },
+  "kca-infocomm-industrial": {
+   "cert_id": "kca-infocomm-industrial",
+   "name": "정보통신산업기사",
+   "grade": "산업기사",
+   "kind": "exam",
+   "source": "national_other",
+   "issuer": "한국방송통신전파진흥원(KCA)",
+   "issuer_checked": true,
+   "aliases": [],
+   "related_depts": null,
+   "ladder_key": null,
+   "subjects": {
+    "written": [
+     "정보전송일반",
+     "정보통신설비",
+     "정보통신",
+     "컴퓨터 일반 및 정보설비 기준"
+    ],
+    "practical": [
+     "정보통신실무"
+    ]
+   },
+   "rounds": []
+  },
+  "korcham-ecommerce": {
+   "cert_id": "korcham-ecommerce",
+   "name": "전자상거래관리사",
+   "grade": null,
+   "kind": "exam",
+   "source": "korcham",
+   "issuer": "대한상공회의소",
+   "issuer_checked": false,
+   "aliases": [],
+   "related_depts": null,
+   "ladder_key": null,
+   "subjects": {
+    "written": [],
+    "practical": []
+   },
+   "rounds": []
+  },
+  "private-esdp": {
+   "cert_id": "private-esdp",
+   "name": "ESDP",
+   "grade": null,
+   "kind": "exam",
+   "source": "private",
+   "issuer": null,
+   "issuer_checked": false,
+   "aliases": [
+    "Embesses S/W Developer Professional"
+   ],
+   "related_depts": null,
+   "ladder_key": null,
+   "subjects": {
+    "written": [],
+    "practical": []
+   },
+   "rounds": []
+  },
+  "qnet-1114": {
+   "cert_id": "qnet-1114",
+   "name": "신재생에너지발전설비기사(태양광)",
+   "grade": "기사",
+   "kind": "exam",
+   "source": "qnet_tech",
+   "issuer": null,
+   "issuer_checked": true,
+   "aliases": [],
+   "related_depts": "대학의 신재생에너지 등 관련 학과",
+   "ladder_key": null,
+   "subjects": {
+    "written": [
+     "태양광발전 기획",
+     "태양광발전 설계",
+     "태양광발전 시공",
+     "태양광발전 운영"
+    ],
+    "practical": [
+     "태양광발전설비 실무"
+    ]
+   },
+   "rounds": [
+    {
+     "round_id": 1003,
+     "impl_year": 2026,
+     "impl_seq": 1,
+     "label": "국가기술자격 기사 (2026년도 제1회)",
+     "written_reg": {
+      "start": "2026-01-12",
+      "end": "2026-01-15"
+     },
+     "written_reg_extra": {
+      "start": "2026-01-24",
+      "end": "2026-01-25"
+     },
+     "written_exam": {
+      "start": "2026-01-30",
+      "end": "2026-03-03"
+     },
+     "written_pass": "2026-03-11",
+     "practical_reg": {
+      "start": "2026-03-23",
+      "end": "2026-04-13"
+     },
+     "practical_exam": {
+      "start": "2026-04-18",
+      "end": "2026-05-06"
+     },
+     "practical_pass": "2026-06-05"
+    },
+    {
+     "round_id": 1002,
+     "impl_year": 2026,
+     "impl_seq": 2,
+     "label": "국가기술자격 기사 (2026년도 제2회)",
+     "written_reg": {
+      "start": "2026-04-20",
+      "end": "2026-04-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-05-03",
+      "end": "2026-05-04"
+     },
+     "written_exam": {
+      "start": "2026-05-09",
+      "end": "2026-05-29"
+     },
+     "written_pass": "2026-06-10",
+     "practical_reg": {
+      "start": "2026-06-22",
+      "end": "2026-07-13"
+     },
+     "practical_exam": {
+      "start": "2026-07-18",
+      "end": "2026-08-05"
+     },
+     "practical_pass": "2026-09-04"
+    },
+    {
+     "round_id": 1001,
+     "impl_year": 2026,
+     "impl_seq": 3,
+     "label": "국가기술자격 기사 (2026년도 제3회)",
+     "written_reg": {
+      "start": "2026-07-20",
+      "end": "2026-07-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-08-01",
+      "end": "2026-08-02"
+     },
+     "written_exam": {
+      "start": "2026-08-07",
+      "end": "2026-09-01"
+     },
+     "written_pass": "2026-09-09",
+     "practical_reg": {
+      "start": "2026-09-21",
+      "end": "2026-10-19"
+     },
+     "practical_exam": {
+      "start": "2026-10-24",
+      "end": "2026-11-13"
+     },
+     "practical_pass": "2026-12-11"
+    }
+   ]
+  },
+  "qnet-1150": {
+   "cert_id": "qnet-1150",
+   "name": "전기기사",
+   "grade": "기사",
+   "kind": "exam",
+   "source": "qnet_tech",
+   "issuer": null,
+   "issuer_checked": true,
+   "aliases": [],
+   "related_depts": "대학의 전기공학, 전기제어공학, 전기전자공학 등 관련학과",
+   "ladder_key": null,
+   "subjects": {
+    "written": [
+     "전기자기학",
+     "전력공학",
+     "전기기기",
+     "회로이론 및 제어공학",
+     "전기설비기술기준"
+    ],
+    "practical": [
+     "전기설비설계 및 관리"
+    ]
+   },
+   "rounds": [
+    {
+     "round_id": 1006,
+     "impl_year": 2026,
+     "impl_seq": 1,
+     "label": "국가기술자격 기사 (2026년도 제1회)",
+     "written_reg": {
+      "start": "2026-01-12",
+      "end": "2026-01-15"
+     },
+     "written_reg_extra": {
+      "start": "2026-01-24",
+      "end": "2026-01-25"
+     },
+     "written_exam": {
+      "start": "2026-01-30",
+      "end": "2026-03-03"
+     },
+     "written_pass": "2026-03-11",
+     "practical_reg": {
+      "start": "2026-03-23",
+      "end": "2026-04-13"
+     },
+     "practical_exam": {
+      "start": "2026-04-18",
+      "end": "2026-05-06"
+     },
+     "practical_pass": "2026-06-05"
+    },
+    {
+     "round_id": 1005,
+     "impl_year": 2026,
+     "impl_seq": 2,
+     "label": "국가기술자격 기사 (2026년도 제2회)",
+     "written_reg": {
+      "start": "2026-04-20",
+      "end": "2026-04-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-05-03",
+      "end": "2026-05-04"
+     },
+     "written_exam": {
+      "start": "2026-05-09",
+      "end": "2026-05-29"
+     },
+     "written_pass": "2026-06-10",
+     "practical_reg": {
+      "start": "2026-06-22",
+      "end": "2026-07-13"
+     },
+     "practical_exam": {
+      "start": "2026-07-18",
+      "end": "2026-08-05"
+     },
+     "practical_pass": "2026-09-04"
+    },
+    {
+     "round_id": 1004,
+     "impl_year": 2026,
+     "impl_seq": 3,
+     "label": "국가기술자격 기사 (2026년도 제3회)",
+     "written_reg": {
+      "start": "2026-07-20",
+      "end": "2026-07-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-08-01",
+      "end": "2026-08-02"
+     },
+     "written_exam": {
+      "start": "2026-08-07",
+      "end": "2026-09-01"
+     },
+     "written_pass": "2026-09-09",
+     "practical_reg": {
+      "start": "2026-09-21",
+      "end": "2026-10-19"
+     },
+     "practical_exam": {
+      "start": "2026-10-24",
+      "end": "2026-11-13"
+     },
+     "practical_pass": "2026-12-11"
+    }
+   ]
+  },
+  "qnet-1160": {
+   "cert_id": "qnet-1160",
+   "name": "전기공사기사",
+   "grade": "기사",
+   "kind": "exam",
+   "source": "qnet_tech",
+   "issuer": null,
+   "issuer_checked": true,
+   "aliases": [],
+   "related_depts": "대학의 전기공학, 전기시스템공학, 전기제어공학 등 전기관련학과",
+   "ladder_key": null,
+   "subjects": {
+    "written": [
+     "전기응용 및 공사재료",
+     "전력공학",
+     "전기기기",
+     "회로이론 및 제어공학",
+     "전기설비기술기준"
+    ],
+    "practical": [
+     "전기설비 견적 및 시공"
+    ]
+   },
+   "rounds": [
+    {
+     "round_id": 1009,
+     "impl_year": 2026,
+     "impl_seq": 1,
+     "label": "국가기술자격 기사 (2026년도 제1회)",
+     "written_reg": {
+      "start": "2026-01-12",
+      "end": "2026-01-15"
+     },
+     "written_reg_extra": {
+      "start": "2026-01-24",
+      "end": "2026-01-25"
+     },
+     "written_exam": {
+      "start": "2026-01-30",
+      "end": "2026-03-03"
+     },
+     "written_pass": "2026-03-11",
+     "practical_reg": {
+      "start": "2026-03-23",
+      "end": "2026-04-13"
+     },
+     "practical_exam": {
+      "start": "2026-04-18",
+      "end": "2026-05-06"
+     },
+     "practical_pass": "2026-06-05"
+    },
+    {
+     "round_id": 1008,
+     "impl_year": 2026,
+     "impl_seq": 2,
+     "label": "국가기술자격 기사 (2026년도 제2회)",
+     "written_reg": {
+      "start": "2026-04-20",
+      "end": "2026-04-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-05-03",
+      "end": "2026-05-04"
+     },
+     "written_exam": {
+      "start": "2026-05-09",
+      "end": "2026-05-29"
+     },
+     "written_pass": "2026-06-10",
+     "practical_reg": {
+      "start": "2026-06-22",
+      "end": "2026-07-13"
+     },
+     "practical_exam": {
+      "start": "2026-07-18",
+      "end": "2026-08-05"
+     },
+     "practical_pass": "2026-09-04"
+    },
+    {
+     "round_id": 1007,
+     "impl_year": 2026,
+     "impl_seq": 3,
+     "label": "국가기술자격 기사 (2026년도 제3회)",
+     "written_reg": {
+      "start": "2026-07-20",
+      "end": "2026-07-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-08-01",
+      "end": "2026-08-02"
+     },
+     "written_exam": {
+      "start": "2026-08-07",
+      "end": "2026-09-01"
+     },
+     "written_pass": "2026-09-09",
+     "practical_reg": {
+      "start": "2026-09-21",
+      "end": "2026-10-19"
+     },
+     "practical_exam": {
+      "start": "2026-10-24",
+      "end": "2026-11-13"
+     },
+     "practical_pass": "2026-12-11"
+    }
+   ]
+  },
+  "qnet-1320": {
+   "cert_id": "qnet-1320",
+   "name": "정보처리기사",
+   "grade": "기사",
+   "kind": "exam",
+   "source": "qnet_tech",
+   "issuer": null,
+   "issuer_checked": true,
+   "aliases": [],
+   "related_depts": "모든 학과 응시가능",
+   "ladder_key": "정보처리",
+   "subjects": {
+    "written": [
+     "소프트웨어설계",
+     "소프트웨어개발",
+     "데이터베이스구축",
+     "프로그래밍언어활용",
+     "정보시스템구축관리"
+    ],
+    "practical": [
+     "정보처리 실무"
+    ]
+   },
+   "rounds": [
+    {
+     "round_id": 1012,
+     "impl_year": 2026,
+     "impl_seq": 1,
+     "label": "국가기술자격 기사 (2026년도 제1회)",
+     "written_reg": {
+      "start": "2026-01-12",
+      "end": "2026-01-15"
+     },
+     "written_reg_extra": {
+      "start": "2026-01-24",
+      "end": "2026-01-25"
+     },
+     "written_exam": {
+      "start": "2026-01-30",
+      "end": "2026-03-03"
+     },
+     "written_pass": "2026-03-11",
+     "practical_reg": {
+      "start": "2026-03-23",
+      "end": "2026-04-13"
+     },
+     "practical_exam": {
+      "start": "2026-04-18",
+      "end": "2026-05-06"
+     },
+     "practical_pass": "2026-06-05"
+    },
+    {
+     "round_id": 1011,
+     "impl_year": 2026,
+     "impl_seq": 2,
+     "label": "국가기술자격 기사 (2026년도 제2회)",
+     "written_reg": {
+      "start": "2026-04-20",
+      "end": "2026-04-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-05-03",
+      "end": "2026-05-04"
+     },
+     "written_exam": {
+      "start": "2026-05-09",
+      "end": "2026-05-29"
+     },
+     "written_pass": "2026-06-10",
+     "practical_reg": {
+      "start": "2026-06-22",
+      "end": "2026-07-13"
+     },
+     "practical_exam": {
+      "start": "2026-07-18",
+      "end": "2026-08-05"
+     },
+     "practical_pass": "2026-09-04"
+    },
+    {
+     "round_id": 1010,
+     "impl_year": 2026,
+     "impl_seq": 3,
+     "label": "국가기술자격 기사 (2026년도 제3회)",
+     "written_reg": {
+      "start": "2026-07-20",
+      "end": "2026-07-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-08-01",
+      "end": "2026-08-02"
+     },
+     "written_exam": {
+      "start": "2026-08-07",
+      "end": "2026-09-01"
+     },
+     "written_pass": "2026-09-09",
+     "practical_reg": {
+      "start": "2026-09-21",
+      "end": "2026-10-19"
+     },
+     "practical_exam": {
+      "start": "2026-10-24",
+      "end": "2026-11-13"
+     },
+     "practical_pass": "2026-12-11"
+    }
+   ]
+  },
+  "qnet-1431": {
+   "cert_id": "qnet-1431",
+   "name": "산업안전기사",
+   "grade": "기사",
+   "kind": "exam",
+   "source": "qnet_tech",
+   "issuer": null,
+   "issuer_checked": true,
+   "aliases": [],
+   "related_depts": "대학 및 전문대학의 안전공학, 산업안전공학, 보건안전학 관련학과",
+   "ladder_key": null,
+   "subjects": {
+    "written": [
+     "산업재해 예방 및 안전보건교육",
+     "인간공학 및 위험성 평가·관리",
+     "기계·기구 및 설비 안전 관리",
+     "전기설비 안전 관리",
+     "화학설비 안전 관리",
+     "건설공사 안전 관리"
+    ],
+    "practical": [
+     "산업안전관리실무"
+    ]
+   },
+   "rounds": [
+    {
+     "round_id": 1015,
+     "impl_year": 2026,
+     "impl_seq": 1,
+     "label": "국가기술자격 기사 (2026년도 제1회)",
+     "written_reg": {
+      "start": "2026-01-12",
+      "end": "2026-01-15"
+     },
+     "written_reg_extra": {
+      "start": "2026-01-24",
+      "end": "2026-01-25"
+     },
+     "written_exam": {
+      "start": "2026-01-30",
+      "end": "2026-03-03"
+     },
+     "written_pass": "2026-03-11",
+     "practical_reg": {
+      "start": "2026-03-23",
+      "end": "2026-04-13"
+     },
+     "practical_exam": {
+      "start": "2026-04-18",
+      "end": "2026-05-06"
+     },
+     "practical_pass": "2026-06-05"
+    },
+    {
+     "round_id": 1014,
+     "impl_year": 2026,
+     "impl_seq": 2,
+     "label": "국가기술자격 기사 (2026년도 제2회)",
+     "written_reg": {
+      "start": "2026-04-20",
+      "end": "2026-04-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-05-03",
+      "end": "2026-05-04"
+     },
+     "written_exam": {
+      "start": "2026-05-09",
+      "end": "2026-05-29"
+     },
+     "written_pass": "2026-06-10",
+     "practical_reg": {
+      "start": "2026-06-22",
+      "end": "2026-07-13"
+     },
+     "practical_exam": {
+      "start": "2026-07-18",
+      "end": "2026-08-05"
+     },
+     "practical_pass": "2026-09-04"
+    },
+    {
+     "round_id": 1013,
+     "impl_year": 2026,
+     "impl_seq": 3,
+     "label": "국가기술자격 기사 (2026년도 제3회)",
+     "written_reg": {
+      "start": "2026-07-20",
+      "end": "2026-07-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-08-01",
+      "end": "2026-08-02"
+     },
+     "written_exam": {
+      "start": "2026-08-07",
+      "end": "2026-09-01"
+     },
+     "written_pass": "2026-09-09",
+     "practical_reg": {
+      "start": "2026-09-21",
+      "end": "2026-10-19"
+     },
+     "practical_exam": {
+      "start": "2026-10-24",
+      "end": "2026-11-13"
+     },
+     "practical_pass": "2026-12-11"
+    }
+   ]
+  },
+  "qnet-1740": {
+   "cert_id": "qnet-1740",
+   "name": "철도신호기사",
+   "grade": "기사",
+   "kind": "exam",
+   "source": "qnet_tech",
+   "issuer": null,
+   "issuer_checked": true,
+   "aliases": [],
+   "related_depts": "대학 및 전문대학의 전기제어공학, 전기전자공학, 전자공학, 철도전기제어과 등 관련학과",
+   "ladder_key": null,
+   "subjects": {
+    "written": [
+     "전자공학",
+     "회로이론 및 제어공학",
+     "신호기기",
+     "신호공학"
+    ],
+    "practical": [
+     "철도신호 실무"
+    ]
+   },
+   "rounds": [
+    {
+     "round_id": 1017,
+     "impl_year": 2026,
+     "impl_seq": 2,
+     "label": "국가기술자격 기사 (2026년도 제2회)",
+     "written_reg": {
+      "start": "2026-04-20",
+      "end": "2026-04-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-05-03",
+      "end": "2026-05-04"
+     },
+     "written_exam": {
+      "start": "2026-05-09",
+      "end": "2026-05-29"
+     },
+     "written_pass": "2026-06-10",
+     "practical_reg": {
+      "start": "2026-06-22",
+      "end": "2026-07-13"
+     },
+     "practical_exam": {
+      "start": "2026-07-18",
+      "end": "2026-08-05"
+     },
+     "practical_pass": "2026-09-04"
+    },
+    {
+     "round_id": 1016,
+     "impl_year": 2026,
+     "impl_seq": 3,
+     "label": "국가기술자격 기사 (2026년도 제3회)",
+     "written_reg": {
+      "start": "2026-07-20",
+      "end": "2026-07-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-08-01",
+      "end": "2026-08-02"
+     },
+     "written_exam": {
+      "start": "2026-08-07",
+      "end": "2026-09-01"
+     },
+     "written_pass": "2026-09-09",
+     "practical_reg": {
+      "start": "2026-09-21",
+      "end": "2026-10-19"
+     },
+     "practical_exam": {
+      "start": "2026-10-24",
+      "end": "2026-11-13"
+     },
+     "practical_pass": "2026-12-11"
+    }
+   ]
+  },
+  "qnet-1741": {
+   "cert_id": "qnet-1741",
+   "name": "전기철도기사",
+   "grade": "기사",
+   "kind": "exam",
+   "source": "qnet_tech",
+   "issuer": null,
+   "issuer_checked": true,
+   "aliases": [],
+   "related_depts": "대학 및 전문대학의 전기과, 전기제어공학, 전기전자공학, 전자공학, 철도전기제어과 등 관련학과",
+   "ladder_key": null,
+   "subjects": {
+    "written": [
+     "전기철도공학",
+     "전기철도 구조물공학",
+     "전기자기학",
+     "전력공학"
+    ],
+    "practical": [
+     "전기철도 실무"
+    ]
+   },
+   "rounds": [
+    {
+     "round_id": 1018,
+     "impl_year": 2026,
+     "impl_seq": 3,
+     "label": "국가기술자격 기사 (2026년도 제3회)",
+     "written_reg": {
+      "start": "2026-07-20",
+      "end": "2026-07-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-08-01",
+      "end": "2026-08-02"
+     },
+     "written_exam": {
+      "start": "2026-08-07",
+      "end": "2026-09-01"
+     },
+     "written_pass": "2026-09-09",
+     "practical_reg": {
+      "start": "2026-09-21",
+      "end": "2026-10-19"
+     },
+     "practical_exam": {
+      "start": "2026-10-24",
+      "end": "2026-11-13"
+     },
+     "practical_pass": "2026-12-11"
+    }
+   ]
+  },
+  "qnet-1900": {
+   "cert_id": "qnet-1900",
+   "name": "소방설비기사(기계분야)",
+   "grade": "기사",
+   "kind": "exam",
+   "source": "qnet_tech",
+   "issuer": null,
+   "issuer_checked": true,
+   "aliases": [],
+   "related_depts": "대학 및 전문대학의 소방학, 건축설비공학, 기계설비학, 가스냉동학, 공조냉동학 관련학과",
+   "ladder_key": null,
+   "subjects": {
+    "written": [
+     "소방원론",
+     "소방유체역학",
+     "소방관계법규",
+     "소방기계시설의 구조 및 원리"
+    ],
+    "practical": [
+     "소방기계시설 설계 및 시공실무"
+    ]
+   },
+   "rounds": [
+    {
+     "round_id": 1021,
+     "impl_year": 2026,
+     "impl_seq": 1,
+     "label": "국가기술자격 기사 (2026년도 제1회)",
+     "written_reg": {
+      "start": "2026-01-12",
+      "end": "2026-01-15"
+     },
+     "written_reg_extra": {
+      "start": "2026-01-24",
+      "end": "2026-01-25"
+     },
+     "written_exam": {
+      "start": "2026-01-30",
+      "end": "2026-03-03"
+     },
+     "written_pass": "2026-03-11",
+     "practical_reg": {
+      "start": "2026-03-23",
+      "end": "2026-04-13"
+     },
+     "practical_exam": {
+      "start": "2026-04-18",
+      "end": "2026-05-06"
+     },
+     "practical_pass": "2026-06-05"
+    },
+    {
+     "round_id": 1020,
+     "impl_year": 2026,
+     "impl_seq": 2,
+     "label": "국가기술자격 기사 (2026년도 제2회)",
+     "written_reg": {
+      "start": "2026-04-20",
+      "end": "2026-04-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-05-03",
+      "end": "2026-05-04"
+     },
+     "written_exam": {
+      "start": "2026-05-09",
+      "end": "2026-05-29"
+     },
+     "written_pass": "2026-06-10",
+     "practical_reg": {
+      "start": "2026-06-22",
+      "end": "2026-07-13"
+     },
+     "practical_exam": {
+      "start": "2026-07-18",
+      "end": "2026-08-05"
+     },
+     "practical_pass": "2026-09-04"
+    },
+    {
+     "round_id": 1019,
+     "impl_year": 2026,
+     "impl_seq": 3,
+     "label": "국가기술자격 기사 (2026년도 제3회)",
+     "written_reg": {
+      "start": "2026-07-20",
+      "end": "2026-07-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-08-01",
+      "end": "2026-08-02"
+     },
+     "written_exam": {
+      "start": "2026-08-07",
+      "end": "2026-09-01"
+     },
+     "written_pass": "2026-09-09",
+     "practical_reg": {
+      "start": "2026-09-21",
+      "end": "2026-10-19"
+     },
+     "practical_exam": {
+      "start": "2026-10-24",
+      "end": "2026-11-13"
+     },
+     "practical_pass": "2026-12-11"
+    }
+   ]
+  },
+  "qnet-1910": {
+   "cert_id": "qnet-1910",
+   "name": "소방설비기사(전기분야)",
+   "grade": "기사",
+   "kind": "exam",
+   "source": "qnet_tech",
+   "issuer": null,
+   "issuer_checked": true,
+   "aliases": [],
+   "related_depts": "대학 및 전문대학의 소방학, 건축설비공학, 기계설비학, 가스냉동학, 공조냉동학 관련학과",
+   "ladder_key": null,
+   "subjects": {
+    "written": [
+     "소방원론",
+     "소방전기일반",
+     "소방관계법규",
+     "소방전기시설의 구조 및 원리"
+    ],
+    "practical": [
+     "소방전기시설 설계 및 시공실무"
+    ]
+   },
+   "rounds": [
+    {
+     "round_id": 1024,
+     "impl_year": 2026,
+     "impl_seq": 1,
+     "label": "국가기술자격 기사 (2026년도 제1회)",
+     "written_reg": {
+      "start": "2026-01-12",
+      "end": "2026-01-15"
+     },
+     "written_reg_extra": {
+      "start": "2026-01-24",
+      "end": "2026-01-25"
+     },
+     "written_exam": {
+      "start": "2026-01-30",
+      "end": "2026-03-03"
+     },
+     "written_pass": "2026-03-11",
+     "practical_reg": {
+      "start": "2026-03-23",
+      "end": "2026-04-13"
+     },
+     "practical_exam": {
+      "start": "2026-04-18",
+      "end": "2026-05-06"
+     },
+     "practical_pass": "2026-06-05"
+    },
+    {
+     "round_id": 1023,
+     "impl_year": 2026,
+     "impl_seq": 2,
+     "label": "국가기술자격 기사 (2026년도 제2회)",
+     "written_reg": {
+      "start": "2026-04-20",
+      "end": "2026-04-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-05-03",
+      "end": "2026-05-04"
+     },
+     "written_exam": {
+      "start": "2026-05-09",
+      "end": "2026-05-29"
+     },
+     "written_pass": "2026-06-10",
+     "practical_reg": {
+      "start": "2026-06-22",
+      "end": "2026-07-13"
+     },
+     "practical_exam": {
+      "start": "2026-07-18",
+      "end": "2026-08-05"
+     },
+     "practical_pass": "2026-09-04"
+    },
+    {
+     "round_id": 1022,
+     "impl_year": 2026,
+     "impl_seq": 3,
+     "label": "국가기술자격 기사 (2026년도 제3회)",
+     "written_reg": {
+      "start": "2026-07-20",
+      "end": "2026-07-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-08-01",
+      "end": "2026-08-02"
+     },
+     "written_exam": {
+      "start": "2026-08-07",
+      "end": "2026-09-01"
+     },
+     "written_pass": "2026-09-09",
+     "practical_reg": {
+      "start": "2026-09-21",
+      "end": "2026-10-19"
+     },
+     "practical_exam": {
+      "start": "2026-10-24",
+      "end": "2026-11-13"
+     },
+     "practical_pass": "2026-12-11"
+    }
+   ]
+  },
+  "qnet-2036": {
+   "cert_id": "qnet-2036",
+   "name": "전기철도산업기사",
+   "grade": "산업기사",
+   "kind": "exam",
+   "source": "qnet_tech",
+   "issuer": null,
+   "issuer_checked": true,
+   "aliases": [],
+   "related_depts": "대학 및 전문대학의 전기과, 전기제어공학, 전기전자공학, 전자공학, 철도전기제어과 등 관련학과",
+   "ladder_key": null,
+   "subjects": {
+    "written": [
+     "전기자기학",
+     "전력공학",
+     "전기철도공학",
+     "전기철도구조물공학"
+    ],
+    "practical": [
+     "전기철도 실무"
+    ]
+   },
+   "rounds": [
+    {
+     "round_id": 1025,
+     "impl_year": 2026,
+     "impl_seq": 3,
+     "label": "국가기술자격 기사 (2026년도 제3회)",
+     "written_reg": {
+      "start": "2026-07-20",
+      "end": "2026-07-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-08-01",
+      "end": "2026-08-02"
+     },
+     "written_exam": {
+      "start": "2026-08-07",
+      "end": "2026-09-01"
+     },
+     "written_pass": "2026-09-09",
+     "practical_reg": {
+      "start": "2026-09-21",
+      "end": "2026-10-19"
+     },
+     "practical_exam": {
+      "start": "2026-10-24",
+      "end": "2026-11-13"
+     },
+     "practical_pass": "2026-12-11"
+    }
+   ]
+  },
+  "qnet-2114": {
+   "cert_id": "qnet-2114",
+   "name": "신재생에너지발전설비산업기사(태양광)",
+   "grade": "산업기사",
+   "kind": "exam",
+   "source": "qnet_tech",
+   "issuer": null,
+   "issuer_checked": true,
+   "aliases": [],
+   "related_depts": "대학의 신재생에너지 등 관련 학과",
+   "ladder_key": null,
+   "subjects": {
+    "written": [
+     "태양광발전사전검토",
+     "태양광발전시스템 구성·선정",
+     "태양광발전 시공",
+     "태양광발전유지·관리"
+    ],
+    "practical": [
+     "태양광발전설비 실무"
+    ]
+   },
+   "rounds": [
+    {
+     "round_id": 1028,
+     "impl_year": 2026,
+     "impl_seq": 1,
+     "label": "국가기술자격 기사 (2026년도 제1회)",
+     "written_reg": {
+      "start": "2026-01-12",
+      "end": "2026-01-15"
+     },
+     "written_reg_extra": {
+      "start": "2026-01-24",
+      "end": "2026-01-25"
+     },
+     "written_exam": {
+      "start": "2026-01-30",
+      "end": "2026-03-03"
+     },
+     "written_pass": "2026-03-11",
+     "practical_reg": {
+      "start": "2026-03-23",
+      "end": "2026-04-13"
+     },
+     "practical_exam": {
+      "start": "2026-04-18",
+      "end": "2026-05-06"
+     },
+     "practical_pass": "2026-06-05"
+    },
+    {
+     "round_id": 1027,
+     "impl_year": 2026,
+     "impl_seq": 2,
+     "label": "국가기술자격 기사 (2026년도 제2회)",
+     "written_reg": {
+      "start": "2026-04-20",
+      "end": "2026-04-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-05-03",
+      "end": "2026-05-04"
+     },
+     "written_exam": {
+      "start": "2026-05-09",
+      "end": "2026-05-29"
+     },
+     "written_pass": "2026-06-10",
+     "practical_reg": {
+      "start": "2026-06-22",
+      "end": "2026-07-13"
+     },
+     "practical_exam": {
+      "start": "2026-07-18",
+      "end": "2026-08-05"
+     },
+     "practical_pass": "2026-09-04"
+    },
+    {
+     "round_id": 1026,
+     "impl_year": 2026,
+     "impl_seq": 3,
+     "label": "국가기술자격 기사 (2026년도 제3회)",
+     "written_reg": {
+      "start": "2026-07-20",
+      "end": "2026-07-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-08-01",
+      "end": "2026-08-02"
+     },
+     "written_exam": {
+      "start": "2026-08-07",
+      "end": "2026-09-01"
+     },
+     "written_pass": "2026-09-09",
+     "practical_reg": {
+      "start": "2026-09-21",
+      "end": "2026-10-19"
+     },
+     "practical_exam": {
+      "start": "2026-10-24",
+      "end": "2026-11-13"
+     },
+     "practical_pass": "2026-12-11"
+    }
+   ]
+  },
+  "qnet-2140": {
+   "cert_id": "qnet-2140",
+   "name": "전기산업기사",
+   "grade": "산업기사",
+   "kind": "exam",
+   "source": "qnet_tech",
+   "issuer": null,
+   "issuer_checked": true,
+   "aliases": [],
+   "related_depts": "대학의 전기공학, 전기제어공학, 전기전자공학 등 관련학과",
+   "ladder_key": null,
+   "subjects": {
+    "written": [
+     "전기자기학",
+     "전력공학",
+     "전기기기",
+     "회로이론",
+     "전기설비기술기준"
+    ],
+    "practical": [
+     "전기설비설계 및 관리"
+    ]
+   },
+   "rounds": [
+    {
+     "round_id": 1031,
+     "impl_year": 2026,
+     "impl_seq": 1,
+     "label": "국가기술자격 기사 (2026년도 제1회)",
+     "written_reg": {
+      "start": "2026-01-12",
+      "end": "2026-01-15"
+     },
+     "written_reg_extra": {
+      "start": "2026-01-24",
+      "end": "2026-01-25"
+     },
+     "written_exam": {
+      "start": "2026-01-30",
+      "end": "2026-03-03"
+     },
+     "written_pass": "2026-03-11",
+     "practical_reg": {
+      "start": "2026-03-23",
+      "end": "2026-04-13"
+     },
+     "practical_exam": {
+      "start": "2026-04-18",
+      "end": "2026-05-06"
+     },
+     "practical_pass": "2026-06-05"
+    },
+    {
+     "round_id": 1030,
+     "impl_year": 2026,
+     "impl_seq": 2,
+     "label": "국가기술자격 기사 (2026년도 제2회)",
+     "written_reg": {
+      "start": "2026-04-20",
+      "end": "2026-04-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-05-03",
+      "end": "2026-05-04"
+     },
+     "written_exam": {
+      "start": "2026-05-09",
+      "end": "2026-05-29"
+     },
+     "written_pass": "2026-06-10",
+     "practical_reg": {
+      "start": "2026-06-22",
+      "end": "2026-07-13"
+     },
+     "practical_exam": {
+      "start": "2026-07-18",
+      "end": "2026-08-05"
+     },
+     "practical_pass": "2026-09-04"
+    },
+    {
+     "round_id": 1029,
+     "impl_year": 2026,
+     "impl_seq": 3,
+     "label": "국가기술자격 기사 (2026년도 제3회)",
+     "written_reg": {
+      "start": "2026-07-20",
+      "end": "2026-07-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-08-01",
+      "end": "2026-08-02"
+     },
+     "written_exam": {
+      "start": "2026-08-07",
+      "end": "2026-09-01"
+     },
+     "written_pass": "2026-09-09",
+     "practical_reg": {
+      "start": "2026-09-21",
+      "end": "2026-10-19"
+     },
+     "practical_exam": {
+      "start": "2026-10-24",
+      "end": "2026-11-13"
+     },
+     "practical_pass": "2026-12-11"
+    }
+   ]
+  },
+  "qnet-2150": {
+   "cert_id": "qnet-2150",
+   "name": "전기공사산업기사",
+   "grade": "산업기사",
+   "kind": "exam",
+   "source": "qnet_tech",
+   "issuer": null,
+   "issuer_checked": true,
+   "aliases": [],
+   "related_depts": "전문대학 및 대학의 전기공학, 전기제어공학, 전기전자과, 전기설비과, 전기통신과 등 관련학과",
+   "ladder_key": null,
+   "subjects": {
+    "written": [
+     "전기응용",
+     "전력공학",
+     "전기기기",
+     "회로이론",
+     "전기설비기술기준"
+    ],
+    "practical": [
+     "전기설비 견적 및 시공"
+    ]
+   },
+   "rounds": [
+    {
+     "round_id": 1034,
+     "impl_year": 2026,
+     "impl_seq": 1,
+     "label": "국가기술자격 기사 (2026년도 제1회)",
+     "written_reg": {
+      "start": "2026-01-12",
+      "end": "2026-01-15"
+     },
+     "written_reg_extra": {
+      "start": "2026-01-24",
+      "end": "2026-01-25"
+     },
+     "written_exam": {
+      "start": "2026-01-30",
+      "end": "2026-03-03"
+     },
+     "written_pass": "2026-03-11",
+     "practical_reg": {
+      "start": "2026-03-23",
+      "end": "2026-04-13"
+     },
+     "practical_exam": {
+      "start": "2026-04-18",
+      "end": "2026-05-06"
+     },
+     "practical_pass": "2026-06-05"
+    },
+    {
+     "round_id": 1033,
+     "impl_year": 2026,
+     "impl_seq": 2,
+     "label": "국가기술자격 기사 (2026년도 제2회)",
+     "written_reg": {
+      "start": "2026-04-20",
+      "end": "2026-04-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-05-03",
+      "end": "2026-05-04"
+     },
+     "written_exam": {
+      "start": "2026-05-09",
+      "end": "2026-05-29"
+     },
+     "written_pass": "2026-06-10",
+     "practical_reg": {
+      "start": "2026-06-22",
+      "end": "2026-07-13"
+     },
+     "practical_exam": {
+      "start": "2026-07-18",
+      "end": "2026-08-05"
+     },
+     "practical_pass": "2026-09-04"
+    },
+    {
+     "round_id": 1032,
+     "impl_year": 2026,
+     "impl_seq": 3,
+     "label": "국가기술자격 기사 (2026년도 제3회)",
+     "written_reg": {
+      "start": "2026-07-20",
+      "end": "2026-07-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-08-01",
+      "end": "2026-08-02"
+     },
+     "written_exam": {
+      "start": "2026-08-07",
+      "end": "2026-09-01"
+     },
+     "written_pass": "2026-09-09",
+     "practical_reg": {
+      "start": "2026-09-21",
+      "end": "2026-10-19"
+     },
+     "practical_exam": {
+      "start": "2026-10-24",
+      "end": "2026-11-13"
+     },
+     "practical_pass": "2026-12-11"
+    }
+   ]
+  },
+  "qnet-2160": {
+   "cert_id": "qnet-2160",
+   "name": "철도신호산업기사",
+   "grade": "산업기사",
+   "kind": "exam",
+   "source": "qnet_tech",
+   "issuer": null,
+   "issuer_checked": true,
+   "aliases": [],
+   "related_depts": "대학 및 전문대학의 전기제어공학, 전기전자공학, 전자공학, 철도전기제어과 등 관련학과",
+   "ladder_key": null,
+   "subjects": {
+    "written": [
+     "전자공학",
+     "신호기기",
+     "신호공학",
+     "회로이론"
+    ],
+    "practical": [
+     "철도신호 실무"
+    ]
+   },
+   "rounds": [
+    {
+     "round_id": 1035,
+     "impl_year": 2026,
+     "impl_seq": 3,
+     "label": "국가기술자격 기사 (2026년도 제3회)",
+     "written_reg": {
+      "start": "2026-07-20",
+      "end": "2026-07-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-08-01",
+      "end": "2026-08-02"
+     },
+     "written_exam": {
+      "start": "2026-08-07",
+      "end": "2026-09-01"
+     },
+     "written_pass": "2026-09-09",
+     "practical_reg": {
+      "start": "2026-09-21",
+      "end": "2026-10-19"
+     },
+     "practical_exam": {
+      "start": "2026-10-24",
+      "end": "2026-11-13"
+     },
+     "practical_pass": "2026-12-11"
+    }
+   ]
+  },
+  "qnet-2290": {
+   "cert_id": "qnet-2290",
+   "name": "정보처리산업기사",
+   "grade": "산업기사",
+   "kind": "exam",
+   "source": "qnet_tech",
+   "issuer": null,
+   "issuer_checked": true,
+   "aliases": [],
+   "related_depts": "모든학과 응시가능",
+   "ladder_key": "정보처리",
+   "subjects": {
+    "written": [
+     "정보시스템 기반 기술",
+     "프로그래밍언어 활용",
+     "데이터베이스 활용"
+    ],
+    "practical": [
+     "정보처리 실무"
+    ]
+   },
+   "rounds": [
+    {
+     "round_id": 1038,
+     "impl_year": 2026,
+     "impl_seq": 1,
+     "label": "국가기술자격 기사 (2026년도 제1회)",
+     "written_reg": {
+      "start": "2026-01-12",
+      "end": "2026-01-15"
+     },
+     "written_reg_extra": {
+      "start": "2026-01-24",
+      "end": "2026-01-25"
+     },
+     "written_exam": {
+      "start": "2026-01-30",
+      "end": "2026-03-03"
+     },
+     "written_pass": "2026-03-11",
+     "practical_reg": {
+      "start": "2026-03-23",
+      "end": "2026-04-13"
+     },
+     "practical_exam": {
+      "start": "2026-04-18",
+      "end": "2026-05-06"
+     },
+     "practical_pass": "2026-06-05"
+    },
+    {
+     "round_id": 1037,
+     "impl_year": 2026,
+     "impl_seq": 2,
+     "label": "국가기술자격 기사 (2026년도 제2회)",
+     "written_reg": {
+      "start": "2026-04-20",
+      "end": "2026-04-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-05-03",
+      "end": "2026-05-04"
+     },
+     "written_exam": {
+      "start": "2026-05-09",
+      "end": "2026-05-29"
+     },
+     "written_pass": "2026-06-10",
+     "practical_reg": {
+      "start": "2026-06-22",
+      "end": "2026-07-13"
+     },
+     "practical_exam": {
+      "start": "2026-07-18",
+      "end": "2026-08-05"
+     },
+     "practical_pass": "2026-09-04"
+    },
+    {
+     "round_id": 1036,
+     "impl_year": 2026,
+     "impl_seq": 3,
+     "label": "국가기술자격 기사 (2026년도 제3회)",
+     "written_reg": {
+      "start": "2026-07-20",
+      "end": "2026-07-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-08-01",
+      "end": "2026-08-02"
+     },
+     "written_exam": {
+      "start": "2026-08-07",
+      "end": "2026-09-01"
+     },
+     "written_pass": "2026-09-09",
+     "practical_reg": {
+      "start": "2026-09-21",
+      "end": "2026-10-19"
+     },
+     "practical_exam": {
+      "start": "2026-10-24",
+      "end": "2026-11-13"
+     },
+     "practical_pass": "2026-12-11"
+    }
+   ]
+  },
+  "qnet-2381": {
+   "cert_id": "qnet-2381",
+   "name": "산업안전산업기사",
+   "grade": "산업기사",
+   "kind": "exam",
+   "source": "qnet_tech",
+   "issuer": null,
+   "issuer_checked": true,
+   "aliases": [],
+   "related_depts": "대학 및 전문대학의 안전공학, 산업안전공학, 보건안전학 관련학과",
+   "ladder_key": null,
+   "subjects": {
+    "written": [
+     "산업재해 예방 및 안전보건교육",
+     "인간공학 및 위험성 평가·관리",
+     "기계·기구 및 설비 안전 관리",
+     "전기 및 화학설비 안전 관리",
+     "건설공사 안전 관리"
+    ],
+    "practical": [
+     "산업안전관리실무"
+    ]
+   },
+   "rounds": [
+    {
+     "round_id": 1041,
+     "impl_year": 2026,
+     "impl_seq": 1,
+     "label": "국가기술자격 기사 (2026년도 제1회)",
+     "written_reg": {
+      "start": "2026-01-12",
+      "end": "2026-01-15"
+     },
+     "written_reg_extra": {
+      "start": "2026-01-24",
+      "end": "2026-01-25"
+     },
+     "written_exam": {
+      "start": "2026-01-30",
+      "end": "2026-03-03"
+     },
+     "written_pass": "2026-03-11",
+     "practical_reg": {
+      "start": "2026-03-23",
+      "end": "2026-04-13"
+     },
+     "practical_exam": {
+      "start": "2026-04-18",
+      "end": "2026-05-06"
+     },
+     "practical_pass": "2026-06-05"
+    },
+    {
+     "round_id": 1040,
+     "impl_year": 2026,
+     "impl_seq": 2,
+     "label": "국가기술자격 기사 (2026년도 제2회)",
+     "written_reg": {
+      "start": "2026-04-20",
+      "end": "2026-04-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-05-03",
+      "end": "2026-05-04"
+     },
+     "written_exam": {
+      "start": "2026-05-09",
+      "end": "2026-05-29"
+     },
+     "written_pass": "2026-06-10",
+     "practical_reg": {
+      "start": "2026-06-22",
+      "end": "2026-07-13"
+     },
+     "practical_exam": {
+      "start": "2026-07-18",
+      "end": "2026-08-05"
+     },
+     "practical_pass": "2026-09-04"
+    },
+    {
+     "round_id": 1039,
+     "impl_year": 2026,
+     "impl_seq": 3,
+     "label": "국가기술자격 기사 (2026년도 제3회)",
+     "written_reg": {
+      "start": "2026-07-20",
+      "end": "2026-07-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-08-01",
+      "end": "2026-08-02"
+     },
+     "written_exam": {
+      "start": "2026-08-07",
+      "end": "2026-09-01"
+     },
+     "written_pass": "2026-09-09",
+     "practical_reg": {
+      "start": "2026-09-21",
+      "end": "2026-10-19"
+     },
+     "practical_exam": {
+      "start": "2026-10-24",
+      "end": "2026-11-13"
+     },
+     "practical_pass": "2026-12-11"
+    }
+   ]
+  },
+  "qnet-2900": {
+   "cert_id": "qnet-2900",
+   "name": "소방설비산업기사(기계분야)",
+   "grade": "산업기사",
+   "kind": "exam",
+   "source": "qnet_tech",
+   "issuer": null,
+   "issuer_checked": true,
+   "aliases": [],
+   "related_depts": "대학 및 전문대학의 소방학, 건축설비공학, 기계설비학, 가스냉동학, 공조냉동학 관련학과",
+   "ladder_key": null,
+   "subjects": {
+    "written": [
+     "소방원론",
+     "소방유체역학",
+     "소방관계법규",
+     "소방기계시설의 구조 및 원리"
+    ],
+    "practical": [
+     "소방기계시설 설계 및 시공 실무"
+    ]
+   },
+   "rounds": [
+    {
+     "round_id": 1044,
+     "impl_year": 2026,
+     "impl_seq": 1,
+     "label": "국가기술자격 기사 (2026년도 제1회)",
+     "written_reg": {
+      "start": "2026-01-12",
+      "end": "2026-01-15"
+     },
+     "written_reg_extra": {
+      "start": "2026-01-24",
+      "end": "2026-01-25"
+     },
+     "written_exam": {
+      "start": "2026-01-30",
+      "end": "2026-03-03"
+     },
+     "written_pass": "2026-03-11",
+     "practical_reg": {
+      "start": "2026-03-23",
+      "end": "2026-04-13"
+     },
+     "practical_exam": {
+      "start": "2026-04-18",
+      "end": "2026-05-06"
+     },
+     "practical_pass": "2026-06-05"
+    },
+    {
+     "round_id": 1043,
+     "impl_year": 2026,
+     "impl_seq": 2,
+     "label": "국가기술자격 기사 (2026년도 제2회)",
+     "written_reg": {
+      "start": "2026-04-20",
+      "end": "2026-04-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-05-03",
+      "end": "2026-05-04"
+     },
+     "written_exam": {
+      "start": "2026-05-09",
+      "end": "2026-05-29"
+     },
+     "written_pass": "2026-06-10",
+     "practical_reg": {
+      "start": "2026-06-22",
+      "end": "2026-07-13"
+     },
+     "practical_exam": {
+      "start": "2026-07-18",
+      "end": "2026-08-05"
+     },
+     "practical_pass": "2026-09-04"
+    },
+    {
+     "round_id": 1042,
+     "impl_year": 2026,
+     "impl_seq": 3,
+     "label": "국가기술자격 기사 (2026년도 제3회)",
+     "written_reg": {
+      "start": "2026-07-20",
+      "end": "2026-07-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-08-01",
+      "end": "2026-08-02"
+     },
+     "written_exam": {
+      "start": "2026-08-07",
+      "end": "2026-09-01"
+     },
+     "written_pass": "2026-09-09",
+     "practical_reg": {
+      "start": "2026-09-21",
+      "end": "2026-10-19"
+     },
+     "practical_exam": {
+      "start": "2026-10-24",
+      "end": "2026-11-13"
+     },
+     "practical_pass": "2026-12-11"
+    }
+   ]
+  },
+  "qnet-2910": {
+   "cert_id": "qnet-2910",
+   "name": "소방설비산업기사(전기분야)",
+   "grade": "산업기사",
+   "kind": "exam",
+   "source": "qnet_tech",
+   "issuer": null,
+   "issuer_checked": true,
+   "aliases": [],
+   "related_depts": "대학 및 전문대학의 소방학, 건축설비공학, 기계설비학, 가스냉동학, 공조냉동학 관련학과",
+   "ladder_key": null,
+   "subjects": {
+    "written": [
+     "소방원론",
+     "소방전기일반",
+     "소방관계법규",
+     "소방전기시설의 구조 및 원리"
+    ],
+    "practical": [
+     "소방전기시설설계 및 시공 실무"
+    ]
+   },
+   "rounds": [
+    {
+     "round_id": 1047,
+     "impl_year": 2026,
+     "impl_seq": 1,
+     "label": "국가기술자격 기사 (2026년도 제1회)",
+     "written_reg": {
+      "start": "2026-01-12",
+      "end": "2026-01-15"
+     },
+     "written_reg_extra": {
+      "start": "2026-01-24",
+      "end": "2026-01-25"
+     },
+     "written_exam": {
+      "start": "2026-01-30",
+      "end": "2026-03-03"
+     },
+     "written_pass": "2026-03-11",
+     "practical_reg": {
+      "start": "2026-03-23",
+      "end": "2026-04-13"
+     },
+     "practical_exam": {
+      "start": "2026-04-18",
+      "end": "2026-05-06"
+     },
+     "practical_pass": "2026-06-05"
+    },
+    {
+     "round_id": 1046,
+     "impl_year": 2026,
+     "impl_seq": 2,
+     "label": "국가기술자격 기사 (2026년도 제2회)",
+     "written_reg": {
+      "start": "2026-04-20",
+      "end": "2026-04-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-05-03",
+      "end": "2026-05-04"
+     },
+     "written_exam": {
+      "start": "2026-05-09",
+      "end": "2026-05-29"
+     },
+     "written_pass": "2026-06-10",
+     "practical_reg": {
+      "start": "2026-06-22",
+      "end": "2026-07-13"
+     },
+     "practical_exam": {
+      "start": "2026-07-18",
+      "end": "2026-08-05"
+     },
+     "practical_pass": "2026-09-04"
+    },
+    {
+     "round_id": 1045,
+     "impl_year": 2026,
+     "impl_seq": 3,
+     "label": "국가기술자격 기사 (2026년도 제3회)",
+     "written_reg": {
+      "start": "2026-07-20",
+      "end": "2026-07-23"
+     },
+     "written_reg_extra": {
+      "start": "2026-08-01",
+      "end": "2026-08-02"
+     },
+     "written_exam": {
+      "start": "2026-08-07",
+      "end": "2026-09-01"
+     },
+     "written_pass": "2026-09-09",
+     "practical_reg": {
+      "start": "2026-09-21",
+      "end": "2026-10-19"
+     },
+     "practical_exam": {
+      "start": "2026-10-24",
+      "end": "2026-11-13"
+     },
+     "practical_pass": "2026-12-11"
+    }
+   ]
+  },
+  "qnet-6921": {
+   "cert_id": "qnet-6921",
+   "name": "프로그래밍기능사",
+   "grade": "기능사",
+   "kind": "exam",
+   "source": "qnet_tech",
+   "issuer": null,
+   "issuer_checked": true,
+   "aliases": [],
+   "related_depts": null,
+   "ladder_key": "정보처리",
+   "subjects": {
+    "written": [
+     "프로그래밍 언어",
+     "응용SW기초기술",
+     "SQL 활용",
+     "정보시스템 기초기술"
+    ],
+    "practical": [
+     "기초프로그래밍 실무"
+    ]
+   },
+   "rounds": [
+    {
+     "round_id": 1052,
+     "impl_year": 2026,
+     "impl_seq": 1,
+     "label": "국가기술자격 기능사 (2026년도 제1회)",
+     "written_reg": {
+      "start": "2026-01-06",
+      "end": "2026-01-09"
+     },
+     "written_reg_extra": {
+      "start": "2026-01-14",
+      "end": "2026-01-15"
+     },
+     "written_exam": {
+      "start": "2026-01-20",
+      "end": "2026-01-24"
+     },
+     "written_pass": "2026-01-30",
+     "practical_reg": {
+      "start": "2026-02-02",
+      "end": "2026-03-09"
+     },
+     "practical_exam": {
+      "start": "2026-03-14",
+      "end": "2026-04-05"
+     },
+     "practical_pass": "2026-04-10"
+    },
+    {
+     "round_id": 1051,
+     "impl_year": 2026,
+     "impl_seq": 2,
+     "label": "국가기술자격 기능사 (2026년도 제2회)",
+     "written_reg": {
+      "start": "2026-03-16",
+      "end": "2026-03-20"
+     },
+     "written_reg_extra": {
+      "start": "2026-03-29",
+      "end": "2026-03-30"
+     },
+     "written_exam": {
+      "start": "2026-04-04",
+      "end": "2026-04-09"
+     },
+     "written_pass": "2026-04-22",
+     "practical_reg": {
+      "start": "2026-04-27",
+      "end": "2026-05-25"
+     },
+     "practical_exam": {
+      "start": "2026-05-30",
+      "end": "2026-06-14"
+     },
+     "practical_pass": "2026-06-26"
+    },
+    {
+     "round_id": 1048,
+     "impl_year": 2026,
+     "impl_seq": 0,
+     "label": "국가기술자격 기능사 (2026년도 제0회)",
+     "written_reg": null,
+     "written_reg_extra": null,
+     "written_exam": null,
+     "written_pass": null,
+     "practical_reg": {
+      "start": "2026-05-11",
+      "end": "2026-05-14"
+     },
+     "practical_exam": {
+      "start": "2026-06-13",
+      "end": "2026-06-24"
+     },
+     "practical_pass": "2026-07-10"
+    },
+    {
+     "round_id": 1050,
+     "impl_year": 2026,
+     "impl_seq": 3,
+     "label": "국가기술자격 기능사 (2026년도 제3회)",
+     "written_reg": {
+      "start": "2026-06-08",
+      "end": "2026-06-11"
+     },
+     "written_reg_extra": {
+      "start": "2026-06-21",
+      "end": "2026-06-22"
+     },
+     "written_exam": {
+      "start": "2026-06-27",
+      "end": "2026-07-02"
+     },
+     "written_pass": "2026-07-15",
+     "practical_reg": {
+      "start": "2026-07-27",
+      "end": "2026-08-24"
+     },
+     "practical_exam": {
+      "start": "2026-08-29",
+      "end": "2026-09-16"
+     },
+     "practical_pass": "2026-10-02"
+    },
+    {
+     "round_id": 1049,
+     "impl_year": 2026,
+     "impl_seq": 4,
+     "label": "국가기술자격 기능사 (2026년도 제4회)",
+     "written_reg": {
+      "start": "2026-08-24",
+      "end": "2026-08-27"
+     },
+     "written_reg_extra": {
+      "start": "2026-09-10",
+      "end": "2026-09-11"
+     },
+     "written_exam": {
+      "start": "2026-09-16",
+      "end": "2026-09-21"
+     },
+     "written_pass": "2026-10-07",
+     "practical_reg": {
+      "start": "2026-10-12",
+      "end": "2026-11-09"
+     },
+     "practical_exam": {
+      "start": "2026-11-14",
+      "end": "2026-12-02"
+     },
+     "practical_pass": "2026-12-11"
+    }
+   ]
+  },
+  "vendor-cisco-ccie": {
+   "cert_id": "vendor-cisco-ccie",
+   "name": "CCIE",
+   "grade": null,
+   "kind": "exam",
+   "source": "vendor",
+   "issuer": "Cisco",
+   "issuer_checked": false,
+   "aliases": [],
+   "related_depts": null,
+   "ladder_key": null,
+   "subjects": {
+    "written": [],
+    "practical": []
+   },
+   "rounds": []
+  },
+  "vendor-cisco-ccna": {
+   "cert_id": "vendor-cisco-ccna",
+   "name": "CCNA",
+   "grade": null,
+   "kind": "exam",
+   "source": "vendor",
+   "issuer": "Cisco",
+   "issuer_checked": false,
+   "aliases": [
+    "Cisco CCNA"
+   ],
+   "related_depts": null,
+   "ladder_key": null,
+   "subjects": {
+    "written": [],
+    "practical": []
+   },
+   "rounds": []
+  },
+  "vendor-cisco-ccnp": {
+   "cert_id": "vendor-cisco-ccnp",
+   "name": "CCNP",
+   "grade": null,
+   "kind": "exam",
+   "source": "vendor",
+   "issuer": "Cisco",
+   "issuer_checked": false,
+   "aliases": [],
+   "related_depts": null,
+   "ladder_key": null,
+   "subjects": {
+    "written": [],
+    "practical": []
+   },
+   "rounds": []
+  },
+  "vendor-ms-mcse": {
+   "cert_id": "vendor-ms-mcse",
+   "name": "MCSE",
+   "grade": null,
+   "kind": "exam",
+   "source": "vendor",
+   "issuer": "Microsoft",
+   "issuer_checked": false,
+   "aliases": [
+    "Microsoft Certified Systems Engineer"
+   ],
+   "related_depts": null,
+   "ladder_key": null,
+   "subjects": {
+    "written": [],
+    "practical": []
+   },
+   "rounds": []
+  },
+  "vendor-oracle-java": {
+   "cert_id": "vendor-oracle-java",
+   "name": "OCJP",
+   "grade": null,
+   "kind": "exam",
+   "source": "vendor",
+   "issuer": "Oracle",
+   "issuer_checked": false,
+   "aliases": [
+    "OJCP",
+    "Oracle Certified Java Programmer"
+   ],
+   "related_depts": null,
+   "ladder_key": null,
+   "subjects": {
+    "written": [],
+    "practical": []
+   },
+   "rounds": []
+  }
+ },
+ "eligibility": {
+  "기술사": {
+   "summary": null,
+   "paths": [
+    {
+     "label": "기사 자격을 취득한 후 응시하려는 종목이 속하는 직무분야(고용노동부령으로 정하는 유사 직무분야를 포함한다. 이하 “동일 및 유사 직무분야”라 한다)에서 4년 이상 실무에 종사한 사람",
+     "kind": "experience",
+     "judgeable": false
+    },
+    {
+     "label": "산업기사 자격을 취득한 후 응시하려는 종목이 속하는 동일 및 유사 직무분야에서 5년 이상 실무에 종사한 사람",
+     "kind": "experience",
+     "judgeable": false
+    },
+    {
+     "label": "기능사 자격을 취득한 후 응시하려는 종목이 속하는 동일 및 유사 직무분야에서 7년 이상 실무에 종사한 사람",
+     "kind": "experience",
+     "judgeable": false
+    },
+    {
+     "label": "응시하려는 종목과 관련된 학과로서 고용노동부장관이 정하는 학과(이하 “관련학과”라 한다)의 대학졸업자등으로서 졸업 후 응시하려는 종목이 속하는 동일 및 유사 직무분야에서 6년 이상 실무에 종사한 사람",
+     "kind": "experience",
+     "judgeable": false
+    },
+    {
+     "label": "응시하려는 종목이 속하는 동일 및 유사직무분야의 다른 종목의 기술사 등급의 자격을 취득한 사람",
+     "kind": "cert",
+     "judgeable": true
+    },
+    {
+     "label": "3년제 전문대학 관련학과 졸업자등으로서 졸업 후 응시하려는 종목이 속하는 동일 및 유사 직무분야에서 7년 이상 실무에 종사한 사람",
+     "kind": "experience",
+     "judgeable": false
+    },
+    {
+     "label": "2년제 전문대학 관련학과 졸업자등으로서 졸업 후 응시하려는 종목이 속하는 동일 및 유사 직무분야에서 8년 이상 실무에 종사한 사람",
+     "kind": "experience",
+     "judgeable": false
+    },
+    {
+     "label": "국가기술자격의 종목별로 기사의 수준에 해당하는 교육훈련을 실시하는 기관 중 고용노동부령으로 정하는 교육훈련기관의 기술훈련과정(이하 “기사 수준 기술훈련과정”이라 한다) 이수자로서 이수 후 응시하려는 종목이 속하는 동일 및 유사 직무분야에서 6년 이상 실무에 종사한 사람",
+     "kind": "experience",
+     "judgeable": false
+    },
+    {
+     "label": "국가기술자격의 종목별로 산업기사의 수준에 해당하는 교육훈련을 실시하는 기관 중 고용노동부령으로 정하는 교육훈련기관의 기술훈련과정(이하 “산업기사 수준 기술훈련과정” 이라 한다) 이수자로서 이수 후 동일 및 유사 직무분야에서 8년 이상 실무에 종사한 사람",
+     "kind": "experience",
+     "judgeable": false
+    },
+    {
+     "label": "응시하려는 종목이 속하는 동일 및 유사 직무분야에서 9년 이상 실무에 종사한 사람",
+     "kind": "experience",
+     "judgeable": false
+    },
+    {
+     "label": "외국에서 동일한 종목에 해당하는 자격을 취득한 사람",
+     "kind": "foreign",
+     "judgeable": false
+    }
+   ],
+   "definitions": [
+    {
+     "term": "졸업자등",
+     "text": "“졸업자등”이란 「초ㆍ중등교육법」 및 「고등교육법」에 따른 학교를 졸업한 사람 및 이와 같은 수준 이상의 학력이 있다고 인정되는 사람을 말한다. 다만, 대학(산업대학 등 수업연한이 4년 이상인 학교를 포함한다. 이하 “대학등”이라 한다) 및 대학원을 수료한 사람으로서 관련 학위를 취득하지 못한 사람은 “대학졸업자등”으로 보고, 대학등의 전 과정의 2분의 1 이상을 마친 사람은 “2년제 전문대학졸업자등”으로 본다."
+    },
+    {
+     "term": "졸업예정자",
+     "text": "“졸업예정자”란 국가기술자격 검정의 필기시험일(필기시험이 없거나 면제되는 경우에는 실기시험의 수험원서 접수마감일을 말한다. 이하 같다) 현재 「초ㆍ중등교육법」 및 「고등교육법」에 따라 정해진 학년 중 최종 학년에 재학 중인 사람을 말한다. 다만, 「학점인정 등에 관한 법률」 제7조에 따라 106학점 이상을 인정받은 사람(「학점인정 등에 관한 법률」에 따라 인정받은 학점 중 「고등교육법」 제2조제1호부터 제6호까지의 규정에 따른 대학 재학 중 취득한 학점을 전환하여 인정받은 학점 외의 학점이 18학점 이상 포함되어야 한다)은 대학졸업예정자로 보고, 81학점 이상을 인정받은 사람은 3년제 대학졸업예정자로 보며, 41학점 이상을 인정받은 사람은 2년제 대학졸업예정자로 본다."
+    },
+    {
+     "term": null,
+     "text": "「고등교육법」 제50조의2에 따른 전공심화과정의 학사학위를 취득한 사람은 대학졸업자로 보고, 그 졸업예정자는 대학졸업예정자로 본다."
+    },
+    {
+     "term": "이수자",
+     "text": "“이수자”란 기사 수준 기술훈련과정 또는 산업기사 수준 기술훈련과정을 마친 사람을 말한다."
+    },
+    {
+     "term": "이수예정자",
+     "text": "“이수예정자”란 국가기술자격 검정의 필기시험일 또는 최초 시험일 현재 기사 수준 기술훈련과정 또는 산업기사 수준 기술훈련과정에서 각 과정의 2분의 1을 초과하여 교육훈련을 받고 있는 사람을 말한다."
+    }
+   ],
+   "source_url": "https://www.q-net.or.kr/crf006.do?id=crf00603&tabIdx=0&gradeType=10&gSite=Q&gId=",
+   "checked_at": "2026-10-19"
+  },
+  "기능장": {
+   "summary": null,
+   "paths": [
+    {
+     "label": "응시하려는 종목이 속하는 동일 및 유사 직무분야의 산업기사 또는 기능사 자격을 취득한 후 「근로자직업능력 개발법」에 따라 설립된 기능대학의 기능장과정을 마친 이수자 또는 그 이수예정자",
+     "kind": "training",
+     "judgeable": false
+    },
+    {
+     "label": "산업기사 등급 이상의 자격을 취득한 후 응시하려는 종목이 속하는 동일 및 유사 직무분야에서 5년 이상 실무에 종사한 사람",
+     "kind": "experience",
+     "judgeable": false
+    },
+    {
+     "label": "기능사 자격을 취득한 후 응시하려는 종목이 속하는 동일 및 유사 직무분야에서 7년 이상 실무에 종사한 사람",
+     "kind": "experience",
+     "judgeable": false
+    },
+    {
+     "label": "응시하려는 종목이 속하는 동일 및 유사 직무분야에서 9년 이상 실무에 종사한 사람",
+     "kind": "experience",
+     "judgeable": false
+    },
+    {
+     "label": "응시하려는 종목이 속하는 동일 및 유사직무분야의 다른 종목의 기능장 등급의 자격을 취득한 사람",
+     "kind": "cert",
+     "judgeable": true
+    },
+    {
+     "label": "외국에서 동일한 종목에 해당하는 자격을 취득한 사람",
+     "kind": "foreign",
+     "judgeable": false
+    }
+   ],
+   "definitions": [
+    {
+     "term": "졸업자등",
+     "text": "“졸업자등”이란 「초ㆍ중등교육법」 및 「고등교육법」에 따른 학교를 졸업한 사람 및 이와 같은 수준 이상의 학력이 있다고 인정되는 사람을 말한다. 다만, 대학(산업대학 등 수업연한이 4년 이상인 학교를 포함한다. 이하 “대학등”이라 한다) 및 대학원을 수료한 사람으로서 관련 학위를 취득하지 못한 사람은 “대학졸업자등”으로 보고, 대학등의 전 과정의 2분의 1 이상을 마친 사람은 “2년제 전문대학졸업자등”으로 본다."
+    },
+    {
+     "term": "졸업예정자",
+     "text": "“졸업예정자”란 국가기술자격 검정의 필기시험일(필기시험이 없거나 면제되는 경우에는 실기시험의 수험원서 접수마감일을 말한다. 이하 같다) 현재 「초ㆍ중등교육법」 및 「고등교육법」에 따라 정해진 학년 중 최종 학년에 재학 중인 사람을 말한다. 다만, 「학점인정 등에 관한 법률」 제7조에 따라 106학점 이상을 인정받은 사람(「학점인정 등에 관한 법률」에 따라 인정받은 학점 중 「고등교육법」 제2조제1호부터 제6호까지의 규정에 따른 대학 재학 중 취득한 학점을 전환하여 인정받은 학점 외의 학점이 18학점 이상 포함되어야 한다)은 대학졸업예정자로 보고, 81학점 이상을 인정받은 사람은 3년제 대학졸업예정자로 보며, 41학점 이상을 인정받은 사람은 2년제 대학졸업예정자로 본다."
+    },
+    {
+     "term": null,
+     "text": "「고등교육법」 제50조의2에 따른 전공심화과정의 학사학위를 취득한 사람은 대학졸업자로 보고, 그 졸업예정자는 대학졸업예정자로 본다."
+    },
+    {
+     "term": "이수자",
+     "text": "“이수자”란 기사 수준 기술훈련과정 또는 산업기사 수준 기술훈련과정을 마친 사람을 말한다."
+    },
+    {
+     "term": "이수예정자",
+     "text": "“이수예정자”란 국가기술자격 검정의 필기시험일 또는 최초 시험일 현재 기사 수준 기술훈련과정 또는 산업기사 수준 기술훈련과정에서 각 과정의 2분의 1을 초과하여 교육훈련을 받고 있는 사람을 말한다."
+    }
+   ],
+   "source_url": "https://www.q-net.or.kr/crf006.do?id=crf00603&tabIdx=1&gradeType=20&gSite=Q&gId=",
+   "checked_at": "2026-10-19"
+  },
+  "기사": {
+   "summary": "전문대학 졸업(예정)자만으로는 응시할 수 없습니다. 산업기사 이상 자격 취득 후 같은 직무분야 실무 1년, 3년제 전문대학 관련학과 졸업 후 실무 1년, 2년제 졸업 후 실무 2년, 같은 직무분야 실무 4년 등이 필요합니다. 관련학과의 대학 졸업자나 졸업예정자(전공심화 학사학위 포함)는 바로 응시할 수 있습니다.",
+   "paths": [
+    {
+     "label": "산업기사 등급 이상의 자격을 취득한 후 응시하려는 종목이 속하는 동일 및 유사 직무분야에서 1년 이상 실무에 종사한 사람",
+     "kind": "experience",
+     "judgeable": false
+    },
+    {
+     "label": "기능사 자격을 취득한 후 응시하려는 종목이 속하는 동일 및 유사 직무분야에서 3년 이상 실무에 종사한 사람",
+     "kind": "experience",
+     "judgeable": false
+    },
+    {
+     "label": "응시하려는 종목이 속하는 동일 및 유사 직무분야의 다른 종목의 기사 등급 이상의 자격을 취득한 사람",
+     "kind": "cert",
+     "judgeable": true
+    },
+    {
+     "label": "관련학과의 대학졸업자등 또는 그 졸업예정자",
+     "kind": "education",
+     "judgeable": true
+    },
+    {
+     "label": "3년제 전문대학 관련학과 졸업자등으로서 졸업 후 응시하려는 종목이 속하는 동일 및 유사 직무분야에서 1년 이상 실무에 종사한 사람",
+     "kind": "experience",
+     "judgeable": false
+    },
+    {
+     "label": "2년제 전문대학 관련학과 졸업자등으로서 졸업 후 응시하려는 종목이 속하는 동일 유사 직무분야에서 2년 이상 실무에 종사한 사람",
+     "kind": "experience",
+     "judgeable": false
+    },
+    {
+     "label": "동일 및 유사 직무분야의 기사 수준 기술훈련과정 이수자 또는 그 이수예정자",
+     "kind": "training",
+     "judgeable": false
+    },
+    {
+     "label": "동일 및 유사 직무분야의 산업기사 수준 기술훈련과정 이수자로서 이수 후 응시하려는 종목이 속하는 동일 및 유사 직무분야에서 2년 이상 실무에 종사한 사람",
+     "kind": "experience",
+     "judgeable": false
+    },
+    {
+     "label": "응시하려는 종목이 속하는 동일 및 유사 직무분야에서 4년 이상 실무에 종사한 사람",
+     "kind": "experience",
+     "judgeable": false
+    },
+    {
+     "label": "외국에서 동일한 종목에 해당하는 자격을 취득한 사람",
+     "kind": "foreign",
+     "judgeable": false
+    }
+   ],
+   "definitions": [
+    {
+     "term": "졸업자등",
+     "text": "“졸업자등”이란 「초ㆍ중등교육법」 및 「고등교육법」에 따른 학교를 졸업한 사람 및 이와 같은 수준 이상의 학력이 있다고 인정되는 사람을 말한다. 다만, 대학(산업대학 등 수업연한이 4년 이상인 학교를 포함한다. 이하 “대학등”이라 한다) 및 대학원을 수료한 사람으로서 관련 학위를 취득하지 못한 사람은 “대학졸업자등”으로 보고, 대학등의 전 과정의 2분의 1 이상을 마친 사람은 “2년제 전문대학졸업자등”으로 본다."
+    },
+    {
+     "term": "졸업예정자",
+     "text": "“졸업예정자”란 국가기술자격 검정의 필기시험일(필기시험이 없거나 면제되는 경우에는 실기시험의 수험원서 접수마감일을 말한다. 이하 같다) 현재 「초ㆍ중등교육법」 및 「고등교육법」에 따라 정해진 학년 중 최종 학년에 재학 중인 사람을 말한다. 다만, 「학점인정 등에 관한 법률」 제7조에 따라 106학점 이상을 인정받은 사람(「학점인정 등에 관한 법률」에 따라 인정받은 학점 중 「고등교육법」 제2조제1호부터 제6호까지의 규정에 따른 대학 재학 중 취득한 학점을 전환하여 인정받은 학점 외의 학점이 18학점 이상 포함되어야 한다)은 대학졸업예정자로 보고, 81학점 이상을 인정받은 사람은 3년제 대학졸업예정자로 보며, 41학점 이상을 인정받은 사람은 2년제 대학졸업예정자로 본다."
+    },
+    {
+     "term": null,
+     "text": "「고등교육법」 제50조의2에 따른 전공심화과정의 학사학위를 취득한 사람은 대학졸업자로 보고, 그 졸업예정자는 대학졸업예정자로 본다."
+    },
+    {
+     "term": "이수자",
+     "text": "“이수자”란 기사 수준 기술훈련과정 또는 산업기사 수준 기술훈련과정을 마친 사람을 말한다."
+    },
+    {
+     "term": "이수예정자",
+     "text": "“이수예정자”란 국가기술자격 검정의 필기시험일 또는 최초 시험일 현재 기사 수준 기술훈련과정 또는 산업기사 수준 기술훈련과정에서 각 과정의 2분의 1을 초과하여 교육훈련을 받고 있는 사람을 말한다."
+    }
+   ],
+   "source_url": "https://www.q-net.or.kr/crf006.do?id=crf00603&tabIdx=2&gradeType=30&gSite=Q&gId=",
+   "checked_at": "2026-10-19"
+  },
+  "산업기사": {
+   "summary": "관련학과의 전문대학(2·3년제) 졸업자나 졸업예정자(필기시험일 현재 최종 학년 재학 중)부터 응시할 수 있습니다. 그 밖에 기능사 이상 자격 취득 후 같은 직무분야 실무 1년, 같은 직무분야 실무 2년, 다른 종목의 산업기사 이상 자격 취득자 등도 응시할 수 있습니다.",
+   "paths": [
+    {
+     "label": "기능사 등급 이상의 자격을 취득한 후 응시하려는 종목이 속하는 동일 및 유사 직무분야에 1년 이상 실무에 종사한 사람",
+     "kind": "experience",
+     "judgeable": false
+    },
+    {
+     "label": "응시하려는 종목이 속하는 동일 및 유사 직무분야의 다른 종목의 산업기사 등급 이상의 자격을 취득한 사람",
+     "kind": "cert",
+     "judgeable": true
+    },
+    {
+     "label": "관련학과의 2년제 또는 3년제 전문대학졸업자 등 또는 그 졸업예정자",
+     "kind": "education",
+     "judgeable": true
+    },
+    {
+     "label": "관련학과의 대학졸업자 등 또는 그 졸업예정자",
+     "kind": "education",
+     "judgeable": true
+    },
+    {
+     "label": "동일 및 유사 직무분야의 산업기사 수준 기술훈련과정 이수자 또는 그 이수예정자",
+     "kind": "training",
+     "judgeable": false
+    },
+    {
+     "label": "응시하려는 종목이 속하는 동일 및 유사 직무분야에서 2년 이상 실무에 종사한 사람",
+     "kind": "experience",
+     "judgeable": false
+    },
+    {
+     "label": "고용노동부령으로 정하는 기능경기대회 입상자",
+     "kind": "competition",
+     "judgeable": false
+    },
+    {
+     "label": "외국에서 동일한 종목에 해당하는 자격을 취득한 사람",
+     "kind": "foreign",
+     "judgeable": false
+    }
+   ],
+   "definitions": [
+    {
+     "term": "졸업자등",
+     "text": "“졸업자등”이란 「초ㆍ중등교육법」 및 「고등교육법」에 따른 학교를 졸업한 사람 및 이와 같은 수준 이상의 학력이 있다고 인정되는 사람을 말한다. 다만, 대학(산업대학 등 수업연한이 4년 이상인 학교를 포함한다. 이하 “대학등”이라 한다) 및 대학원을 수료한 사람으로서 관련 학위를 취득하지 못한 사람은 “대학졸업자등”으로 보고, 대학등의 전 과정의 2분의 1 이상을 마친 사람은 “2년제 전문대학졸업자등”으로 본다."
+    },
+    {
+     "term": "졸업예정자",
+     "text": "“졸업예정자”란 국가기술자격 검정의 필기시험일(필기시험이 없거나 면제되는 경우에는 실기시험의 수험원서 접수마감일을 말한다. 이하 같다) 현재 「초ㆍ중등교육법」 및 「고등교육법」에 따라 정해진 학년 중 최종 학년에 재학 중인 사람을 말한다. 다만, 「학점인정 등에 관한 법률」 제7조에 따라 106학점 이상을 인정받은 사람(「학점인정 등에 관한 법률」에 따라 인정받은 학점 중 「고등교육법」 제2조제1호부터 제6호까지의 규정에 따른 대학 재학 중 취득한 학점을 전환하여 인정받은 학점 외의 학점이 18학점 이상 포함되어야 한다)은 대학졸업예정자로 보고, 81학점 이상을 인정받은 사람은 3년제 대학졸업예정자로 보며, 41학점 이상을 인정받은 사람은 2년제 대학졸업예정자로 본다."
+    },
+    {
+     "term": null,
+     "text": "「고등교육법」 제50조의2에 따른 전공심화과정의 학사학위를 취득한 사람은 대학졸업자로 보고, 그 졸업예정자는 대학졸업예정자로 본다."
+    },
+    {
+     "term": "이수자",
+     "text": "“이수자”란 기사 수준 기술훈련과정 또는 산업기사 수준 기술훈련과정을 마친 사람을 말한다."
+    },
+    {
+     "term": "이수예정자",
+     "text": "“이수예정자”란 국가기술자격 검정의 필기시험일 또는 최초 시험일 현재 기사 수준 기술훈련과정 또는 산업기사 수준 기술훈련과정에서 각 과정의 2분의 1을 초과하여 교육훈련을 받고 있는 사람을 말한다."
+    }
+   ],
+   "source_url": "https://www.q-net.or.kr/crf006.do?id=crf00603&tabIdx=3&gradeType=31&gSite=Q&gId=",
+   "checked_at": "2026-10-19"
+  },
+  "서비스분야": {
+   "summary": "서비스분야 응시자격\n등급, 응시자격으로 구분된 서비스 분양 응시자격 안내표\n등급\n직업상담사1급\n사회조사분석사1급\n응시자격\n\n다음 각 호의 어느 하나에 해당하는 사람\n\n해당종목의 2급 자격을 취득한 후 해당실무에 2년 이상 종사한 사람\n해당실무에 3년 이상 종사한 사람\n등급\n직업상담사2급\n사회조사분석사2급\n응시자격\n\n제한없음\n\n등급\n컨벤션기획사1급\n응시자격\n\n다음 각 호의 어느 하나에 해당하는 사람\n\n해당종목의 2급 자격을 취득한 후 응시하려는 종목이 속하는 동일직무분야(별표2에 따른 유사직무분야를 포함한다.\n이하 “동일 및 유사직무분야\"라 한다)에서 3년 이상 실무에 종사한 사람\n응시하려는 종목이 속하는 동일 및 유사직무분야에서 4년 이상 실무에 종사한 사람\n외국에서 동일한 종목에 해당하는 자격을 취득한 사람\n등급\n컨벤션기획사2급\n응시자격\n\n제한없음\n\n등급\n소비자전문상담사1급\n응시자격\n\n다음 각 호의 어느 하나에 해당하는 사람\n\n해당종목의 2급 자격취득 후 소비자상담 실무경력 2년 이상인 사람\n소비자상담 관련실무경력 3년 이상인 사람\n외국에서 동일한 종목에 해당하는 자격을 취득한 사람\n등급\n소비자전문상담사2급\n응시자격\n\n제한없음\n\n등급\n임상심리사1급\n응시자격\n\n다음 각 호의 어느 하나에 해당하는 사람\n\n임상심리분야에서 2년 이상의 실습수련을 받은 경력(학위 취득 전의 실습수련 경력을 포함한다)이 있는 사람으로서 심리학 분야에서 석사학위 이상의 학위를 취득한 사람 및 취득 예정자\n임상심리분야에서 4년 이상의 실무에 종사한 경력(학위 취득 전의 실무 경력을 포함한다)이 있는 사람으로서 심리학 분야에서 석사학위 이상의 학위를 취득한 사람 및 취득 예정자\n임상심리사 2급 자격 취득 후 임상심리와 관련하여 5년 이상 실무에 종사한 사람\n외국에서 동일한 종목에 해당하는 자격을 취득한 사람\n등급\n임상심리사2급\n응시자격\n\n다음 각 호의 어느 하나에 해당하는 사람\n\n임상심리분야에서 1년 이상의 실습수련을 받은 경력(졸업 전의 실습수련 경력을 포함한다)이 있는 사람으로서 대학졸업자 및 그 졸업예정자\n임상심리분야에서 2년 이상의 실무에 종사한 경력(졸업 전의 실무 경력을 포함한다)이 있는 사람으로서 대학졸업자 및 그 졸업예정자\n외국에서 동일한 종목에 해당하는 자격을 취득한 사람\n등급\n텔레마케팅관리사,\n멀티미디어콘텐츠제작전문가,\n스포츠경영관리사,\n이러닝운영관리사\n응시자격\n\n제한없음\n\n등급\n국제의료관광코디네이터\n응시자격\n \n\n공인어학성적 기준요건을 충족하고, 다음 각 호의 어느 하나에 해당하는 사람\n\n \n\n보건의료 또는 관광분야의 학과로서 고용노동부장관이 정하는 학과(이하 \"관련학과\"라한다)의 대학졸업자 또는 졸업예정자\n2년제 전문대학 관련학과 졸업자 등으로서 졸업 후 보건의료 또는 관광분야에서 2년 이상 실무에 종사한 사람\n3년제 전문대학 관련학과 졸업자 등으로서 졸업 후 보건의료 또는 관광분야에서 1년 이상 실무에 종사한 사람\n보건의료 또는 관광분야에서 4년 이상 실무에 종사한 사람\n관련자격증(의사,간호사,보건교육사,관광통역안내사,컨벤션기획사 1·2급)을 취득한 사람\n\n  ※ 비고: 공인어학성적 기준요건(취득한 성적의 유효기간 내에 응시자격기준일이 포함되어 있어야 함)\n\n공인어학성적 기준요건\n영어\n시험명, 기준점수로 구분된 영어 기준요건 안내표\n시험명\tTOEIC\tTEPS\tTOEFL\tG-TELP\n(Level2)\tFLEX\tPELT\n(main)\tIELTS\nCBT\tIBT\n기준점수\t700점 이상\t\n\n340점 이상\n\n(18.05.12. 이전에 실시된 시험은625점 이상)\n\n\t197점 이상\t71점 이상\t65점 이상\t625점 이상\n(듣기/읽기)\t345점 이상\t7.0점 이상\n일본어\n시험명, 기준점수로 구분된 일본어 기준요건 안내표\n시험명\tJPT\t일검(NIKKEN)\tFLEX\tJLPT\n기준점수\t650점 이상\t700점 이상\t720점 이상\n(듣기/읽기)\t2급(N2) 이상\n중국어\n시험명, 기준점수로 구분된 중국어 기준요건 안내표\n시험명\tHSK\tFLEX\tBCT\tCPT\tTOP\n기준점수\t5급 이상\n(지필, IBT 모두 인정)과\n회화(HSKK) 중급 이상\n모두 합격\t700점 이상\n(듣기/읽기)\t\n\n듣기/읽기유형과\n\n말하기/쓰기 유형\n\n모두 5급 이상\n\n\t700점 이상\t고급 6급 이상\n기타 외국어\n시험명, 기준점수로 구분된 기타 외국어 기준요건 안내표\n시험명\t러시아어\t태국어, 베트남어,말레이·인도네시아어, 아랍어\nFLEX\tTORFL\tFLEX\n기준점수\t700점 이상 (듣기/읽기)\t2단계 이상\t600점 이상(듣기/읽기)\n기타사항\n“졸업자등”이란 「초ㆍ중등교육법」 및 「고등교육법」에 따른 학교를 졸업한 사람 및 이와 같은 수준 이상의 학력이 있다고 인정되는 사람을 말한다. 다만, 대학(산업대학 등\n수업연한이 4년 이상인 학교를 포함한다. 이하 “대학등”이라 한다) 및 대학원을 수료한 사람으로서 관련 학위를 취득하지 못한 사람은 “대학졸업자등”으로 보고,\n대학등의 전 과정의 2분의 1 이상을 마친 사람은 “2년제 전문대학졸업자등”으로 본다.\n“졸업예정자”란 국가기술자격 검정의 필기시험일(필기시험이 없거나 면제되는 경우에는 실기시험의 수험원서 접수마감일을 말한다. 이하 같다) 현재 「초ㆍ중등교육법」 및\n「고등교육법」에 따라 정해진 학년 중 최종 학년에 재학 중인 사람을 말한다. 다만, 「학점인정 등에 관한 법률」 제7조에 따라 106학점 이상을 인정받은 사람(「학점인정 등에 관한\n법률」에 따라 인정받은 학점 중 「고등교육법」 제2조제1호부터 제6호까지의 규정에 따른 대학 재학 중 취득한 학점을 전환하여 인정받은 학점 외의 학점이 18학점 이상 포함되어야\n한다)은 대학졸업예정자로 보고, 81학점 이상을 인정받은 사람은 3년제 대학졸업예정자로 보며, 41학점 이상을 인정받은 사람은 2년제 대학졸업예정자로 본다.\n「고등교육법」 제50조의2에 따른 전공심화과정의 학사학위를 취득한 사람은 대학졸업자로 보고, 그 졸업예정자는 대학졸업예정자로 본다.",
+   "paths": [],
+   "definitions": [],
+   "source_url": "https://www.q-net.or.kr/crf006.do?id=crf00603&tabIdx=5&gradeType=32&gSite=Q&gId=",
+   "checked_at": "2026-10-19"
+  },
+  "기능사": {
+   "summary": "응시 자격에 제한이 없습니다.",
+   "paths": [],
+   "definitions": [],
+   "source_url": "https://www.q-net.or.kr/crf006.do?id=crf00603&tabIdx=4&gradeType=40&gSite=Q&gId=",
+   "checked_at": "2026-10-19"
+  }
+ }
+}

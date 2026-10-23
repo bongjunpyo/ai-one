@@ -4,6 +4,26 @@
  */
 
 export interface paths {
+    "/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 서버 상태 확인 (배포·모니터링용)
+         * @description 인증 없음. DB에 `SELECT 1`을 보내 본다. DB가 안 돼도 200을 주고 `db: false`로 알린다(서버 프로세스 생존과 DB 상태를 나눠 보기 위해).
+         */
+        get: operations["getHealth"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/auth/email/code": {
         parameters: {
             query?: never;
@@ -58,7 +78,7 @@ export interface paths {
         put?: never;
         /**
          * 가입 (성공 시 바로 로그인)
-         * @description 개인정보 수집 동의는 필수(결정 41 → users.consent_privacy_at). AI 전송 동의는 선택(consent_ai_at, 시연 한정 기능).
+         * @description 개인정보 수집 동의는 필수(결정 41 → users.consent_privacy_at). AI 전송 동의는 선택(consent_ai_at) — 챗봇 질문을 OpenAI(미국)로 보내 답변을 받는 데 대한 동의. 동의하지 않으면 챗봇은 공지 검색 결과만(결정 42 개정 2026-10-20 · 이슈 #26).
          *     비밀번호 규칙: 8~64자, 영문과 숫자 포함.
          */
         post: operations["signup"];
@@ -547,7 +567,7 @@ export interface paths {
         put?: never;
         /**
          * AI ② — 활동 메모를 폼 초안으로 정리 (저장 안 함, 사용자가 확인 후 POST)
-         * @description FactChat 키가 없거나 consent_ai가 false면 503 `AI_DISABLED` → 빈 폼으로 진행(결정 42).
+         * @description 12-11 범위 밖(C2) — 결정 42 개정(2026-10-20)의 AI 사용처에 없음. 범위에 다시 넣을 때 AI 제공자를 정한다. AI 키가 없거나 consent_ai가 false면 503 `AI_DISABLED` → 빈 폼으로 진행.
          */
         post: operations["draftActivity"];
         delete?: never;
@@ -1248,6 +1268,37 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    getHealth: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 서버 응답 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "status": "ok",
+                     *       "db": true
+                     *     }
+                     */
+                    "application/json": {
+                        /** @enum {string} */
+                        status: "ok";
+                        /** @description DB SELECT 1 성공 여부 */
+                        db: boolean;
+                    };
+                };
+            };
+        };
+    };
     sendEmailCode: {
         parameters: {
             query?: never;
