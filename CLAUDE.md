@@ -13,7 +13,7 @@
 - 과제: **AI:ON 2026 경진대회** — 전문대 학생이 학과 → 직무 → 학기별 로드맵 → 자격증 → 캘린더로 학교 생활을 계획하고, 이수 체크·포트폴리오 PDF·학교 공지 챗봇까지 쓰는 웹 서비스. 11-06까지는 명지전문대만.
 - 팀 2명: **봉준표(jp, 팀장)** 백엔드·데이터·운영 / **이동제(dj)** 프론트·디자인.
 - 마감 고정: **11-06 중간보고서 · 12-11 최종보고서 · 12-18 본선**. 범위와 날짜는 [`docs/plan/`](docs/plan/2026-10-19-implementation-plan.html) §1·§2.
-- 스택: FastAPI + SQLAlchemy 2 + PostgreSQL 16 + Alembic(Docker) · 수집 파이프라인 Python · React 19 + Vite + TypeScript + Tailwind 4 · 사이트 Cloudflare Pages(futurenavi.stdrd.store), 백엔드 Pi(docker compose + Cloudflare 터널) · 챗봇 로컬 Gemma(지금은 jp 맥) · FactChat은 연결 검증만.
+- 스택: FastAPI + SQLAlchemy 2 + PostgreSQL 16 + Alembic(Docker) · 수집 파이프라인 Python · React 19 + Vite + TypeScript + Tailwind 4 · 사이트 Cloudflare Pages(fde.stdrd.store), 백엔드 Pi(docker compose + Cloudflare 터널) · 챗봇 로컬 Gemma(지금은 jp 맥) · FactChat은 연결 검증만.
 
 한 문장 — **판정은 코드가 하고, AI는 돕기만 한다. 판정할 수 있는 것만 판정하고, 추정은 "추정"이라고 쓴다.**
 
