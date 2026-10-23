@@ -5,7 +5,7 @@
 이 파일은 **이 저장소에서 일하는 두 사람과 모든 AI**가 따르는 협업 헌법이다.
 
 - 둘 다 이 파일을 먼저 읽는다. Claude Code는 자동으로 읽는다. **개인 `~/.claude/CLAUDE.md`보다 이 파일이 우선**한다.
-- 규칙의 근거가 되는 결정은 번호로 부른다(결정 1~43 · 명세 A1~A7·B1~B10 · 계획 C1~C20). 번호의 원천은 아래 "단일 진실 원천" 표에 있다.
+- 규칙의 근거가 되는 결정은 번호로 부른다(결정 1~43 · 명세 A1~A7·B1~B10 · 계획 C1~C29). 번호의 원천은 아래 "단일 진실 원천" 표에 있다.
 - **AI는 이 파일과 `.github/` · `.claude/` · `.githooks/`를 스스로 고치지 않는다.** 제안은 PR로 하고 승인은 팀장이 한다.
 
 ## 프로젝트 개요
@@ -13,7 +13,7 @@
 - 과제: **AI:ON 2026 경진대회** — 전문대 학생이 학과 → 직무 → 학기별 로드맵 → 자격증 → 캘린더로 학교 생활을 계획하고, 이수 체크·포트폴리오 PDF·학교 공지 챗봇까지 쓰는 웹 서비스. 11-06까지는 명지전문대만.
 - 팀 2명: **봉준표(jp, 팀장)** 백엔드·데이터·운영 / **이동제(dj)** 프론트·디자인.
 - 마감 고정: **11-06 중간보고서 · 12-11 최종보고서 · 12-18 본선**. 범위와 날짜는 [`docs/plan/`](docs/plan/2026-10-19-implementation-plan.html) §1·§2.
-- 스택: FastAPI + SQLAlchemy 2 + PostgreSQL 16 + Alembic(Docker) · 수집 파이프라인 Python · React 19 + Vite + TypeScript + Tailwind 4 · 프론트 Vercel, 백엔드 VM(docker compose + Caddy) · FactChat(학교 LLM, **시연 때만**).
+- 스택: FastAPI + SQLAlchemy 2 + PostgreSQL 16 + Alembic(Docker) · 수집 파이프라인 Python · React 19 + Vite + TypeScript + Tailwind 4 · 사이트 Cloudflare Pages(futurenavi.stdrd.store), 백엔드 Pi(docker compose + Cloudflare 터널) · 챗봇 로컬 Gemma(지금은 jp 맥) · FactChat은 연결 검증만.
 
 한 문장 — **판정은 코드가 하고, AI는 돕기만 한다. 판정할 수 있는 것만 판정하고, 추정은 "추정"이라고 쓴다.**
 
@@ -38,8 +38,8 @@
 
 | 사람 | 영역 | 책임 |
 |------|------|------|
-| **봉준표** (jp, 팀장) | [`server/`](server/) · [`pipeline/`](pipeline/) · [`data/`](data/) · [`tests/`](tests/) · Docker · 배포 | FastAPI·DB 스키마·마이그레이션 · 수집·적재 · 운영 VM · **머지** · 보고서 작성 |
-| **이동제** (dj) | [`web/`](web/) · Figma | React 화면·API 클라이언트·목·e2e · Vercel · 화면 캡처 |
+| **봉준표** (jp, 팀장) | [`server/`](server/) · [`pipeline/`](pipeline/) · [`data/`](data/) · [`tests/`](tests/) · Docker · 배포 | FastAPI·DB 스키마·마이그레이션 · 수집·적재 · 운영 서버(Pi) · **머지** · 보고서 작성 |
+| **이동제** (dj) | [`web/`](web/) · Figma | React 화면·API 클라이언트·목·e2e · Cloudflare Pages · 화면 캡처 |
 | 둘 다 | [`docs/`](docs/) | 명세·계획·결정 기록. 거버넌스 파일(이 문서·`.github/`·`.claude/`·`.githooks/`)은 팀장 승인 |
 
 | OS | 사람 |
@@ -90,7 +90,7 @@ gh pr create --fill
 
 ## 절대 하지 말 것
 
-1. **비밀 값 커밋** — `.env`, `DATA_GO_KR_KEY`, SMTP 비밀번호·앱 비밀번호, `JWT_SECRET`, FactChat 키, VM 접속 키. `pre-commit` 훅이 파일 이름으로 막지만 값을 코드에 적으면 못 막는다. 한 번 올라가면 히스토리에 남는다 — 키를 폐기하고 다시 받는 수밖에 없다.
+1. **비밀 값 커밋** — `.env`, `DATA_GO_KR_KEY`, SMTP 비밀번호·앱 비밀번호, `JWT_SECRET`, FactChat 키, TUNNEL_TOKEN, Pi SSH 키. `pre-commit` 훅이 파일 이름으로 막지만 값을 코드에 적으면 못 막는다. 한 번 올라가면 히스토리에 남는다 — 키를 폐기하고 다시 받는 수밖에 없다.
 2. **실제 학생 개인정보를 저장소에** — 이메일·학번·이름이 든 fixture, 로그 덤프, DB 덤프. 테스트와 시연은 가짜 계정으로.
 3. **`main`에 직접 push** — 전부 PR로. `pre-push` 훅이 거부한다.
 4. **`git push --force` · `git reset --hard` · `git branch -D`** — 되돌릴 수 없다. 필요하면 팀장에게.
@@ -99,8 +99,8 @@ gh pr create --fill
 7. **생성된 파일을 손으로 고치기** — `web/src/api/schema.d.ts`는 `npm run gen:api`로만. `uv.lock`·`package-lock.json`은 명령으로만.
 8. **남의 영역 수정** — 이슈나 PR 코멘트로 요청.
 9. **거버넌스 파일을 AI가 자동 수정** — `CLAUDE.md` · `.github/` · `.claude/` · `.githooks/`는 제안만.
-10. **운영 VM에서 `docker compose down -v`** — `-v`가 볼륨을 지워 사용자 DB가 통째로 날아간다. 로컬 개발 DB는 `pipeline.load`로 다시 만들 수 있지만 사용자 데이터는 못 돌린다. 컨테이너만 내리려면 `-v` 없이.
-11. **AI에게 판정을 맡기기** — 졸업 요건·응시 가능·과목↔자격 연결을 FactChat 답으로 정하지 않는다. AI는 문장 정리·검색·후보 제안까지 (결정 42, 제품 원칙 §1).
+10. **운영 서버(Pi)에서 `docker compose down -v`** — `-v`가 볼륨을 지워 사용자 DB가 통째로 날아간다. 로컬 개발 DB는 `pipeline.load`로 다시 만들 수 있지만 사용자 데이터는 못 돌린다. 컨테이너만 내리려면 `-v` 없이.
+11. **AI에게 판정을 맡기기** — 졸업 요건·응시 가능·과목↔자격 연결을 LLM(Gemma·FactChat) 답으로 정하지 않는다. AI는 문장 정리·검색·후보 제안까지 (결정 42, 제품 원칙 §1).
 
 ## 단일 진실 원천과 errata
 
@@ -115,7 +115,7 @@ gh pr create --fill
 | 결정 20~38 | [`docs/design/`](docs/design/) 2/5~5/5 |
 | 결정 39~43 | [`docs/research/2026-10-15-data-model-recommend.html`](docs/research/2026-10-15-data-model-recommend.html) §13 |
 | 명세 결정 A1~A7 · 기본값 B1~B10 | [`docs/api/index.html`](docs/api/index.html) §3 |
-| 계획 결정 C1~C20 · 작업·일정·담당 | [`docs/plan/2026-10-19-implementation-plan.html`](docs/plan/2026-10-19-implementation-plan.html) |
+| 계획 결정 C1~C29 · 작업·일정·담당 | [`docs/plan/2026-10-19-implementation-plan.html`](docs/plan/2026-10-19-implementation-plan.html) |
 | 화면 | Figma `NSgSXJ0HBRnSfnzeuK6X7Y` (프레임·컴포넌트 번호는 계획서 §9) |
 | 개발 환경 명령 | [`docs/dev-setup.md`](docs/dev-setup.md) |
 | 배포·운영 명령 | `docs/ops.md` (OPS-02에서 생김) |
@@ -134,7 +134,7 @@ fix(api): 회차 상태를 필기 접수 기준으로 (C19)
 docs(api): /chat 추가 — 요청·응답·429
 docs: errata — 학과 안내 자격 301종 → 298종 (자유전공 제외)
 test(web): calendar.monthGrid 6주 고정
-ops: 운영 compose · Caddy
+ops: 운영 compose · cloudflared
 chore: gitattributes — LF 통일
 ```
 
@@ -176,7 +176,7 @@ Windows에서 "LF will be replaced by CRLF" 경고가 보이면 `git add --renor
 
 인수인계 v2 §9와 설계 문서의 원칙이고 **코드와 화면 문구가 이를 어기면 안 된다.**
 
-1. **판정은 코드, AI는 보조.** 졸업 요건·응시 가능 시점·과목↔시험과목 연결은 결정론 규칙과 데이터로. FactChat은 문장 정리·검색 답변·후보 제안에만, 그것도 시연 때만(결정 42). 키가 없어도 모든 기능이 돌아야 한다.
+1. **판정은 코드, AI는 보조.** 졸업 요건·응시 가능 시점·과목↔시험과목 연결은 결정론 규칙과 데이터로. LLM은 문장 정리·검색 답변·후보 제안에만(결정 42 재개정 · C27). AI 서버가 꺼져 있으면 검색 결과만 보여 준다. 키가 없어도 모든 기능이 돌아야 한다.
 2. **판정할 수 있는 것만 판정한다.** 자료로 확인 못 하는 요건은 ✓를 내지 않고 안내만(`judged: false`). 규칙으로 찾은 연결은 "추정", 사람이 확인한 것만 "확정".
 3. **공식 서비스가 아니다.** 화면과 PDF에 "학교 공식 문서가 아님"과 데이터 기준일을 쓴다. 사용자가 입력한 이수·자격은 "자기 기재".
 4. **개인정보 최소화.** 학교 이메일·학과·입학년도·이수 과목·일정·자격 입력값만. 가입 때 동의, 탈퇴하면 전부 삭제(결정 41). 성적·적성은 받지 않는다.
