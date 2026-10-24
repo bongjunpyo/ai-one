@@ -31,6 +31,8 @@ jobs:
         working-directory: web
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # PR이 web/을 고쳤는지 base와 비교하려고
 
       - uses: actions/setup-node@v4
         with:
@@ -41,13 +43,23 @@ jobs:
       - name: 의존성
         run: npm ci
 
+      # web/을 고친 PR이면 실패, 명세만 바뀐 PR(jp)·main push면 경고만 — 명세 PR이 먼저고, 타입은 dj의 다음 web PR에서 맞춘다 (CLAUDE.md "계약 먼저")
       - name: 명세 ↔ 타입 동기화 (schema.d.ts는 npm run gen:api로만)
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           npm run gen:api
-          if ! git diff --exit-code -- src/api/schema.d.ts; then
-            echo "::error file=web/src/api/schema.d.ts::docs/api/openapi.yaml과 생성 타입이 다릅니다. web 폴더에서 npm run gen:api를 돌리고 schema.d.ts를 커밋하세요."
+          if git diff --quiet -- src/api/schema.d.ts; then
+            echo "schema.d.ts가 docs/api/openapi.yaml과 같아요."
+            exit 0
+          fi
+          git --no-pager diff --stat -- src/api/schema.d.ts
+          if [ "$EVENT" = "pull_request" ] && [ -n "$(git diff --name-only "$BASE_SHA"...HEAD -- .)" ]; then
+            echo "::error file=web/src/api/schema.d.ts::docs/api/openapi.yaml과 생성 타입이 달라요. web 폴더에서 npm run gen:api를 돌리고 schema.d.ts를 커밋하세요."
             exit 1
           fi
+          echo "::warning file=web/src/api/schema.d.ts::명세가 바뀌었어요. dj가 다음 web PR에서 npm run gen:api로 schema.d.ts를 맞춰야 해요."
 
       - name: 린트
         run: npm run lint
