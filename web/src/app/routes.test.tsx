@@ -8,10 +8,13 @@ resetMockDb();
 const me = meOf(db.users[0]);
 
 describe("로그인 가드", () => {
-  test("로그아웃 상태로 /roadmap → /?next=/roadmap", async () => {
+  test("로그아웃 상태로 /roadmap → /?login=1&next=/roadmap (로그인 모달이 열림)", async () => {
     const { router } = renderRoute("/roadmap?dept=mjc-itc");
     await waitFor(() => expect(router.state.location.pathname).toBe("/"));
-    expect(new URLSearchParams(router.state.location.search).get("next")).toBe("/roadmap?dept=mjc-itc");
+    const sp = new URLSearchParams(router.state.location.search);
+    expect(sp.get("next")).toBe("/roadmap?dept=mjc-itc");
+    expect(sp.get("login")).toBe("1");
+    expect(await screen.findByRole("dialog", { name: "로그인" })).toBeInTheDocument();
   });
 
   test("로그인 상태로 / → /roadmap (C4: 홈 없음)", async () => {
