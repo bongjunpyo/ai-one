@@ -1,0 +1,48 @@
+# 운영 서버(Pi) 전용 — 계획 OPS-02 · C21 · C26. 개발은 docker-compose.yml
+# 사용: docker compose -f docker-compose.prod.yml <명령>
+# 비밀 값은 저장소 루트 .env(Pi에만, 커밋 금지): POSTGRES_PASSWORD · DATABASE_URL · JWT_SECRET · COOKIE_SECURE · SMTP_* · TUNNEL_TOKEN
+# 경고: 이 서버에서 `down -v` 금지 — 볼륨이 지워져 사용자 DB가 사라진다
+name: ai-one
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg16   # PostgreSQL 16 + pgvector (C23, arm64)
+    environment:
+      POSTGRES_USER: aione
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env에 POSTGRES_PASSWORD가 필요하다}
+      POSTGRES_DB: aione
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # 호스트 포트 없음 — 컨테이너끼리만
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aione -d aione"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build: .
+    working_dir: /app
+    command: uvicorn server.main:app --host 0.0.0.0 --port 8000 --workers 2
+    volumes:
+      - .:/app                            # Pi에 clone한 저장소 — 갱신은 git pull
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:8000:8000"             # Pi 안에서만 (curl 확인용). 외부는 터널로
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  cloudflared:                            # 터널 — TUNNEL_TOKEN을 채운 뒤 `--profile tunnel`로 켠다
+    image: cloudflare/cloudflared:2026.10.0
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on:
+      - api
+    restart: unless-stopped
+    profiles: ["tunnel"]
+
+volumes:
+  pgdata:

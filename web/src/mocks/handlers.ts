@@ -1,0 +1,310 @@
+// MSW 핸들러 — 명세 1부(화면 01~05) 경로 전부 + /health. 오류 코드·상태는 명세 표 그대로.
+import { http, HttpResponse, type JsonBodyType } from "msw";
+import {
+  buildRoadmap, catalog, certDetail, certRounds, certBrief, dayLoads, daysBetween, deptCertCards, getDept, jobKey, listDepts,
+  listJobs, MOCK_TODAY, resolveEntryYear, searchCerts,
+} from "./catalog";
+import { currentUser, db, meOf, MOCK_CODE, session, type MockUser } from "./state";
+import type { CalendarEvent, DateRange, EventInput, EventPatch } from "@/api/types";
+
+const P = (p: string) => `*/api/v1${p}`;
+const ok = (body: JsonBodyType, status = 200) => HttpResponse.json(body, { status });
+const noContent = () => new HttpResponse(null, { status: 204 });
+const err = (status: number, code: string, message: string, extra: { fields?: Record<string, string>; details?: Record<string, unknown> } = {}) =>
+  HttpResponse.json({ error: { code, message, ...extra } }, { status });
+const unauth = () => err(401, "UNAUTHENTICATED", "로그인이 필요해요.");
+const notFound = () => err(404, "NOT_FOUND", "찾을 수 없습니다.");
+const body = async <T,>(req: Request): Promise<Partial<T>> => ((await req.json().catch(() => ({}))) ?? {}) as Partial<T>;
+const num = (v: string | null) => (v === null || v === "" ? undefined : Number(v));
+
+const SCHOOL = { school_id: catalog.school.school_id, name: catalog.school.name };
+const domainOk = (email: string) => catalog.school.email_domains.some((d) => email.toLowerCase().endsWith(`@${d}`));
+const strong = (pw: string) => pw.length >= 8 && pw.length <= 64 && /[A-Za-z]/.test(pw) && /\d/.test(pw);
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const verifyToken = (purpose: string, email: string) => `mock-verify:${purpose}:${email.toLowerCase()}`;
+const parseVerify = (t: string | undefined, purpose: string) => {
+  const m = t?.match(/^mock-verify:(signup|reset_password):(.+)$/);
+  return m && m[1] === purpose ? m[2] : null;
+};
+
+/** 학과·연도·직무 쿼리를 해석한다. 잘못된 직무면 INVALID_JOB 응답. */
+function catalogQuery(url: URL, deptId: string, u: MockUser) {
+  const dept = getDept(deptId);
+  if (!dept) return { error: notFound() } as const;
+  const entryYear = resolveEntryYear(dept, num(url.searchParams.get("entry_year")), u.dept_id === deptId ? u.entry_year : null);
+  if (entryYear === null) return { error: err(400, "INVALID_ENTRY_YEAR", "그 입학년도의 교육과정이 없어요.") } as const;
+  const jobParam = url.searchParams.get("job");
+  const job = jobParam ? listJobs(deptId, entryYear).find((j) => j.job_key === jobKey(jobParam)) ?? null : null;
+  if (jobParam && !job) return { error: err(400, "INVALID_JOB", "이 학과에 없는 직무예요.") } as const;
+  return { dept, entryYear, job } as const;
+}
+
+const range = (r: DateRange | null | undefined) => (r ? { start: r.start, end: r.end } : null);
+const eventsOf = (u: MockUser) => db.events.filter((e) => e.user_id === u.user_id);
+
+/** 일정 검증 (명세 POST /me/events · B9). 성공하면 저장할 필드를 돌려준다. */
+function validateEvent(kind: "cert" | "project", b: Partial<EventInput>) {
+  const fields: Record<string, string> = {};
+  if (kind === "project" && !b.title?.trim()) fields.title = "프로젝트 이름을 적어 주세요.";
+  if (b.period && b.period.end < b.period.start) fields["period.end"] = "종료일이 시작일보다 빠릅니다.";
+  if (b.round_id != null && !b.round_phase) fields.round_phase = "회차를 고르면 필기/실기를 정해 주세요.";
+  let keyDate = b.key_date ?? null;
+  let round: CalendarEvent["round"] = null;
+  let cert = null;
+  if (kind === "cert") {
+    if (b.cert_id) {
+      cert = certBrief(b.cert_id);
+      if (!cert) return { error: err(400, "INVALID_CERT", "없는 자격증이에요.") };
+    }
+    if (b.round_id != null && b.round_phase && b.cert_id) {
+      const r = certRounds(b.cert_id, {}).find((x) => x.round_id === b.round_id);
+      if (!r) return { error: err(400, "INVALID_ROUND", "그 자격증의 회차가 아니에요.") };
+      const exam = b.round_phase === "written" ? r.written_exam : r.practical_exam;
+      if (!keyDate) keyDate = exam?.start ?? null;
+      else if (exam && (keyDate < exam.start || keyDate > exam.end)) return { error: err(400, "DATE_OUTSIDE_ROUND", "응시일이 회차 시험 기간 밖이에요.") };
+      round = { round_id: r.round_id, label: r.label, phase: b.round_phase };
+    }
+  } else if (b.cert_id || b.round_id) return { error: err(400, "VALIDATION_FAILED", "프로젝트에는 자격증·회차를 넣을 수 없어요.") };
+  if (!b.period && !keyDate) fields.period = "기간이나 날짜 중 하나는 필요해요.";
+  if (Object.keys(fields).length) return { error: err(400, "VALIDATION_FAILED", "입력값을 확인해 주세요.", { fields }) };
+  const title = b.title?.trim() || (cert ? `${cert.name} 준비` : "");
+  return { value: { title, cert, round, period: range(b.period), key_date: keyDate, memo: b.memo ?? null } };
+}
+
+export const handlers = [
+  http.get(P("/health"), () => ok({ status: "ok", db: true })),
+
+  // ── auth ──
+  http.post(P("/auth/email/code"), async ({ request }) => {
+    const b = await body<{ email: string; purpose: string }>(request);
+    const email = (b.email ?? "").trim().toLowerCase();
+    if (!EMAIL_RE.test(email)) return err(400, "VALIDATION_FAILED", "입력값을 확인해 주세요.", { fields: { email: "이메일 형식이 아니에요." } });
+    if (!domainOk(email)) return err(400, "SCHOOL_NOT_SUPPORTED", "학교 이메일만 쓸 수 있어요.");
+    if (b.purpose === "signup" && db.users.some((u) => u.email === email)) return err(409, "EMAIL_TAKEN", "이미 가입한 이메일이에요.");
+    const key = `${b.purpose}:${email}`;
+    const prev = db.codes.get(key);
+    const wait = prev ? 60 - Math.floor((Date.now() - prev.sentAt) / 1000) : 0;
+    if (wait > 0) return err(429, "RESEND_TOO_SOON", "잠시 후 다시 받을 수 있어요.", { details: { retry_after: wait } });
+    db.codes.set(key, { attempts: 0, sentAt: Date.now() });
+    return ok({ school: SCHOOL, expires_in: 600, resend_after: 60 });
+  }),
+  http.post(P("/auth/email/verify"), async ({ request }) => {
+    const b = await body<{ email: string; purpose: string; code: string }>(request);
+    const email = (b.email ?? "").trim().toLowerCase();
+    const rec = db.codes.get(`${b.purpose}:${email}`);
+    if (!rec) return err(410, "CODE_EXPIRED", "인증번호가 만료됐어요. 다시 받아 주세요.");
+    if (rec.attempts >= 5) return err(429, "CODE_LOCKED", "잠시 후 다시 시도해 주세요.", { details: { retry_after: 900 } });
+    if (b.code !== MOCK_CODE) {
+      rec.attempts += 1;
+      return err(400, "CODE_INVALID", "인증번호가 맞지 않아요.", { details: { attempts_left: Math.max(0, 5 - rec.attempts) } });
+    }
+    const res: Record<string, unknown> = { verify_token: verifyToken(b.purpose ?? "", email), expires_in: 1800, school: SCHOOL };
+    if (b.purpose === "signup") {
+      res.departments = listDepts();
+      res.entry_years = [...new Set(catalog.depts.flatMap((d) => d.entry_years))].sort();
+    }
+    return ok(res as JsonBodyType);
+  }),
+  http.post(P("/auth/signup"), async ({ request }) => {
+    const b = await body<{ verify_token: string; password: string; dept_id: string; entry_year: number; cur_year: number | null; cur_semester: 1 | 2 | null; consent_privacy: boolean; consent_ai: boolean }>(request);
+    const email = parseVerify(b.verify_token, "signup");
+    if (!email) return err(401, "VERIFY_TOKEN_INVALID", "인증이 만료됐어요. 처음부터 다시 해 주세요.");
+    if (b.consent_privacy !== true) return err(400, "CONSENT_REQUIRED", "개인정보 수집·이용에 동의해 주세요.");
+    if (!strong(b.password ?? "")) return err(400, "WEAK_PASSWORD", "비밀번호는 8~64자, 영문과 숫자를 함께 넣어 주세요.");
+    const dept = getDept(b.dept_id ?? "");
+    if (!dept) return err(400, "INVALID_DEPT", "학과를 다시 골라 주세요.");
+    if (db.users.some((u) => u.email === email)) return err(409, "EMAIL_TAKEN", "이미 가입한 이메일이에요.");
+    const u: MockUser = {
+      user_id: db.nextUserId++, email, password: b.password!, dept_id: dept.dept_id, entry_year: b.entry_year ?? Math.max(...dept.entry_years),
+      cur_year: b.cur_year ?? null, cur_semester: b.cur_semester ?? null, target_job: null, consent_ai: !!b.consent_ai,
+      created_at: new Date().toISOString(), completed: [], writtenPassed: [],
+    };
+    db.users.push(u);
+    session.set(u.user_id);
+    return ok(meOf(u), 201);
+  }),
+  http.post(P("/auth/login"), async ({ request }) => {
+    const b = await body<{ email: string; password: string }>(request);
+    const fields: Record<string, string> = {};
+    if (!b.email) fields.email = "이메일을 입력해 주세요.";
+    if (!b.password) fields.password = "비밀번호를 입력해 주세요.";
+    if (Object.keys(fields).length) return err(400, "VALIDATION_FAILED", "입력값을 확인해 주세요.", { fields });
+    const email = b.email!.trim().toLowerCase();
+    const fails = db.failedLogins.get(email) ?? 0;
+    if (fails >= 5) return err(429, "LOGIN_LOCKED", "로그인을 여러 번 실패했어요. 15분 뒤 다시 시도해 주세요.", { details: { retry_after: 900 } });
+    const u = db.users.find((x) => x.email === email);
+    if (!u || u.password !== b.password) {
+      db.failedLogins.set(email, fails + 1);
+      return err(401, "INVALID_CREDENTIALS", "이메일 또는 비밀번호가 맞지 않아요.");
+    }
+    db.failedLogins.delete(email);
+    session.set(u.user_id);
+    return ok(meOf(u));
+  }),
+  http.post(P("/auth/refresh"), () => (currentUser() ? noContent() : err(401, "REFRESH_INVALID", "다시 로그인해 주세요."))),
+  http.post(P("/auth/logout"), () => {
+    session.set(null);
+    return noContent();
+  }),
+  http.post(P("/auth/password/reset"), async ({ request }) => {
+    const b = await body<{ verify_token: string; new_password: string }>(request);
+    const email = parseVerify(b.verify_token, "reset_password");
+    const u = email ? db.users.find((x) => x.email === email) : undefined;
+    if (!u) return err(401, "VERIFY_TOKEN_INVALID", "인증이 만료됐어요. 처음부터 다시 해 주세요.");
+    if (!strong(b.new_password ?? "")) return err(400, "WEAK_PASSWORD", "비밀번호는 8~64자, 영문과 숫자를 함께 넣어 주세요.");
+    u.password = b.new_password!;
+    session.set(null);
+    return noContent();
+  }),
+
+  // ── me ──
+  http.get(P("/me"), () => {
+    const u = currentUser();
+    return u ? ok(meOf(u)) : unauth();
+  }),
+  http.patch(P("/me"), async ({ request }) => {
+    const u = currentUser();
+    if (!u) return unauth();
+    const b = await body<{ dept_id: string; entry_year: number; cur_year: number | null; cur_semester: 1 | 2 | null; target_job: string | null; consent_ai: boolean }>(request);
+    const deptId = b.dept_id ?? u.dept_id;
+    const dept = getDept(deptId);
+    if (!dept) return err(400, "INVALID_DEPT", "학과를 다시 골라 주세요.");
+    const entryYear = b.entry_year ?? u.entry_year;
+    if (!dept.entry_years.includes(entryYear)) return err(400, "INVALID_ENTRY_YEAR", "그 입학년도의 교육과정이 없어요.");
+    const jobs = listJobs(deptId, entryYear);
+    if (b.target_job != null && !jobs.some((j) => j.job_key === jobKey(b.target_job!))) return err(400, "INVALID_JOB", "이 학과에 없는 직무예요.");
+    Object.assign(u, {
+      dept_id: deptId, entry_year: entryYear,
+      ...(b.cur_year !== undefined && { cur_year: b.cur_year }),
+      ...(b.cur_semester !== undefined && { cur_semester: b.cur_semester }),
+      ...(b.consent_ai !== undefined && { consent_ai: b.consent_ai }),
+    });
+    if (b.target_job !== undefined) u.target_job = b.target_job === null ? null : jobKey(b.target_job);
+    else if (u.target_job && !jobs.some((j) => j.job_key === u.target_job)) u.target_job = null; // 학과를 바꾸면 없는 직무는 비운다
+    return ok(meOf(u));
+  }),
+  http.delete(P("/me"), async ({ request }) => {
+    const u = currentUser();
+    if (!u) return unauth();
+    const b = await body<{ password: string }>(request);
+    if (b.password !== u.password) return err(401, "INVALID_CREDENTIALS", "비밀번호가 맞지 않아요.");
+    db.users = db.users.filter((x) => x.user_id !== u.user_id);
+    db.events = db.events.filter((e) => e.user_id !== u.user_id);
+    session.set(null);
+    return noContent();
+  }),
+  http.put(P("/me/password"), async ({ request }) => {
+    const u = currentUser();
+    if (!u) return unauth();
+    const b = await body<{ current_password: string; new_password: string }>(request);
+    if (b.current_password !== u.password) return err(401, "INVALID_CREDENTIALS", "현재 비밀번호가 맞지 않아요.");
+    if (!strong(b.new_password ?? "")) return err(400, "WEAK_PASSWORD", "비밀번호는 8~64자, 영문과 숫자를 함께 넣어 주세요.");
+    u.password = b.new_password!;
+    return noContent();
+  }),
+
+  // ── catalog ──
+  http.get(P("/depts"), ({ request }) => (currentUser() ? ok({ items: listDepts(new URL(request.url).searchParams.get("program") ?? undefined) }) : unauth())),
+  http.get(P("/depts/:deptId/jobs"), ({ request, params }) => {
+    const u = currentUser();
+    if (!u) return unauth();
+    const q = catalogQuery(new URL(request.url), String(params.deptId), u);
+    if ("error" in q) return q.error;
+    return ok({ dept_id: q.dept.dept_id, entry_year: q.entryYear, items: listJobs(q.dept.dept_id, q.entryYear) });
+  }),
+  http.get(P("/depts/:deptId/roadmap"), ({ request, params }) => {
+    const u = currentUser();
+    if (!u) return unauth();
+    const q = catalogQuery(new URL(request.url), String(params.deptId), u);
+    if ("error" in q) return q.error;
+    const mine = u.dept_id === q.dept.dept_id;
+    return ok(buildRoadmap(q.dept, q.entryYear, q.job, (id) => (mine && u.completed.includes(id) ? "completed" : null)));
+  }),
+  http.get(P("/depts/:deptId/certs"), ({ request, params }) => {
+    const u = currentUser();
+    if (!u) return unauth();
+    const q = catalogQuery(new URL(request.url), String(params.deptId), u);
+    if ("error" in q) return q.error;
+    const { items, note } = deptCertCards(q.dept, q.entryYear, q.job, (id) => u.writtenPassed.includes(id));
+    return ok({ dept_id: q.dept.dept_id, entry_year: q.entryYear, job: q.job, note, items });
+  }),
+  http.get(P("/certs"), ({ request }) => (currentUser() ? ok({ items: searchCerts(new URL(request.url).searchParams.get("q") ?? "") }) : unauth())),
+  http.get(P("/certs/:certId"), ({ request, params }) => {
+    const u = currentUser();
+    if (!u) return unauth();
+    const url = new URL(request.url);
+    const deptId = url.searchParams.get("dept_id");
+    let ctx: { dept: ReturnType<typeof getDept>; entryYear: number | null; job: ReturnType<typeof listJobs>[number] | null } = { dept: null, entryYear: null, job: null };
+    if (deptId) {
+      const q = catalogQuery(url, deptId, u);
+      if ("error" in q) return q.error;
+      ctx = q;
+    }
+    const d = certDetail(String(params.certId), { ...ctx, year: num(url.searchParams.get("year")) });
+    return d ? ok(d) : notFound();
+  }),
+  http.get(P("/certs/:certId/rounds"), ({ request, params }) => {
+    if (!currentUser()) return unauth();
+    const id = String(params.certId);
+    if (!catalog.certs[id]) return notFound();
+    const url = new URL(request.url);
+    return ok({ cert_id: id, items: certRounds(id, { year: num(url.searchParams.get("year")), upcoming: url.searchParams.get("upcoming") === "true" }, MOCK_TODAY) });
+  }),
+
+  // ── calendar ──
+  http.get(P("/me/events"), ({ request }) => {
+    const u = currentUser();
+    if (!u) return unauth();
+    const url = new URL(request.url);
+    const from = url.searchParams.get("from");
+    const to = url.searchParams.get("to");
+    const kind = url.searchParams.get("kind");
+    if (!from || !to || to < from) return err(400, "VALIDATION_FAILED", "입력값을 확인해 주세요.", { fields: { to: "기간을 확인해 주세요." } });
+    if (daysBetween(from, to) > 92) return err(400, "RANGE_TOO_LONG", "한 번에 92일까지 볼 수 있어요.");
+    const all = eventsOf(u).filter((e) => !kind || e.kind === kind);
+    const events = all
+      .filter((e) => (e.period && e.period.start <= to && from <= e.period.end) || (e.key_date && from <= e.key_date && e.key_date <= to))
+      .sort((a, b) => (a.period?.start ?? a.key_date ?? "").localeCompare(b.period?.start ?? b.key_date ?? ""))
+      .map(({ user_id: _u, ...e }) => e);
+    return ok({ from, to, events, days: dayLoads(all, from, to) });
+  }),
+  http.post(P("/me/events"), async ({ request }) => {
+    const u = currentUser();
+    if (!u) return unauth();
+    const b = await body<EventInput>(request);
+    if (b.kind !== "cert" && b.kind !== "project") return err(400, "VALIDATION_FAILED", "입력값을 확인해 주세요.", { fields: { kind: "종류를 골라 주세요." } });
+    const v = validateEvent(b.kind, b);
+    if ("error" in v) return v.error!;
+    const now = new Date().toISOString();
+    const e = { event_id: db.nextEventId++, kind: b.kind, ...v.value, created_at: now, updated_at: now, user_id: u.user_id };
+    db.events.push(e);
+    const { user_id: _u, ...out } = e;
+    return ok(out, 201);
+  }),
+  http.patch(P("/me/events/:eventId"), async ({ request, params }) => {
+    const u = currentUser();
+    if (!u) return unauth();
+    const e = eventsOf(u).find((x) => x.event_id === Number(params.eventId));
+    if (!e) return notFound();
+    const patch = await body<EventPatch>(request);
+    const merged: Partial<EventInput> = {
+      title: patch.title ?? e.title, cert_id: patch.cert_id !== undefined ? patch.cert_id : e.cert?.cert_id ?? null,
+      round_id: patch.round_id !== undefined ? patch.round_id : e.round?.round_id ?? null,
+      round_phase: patch.round_phase !== undefined ? patch.round_phase : e.round?.phase ?? null,
+      period: patch.period !== undefined ? patch.period : e.period, key_date: patch.key_date !== undefined ? patch.key_date : e.key_date,
+      memo: patch.memo !== undefined ? patch.memo : e.memo,
+    };
+    const v = validateEvent(e.kind, merged);
+    if ("error" in v) return v.error!;
+    Object.assign(e, v.value, { updated_at: new Date().toISOString() });
+    const { user_id: _u, ...out } = e;
+    return ok(out);
+  }),
+  http.delete(P("/me/events/:eventId"), ({ params }) => {
+    const u = currentUser();
+    if (!u) return unauth();
+    const before = db.events.length;
+    db.events = db.events.filter((x) => !(x.user_id === u.user_id && x.event_id === Number(params.eventId)));
+    return db.events.length < before ? noContent() : notFound();
+  }),
+];

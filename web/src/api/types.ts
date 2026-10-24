@@ -1,10 +1,10 @@
 // 명세(docs/api/openapi.yaml)에서 생성한 타입의 짧은 이름.
 // schema.d.ts는 `npm run gen:api`로만 바꾼다 — 손으로 고치지 않는다 (CLAUDE.md 절대 하지 말 것 §7).
-import type { components, paths } from "./schema";
+import type { components, operations, paths } from "./schema";
 
 type S = components["schemas"];
 
-export type { paths };
+export type { operations, paths };
 
 export type ApiErrorBody = S["Error"];
 export type DateRange = S["DateRange"];

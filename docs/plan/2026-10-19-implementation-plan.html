@@ -113,7 +113,7 @@
 <div class="tbl"><table>
 <tr><th>주</th><th>날짜</th><th><span class="who jp">jp</span> 백엔드·데이터·운영</th><th><span class="who dj">dj</span> 프론트·디자인</th><th>함께</th></tr>
 <tr><td>W1</td><td>10-19 월 ~ 10-25 일</td><td>T0 병합 · BE-01 골격 · BE-02 마이그레이션 0006 · DATA-01 메일 경로 · BE-03 보안·메일러 · BE-04 /auth · BE-05 /me</td><td>FE-01 스캐폴드 · FE-02 클라이언트·목·셸 · DES-01 Figma 보완 · FE-03 소개·로그인 · FE-04 가입 · FE-05 재설정·설정</td><td>OPS-01 CI(10-21) · <b>INT-1</b> 인증(10-26 월)</td></tr>
-<tr><td>W2</td><td>10-26 월 ~ 11-01 일</td><td>BE-06 학과·직무·로드맵 · BE-07 자격증 · OPS-02a 서버 준비(10-27~28) · BE-08 캘린더</td><td>FE-06 로드맵 · FE-07 자격증 · OPS-03 Vercel 설정(10-28) · FE-08 캘린더</td><td><b>INT-2</b> 로드맵·자격증(10-30 금)</td></tr>
+<tr><td>W2</td><td>10-26 월 ~ 11-01 일</td><td>BE-06 학과·직무·로드맵 · BE-07 자격증 · OPS-02a 서버 준비(10-27~28) · BE-08 캘린더</td><td>FE-06 로드맵 · FE-07 자격증 · OPS-03 Cloudflare Pages 설정(10-28) · FE-08 캘린더</td><td><b>INT-2</b> 로드맵·자격증(10-30 금)</td></tr>
 <tr><td>W3</td><td>11-02 월 ~ 11-06 금</td><td>OPS-02b 배포·적재 · OPS-04 시연 데이터 · DOC-01 보고서</td><td>FE-09 일정 모달 · INT-3 e2e · DOC-01 캡처</td><td><b>INT-3</b> 전체(11-03) · 11-05 버그 수정 · <b>11-06 제출</b></td></tr>
 <tr><td>W4</td><td>11-09 월 ~ 11-15 일</td><td>BE-09 이수·진행률·자격증 상태</td><td>FE-10 마이페이지 내 진행</td><td><b>INT-4</b>(11-14) · 11-12 본선 결과 → Phase 8 착수 여부</td></tr>
 <tr><td>W5</td><td>11-16 월 ~ 11-22 일</td><td>BE-10 포트폴리오 PDF · (조건부) DATA-03 타 학교</td><td>FE-11 PDF 저장 UI</td><td><b>INT-5</b>(11-21)</td></tr>
@@ -125,7 +125,7 @@
 
 <!-- ───────────────────────── 2 -->
 <h2 id="decisions">2. 범위와 결정</h2>
-<h3>오늘(10-19) 정한 것 C1~C20 · 10-20 추가 C21~C25</h3>
+<h3>오늘(10-19) 정한 것 C1~C20 · 10-20~23 추가 C21~C29</h3>
 <p class="small">C1~C9는 dj가 답한 것, C10~C18은 계획을 짜며 정한 기본값입니다. 기본값에 이의가 있으면 PR 코멘트로 바꿉니다.</p>
 <div class="tbl"><table>
 <tr><th>#</th><th>주제</th><th>결정</th><th>영향</th></tr>
@@ -135,8 +135,8 @@
 <tr><td>C4</td><td>로그인 후 홈</td><td><b>홈 없음</b>. 로그인하면 <code>/roadmap</code>. 로고 클릭 = 로그인 중이면 <code>/roadmap</code>, 아니면 <code>/</code>(소개)</td><td>Figma 02 프레임은 헤더 상태만 참고. 라우트 §3</td></tr>
 <tr><td>C5</td><td>프론트 언어</td><td><b>TypeScript</b>. <code>docs/api/openapi.yaml</code> → <code>openapi-typescript</code>로 타입 생성, CI에서 동기화 검사</td><td>FE-01, OPS-01</td></tr>
 <tr><td>C6</td><td>인증 메일</td><td>발신 = <b>학교 Microsoft 365 계정 SMTP</b> 시도 → 안 되면 Gmail 앱 비밀번호. 개발은 Mailpit(가짜 메일함), SMTP 설정 없으면 콘솔 출력</td><td>DATA-01, BE-03. 위험 R1</td></tr>
-<tr><td>C7</td><td>배포</td><td><b>프론트 Vercel + 백엔드 VM 1대</b> <span class="small">(10-20: VM → Raspberry Pi 4, C21)</span>(docker compose: db·api·caddy). Vercel rewrites로 <code>/api/*</code>를 VM으로 넘겨 같은 출처 쿠키 인증을 명세 그대로 유지</td><td>OPS-02, OPS-03. 위험 R3·R6</td></tr>
-<tr><td>C8</td><td>챗봇</td><td><b>명지 공지사항·학사공지·학사일정 Q&amp;A</b>. 수집(파이프라인) → 검색(pg_trgm) → FactChat이 발췌만 근거로 답 + 출처 <span class="small">(10-20: 답변 OpenAI · 검색 pg_trgm + pgvector, C22·C23)</span>. 대화 저장 안 함. AI 답변은 키 + AI 전송 동의가 있을 때만, 아니면 검색 결과만</td><td>DATA-02, BE-11, FE-12. 결정 42(시연 때만 AI) 유지</td></tr>
+<tr><td>C7</td><td>배포</td><td><b>프론트 Vercel + 백엔드 VM 1대</b> <span class="small">(10-20: VM → Raspberry Pi 4, C21 · 10-22: Vercel → Cloudflare Pages, Caddy 없음, C26)</span>(docker compose: db·api·caddy). Vercel rewrites로 <code>/api/*</code>를 VM으로 넘겨 같은 출처 쿠키 인증을 명세 그대로 유지</td><td>OPS-02, OPS-03. 위험 R3·R6</td></tr>
+<tr><td>C8</td><td>챗봇</td><td><b>명지 공지사항·학사공지·학사일정 Q&amp;A</b>. 수집(파이프라인) → 검색(pg_trgm) → FactChat이 발췌만 근거로 답 + 출처 <span class="small">(10-20: 검색 pg_trgm + pgvector, C23 · 10-23: 답변 로컬 LLM Gemma, C27)</span>. 대화 저장 안 함. AI 답변은 키 + AI 전송 동의가 있을 때만, 아니면 검색 결과만</td><td>DATA-02, BE-11, FE-12. 결정 42 개정(C22) — AI 답변은 운영 중에도, 로그인 후 · AI 전송 동의 있을 때만</td></tr>
 <tr><td>C9</td><td>포트폴리오 PDF</td><td>내용 = 기본 정보 · 이수 과목(학기별) · 졸업요건 진행률 · 남은 학기 로드맵 · <b>취득 자격증</b> · 고지. 렌더 = 서버 Jinja2 → Chromium(Playwright). 파일은 보관하지 않고 스냅샷만</td><td>취득 자격증 입력(PUT /me/certs)이 12-11 범위에 들어옴 → BE-09, FE-10</td></tr>
 <tr><td>C10</td><td>B10 확정</td><td>캘린더 자격증 일정 ↔ 내 자격증 상태 <b>연동 안 함</b></td><td>작업 없음</td></tr>
 <tr><td>C11</td><td>명세 추가</td><td><code>GET /health</code>(system), <code>POST /chat</code>. <b>openapi.yaml을 먼저 고치고</b> 구현</td><td>BE-01, BE-11</td></tr>
@@ -149,11 +149,15 @@
 <tr><td>C18</td><td>Git</td><td>브랜치 <code>feat/BE-04-auth</code>처럼 ID 포함 → PR 제목에 ID → 상대가 24시간 안에 리뷰 → squash merge. force push 금지 유지</td><td>§4</td></tr>
 <tr><td>C19</td><td>next_round 규칙</td><td>필기 접수가 남은 가장 이른 회차가 기본. 실기는 내 자격 상태가 <code>written_passed</code>일 때만 후보(카드 목록도 로그인 사용자 상태 반영). 실기만 있는 종목은 실기 기준. 필기 합격 유효기간은 판정 안 함</td><td>BE-07, FE-07, 명세 CertCard.next_round. jp 10-19</td></tr>
 <tr><td>C20</td><td>jp 결정(10-19)</td><td>학생 메일 도메인 <code>mjc.ac.kr</code>(main의 <code>schools.email_domains</code>, PR #10 병합됨 <code>78eb05d</code>) · 응시 요건은 DB 표 <code>grade_eligibility</code>(Q-Net 원문 8·10경로; 05:14의 코드 상수 안은 철회) · 마이그레이션 BE-02 = 0006, BE-11 = 0007(main alembic head 0005) · 필기를 통과해야 실기 · A1 확정(비밀번호 필수)</td><td>BE-02, BE-04, BE-07, BE-11</td></tr>
-<tr><td>C21</td><td>운영 서버</td><td><b>Raspberry Pi 4</b>(ARM64, Raspberry Pi OS Lite 64-bit) — VM 대신. docker compose(db·api·Caddy) 그대로, 외부 노출은 고정 주소 터널, 관리는 Tailscale 안 SSH(키만). 같은 날 바꿨던 Windows 노트북은 블루스크린 반복으로 철회. 근거·요구사항은 <a href="../api/data-flow.html#multi">데이터 흐름도 §9</a></td><td>OPS-02, OPS-03, BE-10(R8). jp 10-20</td></tr>
-<tr><td>C22</td><td>AI 사용처 (결정 42 개정, PR #21)</td><td><b>챗봇 답변 = OpenAI</b>(저가 모델, 로그인 후 · AI 전송 동의 있을 때만, Responses API <code>store: false</code>). <b>FactChat = 과목↔시험과목 연결 최종 검증</b>(파이프라인, 판정은 사람). 키가 없어도 모든 기능 동작</td><td>BE-11, FE-12, 이슈 #26(동의 팝업). jp 10-20</td></tr>
-<tr><td>C23</td><td>검색 · 벡터</td><td>공지 검색 = <b>pg_trgm 글자 유사도 + pgvector 의미 유사도</b> 합산(벡터 없으면 글자만). 임베딩 <code>intfloat/multilingual-e5-small</code>(384차원). DB 이미지 <code>pgvector/pgvector:0.8.1-pg16</code>(amd64·arm64). 벡터로 찾은 과목 연결은 "추천"(근거 같이 표시, confidence 값 추가는 명세 PR)</td><td>BE-11(0007), 연결 엔진. jp 10-20</td></tr>
+<tr><td>C21</td><td>운영 서버</td><td><b>Raspberry Pi 4</b>(ARM64, Raspberry Pi OS(Debian 13 trixie) 64비트) — VM 대신. docker compose(db·api·cloudflared — Caddy는 C26으로 뺌), 외부 노출은 고정 주소 터널, 관리는 Tailscale 안 SSH(키만). 같은 날 바꿨던 Windows 노트북은 블루스크린 반복으로 철회. 근거·요구사항은 <a href="../api/data-flow.html#multi">데이터 흐름도 §9</a></td><td>OPS-02, OPS-03, BE-10(R8). jp 10-20</td></tr>
+<tr><td>C22</td><td>AI 사용처 (결정 42 개정, PR #21)</td><td><s>챗봇 답변 = OpenAI</s> → <b>10-23 로컬 LLM Gemma로 변경(C27)</b>. <b>FactChat = 과목↔시험과목 연결 최종 검증</b>(파이프라인, 판정은 사람). 키가 없어도 모든 기능 동작</td><td>BE-11, FE-12, 이슈 #26(동의 팝업). jp 10-20</td></tr>
+<tr><td>C23</td><td>검색 · 벡터</td><td>공지 검색 = <b>pg_trgm 글자 유사도 + pgvector 의미 유사도</b> 합산(벡터 없으면 글자만). 임베딩 <code>intfloat/multilingual-e5-small</code>(384차원). DB 이미지 <code>pgvector/pgvector:0.8.1-pg16</code>(amd64·arm64). 벡터로 찾은 과목 연결은 "추천"(근거 같이 표시, confidence 값 추가는 명세 PR) <span class="small">(10-22: 문서 임베딩은 맥, 질문 임베딩은 Pi, C28)</span></td><td>BE-11(0007), 연결 엔진. jp 10-20</td></tr>
 <tr><td>C24</td><td>로그인 전 범위</td><td>로그인 전 = 공통 자료(자격증 검색·상세·시험일정) + 소개 페이지만. 학교별 자료(학과·로드맵·학과 안내 자격·"이 학과 관련 과목")와 챗봇은 로그인 후</td><td>명세 PR(catalog 보안) → BE-06·BE-07, FE-03·FE-06. jp 10-20</td></tr>
 <tr><td>C25</td><td>크롤링 감지</td><td>코드로 판정(IP·세션별 요청 수, <code>/certs/{id}</code> 순차 열람) → 429 + 오류 코드 → 화면은 경고 팝업</td><td>명세 PR(<code>RATE_LIMITED</code> · <code>details.retry_after</code>) → 서버 미들웨어 · FE. jp 10-20</td></tr>
+<tr><td>C26</td><td>배포 (C7 변경)</td><td><b>사이트 = Cloudflare Pages</b>(<code>futurenavi.stdrd.store</code>, dj) · <code>/api/*</code>는 Pages Functions(또는 Worker)가 Pi 터널의 숨은 주소로 넘김 → 브라우저 입장에선 같은 출처라 쿠키 인증 그대로. HTTPS는 Cloudflare가 맡아 <b>Caddy 없음</b>. 도메인 <code>stdrd.store</code>(Cloudflare DNS, 루트는 비움). compose 프로젝트 이름 <code>ai-one</code>(#31). 사이트와 API를 나눈 이유: 프론트 배포를 dj가 Pi와 상관없이(push → 자동 배포), Pi가 꺼져도 첫 화면은 보임</td><td>OPS-02, OPS-03, R6. jp 10-22</td></tr>
+<tr><td>C27</td><td>챗봇 LLM (C22 변경)</td><td><b>로컬 LLM Gemma</b> — 질문이 외부로 나가지 않음. 지금은 <b>jp 맥에서 실행</b>(Pi 4는 생성이 느림), Pi의 api가 Tailscale로 호출. <b>맥이 꺼지면 검색 결과만</b>(search_only). 서버를 더 좋은 기기로 바꿀 때 서버로 옮긴다. OpenAI(C22)는 철회. FactChat은 C22 그대로(연결 검증만)</td><td>BE-11, FE-12, R7, §8, 명세 <code>consent_ai</code>, 이슈 #26. jp 10-23</td></tr>
+<tr><td>C28</td><td>임베딩 분담</td><td>문서(공지 조각·과목 연결) 임베딩 = <b>맥</b>에서 일괄 계산 후 DB 적재. 질문 임베딩 = <b>Pi api</b>에서 me5-small(같은 모델이어야 비교됨). EmbeddingGemma 2는 DATA-02 뒤 공지 검색 재비교 때 후보</td><td>BE-11, DATA-02. jp 10-22</td></tr>
+<tr><td>C29</td><td>회차 상태</td><td>빈자리 추가접수(<code>written_reg_extra</code>) 기간도 <b>접수 중</b> — 회차 상태와 <code>next_round</code> 둘 다</td><td>BE-07, FE-07(목 <code>roundStatus</code>), 명세 <code>Round.status</code>. jp 10-22</td></tr>
 </table></div>
 
 <h3>11-06이 밀릴 때 줄이는 순서</h3>
@@ -191,17 +195,17 @@
     src/lib/       terms.ts · calendar.ts (순수 함수 + 테스트)
     src/mocks/     MSW 핸들러 + 예시 데이터 (C17)
     e2e/smoke.spec.ts  Playwright
-    vercel.json    rewrites (OPS-03)
+    functions/api/ /api/* → Pi 터널 숨은 주소 (Cloudflare Pages Functions, OPS-03 · C26)
   docker-compose.yml        개발: db · app · api(uvicorn --reload) · mailpit
-  docker-compose.prod.yml   운영: db · api · caddy (OPS-02)
+  docker-compose.prod.yml   운영: db · api · cloudflared (OPS-02 · C26)
   .github/workflows/        api.yml · web.yml (OPS-01)</pre>
 
 <h3>요청 흐름</h3>
 <pre>개발   브라우저 → Vite 5173 ──/api/*──▶ FastAPI 8000 (uvicorn --reload, 컨테이너) ──▶ PostgreSQL 5435
                                          └─ 메일 → Mailpit 1025 (받은 메일은 http://localhost:8025)
-운영   브라우저 → Vercel(web 정적 빌드) ──rewrite /api/*──▶ https://&lt;api-domain&gt; Caddy 443 ──▶ api 8000 ──▶ db
+운영   브라우저 → Cloudflare Pages(web 정적 빌드, futurenavi.stdrd.store) ──/api/* Functions──▶ 터널(숨은 주소) ──▶ Pi cloudflared ──▶ api 8000 ──▶ db
                                                                                             └─ 메일 → SMTP (C6)
-                                                                                            └─ 챗봇 → OpenAI (C22)
+                                                                                            └─ 챗봇 → Gemma (jp 맥, Tailscale · C27)
 쿠키   access_token(Path=/api, 15분) · refresh_token(Path=/api/v1/auth, 14일) — 두 환경 모두 브라우저 입장에선 같은 출처</pre>
 
 <h3>인증 흐름 (A1 · B2 · C15)</h3>
@@ -244,7 +248,8 @@
 <tr><td class="m">COOKIE_SECURE</td><td>false</td><td>true</td><td>cookies</td></tr>
 <tr><td class="m">ACCESS_TTL_SECONDS=900 · REFRESH_TTL_SECONDS=1209600 · REFRESH_GRACE_SECONDS=30</td><td>기본값</td><td>기본값</td><td>security · auth</td></tr>
 <tr><td class="m">SMTP_HOST · SMTP_PORT · SMTP_USER · SMTP_PASSWORD · SMTP_FROM · SMTP_FROM_NAME · SMTP_USE_TLS</td><td>mailpit · 1025 · TLS off</td><td>DATA-01 결과</td><td>mailer. HOST 비면 콘솔 출력</td></tr>
-<tr><td class="m">OPENAI_API_KEY · OPENAI_MODEL</td><td>비움(AI 꺼짐)</td><td>키 소유·월 한도 정한 뒤(§8)</td><td>services/chat (C22)</td></tr>
+<tr><td class="m">LLM_BASE_URL · LLM_MODEL</td><td>비움(AI 꺼짐)</td><td>맥의 Gemma 주소(Tailscale)</td><td>services/chat (C27). 연결 안 되면 search_only</td></tr>
+<tr><td class="m">TUNNEL_TOKEN</td><td>없음</td><td>Cloudflare 터널 토큰</td><td>cloudflared (C26)</td></tr>
 <tr><td class="m">FACTCHAT_BASE_URL · FACTCHAT_API_KEY · FACTCHAT_MODEL</td><td>연결 검증 때만</td><td>넣지 않음</td><td>pipeline 연결 검증 (C22)</td></tr>
 <tr><td class="m">APP_ENV</td><td>dev</td><td>prod</td><td>/docs 노출 여부(prod에서는 끔)</td></tr>
 <tr><td class="m">DATA_GO_KR_KEY</td><td>수집 때만</td><td>수집 때만</td><td>pipeline</td></tr>
@@ -353,10 +358,11 @@
 <dt>목표</dt><dd>Figma에 없는 화면 4개를 기존 컴포넌트(Button 4:21 · Select 4:22 · Header 5:89)로 빠르게 그린다. 코드가 정본이고 Figma는 참고다 — Figma가 늦어도 FE 작업은 명세 예시 데이터로 진행한다.</dd>
 <dt>단계</dt><dd><ol>
 <li>Screens 페이지에 06 가입(3단계: 이메일 → 인증번호 → 비밀번호·학과·입학년도·동의), 07 비밀번호 재설정, 08 마이페이지(설정 | 내 진행 탭), 09 일정 추가 모달(자격증/프로젝트 토글, 회차 선택, 기간, 응시일/마감일).</li>
-<li>05 캘린더: 메모리 폴더의 <code>figma-calendar-build.js</code>를 <code>use_figma</code>로 실행(Starter 플랜 호출 한도에 걸리면 건너뜀).</li>
+<li>05 캘린더: 일요일 시작 6주(C12) · 겹침 색 0~4(B3) · 날짜 선택 패널 · 범례.</li>
 <li>프레임 링크를 이 문서 §9에 PR 코멘트로 추가.</li>
 </ol></dd>
 <dt>완료 기준</dt><dd>06~09 프레임 존재. FE-04·FE-05·FE-09가 참고할 수 있다.</dd>
+<dt>결과</dt><dd><b>완료 2026-10-20</b> — 프레임 링크는 §9. <ul><li>CalendarDay(7:136) 겹침 단계 색을 색 변수 <code>color/heat-1~4</code>로 묶음 — 값은 <code>web/src/index.css</code>의 <code>--color-heat-1~4</code>와 같다(#CFE3DA · #9FC7B6 · #5F9C86 · #2C5A4E). 색 변수에 묶인 칠은 투명도가 무시돼서, 투명도 대신 단계별 변수를 쓴다.</li><li>색 변수 <code>color/bad</code> · <code>color/bad-soft</code> 추가(= <code>--color-bad</code> · <code>--color-bad-soft</code>) — 오류·탈퇴.</li><li>01b 로그인 모달 라벨 "아이디" → "학교 이메일"(A1).</li><li>날짜 글자는 <b>4단계에서만</b> 흰색(3단계 #5F9C86 위 흰 글씨는 대비가 약함) → FE-08 <code>heatClass</code> 반영.</li><li>CalendarDay 칩 자리는 1개뿐 — C12의 "칩 2개 + '+n'"은 코드가 기준(Figma 미반영).</li></ul></dd>
 </dl></section>
 
 <section class="task both" id="OPS-01">
@@ -585,7 +591,7 @@
 <header><span class="tid">FE-08</span><h3>캘린더 화면 (Figma 05)</h3><span class="who dj">dj</span><span class="when">10-30 ~ 11-01 · 2일</span></header>
 <dl class="kv">
 <dt>파일</dt><dd><ul>
-<li><code>src/lib/calendar.ts</code> — <code>monthGrid(year: number, month: number): { from: string; to: string; weeks: string[][] }</code>(ISO 날짜, 일요일 시작 6주, from = 1일 당일 또는 그 전 일요일, to = from+41일; C12) · <code>heatClass(level: 0|1|2|3|4): string</code>(0 투명 → 4 진한 accent, 3부터 글자색 반전) · <code>eventsByDay(events, days): Map&lt;string, Event[]&gt;</code>.</li>
+<li><code>src/lib/calendar.ts</code> — <code>monthGrid(year: number, month: number): { from: string; to: string; weeks: string[][] }</code>(ISO 날짜, 일요일 시작 6주, from = 1일 당일 또는 그 전 일요일, to = from+41일; C12) · <code>heatClass(level: 0|1|2|3|4): string</code>(0 투명 → 1~4는 <code>bg-heat-1</code>~<code>bg-heat-4</code> 토큰, <b>4단계만</b> 글자색 반전 — DES-01에서 3단계 흰 글씨는 대비가 약해 바꿈) · <code>eventsByDay(events, days): Map&lt;string, Event[]&gt;</code>.</li>
 <li><code>src/pages/CalendarPage.tsx</code> + <code>src/components/{CalendarDay,EventChip}.tsx</code>(Figma 7:136 Heat 0~4 · 7:141). 월 헤더(◀ 2026년 11월 ▶ · 오늘) · 요일 행 · 42칸(날짜, <code>days[].level</code> 배경, key_dates 마커, EventChip 2개 + "+n") · 종류 필터(전체/자격증/프로젝트) · "일정 추가" → 모달(FE-09) · 날짜 클릭 → 그날 목록 패널(수정·삭제). 범례: 겹침 0~4 · 응시일/마감일 마커. 데이터 <code>useEvents({from,to,kind})</code>, 월은 <code>?month=YYYY-MM</code>.</li>
 </ul></dd>
 <dt>테스트</dt><dd><code>calendar.test.ts</code>: <code>monthGrid(2026, 11)</code> → from 2026-11-01, to 2026-12-12, 6주 / <code>monthGrid(2026, 10)</code> → from 2026-09-27, to 2026-11-07 / <code>heatClass</code> 0과 4가 다름.</dd>
@@ -616,32 +622,31 @@
 <dl class="kv">
 <dt>목표</dt><dd>배포 문제는 늦게 터지면 못 고친다. 서버 준비(a)를 W2에 끝내고 11-03(b)에는 최신 코드와 데이터만 올린다.</dd>
 <dt>파일</dt><dd><ul>
-<li>만듦 <code>docker-compose.prod.yml</code> — <code>db</code>(<code>pgvector/pgvector:0.8.1-pg16</code>, C23, 볼륨, 호스트 포트 없음) · <code>api</code>(build ., <code>uvicorn server.main:app --host 0.0.0.0 --port 8000 --workers 2</code>, <code>env_file: .env</code>, <code>restart: unless-stopped</code>, 볼륨 <code>.:/app</code> — Pi에 저장소를 clone해서 개발과 같은 방식) · <code>caddy</code>(caddy:2, 80·443, <code>deploy/Caddyfile</code> + <code>caddy_data</code> 볼륨).</li>
-<li>만듦 <code>deploy/Caddyfile</code> — <code>{$API_DOMAIN} { reverse_proxy api:8000 }</code>(인증서 자동).</li>
+<li>만듦 <code>docker-compose.prod.yml</code> — <code>db</code>(<code>pgvector/pgvector:0.8.1-pg16</code>, C23, 볼륨, 호스트 포트 없음) · <code>api</code>(build ., <code>uvicorn server.main:app --host 0.0.0.0 --port 8000 --workers 2</code>, <code>env_file: .env</code>, <code>restart: unless-stopped</code>, 볼륨 <code>.:/app</code> — Pi에 저장소를 clone해서 개발과 같은 방식) · <code>cloudflared</code>(<code>tunnel run</code>, <code>TUNNEL_TOKEN</code>, 숨은 주소 → <code>api:8000</code>, C26).</li>
 <li>만듦 <code>docs/ops.md</code> — 처음 설치 · 갱신(<code>git pull &amp;&amp; docker compose -f docker-compose.prod.yml up -d --build api</code>) · 마이그레이션 · 적재 · 로그(<code>logs -f api</code>) · 인증번호를 로그에서 보는 법(SMTP 장애 대비) · 백업(<code>pg_dump</code> 1줄) · 롤백(이전 커밋 checkout).</li>
 </ul></dd>
 <dt>단계</dt><dd><ol>
-<li>Raspberry Pi 4(C21) — Raspberry Pi OS Lite 64-bit, USB SSD 권장(SD보다), 5V 3A 어댑터, Wi-Fi. RAM은 설치 때 확인해 <a href="../api/data-flow.html#multi">데이터 흐름도 §9</a>에 적고 compose·임베딩 모델 메모리 사용량을 측정. 이미지는 모두 arm64(R8). systemd로 부팅 시 자동 시작 + <code>restart: unless-stopped</code>. SSH는 Tailscale 안에서 키로만, 22번을 인터넷에 열지 않음.</li>
-<li>외부 노출: 포트 개방 없이 HTTPS 터널, <b>고정 주소</b>(실행마다 바뀌는 임시 주소 금지 — OPS-03 <code>vercel.json</code> rewrite에 넣음).</li>
-<li><code>.env</code>: <code>POSTGRES_PASSWORD</code>·<code>JWT_SECRET</code> 난수, <code>COOKIE_SECURE=true</code>, <code>APP_ENV=prod</code>, <code>SMTP_*</code>(DATA-01), <code>API_DOMAIN</code>.</li>
-<li><code>compose up -d db api caddy</code> → <code>alembic upgrade head</code> → <code>python -m pipeline.load</code> → <code>curl https://&lt;API_DOMAIN&gt;/api/v1/health</code> → ok.</li>
-<li>(b) 11-03: <code>git pull</code> → 재빌드 → 마이그레이션 → 적재 → health → OPS-03의 Vercel에서 로그인 확인.</li>
+<li>Raspberry Pi 4(C21) — Raspberry Pi OS(Debian 13 trixie) 64비트, USB SSD 권장(SD보다), 5V 3A 어댑터, Wi-Fi. RAM은 설치 때 확인해 <a href="../api/data-flow.html#multi">데이터 흐름도 §9</a>에 적고 compose·임베딩 모델 메모리 사용량을 측정. 이미지는 모두 arm64(R8). systemd로 부팅 시 자동 시작 + <code>restart: unless-stopped</code>. SSH는 Tailscale 안에서 키로만, 22번을 인터넷에 열지 않음.</li>
+<li>외부 노출: 포트 개방 없이 HTTPS 터널, <b>고정 주소</b>(실행마다 바뀌는 임시 주소 금지 — OPS-03 Pages Functions가 넘길 곳. 이름은 jp가 정함, §8).</li>
+<li><code>.env</code>: <code>POSTGRES_PASSWORD</code>·<code>JWT_SECRET</code> 난수, <code>COOKIE_SECURE=true</code>, <code>APP_ENV=prod</code>, <code>SMTP_*</code>(DATA-01), <code>TUNNEL_TOKEN</code>, <code>LLM_BASE_URL</code>(C27).</li>
+<li><code>compose up -d db api cloudflared</code> → <code>alembic upgrade head</code> → <code>python -m pipeline.load</code> → <code>curl https://&lt;숨은 주소&gt;/api/v1/health</code> → ok.</li>
+<li>(b) 11-03: <code>git pull</code> → 재빌드 → 마이그레이션 → 적재 → health → OPS-03의 Cloudflare Pages에서 로그인 확인.</li>
 </ol></dd>
-<dt>완료 기준</dt><dd>HTTPS health ok · <code>docs/ops.md</code>대로 dj도 갱신 절차를 따라 할 수 있음. 커밋 <code>ops: OPS-02 운영 compose · Caddy · 배포 문서</code>.</dd>
+<dt>완료 기준</dt><dd>HTTPS health ok · <code>docs/ops.md</code>대로 dj도 갱신 절차를 따라 할 수 있음. 커밋 <code>ops: OPS-02 운영 compose · 터널 · 배포 문서</code>.</dd>
 </dl></section>
 
 <section class="task dj" id="OPS-03">
-<header><span class="tid">OPS-03</span><h3>Vercel 프론트 배포 · /api rewrite</h3><span class="who dj">dj</span><span class="when">10-28 설정 · 11-03 확인 · 0.5일</span></header>
+<header><span class="tid">OPS-03</span><h3>Cloudflare Pages 프론트 배포 · /api 전달 (C26)</h3><span class="who dj">dj</span><span class="when">10-28 설정 · 11-03 확인 · 0.5일</span></header>
 <dl class="kv">
 <dt>파일</dt><dd><ul>
-<li>Vercel 프로젝트: Root Directory <code>web</code>, Framework Vite, Build <code>npm run build</code>, Output <code>dist</code>. main 푸시 = production, PR = preview.</li>
-<li>만듦 <code>web/vercel.json</code> — <code>rewrites</code>: ① <code>{"source":"/api/:path*","destination":"https://&lt;API_DOMAIN&gt;/api/:path*"}</code> ② <code>{"source":"/(.*)","destination":"/index.html"}</code>(SPA). 순서 중요.</li>
+<li>Cloudflare Pages 프로젝트(GitHub 연결): Root directory <code>web</code>, Build <code>npm run build</code>, Output <code>dist</code>. main 푸시 = production, PR = preview. 사용자 지정 도메인 <code>futurenavi.stdrd.store</code>.</li>
+<li>만듦 <code>web/functions/api/[[path]].ts</code>(Pages Functions) — <code>/api/*</code> 요청을 Pi 터널 숨은 주소로 그대로 전달(메서드·본문·쿠키·<code>Set-Cookie</code> 보존). 숨은 주소는 Pages 환경변수. Worker route로 해도 됨(dj 선택). SPA는 Pages 기본(404.html 없으면 index.html).</li>
 </ul></dd>
 <dt>단계</dt><dd><ol>
 <li>10-28: 프로젝트 만들고 preview 배포 확인(목 모드).</li>
-<li>11-03: OPS-02b 뒤 production에서 가입·로그인 → 개발자 도구 Application에 <code>access_token</code>(Path=/api, Secure, HttpOnly) → <code>/api/v1/me</code> 200 → 15분 뒤 자동 갱신 확인. Set-Cookie가 안 넘어오면 Caddy <code>header_up Host</code>/Vercel rewrite 헤더를 확인(R6).</li>
+<li>11-03: OPS-02b 뒤 production에서 가입·로그인 → 개발자 도구 Application에 <code>access_token</code>(Path=/api, Secure, HttpOnly) → <code>/api/v1/me</code> 200 → 15분 뒤 자동 갱신 확인. Set-Cookie가 안 넘어오면 Functions의 응답 헤더 전달을 확인(R6).</li>
 </ol></dd>
-<dt>완료 기준</dt><dd>production URL에서 smoke 시나리오 손으로 통과. 커밋 <code>ops(web): OPS-03 Vercel rewrites</code>.</dd>
+<dt>완료 기준</dt><dd>production URL에서 smoke 시나리오 손으로 통과. 커밋 <code>ops(web): OPS-03 Cloudflare Pages · /api 전달</code>.</dd>
 </dl></section>
 
 <section class="task" id="OPS-04">
@@ -719,7 +724,7 @@
 <header><span class="tid">FE-11</span><h3>포트폴리오 PDF 저장 UI</h3><span class="who dj">dj</span><span class="when">11-18 ~ 11-20 · 1일</span></header>
 <dl class="kv">
 <dt>파일</dt><dd><code>src/features/portfolio/PortfolioModal.tsx</code> — 마이페이지 상단 "포트폴리오 PDF 저장" → 이름(≤40, 서버 저장 안 함 안내) · 섹션 체크(기본 전부) → <code>apiBlob("/me/portfolio.pdf", {method:"POST", body})</code> → object URL → <code>&lt;a download&gt;</code> 클릭 → revoke. 진행 중 "만드는 중이에요 (10초 정도)". 5xx → "지금은 만들 수 없어요. 잠시 후 다시 시도해 주세요".</dd>
-<dt>단계</dt><dd>production(Vercel rewrite)에서 실제 다운로드 확인. 바이너리가 안 넘어오면 R6 폴백(백엔드가 1회용 토큰 URL 응답 → 최상위 GET 이동)으로 명세 변경.</dd>
+<dt>단계</dt><dd>production(Cloudflare Pages Functions 경유)에서 실제 다운로드 확인. 바이너리가 안 넘어오면 R6 폴백(백엔드가 1회용 토큰 URL 응답 → 최상위 GET 이동)으로 명세 변경.</dd>
 <dt>완료 기준</dt><dd>커밋 <code>feat(web): FE-11 포트폴리오 PDF 저장</code>.</dd>
 </dl></section>
 
@@ -742,7 +747,7 @@
 </dl></section>
 
 <section class="task" id="BE-11">
-<header><span class="tid">BE-11</span><h3>/chat — 검색 + OpenAI 답변 (명세 추가 C11 · C22 · C23)</h3><span class="who jp">jp</span><span class="when">11-25 ~ 12-01 · 2.5일</span></header>
+<header><span class="tid">BE-11</span><h3>/chat — 검색 + Gemma 답변 (명세 추가 C11 · C23 · C27 · C28)</h3><span class="who jp">jp</span><span class="when">11-25 ~ 12-01 · 2.5일</span></header>
 <dl class="kv">
 <dt>파일</dt><dd><ul>
 <li>수정 <code>docs/api/openapi.yaml</code> 먼저 — <code>POST /chat</code>(tags chat): 요청 <code>{question: string ≤300, history: [{role: "user"|"assistant", content ≤500}] ≤4}</code> → 응답 <code>{mode: "ai"|"search_only", answer: string|null, sources: [{title, url, posted_on, source}]}</code>. 오류 429 <code>CHAT_RATE_LIMITED</code>(details.retry_after). PR 승인 후 dj <code>gen:api</code>.</li>
@@ -752,7 +757,7 @@
 <li>테스트 <code>tests/api/test_chat.py</code>. PENDING 갱신.</li>
 </ul></dd>
 <dt>테스트</dt><dd><code>test_search_title_match_ranks_first</code>(fixture 공지 5건) · <code>test_search_adds_schedule_for_date_words</code> · <code>test_chat_search_only_without_key</code> · <code>test_chat_search_only_without_consent</code> · <code>test_chat_ai_mode_with_mock_transport_returns_answer_and_sources</code>(httpx MockTransport) · <code>test_chat_rate_limit_429</code>.</dd>
-<dt>완료 기준</dt><dd>커밋 <code>feat(api): BE-11 /chat 공지·학사일정 검색 + OpenAI</code>. OpenAI 키는 소유·월 한도를 정한 뒤(§8) 서버 .env에. 아래 <code>ask_factchat</code>은 <code>ask_openai</code>(Responses API, <code>store: false</code>)로 읽는다.</dd>
+<dt>완료 기준</dt><dd>커밋 <code>feat(api): BE-11 /chat 공지·학사일정 검색 + Gemma</code>. 위 <code>ask_factchat</code>은 <code>ask_llm</code>(<code>LLM_BASE_URL</code>의 맥 Gemma, 연결 안 되면 search_only — C27)으로 읽는다. 질문 임베딩은 api에서 me5-small(C28).</dd>
 </dl></section>
 
 <section class="task dj" id="FE-12">
@@ -807,7 +812,7 @@
 <tr><td>INT-2</td><td>10-30 금</td><td>로드맵 기본 선택 → 2년제 구경(칩 4개) → 직무 저장 → 자격증 상세 → 캘린더 추가 버튼 이동</td><td>화면 값 = 명세 §5 예시 값</td></tr>
 <tr><td>INT-3</td><td>11-02~03</td><td>e2e smoke 전체(가입 → 로드맵 → 자격증 → 캘린더 저장 → 색 단계 → 로그아웃)</td><td>smoke 초록 · PENDING == 2부 경로만 · production에서도 손으로 1회</td></tr>
 <tr><td>INT-4</td><td>11-14 토</td><td>이수 체크 → 로드맵 '이수' → 진행률 → 취득 자격증</td><td>production 반영</td></tr>
-<tr><td>INT-5</td><td>11-21 토</td><td>PDF 저장 → 6개 섹션 · 한글 · portfolio_exports 행</td><td>Vercel 경유 다운로드 성공</td></tr>
+<tr><td>INT-5</td><td>11-21 토</td><td>PDF 저장 → 6개 섹션 · 한글 · portfolio_exports 행</td><td>Cloudflare Pages 경유 다운로드 성공</td></tr>
 <tr><td>INT-6</td><td>12-03 목</td><td>공지 적재 → 검색만 → (키) AI 답 + 출처 → 429</td><td>search_only 폴백이 오류 없이 동작</td></tr>
 </table></div>
 
@@ -817,11 +822,11 @@
 <tr><th>#</th><th>위험</th><th>조짐</th><th>대응</th></tr>
 <tr><td>R1</td><td>학교 M365 SMTP가 막힘 (C6)</td><td>DATA-01에서 535 오류</td><td>그날 Gmail 앱 비밀번호로 확정. 시연 중 메일 장애면 <code>docs/ops.md</code>의 로그 명령으로 인증번호 확인(메일러는 SMTP 실패 시 콘솔로 폴백)</td></tr>
 <tr><td>R2</td><td>11-06까지 15근무일에 18일치</td><td>W1 끝(10-25)에 INT-1 못 함</td><td>§2 "줄이는 순서" 1→5 적용. 주말 1~2일 투입은 개인이 정한다</td></tr>
-<tr><td>R3</td><td>Pi·터널·HTTPS 지연</td><td>10-28까지 health가 HTTPS로 안 뜸</td><td>11-06은 발표자 노트북 로컬 compose로 시연(Vercel 없이 Vite 빌드 + api). 배포는 11-06 이후</td></tr>
+<tr><td>R3</td><td>Pi·터널·HTTPS 지연</td><td>10-28까지 health가 HTTPS로 안 뜸</td><td>11-06은 발표자 노트북 로컬 compose로 시연(Cloudflare 없이 Vite 빌드 + api). 배포는 11-06 이후</td></tr>
 <tr><td>R4</td><td>Figma 05·가입 화면 미완</td><td>DES-01이 10-21 넘김</td><td>코드가 정본. 명세 예시 데이터로 구현하고 Figma는 나중에 맞춤</td></tr>
 <tr><td>R5</td><td>데이터 공백</td><td>학과 안내 자격 257종 중 98종 미해석 · 학과 소개 없는 학과 1곳(전공심화 엔터비즈니스; 자유전공 3개·계약학과 7개는 데이터에서 제외) · 2027 일정 미공고</td><td>"상세 정보 준비 중" 카드(A6) · note(빈 목록) · next_round가 null이면 카드에 "2027 일정 공고 전". 11월 이후엔 2026 회차가 대부분 마감 → OPS-04 시연 일정은 실기 회차·프로젝트 위주</td></tr>
-<tr><td>R6</td><td>Vercel rewrite가 Set-Cookie나 PDF 바이너리를 못 넘김</td><td>OPS-03(11-03) · FE-11(11-20) 확인에서 실패</td><td>쿠키: Caddy <code>header_up</code>·Vercel 헤더 확인. PDF: 백엔드가 1회용 토큰 URL을 주고 프론트가 최상위 GET으로 이동(SameSite=Lax 쿠키는 최상위 이동에 실림) — 명세 변경 1건</td></tr>
-<tr><td>R7</td><td>OpenAI 키(소유·월 한도) 미정 (C22)</td><td>11-20까지 키 없음</td><td>챗봇은 search_only로 완성·시연. 보고서에 "AI 답변은 키 발급 후" 명시</td></tr>
+<tr><td>R6</td><td>Pages Functions(C26)가 Set-Cookie나 PDF 바이너리를 못 넘김</td><td>OPS-03(11-03) · FE-11(11-20) 확인에서 실패</td><td>쿠키: Functions 응답 헤더 전달 확인. PDF: 백엔드가 1회용 토큰 URL을 주고 프론트가 최상위 GET으로 이동(SameSite=Lax 쿠키는 최상위 이동에 실림) — 명세 변경 1건</td></tr>
+<tr><td>R7</td><td>AI 서버(맥 Gemma)가 꺼지거나 느림 (C27)</td><td>시연 중 맥 잠자기 · 답변 10초 넘음</td><td>챗봇은 search_only로 자동 전환(오류 없이). 시연 전 맥 잠자기 끄기 · 모델 크기 줄이기</td></tr>
 <tr><td>R8</td><td>Chromium 이미지 크기 · ARM(Pi 4, C21)</td><td>빌드 실패 · 디스크·메모리 부족</td><td>USB SSD · arm64 Chromium 설치를 BE-10 전에 Pi에서 먼저 확인. 안 되면 WeasyPrint로 교체(템플릿은 그대로, 렌더 함수만)</td></tr>
 <tr><td>R9</td><td>명세와 구현이 어긋남</td><td>계약 테스트·<code>gen:api</code> diff 실패</td><td>§4 "명세가 먼저". 어긋난 채 머지 금지(CI)</td></tr>
 </table></div>
@@ -835,12 +840,12 @@
 <tr><td><span class="who jp">jp</span></td><td>비밀번호 해시 argon2id(B2) 유지 여부(해커톤은 bcrypt)</td><td>10-21</td><td>이견 있으면 BE-03 PR</td></tr>
 <tr><td><span class="who jp">jp</span></td><td>Pi 4 RAM · SSD · 터널 고정 주소(OPS-02a, C21)</td><td>10-27</td><td><code>docs/ops.md</code></td></tr>
 <tr><td><span class="who jp">jp</span></td><td><code>data/schools/mjc.json</code> grad_rules의 judged 항목·값(BE-09 테스트 값)</td><td>11-09</td><td>BE-09 PR</td></tr>
-<tr><td><span class="who jp">jp</span></td><td>OpenAI 키 소유 · 월 한도 · 비용 부담 · 챗봇 모델(C22)</td><td>11-20</td><td>BE-11 PR</td></tr>
+<tr><td><span class="who jp">jp</span></td><td>Gemma 모델 크기 · 맥 실행 방식(C27) · 터널 숨은 주소 이름(C26)</td><td>11-20 · 10-27</td><td>BE-11 PR · <code>docs/ops.md</code></td></tr>
 <tr><td><span class="who jp">jp</span></td><td>FactChat 키 발급(이슈 #4) — 연결 검증용</td><td>11-20</td><td>이슈 #4</td></tr>
 <tr><td><span class="who jp">jp</span></td><td>타 학교 데이터 확보 여부 → Phase 8 착수</td><td>11-13</td><td>이슈 #2 후속</td></tr>
-<tr><td><span class="who dj">dj</span></td><td>DES-01 Figma 프레임 06~09 링크</td><td>10-21</td><td>이 문서 §9에 코멘트</td></tr>
+<tr><td><span class="who dj">dj</span></td><td>DES-01 Figma 프레임 05~09 링크 — <b>완료</b> 10-20</td><td>10-21</td><td>이 문서 §9</td></tr>
 <tr><td><span class="who dj">dj</span></td><td>소개 페이지 문구 · 가입 동의 고지문(FE-03·FE-04)</td><td>10-22</td><td>코드(복사본은 보고서)</td></tr>
-<tr><td><span class="who dj">dj</span></td><td>Vercel 계정·프로젝트(OPS-03)</td><td>10-28</td><td>프로젝트 URL을 <code>docs/ops.md</code>에</td></tr>
+<tr><td><span class="who dj">dj</span></td><td>Cloudflare Pages 프로젝트(OPS-03, C26)</td><td>10-28</td><td>프로젝트 URL을 <code>docs/ops.md</code>에</td></tr>
 <tr><td><span class="who both">팀</span></td><td>Figma 02 홈 프레임은 헤더 참고용으로만(C4) · 범위 밖 항목(추천 엔진·대외활동·AI 초안)을 보고서에 "후속"으로</td><td>11-04</td><td>DOC-01</td></tr>
 </table></div>
 
@@ -850,9 +855,9 @@
   <li>명세: <a href="../api/index.html">docs/api/index.html</a> · <a href="../api/openapi.yaml">openapi.yaml</a> — 응답 모양·오류 코드의 정본</li>
   <li>데이터: <a href="../research/2026-10-17-data-pipeline-status.html">파이프라인 현황(10-17)</a> · <a href="../research/2026-10-15-data-model-recommend.html">데이터 모델·추천 엔진 조사(10-15)</a> · <code>server/db/models.py</code></li>
   <li>설계: <a href="../handoff/index_v2.html">인수인계 v2(결정 1~19)</a> · <a href="../design/design-5-ui-eval.html">설계 5/5 화면·평가·일정(결정 33~38)</a> · <a href="../dev-setup.md">dev-setup.md</a></li>
-  <li>Figma <code>NSgSXJ0HBRnSfnzeuK6X7Y</code>: <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=6-2">01 홈·로그아웃</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=6-79">01b 로그인 모달</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=6-149">02 헤더(로그인)</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=8-92">03a 로드맵 3년제</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=8-248">03b 2년제</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=9-273">04 자격증</a> · 컴포넌트 Button 4:21 · Select 4:22 · Logo 4:28 · NavTab 5:6 · Header 5:89 · SemesterChip 5:96 · CertCard 5:109 · CourseRow 7:116 · CalendarDay 7:136 · EventChip 7:141 · 색 변수 "AI:ON color"(accent #2C5A4E)</li>
+  <li>Figma <code>NSgSXJ0HBRnSfnzeuK6X7Y</code>: <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=6-2">01 홈·로그아웃</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=6-79">01b 로그인 모달</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=6-149">02 헤더(로그인)</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=8-92">03a 로드맵 3년제</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=8-248">03b 2년제</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=9-273">04 자격증</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=47-330">05 캘린더</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=50-677">06a 가입 · 학교 이메일</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=50-719">06b 가입 · 인증번호(오류)</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=50-777">06c 가입 · 정보 입력</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=50-858">07 비밀번호 재설정</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=51-730">08a 마이페이지 · 설정</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=51-840">08b 마이페이지 · 내 진행</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=49-451">09a 일정 추가 · 자격증</a> · <a href="https://www.figma.com/design/NSgSXJ0HBRnSfnzeuK6X7Y/?node-id=49-683">09b 일정 추가 · 프로젝트</a> · 컴포넌트 Button 4:21 · Select 4:22 · Logo 4:28 · NavTab 5:6 · Header 5:89 · SemesterChip 5:96 · CertCard 5:109 · CourseRow 7:116 · CalendarDay 7:136 · EventChip 7:141 · 색 변수 "AI:ON color"(accent #2C5A4E · heat-1~4 · bad · bad-soft = <code>web/src/index.css</code> 토큰)</li>
   <li>해커톤 코드(<b>참고만</b>, PR #9 결정): <a href="https://github.com/leedj-cmd/hackathon_mjc">leedj-cmd/hackathon_mjc</a> — <code>server/auth.py</code>·<code>mailer.py</code>·<code>security.py</code>·<code>EMAIL.md</code>(SMTP 폴백·Gmail 앱 비밀번호 절차), <code>web/src/lib/api.js</code>(오류 봉투 처리), <code>web/vite.config.js</code>(프록시)</li>
-  <li>외부 자료: 공지사항 <code>mjc.ac.kr/bbs/data/list.do?menu_idx=66</code> · 학사공지 <code>menu_idx=169</code> · 학사일정 <code>collegeService/schedule.do?menu_idx=104</code> · Vercel rewrites · Caddy 자동 HTTPS · Mailpit · openapi-typescript · MSW</li>
+  <li>외부 자료: 공지사항 <code>mjc.ac.kr/bbs/data/list.do?menu_idx=66</code> · 학사공지 <code>menu_idx=169</code> · 학사일정 <code>collegeService/schedule.do?menu_idx=104</code> · Cloudflare Pages Functions · Cloudflare Tunnel · Mailpit · openapi-typescript · MSW</li>
 </ul>
 <p class="small">이 문서는 계획이고, 날짜가 바뀌면 §1 표를 고친 커밋으로 남깁니다. 작업 카드의 파일·함수 이름을 바꾸면 그 카드와 그것을 쓰는 카드를 같이 고칩니다.</p>
 </body>
