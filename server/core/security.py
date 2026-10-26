@@ -38,7 +38,6 @@ class TokenInvalid(Exception):
 class VerifyClaims:
     email: str
     purpose: str
-    school_id: str
 
 
 # ── 비밀번호 ─────────────────────────────────────────────
@@ -92,16 +91,17 @@ def decode_access_token(token: str, *, now: datetime | None = None, cfg: Setting
         raise TokenInvalid from e
 
 
-def make_verify_token(email: str, purpose: Purpose, school_id: str, now: datetime, *, cfg: Settings = settings) -> str:
-    return _encode({"sub": email, "type": "verify", "purpose": purpose, "school_id": school_id}, now, VERIFY_TTL, cfg)
+def make_verify_token(email: str, purpose: Purpose, now: datetime, *, cfg: Settings = settings) -> str:
+    """C32 — 학교는 이메일로 정하지 않으므로 토큰에 없다(가입 때 school_id를 따로 받는다)."""
+    return _encode({"sub": email, "type": "verify", "purpose": purpose}, now, VERIFY_TTL, cfg)
 
 
 def decode_verify_token(token: str, purpose: Purpose, *, now: datetime | None = None,
                         cfg: Settings = settings) -> VerifyClaims:
     c = _decode(token, "verify", cfg, now)
-    if c.get("purpose") != purpose or not c.get("sub") or not c.get("school_id"):
+    if c.get("purpose") != purpose or not c.get("sub"):
         raise TokenInvalid
-    return VerifyClaims(c["sub"], c["purpose"], c["school_id"])
+    return VerifyClaims(c["sub"], c["purpose"])                 # 옛 토큰의 school_id 클레임은 무시
 
 
 # ── refresh · 인증번호 ────────────────────────────────────

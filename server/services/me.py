@@ -8,6 +8,7 @@ from server.core.errors import ApiError
 from server.db.models import Department, School, User
 from server.services.catalog import curriculum_exact, dept_entry_years, dept_in_school, dept_out
 from server.services.jobs import find_job
+from server.services.verification import my_verification
 
 
 def school_brief(school: School) -> dict:
@@ -26,7 +27,9 @@ def me_of(db: Session, user: User) -> dict:
     return {
         "user_id": user.user_id,
         "email": user.email,
+        "name": user.name,                                  # 승인된 서류의 이름 (C34) — 승인 전 null
         "school": school_brief(school),
+        "verification": my_verification(db, user),
         "dept": dept_out(dept, dept_entry_years(db, dept.dept_id)),
         "entry_year": user.entry_year,
         "cur_year": user.cur_year,

@@ -10,7 +10,7 @@ from datetime import datetime, timedelta
 from functools import lru_cache
 
 from fastapi import Response
-from sqlalchemy import any_, delete, literal, select
+from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -53,20 +53,6 @@ def normalize_email(raw: str) -> str:
     return email
 
 
-def school_for_email(db: Session, email: str) -> School | None:
-    domain = email.rsplit("@", 1)[1]
-    return db.scalars(select(School).where(literal(domain) == any_(School.email_domains))).first()
-
-
-def ready_school(db: Session, email: str) -> School:
-    school = school_for_email(db, email)
-    if school is None:
-        raise ApiError(400, "SCHOOL_NOT_SUPPORTED", "학교 이메일만 쓸 수 있어요.")
-    if school.status != "ready":
-        raise ApiError(403, "SCHOOL_PREPARING", f"{school.name}은 아직 준비 중이에요.")
-    return school
-
-
 def user_by_email(db: Session, email: str, *, lock: bool = False) -> User | None:
     q = select(User).where(User.email == email)
     return db.scalars(q.with_for_update() if lock else q).first()
@@ -74,16 +60,16 @@ def user_by_email(db: Session, email: str, *, lock: bool = False) -> User | None
 
 # ── 인증번호 ─────────────────────────────────────────────
 
-def issue_code(db: Session, email: str, purpose: str, now: datetime, cfg: Settings) -> School:
-    """검사 → 행 교체 → 메일 → 커밋. 메일이 실패하면 롤백(인증번호·재발송 타이머 안 남김) 후 503."""
-    school = ready_school(db, email)
+def issue_code(db: Session, email: str, purpose: str, now: datetime, cfg: Settings) -> None:
+    """검사 → 행 교체 → 메일 → 커밋. 메일이 실패하면 롤백(인증번호·재발송 타이머 안 남김) 후 503.
+    C32 — 아무 이메일(개인 메일)이나 받는다. 학교는 가입 때 고르고, 학생인지는 서류 인증으로 본다."""
     if cfg.is_prod and not cfg.smtp_host:
         raise mail_unavailable()                       # 가입 여부를 보기 전에 — 재설정에서 계정 존재가 새지 않게
     exists = user_by_email(db, email) is not None
     if purpose == "signup" and exists:
         raise ApiError(409, "EMAIL_TAKEN", "이미 가입한 이메일이에요.")
     if purpose == "reset_password" and not exists:
-        return school                                  # 같은 200 응답, 메일·행 없음 (명세: 계정 존재 노출 방지)
+        return                                         # 같은 200 응답, 메일·행 없음 (명세: 계정 존재 노출 방지)
 
     row = db.get(EmailVerification, (email, purpose), with_for_update=True)
     if row is not None and row.resend_at > now:
@@ -105,10 +91,9 @@ def issue_code(db: Session, email: str, purpose: str, now: datetime, cfg: Settin
         db.rollback()
         raise mail_unavailable() from None
     db.commit()
-    return school
 
 
-def check_code(db: Session, email: str, purpose: str, code: str, now: datetime, cfg: Settings) -> School:
+def check_code(db: Session, email: str, purpose: str, code: str, now: datetime, cfg: Settings) -> None:
     row = db.get(EmailVerification, (email, purpose), with_for_update=True)
     if row is None:
         raise ApiError(410, "CODE_EXPIRED", "인증번호가 만료됐어요. 다시 받아 주세요.")
@@ -125,7 +110,6 @@ def check_code(db: Session, email: str, purpose: str, code: str, now: datetime, 
         raise ApiError(400, "CODE_INVALID", "인증번호가 맞지 않아요.", details={"attempts_left": left})
     row.verified_at = now
     db.commit()
-    return ready_school(db, email)
 
 
 def consume_verification(db: Session, token: str, purpose: str, now: datetime, cfg: Settings) -> security.VerifyClaims:
@@ -153,8 +137,11 @@ def create_user(db: Session, body, now: datetime, cfg: Settings) -> User:
     if body.consent_privacy is not True:
         raise ApiError(400, "CONSENT_REQUIRED", "개인정보 수집·이용에 동의해 주세요.")
     check_password_rule(body.password)
+    school = db.get(School, body.school_id)
+    if school is None or school.status != "ready":
+        raise ApiError(400, "INVALID_SCHOOL", "학교를 다시 골라 주세요.")
     dept = db.get(Department, body.dept_id)
-    if dept is None or dept.school_id != claims.school_id:
+    if dept is None or dept.school_id != school.school_id:
         raise ApiError(400, "INVALID_DEPT", "학과를 다시 골라 주세요.")
     if body.entry_year not in dept_entry_years(db, dept.dept_id):
         raise ApiError(400, "INVALID_ENTRY_YEAR", "그 입학년도의 교육과정이 없어요.")
@@ -163,7 +150,7 @@ def create_user(db: Session, body, now: datetime, cfg: Settings) -> User:
                        fields={"cur_year": f"이 학과는 {dept.years}학년까지예요."})
     if user_by_email(db, claims.email) is not None:
         raise ApiError(409, "EMAIL_TAKEN", "이미 가입한 이메일이에요.")
-    user = User(school_id=claims.school_id, dept_id=dept.dept_id, email=claims.email, entry_year=body.entry_year,
+    user = User(school_id=school.school_id, dept_id=dept.dept_id, email=claims.email, entry_year=body.entry_year,
                 cur_year=body.cur_year, cur_semester=body.cur_semester, consent_privacy_at=now,
                 consent_ai_at=now if body.consent_ai else None, password_hash=security.hash_password(body.password))
     db.add(user)

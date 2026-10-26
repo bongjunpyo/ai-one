@@ -7,7 +7,7 @@ from sqlalchemy import case, select
 from sqlalchemy.orm import Session
 
 from server.core.errors import ApiError
-from server.db.models import Curriculum, Department, User
+from server.db.models import Curriculum, Department, School, User
 
 _PROGRAM_ORDER = case({"regular": 0, "advanced": 1, "contract": 2}, value=Department.program, else_=9)
 
@@ -47,6 +47,13 @@ def list_depts(db: Session, school_id: str, program: str | None = None) -> list[
 
 def school_entry_years(db: Session, school_id: str) -> list[int]:
     return sorted({y for ys in entry_years_by_dept(db, school_id).values() for y in ys})
+
+
+def signup_schools(db: Session) -> list[dict]:
+    """가입 폼의 학교 목록(명세 SignupSchool) — 준비된 학교만, 이름순(C32). 로그인 전이라 학과·입학년도를 같이 준다."""
+    q = select(School).where(School.status == "ready").order_by(School.name.collate("C"))
+    return [{"school_id": s.school_id, "name": s.name, "departments": list_depts(db, s.school_id),
+             "entry_years": school_entry_years(db, s.school_id)} for s in db.scalars(q)]
 
 
 def dept_in_school(db: Session, school_id: str, dept_id: str) -> Department | None:
