@@ -49,6 +49,7 @@ const profiles = {};
 const deptCerts = {};
 for (const d of DEPTS) {
   const byYear = {};
+  const gradesByYear = {}; // C31 — 입학년도별 학년 수 = max(수업연한, 그 교육과정 과목의 최대 학년)
   let name = null;
   let years = null;
   for (const y of YEARS) {
@@ -66,9 +67,12 @@ for (const d of DEPTS) {
         talent_type: x.talent_type ?? null, description: x.description ?? null,
       })),
     };
+    gradesByYear[y] = Math.max(c.years ?? 0, ...c.courses.map((x) => x.year ?? 0)) || 1;
   }
   const prof = read(`depts/mjc/${d.profile}.json`);
-  depts.push({ dept_id: d.dept_id, name, program: d.program, years, has_profile: true, entry_years: Object.keys(byYear).map(Number) });
+  depts.push({
+    dept_id: d.dept_id, name, program: d.program, years, has_profile: true, entry_years: Object.keys(byYear).map(Number), years_by_entry_year: gradesByYear,
+  });
   curricula[d.dept_id] = byYear;
   profiles[d.dept_id] = prof.talent_types ?? [];
   deptCerts[d.dept_id] = prof.certificates.flatMap((raw) => {

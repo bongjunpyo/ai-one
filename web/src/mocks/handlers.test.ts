@@ -54,6 +54,18 @@ describe("인증", () => {
     const s = await call("/auth/signup", { method: "POST", body: { verify_token: v.body.verify_token, password: "abcd1234!", dept_id: "mjc-electrical", entry_year: 2026, consent_privacy: true } });
     expect(s).toMatchObject({ status: 201, body: { email, dept: { dept_id: "mjc-electrical" }, target_job: null } });
   });
+
+  test("가입: 학과마다 입학년도별 학년 수를 주고, 넘는 학년은 400 VALIDATION_FAILED(fields.cur_year) (C31)", async () => {
+    const email = "new2@mjc.ac.kr";
+    await call("/auth/email/code", { method: "POST", body: { email, purpose: "signup" } });
+    const v = await call("/auth/email/verify", { method: "POST", body: { email, purpose: "signup", code: MOCK_CODE } });
+    const elec = v.body.departments.find((d: { dept_id: string }) => d.dept_id === "mjc-electrical");
+    expect(elec.years_by_entry_year).toEqual({ "2024": 2, "2025": 2, "2026": 2 });
+    const form = { verify_token: v.body.verify_token, password: "abcd1234!", dept_id: "mjc-electrical", entry_year: 2026, consent_privacy: true };
+    const over = await call("/auth/signup", { method: "POST", body: { ...form, cur_year: 3, cur_semester: 1 } });
+    expect(over).toMatchObject({ status: 400, body: { error: { code: "VALIDATION_FAILED", fields: { cur_year: expect.any(String) } } } });
+    expect((await call("/auth/signup", { method: "POST", body: { ...form, cur_year: 2, cur_semester: 1 } })).status).toBe(201);
+  });
 });
 
 describe("카탈로그 · 캘린더", () => {
@@ -72,6 +84,15 @@ describe("카탈로그 · 캘린더", () => {
   test("PATCH /me 학과를 바꾸면 없는 직무는 비워진다", async () => {
     const r = await call("/me", { method: "PATCH", body: { dept_id: "mjc-electrical" } });
     expect(r.body).toMatchObject({ dept: { dept_id: "mjc-electrical" }, target_job: null });
+  });
+
+  test("PATCH /me 바꾼 학과에서 지금 학년이 범위를 넘으면 400 — 자동으로 지우지 않는다 (C31)", async () => {
+    // 데모 계정은 2학년 → 전공심화(1년)로만 바꾸면 범위 밖
+    const over = await call("/me", { method: "PATCH", body: { dept_id: "mjc-adv-itc" } });
+    expect(over).toMatchObject({ status: 400, body: { error: { code: "VALIDATION_FAILED", fields: { cur_year: expect.any(String) } } } });
+    expect((await call("/me")).body).toMatchObject({ dept: { dept_id: "mjc-itc" }, cur_year: 2 });
+    const ok = await call("/me", { method: "PATCH", body: { dept_id: "mjc-adv-itc", cur_year: 1 } });
+    expect(ok).toMatchObject({ status: 200, body: { dept: { dept_id: "mjc-adv-itc" }, cur_year: 1 } });
   });
 
   test("자격증 일정: 회차만 고르면 응시일 = 시험 시작일, 기간 밖 응시일은 400", async () => {
