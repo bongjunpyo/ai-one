@@ -32,7 +32,7 @@ class Settings:
     smtp_user: str = ""
     smtp_password: str = field(default="", repr=False)
     smtp_from: str = ""
-    smtp_from_name: str = "AI:ON"
+    smtp_from_name: str = "fde.stdrd.store"
     smtp_use_tls: bool = True
 
     @property
@@ -55,7 +55,7 @@ class Settings:
             smtp_user=e.get("SMTP_USER", ""),
             smtp_password=e.get("SMTP_PASSWORD", ""),
             smtp_from=e.get("SMTP_FROM", ""),
-            smtp_from_name=e.get("SMTP_FROM_NAME", "AI:ON"),
+            smtp_from_name=e.get("SMTP_FROM_NAME", "fde.stdrd.store"),
             smtp_use_tls=_bool(e.get("SMTP_USE_TLS"), True),
         )
         if s.is_prod and (s.jwt_secret == DEV_JWT_SECRET or len(s.jwt_secret) < 32):
