@@ -1,0 +1,81 @@
+"""/me — 내 정보 조회 · 수정 · 탈퇴 · 비밀번호 변경 (명세 me 태그 4경로, 계획서 BE-05)."""
+
+from datetime import datetime
+from typing import Literal
+
+from fastapi import APIRouter, Depends, Response
+from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy import delete
+from sqlalchemy.orm import Session
+
+from server.core import security
+from server.core.cookies import clear_session_cookies
+from server.core.deps import current_user, get_db, get_settings, now_dep
+from server.core.errors import ApiError
+from server.core.settings import Settings
+from server.db.models import EmailVerification, User
+from server.services import auth as auth_svc
+from server.services.me import me_of, update_me
+
+router = APIRouter(prefix="/me", tags=["me"])
+
+
+class MePatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")      # email 등 명세 밖 필드는 400
+    dept_id: str | None = None
+    entry_year: int | None = None
+    cur_year: int | None = Field(default=None, ge=1, le=4)
+    cur_semester: Literal[1, 2] | None = None
+    target_job: str | None = Field(default=None, max_length=200)
+    consent_ai: bool | None = None
+
+
+class DeleteIn(BaseModel):
+    password: str = Field(min_length=1, max_length=256)
+
+
+class PasswordIn(BaseModel):
+    current_password: str = Field(min_length=1, max_length=256)
+    new_password: str = Field(max_length=256)
+
+
+@router.get("", operation_id="getMe")
+def get_me(user: User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
+    return me_of(db, user)
+
+
+@router.patch("", operation_id="updateMe")
+def patch_me(body: MePatch, user: User = Depends(current_user), db: Session = Depends(get_db),
+             now: datetime = Depends(now_dep)) -> dict:
+    update_me(db, user, body.model_dump(include=body.model_fields_set), now)
+    db.commit()
+    return me_of(db, user)
+
+
+@router.delete("", operation_id="deleteMe", status_code=204)
+def delete_me(body: DeleteIn, response: Response, user: User = Depends(current_user), db: Session = Depends(get_db),
+              cfg: Settings = Depends(get_settings)) -> Response:
+    if not security.verify_password(body.password, user.password_hash):
+        raise ApiError(401, "INVALID_CREDENTIALS", "비밀번호가 맞지 않아요.")
+    # 사용자 표 6개 + refresh는 ON DELETE CASCADE. 인증번호는 FK가 없어 이메일로 지운다 (결정 41)
+    db.execute(delete(EmailVerification).where(EmailVerification.email == user.email))
+    db.delete(user)
+    db.commit()
+    clear_session_cookies(response, cfg)
+    response.status_code = 204
+    return response
+
+
+@router.put("/password", operation_id="changePassword", status_code=204)
+def change_password(body: PasswordIn, response: Response, user: User = Depends(current_user),
+                    db: Session = Depends(get_db), now: datetime = Depends(now_dep),
+                    cfg: Settings = Depends(get_settings)) -> Response:
+    if not security.verify_password(body.current_password, user.password_hash):
+        raise ApiError(401, "INVALID_CREDENTIALS", "현재 비밀번호가 맞지 않아요.")
+    auth_svc.check_password_rule(body.new_password)
+    user.password_hash = security.hash_password(body.new_password)
+    auth_svc.revoke_all(db, user.user_id)          # 다른 기기 로그아웃
+    auth_svc.issue_session(db, user, response, now, cfg)   # 이 기기는 새 쿠키로 유지
+    db.commit()
+    response.status_code = 204
+    return response

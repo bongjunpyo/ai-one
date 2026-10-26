@@ -19,7 +19,7 @@ from server.core.cookies import set_session_cookies
 from server.core.errors import ApiError
 from server.core.settings import Settings
 from server.db.models import AuthRefreshToken, Department, EmailVerification, School, User
-from server.services.me import dept_entry_years
+from server.services.catalog import dept_entry_years
 
 CODE_TTL = timedelta(minutes=3)              # C30
 RESEND_AFTER = timedelta(seconds=60)
