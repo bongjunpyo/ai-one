@@ -129,7 +129,7 @@
 <tr><td>400</td><td class="m">VALIDATION_FAILED</td><td>형식·범위 오류 (fields에 필드별 이유)</td></tr>
 <tr><td>400</td><td class="m">SCHOOL_NOT_SUPPORTED · INVALID_EMAIL</td><td>등록 안 된 학교 도메인 · 이메일 형식</td></tr>
 <tr><td>400</td><td class="m">CODE_INVALID</td><td>인증번호 틀림 (<code>details.attempts_left</code>)</td></tr>
-<tr><td>400</td><td class="m">WEAK_PASSWORD · CONSENT_REQUIRED</td><td>비밀번호 규칙(8~64자, 영문+숫자+특수문자 <code>!@#$%^&amp;*</code>, C30) · 개인정보 동의 안 함</td></tr>
+<tr><td>400</td><td class="m">WEAK_PASSWORD · CONSENT_REQUIRED</td><td>비밀번호 규칙(8~64자, 영문·숫자·특수문자 <code>!@#$%^&amp;*</code> 각 1개 이상 · 이 밖의 문자는 안 됨, C30) · 개인정보 동의 안 함</td></tr>
 <tr><td>400</td><td class="m">INVALID_DEPT · INVALID_JOB · INVALID_ENTRY_YEAR</td><td>세션 학교에 없는 학과 · 그 학과에 없는 직무 · 교육과정 없는 연도</td></tr>
 <tr><td>400</td><td class="m">INVALID_CERT · INVALID_ROUND · DATE_OUTSIDE_ROUND</td><td>캘린더: 없는 자격 · 그 자격의 회차가 아님 · 응시일이 회차 시험기간 밖</td></tr>
 <tr><td>400</td><td class="m">RANGE_TOO_LONG · UNKNOWN_COURSE</td><td>캘린더 조회 92일 초과 · 없는 course_id</td></tr>
@@ -141,6 +141,7 @@
 <tr><td>410</td><td class="m">CODE_EXPIRED</td><td>인증번호 3분 지남 (C30)</td></tr>
 <tr><td>422</td><td class="m">AI_UNSAFE_OUTPUT</td><td>AI 결과에 원문에 없는 사실이 생김(2부)</td></tr>
 <tr><td>429</td><td class="m">RESEND_TOO_SOON · CODE_LOCKED · LOGIN_LOCKED</td><td>재발송 60초 전 · 인증번호 5회 실패 15분 잠금 · 로그인 5회 실패 15분 잠금 (<code>details.retry_after</code>)</td></tr>
+<tr><td>503</td><td class="m">MAIL_UNAVAILABLE</td><td>인증번호 메일을 보낼 수 없음(운영 SMTP 미설정·발송 실패) — 인증번호를 남기지 않아 바로 다시 시도 가능 (C30)</td></tr>
 <tr><td>503</td><td class="m">AI_DISABLED · AI_FAILED</td><td>AI 서버(로컬 LLM Gemma, 지금은 맥) 꺼짐/AI 동의 안 함 · 호출 실패 → AI 없이 진행, 챗봇은 공지 검색 결과만(결정 42 재개정 10-23)</td></tr>
 </table></div>
 
