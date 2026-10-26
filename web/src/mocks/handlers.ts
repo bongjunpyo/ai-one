@@ -6,6 +6,7 @@ import {
 } from "./catalog";
 import { currentUser, db, meOf, MOCK_CODE, session, type MockUser } from "./state";
 import type { CalendarEvent, DateRange, EventInput, EventPatch } from "@/api/types";
+import { isStrongPassword, PW_RULE } from "@/lib/password";
 
 const P = (p: string) => `*/api/v1${p}`;
 const ok = (body: JsonBodyType, status = 200) => HttpResponse.json(body, { status });
@@ -19,7 +20,6 @@ const num = (v: string | null) => (v === null || v === "" ? undefined : Number(v
 
 const SCHOOL = { school_id: catalog.school.school_id, name: catalog.school.name };
 const domainOk = (email: string) => catalog.school.email_domains.some((d) => email.toLowerCase().endsWith(`@${d}`));
-const strong = (pw: string) => pw.length >= 8 && pw.length <= 64 && /[A-Za-z]/.test(pw) && /\d/.test(pw);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const verifyToken = (purpose: string, email: string) => `mock-verify:${purpose}:${email.toLowerCase()}`;
 const parseVerify = (t: string | undefined, purpose: string) => {
@@ -86,7 +86,7 @@ export const handlers = [
     const wait = prev ? 60 - Math.floor((Date.now() - prev.sentAt) / 1000) : 0;
     if (wait > 0) return err(429, "RESEND_TOO_SOON", "잠시 후 다시 받을 수 있어요.", { details: { retry_after: wait } });
     db.codes.set(key, { attempts: 0, sentAt: Date.now() });
-    return ok({ school: SCHOOL, expires_in: 600, resend_after: 60 });
+    return ok({ school: SCHOOL, expires_in: 180, resend_after: 60 });
   }),
   http.post(P("/auth/email/verify"), async ({ request }) => {
     const b = await body<{ email: string; purpose: string; code: string }>(request);
@@ -110,7 +110,7 @@ export const handlers = [
     const email = parseVerify(b.verify_token, "signup");
     if (!email) return err(401, "VERIFY_TOKEN_INVALID", "인증이 만료됐어요. 처음부터 다시 해 주세요.");
     if (b.consent_privacy !== true) return err(400, "CONSENT_REQUIRED", "개인정보 수집·이용에 동의해 주세요.");
-    if (!strong(b.password ?? "")) return err(400, "WEAK_PASSWORD", "비밀번호는 8~64자, 영문과 숫자를 함께 넣어 주세요.");
+    if (!isStrongPassword(b.password ?? "")) return err(400, "WEAK_PASSWORD", `비밀번호는 ${PW_RULE}`);
     const dept = getDept(b.dept_id ?? "");
     if (!dept) return err(400, "INVALID_DEPT", "학과를 다시 골라 주세요.");
     if (db.users.some((u) => u.email === email)) return err(409, "EMAIL_TAKEN", "이미 가입한 이메일이에요.");
@@ -151,7 +151,7 @@ export const handlers = [
     const email = parseVerify(b.verify_token, "reset_password");
     const u = email ? db.users.find((x) => x.email === email) : undefined;
     if (!u) return err(401, "VERIFY_TOKEN_INVALID", "인증이 만료됐어요. 처음부터 다시 해 주세요.");
-    if (!strong(b.new_password ?? "")) return err(400, "WEAK_PASSWORD", "비밀번호는 8~64자, 영문과 숫자를 함께 넣어 주세요.");
+    if (!isStrongPassword(b.new_password ?? "")) return err(400, "WEAK_PASSWORD", `비밀번호는 ${PW_RULE}`);
     u.password = b.new_password!;
     session.set(null);
     return noContent();
@@ -198,7 +198,7 @@ export const handlers = [
     if (!u) return unauth();
     const b = await body<{ current_password: string; new_password: string }>(request);
     if (b.current_password !== u.password) return err(401, "INVALID_CREDENTIALS", "현재 비밀번호가 맞지 않아요.");
-    if (!strong(b.new_password ?? "")) return err(400, "WEAK_PASSWORD", "비밀번호는 8~64자, 영문과 숫자를 함께 넣어 주세요.");
+    if (!isStrongPassword(b.new_password ?? "")) return err(400, "WEAK_PASSWORD", `비밀번호는 ${PW_RULE}`);
     u.password = b.new_password!;
     return noContent();
   }),

@@ -68,6 +68,7 @@ export function CodeStep({ email, resendAt, onResendAt, onVerified, onExpired }:
         },
         onError: (err) => {
           if (err instanceof ApiError && err.code === "RESEND_TOO_SOON") onResendAt(Date.now() + Number(err.details?.retry_after ?? 60) * 1000);
+          else if (err instanceof ApiError && err.code === "MAIL_UNAVAILABLE") setError("지금 메일을 보낼 수 없어요. 잠시 후 다시 시도해 주세요.");
           else setError(err instanceof ApiError && err.code === "NETWORK" ? "연결을 확인해 주세요." : err.message);
         },
       },

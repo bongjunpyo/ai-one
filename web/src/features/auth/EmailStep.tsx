@@ -49,6 +49,7 @@ export function EmailStep({ email, onEmailChange, notice, onSent }: Props) {
                 </Link>
               </>,
             );
+          else if (err.code === "MAIL_UNAVAILABLE") setAlert("지금 메일을 보낼 수 없어요. 잠시 후 다시 시도해 주세요.");
           else if (err.code === "RESEND_TOO_SOON") setRetryAt(Date.now() + Number(err.details?.retry_after ?? 60) * 1000);
           else if (err.code === "VALIDATION_FAILED" && err.fields?.email) setFieldError(err.fields.email);
           else if (err.code === "NETWORK") setAlert("연결을 확인해 주세요.");

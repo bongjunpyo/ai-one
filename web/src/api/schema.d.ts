@@ -36,7 +36,7 @@ export interface paths {
         /**
          * 학교 이메일로 6자리 인증번호 보내기
          * @description 가입(`signup`)과 비밀번호 재설정(`reset_password`)에 쓴다. 이메일 도메인으로 학교를 판별한다(schools.email_domains).
-         *     코드 유효 10분, 재발송 60초 뒤, 5회 틀리면 15분 잠금(v2 §10).
+         *     코드 유효 3분, 재발송 60초 뒤, 5회 틀리면 15분 잠금(v2 §10 · 유효 10분 → 3분은 계획 C30).
          *     `reset_password`는 가입 여부와 상관없이 같은 응답을 준다(계정 존재 노출 방지).
          */
         post: operations["sendEmailCode"];
@@ -79,7 +79,7 @@ export interface paths {
         /**
          * 가입 (성공 시 바로 로그인)
          * @description 개인정보 수집 동의는 필수(결정 41 → users.consent_privacy_at). AI 동의는 선택(consent_ai_at) — 챗봇 질문에 AI(로컬 LLM Gemma, 우리 서버 안에서 처리 · 외부 전송 없음 · 대화 저장 안 함)가 답하는 데 대한 동의. 동의하지 않거나 AI 서버가 꺼져 있으면 챗봇은 공지 검색 결과만(결정 42 재개정 2026-10-23 · 이슈 #26).
-         *     비밀번호 규칙: 8~64자, 영문과 숫자 포함.
+         *     비밀번호 규칙: 8~64자. 쓸 수 있는 문자는 영문·숫자·`!@#$%^&*`뿐이다(공백·한글·다른 기호는 안 됨). 영문·숫자·특수문자(`!@#$%^&*`)를 각 1개 이상 넣는다. 어기면 400 `WEAK_PASSWORD` (계획 C30). 재설정·변경의 `new_password`도 같은 규칙.
          */
         post: operations["signup"];
         delete?: never;
@@ -1335,7 +1335,7 @@ export interface operations {
                         school: components["schemas"]["SchoolBrief"];
                         /**
                          * @description 초
-                         * @example 600
+                         * @example 180
                          */
                         expires_in: number;
                         /**
@@ -1366,6 +1366,15 @@ export interface operations {
                 };
             };
             429: components["responses"]["TooMany"];
+            /** @description `MAIL_UNAVAILABLE` — 메일을 보낼 수 없음(운영에서 SMTP 미설정·발송 실패). 인증번호를 남기지 않고 재발송 대기도 시작하지 않는다 — 바로 다시 시도 가능 (C30) */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
         };
     };
     verifyEmailCode: {
@@ -1603,7 +1612,10 @@ export interface operations {
             content: {
                 "application/json": {
                     verify_token: string;
-                    /** Format: password */
+                    /**
+                     * Format: password
+                     * @description 규칙은 POST /auth/signup 설명과 같음 (C30)
+                     */
                     new_password: string;
                 };
             };
@@ -1746,7 +1758,10 @@ export interface operations {
                 "application/json": {
                     /** Format: password */
                     current_password: string;
-                    /** Format: password */
+                    /**
+                     * Format: password
+                     * @description 규칙은 POST /auth/signup 설명과 같음 (C30)
+                     */
                     new_password: string;
                 };
             };
