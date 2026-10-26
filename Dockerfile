@@ -11,4 +11,22 @@ WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-install-project
 
+# 학생 인증(BE-12) 모델은 이미지에 미리 받아 둔다 — 코드(/app)는 바인드 마운트라 그 밖(/opt/models · /opt/venv)에.
+# 얼굴: YuNet(opencv_zoo, MIT). 커밋 고정 주소 + sha256이 다르면 빌드 실패
+ENV YUNET_MODEL=/opt/models/face_detection_yunet_2026may.onnx
+RUN mkdir -p /opt/models && python -c "import hashlib, os, urllib.request; \
+p = os.environ['YUNET_MODEL']; \
+urllib.request.urlretrieve('https://media.githubusercontent.com/media/opencv/opencv_zoo/eb9f4f2d4b79b58e5513b5d25d5f0243a8357bf4/models/face_detection_yunet/face_detection_yunet_2026may.onnx', p); \
+h = hashlib.sha256(open(p, 'rb').read()).hexdigest(); \
+assert h == 'ebafce4e3c118d6554634be5c27ab333b4c047a9a8c3faf1d7cf93101c22f0f0', h"
+# 글자: RapidOCR(PP-OCRv5 한국어). 모델은 처음 글자를 읽을 때 받으므로 글자를 그린 그림으로 한 번 돌린다
+# (빈 그림은 인식기를 안 불러 모델을 안 받는다). 설정은 server/services/doc_ocr.py와 같게
+RUN python -c "import cv2, numpy as np; \
+from rapidocr import RapidOCR, LangRec, OCRVersion, ModelType; \
+img = np.full((80, 400, 3), 255, np.uint8); \
+cv2.putText(img, 'FDE 2026', (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (0, 0, 0), 3); \
+r = RapidOCR(params={'Rec.lang_type': LangRec.KOREAN, 'Rec.ocr_version': OCRVersion.PPOCRV5, \
+'Rec.model_type': ModelType.MOBILE, 'Global.log_level': 'warning'})(img); \
+assert r.txts, 'OCR warmup read nothing'"
+
 CMD ["bash"]
