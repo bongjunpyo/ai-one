@@ -154,7 +154,7 @@
 <tr><td>C23</td><td>검색 · 벡터</td><td>공지 검색 = <b>pg_trgm 글자 유사도 + pgvector 의미 유사도</b> 합산(벡터 없으면 글자만). 임베딩 <code>intfloat/multilingual-e5-small</code>(384차원). DB 이미지 <code>pgvector/pgvector:0.8.1-pg16</code>(amd64·arm64). 벡터로 찾은 과목 연결은 "추천"(근거 같이 표시, confidence 값 추가는 명세 PR) <span class="small">(10-22: 문서 임베딩은 맥, 질문 임베딩은 Pi, C28)</span></td><td>BE-11(0007), 연결 엔진. jp 10-20</td></tr>
 <tr><td>C24</td><td>로그인 전 범위</td><td>로그인 전 = 공통 자료(자격증 검색·상세·시험일정) + 소개 페이지만. 학교별 자료(학과·로드맵·학과 안내 자격·"이 학과 관련 과목")와 챗봇은 로그인 후</td><td>명세 PR(catalog 보안) → BE-06·BE-07, FE-03·FE-06. jp 10-20</td></tr>
 <tr><td>C25</td><td>크롤링 감지</td><td>코드로 판정(IP·세션별 요청 수, <code>/certs/{id}</code> 순차 열람) → 429 + 오류 코드 → 화면은 경고 팝업</td><td>명세 PR(<code>RATE_LIMITED</code> · <code>details.retry_after</code>) → 서버 미들웨어 · FE. jp 10-20</td></tr>
-<tr><td>C26</td><td>배포 (C7 변경)</td><td><b>사이트 = Cloudflare Pages</b>(<code>futurenavi.stdrd.store</code>, dj) · <code>/api/*</code>는 Pages Functions(또는 Worker)가 Pi 터널의 숨은 주소로 넘김 → 브라우저 입장에선 같은 출처라 쿠키 인증 그대로. HTTPS는 Cloudflare가 맡아 <b>Caddy 없음</b>. 도메인 <code>stdrd.store</code>(Cloudflare DNS, 루트는 비움). compose 프로젝트 이름 <code>ai-one</code>(#31). 사이트와 API를 나눈 이유: 프론트 배포를 dj가 Pi와 상관없이(push → 자동 배포), Pi가 꺼져도 첫 화면은 보임</td><td>OPS-02, OPS-03, R6. jp 10-22</td></tr>
+<tr><td>C26</td><td>배포 (C7 변경)</td><td><b>사이트 = Cloudflare Pages</b>(<code>fde.stdrd.store</code>, dj <span class="small">— 10-23: futurenavi → fde, jp·dj 합의. 서비스 이름은 미정</span>) · <code>/api/*</code>는 Pages Functions(또는 Worker)가 Pi 터널의 숨은 주소(<code>fde-origin.stdrd.store</code>, ai-one 전용 터널 — jp 개인 터널과 분리, 10-23)로 넘김 → 브라우저 입장에선 같은 출처라 쿠키 인증 그대로. HTTPS는 Cloudflare가 맡아 <b>Caddy 없음</b>. 도메인 <code>stdrd.store</code>(Cloudflare DNS, 루트는 비움). compose 프로젝트 이름 <code>ai-one</code>(#31). 사이트와 API를 나눈 이유: 프론트 배포를 dj가 Pi와 상관없이(push → 자동 배포), Pi가 꺼져도 첫 화면은 보임</td><td>OPS-02, OPS-03, R6. jp 10-22</td></tr>
 <tr><td>C27</td><td>챗봇 LLM (C22 변경)</td><td><b>로컬 LLM Gemma</b> — 질문이 외부로 나가지 않음. 지금은 <b>jp 맥에서 실행</b>(Pi 4는 생성이 느림), Pi의 api가 Tailscale로 호출. <b>맥이 꺼지면 검색 결과만</b>(search_only). 서버를 더 좋은 기기로 바꿀 때 서버로 옮긴다. OpenAI(C22)는 철회. FactChat은 C22 그대로(연결 검증만)</td><td>BE-11, FE-12, R7, §8, 명세 <code>consent_ai</code>, 이슈 #26. jp 10-23</td></tr>
 <tr><td>C28</td><td>임베딩 분담</td><td>문서(공지 조각·과목 연결) 임베딩 = <b>맥</b>에서 일괄 계산 후 DB 적재. 질문 임베딩 = <b>Pi api</b>에서 me5-small(같은 모델이어야 비교됨). EmbeddingGemma 2는 DATA-02 뒤 공지 검색 재비교 때 후보</td><td>BE-11, DATA-02. jp 10-22</td></tr>
 <tr><td>C29</td><td>회차 상태</td><td>빈자리 추가접수(<code>written_reg_extra</code>) 기간도 <b>접수 중</b> — 회차 상태와 <code>next_round</code> 둘 다</td><td>BE-07, FE-07(목 <code>roundStatus</code>), 명세 <code>Round.status</code>. jp 10-22</td></tr>
@@ -203,7 +203,7 @@
 <h3>요청 흐름</h3>
 <pre>개발   브라우저 → Vite 5173 ──/api/*──▶ FastAPI 8000 (uvicorn --reload, 컨테이너) ──▶ PostgreSQL 5435
                                          └─ 메일 → Mailpit 1025 (받은 메일은 http://localhost:8025)
-운영   브라우저 → Cloudflare Pages(web 정적 빌드, futurenavi.stdrd.store) ──/api/* Functions──▶ 터널(숨은 주소) ──▶ Pi cloudflared ──▶ api 8000 ──▶ db
+운영   브라우저 → Cloudflare Pages(web 정적 빌드, fde.stdrd.store) ──/api/* Functions──▶ 터널(숨은 주소) ──▶ Pi cloudflared ──▶ api 8000 ──▶ db
                                                                                             └─ 메일 → SMTP (C6)
                                                                                             └─ 챗봇 → Gemma (jp 맥, Tailscale · C27)
 쿠키   access_token(Path=/api, 15분) · refresh_token(Path=/api/v1/auth, 14일) — 두 환경 모두 브라우저 입장에선 같은 출처</pre>
@@ -629,7 +629,7 @@
 <li>Raspberry Pi 4(C21) — Raspberry Pi OS(Debian 13 trixie) 64비트, USB SSD 권장(SD보다), 5V 3A 어댑터, Wi-Fi. RAM은 설치 때 확인해 <a href="../api/data-flow.html#multi">데이터 흐름도 §9</a>에 적고 compose·임베딩 모델 메모리 사용량을 측정. 이미지는 모두 arm64(R8). systemd로 부팅 시 자동 시작 + <code>restart: unless-stopped</code>. SSH는 Tailscale 안에서 키로만, 22번을 인터넷에 열지 않음.</li>
 <li>외부 노출: 포트 개방 없이 HTTPS 터널, <b>고정 주소</b>(실행마다 바뀌는 임시 주소 금지 — OPS-03 Pages Functions가 넘길 곳. 이름은 jp가 정함, §8).</li>
 <li><code>.env</code>: <code>POSTGRES_PASSWORD</code>·<code>JWT_SECRET</code> 난수, <code>COOKIE_SECURE=true</code>, <code>APP_ENV=prod</code>, <code>SMTP_*</code>(DATA-01), <code>TUNNEL_TOKEN</code>, <code>LLM_BASE_URL</code>(C27).</li>
-<li><code>compose up -d db api cloudflared</code> → <code>alembic upgrade head</code> → <code>python -m pipeline.load</code> → <code>curl https://&lt;숨은 주소&gt;/api/v1/health</code> → ok.</li>
+<li><code>compose up -d db api cloudflared</code> → <code>alembic upgrade head</code> → <code>python -m pipeline.load</code> → <code>curl https://fde-origin.stdrd.store/api/v1/health</code> → ok.</li>
 <li>(b) 11-03: <code>git pull</code> → 재빌드 → 마이그레이션 → 적재 → health → OPS-03의 Cloudflare Pages에서 로그인 확인.</li>
 </ol></dd>
 <dt>완료 기준</dt><dd>HTTPS health ok · <code>docs/ops.md</code>대로 dj도 갱신 절차를 따라 할 수 있음. 커밋 <code>ops: OPS-02 운영 compose · 터널 · 배포 문서</code>.</dd>
@@ -639,7 +639,7 @@
 <header><span class="tid">OPS-03</span><h3>Cloudflare Pages 프론트 배포 · /api 전달 (C26)</h3><span class="who dj">dj</span><span class="when">10-28 설정 · 11-03 확인 · 0.5일</span></header>
 <dl class="kv">
 <dt>파일</dt><dd><ul>
-<li>Cloudflare Pages 프로젝트(GitHub 연결): Root directory <code>web</code>, Build <code>npm run build</code>, Output <code>dist</code>. main 푸시 = production, PR = preview. 사용자 지정 도메인 <code>futurenavi.stdrd.store</code>.</li>
+<li>Cloudflare Pages 프로젝트(GitHub 연결): Root directory <code>web</code>, Build <code>npm run build</code>, Output <code>dist</code>. main 푸시 = production, PR = preview. 사용자 지정 도메인 <code>fde.stdrd.store</code>.</li>
 <li>만듦 <code>web/functions/api/[[path]].ts</code>(Pages Functions) — <code>/api/*</code> 요청을 Pi 터널 숨은 주소로 그대로 전달(메서드·본문·쿠키·<code>Set-Cookie</code> 보존). 숨은 주소는 Pages 환경변수. Worker route로 해도 됨(dj 선택). SPA는 Pages 기본(404.html 없으면 index.html).</li>
 </ul></dd>
 <dt>단계</dt><dd><ol>
@@ -840,7 +840,7 @@
 <tr><td><span class="who jp">jp</span></td><td>비밀번호 해시 argon2id(B2) 유지 여부(해커톤은 bcrypt)</td><td>10-21</td><td>이견 있으면 BE-03 PR</td></tr>
 <tr><td><span class="who jp">jp</span></td><td>Pi 4 RAM · SSD · 터널 고정 주소(OPS-02a, C21)</td><td>10-27</td><td><code>docs/ops.md</code></td></tr>
 <tr><td><span class="who jp">jp</span></td><td><code>data/schools/mjc.json</code> grad_rules의 judged 항목·값(BE-09 테스트 값)</td><td>11-09</td><td>BE-09 PR</td></tr>
-<tr><td><span class="who jp">jp</span></td><td>Gemma 모델 크기 · 맥 실행 방식(C27) · 터널 숨은 주소 이름(C26)</td><td>11-20 · 10-27</td><td>BE-11 PR · <code>docs/ops.md</code></td></tr>
+<tr><td><span class="who jp">jp</span></td><td>Gemma 모델 크기 · 맥 실행 방식(C27) · <s>터널 숨은 주소 이름(C26)</s> → <code>fde-origin.stdrd.store</code>(10-23)</td><td>11-20 · 10-27</td><td>BE-11 PR · <code>docs/ops.md</code></td></tr>
 <tr><td><span class="who jp">jp</span></td><td>FactChat 키 발급(이슈 #4) — 연결 검증용</td><td>11-20</td><td>이슈 #4</td></tr>
 <tr><td><span class="who jp">jp</span></td><td>타 학교 데이터 확보 여부 → Phase 8 착수</td><td>11-13</td><td>이슈 #2 후속</td></tr>
 <tr><td><span class="who dj">dj</span></td><td>DES-01 Figma 프레임 05~09 링크 — <b>완료</b> 10-20</td><td>10-21</td><td>이 문서 §9</td></tr>
