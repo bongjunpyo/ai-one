@@ -204,7 +204,7 @@
            쿠키: access_token(짧음) · refresh_token(회전)      cookieAuth — 명세 기본 보안</pre>
 <div class="tbl"><table>
 <tr><th>단계</th><th>엔드포인트</th><th>읽기</th><th>쓰기</th><th>상태</th></tr>
-<tr><td>① 인증번호</td><td class="m">POST /auth/email/code</td><td>schools.email_domains</td><td>email_verifications (code_hash, 10분)</td><td><span class="badge draft">0006</span></td></tr>
+<tr><td>① 인증번호</td><td class="m">POST /auth/email/code</td><td>schools.email_domains</td><td>email_verifications (code_hash, 3분)</td><td><span class="badge draft">0006</span></td></tr>
 <tr><td>② 확인</td><td class="m">POST /auth/email/verify</td><td>email_verifications</td><td>email_verifications.verified_at → verify_token</td><td><span class="badge draft">0006</span></td></tr>
 <tr><td>③ 가입</td><td class="m">POST /auth/signup</td><td>departments (dept_id 검증)</td><td>users(+password_hash) · auth_refresh_tokens · 쿠키</td><td><span class="badge draft">0006</span></td></tr>
 <tr><td>로그인</td><td class="m">POST /auth/login</td><td>users</td><td>auth_refresh_tokens · 쿠키</td><td><span class="badge draft">0006</span></td></tr>
