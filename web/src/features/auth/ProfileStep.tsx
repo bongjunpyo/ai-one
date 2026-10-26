@@ -6,14 +6,13 @@ import type { Dept } from "@/api/types";
 import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
 import { Select } from "@/components/ui/Select";
+import { isStrongPassword, PW_RULE } from "@/lib/password";
 import { AI_TITLE, AiConsentDialog, ConsentBadge, PRIVACY_TITLE, PrivacyConsentDialog } from "./consents";
 
 // Figma 06c. 비밀번호 · 학과 · 입학년도 · 지금 학년·학기(선택) · 동의 → POST /auth/signup.
 // 성공하면 useSignup이 me 캐시를 채우고, RedirectIfAuthed가 /roadmap으로 보낸다.
 const PROGRAM: Record<Dept["program"], string> = { regular: "일반", advanced: "전공심화", contract: "계약학과" };
 const PROGRAM_ORDER: Dept["program"][] = ["regular", "advanced"]; // 계약학과는 10-19에 데이터에서 뺐다
-const strongPassword = (pw: string) => pw.length >= 8 && pw.length <= 64 && /[A-Za-z]/.test(pw) && /\d/.test(pw);
-const PW_RULE = "8~64자, 영문과 숫자를 함께 넣어 주세요.";
 
 type Fields = Partial<Record<"password" | "confirm" | "dept" | "entryYear" | "term", string>>;
 type Props = { verifyToken: string; departments: Dept[]; onRestart: (notice: string) => void };
@@ -52,7 +51,7 @@ export function ProfileStep({ verifyToken, departments, onRestart }: Props) {
     e.preventDefault();
     const f: Fields = {};
     if (!password) f.password = "비밀번호를 입력해 주세요.";
-    else if (!strongPassword(password)) f.password = PW_RULE;
+    else if (!isStrongPassword(password)) f.password = PW_RULE;
     if (!confirm) f.confirm = "비밀번호를 한 번 더 입력해 주세요.";
     else if (confirm !== password) f.confirm = "비밀번호가 서로 달라요.";
     if (!deptId) f.dept = "학과를 골라 주세요.";

@@ -51,7 +51,7 @@ describe("인증", () => {
     expect(v.body.entry_years).toEqual([2024, 2025, 2026]);
     const weak = await call("/auth/signup", { method: "POST", body: { verify_token: v.body.verify_token, password: "short", dept_id: "mjc-electrical", entry_year: 2026, consent_privacy: true } });
     expect(weak.body.error.code).toBe("WEAK_PASSWORD");
-    const s = await call("/auth/signup", { method: "POST", body: { verify_token: v.body.verify_token, password: "abcd1234", dept_id: "mjc-electrical", entry_year: 2026, consent_privacy: true } });
+    const s = await call("/auth/signup", { method: "POST", body: { verify_token: v.body.verify_token, password: "abcd1234!", dept_id: "mjc-electrical", entry_year: 2026, consent_privacy: true } });
     expect(s).toMatchObject({ status: 201, body: { email, dept: { dept_id: "mjc-electrical" }, target_job: null } });
   });
 });

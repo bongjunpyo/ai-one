@@ -31,7 +31,7 @@ async function toProfileStep(user: User) {
   return screen.findByRole("heading", { name: "정보 입력" });
 }
 
-async function fillProfile(user: User, { password = "abcd1234", confirm = password }: { password?: string; confirm?: string } = {}) {
+async function fillProfile(user: User, { password = "abcd1234!", confirm = password }: { password?: string; confirm?: string } = {}) {
   await user.type(screen.getByLabelText("비밀번호"), password);
   await user.type(screen.getByLabelText("비밀번호 확인"), confirm);
   await user.selectOptions(screen.getByLabelText("학과"), "mjc-itc");
@@ -62,6 +62,16 @@ describe("1단계 · 학교 이메일", () => {
     expect(alert).toHaveTextContent("이미 가입한 이메일이에요.");
     expect(within(alert).getByRole("link", { name: "로그인" })).toHaveAttribute("href", "/?login=1");
   });
+
+  test("운영 메일이 꺼져 있으면(503 MAIL_UNAVAILABLE) 안내하고 2단계로 가지 않는다", async () => {
+    server.use(http.post(P("/auth/email/code"), () => errRes(503, "MAIL_UNAVAILABLE", "메일 서버 없음")));
+    const user = userEvent.setup();
+    renderRoute("/signup");
+    await user.type(await screen.findByLabelText("학교 이메일"), NEW_EMAIL);
+    await user.click(screen.getByRole("button", { name: "인증번호 받기" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("지금 메일을 보낼 수 없어요.");
+    expect(screen.queryByLabelText("인증번호 6자리")).toBeNull();
+  });
 });
 
 describe("2단계 · 인증번호", () => {
@@ -70,7 +80,7 @@ describe("2단계 · 인증번호", () => {
     renderRoute("/signup");
     await toCodeStep(user);
     expect(screen.getByText("명지전문대학으로 확인했어요")).toBeInTheDocument();
-    expect(screen.getByText(/t1@mjc\.ac\.kr로 6자리 인증번호를 보냈어요\. 10분 안에/)).toBeInTheDocument();
+    expect(screen.getByText(/t1@mjc\.ac\.kr로 6자리 인증번호를 보냈어요\. 3분 안에/)).toBeInTheDocument();
   });
 
   test("틀린 코드 6자리 → 자동 제출 → 남은 시도 4회", async () => {
@@ -189,6 +199,17 @@ describe("3단계 · 정보 입력", () => {
     expect(screen.getByText("비밀번호가 서로 달라요.")).toBeInTheDocument();
     expect(screen.getByText("학과를 골라 주세요.")).toBeInTheDocument();
     expect(screen.getByText("입학년도를 골라 주세요.")).toBeInTheDocument();
+    expect(db.users.some((u) => u.email === NEW_EMAIL)).toBe(false);
+  });
+
+  test.each(["abcdefg1", "abcdef1-", "abcd1! x"])("C30 규칙 밖 비밀번호 %s → 칸 안내 · 보내지 않는다", async (pw) => {
+    const user = userEvent.setup();
+    renderRoute("/signup");
+    await toProfileStep(user);
+    await fillProfile(user, { password: pw });
+    await user.click(privacyBox());
+    await user.click(submitBtn());
+    expect(screen.getByLabelText("비밀번호")).toHaveAttribute("aria-invalid", "true");
     expect(db.users.some((u) => u.email === NEW_EMAIL)).toBe(false);
   });
 
