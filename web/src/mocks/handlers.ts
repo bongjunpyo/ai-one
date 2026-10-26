@@ -5,7 +5,8 @@ import {
   listJobs, MOCK_TODAY, resolveEntryYear, searchCerts,
 } from "./catalog";
 import { currentUser, db, meOf, MOCK_CODE, session, type MockUser } from "./state";
-import type { CalendarEvent, DateRange, EventInput, EventPatch } from "@/api/types";
+import type { CalendarEvent, DateRange, Dept, EventInput, EventPatch } from "@/api/types";
+import { gradesOf } from "@/lib/grades";
 import { isStrongPassword, PW_RULE } from "@/lib/password";
 
 const P = (p: string) => `*/api/v1${p}`;
@@ -17,6 +18,13 @@ const unauth = () => err(401, "UNAUTHENTICATED", "로그인이 필요해요.");
 const notFound = () => err(404, "NOT_FOUND", "찾을 수 없습니다.");
 const body = async <T,>(req: Request): Promise<Partial<T>> => ((await req.json().catch(() => ({}))) ?? {}) as Partial<T>;
 const num = (v: string | null) => (v === null || v === "" ? undefined : Number(v));
+/** C31 — 지금 학년이 그 학과·입학년도 교육과정의 학년 수를 넘으면 400 (가입 · PATCH /me). 자동으로 지우지 않는다. */
+const curYearOver = (dept: Dept, entryYear: number, curYear: number | null | undefined) => {
+  const max = gradesOf(dept, entryYear);
+  return curYear != null && curYear > max
+    ? err(400, "VALIDATION_FAILED", "입력값을 확인해 주세요.", { fields: { cur_year: `그 입학년도 교육과정은 ${max}학년까지예요.` } })
+    : null;
+};
 
 const SCHOOL = { school_id: catalog.school.school_id, name: catalog.school.name };
 const domainOk = (email: string) => catalog.school.email_domains.some((d) => email.toLowerCase().endsWith(`@${d}`));
@@ -113,9 +121,12 @@ export const handlers = [
     if (!isStrongPassword(b.password ?? "")) return err(400, "WEAK_PASSWORD", `비밀번호는 ${PW_RULE}`);
     const dept = getDept(b.dept_id ?? "");
     if (!dept) return err(400, "INVALID_DEPT", "학과를 다시 골라 주세요.");
+    const entryYear = b.entry_year ?? Math.max(...dept.entry_years);
+    const over = curYearOver(dept, entryYear, b.cur_year);
+    if (over) return over;
     if (db.users.some((u) => u.email === email)) return err(409, "EMAIL_TAKEN", "이미 가입한 이메일이에요.");
     const u: MockUser = {
-      user_id: db.nextUserId++, email, password: b.password!, dept_id: dept.dept_id, entry_year: b.entry_year ?? Math.max(...dept.entry_years),
+      user_id: db.nextUserId++, email, password: b.password!, dept_id: dept.dept_id, entry_year: entryYear,
       cur_year: b.cur_year ?? null, cur_semester: b.cur_semester ?? null, target_job: null, consent_ai: !!b.consent_ai,
       created_at: new Date().toISOString(), completed: [], writtenPassed: [],
     };
@@ -171,6 +182,8 @@ export const handlers = [
     if (!dept) return err(400, "INVALID_DEPT", "학과를 다시 골라 주세요.");
     const entryYear = b.entry_year ?? u.entry_year;
     if (!dept.entry_years.includes(entryYear)) return err(400, "INVALID_ENTRY_YEAR", "그 입학년도의 교육과정이 없어요.");
+    const over = curYearOver(dept, entryYear, b.cur_year !== undefined ? b.cur_year : u.cur_year);
+    if (over) return over;
     const jobs = listJobs(deptId, entryYear);
     if (b.target_job != null && !jobs.some((j) => j.job_key === jobKey(b.target_job!))) return err(400, "INVALID_JOB", "이 학과에 없는 직무예요.");
     Object.assign(u, {

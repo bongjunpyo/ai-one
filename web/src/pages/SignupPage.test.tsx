@@ -222,9 +222,35 @@ describe("3단계 · 정보 입력", () => {
     expect(within(dept).getByRole("option", { name: "정보통신공학과 · 전공심화 (1년제)" })).toBeInTheDocument();
     expect(screen.getByLabelText("입학년도")).toBeDisabled();
     await user.selectOptions(dept, "mjc-adv-itc");
-    const term = screen.getByLabelText("지금 학년·학기 (선택)");
-    expect(within(term).getAllByRole("option").map((o) => o.textContent)).toEqual(["선택 안 함", "1학년 1학기", "1학년 2학기"]);
     expect(within(screen.getByLabelText("입학년도")).getAllByRole("option").map((o) => o.textContent)).toContain("2026");
+    const term = screen.getByLabelText("지금 학년·학기 (선택)");
+    expect(term).toBeDisabled(); // 학년 수는 입학년도 교육과정마다 달라서(C31) 입학년도를 먼저
+    await user.selectOptions(screen.getByLabelText("입학년도"), "2026");
+    expect(within(term).getAllByRole("option").map((o) => o.textContent)).toEqual(["선택 안 함", "1학년 1학기", "1학년 2학기"]);
+  });
+
+  test("학년 선택지는 입학년도 교육과정 기준 — 학제가 바뀐 학과는 옛 교육과정만 3학년까지, 범위를 넘으면 초기화 (C31)", async () => {
+    const drone = {
+      dept_id: "mjc-drone", name: "드론정보공학과", program: "regular", years: 2, has_profile: false,
+      entry_years: [2024, 2025, 2026], years_by_entry_year: { "2024": 3, "2025": 2, "2026": 2 },
+    };
+    server.use(
+      http.post(P("/auth/email/verify"), () =>
+        HttpResponse.json({ verify_token: `mock-verify:signup:${NEW_EMAIL}`, expires_in: 1800, school: { school_id: "mjc", name: "명지전문대학" }, departments: [drone], entry_years: [2024, 2025, 2026] }),
+      ),
+    );
+    const user = userEvent.setup();
+    renderRoute("/signup");
+    await toProfileStep(user);
+    await user.selectOptions(screen.getByLabelText("학과"), "mjc-drone");
+    await user.selectOptions(screen.getByLabelText("입학년도"), "2024");
+    const term = screen.getByLabelText("지금 학년·학기 (선택)");
+    const labels = () => within(term).getAllByRole("option").map((o) => o.textContent);
+    expect(labels()).toContain("3학년 2학기");
+    await user.selectOptions(term, "3-1");
+    await user.selectOptions(screen.getByLabelText("입학년도"), "2026");
+    expect(term).toHaveValue("");
+    expect(labels().at(-1)).toBe("2학년 2학기");
   });
 
   test("인증 시간이 지났으면 1단계로 돌아가 안내", async () => {

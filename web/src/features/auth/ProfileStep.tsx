@@ -6,6 +6,7 @@ import type { Dept } from "@/api/types";
 import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
 import { Select } from "@/components/ui/Select";
+import { gradesOf } from "@/lib/grades";
 import { isStrongPassword, PW_RULE } from "@/lib/password";
 import { AI_TITLE, AiConsentDialog, ConsentBadge, PRIVACY_TITLE, PrivacyConsentDialog } from "./consents";
 
@@ -38,13 +39,17 @@ export function ProfileStep({ verifyToken, departments, onRestart }: Props) {
   );
   const dept = depts.find((d) => d.dept_id === deptId);
   const years = dept ? [...dept.entry_years].sort((a, b) => b - a) : [];
-  const terms = dept ? Array.from({ length: dept.years * 2 }, (_, i) => `${Math.floor(i / 2) + 1}-${(i % 2) + 1}`) : [];
+  // 학년 수는 입학년도 교육과정마다 다르다 (C31) — 입학년도를 고른 뒤에 연다
+  const grades = dept && entryYear ? gradesOf(dept, Number(entryYear)) : 0;
+  const terms = Array.from({ length: grades * 2 }, (_, i) => `${Math.floor(i / 2) + 1}-${(i % 2) + 1}`);
 
-  function changeDept(id: string) {
-    const next = depts.find((d) => d.dept_id === id);
-    setDeptId(id);
-    if (next && !next.entry_years.includes(Number(entryYear))) setEntryYear("");
-    if (next && term && Number(term.split("-")[0]) > next.years) setTerm("");
+  /** 학과·입학년도가 바뀌면 그 교육과정에 없는 입학년도 · 학년을 비운다 (서버는 범위 밖 학년을 400으로 거절) */
+  function choose(nextDeptId: string, nextYear: string) {
+    const d = depts.find((x) => x.dept_id === nextDeptId);
+    const y = d && d.entry_years.includes(Number(nextYear)) ? nextYear : "";
+    setDeptId(nextDeptId);
+    setEntryYear(y);
+    if (term && (!d || !y || Number(term.split("-")[0]) > gradesOf(d, Number(y)))) setTerm("");
   }
 
   function onSubmit(e: FormEvent) {
@@ -107,7 +112,7 @@ export function ProfileStep({ verifyToken, departments, onRestart }: Props) {
       <Select
         label="학과"
         value={deptId}
-        onChange={changeDept}
+        onChange={(id) => choose(id, entryYear)}
         placeholder="학과를 골라 주세요"
         error={fields.dept}
         options={depts.map((d) => ({ value: d.dept_id, label: `${d.name} · ${PROGRAM[d.program]} (${d.years}년제)`, group: PROGRAM[d.program] }))}
@@ -116,7 +121,7 @@ export function ProfileStep({ verifyToken, departments, onRestart }: Props) {
         <Select
           label="입학년도"
           value={entryYear}
-          onChange={setEntryYear}
+          onChange={(y) => choose(deptId, y)}
           placeholder={dept ? "입학년도" : "학과 먼저"}
           disabled={!dept}
           error={fields.entryYear}
@@ -126,7 +131,7 @@ export function ProfileStep({ verifyToken, departments, onRestart }: Props) {
           label="지금 학년·학기 (선택)"
           value={term}
           onChange={setTerm}
-          disabled={!dept}
+          disabled={!dept || !entryYear}
           error={fields.term}
           options={[{ value: "", label: "선택 안 함" }, ...terms.map((t) => ({ value: t, label: `${t[0]}학년 ${t[2]}학기` }))]}
         />

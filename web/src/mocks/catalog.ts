@@ -5,6 +5,7 @@ import type {
   CertBrief, CertCard, CertDetail, DateRange, DayLoad, Dept, Eligibility, ExamSubject, Job, LinkedCourse, Roadmap,
   RoadmapCourse, Round, RoundBrief, Term,
 } from "@/api/types";
+import { gradesOf } from "@/lib/grades";
 
 type BaseCourse = Omit<RoadmapCourse, "job_match" | "my_status" | "helps"> & { year: number | null; semester: number | null };
 type RawRound = Omit<Round, "status">;
@@ -70,7 +71,7 @@ export function buildRoadmap(dept: Dept, entryYear: number, job: Job | null, myS
     my_status: myStatus(c.course_id),
     helps: catalog.helps[c.course_id] ?? [],
   });
-  const years = dept.years ?? Math.max(1, ...base.map((c) => c.year ?? 1));
+  const years = gradesOf(dept, entryYear); // C31 — 학제가 바뀐 학과의 옛 교육과정은 옛 학년까지
   const terms: Term[] = [];
   for (let y = 1; y <= years; y++)
     for (const s of [1, 2] as const) {
