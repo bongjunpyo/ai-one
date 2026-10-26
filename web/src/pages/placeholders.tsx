@@ -11,7 +11,6 @@ function Stub({ title, task, children }: { title: string; task: string; children
   );
 }
 
-export const SignupPage = () => <Stub title="가입" task="FE-04" />;
 export const ResetPasswordPage = () => <Stub title="비밀번호 재설정" task="FE-05" />;
 export const RoadmapPage = () => <Stub title="로드맵" task="FE-06" />;
 export const CertsPage = () => <Stub title="자격증" task="FE-07" />;

@@ -1,10 +1,10 @@
-import { useId, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { Link } from "react-router";
 import { ApiError } from "@/api/client";
 import { useLogin } from "@/api/queries";
 import { Button } from "@/components/ui/Button";
+import { Field } from "@/components/ui/Field";
 import { Modal } from "@/components/ui/Modal";
-import { cx } from "@/lib/cx";
 import { formatWait, useCountdown } from "@/lib/useCountdown";
 
 // Figma 01b. 로그인 = 학교 이메일 + 비밀번호 (A1). 성공하면 RedirectIfAuthed가 ?next 또는 /roadmap으로 보낸다.
@@ -86,33 +86,5 @@ export function LoginModal({ open, onClose }: { open: boolean; onClose: () => vo
         </Link>
       </div>
     </Modal>
-  );
-}
-
-type InputProps = { id: string; className: string; "aria-invalid"?: boolean; "aria-describedby"?: string };
-
-function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: (p: InputProps) => React.ReactNode }) {
-  const msgId = useId();
-  return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-[13px] font-medium text-muted">
-        {label}
-      </label>
-      {children({
-        id,
-        className: cx(
-          "h-11 rounded-lg border bg-panel px-3.5 text-[15px] text-ink placeholder:text-muted/70",
-          "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent",
-          error ? "border-bad" : "border-line",
-        ),
-        "aria-invalid": error ? true : undefined,
-        "aria-describedby": error ? msgId : undefined,
-      })}
-      {error && (
-        <p id={msgId} className="text-xs text-bad">
-          {error}
-        </p>
-      )}
-    </div>
   );
 }

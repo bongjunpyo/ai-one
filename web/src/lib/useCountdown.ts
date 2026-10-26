@@ -18,3 +18,6 @@ export function useCountdown(until: number | null): number {
 
 /** 900 → "15분 0초", 42 → "42초" */
 export const formatWait = (sec: number) => (sec >= 60 ? `${Math.floor(sec / 60)}분 ${sec % 60}초` : `${sec}초`);
+
+/** 42 → "0:42", 600 → "10:00" — 버튼 옆 짧은 표시용 (06b "다시 받기 · 0:42 후") */
+export const formatClock = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
