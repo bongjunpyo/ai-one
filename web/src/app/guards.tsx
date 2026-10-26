@@ -8,13 +8,13 @@ export function safeNext(raw: string | null): string | null {
   return raw;
 }
 
-/** 로그인해야 보는 화면. 로그아웃 상태면 소개 페이지로 보내고 돌아올 곳을 ?next에 남긴다 (게스트 모드 없음, 결정 9). */
+/** 로그인해야 보는 화면. 로그아웃 상태면 소개 페이지로 보내 로그인 모달을 열고(?login=1) 돌아올 곳을 ?next에 남긴다 (게스트 모드 없음, 결정 9). */
 export function RequireAuth() {
   const me = useMe();
   const loc = useLocation();
   if (me.isPending) return <PageStatus kind="loading" />;
   if (me.isError) return <PageStatus kind="error" onRetry={() => me.refetch()} />;
-  if (!me.data) return <Navigate replace to={`/?next=${encodeURIComponent(loc.pathname + loc.search)}`} />;
+  if (!me.data) return <Navigate replace to={`/?login=1&next=${encodeURIComponent(loc.pathname + loc.search)}`} />;
   return <Outlet />;
 }
 

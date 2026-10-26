@@ -36,4 +36,7 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  /* 한국어는 단어(어절) 단위로 줄을 바꾼다 — "보여/요"처럼 끊기지 않게. 긴 영문·주소는 넘치면 아무 데서나 */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
