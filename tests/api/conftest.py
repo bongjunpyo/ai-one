@@ -57,10 +57,12 @@ def clock() -> Clock:
 @pytest.fixture
 def app(test_settings, clock):
     a = create_app(test_settings)
-    a.dependency_overrides[get_db] = override_db(session_factory(test_settings.database_url))
+    factory = session_factory(test_settings.database_url)
+    a.dependency_overrides[get_db] = override_db(factory)
     a.dependency_overrides[today_dep] = lambda: TODAY
     a.dependency_overrides[now_dep] = lambda: clock.now
-    return a
+    yield a
+    factory.kw["bind"].dispose()        # 테스트마다 엔진을 닫는다 — 안 닫으면 연결이 쌓여 DB 한도(100)를 넘는다
 
 
 @pytest.fixture

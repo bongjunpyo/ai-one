@@ -1,4 +1,4 @@
-"""인증번호 메일 (계획서 BE-03 · C6 · C30).
+"""인증번호 메일 (계획서 BE-03 · C6 · C30) + 알림 메일 (학생 인증 BE-12).
 
 SMTP_HOST 있음 → smtplib (465 SSL / 그 밖은 SMTP_USE_TLS면 STARTTLS, Mailpit은 TLS off).
 SMTP_HOST 없음 → 개발·테스트는 콘솔 + outbox, 운영은 MailUnavailable (BE-04가 503 MAIL_UNAVAILABLE).
@@ -52,7 +52,26 @@ def send_code(to: str, code: str, purpose: Literal["signup", "reset_password"], 
         print(f"[mail:dev] {purpose} → {to} 인증번호 {code}")
         return
 
-    msg = build_message(to, code, purpose, cfg=cfg)
+    _deliver(build_message(to, code, purpose, cfg=cfg), cfg)
+
+
+def send_notice(to: str, subject: str, body: str, *, cfg: Settings = settings) -> None:
+    """알림 메일(학생 인증 요청 · 결과). SMTP 없음: 개발·테스트는 outbox, 운영은 MailUnavailable."""
+    if not cfg.smtp_host:
+        if cfg.is_prod:
+            raise MailUnavailable("SMTP_HOST 없음")
+        outbox.append({"to": to, "subject": subject, "body": body})
+        print(f"[mail:dev] 알림 → {subject}")
+        return
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"] = formataddr((cfg.smtp_from_name, cfg.smtp_from or cfg.smtp_user))
+    msg["To"] = to
+    msg.set_content(body + "\nfde.stdrd.store — 학교 공식 서비스가 아닙니다.\n")
+    _deliver(msg, cfg)
+
+
+def _deliver(msg: EmailMessage, cfg: Settings) -> None:
     try:
         if cfg.smtp_port == 465:
             conn = smtplib.SMTP_SSL(cfg.smtp_host, cfg.smtp_port, timeout=TIMEOUT, context=ssl.create_default_context())
