@@ -9,7 +9,7 @@
 from datetime import date, datetime
 
 from sqlalchemy import (ARRAY, BigInteger, Boolean, CheckConstraint, Date, DateTime, ForeignKey, ForeignKeyConstraint,
-                        Index, Integer, SmallInteger, String, Text, UniqueConstraint, func, text)
+                        Index, Integer, LargeBinary, SmallInteger, String, Text, UniqueConstraint, func, text)
 from sqlalchemy.dialects.postgresql import DATERANGE, JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from pgvector.sqlalchemy import Vector
@@ -280,6 +280,38 @@ class User(Base):
     password_hash: Mapped[str] = mapped_column(String(255))                        # argon2id
     failed_logins: Mapped[int] = mapped_column(SmallInteger, server_default=text("0"))
     locked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # 0008 — 학생 인증 (C32~C35). name은 승인된 서류의 이름(승인 전 NULL)
+    name: Mapped[str | None] = mapped_column(Text)
+    verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    is_admin: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
+    verify_attempts: Mapped[int] = mapped_column(SmallInteger, server_default=text("0"))       # 하루 5회 (실패 포함)
+    verify_attempts_since: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))    # 첫 시도 + 24시간이 창
+
+
+class StudentVerification(Base):
+    """학생 인증 요청 (C32~C35). 가린 사진만 두고 승인·반려 때 지운다. 원본 사진 · OCR 원문은 저장하지 않는다."""
+    __tablename__ = "student_verifications"
+    verification_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.user_id", ondelete="CASCADE"))    # 탈퇴 시 삭제 (결정 41)
+    school_id: Mapped[str] = mapped_column(ForeignKey("schools.school_id"))
+    doc_type: Mapped[str] = mapped_column(String(16))           # student_card | enrollment_cert | admission_letter
+    claimed_name: Mapped[str] = mapped_column(Text)
+    school_match: Mapped[bool] = mapped_column(Boolean)
+    name_match: Mapped[bool] = mapped_column(Boolean)
+    masked_image: Mapped[bytes | None] = mapped_column(LargeBinary)                         # 가린 JPEG
+    status: Mapped[str] = mapped_column(String(16), server_default="pending")              # pending | approved | rejected
+    reject_reason: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    decided_by: Mapped[int | None] = mapped_column(ForeignKey("users.user_id", ondelete="SET NULL"))
+    __table_args__ = (
+        CheckConstraint("doc_type IN ('student_card','enrollment_cert','admission_letter')",
+                        name="ck_student_verifications_doc_type"),
+        CheckConstraint("status IN ('pending','approved','rejected')", name="ck_student_verifications_status"),
+        Index("ix_student_verifications_user_created", "user_id", "created_at"),
+        Index("ix_student_verifications_pending", "status", postgresql_where=text("status = 'pending'")),
+        Index("uq_verification_pending", "user_id", unique=True, postgresql_where=text("status = 'pending'")),  # 두 번 누르기
+    )
 
 
 class EmailVerification(Base):
