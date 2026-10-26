@@ -78,7 +78,7 @@ export interface paths {
         put?: never;
         /**
          * 가입 (성공 시 바로 로그인)
-         * @description 개인정보 수집 동의는 필수(결정 41 → users.consent_privacy_at). AI 전송 동의는 선택(consent_ai_at) — 챗봇 질문을 OpenAI(미국)로 보내 답변을 받는 데 대한 동의. 동의하지 않으면 챗봇은 공지 검색 결과만(결정 42 개정 2026-10-20 · 이슈 #26).
+         * @description 개인정보 수집 동의는 필수(결정 41 → users.consent_privacy_at). AI 동의는 선택(consent_ai_at) — 챗봇 질문에 AI(로컬 LLM Gemma, 우리 서버 안에서 처리 · 외부 전송 없음 · 대화 저장 안 함)가 답하는 데 대한 동의. 동의하지 않거나 AI 서버가 꺼져 있으면 챗봇은 공지 검색 결과만(결정 42 재개정 2026-10-23 · 이슈 #26).
          *     비밀번호 규칙: 8~64자, 영문과 숫자 포함.
          */
         post: operations["signup"];
@@ -303,6 +303,7 @@ export interface paths {
         /**
          * 자격증 이름 검색 (캘린더 "자격증 일정 추가"의 자격증 고르기)
          * @description certifications.name과 cert_aliases(옛 이름·별칭)를 정규화 후 부분 일치. 최대 20개.
+         *     로그인 없이도 된다(C24 — 자격증은 학교와 무관한 공통 자료).
          */
         get: operations["searchCerts"];
         put?: never;
@@ -324,6 +325,8 @@ export interface paths {
          * 자격증 상세 — 응시 요건 · 시험과목 · 접수일자 (자격증 카드 클릭)
          * @description `dept_id`를 주면 시험과목마다 그 학과의 연결 과목(`linked_courses`)을 붙인다. `job`을 더 주면 과목에 `job_match`.
          *     응시 요건은 판정이 아니라 안내다(명세 기본값 B1): 등급별 공통 경로 문구 + Q-Net '관련학과' 원문.
+         *     로그인 없이도 된다(C24). 이때는 학교 자료를 주지 않는다 — `dept_id`·`entry_year`·`job`을 무시하고 모든 `linked_courses`는 빈 배열.
+         *     로그인했으면 `dept_id`는 세션 학교의 학과여야 한다(아니면 404, 학교 섞임 방지).
          */
         get: operations["getCert"];
         put?: never;
@@ -346,6 +349,7 @@ export interface paths {
          * @description 종목 지정 회차(exam_rounds.cert_id)가 있으면 **그것만** 시험 시작일 순으로 준다(등급 공통 회차와 합치지 않음 — 합치면 중복).
          *     종목 회차가 없을 때만: 산업기사 → 「기사」 등급 공통 회차(cert_id NULL), 기능사 → 빈 목록(종목마다 회차가 달라 등급 회차를 쓸 수 없음).
          *     Q-Net 밖 자격(어학·민간)과 시험일정 없는 자격(정보통신산업기사·네트워크관리사·리눅스마스터 등)도 빈 목록 → 캘린더에서 날짜 직접 입력(A7).
+         *     로그인 없이도 된다(C24 — 시험일정은 공통 자료).
          */
         get: operations["listCertRounds"];
         put?: never;
@@ -567,7 +571,7 @@ export interface paths {
         put?: never;
         /**
          * AI ② — 활동 메모를 폼 초안으로 정리 (저장 안 함, 사용자가 확인 후 POST)
-         * @description 12-11 범위 밖(C2) — 결정 42 개정(2026-10-20)의 AI 사용처에 없음. 범위에 다시 넣을 때 AI 제공자를 정한다. AI 키가 없거나 consent_ai가 false면 503 `AI_DISABLED` → 빈 폼으로 진행.
+         * @description 12-11 범위 밖(C2) — 결정 42 개정(2026-10-20 · 10-23)의 AI 사용처에 없음. 범위에 다시 넣을 때 AI를 정한다. AI 키가 없거나 consent_ai가 false면 503 `AI_DISABLED` → 빈 폼으로 진행.
          */
         post: operations["draftActivity"];
         delete?: never;
@@ -842,7 +846,7 @@ export interface components {
                 job_linked_courses: number;
             };
             /**
-             * @description 필기 접수 마감이 오늘 이후인 가장 이른 회차의 필기(필기가 없는 종목은 실기 접수 기준). 내 자격 상태(user_certs.status)가
+             * @description 필기 접수 마감(빈자리 추가접수가 있으면 그 마감)이 오늘 이후인 가장 이른 회차의 필기(필기가 없는 종목은 실기 접수 기준). 내 자격 상태(user_certs.status)가
              *     written_passed면 실기 접수가 남은 회차도 후보 — 필기를 통과해야 실기를 볼 수 있다(C19). 없으면 null → 카드 "2027 일정 공고 전"
              */
             next_round: components["schemas"]["RoundBrief"] | null;
@@ -930,7 +934,7 @@ export interface components {
             /** Format: date */
             practical_pass?: string | null;
             /**
-             * @description 오늘 기준 필기 접수(없으면 실기 접수) 상태: 접수 전 · 접수 중 · 마감
+             * @description 오늘 기준 필기 접수(없으면 실기 접수) 상태: 접수 전 · 접수 중 · 마감. 빈자리 추가접수(written_reg_extra) 기간도 접수 중(jp 10-22) — 정기 접수와 추가접수 사이는 upcoming
              * @enum {string}
              */
             status: "upcoming" | "open" | "closed";
@@ -1941,7 +1945,15 @@ export interface operations {
                     };
                 };
             };
-            401: components["responses"]["Unauthorized"];
+            /** @description `VALIDATION_FAILED` (q가 비었거나 50자 초과) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
         };
     };
     getCert: {
@@ -1973,7 +1985,6 @@ export interface operations {
                     "application/json": components["schemas"]["CertDetail"];
                 };
             };
-            401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
         };
     };
@@ -2005,7 +2016,6 @@ export interface operations {
                     };
                 };
             };
-            401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
         };
     };
