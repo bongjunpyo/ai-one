@@ -2,9 +2,10 @@ import { createBrowserRouter, type RouteObject } from "react-router";
 import { AppShell } from "./AppShell";
 import { RedirectIfAuthed, RequireAuth } from "./guards";
 import {
-  CalendarPage, CertsPage, MyPage, NotFoundPage, ResetPasswordPage, RoadmapPage, SignupPage,
+  CalendarPage, CertsPage, MyPage, NotFoundPage, ResetPasswordPage, RoadmapPage,
 } from "@/pages/placeholders";
 import { IntroPage } from "@/pages/IntroPage";
+import { SignupPage } from "@/pages/SignupPage";
 
 // 계획서 §3 라우트. 화면 상태(학과·직무·학기·월)는 URL 쿼리가 정본이다.
 export const routes: RouteObject[] = [

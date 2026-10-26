@@ -7,7 +7,13 @@ import type {
 
 /** 명세 operationId의 JSON 요청 본문 타입. */
 type Body<O extends keyof operations> = operations[O] extends { requestBody?: { content: { "application/json": infer B } } } ? B : never;
+/** 명세 operationId의 200 응답 본문 타입. */
+type Ok<O extends keyof operations> = operations[O] extends { responses: { 200: { content: { "application/json": infer R } } } } ? R : never;
 
+export type SendCodeBody = Body<"sendEmailCode">;
+export type SendCodeResult = Ok<"sendEmailCode">;
+export type VerifyCodeBody = Body<"verifyEmailCode">;
+export type VerifyCodeResult = Ok<"verifyEmailCode">;
 export type LoginBody = Body<"login">;
 export type SignupBody = Body<"signup">;
 export type MePatch = Body<"updateMe">;
@@ -115,6 +121,20 @@ export function useEvents(p: EventsParams) {
 }
 
 // ── 변경 ────────────────────────────────────────────────
+
+/** 학교 이메일로 인증번호 보내기 (가입 · 비밀번호 재설정). */
+export function useSendEmailCode() {
+  return useMutation({
+    mutationFn: (body: SendCodeBody) => api<SendCodeResult>("/auth/email/code", { method: "POST", body }),
+  });
+}
+
+/** 인증번호 확인 → verify_token. signup이면 가입 폼의 학과·입학년도 목록도 같이 온다. */
+export function useVerifyEmailCode() {
+  return useMutation({
+    mutationFn: (body: VerifyCodeBody) => api<VerifyCodeResult>("/auth/email/verify", { method: "POST", body }),
+  });
+}
 
 export function useLogin() {
   const qc = useQueryClient();

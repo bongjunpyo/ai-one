@@ -1,0 +1,184 @@
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { Link } from "react-router";
+import { ApiError } from "@/api/client";
+import { useSignup } from "@/api/queries";
+import type { Dept } from "@/api/types";
+import { Button } from "@/components/ui/Button";
+import { Field } from "@/components/ui/Field";
+import { Select } from "@/components/ui/Select";
+import { AI_TITLE, AiConsentDialog, ConsentBadge, PRIVACY_TITLE, PrivacyConsentDialog } from "./consents";
+
+// Figma 06c. 비밀번호 · 학과 · 입학년도 · 지금 학년·학기(선택) · 동의 → POST /auth/signup.
+// 성공하면 useSignup이 me 캐시를 채우고, RedirectIfAuthed가 /roadmap으로 보낸다.
+const PROGRAM: Record<Dept["program"], string> = { regular: "일반", advanced: "전공심화", contract: "계약학과" };
+const PROGRAM_ORDER: Dept["program"][] = ["regular", "advanced"]; // 계약학과는 10-19에 데이터에서 뺐다
+const strongPassword = (pw: string) => pw.length >= 8 && pw.length <= 64 && /[A-Za-z]/.test(pw) && /\d/.test(pw);
+const PW_RULE = "8~64자, 영문과 숫자를 함께 넣어 주세요.";
+
+type Fields = Partial<Record<"password" | "confirm" | "dept" | "entryYear" | "term", string>>;
+type Props = { verifyToken: string; departments: Dept[]; onRestart: (notice: string) => void };
+
+export function ProfileStep({ verifyToken, departments, onRestart }: Props) {
+  const signup = useSignup();
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [deptId, setDeptId] = useState("");
+  const [entryYear, setEntryYear] = useState("");
+  const [term, setTerm] = useState(""); // "학년-학기", 빈 값 = 선택 안 함
+  const [privacy, setPrivacy] = useState(false);
+  const [ai, setAi] = useState(false);
+  const [dialog, setDialog] = useState<"privacy" | "ai" | null>(null);
+  const [fields, setFields] = useState<Fields>({});
+  const [alert, setAlert] = useState<ReactNode>(null);
+  const pwRef = useRef<HTMLInputElement>(null);
+  useEffect(() => pwRef.current?.focus(), []);
+
+  const depts = useMemo(
+    () => PROGRAM_ORDER.flatMap((p) => departments.filter((d) => d.program === p)),
+    [departments],
+  );
+  const dept = depts.find((d) => d.dept_id === deptId);
+  const years = dept ? [...dept.entry_years].sort((a, b) => b - a) : [];
+  const terms = dept ? Array.from({ length: dept.years * 2 }, (_, i) => `${Math.floor(i / 2) + 1}-${(i % 2) + 1}`) : [];
+
+  function changeDept(id: string) {
+    const next = depts.find((d) => d.dept_id === id);
+    setDeptId(id);
+    if (next && !next.entry_years.includes(Number(entryYear))) setEntryYear("");
+    if (next && term && Number(term.split("-")[0]) > next.years) setTerm("");
+  }
+
+  function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    const f: Fields = {};
+    if (!password) f.password = "비밀번호를 입력해 주세요.";
+    else if (!strongPassword(password)) f.password = PW_RULE;
+    if (!confirm) f.confirm = "비밀번호를 한 번 더 입력해 주세요.";
+    else if (confirm !== password) f.confirm = "비밀번호가 서로 달라요.";
+    if (!deptId) f.dept = "학과를 골라 주세요.";
+    if (!entryYear) f.entryYear = "입학년도를 골라 주세요.";
+    setFields(f);
+    setAlert(null);
+    if (Object.keys(f).length || !privacy) return;
+    const [curYear, curSemester] = term ? term.split("-").map(Number) : [null, null];
+    signup.mutate(
+      {
+        verify_token: verifyToken,
+        password,
+        dept_id: deptId,
+        entry_year: Number(entryYear),
+        cur_year: curYear,
+        cur_semester: curSemester as 1 | 2 | null,
+        consent_privacy: true,
+        consent_ai: ai,
+      },
+      {
+        onError: (err) => {
+          if (!(err instanceof ApiError)) return setAlert("잠시 후 다시 시도해 주세요.");
+          if (err.code === "VERIFY_TOKEN_INVALID") onRestart("인증 시간이 지났어요. 처음부터 다시 해 주세요.");
+          else if (err.code === "WEAK_PASSWORD") setFields({ password: err.message });
+          else if (err.code === "INVALID_DEPT") setFields({ dept: err.message });
+          else if (err.code === "EMAIL_TAKEN")
+            setAlert(
+              <>
+                이미 가입한 이메일이에요.{" "}
+                <Link to="/?login=1" className="font-bold underline underline-offset-2">
+                  로그인
+                </Link>
+              </>,
+            );
+          else if (err.code === "VALIDATION_FAILED" && err.fields) {
+            const s = err.fields;
+            setFields({ password: s.password, dept: s.dept_id, entryYear: s.entry_year, term: s.cur_year ?? s.cur_semester });
+          } else if (err.code === "NETWORK") setAlert("연결을 확인해 주세요.");
+          else setAlert(err.message);
+        },
+      },
+    );
+  }
+
+  return (
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+      <Field id="signup-password" label="비밀번호" hint={PW_RULE} error={fields.password}>
+        {(p) => <input {...p} ref={pwRef} type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />}
+      </Field>
+      <Field id="signup-confirm" label="비밀번호 확인" error={fields.confirm}>
+        {(p) => <input {...p} type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} />}
+      </Field>
+      <Select
+        label="학과"
+        value={deptId}
+        onChange={changeDept}
+        placeholder="학과를 골라 주세요"
+        error={fields.dept}
+        options={depts.map((d) => ({ value: d.dept_id, label: `${d.name} · ${PROGRAM[d.program]} (${d.years}년제)`, group: PROGRAM[d.program] }))}
+      />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Select
+          label="입학년도"
+          value={entryYear}
+          onChange={setEntryYear}
+          placeholder={dept ? "입학년도" : "학과 먼저"}
+          disabled={!dept}
+          error={fields.entryYear}
+          options={years.map((y) => ({ value: String(y), label: String(y) }))}
+        />
+        <Select
+          label="지금 학년·학기 (선택)"
+          value={term}
+          onChange={setTerm}
+          disabled={!dept}
+          error={fields.term}
+          options={[{ value: "", label: "선택 안 함" }, ...terms.map((t) => ({ value: t, label: `${t[0]}학년 ${t[2]}학기` }))]}
+        />
+      </div>
+
+      <fieldset className="flex flex-col gap-2.5 rounded-lg bg-bg p-3.5">
+        <legend className="sr-only">동의</legend>
+        <ConsentRow required title={PRIVACY_TITLE} checked={privacy} onChange={setPrivacy} onView={() => setDialog("privacy")} />
+        <ConsentRow required={false} title={AI_TITLE} checked={ai} onChange={setAi} onView={() => setDialog("ai")} />
+      </fieldset>
+
+      {alert && (
+        <p role="alert" className="rounded-lg bg-bad-soft px-3.5 py-2.5 text-sm text-bad">
+          {alert}
+        </p>
+      )}
+      <Button type="submit" loading={signup.isPending} disabled={!privacy} className="w-full">
+        가입하고 시작하기
+      </Button>
+
+      <PrivacyConsentDialog
+        open={dialog === "privacy"}
+        onClose={() => setDialog(null)}
+        onAgree={() => {
+          setPrivacy(true);
+          setDialog(null);
+        }}
+      />
+      <AiConsentDialog
+        open={dialog === "ai"}
+        onClose={() => setDialog(null)}
+        onChoose={(agree) => {
+          setAi(agree);
+          setDialog(null);
+        }}
+      />
+    </form>
+  );
+}
+
+function ConsentRow({ required, title, checked, onChange, onView }: { required: boolean; title: string; checked: boolean; onChange: (v: boolean) => void; onView: () => void }) {
+  return (
+    <div className="flex items-center gap-2.5">
+      <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-sm text-ink">
+        <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="size-4 shrink-0 accent-accent" />
+        <ConsentBadge required={required} />
+        <span>{title}</span>
+      </label>
+      <button type="button" onClick={onView} aria-label={`${title} 보기`} className="shrink-0 text-[13px] text-muted underline underline-offset-2 hover:text-ink">
+        보기
+      </button>
+    </div>
+  );
+}
