@@ -61,7 +61,9 @@ def _count_attempt(user: User, now: datetime) -> None:
 
 def submit(db: Session, user: User, doc_type: str, name: str, data: bytes, now: datetime, cfg: Settings) -> dict:
     """서류 제출. 시도는 OCR 전에 커밋해 실패도 센다. 실패하면 서류는 아무것도 남기지 않는다."""
-    me = db.scalars(select(User).where(User.user_id == user.user_id).with_for_update()).one()
+    # 잠그면서 다시 읽는다(populate_existing) — 로그인 확인 때 읽은 행은 낡았을 수 있다(병렬 요청으로 한도 우회 금지)
+    me = db.scalars(select(User).where(User.user_id == user.user_id).with_for_update()
+                    .execution_options(populate_existing=True)).one()
     latest = latest_of(db, me)
     if me.verified_at is not None or (latest is not None and latest.status in ("pending", "approved")):
         raise ApiError(409, *EXISTS)

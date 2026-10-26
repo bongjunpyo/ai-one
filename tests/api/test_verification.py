@@ -216,3 +216,20 @@ def test_concurrent_submit_hits_unique_index_409(client, me, db, monkeypatch):
     monkeypatch.setattr(doc_ocr, "find_faces", lambda img: [(330, 50, 380, 100)])
     r = submit(client)
     assert r.status_code == 409 and err(r)["code"] == "VERIFICATION_EXISTS" and len(rows(db)) == 1
+
+
+def test_limit_reads_fresh_row_under_lock(me, db, seeded, test_settings, clock, empty_ocr):
+    """동시 요청 — 로그인 확인 때 읽은 사용자 행이 낡아도, 잠근 뒤 다시 읽어 한도를 센다(병렬로 한도 우회 금지)."""
+    from sqlalchemy.orm import Session
+
+    from server.core.errors import ApiError
+    from server.services import verification as svc
+    user = db.get(User, me["user_id"])                       # 요청 A가 로그인 확인 때 읽은 행 (시도 0)
+    assert user.verify_attempts == 0
+    with Session(seeded) as other:                           # 그 사이 다른 요청들이 5번을 다 씀
+        other.get(User, me["user_id"]).verify_attempts = 5
+        other.get(User, me["user_id"]).verify_attempts_since = clock.now
+        other.commit()
+    with pytest.raises(ApiError) as e:
+        svc.submit(db, user, "enrollment_cert", "홍길동", upload(), clock.now, test_settings)
+    assert e.value.code == "VERIFY_LIMIT"
