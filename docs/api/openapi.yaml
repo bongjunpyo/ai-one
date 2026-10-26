@@ -164,6 +164,7 @@ paths:
       description: |
         개인정보 수집 동의는 필수(결정 41 → users.consent_privacy_at). AI 동의는 선택(consent_ai_at) — 챗봇 질문에 AI(로컬 LLM Gemma, 우리 서버 안에서 처리 · 외부 전송 없음 · 대화 저장 안 함)가 답하는 데 대한 동의. 동의하지 않거나 AI 서버가 꺼져 있으면 챗봇은 공지 검색 결과만(결정 42 재개정 2026-10-23 · 이슈 #26).
         비밀번호 규칙: 8~64자. 쓸 수 있는 문자는 영문·숫자·`!@#$%^&*`뿐이다(공백·한글·다른 기호는 안 됨). 영문·숫자·특수문자(`!@#$%^&*`)를 각 1개 이상 넣는다. 어기면 400 `WEAK_PASSWORD` (계획 C30). 재설정·변경의 `new_password`도 같은 규칙.
+        `cur_year`는 1 ~ 고른 학과·입학년도의 `Dept.years_by_entry_year[entry_year]`(verify 응답 departments에 있음). 넘으면 400 `VALIDATION_FAILED`(fields.cur_year) (C31).
       security: []
       requestBody:
         required: true
@@ -292,6 +293,7 @@ paths:
         로드맵·자격증 화면에서 학과를 바꿔 구경하는 것은 저장하지 않는다(명세 결정 A5). 저장은 이 API로만:
         "내 직무로 저장" 버튼 → `target_job`. 학과·입학년도 변경(전과 등)은 마이페이지 설정에서.
         학과를 바꾸면 새 학과에 없는 `target_job`은 null이 된다.
+        `cur_year`는 1 ~ `Dept.years_by_entry_year[entry_year]`(바꾼 뒤의 학과·입학년도 기준). 넘으면 400 `VALIDATION_FAILED`(fields.cur_year) — 자동으로 지우지 않는다 (C31).
       requestBody:
         required: true
         content:
@@ -994,14 +996,22 @@ components:
 
     Dept:
       type: object
-      required: [dept_id, name, program, years, has_profile, entry_years]
+      required: [dept_id, name, program, years, has_profile, entry_years, years_by_entry_year]
       properties:
         dept_id: { type: string, example: mjc-itc }
         name: { type: string, example: 정보통신공학과 }
         program: { type: string, enum: [regular, advanced, contract], description: '일반 · 전공심화 · 계약학과' }
-        years: { type: integer, description: 수업연한 → 학기 칩 범위, example: 3 }
+        years: { type: integer, description: '수업연한(departments.years). 학년 선택지·학기 칩 범위는 years_by_entry_year를 쓴다 (C31)', example: 3 }
         has_profile: { type: boolean, description: '학과 소개 페이지 연결 여부(false면 자격증·직무 설명이 비어 있을 수 있음)' }
         entry_years: { type: array, items: { type: integer }, example: [2024, 2025, 2026] }
+        years_by_entry_year:
+          type: object
+          additionalProperties: { type: integer }
+          description: |
+            입학년도(문자열 키, entry_years와 같은 연도) → 그 교육과정의 학년 수 = max(years, 그 교육과정 과목의 최대 학년) (C31).
+            가입·설정의 "지금 학년" 선택지(1 ~ 이 값), 서버의 `cur_year` 검사(가입 · PATCH /me), 로드맵 학기 범위가 모두 이 값을 쓴다.
+            학제가 바뀐 학과의 옛 교육과정 때문 — 예: 드론정보공학과는 지금 2년제지만 2024 교육과정은 3학년까지라 {"2024": 3, "2025": 2, "2026": 2}.
+          example: { '2024': 3, '2025': 3, '2026': 3 }
 
     Job:
       type: object
