@@ -1,50 +1,23 @@
-"""명세 Me · Dept · SchoolBrief 응답 만들기. /auth(가입·로그인)와 /me(BE-05)가 같이 쓴다."""
+"""명세 Me · SchoolBrief 응답. /auth(가입·로그인)와 /me가 같이 쓴다."""
 
-from sqlalchemy import case, select
+from datetime import datetime
+
 from sqlalchemy.orm import Session
 
-from server.db.models import Curriculum, Department, School, User
-
-_PROGRAM_ORDER = case({"regular": 0, "advanced": 1, "contract": 2}, value=Department.program, else_=9)
+from server.core.errors import ApiError
+from server.db.models import Department, School, User
+from server.services.catalog import curriculum_exact, dept_entry_years, dept_in_school, dept_out
+from server.services.jobs import find_job
 
 
 def school_brief(school: School) -> dict:
     return {"school_id": school.school_id, "name": school.name}
 
 
-def entry_years_by_dept(db: Session, school_id: str) -> dict[str, list[int]]:
-    rows = db.execute(
-        select(Curriculum.dept_id, Curriculum.entry_year)
-        .join(Department, Department.dept_id == Curriculum.dept_id)
-        .where(Department.school_id == school_id)
-        .order_by(Curriculum.entry_year)
-    ).all()
-    out: dict[str, list[int]] = {}
-    for dept_id, year in rows:
-        out.setdefault(dept_id, []).append(year)
-    return out
-
-
-def dept_out(d: Department, entry_years: list[int]) -> dict:
-    return {"dept_id": d.dept_id, "name": d.name, "program": d.program, "years": d.years,
-            "has_profile": d.profile_code is not None, "entry_years": entry_years}
-
-
-def list_depts(db: Session, school_id: str) -> list[dict]:
-    """세션 학교의 학과 전부 — 일반 · 전공심화 · 계약 순, 이름 순."""
-    years = entry_years_by_dept(db, school_id)
-    depts = db.scalars(select(Department).where(Department.school_id == school_id)
-                       .order_by(_PROGRAM_ORDER, Department.name)).all()
-    return [dept_out(d, years.get(d.dept_id, [])) for d in depts]
-
-
-def school_entry_years(db: Session, school_id: str) -> list[int]:
-    return sorted({y for ys in entry_years_by_dept(db, school_id).values() for y in ys})
-
-
-def dept_entry_years(db: Session, dept_id: str) -> list[int]:
-    return list(db.scalars(select(Curriculum.entry_year).where(Curriculum.dept_id == dept_id)
-                           .order_by(Curriculum.entry_year)))
+def target_job_of(db: Session, user: User) -> dict | None:
+    """저장된 job_key → 내 교육과정(학과 · 입학년도)의 Job. 목록에 없으면 null."""
+    cur = curriculum_exact(db, user.dept_id, user.entry_year)
+    return find_job(db, cur, user.target_job) if cur is not None else None
 
 
 def me_of(db: Session, user: User) -> dict:
@@ -58,7 +31,54 @@ def me_of(db: Session, user: User) -> dict:
         "entry_year": user.entry_year,
         "cur_year": user.cur_year,
         "cur_semester": user.cur_semester,
-        "target_job": None,   # 직무 선택·Job 모양은 BE-05 (/me PATCH · services/jobs)에서 채운다
+        "target_job": target_job_of(db, user),
         "consent_ai": user.consent_ai_at is not None,
         "created_at": user.created_at.isoformat(),
     }
+
+
+def update_me(db: Session, user: User, patch: dict, now: datetime) -> None:
+    """PATCH /me — 보낸 필드만 (계획서 BE-05 · 명세 updateMe). 커밋은 호출자."""
+    def invalid(field: str, msg: str) -> ApiError:
+        return ApiError(400, "VALIDATION_FAILED", "입력값을 확인해 주세요.", fields={field: msg})
+
+    if not patch:
+        raise invalid("body", "바꿀 항목을 하나 이상 보내 주세요.")
+    for f in ("dept_id", "entry_year", "consent_ai"):
+        if f in patch and patch[f] is None:
+            raise invalid(f, "비울 수 없어요.")
+
+    dept = db.get_one(Department, user.dept_id)
+    if "dept_id" in patch:
+        new = dept_in_school(db, user.school_id, patch["dept_id"])
+        if new is None:
+            raise ApiError(400, "INVALID_DEPT", "학과를 다시 골라 주세요.")
+        dept = new
+    entry_year = patch.get("entry_year", user.entry_year)
+    cur = curriculum_exact(db, dept.dept_id, entry_year)
+    if cur is None:
+        raise ApiError(400, "INVALID_ENTRY_YEAR", "그 입학년도의 교육과정이 없어요.")
+    cur_year = patch["cur_year"] if "cur_year" in patch else user.cur_year
+    if cur_year is not None and dept.years is not None and cur_year > dept.years:
+        raise invalid("cur_year", f"이 학과는 {dept.years}학년까지예요.")
+
+    changed_curriculum = (dept.dept_id, entry_year) != (user.dept_id, user.entry_year)
+    if "target_job" in patch:
+        if patch["target_job"] is None:
+            user.target_job = None
+        else:
+            job = find_job(db, cur, patch["target_job"])
+            if job is None:
+                raise ApiError(400, "INVALID_JOB", "이 학과에 없는 직무예요.")
+            user.target_job = job["job_key"]
+    elif changed_curriculum and user.target_job and find_job(db, cur, user.target_job) is None:
+        user.target_job = None                       # 학과를 바꾸면 새 목록에 없는 직무는 비운다 (명세)
+
+    user.dept_id, user.entry_year, user.cur_year = dept.dept_id, entry_year, cur_year
+    if "cur_semester" in patch:
+        user.cur_semester = patch["cur_semester"]
+    if "consent_ai" in patch:
+        if not patch["consent_ai"]:
+            user.consent_ai_at = None
+        elif user.consent_ai_at is None:              # 이미 동의했으면 처음 동의 시각 유지
+            user.consent_ai_at = now

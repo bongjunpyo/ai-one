@@ -16,7 +16,8 @@ from server.core.deps import current_user, get_db, get_settings, now_dep
 from server.core.settings import Settings
 from server.db.models import User
 from server.services import auth as svc
-from server.services.me import list_depts, me_of, school_brief, school_entry_years
+from server.services.catalog import list_depts, school_entry_years
+from server.services.me import me_of, school_brief
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 Purpose = Literal["signup", "reset_password"]
