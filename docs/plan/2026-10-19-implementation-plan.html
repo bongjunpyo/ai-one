@@ -125,7 +125,7 @@
 
 <!-- ───────────────────────── 2 -->
 <h2 id="decisions">2. 범위와 결정</h2>
-<h3>오늘(10-19) 정한 것 C1~C20 · 10-20~23 추가 C21~C29</h3>
+<h3>오늘(10-19) 정한 것 C1~C20 · 10-20~26 추가 C21~C31</h3>
 <p class="small">C1~C9는 dj가 답한 것, C10~C18은 계획을 짜며 정한 기본값입니다. 기본값에 이의가 있으면 PR 코멘트로 바꿉니다.</p>
 <div class="tbl"><table>
 <tr><th>#</th><th>주제</th><th>결정</th><th>영향</th></tr>
@@ -159,6 +159,7 @@
 <tr><td>C28</td><td>임베딩 분담</td><td>문서(공지 조각·과목 연결) 임베딩 = <b>맥</b>에서 일괄 계산 후 DB 적재. 질문 임베딩 = <b>Pi api</b>에서 me5-small(같은 모델이어야 비교됨). EmbeddingGemma 2는 DATA-02 뒤 공지 검색 재비교 때 후보</td><td>BE-11, DATA-02. jp 10-22</td></tr>
 <tr><td>C29</td><td>회차 상태</td><td>빈자리 추가접수(<code>written_reg_extra</code>) 기간도 <b>접수 중</b> — 회차 상태와 <code>next_round</code> 둘 다</td><td>BE-07, FE-07(목 <code>roundStatus</code>), 명세 <code>Round.status</code>. jp 10-22</td></tr>
 <tr><td>C30</td><td>인증 규칙</td><td>비밀번호에 <b>특수문자</b> <code>!@#$%^&amp;*</code> 중 1개 이상 추가(8~64자 · 영문 · 숫자 유지, 목록 밖 기호는 거부) · 인증번호 유효 <b>10분 → 3분</b>(재발송 60초 · 5회 실패 15분 잠금은 그대로) · SMTP 없을 때 인증번호를 로그에 찍는 건 개발·테스트만, 운영은 503 <code>MAIL_UNAVAILABLE</code>(결정 41 — 로그에 인증번호 금지). 비밀번호에 쓸 수 있는 문자는 영문·숫자·<code>!@#$%^&amp;*</code>뿐</td><td>BE-03, BE-04, FE-04(가입) · FE-05(재설정·변경), 명세 <code>/auth/email/code</code> · <code>/auth/signup</code>. jp 10-26</td></tr>
+<tr><td>C31</td><td>학년 범위</td><td>학년 수는 <b>학과 · 입학년도별</b>: <code>Dept.years_by_entry_year[entry_year]</code> = max(수업연한, 그 교육과정 과목의 최대 학년). 가입·설정의 "지금 학년" 선택지, 서버 <code>cur_year</code> 검사(가입 · <code>PATCH /me</code>), 로드맵 학기 범위가 같은 값. 학제가 바뀐 학과 대응 — 드론정보공학과는 지금 2년제지만 2024 교육과정은 3학년까지(PR #47 dj 질문, (a)안)</td><td>BE-04 · BE-05 · BE-06(필드 · 검사), FE-04 · FE-05(선택지), 명세 <code>Dept</code>. jp 10-26</td></tr>
 </table></div>
 
 <h3>11-06이 밀릴 때 줄이는 순서</h3>
@@ -471,7 +472,7 @@
 <li><code>src/pages/SignupPage.tsx</code> + <code>src/features/auth/{EmailStep,CodeStep,ProfileStep}.tsx</code>. 페이지 상태: <code>step</code>, <code>email</code>, <code>school</code>, <code>verifyToken</code>, <code>departments</code>, <code>entryYears</code>(새로고침하면 1단계부터 — 허용).</li>
 <li>EmailStep: <code>POST /auth/email/code {purpose:"signup"}</code> → "<i>학교명</i>으로 확인했어요. 인증번호를 보냈어요(3분)". 재발송 버튼은 <code>resend_after</code>초 뒤 활성. 오류 <code>SCHOOL_NOT_SUPPORTED</code> "학교 이메일만 가입할 수 있어요" · <code>SCHOOL_PREPARING</code> · <code>EMAIL_TAKEN</code>(로그인 링크) · <code>RESEND_TOO_SOON</code>.</li>
 <li>CodeStep: 6자리 입력(<code>inputmode="numeric"</code>, 6자리 되면 자동 제출). <code>CODE_INVALID</code> "남은 시도 n회" · <code>CODE_LOCKED</code> 카운트다운 · <code>CODE_EXPIRED</code> → 1단계로 + 안내.</li>
-<li>ProfileStep: 비밀번호 + 확인(규칙 8~64자·영문+숫자+특수문자 <code>!@#$%^&amp;*</code>를 클라이언트에서도 검사, 안내 문구에 기호 목록 표시 — C30) · 학과 Select(일반/전공심화 그룹, Dept.program — 계약학과는 10-19에 데이터에서 제외) · 입학년도 Select(선택 학과의 <code>entry_years</code>) · 학년/학기(선택) · 개인정보 동의(필수; 고지 문구: 수집 항목 = 학교 이메일·학과·입학년도·학년·학기·이수 과목·일정·자격증 입력값, 보관 = 탈퇴 시 전부 삭제) · AI 챗봇 답변 동의(선택 — 명세 <code>consent_ai</code> 문구: AI(Gemma)가 팀 컴퓨터 안에서 처리 · 외부 전송 없음 · 질문·답변 저장 안 함 · 꺼도 공지 검색 결과는 보임. 결정 42 재개정 10-23 · #32) → <code>POST /auth/signup</code> → 201 → ["me"] 갱신 → <code>/roadmap</code>.</li>
+<li>ProfileStep: 비밀번호 + 확인(규칙 8~64자·영문+숫자+특수문자 <code>!@#$%^&amp;*</code>를 클라이언트에서도 검사, 안내 문구에 기호 목록 표시 — C30) · 학과 Select(일반/전공심화 그룹, Dept.program — 계약학과는 10-19에 데이터에서 제외) · 입학년도 Select(선택 학과의 <code>entry_years</code>) · 학년/학기(선택 — 학년 선택지는 1 ~ <code>years_by_entry_year[입학년도]</code>, C31) · 개인정보 동의(필수; 고지 문구: 수집 항목 = 학교 이메일·학과·입학년도·학년·학기·이수 과목·일정·자격증 입력값, 보관 = 탈퇴 시 전부 삭제) · AI 챗봇 답변 동의(선택 — 명세 <code>consent_ai</code> 문구: AI(Gemma)가 팀 컴퓨터 안에서 처리 · 외부 전송 없음 · 질문·답변 저장 안 함 · 꺼도 공지 검색 결과는 보임. 결정 42 재개정 10-23 · #32) → <code>POST /auth/signup</code> → 201 → ["me"] 갱신 → <code>/roadmap</code>.</li>
 </ul></dd>
 <dt>테스트</dt><dd><code>SignupPage.test.tsx</code>(MSW): 3단계 완주 → <code>/roadmap</code> / 틀린 코드 → "남은 시도 4회" / 동의 미체크 → 제출 버튼 비활성.</dd>
 <dt>완료 기준</dt><dd>커밋 <code>feat(web): FE-04 가입 — 인증번호 · 학과·입학년도 · 동의</code>.</dd>
@@ -482,7 +483,7 @@
 <dl class="kv">
 <dt>파일</dt><dd><ul>
 <li><code>src/pages/ResetPasswordPage.tsx</code> — EmailStep·CodeStep을 <code>purpose="reset_password"</code>로 재사용 → 새 비밀번호 → <code>POST /auth/password/reset</code> → "바꿨어요. 다시 로그인해 주세요" → <code>/</code> + 로그인 모달.</li>
-<li><code>src/pages/MyPage.tsx</code> — 탭 "설정" | "내 진행"(Phase 5 전까지 숨김). <code>src/features/me/SettingsTab.tsx</code> — ① 프로필 폼: 학과(<code>useDepts</code>) · 입학년도(선택 학과의 entry_years) · 학년/학기 · 직무(<code>useJobs(dept, year)</code>) → 바뀐 필드만 <code>PATCH /me</code>; 학과를 바꾸면 직무 Select 초기화 + "학과를 바꾸면 직무가 초기화될 수 있어요" ② 비밀번호 변경 폼(<code>PUT /me/password</code>; 401 → "현재 비밀번호가 맞지 않아요") ③ 탈퇴: 비밀번호 입력 + "탈퇴하면 모든 데이터가 삭제돼요" + 2단계 확인(페이지 안에서) → <code>DELETE /me</code> → 세션 비움 → <code>/</code>.</li>
+<li><code>src/pages/MyPage.tsx</code> — 탭 "설정" | "내 진행"(Phase 5 전까지 숨김). <code>src/features/me/SettingsTab.tsx</code> — ① 프로필 폼: 학과(<code>useDepts</code>) · 입학년도(선택 학과의 entry_years) · 학년/학기(학년 선택지는 1 ~ <code>years_by_entry_year[입학년도]</code>, C31) · 직무(<code>useJobs(dept, year)</code>) → 바뀐 필드만 <code>PATCH /me</code>; 학과를 바꾸면 직무 Select 초기화 + "학과를 바꾸면 직무가 초기화될 수 있어요" ② 비밀번호 변경 폼(<code>PUT /me/password</code>; 401 → "현재 비밀번호가 맞지 않아요") ③ 탈퇴: 비밀번호 입력 + "탈퇴하면 모든 데이터가 삭제돼요" + 2단계 확인(페이지 안에서) → <code>DELETE /me</code> → 세션 비움 → <code>/</code>.</li>
 <li>Header 로그아웃 → <code>POST /auth/logout</code> → <code>queryClient.clear()</code> → <code>/</code>.</li>
 </ul></dd>
 <dt>테스트</dt><dd><code>SettingsTab.test.tsx</code>: 학과 변경 시 직무 초기화 / PATCH body에 바뀐 필드만.</dd>

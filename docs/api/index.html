@@ -246,7 +246,8 @@
 <h3>GET /depts/mjc-itc/roadmap?job=시스템응용SW개발엔지니어</h3>
 <pre>{
   "dept": { "dept_id": "mjc-itc", "name": "정보통신공학과", "program": "regular", "years": 3,
-            "has_profile": true, "entry_years": [2024, 2025, 2026] },
+            "has_profile": true, "entry_years": [2024, 2025, 2026],
+            "years_by_entry_year": { "2024": 3, "2025": 3, "2026": 3 } },
   "entry_year": 2026, "available_entry_years": [2024, 2025, 2026],
   "job": { "job_key": "시스템응용SW개발엔지니어", "name": "시스템 응용 SW개발 엔지니어", … },
   "terms": [
@@ -427,7 +428,7 @@ CREATE INDEX ON user_events USING gist (period);</pre>
 <h3>응답 필드 ← DB</h3>
 <div class="tbl"><table>
 <tr><th>응답</th><th>표 · 칼럼</th><th>메모</th></tr>
-<tr><td>Dept</td><td>departments + curricula(entry_year 목록) + profile_code</td><td><code>has_profile</code> = profile_code IS NOT NULL</td></tr>
+<tr><td>Dept</td><td>departments + curricula(entry_year 목록) + profile_code</td><td><code>has_profile</code> = profile_code IS NOT NULL · <code>years_by_entry_year</code> = 입학년도별 max(departments.years, 그 교육과정 courses.year 최대) — 학년 선택지 · <code>cur_year</code> 검사 · 로드맵 학기 범위 (C31)</td></tr>
 <tr><td>Job</td><td>courses.talent_type (해당 curriculum) + dept_profiles.talent_types</td><td>공백 제거 후 같은 이름끼리 합침</td></tr>
 <tr><td>RoadmapCourse.helps</td><td>course_exam_subject_links ⨝ exam_subjects ⨝ certifications</td><td>links.course_id는 교육과정 연도와 무관한 id → 같은 이름 과목은 연도 상관없이 같은 연결</td></tr>
 <tr><td>RoadmapCourse.my_status</td><td>user_courses</td><td>내 학과일 때만</td></tr>
