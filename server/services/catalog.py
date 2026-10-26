@@ -37,12 +37,14 @@ def dept_out(d: Department, entry_years: list[int]) -> dict:
 
 
 def list_depts(db: Session, school_id: str, program: str | None = None) -> list[dict]:
-    """세션 학교의 학과 — 일반 · 전공심화 · 계약 순, 이름 순."""
+    """세션 학교의 학과 — 일반 · 전공심화 · 계약 순, 가나다 순."""
     years = entry_years_by_dept(db, school_id)
     q = select(Department).where(Department.school_id == school_id)
     if program:
         q = q.where(Department.program == program)
-    return [dept_out(d, years.get(d.dept_id, [])) for d in db.scalars(q.order_by(_PROGRAM_ORDER, Department.name))]
+    # DB 기본 정렬 규칙(en_US.utf8)은 한글을 가나다로 세우지 않는다. "C" = 유니코드 순 = 가나다 (영문은 한글 앞)
+    q = q.order_by(_PROGRAM_ORDER, Department.name.collate("C"))
+    return [dept_out(d, years.get(d.dept_id, [])) for d in db.scalars(q)]
 
 
 def school_entry_years(db: Session, school_id: str) -> list[int]:
