@@ -1,13 +1,18 @@
 """라우터 공용 의존성. 테스트는 app.dependency_overrides로 바꾼다."""
 
 from collections.abc import Iterator
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta, timezone
 from functools import lru_cache
 
+from fastapi import Depends, Request
 from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
-from server.core.settings import settings
+from server.core import security
+from server.core.cookies import ACCESS_COOKIE
+from server.core.errors import ApiError
+from server.core.settings import Settings, settings
+from server.db.models import User
 
 KST = timezone(timedelta(hours=9))   # 한국은 서머타임이 없어 고정 오프셋으로 충분 (서버 시계는 UTC)
 
@@ -35,3 +40,35 @@ def get_db() -> Iterator[Session]:
 def today_dep() -> date:
     """오늘(한국 날짜). 회차 상태·D-day 계산은 이 값을 쓴다 — 테스트는 2026-10-18로 고정."""
     return datetime.now(KST).date()
+
+
+def now_dep() -> datetime:
+    """지금(UTC). 인증번호·토큰 만료는 이 값으로 — 테스트가 시계를 옮긴다."""
+    return datetime.now(UTC)
+
+
+def get_settings(request: Request) -> Settings:
+    """create_app(s)에 넘긴 설정. 테스트 앱은 test_settings를 쓴다."""
+    return request.app.state.settings
+
+
+def unauthenticated() -> ApiError:
+    return ApiError(401, "UNAUTHENTICATED", "로그인이 필요해요.")
+
+
+def current_user(request: Request, db: Session = Depends(get_db), now: datetime = Depends(now_dep),
+                 cfg: Settings = Depends(get_settings)) -> User:
+    """access_token 쿠키 → User. 없음·위조·사용자 없음 → 401 UNAUTHENTICATED, 만료 → 401 TOKEN_EXPIRED."""
+    token = request.cookies.get(ACCESS_COOKIE)
+    if not token:
+        raise unauthenticated()
+    try:
+        user_id = security.decode_access_token(token, now=now, cfg=cfg)
+    except security.TokenExpired:
+        raise ApiError(401, "TOKEN_EXPIRED", "로그인이 만료됐어요.") from None
+    except security.TokenInvalid:
+        raise unauthenticated() from None
+    user = db.get(User, user_id)
+    if user is None:
+        raise unauthenticated()
+    return user

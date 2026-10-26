@@ -61,7 +61,8 @@ def send_code(to: str, code: str, purpose: Literal["signup", "reset_password"], 
         with conn as s:
             if cfg.smtp_port != 465 and cfg.smtp_use_tls:
                 s.starttls(context=ssl.create_default_context())
-            if cfg.smtp_user:
+            s.ehlo_or_helo_if_needed()
+            if cfg.smtp_user and s.has_extn("auth"):   # Mailpit처럼 AUTH가 없는 개발 서버면 로그인 생략
                 s.login(cfg.smtp_user, cfg.smtp_password)
             s.send_message(msg)
     except (smtplib.SMTPException, OSError) as e:

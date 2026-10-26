@@ -14,13 +14,6 @@ ROOT = Path(__file__).resolve().parents[2]
 METHODS = ("get", "post", "put", "patch", "delete")
 
 PENDING = {
-    ("POST", "/auth/email/code"),
-    ("POST", "/auth/email/verify"),
-    ("POST", "/auth/signup"),
-    ("POST", "/auth/login"),
-    ("POST", "/auth/refresh"),
-    ("POST", "/auth/logout"),
-    ("POST", "/auth/password/reset"),
     ("GET", "/me"),
     ("PATCH", "/me"),
     ("DELETE", "/me"),
