@@ -1,0 +1,146 @@
+"""BE-06 /depts · /jobs · /roadmap — 계획서 BE-06 표 (수치는 개발 DB에서 확인) + 학기 범위 errata."""
+
+import pytest
+from sqlalchemy import func, select, text
+
+from server.db.models import Department
+from tests.api.conftest import signup_and_login
+
+D = "/api/v1/depts"
+SW = "시스템응용SW개발엔지니어"
+
+
+def err(r):
+    return r.json()["error"]
+
+
+@pytest.fixture
+def me(client, db):
+    return signup_and_login(client)          # mjc-itc · 2026
+
+
+def course(rm, name):
+    return next(c for t in rm["terms"] for c in t["courses"] if c["name"] == name)
+
+
+# ── /depts ───────────────────────────────────────────────
+
+def test_depts_requires_login(client, db):
+    assert client.get(D).status_code == 401
+
+
+def test_depts_only_my_school(client, me, db):
+    db.execute(text("INSERT INTO schools (school_id, name, school_type, email_domains) "
+                    "VALUES ('zz-test', '다른대학', 'junior_college', ARRAY['zz.ac.kr'])"))
+    db.execute(text("INSERT INTO departments (dept_id, school_id, name, program, years) "
+                    "VALUES ('zz-x', 'zz-test', '다른학과', 'regular', 2)"))
+    db.commit()
+    try:
+        items = client.get(D).json()["items"]
+        n = db.scalar(select(func.count()).select_from(Department).where(Department.school_id == "mjc"))
+        assert len(items) == n and "zz-x" not in {d["dept_id"] for d in items}
+        assert client.get(f"{D}/zz-x/roadmap").status_code == 404           # test_roadmap_other_school_dept_404
+        assert client.get(f"{D}/zz-x/jobs").status_code == 404
+    finally:
+        db.execute(text("DELETE FROM departments WHERE dept_id = 'zz-x'"))
+        db.execute(text("DELETE FROM schools WHERE school_id = 'zz-test'"))
+        db.commit()
+
+
+def test_depts_program_filter(client, me):
+    items = client.get(D, params={"program": "advanced"}).json()["items"]
+    assert items and {d["program"] for d in items} == {"advanced"}
+    assert client.get(D, params={"program": "x"}).status_code == 400
+
+
+# ── /jobs ────────────────────────────────────────────────
+
+def test_jobs_itc_default_my_entry_year(client, me):
+    r = client.get(f"{D}/mjc-itc/jobs")
+    assert r.status_code == 200 and r.json()["entry_year"] == 2026
+    assert [j["job_key"] for j in r.json()["items"]][0] == SW
+    assert client.get(f"{D}/mjc-itc/jobs", params={"entry_year": 2023}).status_code == 400
+
+
+def test_unknown_dept_404(client, me):
+    assert client.get(f"{D}/nope/roadmap").status_code == 404
+
+
+# ── /roadmap ─────────────────────────────────────────────
+
+def test_roadmap_3y_has_6_terms_in_order(client, me):
+    rm = client.get(f"{D}/mjc-itc/roadmap").json()
+    assert [t["term"] for t in rm["terms"]] == ["1-1", "1-2", "2-1", "2-2", "3-1", "3-2"]
+    assert rm["dept"]["dept_id"] == "mjc-itc" and rm["available_entry_years"] == [2024, 2025, 2026]
+    assert rm["data_as_of"]["curriculum_title"] and rm["unscheduled"] == [] and rm["job"] is None
+
+
+def test_roadmap_advanced_1y_has_2_terms(client, me):
+    rm = client.get(f"{D}/mjc-adv-itc/roadmap").json()
+    assert [t["term"] for t in rm["terms"]] == ["1-1", "1-2"]
+
+
+def test_roadmap_itc_1_2_credits_15_job_credits_6(client, me):
+    rm = client.get(f"{D}/mjc-itc/roadmap", params={"job": SW}).json()
+    t = next(t for t in rm["terms"] if t["term"] == "1-2")
+    assert (t["credits"], t["job_credits"]) == (15, 6)
+    assert rm["job"]["job_key"] == SW
+
+
+def test_roadmap_job_match_flags(client, me):
+    rm = client.get(f"{D}/mjc-itc/roadmap", params={"job": "시스템 응용 SW개발 엔지니어"}).json()   # 공백도 job_key로
+    assert course(rm, "C언어I")["job_match"] is True
+    assert course(rm, "데이터통신")["job_match"] is False
+    no_job = client.get(f"{D}/mjc-itc/roadmap").json()
+    assert all(not c["job_match"] for t in no_job["terms"] for c in t["courses"])
+
+
+def test_roadmap_c언어1_helps_qnet_2290_core(client, me):
+    helps = course(client.get(f"{D}/mjc-itc/roadmap").json(), "C언어I")["helps"]
+    h = next(h for h in helps if h["cert_id"] == "qnet-2290" and h["phase"] == "written")
+    assert (h["subject_name"], h["strength"], h["confidence"]) == ("프로그래밍언어 활용", "core", "estimated")
+    # 같은 자격 안에서는 필기가 실기보다 먼저
+    phases = [x["phase"] for x in helps if x["cert_id"] == "qnet-2290"]
+    assert phases == sorted(phases, key=["written", "practical", "section", "required_course"].index)
+
+
+def test_roadmap_invalid_job_400(client, me):
+    r = client.get(f"{D}/mjc-itc/roadmap", params={"job": "없는직무"})
+    assert r.status_code == 400 and err(r)["code"] == "INVALID_JOB"
+
+
+def test_roadmap_entry_year_2027_falls_back_to_2026(client, me):
+    assert client.get(f"{D}/mjc-itc/roadmap", params={"entry_year": 2027}).json()["entry_year"] == 2026
+    r = client.get(f"{D}/mjc-itc/roadmap", params={"entry_year": 2023})
+    assert r.status_code == 400 and err(r)["code"] == "INVALID_ENTRY_YEAR"
+
+
+def test_roadmap_my_status_only_for_my_dept(client, me, db):
+    c_id = course(client.get(f"{D}/mjc-itc/roadmap").json(), "C언어I")["course_id"]
+    db.execute(text("INSERT INTO user_courses (user_id, course_id, status) VALUES (:u, :c, 'completed')"),
+               {"u": me["user_id"], "c": c_id})
+    db.commit()
+    assert course(client.get(f"{D}/mjc-itc/roadmap").json(), "C언어I")["my_status"] == "completed"
+    other = client.get(f"{D}/mjc-adv-itc/roadmap").json()
+    assert all(c["my_status"] is None for t in other["terms"] for c in t["courses"])
+
+
+def test_roadmap_terms_cover_curriculum_years(client, me):
+    """errata 10-26: 드론정보 2024 교육과정은 3학년 과목 8개 — 수업연한(2)으로 자르지 않고 3-2까지."""
+    old = client.get(f"{D}/mjc-droneinfo/roadmap", params={"entry_year": 2024}).json()
+    assert [t["term"] for t in old["terms"]][-1] == "3-2"
+    assert sum(len(t["courses"]) for t in old["terms"] if t["year"] == 3) == 8
+    new = client.get(f"{D}/mjc-droneinfo/roadmap", params={"entry_year": 2026}).json()
+    assert [t["term"] for t in new["terms"]][-1] == "2-2"
+
+
+def test_roadmap_course_shape_and_order(client, me):
+    rm = client.get(f"{D}/mjc-itc/roadmap").json()
+    keys = {"course_id", "name", "credits", "category", "session", "theory_hours", "practice_hours", "ncs",
+            "field_based", "talent_type", "job_match", "description", "my_status", "helps"}
+    order = {"전공": 0, "교양": 1, "일반선택": 2, "교직": 3}
+    for t in rm["terms"]:
+        assert all(set(c) == keys for c in t["courses"])
+        ranks = [(order.get(c["category"], 9), c["name"]) for c in t["courses"]]
+        assert ranks == sorted(ranks)
+        assert t["credits"] == sum(c["credits"] or 0 for c in t["courses"])
