@@ -72,3 +72,10 @@ def current_user(request: Request, db: Session = Depends(get_db), now: datetime 
     if user is None:
         raise unauthenticated()
     return user
+
+
+def admin_user(user: User = Depends(current_user)) -> User:
+    """관리자 경로(C35). 관리자 지정은 Pi 명령어 `python -m server.admin grant <email>`."""
+    if not user.is_admin:
+        raise ApiError(403, "FORBIDDEN", "관리자만 쓸 수 있어요.")
+    return user

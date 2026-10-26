@@ -101,3 +101,71 @@ def _notify_admin(row: StudentVerification, school: School, cfg: Settings) -> No
         mailer.send_notice(cfg.admin_notify_email, f"[fde] 새 학생 인증 요청 #{row.verification_id}", body, cfg=cfg)
     except mailer.MailUnavailable:
         log.warning("관리자 알림 메일 실패 #%s", row.verification_id)
+
+
+# ── 관리자 (C35) ─────────────────────────────────────────
+
+RESULT_SUBJECT = "[fde] 학교 인증 결과"
+
+
+def not_found() -> ApiError:
+    return ApiError(404, "NOT_FOUND", "찾을 수 없습니다.")
+
+
+def admin_out(db: Session, row: StudentVerification) -> dict:
+    """명세 AdminVerification."""
+    user, school = db.get_one(User, row.user_id), db.get_one(School, row.school_id)
+    return {"verification_id": row.verification_id, "user_id": row.user_id, "email": user.email,
+            "school": {"school_id": school.school_id, "name": school.name}, "doc_type": row.doc_type,
+            "claimed_name": row.claimed_name, "school_match": row.school_match, "name_match": row.name_match,
+            "status": row.status, "reject_reason": row.reject_reason, "created_at": _iso(row.created_at),
+            "decided_at": _iso(row.decided_at), "has_image": row.masked_image is not None}
+
+
+def list_for_admin(db: Session, status: str = "pending") -> list[dict]:
+    q = (select(StudentVerification).where(StudentVerification.status == status)
+         .order_by(StudentVerification.created_at, StudentVerification.verification_id))
+    return [admin_out(db, r) for r in db.scalars(q)]
+
+
+def masked_image_of(db: Session, verification_id: int) -> bytes:
+    row = db.get(StudentVerification, verification_id)
+    if row is None or row.masked_image is None:
+        raise not_found()
+    return row.masked_image
+
+
+def _decide(db: Session, verification_id: int, admin_id: int | None, now: datetime) -> StudentVerification:
+    row = db.get(StudentVerification, verification_id, with_for_update=True)
+    if row is None:
+        raise not_found()
+    if row.status != "pending":
+        raise ApiError(409, "ALREADY_DECIDED", "이미 처리한 요청이에요.")
+    row.masked_image, row.decided_at, row.decided_by = None, now, admin_id      # 가린 사진도 지운다 (C34)
+    return row
+
+
+def _notify_user(db: Session, row: StudentVerification, body: str, cfg: Settings) -> None:
+    try:
+        mailer.send_notice(db.get_one(User, row.user_id).email, RESULT_SUBJECT, body, cfg=cfg)
+    except mailer.MailUnavailable:
+        log.warning("인증 결과 메일 실패 #%s", row.verification_id)
+
+
+def approve(db: Session, verification_id: int, admin_id: int | None, now: datetime, cfg: Settings) -> dict:
+    row = _decide(db, verification_id, admin_id, now)
+    row.status = "approved"
+    user = db.get_one(User, row.user_id)
+    user.name, user.verified_at = row.claimed_name, now
+    db.commit()
+    _notify_user(db, row, "학교 인증이 완료됐어요.\n", cfg)
+    return admin_out(db, row)
+
+
+def reject(db: Session, verification_id: int, admin_id: int | None, reason: str, now: datetime,
+           cfg: Settings) -> dict:
+    row = _decide(db, verification_id, admin_id, now)
+    row.status, row.reject_reason = "rejected", reason
+    db.commit()
+    _notify_user(db, row, f"학교 인증이 반려됐어요.\n사유: {reason}\n\n서비스에서 다시 낼 수 있어요.\n", cfg)
+    return admin_out(db, row)
