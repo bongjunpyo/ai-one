@@ -10,7 +10,7 @@
 
 import os
 from collections.abc import Iterator
-from datetime import date
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -20,7 +20,8 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import Session, sessionmaker
 
-from server.core.deps import get_db, today_dep
+from server.core import mailer
+from server.core.deps import get_db, now_dep, today_dep
 from server.core.settings import Settings
 from server.main import create_app
 from tests.api.dbutil import UNREACHABLE, override_db, session_factory
@@ -34,15 +35,31 @@ USER_TABLES = ("users", "email_verifications")
 
 @pytest.fixture(scope="session")
 def test_settings() -> Settings:
-    return Settings(app_env="test", database_url=URL or UNREACHABLE, jwt_secret="test",
+    return Settings(app_env="test", database_url=URL or UNREACHABLE, jwt_secret="test-" + "x" * 32,
                     cookie_secure=False, smtp_host="")
 
 
+class Clock:
+    """테스트 시계. clock.advance(minutes=4)로 인증번호·토큰 만료를 바로 본다."""
+
+    def __init__(self) -> None:
+        self.now = datetime.now(UTC)
+
+    def advance(self, **kw) -> None:
+        self.now += timedelta(**kw)
+
+
 @pytest.fixture
-def app(test_settings):
+def clock() -> Clock:
+    return Clock()
+
+
+@pytest.fixture
+def app(test_settings, clock):
     a = create_app(test_settings)
     a.dependency_overrides[get_db] = override_db(session_factory(test_settings.database_url))
     a.dependency_overrides[today_dep] = lambda: TODAY
+    a.dependency_overrides[now_dep] = lambda: clock.now
     return a
 
 
@@ -81,3 +98,21 @@ def db(seeded) -> Iterator[Session]:
         s.close()
         with seeded.begin() as c:
             c.execute(text(f"TRUNCATE {', '.join(USER_TABLES)} RESTART IDENTITY CASCADE"))
+
+
+def last_code(email: str) -> str:
+    """SMTP 없는 테스트 메일러(outbox)에서 그 주소로 마지막에 보낸 인증번호."""
+    return next(m["code"] for m in reversed(mailer.outbox) if m["to"] == email.strip().lower())
+
+
+def signup_and_login(client: TestClient, email: str = "t1@mjc.ac.kr", dept_id: str = "mjc-itc",
+                     entry_year: int = 2026, password: str = "abcd1234!") -> dict:
+    """가입 3단계 → 로그인된 client(쿠키 유지). 반환은 Me. 이후 API 테스트 공용 (계획서 BE-04 제공)."""
+    r = client.post("/api/v1/auth/email/code", json={"email": email, "purpose": "signup"})
+    assert r.status_code == 200, r.text
+    r = client.post("/api/v1/auth/email/verify", json={"email": email, "purpose": "signup", "code": last_code(email)})
+    assert r.status_code == 200, r.text
+    r = client.post("/api/v1/auth/signup", json={"verify_token": r.json()["verify_token"], "password": password,
+                                                 "dept_id": dept_id, "entry_year": entry_year, "consent_privacy": True})
+    assert r.status_code == 201, r.text
+    return r.json()

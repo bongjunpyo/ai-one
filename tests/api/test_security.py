@@ -93,3 +93,10 @@ def test_code_six_digits_and_keyed_hash():
     assert h == sec.hash_code("012345", cfg=CFG) != sec.hash_code("012346", cfg=CFG)
     # 키(JWT_SECRET)가 다르면 해시가 다르다 — DB만 새도 6자리를 바로 역산하지 못하게
     assert h != sec.hash_code("012345", cfg=Settings(app_env="test", jwt_secret="other-" + "y" * 32))
+
+
+def test_decode_uses_given_now():
+    tok = sec.make_access_token(7, NOW, cfg=CFG)
+    assert sec.decode_access_token(tok, now=NOW + timedelta(minutes=14), cfg=CFG) == 7
+    with pytest.raises(sec.TokenExpired):
+        sec.decode_access_token(tok, now=NOW + timedelta(minutes=15), cfg=CFG)

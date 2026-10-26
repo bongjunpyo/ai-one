@@ -50,6 +50,7 @@ class FakeSMTP:
     """smtplib.SMTP / SMTP_SSL 대역. 연결 방식과 호출 순서만 기록한다."""
     calls: list = []
     fail_on: str | None = None
+    auth = True
 
     def __init__(self, host, port, timeout=None, **_):
         FakeSMTP.calls.append(("connect", type(self).__name__, host, port, timeout))
@@ -62,6 +63,12 @@ class FakeSMTP:
 
     def starttls(self, **_):
         FakeSMTP.calls.append(("starttls",))
+
+    def ehlo_or_helo_if_needed(self):
+        pass
+
+    def has_extn(self, name):
+        return name == "auth" and FakeSMTP.auth
 
     def login(self, user, pw):
         if FakeSMTP.fail_on == "login":
@@ -78,7 +85,7 @@ class FakeSSL(FakeSMTP):
 
 @pytest.fixture
 def fake_smtp(monkeypatch):
-    FakeSMTP.calls, FakeSMTP.fail_on = [], None
+    FakeSMTP.calls, FakeSMTP.fail_on, FakeSMTP.auth = [], None, True
     monkeypatch.setattr(mailer.smtplib, "SMTP", FakeSMTP)
     monkeypatch.setattr(mailer.smtplib, "SMTP_SSL", FakeSSL)
     return FakeSMTP
@@ -113,3 +120,11 @@ def test_smtp_failure_raises_mail_unavailable(fake_smtp):
     fake_smtp.fail_on = "login"
     with pytest.raises(mailer.MailUnavailable):
         mailer.send_code("t1@mjc.ac.kr", "012345", "signup", cfg=_cfg())
+
+
+def test_server_without_auth_skips_login(fake_smtp):
+    """로컬 .env에 SMTP_USER가 있어도 Mailpit(AUTH 없음)으로 보낼 수 있어야 한다."""
+    fake_smtp.auth = False
+    mailer.send_code("t1@mjc.ac.kr", "012345", "signup",
+                     cfg=_cfg(smtp_host="mailpit", smtp_port=1025, smtp_use_tls=False))
+    assert [c[0] for c in fake_smtp.calls] == ["connect", "send"]

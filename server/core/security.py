@@ -8,7 +8,7 @@ import hmac
 import re
 import secrets
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from typing import Literal
 
 import jwt
@@ -66,15 +66,17 @@ def _encode(claims: dict, now: datetime, ttl: timedelta, cfg: Settings) -> str:
     return jwt.encode(claims | {"iat": iat, "exp": iat + int(ttl.total_seconds())}, cfg.jwt_secret, algorithm=ALG)
 
 
-def _decode(token: str, typ: str, cfg: Settings) -> dict:
+def _decode(token: str, typ: str, cfg: Settings, now: datetime | None) -> dict:
+    """서명·형식은 PyJWT가, 만료는 now(기본 실제 시각)로 직접 본다 — API 테스트가 시계를 옮길 수 있게."""
     try:
-        claims = jwt.decode(token, cfg.jwt_secret, algorithms=[ALG], options={"require": ["exp", "iat", "type"]})
-    except jwt.ExpiredSignatureError as e:
-        raise TokenExpired from e
+        claims = jwt.decode(token, cfg.jwt_secret, algorithms=[ALG],
+                            options={"require": ["exp", "iat", "type"], "verify_exp": False, "verify_iat": False})
     except jwt.InvalidTokenError as e:
         raise TokenInvalid from e
-    if claims.get("type") != typ:
+    if claims.get("type") != typ or not isinstance(claims.get("exp"), int):
         raise TokenInvalid
+    if (now or datetime.now(UTC)).timestamp() >= claims["exp"]:
+        raise TokenExpired
     return claims
 
 
@@ -82,8 +84,8 @@ def make_access_token(user_id: int, now: datetime, *, cfg: Settings = settings) 
     return _encode({"sub": str(user_id), "type": "access"}, now, timedelta(seconds=cfg.access_ttl_seconds), cfg)
 
 
-def decode_access_token(token: str, *, cfg: Settings = settings) -> int:
-    claims = _decode(token, "access", cfg)
+def decode_access_token(token: str, *, now: datetime | None = None, cfg: Settings = settings) -> int:
+    claims = _decode(token, "access", cfg, now)
     try:
         return int(claims["sub"])
     except (KeyError, ValueError) as e:
@@ -94,8 +96,9 @@ def make_verify_token(email: str, purpose: Purpose, school_id: str, now: datetim
     return _encode({"sub": email, "type": "verify", "purpose": purpose, "school_id": school_id}, now, VERIFY_TTL, cfg)
 
 
-def decode_verify_token(token: str, purpose: Purpose, *, cfg: Settings = settings) -> VerifyClaims:
-    c = _decode(token, "verify", cfg)
+def decode_verify_token(token: str, purpose: Purpose, *, now: datetime | None = None,
+                        cfg: Settings = settings) -> VerifyClaims:
+    c = _decode(token, "verify", cfg, now)
     if c.get("purpose") != purpose or not c.get("sub") or not c.get("school_id"):
         raise TokenInvalid
     return VerifyClaims(c["sub"], c["purpose"], c["school_id"])
@@ -120,3 +123,7 @@ def new_code() -> str:
 def hash_code(code: str, *, cfg: Settings = settings) -> str:
     """HMAC-SHA256(JWT_SECRET). 6자리는 경우의 수가 100만뿐이라 키 없는 해시는 DB 유출 시 바로 역산된다."""
     return hmac.new(cfg.jwt_secret.encode(), code.encode(), hashlib.sha256).hexdigest()
+
+
+def hmac_equal(a: str, b: str) -> bool:
+    return hmac.compare_digest(a, b)

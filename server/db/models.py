@@ -288,7 +288,7 @@ class EmailVerification(Base):
     email: Mapped[str] = mapped_column(String(255), primary_key=True)
     purpose: Mapped[str] = mapped_column(String(16), primary_key=True)
     code_hash: Mapped[str] = mapped_column(String(255))
-    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))           # 발급 + 10분
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))           # 발급 + 3분 (C30)
     attempts: Mapped[int] = mapped_column(SmallInteger, server_default=text("0"))  # 5회 → locked_until
     resend_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))            # 발급 + 60초
     locked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
