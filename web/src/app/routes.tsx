@@ -6,6 +6,7 @@ import {
 } from "@/pages/placeholders";
 import { IntroPage } from "@/pages/IntroPage";
 import { SignupPage } from "@/pages/SignupPage";
+import { VerifyPage } from "@/pages/VerifyPage";
 
 // 계획서 §3 라우트. 화면 상태(학과·직무·학기·월)는 URL 쿼리가 정본이다.
 export const routes: RouteObject[] = [
@@ -23,6 +24,7 @@ export const routes: RouteObject[] = [
       {
         element: <RequireAuth />,
         children: [
+          { path: "/verify", element: <VerifyPage /> },
           { path: "/roadmap", element: <RoadmapPage /> },
           { path: "/certs", element: <CertsPage /> },
           { path: "/calendar", element: <CalendarPage /> },

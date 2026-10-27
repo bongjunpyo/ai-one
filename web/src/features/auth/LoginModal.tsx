@@ -7,7 +7,7 @@ import { Field } from "@/components/ui/Field";
 import { Modal } from "@/components/ui/Modal";
 import { formatWait, useCountdown } from "@/lib/useCountdown";
 
-// Figma 01b. 로그인 = 학교 이메일 + 비밀번호 (A1). 성공하면 RedirectIfAuthed가 ?next 또는 /roadmap으로 보낸다.
+// Figma 01b. 로그인 = 이메일 + 비밀번호 (A1 · C32 개인 이메일). 성공하면 RedirectIfAuthed가 ?next 또는 /roadmap으로 보낸다.
 type Fields = Partial<Record<"email" | "password", string>>;
 
 export function LoginModal({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -23,7 +23,7 @@ export function LoginModal({ open, onClose }: { open: boolean; onClose: () => vo
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     const f: Fields = {};
-    if (!email.trim()) f.email = "학교 이메일을 입력해 주세요.";
+    if (!email.trim()) f.email = "이메일을 입력해 주세요.";
     if (!password) f.password = "비밀번호를 입력해 주세요.";
     setFields(f);
     setError(null);
@@ -49,9 +49,9 @@ export function LoginModal({ open, onClose }: { open: boolean; onClose: () => vo
   return (
     <Modal open={open} onClose={onClose} title="로그인" width={420}>
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
-        <Field id="login-email" label="학교 이메일" error={fields.email}>
+        <Field id="login-email" label="이메일" error={fields.email}>
           {(p) => (
-            <input {...p} type="email" inputMode="email" autoComplete="username" placeholder="hong@mjc.ac.kr" value={email} onChange={(e) => setEmail(e.target.value)} data-autofocus />
+            <input {...p} type="email" inputMode="email" autoComplete="username" placeholder="name@example.com" value={email} onChange={(e) => setEmail(e.target.value)} data-autofocus />
           )}
         </Field>
         <Field id="login-password" label="비밀번호" error={fields.password}>
