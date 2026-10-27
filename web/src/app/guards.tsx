@@ -15,6 +15,8 @@ export function RequireAuth() {
   if (me.isPending) return <PageStatus kind="loading" />;
   if (me.isError) return <PageStatus kind="error" onRetry={() => me.refetch()} />;
   if (!me.data) return <Navigate replace to={`/?login=1&next=${encodeURIComponent(loc.pathname + loc.search)}`} />;
+  // 학생 인증 서류를 아직 안 냈으면 어느 화면이든 서류 인증으로 — "나중에 하기" 없음 (C33). 낸 뒤(대기·반려)에는 그대로 쓴다
+  if (me.data.verification.status === "none" && loc.pathname !== "/verify") return <Navigate replace to="/verify" />;
   return <Outlet />;
 }
 

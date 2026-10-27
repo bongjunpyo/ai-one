@@ -21,16 +21,16 @@ afterEach(() => {
 /** 모달 안 — 헤더에도 "로그인" 버튼이 있다. */
 const dlg = () => within(screen.getByRole("dialog"));
 const fill = async (user: ReturnType<typeof userEvent.setup>, email: string, pw: string) => {
-  await user.type(screen.getByLabelText("학교 이메일"), email);
+  await user.type(screen.getByLabelText("이메일"), email);
   await user.type(screen.getByLabelText("비밀번호"), pw);
   await user.click(dlg().getByRole("button", { name: "로그인" }));
 };
 
 describe("로그인 모달", () => {
-  test("?login=1이면 열리고 학교 이메일 칸에 포커스", async () => {
+  test("?login=1이면 열리고 이메일 칸에 포커스", async () => {
     renderRoute("/?login=1");
     expect(await screen.findByRole("dialog", { name: "로그인" })).toBeInTheDocument();
-    expect(screen.getByLabelText("학교 이메일")).toHaveFocus();
+    expect(screen.getByLabelText("이메일")).toHaveFocus();
   });
 
   test("빈 칸으로 제출하면 칸마다 안내 · 요청 안 보냄", async () => {
@@ -38,9 +38,9 @@ describe("로그인 모달", () => {
     renderRoute("/?login=1");
     await screen.findByRole("dialog");
     await user.click(dlg().getByRole("button", { name: "로그인" }));
-    expect(screen.getByText("학교 이메일을 입력해 주세요.")).toBeInTheDocument();
+    expect(screen.getByText("이메일을 입력해 주세요.")).toBeInTheDocument();
     expect(screen.getByText("비밀번호를 입력해 주세요.")).toBeInTheDocument();
-    expect(screen.getByLabelText("학교 이메일")).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByLabelText("이메일")).toHaveAttribute("aria-invalid", "true");
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -120,7 +120,7 @@ describe("소개 페이지", () => {
     const { router } = renderRoute("/");
     expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent("학과와 직무만 고르면졸업까지의 길이 보여요");
     expect(screen.getByRole("link", { name: "시작하기" })).toHaveAttribute("href", "/signup");
-    expect(screen.getByText(/학교 이메일\(@mjc\.ac\.kr\)로 가입해요/)).toBeInTheDocument();
+    expect(screen.getByText(/이메일로 가입하고, 학생증 같은 서류로 학교를 확인해요/)).toBeInTheDocument();
     expect(screen.getByText(/학교 공식 서비스가 아니에요/)).toBeInTheDocument();
     await user.click(screen.getAllByRole("button", { name: "로그인" })[0]);
     expect(await screen.findByRole("dialog", { name: "로그인" })).toBeInTheDocument();

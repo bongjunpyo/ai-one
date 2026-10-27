@@ -2,7 +2,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, ApiError, qs } from "./client";
 import type {
-  CalendarEvent, CertBrief, CertCard, CertDetail, DayLoad, Dept, EventInput, EventPatch, Job, Me, Roadmap, Round, operations,
+  CalendarEvent, CertBrief, CertCard, CertDetail, DayLoad, Dept, EventInput, EventPatch, Job, Me, MyVerification, Roadmap, Round, operations,
 } from "./types";
 
 /** 명세 operationId의 JSON 요청 본문 타입. */
@@ -122,7 +122,7 @@ export function useEvents(p: EventsParams) {
 
 // ── 변경 ────────────────────────────────────────────────
 
-/** 학교 이메일로 인증번호 보내기 (가입 · 비밀번호 재설정). */
+/** 이메일로 인증번호 보내기 (가입 · 비밀번호 재설정). */
 export function useSendEmailCode() {
   return useMutation({
     mutationFn: (body: SendCodeBody) => api<SendCodeResult>("/auth/email/code", { method: "POST", body }),
@@ -133,6 +133,15 @@ export function useSendEmailCode() {
 export function useVerifyEmailCode() {
   return useMutation({
     mutationFn: (body: VerifyCodeBody) => api<VerifyCodeResult>("/auth/email/verify", { method: "POST", body }),
+  });
+}
+
+/** 서류 사진 제출 (multipart: doc_type · name · file) → 인증 대기. 성공하면 me의 verification만 바꾼다. */
+export function useSubmitVerification() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (form: FormData) => api<MyVerification>("/me/verification", { method: "POST", body: form }),
+    onSuccess: (v) => qc.setQueryData<Me | null>(qk.me, (me) => (me ? { ...me, verification: v } : me)),
   });
 }
 

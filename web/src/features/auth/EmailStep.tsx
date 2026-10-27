@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
 import { formatClock, useCountdown } from "@/lib/useCountdown";
 
-// Figma 06a. 이메일 도메인으로 학교를 판별해 인증번호를 보낸다 (명세 POST /auth/email/code, purpose=signup).
+// Figma 06a. 본인 메일인지 인증번호로 확인한다 (명세 POST /auth/email/code, purpose=signup).
+// C32 — 아무 이메일(로그인 아이디). 학교는 3단계에서 고르고 가입 뒤 서류로 확인한다.
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Props = {
@@ -38,9 +39,7 @@ export function EmailStep({ email, onEmailChange, notice, onSent }: Props) {
         onSuccess: (r) => onSent(v, r),
         onError: (err) => {
           if (!(err instanceof ApiError)) return setAlert("잠시 후 다시 시도해 주세요.");
-          if (err.code === "SCHOOL_NOT_SUPPORTED") setFieldError("학교 이메일만 가입할 수 있어요. 명지전문대학은 @mjc.ac.kr이에요.");
-          else if (err.code === "SCHOOL_PREPARING") setFieldError(err.message);
-          else if (err.code === "EMAIL_TAKEN")
+          if (err.code === "EMAIL_TAKEN")
             setAlert(
               <>
                 이미 가입한 이메일이에요.{" "}
@@ -66,7 +65,7 @@ export function EmailStep({ email, onEmailChange, notice, onSent }: Props) {
           {notice}
         </p>
       )}
-      <Field id="signup-email" label="학교 이메일" hint="명지전문대학 메일(@mjc.ac.kr)만 가입할 수 있어요." error={fieldError}>
+      <Field id="signup-email" label="이메일" hint="로그인 아이디가 돼요. 자주 쓰는 메일이면 돼요." error={fieldError}>
         {(p) => (
           <input
             {...p}
@@ -74,7 +73,7 @@ export function EmailStep({ email, onEmailChange, notice, onSent }: Props) {
             type="email"
             inputMode="email"
             autoComplete="email"
-            placeholder="hong@mjc.ac.kr"
+            placeholder="name@example.com"
             value={email}
             onChange={(e) => onEmailChange(e.target.value)}
           />

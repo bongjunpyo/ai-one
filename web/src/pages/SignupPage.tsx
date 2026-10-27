@@ -1,24 +1,17 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { VerifyCodeResult } from "@/api/queries";
-import type { SchoolBrief } from "@/api/types";
 import { CodeStep } from "@/features/auth/CodeStep";
 import { EmailStep } from "@/features/auth/EmailStep";
 import { ProfileStep } from "@/features/auth/ProfileStep";
 import { cx } from "@/lib/cx";
 
-// Figma 06a · 06b · 06c — 가입 3단계 (계획서 FE-04). 단계 상태는 이 페이지만 들고, 새로고침하면 1단계부터(계획서에서 허용).
+// Figma 06a · 06b · 06c — 가입 3단계 (계획서 FE-04 · FE-13). 단계 상태는 이 페이지만 들고, 새로고침하면 1단계부터(계획서에서 허용).
+// C32 — 이메일은 본인 확인용(로그인 아이디), 학교는 3단계에서 고르고 가입 뒤 /verify에서 서류로 확인한다.
 type Step = 1 | 2 | 3;
-type Sent = { school: SchoolBrief; expiresIn: number; resendAt: number };
+type Sent = { expiresIn: number; resendAt: number };
 
-const STEPS = ["학교 이메일", "인증번호", "정보 입력"];
-
-/** 받침이 있으면(ㄹ 빼고) "으로", 없으면 "로" — "명지전문대학으로" */
-const withRo = (word: string) => {
-  const c = word.charCodeAt(word.length - 1) - 0xac00;
-  const jong = c >= 0 && c < 11172 ? c % 28 : 0;
-  return word + (jong && jong !== 8 ? "으로" : "로");
-};
+const STEPS = ["이메일", "인증번호", "정보 입력"];
 
 export function SignupPage() {
   const [step, setStep] = useState<Step>(1);
@@ -60,10 +53,10 @@ export function SignupPage() {
     );
   } else if (step === 3 && verified) {
     head = { title: "정보 입력", desc: "학과와 입학년도로 내 교육과정을 찾아요. 나중에 마이페이지에서 바꿀 수 있어요." };
-    body = <ProfileStep verifyToken={verified.verify_token} departments={verified.departments ?? []} onRestart={restart} />;
+    body = <ProfileStep verifyToken={verified.verify_token} schools={verified.schools ?? []} onRestart={restart} />;
     foot = <span className="text-xs">AI:ON은 학교 공식 서비스가 아니에요.</span>;
   } else {
-    head = { title: "학교 이메일로 가입", desc: "학교 메일로 받은 인증번호로 본인과 학교를 확인해요. 인증번호는 가입과 비밀번호 재설정에만 써요." };
+    head = { title: "이메일로 가입", desc: "메일로 받은 인증번호로 본인 메일인지 확인해요. 학교는 가입한 뒤 학생증 같은 서류로 확인해요." };
     body = (
       <EmailStep
         email={email}
@@ -71,7 +64,7 @@ export function SignupPage() {
         notice={notice}
         onSent={(v, r) => {
           setEmail(v);
-          setSent({ school: r.school, expiresIn: r.expires_in, resendAt: Date.now() + r.resend_after * 1000 });
+          setSent({ expiresIn: r.expires_in, resendAt: Date.now() + r.resend_after * 1000 });
           setNotice(null);
           setStep(2);
         }}
@@ -92,12 +85,6 @@ export function SignupPage() {
     <section className="mx-auto w-full max-w-[480px] px-4 py-10 sm:py-14">
       <div className="rounded-2xl border border-line bg-panel p-6 sm:p-8">
         <Stepper step={current} />
-        {current === 2 && sent && (
-          <p className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-[13px] font-medium text-accent">
-            <CheckIcon className="size-3.5" />
-            {withRo(sent.school.name)} 확인했어요
-          </p>
-        )}
         <h1 className="mt-5 text-2xl font-bold text-ink">{head.title}</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted">{head.desc}</p>
         <div className="mt-6">{body}</div>

@@ -4,8 +4,9 @@ import {
   buildRoadmap, catalog, certDetail, certRounds, certBrief, dayLoads, daysBetween, deptCertCards, getDept, jobKey, listDepts,
   listJobs, MOCK_TODAY, resolveEntryYear, searchCerts,
 } from "./catalog";
-import { currentUser, db, meOf, MOCK_CODE, session, type MockUser } from "./state";
-import type { CalendarEvent, DateRange, Dept, EventInput, EventPatch } from "@/api/types";
+import { currentUser, db, meOf, MOCK_CODE, NO_VERIFICATION, session, type MockUser } from "./state";
+import type { SignupBody } from "@/api/queries";
+import type { CalendarEvent, DateRange, Dept, DocType, EventInput, EventPatch } from "@/api/types";
 import { gradesOf } from "@/lib/grades";
 import { isStrongPassword, PW_RULE } from "@/lib/password";
 
@@ -27,7 +28,7 @@ const curYearOver = (dept: Dept, entryYear: number, curYear: number | null | und
 };
 
 const SCHOOL = { school_id: catalog.school.school_id, name: catalog.school.name };
-const domainOk = (email: string) => catalog.school.email_domains.some((d) => email.toLowerCase().endsWith(`@${d}`));
+const DOC_TYPES: DocType[] = ["student_card", "enrollment_cert", "admission_letter"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const verifyToken = (purpose: string, email: string) => `mock-verify:${purpose}:${email.toLowerCase()}`;
 const parseVerify = (t: string | undefined, purpose: string) => {
@@ -86,15 +87,15 @@ export const handlers = [
   http.post(P("/auth/email/code"), async ({ request }) => {
     const b = await body<{ email: string; purpose: string }>(request);
     const email = (b.email ?? "").trim().toLowerCase();
+    // C32 — 아무 이메일(로그인 아이디). 학교는 이메일로 판별하지 않고 가입 폼에서 고른다
     if (!EMAIL_RE.test(email)) return err(400, "VALIDATION_FAILED", "입력값을 확인해 주세요.", { fields: { email: "이메일 형식이 아니에요." } });
-    if (!domainOk(email)) return err(400, "SCHOOL_NOT_SUPPORTED", "학교 이메일만 쓸 수 있어요.");
     if (b.purpose === "signup" && db.users.some((u) => u.email === email)) return err(409, "EMAIL_TAKEN", "이미 가입한 이메일이에요.");
     const key = `${b.purpose}:${email}`;
     const prev = db.codes.get(key);
     const wait = prev ? 60 - Math.floor((Date.now() - prev.sentAt) / 1000) : 0;
     if (wait > 0) return err(429, "RESEND_TOO_SOON", "잠시 후 다시 받을 수 있어요.", { details: { retry_after: wait } });
     db.codes.set(key, { attempts: 0, sentAt: Date.now() });
-    return ok({ school: SCHOOL, expires_in: 180, resend_after: 60 });
+    return ok({ expires_in: 180, resend_after: 60 });
   }),
   http.post(P("/auth/email/verify"), async ({ request }) => {
     const b = await body<{ email: string; purpose: string; code: string }>(request);
@@ -106,19 +107,20 @@ export const handlers = [
       rec.attempts += 1;
       return err(400, "CODE_INVALID", "인증번호가 맞지 않아요.", { details: { attempts_left: Math.max(0, 5 - rec.attempts) } });
     }
-    const res: Record<string, unknown> = { verify_token: verifyToken(b.purpose ?? "", email), expires_in: 1800, school: SCHOOL };
+    const res: Record<string, unknown> = { verify_token: verifyToken(b.purpose ?? "", email), expires_in: 1800 };
     if (b.purpose === "signup") {
-      res.departments = listDepts();
-      res.entry_years = [...new Set(catalog.depts.flatMap((d) => d.entry_years))].sort();
+      // 준비된 학교만 — 11-06까지는 명지전문대학 하나 (C32)
+      res.schools = [{ ...SCHOOL, departments: listDepts(), entry_years: [...new Set(catalog.depts.flatMap((d) => d.entry_years))].sort() }];
     }
     return ok(res as JsonBodyType);
   }),
   http.post(P("/auth/signup"), async ({ request }) => {
-    const b = await body<{ verify_token: string; password: string; dept_id: string; entry_year: number; cur_year: number | null; cur_semester: 1 | 2 | null; consent_privacy: boolean; consent_ai: boolean }>(request);
+    const b = await body<SignupBody>(request);
     const email = parseVerify(b.verify_token, "signup");
     if (!email) return err(401, "VERIFY_TOKEN_INVALID", "인증이 만료됐어요. 처음부터 다시 해 주세요.");
     if (b.consent_privacy !== true) return err(400, "CONSENT_REQUIRED", "개인정보 수집·이용에 동의해 주세요.");
     if (!isStrongPassword(b.password ?? "")) return err(400, "WEAK_PASSWORD", `비밀번호는 ${PW_RULE}`);
+    if (b.school_id !== SCHOOL.school_id) return err(400, "INVALID_SCHOOL", "가입할 수 있는 학교를 다시 골라 주세요.");
     const dept = getDept(b.dept_id ?? "");
     if (!dept) return err(400, "INVALID_DEPT", "학과를 다시 골라 주세요.");
     const entryYear = b.entry_year ?? Math.max(...dept.entry_years);
@@ -126,7 +128,7 @@ export const handlers = [
     if (over) return over;
     if (db.users.some((u) => u.email === email)) return err(409, "EMAIL_TAKEN", "이미 가입한 이메일이에요.");
     const u: MockUser = {
-      user_id: db.nextUserId++, email, password: b.password!, dept_id: dept.dept_id, entry_year: entryYear,
+      user_id: db.nextUserId++, email, password: b.password!, name: null, verification: NO_VERIFICATION, verifyTries: 0, dept_id: dept.dept_id, entry_year: entryYear,
       cur_year: b.cur_year ?? null, cur_semester: b.cur_semester ?? null, target_job: null, consent_ai: !!b.consent_ai,
       created_at: new Date().toISOString(), completed: [], writtenPassed: [],
     };
@@ -166,6 +168,36 @@ export const handlers = [
     u.password = b.new_password!;
     session.set(null);
     return noContent();
+  }),
+
+  // ── 학생 인증 (C32~C34) ──
+  http.get(P("/me/verification"), () => {
+    const u = currentUser();
+    return u ? ok(u.verification) : unauth();
+  }),
+  http.post(P("/me/verification"), async ({ request }) => {
+    const u = currentUser();
+    if (!u) return unauth();
+    if (u.verification.status === "pending" || u.verification.status === "approved") return err(409, "VERIFICATION_EXISTS", "이미 낸 서류가 있어요.");
+    if (u.verifyTries >= 5) return err(429, "VERIFY_LIMIT", "오늘은 더 낼 수 없어요. 내일 다시 내 주세요.", { details: { retry_after: 3600 } });
+    const form = await request.formData().catch(() => null);
+    const docType = String(form?.get("doc_type") ?? "") as DocType;
+    const name = String(form?.get("name") ?? "").trim();
+    const file = form?.get("file");
+    const isFile = (v: unknown): v is File => typeof v === "object" && v !== null && "size" in v && "type" in v; // 환경마다 File 클래스가 달라 instanceof를 쓰지 않는다
+    const fields: Record<string, string> = {};
+    if (!DOC_TYPES.includes(docType)) fields.doc_type = "서류 종류를 골라 주세요.";
+    if (!name || name.length > 30) fields.name = "서류에 적힌 이름을 적어 주세요.";
+    if (!isFile(file)) fields.file = "서류 사진을 골라 주세요.";
+    if (Object.keys(fields).length || !isFile(file)) return err(400, "VALIDATION_FAILED", "입력값을 확인해 주세요.", { fields });
+    if (!["image/jpeg", "image/png"].includes(file.type)) return err(400, "FILE_TYPE", "JPEG·PNG 사진만 낼 수 있어요.");
+    if (file.size > 10 * 1024 * 1024) return err(413, "FILE_TOO_LARGE", "10MB 이하 사진만 낼 수 있어요.");
+    u.verifyTries += 1;
+    // 목은 파일 이름으로 OCR 결과를 흉내 낸다(blur · noface) — 화면 오류 문구 확인용
+    if (/blur/i.test(file.name)) return err(400, "DOC_UNREADABLE", "서류 글자를 읽지 못했어요.");
+    if (docType === "student_card" && /noface/i.test(file.name)) return err(400, "DOC_FACE_NOT_FOUND", "학생증에서 얼굴 사진을 찾지 못했어요.");
+    u.verification = { status: "pending", doc_type: docType, submitted_at: new Date().toISOString(), decided_at: null, reject_reason: null };
+    return ok(u.verification, 201);
   }),
 
   // ── me ──
