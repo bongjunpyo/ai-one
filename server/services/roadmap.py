@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 from server.core.errors import ApiError
 from server.db.models import (Certification, Course, CourseExamSubjectLink, Curriculum, Department, ExamSubject,
                               User, UserCourse)
-from server.services.catalog import dept_entry_years, dept_out
+from server.services.catalog import dept_out, dept_top_years, grade_count
 from server.services.jobs import find_job, job_key
 
 PHASE_ORDER = {"written": 0, "practical": 1, "section": 2, "required_course": 3}   # 필기 → 실기 → 과목별 → 이수형
@@ -59,8 +59,8 @@ def build_roadmap(db: Session, dept: Department, curriculum: Curriculum, job: st
         mine = {cid: st for cid, st in db.execute(select(UserCourse.course_id, UserCourse.status)
                                                   .where(UserCourse.user_id == user.user_id))}
 
-    # 학기 범위 = 수업연한과 이 교육과정 최대 학년 중 큰 값 (2024 드론정보 3학년 과목, errata 10-26)
-    max_year = max([dept.years or 0, *(c.year or 0 for c in courses)]) or 1
+    # 학기 범위 = 수업연한과 이 교육과정 최대 학년 중 큰 값 (2024 드론정보 3학년 과목, errata 10-26 · C31)
+    max_year = grade_count(dept.years, max((c.year or 0 for c in courses), default=0))
     terms = {(y, s): {"term": f"{y}-{s}", "year": y, "semester": s, "credits": 0, "job_credits": 0, "courses": []}
              for y in range(1, max_year + 1) for s in (1, 2)}
     unscheduled = []
@@ -75,10 +75,11 @@ def build_roadmap(db: Session, dept: Department, curriculum: Curriculum, job: st
         if out["job_match"]:
             t["job_credits"] += c.credits or 0
 
+    tops = dept_top_years(db, dept.dept_id)
     return {
-        "dept": dept_out(dept, dept_entry_years(db, dept.dept_id)),
+        "dept": dept_out(dept, tops),
         "entry_year": curriculum.entry_year,
-        "available_entry_years": dept_entry_years(db, dept.dept_id),
+        "available_entry_years": list(tops),
         "job": job_obj,
         "terms": list(terms.values()),
         "unscheduled": unscheduled,
