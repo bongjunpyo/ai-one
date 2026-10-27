@@ -103,6 +103,15 @@ describe("api()", () => {
     expect(lost).not.toHaveBeenCalled();
   });
 
+  test("로그인 상태의 비밀번호 틀림(401 INVALID_CREDENTIALS)도 갱신 · 재시도하지 않는다 — 틀린 비밀번호를 두 번 보내지 않게", async () => {
+    fetchMock.mockResolvedValueOnce(json(401, envelope("INVALID_CREDENTIALS")));
+    const e = await rejects(api("/me/password", { method: "PUT", body: { current_password: "x", new_password: "y" } }));
+    expect(e.code).toBe("INVALID_CREDENTIALS");
+    expect(calls("/me/password")).toBe(1);
+    expect(calls("/auth/refresh")).toBe(0);
+    expect(lost).not.toHaveBeenCalled();
+  });
+
   test("네트워크 오류 → ApiError(status 0 · NETWORK)", async () => {
     fetchMock.mockRejectedValueOnce(new TypeError("Failed to fetch"));
     const e = await rejects(api("/me"));

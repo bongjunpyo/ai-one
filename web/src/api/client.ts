@@ -81,7 +81,8 @@ async function request(path: string, init: RequestInit2 = {}, retried = false): 
   const res = await send(path, init);
   if (res.ok) return res;
   const err = await toError(res);
-  if (res.status === 401 && !retried && !isAuthPath(path)) {
+  // 비밀번호 틀림(INVALID_CREDENTIALS — 비밀번호 변경 · 탈퇴)은 세션 문제가 아니라 갱신 · 재시도하지 않는다
+  if (res.status === 401 && !retried && !isAuthPath(path) && err.code !== "INVALID_CREDENTIALS") {
     if (await refreshOnce()) return request(path, init, true);
     onSessionLost();
   }

@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { ApiError } from "@/api/client";
-import { useSendEmailCode, useVerifyEmailCode, type VerifyCodeResult } from "@/api/queries";
+import { useSendEmailCode, useVerifyEmailCode, type VerifyCodeBody, type VerifyCodeResult } from "@/api/queries";
 import { Button } from "@/components/ui/Button";
 import { cx } from "@/lib/cx";
 import { formatClock, formatWait, useCountdown } from "@/lib/useCountdown";
@@ -16,9 +16,10 @@ type Props = {
   onResendAt: (ms: number) => void;
   onVerified: (r: VerifyCodeResult) => void;
   onExpired: () => void;
+  purpose?: VerifyCodeBody["purpose"];
 };
 
-export function CodeStep({ email, resendAt, onResendAt, onVerified, onExpired }: Props) {
+export function CodeStep({ email, resendAt, onResendAt, onVerified, onExpired, purpose = "signup" }: Props) {
   const verify = useVerifyEmailCode();
   const resend = useSendEmailCode();
   const [code, setCode] = useState("");
@@ -37,7 +38,7 @@ export function CodeStep({ email, resendAt, onResendAt, onVerified, onExpired }:
     if (value.length !== LEN || verify.isPending || locked) return;
     setError(null);
     verify.mutate(
-      { email, purpose: "signup", code: value },
+      { email, purpose, code: value },
       {
         onSuccess: onVerified,
         onError: (err) => {
@@ -57,7 +58,7 @@ export function CodeStep({ email, resendAt, onResendAt, onVerified, onExpired }:
 
   function onResend() {
     resend.mutate(
-      { email, purpose: "signup" },
+      { email, purpose },
       {
         onSuccess: (r) => {
           onResendAt(Date.now() + r.resend_after * 1000);

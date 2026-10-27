@@ -4,7 +4,7 @@ import type { VerifyCodeResult } from "@/api/queries";
 import { CodeStep } from "@/features/auth/CodeStep";
 import { EmailStep } from "@/features/auth/EmailStep";
 import { ProfileStep } from "@/features/auth/ProfileStep";
-import { cx } from "@/lib/cx";
+import { Stepper } from "@/features/auth/Stepper";
 
 // Figma 06a · 06b · 06c — 가입 3단계 (계획서 FE-04 · FE-13). 단계 상태는 이 페이지만 들고, 새로고침하면 1단계부터(계획서에서 허용).
 // C32 — 이메일은 본인 확인용(로그인 아이디), 학교는 3단계에서 고르고 가입 뒤 /verify에서 서류로 확인한다.
@@ -84,7 +84,7 @@ export function SignupPage() {
   return (
     <section className="mx-auto w-full max-w-[480px] px-4 py-10 sm:py-14">
       <div className="rounded-2xl border border-line bg-panel p-6 sm:p-8">
-        <Stepper step={current} />
+        <Stepper steps={STEPS} step={current} label="가입 단계" />
         <h1 className="mt-5 text-2xl font-bold text-ink">{head.title}</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted">{head.desc}</p>
         <div className="mt-6">{body}</div>
@@ -93,34 +93,3 @@ export function SignupPage() {
     </section>
   );
 }
-
-function Stepper({ step }: { step: Step }) {
-  return (
-    <ol aria-label="가입 단계" className="flex items-center gap-2 text-[13px]">
-      {STEPS.map((label, i) => {
-        const n = i + 1;
-        const done = n < step;
-        const cur = n === step;
-        return (
-          <li key={label} aria-current={cur ? "step" : undefined} className="flex items-center gap-2">
-            {i > 0 && <span aria-hidden className={cx("h-0.5 w-5 rounded sm:w-7", n <= step ? "bg-accent" : "bg-line")} />}
-            <span className={cx("grid size-6 shrink-0 place-items-center rounded-full text-xs font-bold", done || cur ? "bg-accent text-white" : "bg-bg text-muted")}>
-              {done ? <CheckIcon className="size-3.5" /> : n}
-            </span>
-            {/* 좁은 화면에선 지금 단계 이름만 */}
-            <span className={cx(cur ? "font-bold text-ink" : "hidden text-muted sm:inline", done && "sm:font-medium sm:text-ink")}>
-              {label}
-              {done && <span className="sr-only"> (완료)</span>}
-            </span>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
-const CheckIcon = ({ className }: { className?: string }) => (
-  <svg aria-hidden viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="3">
-    <path d="m5 12 5 5 9-10" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
