@@ -247,6 +247,12 @@ def test_detail_linked_courses_only_with_dept(client, db):
     assert set(lc[0]) == {"course_id", "name", "year", "semester", "strength", "confidence", "job_match"}
 
 
+def test_detail_entry_year_without_curriculum_is_not_400(client, me):
+    """명세 getCert에는 400이 없다 — 그 해 교육과정이 없으면 연결 과목 없이 200."""
+    r = client.get(f"{C}/qnet-2290", params={"dept_id": ITC, "entry_year": 2020})
+    assert r.status_code == 200 and linked(r.json()) == []
+
+
 def test_detail_broken_cookie_is_anonymous(client, db):
     """③ 쿠키가 깨졌으면 401이 아니라 비로그인 — 공통 자료는 그대로, 학교 자료는 비움."""
     client.cookies.set("access_token", "broken", path="/api")

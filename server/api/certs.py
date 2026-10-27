@@ -54,8 +54,11 @@ def cert(cert_id: str, dept_id: str | None = None, entry_year: int | None = None
     cur, key = None, None
     if user is not None and dept_id:
         dept = get_dept_or_404(db, user, dept_id)
-        cur = resolve_curriculum(db, dept, entry_year, user)
-        job_obj = find_job(db, cur, job) if job else None       # 명세에 400이 없어 모르는 직무는 무시
+        try:
+            cur = resolve_curriculum(db, dept, entry_year, user)
+        except ApiError:                                         # 명세 getCert에 400이 없다 → 연결 과목 없이
+            cur = None
+        job_obj = find_job(db, cur, job) if job and cur else None   # 모르는 직무도 400 대신 무시
         key = job_obj["job_key"] if job_obj else None
     return cert_detail(db, c, cur, key, year, today)
 
