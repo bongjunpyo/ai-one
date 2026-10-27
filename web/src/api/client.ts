@@ -48,11 +48,13 @@ function refreshOnce(): Promise<boolean> {
 
 async function send(path: string, init: RequestInit2): Promise<Response> {
   const hasBody = init.body !== undefined;
+  // multipart(서류 사진, POST /me/verification)는 브라우저가 경계 문자열을 붙이도록 Content-Type을 넣지 않는다
+  const form = init.body instanceof FormData;
   try {
     return await fetch(`${base()}${path}`, {
       method: init.method ?? "GET",
-      headers: hasBody ? { "Content-Type": "application/json" } : undefined,
-      body: hasBody ? JSON.stringify(init.body) : undefined,
+      headers: hasBody && !form ? { "Content-Type": "application/json" } : undefined,
+      body: form ? (init.body as FormData) : hasBody ? JSON.stringify(init.body) : undefined,
       credentials: "include",
       signal: init.signal,
     });

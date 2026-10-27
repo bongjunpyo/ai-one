@@ -1,12 +1,17 @@
 // 목 서버의 메모리 DB. 브라우저에서는 로그인 상태만 sessionStorage에 남겨 새로고침해도 유지한다.
 // 시연 계정: hong@mjc.ac.kr / aion1234 (목 전용 — 실제 서버와 무관). 인증번호는 항상 123456.
 import { catalog, certBrief, getDept, listJobs } from "./catalog";
-import type { CalendarEvent, Me } from "@/api/types";
+import type { CalendarEvent, Me, MyVerification } from "@/api/types";
 
 export type MockUser = {
   user_id: number;
   email: string;
   password: string;
+  /** 학생 인증이 승인되면 채워진다 (C34) */
+  name: string | null;
+  verification: MyVerification;
+  /** 오늘 서류를 낸 횟수 — 실패 포함 하루 5회 (명세 VERIFY_LIMIT) */
+  verifyTries: number;
   dept_id: string;
   entry_year: number;
   cur_year: number | null;
@@ -19,6 +24,7 @@ export type MockUser = {
 };
 
 export const MOCK_CODE = "123456";
+export const NO_VERIFICATION: MyVerification = { status: "none", doc_type: null, submitted_at: null, decided_at: null, reject_reason: null };
 export const DEMO = { email: "hong@mjc.ac.kr", password: "aion1234" };
 
 const itc2026 = catalog.curricula["mjc-itc"]["2026"].courses;
@@ -27,6 +33,9 @@ const r2290 = catalog.certs["qnet-2290"].rounds.find((r) => r.impl_year === 2026
 function seed() {
   const users: MockUser[] = [{
     user_id: 1, email: DEMO.email, password: DEMO.password, dept_id: "mjc-itc", entry_year: 2026, cur_year: 2, cur_semester: 1,
+    // 시연 계정은 인증 완료 — 로드맵부터 바로 보이게
+    name: "홍길동", verifyTries: 0,
+    verification: { status: "approved", doc_type: "student_card", submitted_at: "2026-10-26T09:10:00+09:00", decided_at: "2026-10-26T13:00:00+09:00", reject_reason: null },
     target_job: "시스템응용SW개발엔지니어", consent_ai: false, created_at: "2026-10-26T09:00:00+09:00",
     completed: itc2026.filter((c) => c.year === 1).map((c) => c.course_id), writtenPassed: [],
   }];
@@ -87,7 +96,8 @@ export function meOf(u: MockUser): Me {
   const dept = getDept(u.dept_id)!;
   const job = u.target_job ? listJobs(u.dept_id, u.entry_year).find((j) => j.job_key === u.target_job) ?? null : null;
   return {
-    user_id: u.user_id, email: u.email, school: { school_id: catalog.school.school_id, name: catalog.school.name }, dept,
+    user_id: u.user_id, email: u.email, name: u.name, verification: u.verification,
+    school: { school_id: catalog.school.school_id, name: catalog.school.name }, dept,
     entry_year: u.entry_year, cur_year: u.cur_year, cur_semester: u.cur_semester, target_job: job, consent_ai: u.consent_ai,
     created_at: u.created_at,
   };

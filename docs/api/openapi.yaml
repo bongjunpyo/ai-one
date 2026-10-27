@@ -11,6 +11,7 @@ info:
     - 인증은 httpOnly 쿠키(`access_token` 15분, `refresh_token` 14일). 401 `TOKEN_EXPIRED`면 `POST /auth/refresh` 후 재시도.
     - 게스트 모드 없음(v2 결정 9). `/auth/*` 일부를 뺀 모든 경로는 로그인 필요.
     - 학교 섞임 방지: 학교는 항상 세션의 school_id로 정한다. 다른 학교의 dept_id·cert 경로는 404.
+      예외는 가입(`POST /auth/signup`) 하나 — 사용자가 고른 `school_id`를 verify 응답의 학교 목록과 대조해 받고, 그 뒤로는 세션 값만 쓴다(C32).
     - 날짜는 `YYYY-MM-DD`. 기간은 `{start, end}`이고 **end 포함**(DB daterange `[start, end+1)`로 변환은 서버가 한다).
     - 오류 형식은 `Error` 스키마 하나. `error.code`로 분기하고 `message`는 화면에 그대로 띄울 수 있는 한국어 문장.
     - "추정" 표시: 과목↔시험과목 연결은 `confidence: estimated`(규칙)과 `confirmed`(사람 확인)로 구분해 내려준다.
@@ -21,6 +22,10 @@ tags:
     description: 로그인·가입·비밀번호 (화면 01b 로그인 모달 · 가입 화면)
   - name: me
     description: 내 정보·탈퇴 (헤더, 마이페이지)
+  - name: verification
+    description: 학생 인증 — 서류 사진 + OCR + 관리자 승인 (C32~C35, 설계 docs/design/2026-10-27-student-verification.md)
+  - name: admin
+    description: 관리자 — 학생 인증 승인·반려 (users.is_admin, C35). 화면은 11-06 뒤
   - name: catalog
     description: 학과·직무·로드맵·자격증 (화면 03 로드맵, 04 자격증)
   - name: calendar
@@ -67,9 +72,10 @@ paths:
     post:
       operationId: sendEmailCode
       tags: [auth]
-      summary: 학교 이메일로 6자리 인증번호 보내기
+      summary: 이메일로 6자리 인증번호 보내기
       description: |
-        가입(`signup`)과 비밀번호 재설정(`reset_password`)에 쓴다. 이메일 도메인으로 학교를 판별한다(schools.email_domains).
+        가입(`signup`)과 비밀번호 재설정(`reset_password`)에 쓴다. **아무 이메일**(개인 메일)이나 받는다 — 이메일로 학교를 판별하지 않는다.
+        학교는 가입 때 사용자가 고르고, 학생인지는 서류 인증(`POST /me/verification`)으로 확인한다(C32 — 학교 메일 인증 폐지).
         코드 유효 3분, 재발송 60초 뒤, 5회 틀리면 15분 잠금(v2 §10 · 유효 10분 → 3분은 계획 C30).
         `reset_password`는 가입 여부와 상관없이 같은 응답을 준다(계정 존재 노출 방지).
       security: []
@@ -81,7 +87,7 @@ paths:
               type: object
               required: [email, purpose]
               properties:
-                email: { type: string, format: email, example: hong@mjc.ac.kr, description: '학생 메일 도메인은 schools.email_domains(명지: mjc.ac.kr)' }
+                email: { type: string, format: email, example: hong@gmail.com, description: '로그인 아이디가 되는 개인 이메일 (C32)' }
                 purpose: { type: string, enum: [signup, reset_password] }
       responses:
         '200':
@@ -90,15 +96,11 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [school, expires_in, resend_after]
+                required: [expires_in, resend_after]
                 properties:
-                  school: { $ref: '#/components/schemas/SchoolBrief' }
                   expires_in: { type: integer, description: 초, example: 180 }
                   resend_after: { type: integer, description: 초, example: 60 }
         '400': { $ref: '#/components/responses/BadRequest' }
-        '403':
-          description: '`SCHOOL_PREPARING` — 등록됐지만 준비 중인 학교'
-          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
         '409':
           description: '`EMAIL_TAKEN` — 이미 가입한 이메일(signup일 때만)'
           content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
@@ -113,8 +115,9 @@ paths:
       tags: [auth]
       summary: 인증번호 확인 → verify_token 발급
       description: |
-        성공하면 30분짜리 `verify_token`을 준다. 가입 폼(비밀번호·학과·입학년도)과 비밀번호 재설정에 그대로 넘긴다.
-        `purpose=signup`이면 가입 폼에 필요한 학과 목록과 입학년도 목록을 같이 준다(로그인 전이라 `/depts`를 못 부르므로).
+        성공하면 30분짜리 `verify_token`을 준다. 가입 폼(비밀번호·학교·학과·입학년도)과 비밀번호 재설정에 그대로 넘긴다.
+        `purpose=signup`이면 가입 폼에 필요한 **학교 목록과 학교별 학과·입학년도**를 같이 준다(로그인 전이라 `/depts`를 못 부르므로, B7).
+        학교 목록은 준비된 학교(`schools.status = ready`)만 — 11-06까지는 명지전문대학 하나(C32).
       security: []
       requestBody:
         required: true
@@ -134,20 +137,14 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [verify_token, expires_in, school]
+                required: [verify_token, expires_in]
                 properties:
                   verify_token: { type: string }
                   expires_in: { type: integer, example: 1800 }
-                  school: { $ref: '#/components/schemas/SchoolBrief' }
-                  departments:
+                  schools:
                     type: array
-                    description: signup일 때만
-                    items: { $ref: '#/components/schemas/Dept' }
-                  entry_years:
-                    type: array
-                    description: signup일 때만. 교육과정이 있는 입학년도
-                    items: { type: integer }
-                    example: [2024, 2025, 2026]
+                    description: signup일 때만. 가입할 수 있는 학교와 학교별 학과·입학년도 (C32)
+                    items: { $ref: '#/components/schemas/SignupSchool' }
         '400':
           description: '`CODE_INVALID` (details.attempts_left 포함) · `VALIDATION_FAILED`'
           content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
@@ -164,7 +161,9 @@ paths:
       description: |
         개인정보 수집 동의는 필수(결정 41 → users.consent_privacy_at). AI 동의는 선택(consent_ai_at) — 챗봇 질문에 AI(로컬 LLM Gemma, 우리 서버 안에서 처리 · 외부 전송 없음 · 대화 저장 안 함)가 답하는 데 대한 동의. 동의하지 않거나 AI 서버가 꺼져 있으면 챗봇은 공지 검색 결과만(결정 42 재개정 2026-10-23 · 이슈 #26).
         비밀번호 규칙: 8~64자. 쓸 수 있는 문자는 영문·숫자·`!@#$%^&*`뿐이다(공백·한글·다른 기호는 안 됨). 영문·숫자·특수문자(`!@#$%^&*`)를 각 1개 이상 넣는다. 어기면 400 `WEAK_PASSWORD` (계획 C30). 재설정·변경의 `new_password`도 같은 규칙.
-        `cur_year`는 1 ~ 고른 학과·입학년도의 `Dept.years_by_entry_year[entry_year]`(verify 응답 departments에 있음). 넘으면 400 `VALIDATION_FAILED`(fields.cur_year) (C31).
+        `cur_year`는 1 ~ 고른 학과·입학년도의 `Dept.years_by_entry_year[entry_year]`(verify 응답 schools[].departments에 있음). 넘으면 400 `VALIDATION_FAILED`(fields.cur_year) (C31).
+        `school_id`는 verify 응답 `schools` 중 하나(아니면 400 `INVALID_SCHOOL`), `dept_id`는 그 학교의 학과(아니면 400 `INVALID_DEPT`). 가입 뒤 학교는 바꿀 수 없다 — 바꾸려면 탈퇴 후 재가입(C32).
+        가입 직후 `Me.verification.status = none` → 프론트는 서류 인증 화면으로 보낸다(C33). 서버는 미인증 사용자를 막지 않는다.
       security: []
       requestBody:
         required: true
@@ -172,10 +171,11 @@ paths:
           application/json:
             schema:
               type: object
-              required: [verify_token, password, dept_id, entry_year, consent_privacy]
+              required: [verify_token, password, school_id, dept_id, entry_year, consent_privacy]
               properties:
                 verify_token: { type: string }
                 password: { type: string, minLength: 8, maxLength: 64, format: password }
+                school_id: { type: string, example: mjc }
                 dept_id: { type: string, example: mjc-itc }
                 entry_year: { type: integer, example: 2026 }
                 cur_year: { type: [integer, 'null'], minimum: 1, maximum: 4, example: 1 }
@@ -189,7 +189,7 @@ paths:
             Set-Cookie: { $ref: '#/components/headers/SetCookie' }
           content: { application/json: { schema: { $ref: '#/components/schemas/Me' } } }
         '400':
-          description: '`WEAK_PASSWORD` · `CONSENT_REQUIRED` · `INVALID_DEPT` · `VALIDATION_FAILED`'
+          description: '`WEAK_PASSWORD` · `CONSENT_REQUIRED` · `INVALID_SCHOOL` · `INVALID_DEPT` · `VALIDATION_FAILED`'
           content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
         '401':
           description: '`VERIFY_TOKEN_INVALID` — 만료·위조·다른 목적의 토큰'
@@ -355,6 +355,158 @@ paths:
           content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
         '401':
           description: '`INVALID_CREDENTIALS`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+
+  # ───────────────────────── verification ─────────────────────────
+  /me/verification:
+    get:
+      operationId: getMyVerification
+      tags: [verification]
+      summary: 내 학생 인증 상태 (최근 1건)
+      description: '`Me.verification`과 같다. 인증 대기 화면에서 상태만 다시 볼 때 쓴다.'
+      responses:
+        '200':
+          description: 상태
+          content: { application/json: { schema: { $ref: '#/components/schemas/MyVerification' } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      operationId: submitVerification
+      tags: [verification]
+      summary: 서류 사진 제출 → OCR · 가리기 → 인증 대기
+      description: |
+        학생증 · 재학증명서 · 합격증 사진 1장 (C32~C34, 설계 docs/design/2026-10-27-student-verification.md).
+        서버가 OCR(PaddleOCR PP-OCRv5 한국어 모델, RapidOCR로 실행)로 글자를 읽어
+        **얼굴 · 학번 · 생년월일 · 주민번호를 검게 가리고**, 서류에 고른 학교 이름과 입력한 이름이 있는지 확인한 뒤 인증 대기로 둔다.
+        저장 = 가린 사진(승인·반려 때 삭제) + 학교 · 이름 · 일치 여부. **원본과 OCR 원문은 저장하지 않는다.**
+        자동 승인은 없다 — 관리자가 승인한다(C35). 기다리는 동안에도 서비스는 그대로 쓴다(C33).
+        처리에 몇 초 걸린다(Pi 4에서 목표 10초 이내). 하루 5회까지(실패 포함).
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [doc_type, name, file]
+              properties:
+                doc_type: { $ref: '#/components/schemas/DocType' }
+                name: { type: string, minLength: 1, maxLength: 30, description: '서류에 적힌 이름 그대로', example: 홍길동 }
+                file: { type: string, format: binary, description: 'JPEG · PNG, 10MB 이하' }
+            encoding:
+              file: { contentType: 'image/jpeg, image/png' }
+      responses:
+        '201':
+          description: 제출됨 — status pending
+          content: { application/json: { schema: { $ref: '#/components/schemas/MyVerification' } } }
+        '400':
+          description: |
+            `DOC_UNREADABLE` — 글자를 거의 못 읽음(흐림·잘림) · `DOC_FACE_NOT_FOUND` — 학생증인데 얼굴을 못 찾음(가리지 못한 채 저장하지 않으려고 거절) ·
+            `FILE_TYPE` — JPEG·PNG 아님 · `VALIDATION_FAILED`. 모두 아무것도 저장하지 않는다 — 다시 찍어 내면 된다
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409':
+          description: '`VERIFICATION_EXISTS` — 이미 인증 대기 중이거나 인증 완료'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '413':
+          description: '`FILE_TOO_LARGE` — 10MB 초과'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '429':
+          description: '`VERIFY_LIMIT` — 하루 5회 초과 (details.retry_after 초)'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+
+  # ───────────────────────── admin ─────────────────────────
+  /admin/verifications:
+    get:
+      operationId: listVerifications
+      tags: [admin]
+      summary: 학생 인증 요청 목록 (관리자)
+      description: 오래된 것부터. 관리자가 아니면 403 `FORBIDDEN`.
+      parameters:
+        - { name: status, in: query, schema: { type: string, enum: [pending, approved, rejected], default: pending } }
+      responses:
+        '200':
+          description: 목록
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/AdminVerification' } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: '`FORBIDDEN` — 관리자 아님'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+
+  /admin/verifications/{verification_id}/image:
+    get:
+      operationId: getVerificationImage
+      tags: [admin]
+      summary: 가린 서류 사진 (관리자)
+      description: '`Cache-Control: no-store`. 승인·반려한 뒤에는 사진이 지워져 404 (C34). 관리자로 로그인한 브라우저에서 주소를 열어 볼 수 있다.'
+      parameters:
+        - { name: verification_id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: 가린 사진
+          content:
+            image/jpeg:
+              schema: { type: string, format: binary }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: '`FORBIDDEN`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /admin/verifications/{verification_id}/approve:
+    post:
+      operationId: approveVerification
+      tags: [admin]
+      summary: 승인 → 인증 완료 (관리자)
+      description: '`users.name` = 입력한 이름, `users.verified_at` 기록 · 가린 사진 삭제 · 사용자에게 결과 메일.'
+      parameters:
+        - { name: verification_id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: 승인됨
+          content: { application/json: { schema: { $ref: '#/components/schemas/AdminVerification' } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: '`FORBIDDEN`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: '`ALREADY_DECIDED` — 이미 승인·반려됨'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+
+  /admin/verifications/{verification_id}/reject:
+    post:
+      operationId: rejectVerification
+      tags: [admin]
+      summary: 반려 (관리자)
+      description: '사유 기록 · 가린 사진 삭제 · 사용자에게 결과 메일. 사용자는 다시 낼 수 있다.'
+      parameters:
+        - { name: verification_id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string, minLength: 1, maxLength: 200, description: '사용자에게 그대로 보인다', example: 서류의 학교 이름이 보이지 않아요. 다시 찍어 주세요. }
+      responses:
+        '200':
+          description: 반려됨
+          content: { application/json: { schema: { $ref: '#/components/schemas/AdminVerification' } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: '`FORBIDDEN`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: '`ALREADY_DECIDED`'
           content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
 
   # ───────────────────────── catalog ─────────────────────────
@@ -994,6 +1146,54 @@ components:
         school_id: { type: string, example: mjc }
         name: { type: string, example: 명지전문대학 }
 
+    SignupSchool:
+      type: object
+      description: 가입 폼의 학교 하나 — 학과 목록과 교육과정이 있는 입학년도 (verify 응답, C32)
+      required: [school_id, name, departments, entry_years]
+      properties:
+        school_id: { type: string, example: mjc }
+        name: { type: string, example: 명지전문대학 }
+        departments: { type: array, items: { $ref: '#/components/schemas/Dept' } }
+        entry_years: { type: array, items: { type: integer }, description: '학교 전체 교육과정의 입학년도', example: [2024, 2025, 2026] }
+
+    DocType:
+      type: string
+      enum: [student_card, enrollment_cert, admission_letter]
+      description: '학생증 · 재학증명서 · 합격증 (C32)'
+
+    MyVerification:
+      type: object
+      description: |
+        내 학생 인증 상태 (C32·C33). 승인 전에도 서비스는 그대로 쓴다.
+        `none` = 아직 안 냄 → 프론트가 서류 인증 화면으로 보냄 · `pending` = 인증 대기 · `approved` = 인증 완료 · `rejected` = 반려(다시 낼 수 있음, `reject_reason`).
+        서류 확인 결과(학교·이름 일치 여부)는 관리자에게만 보인다.
+      required: [status, doc_type, submitted_at, decided_at, reject_reason]
+      properties:
+        status: { type: string, enum: [none, pending, approved, rejected] }
+        doc_type: { type: [string, 'null'], enum: [student_card, enrollment_cert, admission_letter, null], description: '최근 제출의 서류 종류. none이면 null' }
+        submitted_at: { type: [string, 'null'], format: date-time }
+        decided_at: { type: [string, 'null'], format: date-time }
+        reject_reason: { type: [string, 'null'], example: 서류의 학교 이름이 보이지 않아요. 다시 찍어 주세요. }
+
+    AdminVerification:
+      type: object
+      description: 관리자가 보는 인증 요청 1건 (C35). 가린 사진은 `GET /admin/verifications/{id}/image`
+      required: [verification_id, user_id, email, school, doc_type, claimed_name, school_match, name_match, status, reject_reason, created_at, decided_at, has_image]
+      properties:
+        verification_id: { type: integer, example: 12 }
+        user_id: { type: integer }
+        email: { type: string, format: email, description: 로그인 이메일 }
+        school: { $ref: '#/components/schemas/SchoolBrief' }
+        doc_type: { $ref: '#/components/schemas/DocType' }
+        claimed_name: { type: string, description: 사용자가 입력한 이름, example: 홍길동 }
+        school_match: { type: boolean, description: 'OCR로 읽은 서류 글자(공백 제거)에 고른 학교 이름이 있음' }
+        name_match: { type: boolean, description: '서류 글자에 입력한 이름이 있음' }
+        status: { type: string, enum: [pending, approved, rejected] }
+        reject_reason: { type: [string, 'null'] }
+        created_at: { type: string, format: date-time }
+        decided_at: { type: [string, 'null'], format: date-time }
+        has_image: { type: boolean, description: '가린 사진이 남아 있음. 승인·반려하면 지워져 false (C34)' }
+
     Dept:
       type: object
       required: [dept_id, name, program, years, has_profile, entry_years, years_by_entry_year]
@@ -1026,11 +1226,13 @@ components:
 
     Me:
       type: object
-      required: [user_id, email, school, dept, entry_year, cur_year, cur_semester, target_job, consent_ai, created_at]
+      required: [user_id, email, name, school, verification, dept, entry_year, cur_year, cur_semester, target_job, consent_ai, created_at]
       properties:
         user_id: { type: integer }
         email: { type: string, format: email }
+        name: { type: [string, 'null'], description: '승인된 학생 인증의 이름(C34). 승인 전 null — 화면 인사말("OO 님")에 쓴다', example: 홍길동 }
         school: { $ref: '#/components/schemas/SchoolBrief' }
+        verification: { $ref: '#/components/schemas/MyVerification' }
         dept: { $ref: '#/components/schemas/Dept' }
         entry_year: { type: integer }
         cur_year: { type: [integer, 'null'] }

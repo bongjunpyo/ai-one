@@ -2,7 +2,7 @@
 // 목 서버를 실제 HTTP처럼 불러 본다 — 화면이 쓰는 흐름(로그인 → 로드맵 → 일정)이 명세 오류 코드대로 도는지.
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from "vitest";
 import { server } from "./server";
-import { DEMO, MOCK_CODE, resetMockDb } from "./state";
+import { db, DEMO, MOCK_CODE, resetMockDb } from "./state";
 
 const BASE = "http://localhost/api/v1";
 const call = async (path: string, init: { method?: string; body?: unknown } = {}) => {
@@ -33,26 +33,93 @@ describe("인증", () => {
   test("로그인 → /me에 학과·직무 · 로그아웃 → 다시 401", async () => {
     expect((await login()).status).toBe(200);
     const me = await call("/me");
-    expect(me.body).toMatchObject({ email: DEMO.email, dept: { dept_id: "mjc-itc", years: 3 }, target_job: { job_key: "시스템응용SW개발엔지니어" } });
+    expect(me.body).toMatchObject({
+      email: DEMO.email, name: "홍길동", verification: { status: "approved" }, dept: { dept_id: "mjc-itc", years: 3 }, target_job: { job_key: "시스템응용SW개발엔지니어" },
+    });
     expect((await call("/auth/logout", { method: "POST" })).status).toBe(204);
     expect((await call("/me")).status).toBe(401);
   });
 
-  test("가입: 학교 메일 아님 → SCHOOL_NOT_SUPPORTED, 코드 틀림 → 남은 시도, 맞으면 학과 목록과 함께 토큰 → 201", async () => {
-    expect((await call("/auth/email/code", { method: "POST", body: { email: "kim@gmail.com", purpose: "signup" } })).body.error.code).toBe("SCHOOL_NOT_SUPPORTED");
+  test("가입(C32): 아무 이메일 → 코드 틀림 → 남은 시도, 맞으면 학교별 학과 목록과 토큰 → school_id 필수 → 201 · 인증 none", async () => {
     expect((await call("/auth/email/code", { method: "POST", body: { email: DEMO.email, purpose: "signup" } })).status).toBe(409);
-    const email = "new1@mjc.ac.kr";
-    expect((await call("/auth/email/code", { method: "POST", body: { email, purpose: "signup" } })).body).toMatchObject({ resend_after: 60 });
+    const email = "kim@gmail.com";
+    const code = await call("/auth/email/code", { method: "POST", body: { email, purpose: "signup" } });
+    expect(code.body).toEqual({ expires_in: 180, resend_after: 60 });
     expect((await call("/auth/email/code", { method: "POST", body: { email, purpose: "signup" } })).body.error.code).toBe("RESEND_TOO_SOON");
     const bad = await call("/auth/email/verify", { method: "POST", body: { email, purpose: "signup", code: "000000" } });
     expect(bad.body.error).toMatchObject({ code: "CODE_INVALID", details: { attempts_left: 4 } });
     const v = await call("/auth/email/verify", { method: "POST", body: { email, purpose: "signup", code: MOCK_CODE } });
-    expect(v.body.departments.map((d: { dept_id: string }) => d.dept_id)).toContain("mjc-electrical");
-    expect(v.body.entry_years).toEqual([2024, 2025, 2026]);
-    const weak = await call("/auth/signup", { method: "POST", body: { verify_token: v.body.verify_token, password: "short", dept_id: "mjc-electrical", entry_year: 2026, consent_privacy: true } });
-    expect(weak.body.error.code).toBe("WEAK_PASSWORD");
-    const s = await call("/auth/signup", { method: "POST", body: { verify_token: v.body.verify_token, password: "abcd1234!", dept_id: "mjc-electrical", entry_year: 2026, consent_privacy: true } });
-    expect(s).toMatchObject({ status: 201, body: { email, dept: { dept_id: "mjc-electrical" }, target_job: null } });
+    expect(v.body.schools).toHaveLength(1);
+    expect(v.body.schools[0]).toMatchObject({ school_id: "mjc", name: "명지전문대학", entry_years: [2024, 2025, 2026] });
+    expect(v.body.schools[0].departments.map((d: { dept_id: string }) => d.dept_id)).toContain("mjc-electrical");
+    const form = { verify_token: v.body.verify_token, password: "abcd1234!", school_id: "mjc", dept_id: "mjc-electrical", entry_year: 2026, consent_privacy: true };
+    expect((await call("/auth/signup", { method: "POST", body: { ...form, password: "short" } })).body.error.code).toBe("WEAK_PASSWORD");
+    expect((await call("/auth/signup", { method: "POST", body: { ...form, school_id: "nowhere" } })).body.error.code).toBe("INVALID_SCHOOL");
+    const s = await call("/auth/signup", { method: "POST", body: form });
+    expect(s).toMatchObject({ status: 201, body: { email, name: null, dept: { dept_id: "mjc-electrical" }, target_job: null, verification: { status: "none", doc_type: null } } });
+  });
+
+  test("가입: 학과마다 입학년도별 학년 수를 주고, 넘는 학년은 400 VALIDATION_FAILED(fields.cur_year) (C31)", async () => {
+    const email = "new2@mjc.ac.kr";
+    await call("/auth/email/code", { method: "POST", body: { email, purpose: "signup" } });
+    const v = await call("/auth/email/verify", { method: "POST", body: { email, purpose: "signup", code: MOCK_CODE } });
+    const elec = v.body.schools[0].departments.find((d: { dept_id: string }) => d.dept_id === "mjc-electrical");
+    expect(elec.years_by_entry_year).toEqual({ "2024": 2, "2025": 2, "2026": 2 });
+    const form = { verify_token: v.body.verify_token, password: "abcd1234!", school_id: "mjc", dept_id: "mjc-electrical", entry_year: 2026, consent_privacy: true };
+    const over = await call("/auth/signup", { method: "POST", body: { ...form, cur_year: 3, cur_semester: 1 } });
+    expect(over).toMatchObject({ status: 400, body: { error: { code: "VALIDATION_FAILED", fields: { cur_year: expect.any(String) } } } });
+    expect((await call("/auth/signup", { method: "POST", body: { ...form, cur_year: 2, cur_semester: 1 } })).status).toBe(201);
+  });
+});
+
+describe("학생 인증 (C32~C34)", () => {
+  const upload = async (f: { doc_type?: string; name?: string; file?: File }) => {
+    const fd = new FormData();
+    if (f.doc_type) fd.append("doc_type", f.doc_type);
+    if (f.name !== undefined) fd.append("name", f.name);
+    if (f.file) fd.append("file", f.file);
+    const res = await fetch(BASE + "/me/verification", { method: "POST", body: fd });
+    return { status: res.status, body: await res.json() };
+  };
+  const img = (name = "card.jpg", type = "image/jpeg", size = 2048) => new File([new Uint8Array(size)], name, { type });
+  const ok = { doc_type: "student_card", name: "홍길동", file: img() };
+
+  beforeEach(async () => {
+    const email = "kim@gmail.com";
+    await call("/auth/email/code", { method: "POST", body: { email, purpose: "signup" } });
+    const v = await call("/auth/email/verify", { method: "POST", body: { email, purpose: "signup", code: MOCK_CODE } });
+    await call("/auth/signup", { method: "POST", body: { verify_token: v.body.verify_token, password: "abcd1234!", school_id: "mjc", dept_id: "mjc-itc", entry_year: 2026, consent_privacy: true } });
+  });
+
+  test("제출 → 201 인증 대기 · /me에 반영 · 대기 중에 또 내면 409", async () => {
+    expect((await call("/me/verification")).body).toMatchObject({ status: "none" });
+    const r = await upload(ok);
+    expect(r).toMatchObject({ status: 201, body: { status: "pending", doc_type: "student_card", decided_at: null, reject_reason: null } });
+    expect(r.body.submitted_at).toEqual(expect.any(String));
+    expect((await call("/me")).body.verification.status).toBe("pending");
+    expect((await upload(ok)).body.error.code).toBe("VERIFICATION_EXISTS");
+  });
+
+  test("JPEG·PNG만 · 10MB 초과 413 · 얼굴 못 찾음 · 글자 못 읽음 → 저장 안 됨", async () => {
+    expect((await upload({ ...ok, file: img("card.gif", "image/gif") })).body.error.code).toBe("FILE_TYPE");
+    expect((await upload({ ...ok, file: img("big.jpg", "image/jpeg", 10 * 1024 * 1024 + 1) })).status).toBe(413);
+    // 목은 파일 이름으로 OCR 결과를 흉내 낸다 (noface · blur)
+    expect((await upload({ ...ok, file: img("noface.jpg") })).body.error.code).toBe("DOC_FACE_NOT_FOUND");
+    expect((await upload({ ...ok, doc_type: "enrollment_cert", file: img("blur.png", "image/png") })).body.error.code).toBe("DOC_UNREADABLE");
+    expect((await upload({ ...ok, name: "" })).body.error).toMatchObject({ code: "VALIDATION_FAILED", fields: { name: expect.any(String) } });
+    expect((await call("/me/verification")).body.status).toBe("none");
+  });
+
+  test("하루 5번(실패 포함)을 넘으면 429 VERIFY_LIMIT", async () => {
+    for (let i = 0; i < 5; i++) await upload({ ...ok, file: img("blur.jpg") });
+    expect((await upload(ok)).body.error).toMatchObject({ code: "VERIFY_LIMIT", details: { retry_after: expect.any(Number) } });
+  });
+
+  test("반려된 뒤에는 다시 낼 수 있다", async () => {
+    await upload(ok);
+    const u = db.users.find((x) => x.email === "kim@gmail.com")!;
+    u.verification = { ...u.verification, status: "rejected", decided_at: "2026-10-27T16:05:00+09:00", reject_reason: "사진이 흐려요." };
+    expect((await upload(ok)).body.status).toBe("pending");
   });
 });
 
@@ -72,6 +139,15 @@ describe("카탈로그 · 캘린더", () => {
   test("PATCH /me 학과를 바꾸면 없는 직무는 비워진다", async () => {
     const r = await call("/me", { method: "PATCH", body: { dept_id: "mjc-electrical" } });
     expect(r.body).toMatchObject({ dept: { dept_id: "mjc-electrical" }, target_job: null });
+  });
+
+  test("PATCH /me 바꾼 학과에서 지금 학년이 범위를 넘으면 400 — 자동으로 지우지 않는다 (C31)", async () => {
+    // 데모 계정은 2학년 → 전공심화(1년)로만 바꾸면 범위 밖
+    const over = await call("/me", { method: "PATCH", body: { dept_id: "mjc-adv-itc" } });
+    expect(over).toMatchObject({ status: 400, body: { error: { code: "VALIDATION_FAILED", fields: { cur_year: expect.any(String) } } } });
+    expect((await call("/me")).body).toMatchObject({ dept: { dept_id: "mjc-itc" }, cur_year: 2 });
+    const ok = await call("/me", { method: "PATCH", body: { dept_id: "mjc-adv-itc", cur_year: 1 } });
+    expect(ok).toMatchObject({ status: 200, body: { dept: { dept_id: "mjc-adv-itc" }, cur_year: 1 } });
   });
 
   test("자격증 일정: 회차만 고르면 응시일 = 시험 시작일, 기간 밖 응시일은 400", async () => {

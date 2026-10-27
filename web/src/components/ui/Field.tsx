@@ -18,7 +18,7 @@ export function Field({ id, label, hint, error, className, children }: Props) {
         id,
         className: cx(
           "h-11 rounded-lg border bg-panel px-3.5 text-[15px] text-ink placeholder:text-muted/70",
-          "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent",
+          "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent read-only:bg-bg",
           error ? "border-bad" : "border-line",
         ),
         "aria-invalid": error ? true : undefined,

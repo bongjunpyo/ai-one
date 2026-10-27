@@ -22,6 +22,8 @@ export function Header() {
   const logout = useLogout();
   const navigate = useNavigate();
   const user = me.data;
+  // 서류를 아직 안 냈으면(C33) 탭을 눌러도 /verify로 돌아오니 로그아웃만 둔다 (Figma 10a)
+  const full = !!user && user.verification.status !== "none";
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-panel">
@@ -30,7 +32,7 @@ export function Header() {
           <Logo to={user ? "/roadmap" : "/"} />
         </div>
         <nav aria-label="주요 메뉴" className="flex">
-          {user && NAV_TABS.map((t) => (
+          {full && NAV_TABS.map((t) => (
             <NavLink key={t.to} to={t.to} className={tabClass}>
               {t.label}
             </NavLink>
@@ -39,9 +41,11 @@ export function Header() {
         <div className="flex items-center justify-end gap-2">
           {me.isPending ? null : user ? (
             <>
-              <NavLink to="/me" className={({ isActive }) => cx("rounded-lg px-3 py-2 text-sm hover:bg-bg focus-visible:outline-2 focus-visible:outline-accent", isActive ? "font-bold text-ink" : "font-medium text-ink")}>
-                마이페이지
-              </NavLink>
+              {full && (
+                <NavLink to="/me" className={({ isActive }) => cx("rounded-lg px-3 py-2 text-sm hover:bg-bg focus-visible:outline-2 focus-visible:outline-accent", isActive ? "font-bold text-ink" : "font-medium text-ink")}>
+                  마이페이지
+                </NavLink>
+              )}
               <Button variant="secondary" size="sm" loading={logout.isPending} onClick={() => logout.mutate(undefined, { onSettled: () => navigate("/", { replace: true }) })}>
                 로그아웃
               </Button>

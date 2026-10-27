@@ -34,8 +34,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * 학교 이메일로 6자리 인증번호 보내기
-         * @description 가입(`signup`)과 비밀번호 재설정(`reset_password`)에 쓴다. 이메일 도메인으로 학교를 판별한다(schools.email_domains).
+         * 이메일로 6자리 인증번호 보내기
+         * @description 가입(`signup`)과 비밀번호 재설정(`reset_password`)에 쓴다. **아무 이메일**(개인 메일)이나 받는다 — 이메일로 학교를 판별하지 않는다.
+         *     학교는 가입 때 사용자가 고르고, 학생인지는 서류 인증(`POST /me/verification`)으로 확인한다(C32 — 학교 메일 인증 폐지).
          *     코드 유효 3분, 재발송 60초 뒤, 5회 틀리면 15분 잠금(v2 §10 · 유효 10분 → 3분은 계획 C30).
          *     `reset_password`는 가입 여부와 상관없이 같은 응답을 준다(계정 존재 노출 방지).
          */
@@ -57,8 +58,9 @@ export interface paths {
         put?: never;
         /**
          * 인증번호 확인 → verify_token 발급
-         * @description 성공하면 30분짜리 `verify_token`을 준다. 가입 폼(비밀번호·학과·입학년도)과 비밀번호 재설정에 그대로 넘긴다.
-         *     `purpose=signup`이면 가입 폼에 필요한 학과 목록과 입학년도 목록을 같이 준다(로그인 전이라 `/depts`를 못 부르므로).
+         * @description 성공하면 30분짜리 `verify_token`을 준다. 가입 폼(비밀번호·학교·학과·입학년도)과 비밀번호 재설정에 그대로 넘긴다.
+         *     `purpose=signup`이면 가입 폼에 필요한 **학교 목록과 학교별 학과·입학년도**를 같이 준다(로그인 전이라 `/depts`를 못 부르므로, B7).
+         *     학교 목록은 준비된 학교(`schools.status = ready`)만 — 11-06까지는 명지전문대학 하나(C32).
          */
         post: operations["verifyEmailCode"];
         delete?: never;
@@ -80,6 +82,9 @@ export interface paths {
          * 가입 (성공 시 바로 로그인)
          * @description 개인정보 수집 동의는 필수(결정 41 → users.consent_privacy_at). AI 동의는 선택(consent_ai_at) — 챗봇 질문에 AI(로컬 LLM Gemma, 우리 서버 안에서 처리 · 외부 전송 없음 · 대화 저장 안 함)가 답하는 데 대한 동의. 동의하지 않거나 AI 서버가 꺼져 있으면 챗봇은 공지 검색 결과만(결정 42 재개정 2026-10-23 · 이슈 #26).
          *     비밀번호 규칙: 8~64자. 쓸 수 있는 문자는 영문·숫자·`!@#$%^&*`뿐이다(공백·한글·다른 기호는 안 됨). 영문·숫자·특수문자(`!@#$%^&*`)를 각 1개 이상 넣는다. 어기면 400 `WEAK_PASSWORD` (계획 C30). 재설정·변경의 `new_password`도 같은 규칙.
+         *     `cur_year`는 1 ~ 고른 학과·입학년도의 `Dept.years_by_entry_year[entry_year]`(verify 응답 schools[].departments에 있음). 넘으면 400 `VALIDATION_FAILED`(fields.cur_year) (C31).
+         *     `school_id`는 verify 응답 `schools` 중 하나(아니면 400 `INVALID_SCHOOL`), `dept_id`는 그 학교의 학과(아니면 400 `INVALID_DEPT`). 가입 뒤 학교는 바꿀 수 없다 — 바꾸려면 탈퇴 후 재가입(C32).
+         *     가입 직후 `Me.verification.status = none` → 프론트는 서류 인증 화면으로 보낸다(C33). 서버는 미인증 사용자를 막지 않는다.
          */
         post: operations["signup"];
         delete?: never;
@@ -182,6 +187,7 @@ export interface paths {
          * @description 로드맵·자격증 화면에서 학과를 바꿔 구경하는 것은 저장하지 않는다(명세 결정 A5). 저장은 이 API로만:
          *     "내 직무로 저장" 버튼 → `target_job`. 학과·입학년도 변경(전과 등)은 마이페이지 설정에서.
          *     학과를 바꾸면 새 학과에 없는 `target_job`은 null이 된다.
+         *     `cur_year`는 1 ~ `Dept.years_by_entry_year[entry_year]`(바꾼 뒤의 학과·입학년도 기준). 넘으면 400 `VALIDATION_FAILED`(fields.cur_year) — 자동으로 지우지 않는다 (C31).
          */
         patch: operations["updateMe"];
         trace?: never;
@@ -197,6 +203,115 @@ export interface paths {
         /** 비밀번호 변경 (로그인 상태) */
         put: operations["changePassword"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/verification": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 내 학생 인증 상태 (최근 1건)
+         * @description `Me.verification`과 같다. 인증 대기 화면에서 상태만 다시 볼 때 쓴다.
+         */
+        get: operations["getMyVerification"];
+        put?: never;
+        /**
+         * 서류 사진 제출 → OCR · 가리기 → 인증 대기
+         * @description 학생증 · 재학증명서 · 합격증 사진 1장 (C32~C34, 설계 docs/design/2026-10-27-student-verification.md).
+         *     서버가 OCR(PaddleOCR PP-OCRv5 한국어 모델, RapidOCR로 실행)로 글자를 읽어
+         *     **얼굴 · 학번 · 생년월일 · 주민번호를 검게 가리고**, 서류에 고른 학교 이름과 입력한 이름이 있는지 확인한 뒤 인증 대기로 둔다.
+         *     저장 = 가린 사진(승인·반려 때 삭제) + 학교 · 이름 · 일치 여부. **원본과 OCR 원문은 저장하지 않는다.**
+         *     자동 승인은 없다 — 관리자가 승인한다(C35). 기다리는 동안에도 서비스는 그대로 쓴다(C33).
+         *     처리에 몇 초 걸린다(Pi 4에서 목표 10초 이내). 하루 5회까지(실패 포함).
+         */
+        post: operations["submitVerification"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/verifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 학생 인증 요청 목록 (관리자)
+         * @description 오래된 것부터. 관리자가 아니면 403 `FORBIDDEN`.
+         */
+        get: operations["listVerifications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/verifications/{verification_id}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 가린 서류 사진 (관리자)
+         * @description `Cache-Control: no-store`. 승인·반려한 뒤에는 사진이 지워져 404 (C34). 관리자로 로그인한 브라우저에서 주소를 열어 볼 수 있다.
+         */
+        get: operations["getVerificationImage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/verifications/{verification_id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 승인 → 인증 완료 (관리자)
+         * @description `users.name` = 입력한 이름, `users.verified_at` 기록 · 가린 사진 삭제 · 사용자에게 결과 메일.
+         */
+        post: operations["approveVerification"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/verifications/{verification_id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 반려 (관리자)
+         * @description 사유 기록 · 가린 사진 삭제 · 사용자에게 결과 메일. 사용자는 다시 낼 수 있다.
+         */
+        post: operations["rejectVerification"];
         delete?: never;
         options?: never;
         head?: never;
@@ -256,7 +371,7 @@ export interface paths {
         /**
          * 학기별 로드맵 (1-1 … 3-2 칩 + 선택 학기의 과목)
          * @description 학기 칩 전부와 학기별 과목을 한 번에 준다(학과당 과목 수십 개라 작음). 학기 칩을 누르면 클라이언트가 그 학기 `courses`만 보여 준다.
-         *     학기 범위는 departments.years로 정한다(3년제 1-1~3-2, 2년제 1-1~2-2, 전공심화 1년 1-1~1-2). 과목이 없는 학기도 빈 배열로 나온다.
+         *     학기 범위는 departments.years와 그 교육과정의 최대 학년 중 큰 값으로 정한다(3년제 1-1~3-2, 2년제 1-1~2-2, 전공심화 1년 1-1~1-2. 학제가 바뀐 학과의 옛 교육과정은 옛 학년까지 — 예: 드론정보공학과 2024는 3-2까지, errata 10-26). 과목이 없는 학기도 빈 배열로 나온다.
          *     명세 결정 A3: 학과 과목 전부를 주고, `job`을 주면 그 직무 과목에 `job_match: true`.
          *     `my_status`는 조회한 학과가 내 학과일 때만 채운다(user_courses).
          */
@@ -659,6 +774,79 @@ export interface components {
             /** @example 명지전문대학 */
             name: string;
         };
+        /** @description 가입 폼의 학교 하나 — 학과 목록과 교육과정이 있는 입학년도 (verify 응답, C32) */
+        SignupSchool: {
+            /** @example mjc */
+            school_id: string;
+            /** @example 명지전문대학 */
+            name: string;
+            departments: components["schemas"]["Dept"][];
+            /**
+             * @description 학교 전체 교육과정의 입학년도
+             * @example [
+             *       2024,
+             *       2025,
+             *       2026
+             *     ]
+             */
+            entry_years: number[];
+        };
+        /**
+         * @description 학생증 · 재학증명서 · 합격증 (C32)
+         * @enum {string}
+         */
+        DocType: "student_card" | "enrollment_cert" | "admission_letter";
+        /**
+         * @description 내 학생 인증 상태 (C32·C33). 승인 전에도 서비스는 그대로 쓴다.
+         *     `none` = 아직 안 냄 → 프론트가 서류 인증 화면으로 보냄 · `pending` = 인증 대기 · `approved` = 인증 완료 · `rejected` = 반려(다시 낼 수 있음, `reject_reason`).
+         *     서류 확인 결과(학교·이름 일치 여부)는 관리자에게만 보인다.
+         */
+        MyVerification: {
+            /** @enum {string} */
+            status: "none" | "pending" | "approved" | "rejected";
+            /**
+             * @description 최근 제출의 서류 종류. none이면 null
+             * @enum {string|null}
+             */
+            doc_type: "student_card" | "enrollment_cert" | "admission_letter" | null;
+            /** Format: date-time */
+            submitted_at: string | null;
+            /** Format: date-time */
+            decided_at: string | null;
+            /** @example 서류의 학교 이름이 보이지 않아요. 다시 찍어 주세요. */
+            reject_reason: string | null;
+        };
+        /** @description 관리자가 보는 인증 요청 1건 (C35). 가린 사진은 `GET /admin/verifications/{id}/image` */
+        AdminVerification: {
+            /** @example 12 */
+            verification_id: number;
+            user_id: number;
+            /**
+             * Format: email
+             * @description 로그인 이메일
+             */
+            email: string;
+            school: components["schemas"]["SchoolBrief"];
+            doc_type: components["schemas"]["DocType"];
+            /**
+             * @description 사용자가 입력한 이름
+             * @example 홍길동
+             */
+            claimed_name: string;
+            /** @description OCR로 읽은 서류 글자(공백 제거)에 고른 학교 이름이 있음 */
+            school_match: boolean;
+            /** @description 서류 글자에 입력한 이름이 있음 */
+            name_match: boolean;
+            /** @enum {string} */
+            status: "pending" | "approved" | "rejected";
+            reject_reason: string | null;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            decided_at: string | null;
+            /** @description 가린 사진이 남아 있음. 승인·반려하면 지워져 false (C34) */
+            has_image: boolean;
+        };
         Dept: {
             /** @example mjc-itc */
             dept_id: string;
@@ -670,7 +858,7 @@ export interface components {
              */
             program: "regular" | "advanced" | "contract";
             /**
-             * @description 수업연한 → 학기 칩 범위
+             * @description 수업연한(departments.years). 학년 선택지·학기 칩 범위는 years_by_entry_year를 쓴다 (C31)
              * @example 3
              */
             years: number;
@@ -684,6 +872,19 @@ export interface components {
              *     ]
              */
             entry_years: number[];
+            /**
+             * @description 입학년도(문자열 키, entry_years와 같은 연도) → 그 교육과정의 학년 수 = max(years, 그 교육과정 과목의 최대 학년) (C31).
+             *     가입·설정의 "지금 학년" 선택지(1 ~ 이 값), 서버의 `cur_year` 검사(가입 · PATCH /me), 로드맵 학기 범위가 모두 이 값을 쓴다.
+             *     학제가 바뀐 학과의 옛 교육과정 때문 — 예: 드론정보공학과는 지금 2년제지만 2024 교육과정은 3학년까지라 {"2024": 3, "2025": 2, "2026": 2}.
+             * @example {
+             *       "2024": 3,
+             *       "2025": 3,
+             *       "2026": 3
+             *     }
+             */
+            years_by_entry_year: {
+                [key: string]: number;
+            };
         };
         Job: {
             /**
@@ -708,7 +909,13 @@ export interface components {
             user_id: number;
             /** Format: email */
             email: string;
+            /**
+             * @description 승인된 학생 인증의 이름(C34). 승인 전 null — 화면 인사말("OO 님")에 쓴다
+             * @example 홍길동
+             */
+            name: string | null;
             school: components["schemas"]["SchoolBrief"];
+            verification: components["schemas"]["MyVerification"];
             dept: components["schemas"]["Dept"];
             entry_year: number;
             cur_year: number | null;
@@ -1315,8 +1522,8 @@ export interface operations {
                 "application/json": {
                     /**
                      * Format: email
-                     * @description 학생 메일 도메인은 schools.email_domains(명지: mjc.ac.kr)
-                     * @example hong@mjc.ac.kr
+                     * @description 로그인 아이디가 되는 개인 이메일 (C32)
+                     * @example hong@gmail.com
                      */
                     email: string;
                     /** @enum {string} */
@@ -1332,7 +1539,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
-                        school: components["schemas"]["SchoolBrief"];
                         /**
                          * @description 초
                          * @example 180
@@ -1347,15 +1553,6 @@ export interface operations {
                 };
             };
             400: components["responses"]["BadRequest"];
-            /** @description `SCHOOL_PREPARING` — 등록됐지만 준비 중인 학교 */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Error"];
-                };
-            };
             /** @description `EMAIL_TAKEN` — 이미 가입한 이메일(signup일 때만) */
             409: {
                 headers: {
@@ -1407,18 +1604,8 @@ export interface operations {
                         verify_token: string;
                         /** @example 1800 */
                         expires_in: number;
-                        school: components["schemas"]["SchoolBrief"];
-                        /** @description signup일 때만 */
-                        departments?: components["schemas"]["Dept"][];
-                        /**
-                         * @description signup일 때만. 교육과정이 있는 입학년도
-                         * @example [
-                         *       2024,
-                         *       2025,
-                         *       2026
-                         *     ]
-                         */
-                        entry_years?: number[];
+                        /** @description signup일 때만. 가입할 수 있는 학교와 학교별 학과·입학년도 (C32) */
+                        schools?: components["schemas"]["SignupSchool"][];
                     };
                 };
             };
@@ -1456,6 +1643,8 @@ export interface operations {
                     verify_token: string;
                     /** Format: password */
                     password: string;
+                    /** @example mjc */
+                    school_id: string;
                     /** @example mjc-itc */
                     dept_id: string;
                     /** @example 2026 */
@@ -1485,7 +1674,7 @@ export interface operations {
                     "application/json": components["schemas"]["Me"];
                 };
             };
-            /** @description `WEAK_PASSWORD` · `CONSENT_REQUIRED` · `INVALID_DEPT` · `VALIDATION_FAILED` */
+            /** @description `WEAK_PASSWORD` · `CONSENT_REQUIRED` · `INVALID_SCHOOL` · `INVALID_DEPT` · `VALIDATION_FAILED` */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -1785,6 +1974,265 @@ export interface operations {
             };
             /** @description `INVALID_CREDENTIALS` */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getMyVerification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 상태 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyVerification"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    submitVerification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    doc_type: components["schemas"]["DocType"];
+                    /**
+                     * @description 서류에 적힌 이름 그대로
+                     * @example 홍길동
+                     */
+                    name: string;
+                    /**
+                     * Format: binary
+                     * @description JPEG · PNG, 10MB 이하
+                     */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description 제출됨 — status pending */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyVerification"];
+                };
+            };
+            /**
+             * @description `DOC_UNREADABLE` — 글자를 거의 못 읽음(흐림·잘림) · `DOC_FACE_NOT_FOUND` — 학생증인데 얼굴을 못 찾음(가리지 못한 채 저장하지 않으려고 거절) ·
+             *     `FILE_TYPE` — JPEG·PNG 아님 · `VALIDATION_FAILED`. 모두 아무것도 저장하지 않는다 — 다시 찍어 내면 된다
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            /** @description `VERIFICATION_EXISTS` — 이미 인증 대기 중이거나 인증 완료 */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description `FILE_TOO_LARGE` — 10MB 초과 */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description `VERIFY_LIMIT` — 하루 5회 초과 (details.retry_after 초) */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listVerifications: {
+        parameters: {
+            query?: {
+                status?: "pending" | "approved" | "rejected";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 목록 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["AdminVerification"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            /** @description `FORBIDDEN` — 관리자 아님 */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getVerificationImage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                verification_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 가린 사진 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": string;
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            /** @description `FORBIDDEN` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            404: components["responses"]["NotFound"];
+        };
+    };
+    approveVerification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                verification_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 승인됨 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminVerification"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            /** @description `FORBIDDEN` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            404: components["responses"]["NotFound"];
+            /** @description `ALREADY_DECIDED` — 이미 승인·반려됨 */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    rejectVerification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                verification_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description 사용자에게 그대로 보인다
+                     * @example 서류의 학교 이름이 보이지 않아요. 다시 찍어 주세요.
+                     */
+                    reason: string;
+                };
+            };
+        };
+        responses: {
+            /** @description 반려됨 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminVerification"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            /** @description `FORBIDDEN` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            404: components["responses"]["NotFound"];
+            /** @description `ALREADY_DECIDED` */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
