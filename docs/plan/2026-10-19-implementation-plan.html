@@ -125,7 +125,7 @@
 
 <!-- ───────────────────────── 2 -->
 <h2 id="decisions">2. 범위와 결정</h2>
-<h3>오늘(10-19) 정한 것 C1~C20 · 10-20~26 추가 C21~C31</h3>
+<h3>오늘(10-19) 정한 것 C1~C20 · 10-20~27 추가 C21~C35</h3>
 <p class="small">C1~C9는 dj가 답한 것, C10~C18은 계획을 짜며 정한 기본값입니다. 기본값에 이의가 있으면 PR 코멘트로 바꿉니다.</p>
 <div class="tbl"><table>
 <tr><th>#</th><th>주제</th><th>결정</th><th>영향</th></tr>
@@ -148,7 +148,7 @@
 <tr><td>C17</td><td>목 서버</td><td>프론트는 MSW 목(명세 예시 데이터)으로 먼저 만들고, INT-1부터 실제 API</td><td>FE-02</td></tr>
 <tr><td>C18</td><td>Git</td><td>브랜치 <code>feat/BE-04-auth</code>처럼 ID 포함 → PR 제목에 ID → 상대가 24시간 안에 리뷰 → squash merge. force push 금지 유지</td><td>§4</td></tr>
 <tr><td>C19</td><td>next_round 규칙</td><td>필기 접수가 남은 가장 이른 회차가 기본. 실기는 내 자격 상태가 <code>written_passed</code>일 때만 후보(카드 목록도 로그인 사용자 상태 반영). 실기만 있는 종목은 실기 기준. 필기 합격 유효기간은 판정 안 함</td><td>BE-07, FE-07, 명세 CertCard.next_round. jp 10-19</td></tr>
-<tr><td>C20</td><td>jp 결정(10-19)</td><td>학생 메일 도메인 <code>mjc.ac.kr</code>(main의 <code>schools.email_domains</code>, PR #10 병합됨 <code>78eb05d</code>) · 응시 요건은 DB 표 <code>grade_eligibility</code>(Q-Net 원문 8·10경로; 05:14의 코드 상수 안은 철회) · 마이그레이션 BE-02 = 0006, BE-11 = 0007(main alembic head 0005) · 필기를 통과해야 실기 · A1 확정(비밀번호 필수)</td><td>BE-02, BE-04, BE-07, BE-11</td></tr>
+<tr><td>C20</td><td>jp 결정(10-19)</td><td><s>학생 메일 도메인 <code>mjc.ac.kr</code>(main의 <code>schools.email_domains</code>, PR #10 병합됨 <code>78eb05d</code>)</s> <span class="small">(10-27 C32로 학교 메일 인증 폐지)</span> · 응시 요건은 DB 표 <code>grade_eligibility</code>(Q-Net 원문 8·10경로; 05:14의 코드 상수 안은 철회) · 마이그레이션 BE-02 = 0006, BE-11 = 0007(main alembic head 0005) · 필기를 통과해야 실기 · A1 확정(비밀번호 필수)</td><td>BE-02, BE-04, BE-07, BE-11</td></tr>
 <tr><td>C21</td><td>운영 서버</td><td><b>Raspberry Pi 4</b>(ARM64, Raspberry Pi OS(Debian 13 trixie) 64비트) — VM 대신. docker compose(db·api·cloudflared — Caddy는 C26으로 뺌), 외부 노출은 고정 주소 터널, 관리는 Tailscale 안 SSH(키만). 같은 날 바꿨던 Windows 노트북은 블루스크린 반복으로 철회. 근거·요구사항은 <a href="../api/data-flow.html#multi">데이터 흐름도 §9</a></td><td>OPS-02, OPS-03, BE-10(R8). jp 10-20</td></tr>
 <tr><td>C22</td><td>AI 사용처 (결정 42 개정, PR #21)</td><td><s>챗봇 답변 = OpenAI</s> → <b>10-23 로컬 LLM Gemma로 변경(C27)</b>. <b>FactChat = 과목↔시험과목 연결 최종 검증</b>(파이프라인, 판정은 사람). 키가 없어도 모든 기능 동작</td><td>BE-11, FE-12, 이슈 #26(동의 팝업). jp 10-20</td></tr>
 <tr><td>C23</td><td>검색 · 벡터</td><td>공지 검색 = <b>pg_trgm 글자 유사도 + pgvector 의미 유사도</b> 합산(벡터 없으면 글자만). 임베딩 <code>intfloat/multilingual-e5-small</code>(384차원). DB 이미지 <code>pgvector/pgvector:0.8.1-pg16</code>(amd64·arm64). 벡터로 찾은 과목 연결은 "추천"(근거 같이 표시, confidence 값 추가는 명세 PR) <span class="small">(10-22: 문서 임베딩은 맥, 질문 임베딩은 Pi, C28)</span></td><td>BE-11(0007), 연결 엔진. jp 10-20</td></tr>
@@ -160,6 +160,10 @@
 <tr><td>C29</td><td>회차 상태</td><td>빈자리 추가접수(<code>written_reg_extra</code>) 기간도 <b>접수 중</b> — 회차 상태와 <code>next_round</code> 둘 다</td><td>BE-07, FE-07(목 <code>roundStatus</code>), 명세 <code>Round.status</code>. jp 10-22</td></tr>
 <tr><td>C30</td><td>인증 규칙</td><td>비밀번호에 <b>특수문자</b> <code>!@#$%^&amp;*</code> 중 1개 이상 추가(8~64자 · 영문 · 숫자 유지, 목록 밖 기호는 거부) · 인증번호 유효 <b>10분 → 3분</b>(재발송 60초 · 5회 실패 15분 잠금은 그대로) · SMTP 없을 때 인증번호를 로그에 찍는 건 개발·테스트만, 운영은 503 <code>MAIL_UNAVAILABLE</code>(결정 41 — 로그에 인증번호 금지). 비밀번호에 쓸 수 있는 문자는 영문·숫자·<code>!@#$%^&amp;*</code>뿐</td><td>BE-03, BE-04, FE-04(가입) · FE-05(재설정·변경), 명세 <code>/auth/email/code</code> · <code>/auth/signup</code>. jp 10-26</td></tr>
 <tr><td>C31</td><td>학년 범위</td><td>학년 수는 <b>학과 · 입학년도별</b>: <code>Dept.years_by_entry_year[entry_year]</code> = max(수업연한, 그 교육과정 과목의 최대 학년). 가입·설정의 "지금 학년" 선택지, 서버 <code>cur_year</code> 검사(가입 · <code>PATCH /me</code>), 로드맵 학기 범위가 같은 값. 학제가 바뀐 학과 대응 — 드론정보공학과는 지금 2년제지만 2024 교육과정은 3학년까지(PR #47 dj 질문, (a)안)</td><td>BE-04 · BE-05 · BE-06(필드 · 검사), FE-04 · FE-05(선택지), 명세 <code>Dept</code>. jp 10-26</td></tr>
+<tr><td>C32</td><td>학생 인증 (C20 · A1 변경)</td><td><b>학교 메일 인증 폐지 → 서류 사진 + OCR + 관리자 승인</b>(에브리타임 방식). 로그인 아이디 = <b>개인 이메일</b>(인증번호로 본인 메일 확인 — 재설정에 필요). 학교는 가입 때 고른다(11-06까지 명지 하나), 바꾸려면 탈퇴 후 재가입. 서류 = 학생증 · 재학증명서 · 합격증 사진 1장. OCR = PaddleOCR PP-OCRv5 한국어 모델을 <b>RapidOCR(onnxruntime)</b>로 — paddlepaddle은 Python 3.13까지 · 리눅스 ARM 설치 파일 없음(서버는 3.14 · Pi). 이유: 학교·학과마다 메일 주소가 달라(명지만 해도 학교 메일 + 5개 학과 구글 메일 + MS 365) 학교를 늘릴 때마다 조사·등록이 감당 안 됨. 설계 <a href="../design/2026-10-27-student-verification.md">docs/design/2026-10-27-student-verification.md</a></td><td>명세 auth · verification · admin, BE-12, FE-13, BE-04 · FE-04 errata. jp 10-27 · dj 동의</td></tr>
+<tr><td>C33</td><td>승인 전 사용</td><td>서류를 내면 <b>인증 대기</b>로 서비스를 그대로 쓴다(서버는 막지 않음). 아직 안 낸 사용자(<code>Me.verification.status = none</code>)는 로그인할 때마다 서류 인증 화면으로 — "나중에 하기" 없음. 반려되면 사유를 보고 다시 낸다</td><td>FE-13(라우트 가드 · 배지). jp 10-27</td></tr>
+<tr><td>C34</td><td>서류 개인정보</td><td>얼굴 · 학번(숫자 7자리 이상) · 생년월일 · 주민번호는 <b>검게 가린다</b>. 저장 = 가린 사진(승인·반려 때 삭제) + 학교 · 이름(사용자가 입력, OCR은 서류에 있는지만 확인) + 일치 여부. <b>원본과 OCR 원문은 저장하지 않는다</b>(메모리에서만). 학생증인데 얼굴을 못 찾으면 저장하지 않고 다시 찍기. 이름은 승인 뒤 <code>users.name</code>(인사말). 제품 원칙 4(개인정보 최소화)에 이름 · 서류 사진 추가 — CLAUDE.md는 jp가 고침</td><td>BE-12, FE-13(동의 문구). jp 10-27</td></tr>
+<tr><td>C35</td><td>승인</td><td>관리자 = <code>users.is_admin</code>. 승인은 API 4개(<code>/admin/verifications*</code>) + Pi 명령어(<code>python -m server.admin</code>), 가린 사진은 관리자 브라우저에서 이미지 주소로. 새 요청은 관리자에게, 결과는 사용자에게 메일. <b>관리자 화면은 11-06 뒤</b></td><td>BE-12, (11-06 뒤) FE. jp 10-27 (명령어 먼저는 Claude 제안)</td></tr>
 </table></div>
 
 <h3>11-06이 밀릴 때 줄이는 순서</h3>
@@ -211,8 +215,10 @@
 쿠키   access_token(Path=/api, 15분) · refresh_token(Path=/api/v1/auth, 14일) — 두 환경 모두 브라우저 입장에선 같은 출처</pre>
 
 <h3>인증 흐름 (A1 · B2 · C15)</h3>
-<pre>가입    이메일 ─POST /auth/email/code─▶ 학교 판별 · 6자리 코드 메일 ─POST /auth/email/verify─▶ verify_token(30분) + 학과·입학년도 목록
-        ─POST /auth/signup(verify_token · 비밀번호 · 학과 · 입학년도 · 동의)─▶ 201 Me + Set-Cookie 2개
+<pre>가입    이메일(개인) ─POST /auth/email/code─▶ 6자리 코드 메일 ─POST /auth/email/verify─▶ verify_token(30분) + 학교·학과·입학년도 목록
+        ─POST /auth/signup(verify_token · 비밀번호 · 학교 · 학과 · 입학년도 · 동의)─▶ 201 Me + Set-Cookie 2개   (C32)
+서류    로그인 후 Me.verification.status = none → /verify ─POST /me/verification(사진)─▶ OCR · 가리기 → 인증 대기(서비스 사용 가능, C33)
+        관리자 승인·반려(/admin/verifications*, 명령어) → 사진 삭제 · 결과 메일 → Me.name · verification.status = approved
 로그인  POST /auth/login(email · password) → 5회 실패 시 15분 잠금 → Set-Cookie 2개
 갱신    401 TOKEN_EXPIRED → 프론트가 POST /auth/refresh 1회(단일 비행) → 새 쿠키 2개(회전, 30초 유예) → 원래 요청 재시도
         refresh도 401 → 프론트 세션 비움 → /(소개) + 로그인 모달
@@ -223,6 +229,7 @@
 <tr><th>경로</th><th>화면</th><th>접근</th><th>비고</th></tr>
 <tr><td class="m">/</td><td>소개 페이지 (Figma 01) + 로그인 모달(01b)</td><td>로그아웃</td><td>로그인 상태면 <code>/roadmap</code>으로. <code>?next=</code>로 돌아갈 곳 유지</td></tr>
 <tr><td class="m">/signup · /reset-password</td><td>가입 3단계 · 비밀번호 재설정 (DES-01)</td><td>로그아웃</td><td></td></tr>
+<tr><td class="m">/verify</td><td>서류 인증 — 제출 · 인증 대기 · 반려 사유 (C32~C34)</td><td>로그인</td><td><code>Me.verification.status = none</code>이면 로그인 후 어느 경로든 여기로(C33)</td></tr>
 <tr><td class="m">/roadmap</td><td>로드맵 (03a/03b)</td><td>로그인</td><td><code>?dept=&amp;year=&amp;job=&amp;term=</code> 상태를 URL에</td></tr>
 <tr><td class="m">/certs</td><td>자격증 (04)</td><td>로그인</td><td><code>?dept=&amp;year=&amp;job=&amp;cert=</code></td></tr>
 <tr><td class="m">/calendar</td><td>캘린더 (05)</td><td>로그인</td><td><code>?month=2026-11</code> · <code>?add=cert&amp;cert_id=&amp;round_id=&amp;phase=</code>로 모달 열기</td></tr>
@@ -411,7 +418,7 @@
 <section class="task" id="BE-04">
 <header><span class="tid">BE-04</span><h3>/auth — 인증번호 · 가입 · 로그인 · 갱신 · 로그아웃 · 재설정</h3><span class="who jp">jp</span><span class="when">10-22 ~ 10-24 · 2.5일</span></header>
 <dl class="kv">
-<dt>목표</dt><dd>명세 auth 태그 7개 경로를 그대로. 오류 코드와 상태 코드는 명세 표가 정본. 학생 메일 도메인은 <code>mjc.ac.kr</code>(C20; main의 <code>schools.email_domains = ["mjc.ac.kr"]</code>). 비밀번호는 필수(A1 확정) — 가입·로그인 모두 비어 있으면 <code>VALIDATION_FAILED</code>.</dd>
+<dt>목표</dt><dd>명세 auth 태그 7개 경로를 그대로. 오류 코드와 상태 코드는 명세 표가 정본. <s>학생 메일 도메인은 <code>mjc.ac.kr</code>(C20; main의 <code>schools.email_domains = ["mjc.ac.kr"]</code>).</s> <span class="small">(errata 10-27 C32: 이메일로 학교를 판별하지 않음 — <code>school_for_email</code> 폐지, 가입이 <code>school_id</code>를 받음. BE-12에서 고침)</span> 비밀번호는 필수(A1 확정) — 가입·로그인 모두 비어 있으면 <code>VALIDATION_FAILED</code>.</dd>
 <dt>파일</dt><dd><ul>
 <li>만듦 <code>server/services/auth.py</code> — <code>school_for_email(db, email) -&gt; School|None</code>(@ 뒤 도메인 소문자 → <code>schools.email_domains</code>) · <code>issue_code(db, email, purpose, now)</code>(행 (email,purpose) 교체, <code>resend_at=now+60s</code>, <code>expires_at=now+3m</code>, <code>attempts=0</code>; <code>resend_at&gt;now</code>면 429 <code>RESEND_TOO_SOON</code> details.retry_after) · <code>check_code(db, email, purpose, code, now)</code>(없음/만료 → 410 <code>CODE_EXPIRED</code>; <code>locked_until&gt;now</code> → 429 <code>CODE_LOCKED</code>; 불일치 → attempts+1, 5회째면 <code>locked_until=now+15m</code>, 400 <code>CODE_INVALID</code> details.attempts_left; 일치 → <code>verified_at=now</code>) · <code>create_user(db, claims, body, now) -&gt; User</code>(email 소문자, <code>consent_privacy_at=now</code>, <code>consent_ai_at</code>는 동의 시) · <code>login(db, email, password, now) -&gt; User</code>(<code>locked_until&gt;now</code> → 429 <code>LOGIN_LOCKED</code>; 없거나 불일치 → <code>failed_logins+1</code>, 5면 <code>locked_until=now+15m</code>, 401 <code>INVALID_CREDENTIALS</code> 같은 메시지; 성공 → 0으로) · <code>issue_session(db, user, response, now)</code>(access 발급 + refresh 행 삽입 + 쿠키 2개) · <code>rotate_refresh(db, raw, now) -&gt; User</code>(해시로 조회; 만료 → 401 <code>REFRESH_INVALID</code>; <code>revoked_at</code>이 30초 이내면 유예로 통과(C15), 그 밖의 revoked → 401; 통과하면 옛 행 <code>revoked_at=now</code>, 새 행) · <code>revoke_all(db, user_id)</code>. 로그아웃·재설정은 refresh 행을 <b>지운다</b> — <code>revoked_at</code>은 회전 표시로만 써서 30초 유예가 로그아웃 토큰에 걸리지 않게 (errata 10-26). verify_token은 1회용: 가입·재설정에 성공하면 인증번호 행을 지우고, 행이 없으면 401.</li>
 <li>만듦 <code>server/core/cookies.py</code> — <code>set_session_cookies(resp, access, refresh)</code> / <code>clear_session_cookies(resp)</code>: access_token <code>Path=/api Max-Age=900</code>, refresh_token <code>Path=/api/v1/auth Max-Age=1209600</code>, 둘 다 HttpOnly · SameSite=Lax · Secure=<code>settings.cookie_secure</code>.</li>
@@ -470,7 +477,7 @@
 <dl class="kv">
 <dt>파일</dt><dd><ul>
 <li><code>src/pages/SignupPage.tsx</code> + <code>src/features/auth/{EmailStep,CodeStep,ProfileStep}.tsx</code>. 페이지 상태: <code>step</code>, <code>email</code>, <code>school</code>, <code>verifyToken</code>, <code>departments</code>, <code>entryYears</code>(새로고침하면 1단계부터 — 허용).</li>
-<li>EmailStep: <code>POST /auth/email/code {purpose:"signup"}</code> → "<i>학교명</i>으로 확인했어요. 인증번호를 보냈어요(3분)". 재발송 버튼은 <code>resend_after</code>초 뒤 활성. 오류 <code>SCHOOL_NOT_SUPPORTED</code> "학교 이메일만 가입할 수 있어요" · <code>SCHOOL_PREPARING</code> · <code>EMAIL_TAKEN</code>(로그인 링크) · <code>RESEND_TOO_SOON</code>.</li>
+<li><span class="small">(errata 10-27 C32 — 학교 판별 · <code>SCHOOL_*</code> 오류 · "학교명으로 확인" 문구는 없어지고 ProfileStep에 학교 Select가 생김. FE-13에서 고침)</span> EmailStep: <code>POST /auth/email/code {purpose:"signup"}</code> → "<i>학교명</i>으로 확인했어요. 인증번호를 보냈어요(3분)". 재발송 버튼은 <code>resend_after</code>초 뒤 활성. 오류 <code>SCHOOL_NOT_SUPPORTED</code> "학교 이메일만 가입할 수 있어요" · <code>SCHOOL_PREPARING</code> · <code>EMAIL_TAKEN</code>(로그인 링크) · <code>RESEND_TOO_SOON</code>.</li>
 <li>CodeStep: 6자리 입력(<code>inputmode="numeric"</code>, 6자리 되면 자동 제출). <code>CODE_INVALID</code> "남은 시도 n회" · <code>CODE_LOCKED</code> 카운트다운 · <code>CODE_EXPIRED</code> → 1단계로 + 안내.</li>
 <li>ProfileStep: 비밀번호 + 확인(규칙 8~64자·영문+숫자+특수문자 <code>!@#$%^&amp;*</code>를 클라이언트에서도 검사, 안내 문구에 기호 목록 표시 — C30) · 학과 Select(일반/전공심화 그룹, Dept.program — 계약학과는 10-19에 데이터에서 제외) · 입학년도 Select(선택 학과의 <code>entry_years</code>) · 학년/학기(선택 — 학년 선택지는 1 ~ <code>years_by_entry_year[입학년도]</code>, C31) · 개인정보 동의(필수; 고지 문구: 수집 항목 = 학교 이메일·학과·입학년도·학년·학기·이수 과목·일정·자격증 입력값, 보관 = 탈퇴 시 전부 삭제) · AI 챗봇 답변 동의(선택 — 명세 <code>consent_ai</code> 문구: AI(Gemma)가 팀 컴퓨터 안에서 처리 · 외부 전송 없음 · 질문·답변 저장 안 함 · 꺼도 공지 검색 결과는 보임. 결정 42 재개정 10-23 · #32) → <code>POST /auth/signup</code> → 201 → ["me"] 갱신 → <code>/roadmap</code>.</li>
 </ul></dd>
@@ -520,6 +527,26 @@
 <dt>완료 기준</dt><dd>커밋 <code>feat(api): BE-06 학과 · 직무 · 학기별 로드맵</code>.</dd>
 </dl></section>
 
+<section class="task" id="BE-12">
+<header><span class="tid">BE-12</span><h3>학생 인증 — 서류 OCR · 가리기 · 관리자 승인 (C32~C35)</h3><span class="who jp">jp</span><span class="when">10-27 ~ 10-29 · 2.5일</span></header>
+<dl class="kv">
+<dt>목표</dt><dd>명세 verification · admin 6경로 + auth 변경. 설계 <a href="../design/2026-10-27-student-verification.md">2026-10-27-student-verification.md</a>가 정본.</dd>
+<dt>파일</dt><dd><ul>
+<li>만듦 <code>server/migrations/versions/0008_student_verification.py</code> — <code>users.name</code> · <code>verified_at</code> · <code>is_admin</code>, <code>student_verifications</code>(명세 index.html §6).</li>
+<li>만듦 <code>server/services/doc_ocr.py</code> — 이미지 읽기(JPEG·PNG, 10MB, 긴 변 1600px) → RapidOCR(<code>korean</code> PP-OCRv5 mobile, 한 번에 1건) → 얼굴(OpenCV YuNet, <code>server/assets/</code>) · 학번 · 생년월일 · 주민번호 · 라벨 오른쪽 상자 가리기 → 학교 이름 · 이름 일치 → 가린 JPEG. 원본 · OCR 원문은 반환 · 저장 · 로그 안 함.</li>
+<li>만듦 <code>server/services/verification.py</code> · <code>server/api/verification.py</code> · <code>server/api/admin.py</code> · <code>server/admin.py</code>(명령어 grant · list · approve · reject).</li>
+<li>바꿈 <code>services/auth.py</code>(학교 판별 삭제, 가입 <code>school_id</code>) · <code>api/auth.py</code>(verify 응답 <code>schools</code>) · <code>services/me.py</code>(<code>name</code> · <code>verification</code>) · <code>core/mailer.py</code>(결과 · 관리자 알림 메일) · Dockerfile · pyproject(rapidocr · onnxruntime · opencv-python-headless · python-multipart, 모델은 이미지에 넣음) · <code>pipeline/README.md</code> 메일 도메인 줄.</li>
+<li>테스트 <code>tests/api/test_verification.py</code> · <code>tests/test_doc_ocr.py</code> · conftest <code>signup_and_login(school_id="mjc")</code>. PENDING에서 6경로 제거. <b>실제 학생 서류 금지</b> — 이미지는 코드로 그림.</li>
+</ul></dd>
+<dt>테스트</dt><dd><ul>
+<li>가리기 규칙(OCR 결과를 넣어): 학번 · 날짜 4모양 · 주민번호 · 라벨 오른쪽 · 얼굴 여백. 학생증 얼굴 없음 → 400 <code>DOC_FACE_NOT_FOUND</code>, 글자 없음 → 400 <code>DOC_UNREADABLE</code>, 둘 다 행 0개.</li>
+<li>제출 201 → pending · 다시 제출 409 · 하루 6번째 429 · 11MB 413 · GIF 400 <code>FILE_TYPE</code> · DB에 원본 바이트 · OCR 원문 없음.</li>
+<li>관리자 아님 403 · 승인 → <code>Me.name</code> · approved · 사진 404 · 다시 승인 409 · 반려 → 사유 · 다시 제출 가능 · 탈퇴하면 요청 행도 삭제.</li>
+<li>가입: <code>school_id</code> 없음 400 · 준비 안 된 학교 400 <code>INVALID_SCHOOL</code> · 다른 학교 학과 400 <code>INVALID_DEPT</code> · 개인 메일(<code>@gmail.com</code>) 가입 201.</li>
+</ul></dd>
+<dt>완료 기준</dt><dd>전부 통과 + Pi 4에서 1장 처리 시간 · 메모리를 PR에 숫자로. 커밋 <code>feat(api): BE-12 학생 인증 — 서류 OCR · 가리기 · 관리자 승인</code>. 프론트 안내 이슈(FE-13)를 같은 때 올린다.</dd>
+</dl></section>
+
 <section class="task" id="BE-07">
 <header><span class="tid">BE-07</span><h3>자격증 카드 · 상세 · 회차 · 검색</h3><span class="who jp">jp</span><span class="when">10-27 ~ 10-29 · 2.5일</span></header>
 <dl class="kv">
@@ -538,6 +565,20 @@
 <li><code>test_detail_qnet_2290_written_3_practical_1</code> · <code>test_detail_linked_courses_only_with_dept</code> · <code>test_detail_eligibility_sanupgisa_eight_paths_from_db</code> · <code>test_rounds_upcoming_filter_2026_10_18</code> · <code>test_rounds_own_rows_only_no_duplicates</code>(정보처리산업기사 2026 회차 3건, 중복 없음) · <code>test_rounds_sanupgisa_without_own_rows_uses_gisa_grade</code>(스마트공장산업기사) · <code>test_rounds_gineungsa_without_own_rows_is_empty</code>(스마트공장기능사) · <code>test_detail_ladder_jeongbocheori_three_steps</code>(프로그래밍기능사 → 정보처리산업기사 → 정보처리기사) · <code>test_detail_eligibility_gisa_ten_paths</code>.</li>
 </ul></dd>
 <dt>완료 기준</dt><dd>커밋 <code>feat(api): BE-07 자격증 카드 · 상세 · 회차 · 검색</code>.</dd>
+</dl></section>
+
+<section class="task dj" id="FE-13">
+<header><span class="tid">FE-13</span><h3>가입 변경 · 서류 인증 화면 · 인증 상태 (C32~C34)</h3><span class="who dj">dj</span><span class="when">10-28 ~ 10-30 · 2일</span></header>
+<dl class="kv">
+<dt>파일</dt><dd><ul>
+<li>가입(FE-04 고침): EmailStep 문구 "학교 이메일" → "이메일", 학교 판별 · <code>SCHOOL_*</code> 오류 삭제 · ProfileStep에 학교 Select(verify 응답 <code>schools</code>, 1개면 고정 표시) → 학과는 고른 학교의 <code>departments</code> → <code>POST /auth/signup</code>에 <code>school_id</code> · 개인정보 동의 문구에 서류 사진(가려서 승인 때까지만 보관 후 삭제) · 이름 추가 · 가입 뒤 <code>/verify</code>로.</li>
+<li>새 <code>/verify</code>: 서류 종류(학생증 · 재학증명서 · 합격증) · 이름 · 사진 1장(카메라/앨범, JPEG·PNG, 10MB를 미리 검사) → <code>POST /me/verification</code>(multipart, 몇 초 걸림 — 진행 표시) → 인증 대기 안내. 오류 코드별 문구(<code>DOC_UNREADABLE</code> · <code>DOC_FACE_NOT_FOUND</code> · <code>FILE_TYPE</code> · <code>FILE_TOO_LARGE</code> · <code>VERIFICATION_EXISTS</code> · <code>VERIFY_LIMIT</code>). 반려면 사유 + 다시 내기.</li>
+<li>라우트 가드: <code>Me.verification.status = none</code>이면 로그인 후 어느 경로든 <code>/verify</code>(C33). 헤더 · 마이페이지에 "인증 대기" / "OO 님 · 학교 인증 완료" / "반려 — 다시 내기" 표시.</li>
+<li><code>npm run gen:api</code> · MSW 목(<code>verification</code> 네 상태, multipart 제출).</li>
+<li>관리자 화면은 11-06 뒤(C35).</li>
+</ul></dd>
+<dt>테스트</dt><dd>가입 완주 → <code>/verify</code> · status none이면 <code>/roadmap</code> 접근 시 <code>/verify</code> · 제출 → 인증 대기 · 반려 사유 표시 · 10MB 초과 파일은 보내지 않음.</dd>
+<dt>완료 기준</dt><dd>커밋 <code>feat(web): FE-13 서류 인증 · 가입 학교 선택</code>. 구체 안내는 BE-12 서버 PR과 같이 올리는 이슈.</dd>
 </dl></section>
 
 <section class="task dj" id="FE-06">
