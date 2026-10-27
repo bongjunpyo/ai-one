@@ -38,7 +38,7 @@ def verified_token(client, email=EMAIL, purpose="signup"):
 
 
 def signup_body(token, **kw):
-    return {"verify_token": token, "password": PW, "dept_id": "mjc-itc", "entry_year": 2026,
+    return {"verify_token": token, "password": PW, "school_id": "mjc", "dept_id": "mjc-itc", "entry_year": 2026,
             "consent_privacy": True} | kw
 
 
@@ -62,8 +62,7 @@ def err(r):
 def test_code_sends_mail_3min(client):
     r = send(client)
     assert r.status_code == 200
-    assert r.json() == {"school": {"school_id": "mjc", "name": r.json()["school"]["name"]},
-                        "expires_in": 180, "resend_after": 60}
+    assert r.json() == {"expires_in": 180, "resend_after": 60}
     assert mailer.outbox[-1]["to"] == EMAIL and len(mailer.outbox[-1]["code"]) == 6
 
 
@@ -74,21 +73,11 @@ def test_code_email_lowercased_and_format(client):
     assert r.status_code == 400 and err(r)["code"] == "VALIDATION_FAILED" and "email" in err(r)["fields"]
 
 
-def test_code_unknown_domain_400(client):
+def test_code_any_email_200(client):
+    """C32 — 학교 메일이 아니어도 받는다. 학교는 가입 때 고른다."""
     r = send(client, "hong@gmail.com")
-    assert r.status_code == 400 and err(r)["code"] == "SCHOOL_NOT_SUPPORTED"
-
-
-def test_code_preparing_school_403(client, db):
-    db.execute(text("INSERT INTO schools (school_id, name, school_type, email_domains, status) "
-                    "VALUES ('zz-test', '준비중대학', 'junior_college', ARRAY['zz.ac.kr'], 'preparing')"))
-    db.commit()
-    try:
-        r = send(client, "a@zz.ac.kr")
-        assert r.status_code == 403 and err(r)["code"] == "SCHOOL_PREPARING"
-    finally:
-        db.execute(text("DELETE FROM schools WHERE school_id = 'zz-test'"))
-        db.commit()
+    assert r.status_code == 200 and r.json() == {"expires_in": 180, "resend_after": 60}
+    assert mailer.outbox[-1]["to"] == "hong@gmail.com"
 
 
 def test_code_taken_email_409(client):
@@ -156,24 +145,37 @@ def test_verify_without_code_410(client):
     assert r.status_code == 410
 
 
-def test_verify_signup_returns_departments_and_entry_years(client, db):
+def test_verify_signup_returns_schools(client, db):
     send(client)
     r = verify(client, last_code(EMAIL))
     assert r.status_code == 200
     body = r.json()
-    assert body["expires_in"] == 1800 and body["school"]["school_id"] == "mjc"
+    assert body["expires_in"] == 1800 and "school" not in body and "departments" not in body
+    [mjc] = body["schools"]                                  # 준비된 학교만 — 11-06까지 명지 하나
+    assert (mjc["school_id"], mjc["name"]) == ("mjc", "명지전문대학")
     n = db.scalar(select(func.count()).select_from(Department).where(Department.school_id == "mjc"))
-    assert len(body["departments"]) == n
-    assert body["entry_years"] == [2024, 2025, 2026]
-    itc = next(d for d in body["departments"] if d["dept_id"] == "mjc-itc")
+    assert len(mjc["departments"]) == n and mjc["entry_years"] == [2024, 2025, 2026]
+    itc = next(d for d in mjc["departments"] if d["dept_id"] == "mjc-itc")
     assert set(itc) == {"dept_id", "name", "program", "years", "has_profile", "entry_years"}
+
+
+def test_verify_signup_lists_only_ready_schools(client, db):
+    db.execute(text("INSERT INTO schools (school_id, name, school_type, status) "
+                    "VALUES ('zz-test', '준비중대학', 'junior_college', 'preparing')"))
+    db.commit()
+    try:
+        send(client)
+        assert [s["school_id"] for s in verify(client, last_code(EMAIL)).json()["schools"]] == ["mjc"]
+    finally:
+        db.execute(text("DELETE FROM schools WHERE school_id = 'zz-test'"))
+        db.commit()
 
 
 def test_verify_reset_has_no_departments(client):
     signup_and_login(client)
     send(client, purpose="reset_password")
     r = verify(client, last_code(EMAIL), purpose="reset_password")
-    assert r.status_code == 200 and "departments" not in r.json()
+    assert r.status_code == 200 and "schools" not in r.json()
 
 
 # ── /auth/signup ─────────────────────────────────────────
@@ -192,6 +194,55 @@ def test_signup_consent_required_400(client):
 def test_signup_invalid_dept_400(client):
     r = client.post(f"{A}/signup", json=signup_body(verified_token(client), dept_id="nope"))
     assert r.status_code == 400 and err(r)["code"] == "INVALID_DEPT"
+
+
+def test_signup_requires_school_id(client):
+    body = signup_body(verified_token(client))
+    del body["school_id"]
+    r = client.post(f"{A}/signup", json=body)
+    assert r.status_code == 400 and err(r)["code"] == "VALIDATION_FAILED" and "school_id" in err(r)["fields"]
+
+
+def test_signup_unknown_school_400(client):
+    r = client.post(f"{A}/signup", json=signup_body(verified_token(client), school_id="zz"))
+    assert r.status_code == 400 and err(r)["code"] == "INVALID_SCHOOL"
+
+
+def test_signup_preparing_school_400(client, db):
+    db.execute(text("INSERT INTO schools (school_id, name, school_type, status) "
+                    "VALUES ('zz-test', '준비중대학', 'junior_college', 'preparing')"))
+    db.execute(text("INSERT INTO departments (dept_id, school_id, name, program, years) "
+                    "VALUES ('zz-x', 'zz-test', '다른학과', 'regular', 2)"))
+    db.commit()
+    try:
+        r = client.post(f"{A}/signup", json=signup_body(verified_token(client), school_id="zz-test", dept_id="zz-x"))
+        assert r.status_code == 400 and err(r)["code"] == "INVALID_SCHOOL"
+    finally:
+        db.execute(text("DELETE FROM departments WHERE dept_id = 'zz-x'"))
+        db.execute(text("DELETE FROM schools WHERE school_id = 'zz-test'"))
+        db.commit()
+
+
+def test_signup_dept_of_other_school_400(client, db):
+    db.execute(text("INSERT INTO schools (school_id, name, school_type, status) "
+                    "VALUES ('zz-test', '다른대학', 'junior_college', 'ready')"))
+    db.execute(text("INSERT INTO departments (dept_id, school_id, name, program, years) "
+                    "VALUES ('zz-x', 'zz-test', '다른학과', 'regular', 2)"))
+    db.commit()
+    try:
+        r = client.post(f"{A}/signup", json=signup_body(verified_token(client), dept_id="zz-x"))
+        assert r.status_code == 400 and err(r)["code"] == "INVALID_DEPT"
+    finally:
+        db.execute(text("DELETE FROM departments WHERE dept_id = 'zz-x'"))
+        db.execute(text("DELETE FROM schools WHERE school_id = 'zz-test'"))
+        db.commit()
+
+
+def test_signup_gmail_201_me_verification_none(client):
+    me = signup_and_login(client, email="hong@gmail.com")
+    assert me["school"]["school_id"] == "mjc" and me["email"] == "hong@gmail.com"
+    assert me["name"] is None and me["verification"] == {"status": "none", "doc_type": None, "submitted_at": None,
+                                                         "decided_at": None, "reject_reason": None}
 
 
 def test_signup_invalid_entry_year_400(client):

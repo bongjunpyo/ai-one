@@ -53,6 +53,13 @@ def test_depts_program_filter(client, me):
     assert client.get(D, params={"program": "x"}).status_code == 400
 
 
+def test_depts_sorted_by_program_then_ganada(client, me):
+    # DB 정렬 규칙(en_US.utf8)에 맡기면 한글이 대략 글자 수 순으로 섞였다 (10-26 INT-1에서 발견)
+    rank = {"regular": 0, "advanced": 1, "contract": 2}
+    keys = [(rank.get(d["program"], 9), d["name"]) for d in client.get(D).json()["items"]]
+    assert keys == sorted(keys)                    # Python 문자열 비교 = 유니코드 순 = 가나다
+
+
 # ── /jobs ────────────────────────────────────────────────
 
 def test_jobs_itc_default_my_entry_year(client, me):

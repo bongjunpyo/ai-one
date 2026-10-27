@@ -61,16 +61,18 @@
 PaddleOCR 본체(paddlepaddle 3.3.1)는 Python 3.13까지만 있다. 서버는 3.14(`python:3.14-slim`). RapidOCR은 같은 PaddleOCR 모델을 onnxruntime으로 돌리고 3.14 · Pi(ARM) · 맥 모두 설치된다(10-27 PyPI 확인). 한국어 모델 `korean_PP-OCRv5_rec_mobile`.
 
 **얼굴 찾기 — OpenCV FaceDetectorYN(YuNet)** *(Claude 판단)*
-ONNX 모델 약 230KB, MIT. 모델 파일은 저장소에 넣는다(`server/assets/`). OCR 모델은 Docker 빌드 때 받아 이미지에 넣는다(실행 중 다운로드 없음).
+ONNX 모델 약 230KB, MIT. ~~모델 파일은 저장소에 넣는다(`server/assets/`).~~ *(errata BE-12 10-27: 저장소에 넣지 않고 Docker 빌드 때 받는다 — opencv_zoo 커밋 `eb9f4f2d` 고정 주소 `face_detection_yunet_2026may.onnx`(OpenCV 5용, 입력 크기 자유), sha256 `ebafce4e…`가 다르면 빌드 실패, `/opt/models`에. 같은 날 Haar도 검토했으나 OpenCV 5.0에는 `CascadeClassifier`가 없다.)* OCR 모델은 Docker 빌드 때 받아 이미지에 넣는다(실행 중 다운로드 없음).
 
 **실행 위치** — API 컨테이너(Pi) 안. 한 번에 1건만 처리하고 나머지는 기다린다.
 
 **처리 순서** (모두 메모리에서만)
 
-1. 파일 확인: JPEG · PNG, 10MB 이하. 긴 변 1600px로 줄인다.
+1. 파일 확인: JPEG · PNG, 10MB 이하. 긴 변 1600px로 줄인다. *(BE-12: 풀기 전에 화소 수가 5천만을 넘으면 `FILE_TYPE`("사진이 너무 커요") — 압축이 잘 된 10MB PNG가 수 GB로 풀려 Pi가 멈추는 것 방지)*
+   - *(BE-12)* 얼굴을 먼저 찾는다 — 없으면 90°씩 돌려 다시 찾고, 찾은 방향으로 세운 이미지를 OCR한다(EXIF 없이 옆으로 찍은 학생증)
 2. OCR → 글자 상자 목록(위치 + 글자)
 3. 가리기 — 검은 사각형으로 덮는다
-   - 얼굴 상자(여백 20%)
+   - 얼굴 상자(여백 ~~20%~~ **60%** — errata BE-12: YuNet 상자는 눈썹~턱만 잡아 20%면 머리 · 귀가 남음. 얼굴은 긴 변 640px로 줄인 사본에서 찾는다 — YuNet은 10~300px 얼굴용)
+   - 글자 상자는 높이의 15%만큼 넓혀 칠한다(획 끝이 삐져나오지 않게)
    - 숫자 7자리 이상(학번 등)
    - 날짜 모양: `YYYY.MM.DD` · `YYYY-MM-DD` · `YYYY/MM/DD` · `YYYY년 M월 D일` · `YYMMDD`
    - 주민번호 모양 `######-#######`
@@ -84,6 +86,7 @@ ONNX 모델 약 230KB, MIT. 모델 파일은 저장소에 넣는다(`server/asse
 이름은 **사용자가 입력하고 OCR은 서류에 그 이름이 있는지만 확인**한다. OCR이 서류에서 이름을 골라내게 하면 다른 글자를 이름으로 잘못 고를 수 있어서다. *(Claude 판단)*
 
 **성능 목표** — Pi 4에서 1장 10초 이내. 서버 PR에 측정값을 숫자로 남긴다.
+*(측정 10-27, Pi 4 · RAM 3.7GB, 가짜 학생증, 임시 컨테이너)* OCR 장당 4.2초(onnxruntime 스레드 2개 — CPU 4개 중 절반은 다른 요청용, 전부 쓰면 3.5초) · 서버 시작 뒤 첫 장 4.9초 · 얼굴 찾기 68ms · 최대 메모리 315MB. 맥 개발 서버 실제 제출 0.97초.
 
 ## 6. API 변경 (명세 PR)
 
@@ -113,7 +116,8 @@ ONNX 모델 약 230KB, MIT. 모델 파일은 저장소에 넣는다(`server/asse
 
 ## 7. DB (마이그레이션 0008)
 
-- `users`: `name`(null) · `verified_at`(null) · `is_admin`(기본 false)
+- `users`: `name`(null) · `verified_at`(null) · `is_admin`(기본 false) · `verify_attempts`(기본 0) · `verify_attempts_since`(null) — 뒤 둘은 하루 5회 한도 *(errata BE-12)*
+- 사용자당 대기 요청 1건 — `uq_verification_pending` 부분 유니크 인덱스(동시 제출 → 409) *(errata BE-12)*
 - `student_verifications`: `verification_id` · `user_id`(FK, 탈퇴 시 삭제) · `school_id` · `doc_type` · `claimed_name` · `school_match` · `name_match` · `masked_image`(bytea, 결정 시 null) · `status` · `reject_reason` · `created_at` · `decided_at` · `decided_by`(FK, null 허용)
 - `schools.email_domains`: 더 쓰지 않는다. 칼럼은 남기고 다음 정리 때 지운다.
 - 탈퇴하면 전부 삭제(결정 41 유지).
@@ -121,10 +125,10 @@ ONNX 모델 약 230KB, MIT. 모델 파일은 저장소에 넣는다(`server/asse
 ## 8. 관리자 명령어 (Pi)
 
 ```bash
-docker compose exec app python -m server.admin grant <email>       # 관리자 지정
-docker compose exec app python -m server.admin list                # 대기 목록
-docker compose exec app python -m server.admin approve <id>
-docker compose exec app python -m server.admin reject <id> "<사유>"
+docker compose exec api python -m server.admin grant <email>       # 관리자 지정 (errata: 서비스 이름 app → api — exec는 떠 있는 api에)
+docker compose exec api python -m server.admin list                # 대기 목록 (이름 · 이메일은 출력 안 함)
+docker compose exec api python -m server.admin approve <id>
+docker compose exec api python -m server.admin reject <id> "<사유>"
 ```
 
 가린 사진은 관리자로 로그인한 브라우저에서 `/api/v1/admin/verifications/<id>/image`로 본다.

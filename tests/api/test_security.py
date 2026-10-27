@@ -56,7 +56,7 @@ def test_access_token_wrong_secret_or_type_raises():
     other = Settings(app_env="test", jwt_secret="other-" + "y" * 32)
     with pytest.raises(sec.TokenInvalid):
         sec.decode_access_token(sec.make_access_token(1, NOW, cfg=other), cfg=CFG)
-    verify = sec.make_verify_token("t1@mjc.ac.kr", "signup", "mjc", NOW, cfg=CFG)
+    verify = sec.make_verify_token("t1@mjc.ac.kr", "signup", NOW, cfg=CFG)
     with pytest.raises(sec.TokenInvalid):
         sec.decode_access_token(verify, cfg=CFG)
     with pytest.raises(sec.TokenInvalid):
@@ -64,18 +64,25 @@ def test_access_token_wrong_secret_or_type_raises():
 
 
 def test_verify_token_roundtrip():
-    tok = sec.make_verify_token("t1@mjc.ac.kr", "signup", "mjc", NOW, cfg=CFG)
-    assert sec.decode_verify_token(tok, "signup", cfg=CFG) == sec.VerifyClaims("t1@mjc.ac.kr", "signup", "mjc")
+    tok = sec.make_verify_token("t1@mjc.ac.kr", "signup", NOW, cfg=CFG)
+    assert sec.decode_verify_token(tok, "signup", cfg=CFG) == sec.VerifyClaims("t1@mjc.ac.kr", "signup")
+
+
+def test_verify_token_ignores_old_school_claim():
+    """C32 이전 토큰(school_id 클레임 있음)도 email · purpose만 본다."""
+    tok = sec._encode({"sub": "t1@mjc.ac.kr", "type": "verify", "purpose": "signup", "school_id": "mjc"},
+                      NOW, sec.VERIFY_TTL, CFG)
+    assert sec.decode_verify_token(tok, "signup", now=NOW, cfg=CFG) == sec.VerifyClaims("t1@mjc.ac.kr", "signup")
 
 
 def test_verify_token_purpose_mismatch_raises():
-    tok = sec.make_verify_token("t1@mjc.ac.kr", "signup", "mjc", NOW, cfg=CFG)
+    tok = sec.make_verify_token("t1@mjc.ac.kr", "signup", NOW, cfg=CFG)
     with pytest.raises(sec.TokenInvalid):
         sec.decode_verify_token(tok, "reset_password", cfg=CFG)
 
 
 def test_verify_token_expires_after_30_min():
-    tok = sec.make_verify_token("t1@mjc.ac.kr", "signup", "mjc", NOW - timedelta(minutes=31), cfg=CFG)
+    tok = sec.make_verify_token("t1@mjc.ac.kr", "signup", NOW - timedelta(minutes=31), cfg=CFG)
     with pytest.raises(sec.TokenExpired):
         sec.decode_verify_token(tok, "signup", cfg=CFG)
 

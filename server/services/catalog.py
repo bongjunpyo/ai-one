@@ -7,7 +7,7 @@ from sqlalchemy import case, select
 from sqlalchemy.orm import Session
 
 from server.core.errors import ApiError
-from server.db.models import Curriculum, Department, User
+from server.db.models import Curriculum, Department, School, User
 
 _PROGRAM_ORDER = case({"regular": 0, "advanced": 1, "contract": 2}, value=Department.program, else_=9)
 
@@ -37,16 +37,25 @@ def dept_out(d: Department, entry_years: list[int]) -> dict:
 
 
 def list_depts(db: Session, school_id: str, program: str | None = None) -> list[dict]:
-    """세션 학교의 학과 — 일반 · 전공심화 · 계약 순, 이름 순."""
+    """세션 학교의 학과 — 일반 · 전공심화 · 계약 순, 가나다 순."""
     years = entry_years_by_dept(db, school_id)
     q = select(Department).where(Department.school_id == school_id)
     if program:
         q = q.where(Department.program == program)
-    return [dept_out(d, years.get(d.dept_id, [])) for d in db.scalars(q.order_by(_PROGRAM_ORDER, Department.name))]
+    # DB 기본 정렬 규칙(en_US.utf8)은 한글을 가나다로 세우지 않는다. "C" = 유니코드 순 = 가나다 (영문은 한글 앞)
+    q = q.order_by(_PROGRAM_ORDER, Department.name.collate("C"))
+    return [dept_out(d, years.get(d.dept_id, [])) for d in db.scalars(q)]
 
 
 def school_entry_years(db: Session, school_id: str) -> list[int]:
     return sorted({y for ys in entry_years_by_dept(db, school_id).values() for y in ys})
+
+
+def signup_schools(db: Session) -> list[dict]:
+    """가입 폼의 학교 목록(명세 SignupSchool) — 준비된 학교만, 이름순(C32). 로그인 전이라 학과·입학년도를 같이 준다."""
+    q = select(School).where(School.status == "ready").order_by(School.name.collate("C"))
+    return [{"school_id": s.school_id, "name": s.name, "departments": list_depts(db, s.school_id),
+             "entry_years": school_entry_years(db, s.school_id)} for s in db.scalars(q)]
 
 
 def dept_in_school(db: Session, school_id: str, dept_id: str) -> Department | None:

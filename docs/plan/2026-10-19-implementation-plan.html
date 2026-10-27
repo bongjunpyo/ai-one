@@ -532,8 +532,8 @@
 <dl class="kv">
 <dt>목표</dt><dd>명세 verification · admin 6경로 + auth 변경. 설계 <a href="../design/2026-10-27-student-verification.md">2026-10-27-student-verification.md</a>가 정본.</dd>
 <dt>파일</dt><dd><ul>
-<li>만듦 <code>server/migrations/versions/0008_student_verification.py</code> — <code>users.name</code> · <code>verified_at</code> · <code>is_admin</code>, <code>student_verifications</code>(명세 index.html §6).</li>
-<li>만듦 <code>server/services/doc_ocr.py</code> — 이미지 읽기(JPEG·PNG, 10MB, 긴 변 1600px) → RapidOCR(<code>korean</code> PP-OCRv5 mobile, 한 번에 1건) → 얼굴(OpenCV YuNet, <code>server/assets/</code>) · 학번 · 생년월일 · 주민번호 · 라벨 오른쪽 상자 가리기 → 학교 이름 · 이름 일치 → 가린 JPEG. 원본 · OCR 원문은 반환 · 저장 · 로그 안 함.</li>
+<li>만듦 <code>server/migrations/versions/0008_student_verification.py</code> — <code>users.name</code> · <code>verified_at</code> · <code>is_admin</code> · <code>verify_attempts</code> · <code>verify_attempts_since</code>(하루 5회, errata 10-27), <code>student_verifications</code> + 사용자당 대기 1건 유니크 인덱스(명세 index.html §6).</li>
+<li>만듦 <code>server/services/doc_ocr.py</code> — 이미지 읽기(JPEG·PNG, 10MB, 긴 변 1600px) → RapidOCR(<code>korean</code> PP-OCRv5 mobile, 한 번에 1건) → 얼굴(OpenCV YuNet, <s><code>server/assets/</code></s> Docker 빌드 때 <code>/opt/models</code>에 받음 — 커밋 고정 · sha256, errata 10-27) · 학번 · 생년월일 · 주민번호 · 라벨 오른쪽 상자 가리기 → 학교 이름 · 이름 일치 → 가린 JPEG. 원본 · OCR 원문은 반환 · 저장 · 로그 안 함.</li>
 <li>만듦 <code>server/services/verification.py</code> · <code>server/api/verification.py</code> · <code>server/api/admin.py</code> · <code>server/admin.py</code>(명령어 grant · list · approve · reject).</li>
 <li>바꿈 <code>services/auth.py</code>(학교 판별 삭제, 가입 <code>school_id</code>) · <code>api/auth.py</code>(verify 응답 <code>schools</code>) · <code>services/me.py</code>(<code>name</code> · <code>verification</code>) · <code>core/mailer.py</code>(결과 · 관리자 알림 메일) · Dockerfile · pyproject(rapidocr · onnxruntime · opencv-python-headless · python-multipart, 모델은 이미지에 넣음) · <code>pipeline/README.md</code> 메일 도메인 줄.</li>
 <li>테스트 <code>tests/api/test_verification.py</code> · <code>tests/test_doc_ocr.py</code> · conftest <code>signup_and_login(school_id="mjc")</code>. PENDING에서 6경로 제거. <b>실제 학생 서류 금지</b> — 이미지는 코드로 그림.</li>
@@ -544,7 +544,7 @@
 <li>관리자 아님 403 · 승인 → <code>Me.name</code> · approved · 사진 404 · 다시 승인 409 · 반려 → 사유 · 다시 제출 가능 · 탈퇴하면 요청 행도 삭제.</li>
 <li>가입: <code>school_id</code> 없음 400 · 준비 안 된 학교 400 <code>INVALID_SCHOOL</code> · 다른 학교 학과 400 <code>INVALID_DEPT</code> · 개인 메일(<code>@gmail.com</code>) 가입 201.</li>
 </ul></dd>
-<dt>완료 기준</dt><dd>전부 통과 + Pi 4에서 1장 처리 시간 · 메모리를 PR에 숫자로. 커밋 <code>feat(api): BE-12 학생 인증 — 서류 OCR · 가리기 · 관리자 승인</code>. 프론트 안내 이슈(FE-13)를 같은 때 올린다.</dd>
+<dt>완료 기준</dt><dd>전부 통과 + Pi 4에서 1장 처리 시간 · 메모리를 PR에 숫자로. 커밋 <code>feat(api): BE-12 학생 인증 — 서류 OCR · 가리기 · 관리자 승인</code>. 프론트 안내 이슈(FE-13)를 같은 때 올린다. <span class="small">(10-27: FE-13은 #51로 먼저 머지돼 안내 이슈는 생략)</span></dd>
 </dl></section>
 
 <section class="task" id="BE-07">

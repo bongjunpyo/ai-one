@@ -57,10 +57,12 @@ def clock() -> Clock:
 @pytest.fixture
 def app(test_settings, clock):
     a = create_app(test_settings)
-    a.dependency_overrides[get_db] = override_db(session_factory(test_settings.database_url))
+    factory = session_factory(test_settings.database_url)
+    a.dependency_overrides[get_db] = override_db(factory)
     a.dependency_overrides[today_dep] = lambda: TODAY
     a.dependency_overrides[now_dep] = lambda: clock.now
-    return a
+    yield a
+    factory.kw["bind"].dispose()        # 테스트마다 엔진을 닫는다 — 안 닫으면 연결이 쌓여 DB 한도(100)를 넘는다
 
 
 @pytest.fixture
@@ -101,18 +103,19 @@ def db(seeded) -> Iterator[Session]:
 
 
 def last_code(email: str) -> str:
-    """SMTP 없는 테스트 메일러(outbox)에서 그 주소로 마지막에 보낸 인증번호."""
-    return next(m["code"] for m in reversed(mailer.outbox) if m["to"] == email.strip().lower())
+    """SMTP 없는 테스트 메일러(outbox)에서 그 주소로 마지막에 보낸 인증번호. 알림 메일(code 없음)은 건너뛴다."""
+    return next(m["code"] for m in reversed(mailer.outbox) if m["to"] == email.strip().lower() and "code" in m)
 
 
 def signup_and_login(client: TestClient, email: str = "t1@mjc.ac.kr", dept_id: str = "mjc-itc",
-                     entry_year: int = 2026, password: str = "abcd1234!") -> dict:
+                     entry_year: int = 2026, password: str = "abcd1234!", school_id: str = "mjc") -> dict:
     """가입 3단계 → 로그인된 client(쿠키 유지). 반환은 Me. 이후 API 테스트 공용 (계획서 BE-04 제공)."""
     r = client.post("/api/v1/auth/email/code", json={"email": email, "purpose": "signup"})
     assert r.status_code == 200, r.text
     r = client.post("/api/v1/auth/email/verify", json={"email": email, "purpose": "signup", "code": last_code(email)})
     assert r.status_code == 200, r.text
     r = client.post("/api/v1/auth/signup", json={"verify_token": r.json()["verify_token"], "password": password,
-                                                 "dept_id": dept_id, "entry_year": entry_year, "consent_privacy": True})
+                                                 "school_id": school_id, "dept_id": dept_id, "entry_year": entry_year,
+                                                 "consent_privacy": True})
     assert r.status_code == 201, r.text
     return r.json()
