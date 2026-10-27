@@ -14,12 +14,6 @@ ROOT = Path(__file__).resolve().parents[2]
 METHODS = ("get", "post", "put", "patch", "delete")
 
 PENDING = {
-    ("GET", "/me/verification"),                                  # 학생 인증 C32~C35 (BE-12)
-    ("POST", "/me/verification"),
-    ("GET", "/admin/verifications"),
-    ("GET", "/admin/verifications/{verification_id}/image"),
-    ("POST", "/admin/verifications/{verification_id}/approve"),
-    ("POST", "/admin/verifications/{verification_id}/reject"),
     ("GET", "/depts/{dept_id}/certs"),
     ("GET", "/certs"),
     ("GET", "/certs/{cert_id}"),
