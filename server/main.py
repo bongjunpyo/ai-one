@@ -8,12 +8,12 @@
 
 from fastapi import FastAPI
 
-from server.api import admin, auth, catalog, health, me, verification
+from server.api import admin, auth, catalog, certs, health, me, verification
 from server.core.errors import install_handlers
 from server.core.settings import Settings, settings
 
 API_PREFIX = "/api/v1"
-ROUTERS = [health.router, auth.router, me.router, verification.router, catalog.router, admin.router]
+ROUTERS = [health.router, auth.router, me.router, verification.router, catalog.router, certs.router, admin.router]
 
 
 def create_app(s: Settings | None = None) -> FastAPI:

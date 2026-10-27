@@ -74,6 +74,20 @@ def current_user(request: Request, db: Session = Depends(get_db), now: datetime 
     return user
 
 
+def optional_user(request: Request, db: Session = Depends(get_db), now: datetime = Depends(now_dep),
+                  cfg: Settings = Depends(get_settings)) -> User | None:
+    """로그인이 선택인 경로(C24 공통 자료 — /certs*). 쿠키 없음 · 만료 · 위조 · 사용자 없음 → None(비로그인, jp 10-27).
+    access 쿠키는 토큰 수명과 같이 사라져 서버는 '만료'와 '비로그인'을 구분하지 못한다."""
+    token = request.cookies.get(ACCESS_COOKIE)
+    if not token:
+        return None
+    try:
+        user_id = security.decode_access_token(token, now=now, cfg=cfg)
+    except (security.TokenExpired, security.TokenInvalid):
+        return None
+    return db.get(User, user_id)
+
+
 def admin_user(user: User = Depends(current_user)) -> User:
     """관리자 경로(C35). 관리자 지정은 Pi 명령어 `python -m server.admin grant <email>`."""
     if not user.is_admin:
