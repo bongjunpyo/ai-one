@@ -48,7 +48,7 @@ export function IntroPage() {
               </a>
             </div>
             <p className="mt-6 text-sm text-muted">
-              지원 학교 <b className="font-medium text-ink">명지전문대학</b> · 학교 이메일(@mjc.ac.kr)로 가입해요
+              지원 학교 <b className="font-medium text-ink">명지전문대학</b> · 이메일로 가입하고, 학생증 같은 서류로 학교를 확인해요
             </p>
           </div>
 
