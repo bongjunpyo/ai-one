@@ -76,3 +76,18 @@ npm run lint                # oxlint
 | 목 데이터 다시 만들기 (`data/`가 바뀌었을 때) | `npm run mock:data` → `web/src/mocks/data/catalog.json` (생성 파일 — 손으로 고치지 않는다) |
 | 가입 인증번호 확인 | Mailpit http://localhost:8025 |
 | e2e smoke (INT-3부터) | compose 스택 + `npm run dev` 띄운 뒤 `npm run e2e` |
+
+## 7. 학생 인증 관리자 (BE-12 · C35)
+
+관리자 화면은 11-06 뒤. 그 전에는 명령어로 처리한다(개발은 `api`, 운영 Pi도 같은 명령). 목록에는 이름 · 이메일이 나오지 않는다.
+
+```bash
+docker compose exec api python -m server.admin grant <email>          # 관리자 지정 (먼저 그 이메일로 가입)
+docker compose exec api python -m server.admin list                   # 인증 대기 목록
+docker compose exec api python -m server.admin approve <번호>
+docker compose exec api python -m server.admin reject <번호> "<사유>"
+```
+
+- 가린 사진: 관리자로 로그인한 브라우저에서 `/api/v1/admin/verifications/<번호>/image`.
+- 새 요청 알림 메일: `.env`의 `ADMIN_NOTIFY_EMAIL`(비우면 안 보냄). 개발은 Mailpit으로 간다.
+- 이미지를 다시 빌드하면(`docker compose build app api`) OCR · 얼굴 모델이 이미지 안에 받아진다 — 처음 한 번 몇 분.

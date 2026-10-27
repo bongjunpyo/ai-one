@@ -34,6 +34,7 @@ class Settings:
     smtp_from: str = ""
     smtp_from_name: str = "fde.stdrd.store"
     smtp_use_tls: bool = True
+    admin_notify_email: str = ""                          # 새 학생 인증 요청 알림 받을 주소 (BE-12). 비면 안 보냄
 
     @property
     def is_prod(self) -> bool:
@@ -57,6 +58,7 @@ class Settings:
             smtp_from=e.get("SMTP_FROM", ""),
             smtp_from_name=e.get("SMTP_FROM_NAME", "fde.stdrd.store"),
             smtp_use_tls=_bool(e.get("SMTP_USE_TLS"), True),
+            admin_notify_email=e.get("ADMIN_NOTIFY_EMAIL", ""),
         )
         if s.is_prod and (s.jwt_secret == DEV_JWT_SECRET or len(s.jwt_secret) < 32):
             raise RuntimeError("운영(APP_ENV=prod)에는 32자 이상 JWT_SECRET이 필요하다")

@@ -62,7 +62,7 @@
 <div class="cards">
   <div class="card"><div class="n">29</div><div class="l">1부 엔드포인트 (화면 01~05 · 서류 인증 · 관리자)</div></div>
   <div class="card"><div class="n">15</div><div class="l">2부 엔드포인트 (대조 목록, 화면 없음)</div></div>
-  <div class="card"><div class="n">4 + 4</div><div class="l">새 표 4 · 칼럼 추가 4 (§6 — 0006 · 0008)</div></div>
+  <div class="card"><div class="n">4 + 6</div><div class="l">새 표 4 · 칼럼 추가 6 (§6 — 0006 · 0008)</div></div>
   <div class="card"><div class="n">7</div><div class="l">명세 결정 A1~A7 (답변 받음)</div></div>
   <div class="card"><div class="n">10</div><div class="l">기본값 B1~B10 (이의 없으면 확정)</div></div>
 </div>
@@ -440,6 +440,8 @@ CREATE INDEX ON user_events USING gist (period);</pre>
 <pre>ALTER TABLE users ADD COLUMN name text;                       -- 승인된 서류의 이름 (승인 전 NULL)
 ALTER TABLE users ADD COLUMN verified_at timestamptz;          -- 승인 시각
 ALTER TABLE users ADD COLUMN is_admin boolean NOT NULL DEFAULT false;
+ALTER TABLE users ADD COLUMN verify_attempts smallint NOT NULL DEFAULT 0;   -- 서류 제출 하루 5회(실패 포함) — BE-12 errata
+ALTER TABLE users ADD COLUMN verify_attempts_since timestamptz;            -- 첫 시도 + 24시간이 한 창
 
 CREATE TABLE student_verifications (
   verification_id serial PRIMARY KEY,
@@ -458,6 +460,7 @@ CREATE TABLE student_verifications (
 );
 CREATE INDEX ON student_verifications (user_id, created_at);
 CREATE INDEX ON student_verifications (status) WHERE status = 'pending';
+CREATE UNIQUE INDEX uq_verification_pending ON student_verifications (user_id) WHERE status = 'pending';  -- 사용자당 대기 1건(동시 제출 → 409)
 -- schools.email_domains는 더 쓰지 않음(칼럼은 다음 정리 때 삭제)</pre>
 
 <h3>응답 필드 ← DB</h3>

@@ -16,8 +16,8 @@ from server.core.deps import current_user, get_db, get_settings, now_dep
 from server.core.settings import Settings
 from server.db.models import User
 from server.services import auth as svc
-from server.services.catalog import list_depts, school_entry_years
-from server.services.me import me_of, school_brief
+from server.services.catalog import signup_schools
+from server.services.me import me_of
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 Purpose = Literal["signup", "reset_password"]
@@ -37,6 +37,7 @@ class VerifyIn(BaseModel):
 class SignupIn(BaseModel):
     verify_token: str
     password: str = Field(max_length=256)
+    school_id: str = Field(max_length=32)              # C32 — verify 응답 schools 중 하나
     dept_id: str
     entry_year: int
     cur_year: int | None = Field(default=None, ge=1, le=4)
@@ -59,21 +60,19 @@ class ResetIn(BaseModel):
 def send_email_code(body: CodeIn, db: Session = Depends(get_db), now: datetime = Depends(now_dep),
                     cfg: Settings = Depends(get_settings)) -> dict:
     email = svc.normalize_email(body.email)
-    school = svc.issue_code(db, email, body.purpose, now, cfg)
-    return {"school": school_brief(school), "expires_in": int(svc.CODE_TTL.total_seconds()),
-            "resend_after": int(svc.RESEND_AFTER.total_seconds())}
+    svc.issue_code(db, email, body.purpose, now, cfg)
+    return {"expires_in": int(svc.CODE_TTL.total_seconds()), "resend_after": int(svc.RESEND_AFTER.total_seconds())}
 
 
 @router.post("/email/verify", operation_id="verifyEmailCode")
 def verify_email_code(body: VerifyIn, db: Session = Depends(get_db), now: datetime = Depends(now_dep),
                       cfg: Settings = Depends(get_settings)) -> dict:
     email = svc.normalize_email(body.email)
-    school = svc.check_code(db, email, body.purpose, body.code, now, cfg)
-    out = {"verify_token": svc.security.make_verify_token(email, body.purpose, school.school_id, now, cfg=cfg),
-           "expires_in": int(svc.security.VERIFY_TTL.total_seconds()), "school": school_brief(school)}
+    svc.check_code(db, email, body.purpose, body.code, now, cfg)
+    out = {"verify_token": svc.security.make_verify_token(email, body.purpose, now, cfg=cfg),
+           "expires_in": int(svc.security.VERIFY_TTL.total_seconds())}
     if body.purpose == "signup":
-        out["departments"] = list_depts(db, school.school_id)
-        out["entry_years"] = school_entry_years(db, school.school_id)
+        out["schools"] = signup_schools(db)              # 로그인 전이라 /depts를 못 부른다 (B7)
     return out
 
 
