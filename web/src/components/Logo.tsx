@@ -7,7 +7,7 @@ export function Logo({ to }: { to: string }) {
       <span aria-hidden className="grid size-7 place-items-center rounded-md bg-accent text-sm font-bold text-white">
         A
       </span>
-      <span className="text-lg font-bold tracking-tight text-ink">AI:ON</span>
+      <span className="whitespace-nowrap text-lg font-bold tracking-tight text-ink">AI:ON</span>
     </Link>
   );
 }
