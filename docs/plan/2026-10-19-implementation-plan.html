@@ -121,7 +121,7 @@
 
 <!-- ───────────────────────── 진행 현황 -->
 <section class="progress" id="progress">
-<h2>진행 현황 <span class="small" style="font-weight:400;color:var(--muted)">2026-10-28 기준 · main 머지 = 완료</span></h2>
+<h2>진행 현황 <span class="small" style="font-weight:400;color:var(--muted)">2026-10-28 오후 기준 · main 머지 = 완료</span></h2>
 <div id="progress-body"><noscript>스크립트를 켜면 진행 숫자가 보여요.</noscript></div>
 <p class="small">범례: <span class="st done">완료</span>main에 머지 · <span class="st review">리뷰 중</span>PR이 열려 있음 · <span class="st part">일부 완료</span>카드 일부만 끝남 · <span class="st todo">할 일</span> · <span class="st cond">조건부</span>집계에서 뺌.
 남은 일 = 끝나지 않은 카드의 예상 일수 합(일부 완료는 남은 몫 추정, 리뷰 중은 0). <b>상태를 바꿀 때</b>는 카드 머리의 체크박스(<code>checked</code>), 상태 줄, <code>data-status</code> · <code>data-left-*</code>를 같이 고치면 이 표가 다시 계산돼요.</p>
@@ -184,8 +184,8 @@ document.addEventListener("DOMContentLoaded", () => {
 <p class="small">근무일 기준. 10-19~11-06은 15근무일에 사람당 약 18일치가 들어 있어 주말 하루이틀이 필요합니다. 밀리면 §2의 "줄이는 순서"대로 자릅니다. 날짜는 목표이고, 의존 관계(각 작업의 "의존")가 우선입니다.</p>
 <div class="tbl"><table>
 <tr><th>주</th><th>날짜</th><th><span class="who jp">jp</span> 백엔드·데이터·운영</th><th><span class="who dj">dj</span> 프론트·디자인</th><th>함께</th></tr>
-<tr><td>W1</td><td>10-19 월 ~ 10-25 일</td><td><a class="tl done" href="#T0">T0</a> 병합 · <a class="tl done" href="#BE-01">BE-01</a> 골격 · <a class="tl done" href="#BE-02">BE-02</a> 마이그레이션 0006 · <a class="tl todo" href="#DATA-01">DATA-01</a> 메일 경로 · <a class="tl done" href="#BE-03">BE-03</a> 보안·메일러 · <a class="tl done" href="#BE-04">BE-04</a> /auth · <a class="tl done" href="#BE-05">BE-05</a> /me</td><td><a class="tl done" href="#FE-01">FE-01</a> 스캐폴드 · <a class="tl done" href="#FE-02">FE-02</a> 클라이언트·목·셸 · <a class="tl done" href="#DES-01">DES-01</a> Figma 보완 · <a class="tl done" href="#FE-03">FE-03</a> 소개·로그인 · <a class="tl done" href="#FE-04">FE-04</a> 가입 · <a class="tl review" href="#FE-05">FE-05</a> 재설정·설정</td><td><a class="tl part" href="#OPS-01">OPS-01</a> CI(10-21) · <b><a class="tl todo" href="#INT-1">INT-1</a></b> 인증(10-26 월)</td></tr>
-<tr><td>W2</td><td>10-26 월 ~ 11-01 일</td><td><a class="tl done" href="#BE-06">BE-06</a> 학과·직무·로드맵 · <a class="tl review" href="#BE-07">BE-07</a> 자격증 · <a class="tl part" href="#OPS-02">OPS-02a</a> 서버 준비(10-27~28) · <a class="tl todo" href="#BE-08">BE-08</a> 캘린더</td><td><a class="tl todo" href="#FE-06">FE-06</a> 로드맵 · <a class="tl todo" href="#FE-07">FE-07</a> 자격증 · <a class="tl todo" href="#OPS-03">OPS-03</a> Cloudflare Pages 설정(10-28) · <a class="tl todo" href="#FE-08">FE-08</a> 캘린더</td><td><b><a class="tl todo" href="#INT-2">INT-2</a></b> 로드맵·자격증(10-30 금)</td></tr>
+<tr><td>W1</td><td>10-19 월 ~ 10-25 일</td><td><a class="tl done" href="#T0">T0</a> 병합 · <a class="tl done" href="#BE-01">BE-01</a> 골격 · <a class="tl done" href="#BE-02">BE-02</a> 마이그레이션 0006 · <a class="tl todo" href="#DATA-01">DATA-01</a> 메일 경로 · <a class="tl done" href="#BE-03">BE-03</a> 보안·메일러 · <a class="tl done" href="#BE-04">BE-04</a> /auth · <a class="tl done" href="#BE-05">BE-05</a> /me</td><td><a class="tl done" href="#FE-01">FE-01</a> 스캐폴드 · <a class="tl done" href="#FE-02">FE-02</a> 클라이언트·목·셸 · <a class="tl done" href="#DES-01">DES-01</a> Figma 보완 · <a class="tl done" href="#FE-03">FE-03</a> 소개·로그인 · <a class="tl done" href="#FE-04">FE-04</a> 가입 · <a class="tl done" href="#FE-05">FE-05</a> 재설정·설정</td><td><a class="tl part" href="#OPS-01">OPS-01</a> CI(10-21) · <b><a class="tl todo" href="#INT-1">INT-1</a></b> 인증(10-26 월)</td></tr>
+<tr><td>W2</td><td>10-26 월 ~ 11-01 일</td><td><a class="tl done" href="#BE-06">BE-06</a> 학과·직무·로드맵 · <a class="tl done" href="#BE-07">BE-07</a> 자격증 · <a class="tl part" href="#OPS-02">OPS-02a</a> 서버 준비(10-27~28) · <a class="tl todo" href="#BE-08">BE-08</a> 캘린더</td><td><a class="tl done" href="#FE-06">FE-06</a> 로드맵 · <a class="tl done" href="#FE-07">FE-07</a> 자격증 · <a class="tl todo" href="#OPS-03">OPS-03</a> Cloudflare Pages 설정(10-28) · <a class="tl done" href="#FE-08">FE-08</a> 캘린더</td><td><b><a class="tl todo" href="#INT-2">INT-2</a></b> 로드맵·자격증(10-30 금)</td></tr>
 <tr><td>W3</td><td>11-02 월 ~ 11-06 금</td><td><a class="tl todo" href="#OPS-02">OPS-02b</a> 배포·적재 · <a class="tl todo" href="#OPS-04">OPS-04</a> 시연 데이터 · <a class="tl todo" href="#DOC-01">DOC-01</a> 보고서</td><td><a class="tl todo" href="#FE-09">FE-09</a> 일정 모달 · <a class="tl todo" href="#INT-3">INT-3</a> e2e · <a class="tl todo" href="#DOC-01">DOC-01</a> 캡처</td><td><b><a class="tl todo" href="#INT-3">INT-3</a></b> 전체(11-03) · 11-05 버그 수정 · <b>11-06 제출</b></td></tr>
 <tr><td>W4</td><td>11-09 월 ~ 11-15 일</td><td><a class="tl todo" href="#BE-09">BE-09</a> 이수·진행률·자격증 상태</td><td><a class="tl todo" href="#FE-10">FE-10</a> 마이페이지 내 진행</td><td><b><a class="tl todo" href="#INT-4">INT-4</a></b>(11-14) · 11-12 본선 결과 → Phase 8 착수 여부</td></tr>
 <tr><td>W5</td><td>11-16 월 ~ 11-22 일</td><td><a class="tl todo" href="#BE-10">BE-10</a> 포트폴리오 PDF · (조건부) <a class="tl cond" href="#DATA-03">DATA-03</a> 타 학교</td><td><a class="tl todo" href="#FE-11">FE-11</a> PDF 저장 UI</td><td><b><a class="tl todo" href="#INT-5">INT-5</a></b>(11-21)</td></tr>
@@ -570,9 +570,9 @@ document.addEventListener("DOMContentLoaded", () => {
 <dt>완료 기준</dt><dd>커밋 <code>feat(web): FE-04 가입 — 인증번호 · 학과·입학년도 · 동의</code>.</dd>
 </dl></section>
 
-<section class="task dj st-review" id="FE-05" data-status="review" data-phase="1" data-phase-name="Phase 1 — 인증" data-phase-range="10-21 수 ~ 10-26 월" data-est-jp="0" data-est-dj="1.5" data-left-jp="0" data-left-dj="0">
-<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="리뷰 중" title="리뷰 중"><span class="tid">FE-05</span><h3>비밀번호 재설정 · 마이페이지 설정 탭</h3><span class="who dj">dj</span><span class="when">10-24 ~ 10-25 · 1.5일</span></header>
-<p class="stline"><span class="st review">리뷰 중</span>PR #58 리뷰 대기</p>
+<section class="task dj st-done" id="FE-05" data-status="done" data-phase="1" data-phase-name="Phase 1 — 인증" data-phase-range="10-21 수 ~ 10-26 월" data-est-jp="0" data-est-dj="1.5" data-left-jp="0" data-left-dj="0">
+<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" checked aria-label="완료" title="완료"><span class="tid">FE-05</span><h3>비밀번호 재설정 · 마이페이지 설정 탭</h3><span class="who dj">dj</span><span class="when">10-24 ~ 10-25 · 1.5일</span></header>
+<p class="stline"><span class="st done">완료</span>PR #58</p>
 <dl class="kv">
 <dt>파일</dt><dd><ul>
 <li><code>src/pages/ResetPasswordPage.tsx</code> — EmailStep·CodeStep을 <code>purpose="reset_password"</code>로 재사용 → 새 비밀번호 → <code>POST /auth/password/reset</code> → "바꿨어요. 다시 로그인해 주세요" → <code>/</code> + 로그인 모달.</li>
@@ -636,9 +636,9 @@ document.addEventListener("DOMContentLoaded", () => {
 <dt>완료 기준</dt><dd>전부 통과 + Pi 4에서 1장 처리 시간 · 메모리를 PR에 숫자로. 커밋 <code>feat(api): BE-12 학생 인증 — 서류 OCR · 가리기 · 관리자 승인</code>. 프론트 안내 이슈(FE-13)를 같은 때 올린다. <span class="small">(10-27: FE-13은 #51로 먼저 머지돼 안내 이슈는 생략)</span></dd>
 </dl></section>
 
-<section class="task st-review" id="BE-07" data-status="review" data-phase="2" data-phase-name="Phase 2 — 로드맵 · 자격증" data-phase-range="10-26 월 ~ 10-30 금" data-est-jp="2.5" data-est-dj="0" data-left-jp="0" data-left-dj="0">
-<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="리뷰 중" title="리뷰 중"><span class="tid">BE-07</span><h3>자격증 카드 · 상세 · 회차 · 검색</h3><span class="who jp">jp</span><span class="when">10-27 ~ 10-29 · 2.5일</span></header>
-<p class="stline"><span class="st review">리뷰 중</span>PR #56 리뷰 대기(dj 승인)</p>
+<section class="task st-done" id="BE-07" data-status="done" data-phase="2" data-phase-name="Phase 2 — 로드맵 · 자격증" data-phase-range="10-26 월 ~ 10-30 금" data-est-jp="2.5" data-est-dj="0" data-left-jp="0" data-left-dj="0">
+<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" checked aria-label="완료" title="완료"><span class="tid">BE-07</span><h3>자격증 카드 · 상세 · 회차 · 검색</h3><span class="who jp">jp</span><span class="when">10-27 ~ 10-29 · 2.5일</span></header>
+<p class="stline"><span class="st done">완료</span>PR #56</p>
 <dl class="kv">
 <dt>파일</dt><dd><ul>
 <li>만듦 <code>server/services/rounds.py</code> — <code>to_range(dr) -&gt; DateRange|None</code>(daterange <code>[a,b)</code> → <code>{start:a, end:b-1일}</code>) · <code>round_status(r, today) -&gt; Literal["upcoming","open","closed"]</code>(기준 접수 = <code>written_reg</code>, 없으면 <code>practical_reg</code>; today &lt; start → upcoming, start ≤ today ≤ end → open, 그 밖 closed, 둘 다 없으면 closed) · <code>rounds_for_cert(db, cert, year: int|None, upcoming: bool, today) -&gt; list[RoundOut]</code>(<code>cert_id</code> 지정 행이 있으면 <b>그것만</b> — 등급 공통 행과 합치지 않음(합치면 정보처리산업기사 3건 중복, 10-19 jp). 지정 행이 하나도 없을 때만: grade가 산업기사면 「기사」 등급 공통 행(<code>cert_id IS NULL</code>, qualgb "T", description에 "기사"), 기능사·그 외는 빈 목록(종목마다 회차가 달라 등급 회차를 쓸 수 없음); 시험 시작일 순; <code>upcoming</code>이면 접수 end ≥ today) · <code>next_round(rounds, today, written_passed: bool = False) -&gt; RoundBrief|None</code>(C19: 필기 접수 end ≥ today인 가장 이른 회차의 필기. 필기가 없는 종목(실기만)은 실기 접수 기준. <code>written_passed</code>면 실기 접수가 남은 회차도 후보 — 필기를 통과해야 실기를 볼 수 있다(jp 10-19). 필기 합격 유효기간(필기 면제)은 데이터에 없어 판정하지 않음).</li>
@@ -673,9 +673,9 @@ document.addEventListener("DOMContentLoaded", () => {
 <dt>완료 기준</dt><dd>커밋 <code>feat(web): FE-13 서류 인증 · 가입 학교 선택</code>. 구체 안내는 BE-12 서버 PR과 같이 올리는 이슈.</dd>
 </dl></section>
 
-<section class="task dj st-todo" id="FE-06" data-status="todo" data-phase="2" data-phase-name="Phase 2 — 로드맵 · 자격증" data-phase-range="10-26 월 ~ 10-30 금" data-est-jp="0" data-est-dj="2.5" data-left-jp="0" data-left-dj="2.5">
-<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="할 일" title="할 일"><span class="tid">FE-06</span><h3>로드맵 화면 (Figma 03a · 03b)</h3><span class="who dj">dj</span><span class="when">10-26 ~ 10-28 · 2.5일</span></header>
-<p class="stline"><span class="st todo">할 일</span></p>
+<section class="task dj st-done" id="FE-06" data-status="done" data-phase="2" data-phase-name="Phase 2 — 로드맵 · 자격증" data-phase-range="10-26 월 ~ 10-30 금" data-est-jp="0" data-est-dj="2.5" data-left-jp="0" data-left-dj="0">
+<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" checked aria-label="완료" title="완료"><span class="tid">FE-06</span><h3>로드맵 화면 (Figma 03a · 03b)</h3><span class="who dj">dj</span><span class="when">10-26 ~ 10-28 · 2.5일</span></header>
+<p class="stline"><span class="st done">완료</span>PR #61</p>
 <dl class="kv">
 <dt>파일</dt><dd><ul>
 <li><code>src/lib/terms.ts</code> — <code>termLabels(years: number): string[]</code>(<code>["1-1","1-2",…]</code> years×2) · <code>defaultTerm(me): string</code>(cur_year·cur_semester 있으면 그 학기, 없으면 "1-1").</li>
@@ -686,9 +686,9 @@ document.addEventListener("DOMContentLoaded", () => {
 <dt>완료 기준</dt><dd>커밋 <code>feat(web): FE-06 로드맵 — 선택 · 학기 칩 · 과목</code>.</dd>
 </dl></section>
 
-<section class="task dj st-todo" id="FE-07" data-status="todo" data-phase="2" data-phase-name="Phase 2 — 로드맵 · 자격증" data-phase-range="10-26 월 ~ 10-30 금" data-est-jp="0" data-est-dj="2.5" data-left-jp="0" data-left-dj="2.5">
-<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="할 일" title="할 일"><span class="tid">FE-07</span><h3>자격증 화면 (Figma 04)</h3><span class="who dj">dj</span><span class="when">10-28 ~ 10-30 · 2.5일</span></header>
-<p class="stline"><span class="st todo">할 일</span></p>
+<section class="task dj st-done" id="FE-07" data-status="done" data-phase="2" data-phase-name="Phase 2 — 로드맵 · 자격증" data-phase-range="10-26 월 ~ 10-30 금" data-est-jp="0" data-est-dj="2.5" data-left-jp="0" data-left-dj="0">
+<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" checked aria-label="완료" title="완료"><span class="tid">FE-07</span><h3>자격증 화면 (Figma 04)</h3><span class="who dj">dj</span><span class="when">10-28 ~ 10-30 · 2.5일</span></header>
+<p class="stline"><span class="st done">완료</span>PR #63</p>
 <dl class="kv">
 <dt>파일</dt><dd><ul>
 <li><code>src/pages/CertsPage.tsx</code> + <code>src/features/certs/{CertCardGrid,CertDetailPanel,EligibilityBlock,SubjectsBlock,RoundsTable}.tsx</code>, <code>src/components/CertCard.tsx</code>(Figma 5:109).</li>
@@ -711,7 +711,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <section class="task st-todo" id="BE-08" data-status="todo" data-phase="3" data-phase-name="Phase 3 — 캘린더" data-phase-range="10-29 목 ~ 11-03 화" data-est-jp="2" data-est-dj="0" data-left-jp="2" data-left-dj="0">
 <header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="할 일" title="할 일"><span class="tid">BE-08</span><h3>캘린더 일정 CRUD · 날짜별 겹침</h3><span class="who jp">jp</span><span class="when">10-29 ~ 10-31 · 2일</span></header>
-<p class="stline"><span class="st todo">할 일</span></p>
+<p class="stline"><span class="st todo">할 일</span>명세 보충 PR #65 리뷰 대기</p>
 <dl class="kv">
 <dt>파일</dt><dd><ul>
 <li>만듦 <code>server/services/calendar.py</code> — <code>@dataclass EventSpan(period: tuple[date, date]|None, key_date: date|None)</code> · <code>day_loads(events: Iterable[EventSpan], start: date, end: date) -&gt; list[DayLoad]</code>(순수: 날짜마다 <code>load</code> = period가 덮는 수(양끝 포함), <code>level = min(load, 4)</code>, <code>key_dates</code> = key_date가 그날인 수; B3) · <code>default_key_date(round, phase) -&gt; date|None</code>(그 phase 시험 시작일) · <code>key_date_in_round(round, phase, d) -&gt; bool</code> · <code>default_title(cert) -&gt; str</code>(<code>f"{cert.name} 준비"</code>) · <code>validate_event(body, cert, round) -&gt; dict</code>(명세 규칙 → <code>VALIDATION_FAILED</code> fields: <code>period.end</code> "종료일이 시작일보다 빠릅니다." · <code>title</code> "프로젝트 이름을 적어 주세요." · <code>period</code> "기간이나 날짜 중 하나는 필요해요." · <code>round_phase</code> "회차를 고르면 필기/실기를 정해 주세요.").</li>
@@ -727,9 +727,9 @@ document.addEventListener("DOMContentLoaded", () => {
 <dt>완료 기준</dt><dd>커밋 <code>feat(api): BE-08 캘린더 일정 · 날짜별 겹침</code>.</dd>
 </dl></section>
 
-<section class="task dj st-todo" id="FE-08" data-status="todo" data-phase="3" data-phase-name="Phase 3 — 캘린더" data-phase-range="10-29 목 ~ 11-03 화" data-est-jp="0" data-est-dj="2" data-left-jp="0" data-left-dj="2">
-<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="할 일" title="할 일"><span class="tid">FE-08</span><h3>캘린더 화면 (Figma 05)</h3><span class="who dj">dj</span><span class="when">10-30 ~ 11-01 · 2일</span></header>
-<p class="stline"><span class="st todo">할 일</span></p>
+<section class="task dj st-done" id="FE-08" data-status="done" data-phase="3" data-phase-name="Phase 3 — 캘린더" data-phase-range="10-29 목 ~ 11-03 화" data-est-jp="0" data-est-dj="2" data-left-jp="0" data-left-dj="0">
+<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" checked aria-label="완료" title="완료"><span class="tid">FE-08</span><h3>캘린더 화면 (Figma 05)</h3><span class="who dj">dj</span><span class="when">10-30 ~ 11-01 · 2일</span></header>
+<p class="stline"><span class="st done">완료</span>PR #64</p>
 <dl class="kv">
 <dt>파일</dt><dd><ul>
 <li><code>src/lib/calendar.ts</code> — <code>monthGrid(year: number, month: number): { from: string; to: string; weeks: string[][] }</code>(ISO 날짜, 일요일 시작 6주, from = 1일 당일 또는 그 전 일요일, to = from+41일; C12) · <code>heatClass(level: 0|1|2|3|4): string</code>(0 투명 → 1~4는 <code>bg-heat-1</code>~<code>bg-heat-4</code> 토큰, <b>4단계만</b> 글자색 반전 — DES-01에서 3단계 흰 글씨는 대비가 약해 바꿈) · <code>eventsByDay(events, days): Map&lt;string, Event[]&gt;</code>.</li>
