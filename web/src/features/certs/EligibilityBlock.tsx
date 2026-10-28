@@ -24,7 +24,7 @@ export function EligibilityBlock({ e }: { e: Eligibility }) {
           <ul aria-label="응시 경로" className="mt-2 flex flex-col gap-1.5">
             {e.paths.map((p, i) => (
               <li key={i} className="flex gap-2 leading-[1.5]">
-                <span className="mt-0.5 h-fit shrink-0 rounded bg-panel px-1.5 py-0.5 text-[11px] font-bold text-muted ring-1 ring-line">{KIND[p.kind]}</span>
+                <span className="mt-0.5 h-fit min-w-14 shrink-0 rounded bg-panel px-1.5 py-0.5 text-center text-[11px] font-bold text-muted ring-1 ring-line">{KIND[p.kind]}</span>
                 <span className="text-ink">
                   {p.label}
                   {!p.judgeable && <span className="ml-1 text-[11px] text-muted">(안내만)</span>}
