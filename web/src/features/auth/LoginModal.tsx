@@ -10,9 +10,17 @@ import { formatWait, useCountdown } from "@/lib/useCountdown";
 // Figma 01b. 로그인 = 이메일 + 비밀번호 (A1 · C32 개인 이메일). 성공하면 RedirectIfAuthed가 ?next 또는 /roadmap으로 보낸다.
 type Fields = Partial<Record<"email" | "password", string>>;
 
-export function LoginModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+type Props = {
+  open: boolean;
+  onClose: () => void;
+  /** 다른 화면에서 넘겨준 안내 — 비밀번호 재설정 뒤 "새 비밀번호로 로그인해 주세요" */
+  notice?: string | null;
+  defaultEmail?: string;
+};
+
+export function LoginModal({ open, onClose, notice = null, defaultEmail = "" }: Props) {
   const login = useLogin();
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(defaultEmail);
   const [password, setPassword] = useState("");
   const [fields, setFields] = useState<Fields>({});
   const [error, setError] = useState<string | null>(null);
@@ -49,6 +57,11 @@ export function LoginModal({ open, onClose }: { open: boolean; onClose: () => vo
   return (
     <Modal open={open} onClose={onClose} title="로그인" width={420}>
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+        {notice && (
+          <p role="status" className="rounded-lg bg-good-soft px-3.5 py-2.5 text-sm text-good">
+            {notice}
+          </p>
+        )}
         <Field id="login-email" label="이메일" error={fields.email}>
           {(p) => (
             <input {...p} type="email" inputMode="email" autoComplete="username" placeholder="name@example.com" value={email} onChange={(e) => setEmail(e.target.value)} data-autofocus />

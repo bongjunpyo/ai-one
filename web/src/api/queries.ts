@@ -173,6 +173,32 @@ export function useLogout() {
   });
 }
 
+/** 비밀번호 재설정 (로그인 전, purpose=reset_password의 verify_token). 서버가 다른 기기 세션도 끊는다. */
+export function useResetPassword() {
+  return useMutation({
+    mutationFn: (body: Body<"resetPassword">) => api<void>("/auth/password/reset", { method: "POST", body }),
+  });
+}
+
+/** 비밀번호 변경 (로그인 상태). 현재 비밀번호가 틀리면 401 INVALID_CREDENTIALS — 세션은 그대로다. */
+export function useChangePassword() {
+  return useMutation({
+    mutationFn: (body: Body<"changePassword">) => api<void>("/me/password", { method: "PUT", body }),
+  });
+}
+
+/** 탈퇴 — 내 데이터 전부 삭제(결정 41). 성공하면 화면의 세션과 캐시를 비운다. */
+export function useDeleteMe() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Body<"deleteMe">) => api<void>("/me", { method: "DELETE", body }),
+    onSuccess: () => {
+      qc.clear();
+      qc.setQueryData(qk.me, null);
+    },
+  });
+}
+
 export function usePatchMe() {
   const qc = useQueryClient();
   return useMutation({

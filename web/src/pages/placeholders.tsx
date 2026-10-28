@@ -11,11 +11,9 @@ function Stub({ title, task, children }: { title: string; task: string; children
   );
 }
 
-export const ResetPasswordPage = () => <Stub title="비밀번호 재설정" task="FE-05" />;
 export const RoadmapPage = () => <Stub title="로드맵" task="FE-06" />;
 export const CertsPage = () => <Stub title="자격증" task="FE-07" />;
 export const CalendarPage = () => <Stub title="캘린더" task="FE-08" />;
-export const MyPage = () => <Stub title="마이페이지" task="FE-05" />;
 export function NotFoundPage() {
   return (
     <section className="mx-auto max-w-[1200px] px-4 py-24 text-center">
