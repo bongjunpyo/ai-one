@@ -48,6 +48,8 @@ describe("헤더", () => {
     const header = await screen.findByRole("banner");
     expect(within(header).getByRole("button", { name: "로그인" })).toBeInTheDocument();
     expect(within(header).queryByRole("link", { name: "로드맵" })).toBeNull();
+    // 탭이 없으면 메뉴 줄 자체를 만들지 않는다 — 좁은 화면에서 빈 둘째 줄이 생기지 않게
+    expect(within(header).queryByRole("navigation", { name: "주요 메뉴" })).toBeNull();
   });
 
   test("로그인: 로드맵·자격증·캘린더 탭 + 마이페이지 + 로그아웃, 지금 탭에 aria-current", async () => {
