@@ -1,4 +1,4 @@
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
@@ -18,5 +18,7 @@ export default defineConfig({
     globals: true,
     setupFiles: ["src/test/setup.ts"],
     css: false,
+    // e2e/*.spec.ts는 Playwright 몫(npm run e2e) — vitest가 집어 가지 않게
+    exclude: [...configDefaults.exclude, "e2e/**"],
   },
 });

@@ -12,6 +12,7 @@
     "format": "prettier --write .",
     "gen:api": "openapi-typescript ../docs/api/openapi.yaml -o src/api/schema.d.ts",
     "e2e": "playwright test",
+    "e2e:mock": "playwright test --config playwright.mock.config.ts",
     "dev:mock": "vite --mode mock",
     "mock:data": "node scripts/build-mock-data.mjs"
   },
