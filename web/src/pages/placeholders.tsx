@@ -11,7 +11,6 @@ function Stub({ title, task, children }: { title: string; task: string; children
   );
 }
 
-export const RoadmapPage = () => <Stub title="로드맵" task="FE-06" />;
 export const CertsPage = () => <Stub title="자격증" task="FE-07" />;
 export const CalendarPage = () => <Stub title="캘린더" task="FE-08" />;
 export function NotFoundPage() {
