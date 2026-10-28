@@ -48,7 +48,7 @@ describe("1단계 · 이메일", () => {
     renderRoute("/signup");
     expect(await screen.findByRole("heading", { name: "이메일로 가입" })).toBeInTheDocument();
     await toCodeStep(user, "kim@gmail.com");
-    expect(screen.getByText(/kim@gmail\.com로 6자리 인증번호를 보냈어요\. 3분 안에/)).toBeInTheDocument();
+    expect(screen.getByText(/kim@gmail\.com 주소로 6자리 인증번호를 보냈어요\. 3분 안에/)).toBeInTheDocument();
     expect(screen.queryByText(/확인했어요/)).toBeNull();
   });
 

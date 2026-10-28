@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from "react-router";
+import { Link, useLocation, useSearchParams } from "react-router";
 import { LoginModal } from "@/features/auth/LoginModal";
 import { cx } from "@/lib/cx";
 
@@ -18,6 +18,8 @@ const PREVIEW = [
 
 export function IntroPage() {
   const [sp, setSp] = useSearchParams();
+  // 비밀번호 재설정 뒤 넘어온 안내 · 이메일 (주소에는 남기지 않는다)
+  const passed = (useLocation().state ?? {}) as { notice?: string; email?: string };
   const loginOpen = sp.get("login") === "1";
   const closeLogin = () => {
     const next = new URLSearchParams(sp);
@@ -112,7 +114,7 @@ export function IntroPage() {
         </div>
       </footer>
 
-      <LoginModal open={loginOpen} onClose={closeLogin} />
+      <LoginModal open={loginOpen} onClose={closeLogin} notice={passed.notice} defaultEmail={passed.email} />
     </>
   );
 }

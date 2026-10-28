@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "react-router";
 import { ApiError } from "@/api/client";
-import { useSendEmailCode, type SendCodeResult } from "@/api/queries";
+import { useSendEmailCode, type SendCodeBody, type SendCodeResult } from "@/api/queries";
 import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
 import { formatClock, useCountdown } from "@/lib/useCountdown";
 
-// Figma 06a. 본인 메일인지 인증번호로 확인한다 (명세 POST /auth/email/code, purpose=signup).
+// Figma 06a · 07. 본인 메일인지 인증번호로 확인한다 (명세 POST /auth/email/code — 가입 signup · 비밀번호 재설정 reset_password).
 // C32 — 아무 이메일(로그인 아이디). 학교는 3단계에서 고르고 가입 뒤 서류로 확인한다.
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -16,9 +16,12 @@ type Props = {
   /** 뒤 단계에서 돌아왔을 때의 안내 (인증번호 만료 · 인증 시간 지남) */
   notice: string | null;
   onSent: (email: string, r: SendCodeResult) => void;
+  /** 가입(signup) · 비밀번호 재설정(reset_password) */
+  purpose?: SendCodeBody["purpose"];
+  hint?: string;
 };
 
-export function EmailStep({ email, onEmailChange, notice, onSent }: Props) {
+export function EmailStep({ email, onEmailChange, notice, onSent, purpose = "signup", hint = "로그인 아이디가 돼요. 자주 쓰는 메일이면 돼요." }: Props) {
   const send = useSendEmailCode();
   const [fieldError, setFieldError] = useState<string>();
   const [alert, setAlert] = useState<ReactNode>(null);
@@ -31,10 +34,10 @@ export function EmailStep({ email, onEmailChange, notice, onSent }: Props) {
     e.preventDefault();
     const v = email.trim();
     setAlert(null);
-    setFieldError(!v ? "학교 이메일을 입력해 주세요." : !EMAIL_RE.test(v) ? "이메일 형식이 아니에요." : undefined);
+    setFieldError(!v ? "이메일을 입력해 주세요." : !EMAIL_RE.test(v) ? "이메일 형식이 아니에요." : undefined);
     if (!v || !EMAIL_RE.test(v)) return;
     send.mutate(
-      { email: v, purpose: "signup" },
+      { email: v, purpose },
       {
         onSuccess: (r) => onSent(v, r),
         onError: (err) => {
@@ -65,7 +68,7 @@ export function EmailStep({ email, onEmailChange, notice, onSent }: Props) {
           {notice}
         </p>
       )}
-      <Field id="signup-email" label="이메일" hint="로그인 아이디가 돼요. 자주 쓰는 메일이면 돼요." error={fieldError}>
+      <Field id={`${purpose}-email`} label="이메일" hint={hint} error={fieldError}>
         {(p) => (
           <input
             {...p}
