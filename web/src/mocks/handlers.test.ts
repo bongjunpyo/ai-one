@@ -19,6 +19,19 @@ beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
 afterAll(() => server.close());
 beforeEach(() => resetMockDb());
 
+describe("자격증 공통 자료는 로그인 없이 (C24)", () => {
+  test("검색 · 상세 · 회차 200 — 로그인 전 상세는 학교 자료(연결 과목)를 빼고 준다", async () => {
+    expect((await call("/certs?q=정보처리")).status).toBe(200);
+    expect((await call("/certs/qnet-2290/rounds?year=2026")).status).toBe(200);
+    const anon = await call("/certs/qnet-2290?dept_id=mjc-itc&entry_year=2026");
+    expect(anon.status).toBe(200);
+    expect(anon.body.subjects.written.every((s: { linked_courses: unknown[] }) => s.linked_courses.length === 0)).toBe(true);
+    await login();
+    const mine = await call("/certs/qnet-2290?dept_id=mjc-itc&entry_year=2026");
+    expect(mine.body.subjects.written.some((s: { linked_courses: unknown[] }) => s.linked_courses.length > 0)).toBe(true);
+  });
+});
+
 describe("인증", () => {
   test("로그인 전 /me → 401 UNAUTHENTICATED", async () => {
     expect(await call("/me")).toMatchObject({ status: 401, body: { error: { code: "UNAUTHENTICATED" } } });
