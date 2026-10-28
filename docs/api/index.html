@@ -98,9 +98,9 @@
 <tr><td rowspan="3">04 자격증</td><td>학과·직무 선택 (03과 같음)</td><td><span class="GET">GET</span> <code>/depts/{dept_id}/certs?job=</code> → 자격증 카드</td></tr>
 <tr><td>카드 클릭 → 응시 요건 · 과목 · 접수일자</td><td><span class="GET">GET</span> <code>/certs/{cert_id}?dept_id=&amp;job=</code></td></tr>
 <tr><td>"캘린더에 추가"</td><td><span class="POST">POST</span> <code>/me/events</code> <code>{kind:"cert", cert_id, round_id, round_phase}</code></td></tr>
-<tr><td rowspan="3">05 캘린더</td><td>월 이동</td><td><span class="GET">GET</span> <code>/me/events?from=&amp;to=</code> → <code>events</code> + 날짜별 <code>days[].level</code>(색 진하기 0~4)</td></tr>
+<tr><td rowspan="3">05 캘린더</td><td>월 이동</td><td><span class="GET">GET</span> <code>/me/events?from=&amp;to=&amp;kind=</code> → <code>events</code> + 날짜별 <code>days[].level</code>(색 진하기 0~4). 종류 필터를 주면 진하기도 그 종류로만</td></tr>
 <tr><td>일정 추가 — 자격증: 자격증 고르기 → 회차 고르기 / 프로젝트: 기간·마감일</td><td><span class="GET">GET</span> <code>/certs?q=</code> · <span class="GET">GET</span> <code>/certs/{cert_id}/rounds?upcoming=true</code> → <span class="POST">POST</span> <code>/me/events</code></td></tr>
-<tr><td>일정 수정·삭제</td><td><span class="PATCH">PATCH</span> / <span class="DELETE">DELETE</span> <code>/me/events/{event_id}</code></td></tr>
+<tr><td>일정 수정·삭제</td><td><span class="PATCH">PATCH</span> / <span class="DELETE">DELETE</span> <code>/me/events/{event_id}</code> — 수정은 바뀐 결과에 추가와 같은 규칙. 회차를 바꾸고 응시일을 안 보내면 새 회차 시험 시작일로</td></tr>
 </table></div>
 
 <!-- ───────────────────────── 2 -->
@@ -135,7 +135,7 @@
 <tr><td>400</td><td class="m">WEAK_PASSWORD · CONSENT_REQUIRED</td><td>비밀번호 규칙(8~64자, 영문·숫자·특수문자 <code>!@#$%^&amp;*</code> 각 1개 이상 · 이 밖의 문자는 안 됨, C30) · 개인정보 동의 안 함</td></tr>
 <tr><td>400</td><td class="m">INVALID_SCHOOL · INVALID_DEPT · INVALID_JOB · INVALID_ENTRY_YEAR</td><td>가입할 수 없는 학교(C32) · 세션(가입이면 고른) 학교에 없는 학과 · 그 학과에 없는 직무 · 교육과정 없는 연도</td></tr>
 <tr><td>400</td><td class="m">DOC_UNREADABLE · DOC_FACE_NOT_FOUND · FILE_TYPE</td><td>서류 글자를 거의 못 읽음 · 학생증인데 얼굴을 못 찾음(가리지 못한 채 저장하지 않으려고 거절) · JPEG·PNG 아님 — 모두 저장 안 함, 다시 찍어 내면 됨 (C34)</td></tr>
-<tr><td>400</td><td class="m">INVALID_CERT · INVALID_ROUND · DATE_OUTSIDE_ROUND</td><td>캘린더: 없는 자격 · 그 자격의 회차가 아님 · 응시일이 회차 시험기간 밖</td></tr>
+<tr><td>400</td><td class="m">INVALID_CERT · INVALID_ROUND · DATE_OUTSIDE_ROUND</td><td>캘린더: 없는 자격 · 그 자격의 회차가 아님(<code>cert_id</code> 없이 <code>round_id</code>만 보낸 것 포함) · 응시일이 회차 시험기간 밖</td></tr>
 <tr><td>400</td><td class="m">RANGE_TOO_LONG · UNKNOWN_COURSE</td><td>캘린더 조회 92일 초과 · 없는 course_id</td></tr>
 <tr><td>401</td><td class="m">UNAUTHENTICATED · TOKEN_EXPIRED · REFRESH_INVALID</td><td>쿠키 없음 · access 만료 · refresh 만료/폐기</td></tr>
 <tr><td>401</td><td class="m">INVALID_CREDENTIALS · VERIFY_TOKEN_INVALID</td><td>이메일·비밀번호 틀림(어느 쪽인지 안 알려 줌) · 인증 토큰 만료/위조</td></tr>
@@ -169,7 +169,7 @@
 <tr><th>#</th><th>내용</th><th>이유</th></tr>
 <tr><td>B1</td><td><b>응시 요건은 안내</b>(판정 아님): 등급별 경로 전부(DB <code>grade_eligibility</code> — Q-Net 원문 paths·definitions · summary · source_url·checked_at, jp 최종 10-19) + Q-Net '관련학과' 원문(<code>related_depts</code>). 경로마다 <code>kind</code>·<code>judgeable</code>. <code>judged: false</code></td><td>10-19 jp 대조: 기능사 제한 없음 · 산업기사 8경로 · 기사 10경로(전문대 졸업(예정)만으로는 기사 응시 불가). 학생별 "언제부터 응시 가능"은 엔진 D(<code>/me/recommendations</code>)에서 — "전 과정의 1/2 이상 이수자" 정의는 Q-Net 확인 전</td></tr>
 <tr><td>B2</td><td>인증 세부: access 15분 / refresh 14일 회전, 로그인 5회 실패 15분 잠금, 비밀번호 재설정·변경 시 다른 기기 로그아웃, 비밀번호 해시는 argon2id</td><td>v2 §10 세션 규칙 계승</td></tr>
-<tr><td>B3</td><td><b>색 진하기</b> = 그날을 기간(공부기간·프로젝트 기간)으로 덮는 일정 수 <code>load</code>, <code>level = min(load, 4)</code>. 응시일·마감일은 진하기에 안 넣고 마커(<code>key_dates</code>)</td><td>Figma CalendarDay Heat 0~4와 1:1. 규칙을 서버 한 곳에 둬서 테스트 가능</td></tr>
+<tr><td>B3</td><td><b>색 진하기</b> = 그날을 기간(공부기간·프로젝트 기간)으로 덮는 일정 수 <code>load</code>, <code>level = min(load, 4)</code>. 응시일·마감일은 진하기에 안 넣고 마커(<code>key_dates</code>). 종류 필터(<code>kind</code>)를 주면 그 종류 일정으로만 센다</td><td>Figma CalendarDay Heat 0~4와 1:1. 규칙을 서버 한 곳에 둬서 테스트 가능</td></tr>
 <tr><td>B4</td><td>로드맵은 학기 전부를 한 번에 응답, 학기 칩 클릭은 호출 없음</td><td>학과당 과목 수십 개라 작음. 칩 누를 때마다 기다리지 않음</td></tr>
 <tr><td>B5</td><td>교육과정 연도(<code>entry_year</code>) 기본값: 내 학과면 내 입학년도, 아니면 최신. 그 연도가 없으면 가장 가까운 이전 연도. 응답에 실제 쓴 연도 + 고를 수 있는 연도 목록</td><td>교육과정은 입학년도별(2024~2026)</td></tr>
 <tr><td>B6</td><td>학기 칩 범위 = <code>departments.years</code> (3년제 3-2, 2년제 2-2, 전공심화 1년 1-2). 과목 없는 학기도 빈 칩</td><td>Figma 03a(3년제)·03b(2년제)</td></tr>

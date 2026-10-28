@@ -6,3 +6,6 @@ test-results/
 .env.local
 .env.*.local
 *.tsbuildinfo
+
+# wrangler pages dev(OPS-03 로컬 확인)가 만드는 캐시
+.wrangler/
