@@ -7,12 +7,13 @@ import { PageStatus } from "@/components/PageStatus";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { DayPanel } from "@/features/calendar/DayPanel";
+import { EventModal, type AddInit } from "@/features/calendar/EventModal";
 import { Legend } from "@/features/calendar/Legend";
 import { eventsByDay, monthGrid, monthOf, parseMonth, shiftMonth, todayISO, weekday } from "@/lib/calendar";
 import { cx } from "@/lib/cx";
 
 // Figma 05 — 캘린더 (계획서 FE-08 · C12 · 명세 B3). 월 · 종류는 주소(?month=2026-11&kind=cert)가 정본.
-// 일정 추가 · 수정 창은 FE-09 — 이 화면은 ?add= · ?edit= 로 연다(자격증 화면 "캘린더에 추가"도 ?add=cert&cert_id&round_id).
+// 일정 추가 · 수정 창(FE-09)은 ?add= · ?edit= 로 연다(자격증 화면 "캘린더에 추가"도 ?add=cert&cert_id&round_id).
 const KINDS = [
   { key: null, label: "전체" },
   { key: "cert", label: "자격증" },
@@ -54,6 +55,7 @@ export function CalendarPage() {
   };
   const closeModal = () => set(Object.fromEntries(MODAL_KEYS.map((key) => [key, null])));
   const modal = sp.has("edit") ? "edit" : sp.has("add") ? "add" : null;
+  const editing = modal === "edit" ? q.data?.events.find((e) => String(e.event_id) === sp.get("edit")) : undefined;
   const [y, m] = ym.split("-").map(Number);
 
   return (
@@ -160,8 +162,10 @@ export function CalendarPage() {
 
       <p className="text-xs text-muted">내가 직접 입력한 일정이에요. 시험 날짜는 Q-Net 공고로 다시 확인하세요 · 학교 공식 문서가 아니에요.</p>
 
-      <Modal open={modal !== null} onClose={closeModal} title={modal === "edit" ? "일정 수정" : "일정 추가"}>
-        <p className="mt-3 text-[15px] text-muted">일정 추가 · 수정 창은 준비 중이에요 (FE-09).</p>
+      {modal === "add" && <EventModal mode="add" init={addInit(sp)} today={today} onClose={closeModal} />}
+      {modal === "edit" && editing && <EventModal mode="edit" event={editing} today={today} onClose={closeModal} />}
+      <Modal open={modal === "edit" && !editing && !q.isPending} onClose={closeModal} title="일정 수정">
+        <p className="text-[15px] text-muted">이 달 캘린더에서 그 일정을 찾을 수 없어요.</p>
       </Modal>
     </section>
   );
@@ -180,6 +184,19 @@ function MonthButton({ dir, onClick }: { dir: -1 | 1; onClick: () => void }) {
       </svg>
     </button>
   );
+}
+
+/** ?add=cert|project&cert_id&round_id&phase&date → 일정 추가 창의 처음 값 */
+function addInit(sp: URLSearchParams): AddInit {
+  const phase = sp.get("phase");
+  const date = sp.get("date");
+  return {
+    kind: sp.get("add") === "project" ? "project" : "cert",
+    certId: sp.get("cert_id"),
+    roundId: Number(sp.get("round_id")) || null,
+    phase: phase === "written" || phase === "practical" ? phase : null,
+    date: date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null,
+  };
 }
 
 function cellLabel(d: string, load: number, dues: CalendarEvent[], isToday: boolean) {
