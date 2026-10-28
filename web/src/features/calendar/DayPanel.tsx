@@ -1,0 +1,116 @@
+import { useId, useState } from "react";
+import { useDeleteEvent } from "@/api/queries";
+import type { CalendarEvent, DayLoad } from "@/api/types";
+import { Button } from "@/components/ui/Button";
+import { dotClass } from "@/components/EventChip";
+import { dayTitle, daysBetween, md } from "@/lib/calendar";
+import { cx } from "@/lib/cx";
+
+// Figma 05 옆 패널 — 고른 날에 걸친 일정(기간이 덮거나 그날이 응시일 · 마감일). 연필은 수정 창(FE-09), 휴지통은 그 자리에서 한 번 더 묻는다.
+type Props = {
+  date: string;
+  day: DayLoad | undefined;
+  events: CalendarEvent[];
+  today: string;
+  onAdd: (date: string) => void;
+  onEdit: (e: CalendarEvent) => void;
+};
+
+/** "국가기술자격 기사 (2026년도 제3회)" → "2026년도 제3회 · 실기" */
+export function roundText(r: NonNullable<CalendarEvent["round"]>) {
+  const label = r.label.match(/\((\d{4}년도? 제\d+회)\)/)?.[1] ?? r.label;
+  return `${label} · ${r.phase === "written" ? "필기" : "실기"}`;
+}
+
+export function DayPanel({ date, day, events, today, onAdd, onEdit }: Props) {
+  const id = useId();
+  const [confirm, setConfirm] = useState<number | null>(null);
+  const del = useDeleteEvent();
+  const counts = day && (day.load || day.key_dates) ? [`겹친 기간 ${day.load}개`, day.key_dates ? `응시일·마감일 ${day.key_dates}개` : null].filter(Boolean).join(" · ") : null;
+
+  return (
+    <section aria-labelledby={id} className="flex flex-col gap-3 rounded-2xl border border-line bg-panel p-5 sm:p-6">
+      <div>
+        <h2 id={id} className="text-lg font-bold text-ink">
+          {dayTitle(date)}
+        </h2>
+        <p className="text-[13px] text-muted">{events.length ? counts : "이 날 일정이 없어요."}</p>
+      </div>
+      {events.length > 0 && (
+        <ul aria-label="이 날 일정" className="flex flex-col divide-y divide-line">
+          {events.map((e) =>
+            confirm === e.event_id ? (
+              <li key={e.event_id} className="flex flex-col gap-2 py-3">
+                <p className="text-sm text-ink">
+                  ‘<b>{e.title}</b>’ 일정을 삭제할까요?
+                </p>
+                {del.isError && <p className="text-[13px] text-bad">삭제하지 못했어요. 다시 시도해 주세요.</p>}
+                <div className="flex gap-2">
+                  <Button size="sm" variant="secondary" onClick={() => setConfirm(null)}>
+                    취소
+                  </Button>
+                  <Button size="sm" variant="danger" loading={del.isPending} onClick={() => del.mutate(e.event_id, { onSuccess: () => setConfirm(null) })}>
+                    삭제
+                  </Button>
+                </div>
+              </li>
+            ) : (
+              <EventItem key={e.event_id} e={e} date={date} today={today} onEdit={() => onEdit(e)} onDelete={() => (del.reset(), setConfirm(e.event_id))} />
+            ),
+          )}
+        </ul>
+      )}
+      <Button variant="secondary" size="sm" className="h-10" onClick={() => onAdd(date)}>
+        + 이 날에 일정 추가
+      </Button>
+    </section>
+  );
+}
+
+function EventItem({ e, date, today, onEdit, onDelete }: { e: CalendarEvent; date: string; today: string; onEdit: () => void; onDelete: () => void }) {
+  const cert = e.kind === "cert";
+  const keyName = cert ? "응시일" : "마감일";
+  const left = e.key_date ? daysBetween(today, e.key_date) : -1;
+  return (
+    <li className="flex gap-2.5 py-3">
+      <span aria-hidden className={cx("mt-1.5 size-2.5 shrink-0 rounded-full", dotClass(e.kind))} />
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <p className="flex flex-wrap items-center gap-1.5 text-sm font-bold text-ink">
+          {e.title}
+          {e.key_date === date && (
+            <span className={cx("rounded px-1.5 text-[11px]", cert ? "bg-accent-soft text-accent" : "bg-project-soft text-project")}>{keyName}</span>
+          )}
+        </p>
+        {/* 줄은 " · "에서만 바꾼다 — "응시일 / 11.28"처럼 끊기지 않게 */}
+        <p className="text-[12px] text-muted">
+          {e.period && (
+            <span className="whitespace-nowrap">
+              {cert ? "공부" : "기간"} {md(e.period.start)} ~ {md(e.period.end)}
+            </span>
+          )}
+          {e.period && e.key_date && " · "}
+          {e.key_date && (
+            <span className="whitespace-nowrap">
+              {keyName} {md(e.key_date)}
+              {left >= 0 && <span className={cx("ml-1 font-bold", cert ? "text-accent" : "text-project")}>{left === 0 ? "D-day" : `D-${left}`}</span>}
+            </span>
+          )}
+        </p>
+        {cert && <p className="text-[12px] text-muted">{e.round ? roundText(e.round) : "회차 없이 직접 입력"}</p>}
+        {e.memo && <p className="truncate text-[12px] text-ink/80">메모 · {e.memo}</p>}
+      </div>
+      <span className="flex shrink-0 gap-0.5 text-muted">
+        <button type="button" onClick={onEdit} aria-label={`${e.title} 수정`} className="grid size-8 place-items-center rounded-md hover:bg-bg hover:text-ink focus-visible:outline-2 focus-visible:outline-accent">
+          <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
+        </button>
+        <button type="button" onClick={onDelete} aria-label={`${e.title} 삭제`} className="grid size-8 place-items-center rounded-md hover:bg-bg hover:text-bad focus-visible:outline-2 focus-visible:outline-accent">
+          <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" />
+          </svg>
+        </button>
+      </span>
+    </li>
+  );
+}

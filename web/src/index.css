@@ -25,6 +25,9 @@
   --color-heat-2: #9fc7b6;
   --color-heat-3: #5f9c86;
   --color-heat-4: #2c5a4e;
+  /* 프로젝트 일정(마감일 칩 · 점). 자격증은 accent */
+  --color-project: #a14f15;
+  --color-project-soft: #f8e9dc;
 }
 
 html {

@@ -1,5 +1,5 @@
 // TanStack Query 훅. 경로·모양은 docs/api/openapi.yaml(→ schema.d.ts)이 정본이다.
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, ApiError, qs } from "./client";
 import type {
   CalendarEvent, CertBrief, CertCard, CertDetail, DayLoad, Dept, EventInput, EventPatch, Job, Me, MyVerification, Roadmap, Round, operations,
@@ -119,10 +119,12 @@ export function useCertSearch(q: string) {
   });
 }
 
+/** 월 화면 일정 + 날짜별 겹침. 달을 넘기는 동안 이전 달을 그대로 보여 준다(깜빡임 없이). */
 export function useEvents(p: EventsParams) {
   return useQuery({
     queryKey: qk.events(p),
     queryFn: () => api<EventsResponse>(`/me/events${qs({ from: p.from, to: p.to, kind: p.kind })}`),
+    placeholderData: keepPreviousData,
   });
 }
 
