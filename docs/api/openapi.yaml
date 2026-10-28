@@ -718,6 +718,7 @@ paths:
         - load = 그날을 `period`로 덮는 일정 수 (공부기간·프로젝트 기간)
         - level = min(load, 4) → Figma CalendarDay Heat 0~4
         - 응시일·마감일(`key_date`)은 load에 넣지 않고 `key_dates`로 따로 센다 → 날짜 칸 마커
+        - `kind`를 주면 `events`와 `days` 모두 그 종류 일정으로만 센다(종류 필터를 바꾸면 색 진하기도 바뀐다)
       parameters:
         - name: from
           in: query
@@ -755,8 +756,10 @@ paths:
       tags: [calendar]
       summary: 일정 추가 (자격증 / 프로젝트)
       description: |
-        - 자격증(`cert`): `period` = 공부기간, `key_date` = 응시일. 자격증은 `cert_id`(목록에서 고름) 또는 `title`(직접 입력) 중 하나 이상.
+        - 자격증(`cert`): `period` = 공부기간, `key_date` = 응시일. 자격증은 `cert_id`(목록에서 고름) 또는 `title`(직접 입력) 중 하나 이상
+          (둘 다 없으면 `VALIDATION_FAILED`, `fields.title`).
           `round_id` + `round_phase`를 주면 `key_date`를 안 보내도 그 회차 시험 시작일로 채운다. 보내면 시험 기간 안이어야 한다(CBT 상시 회차 대비).
+          `round_id`는 `cert_id`와 함께 보내고 그 자격증의 회차여야 한다(아니면 `INVALID_ROUND`). 회차에 그 단계 시험일이 없으면 `key_date`는 채우지 않는다.
         - 프로젝트(`project`): `title` 필수. `period` = 프로젝트 기간, `key_date` = 마감일.
         - 둘 다 `period`와 `key_date` 중 하나 이상 필요. `period.end ≥ period.start`.
         자격증 카드의 "캘린더에 추가"도 이 API를 쓴다(`cert_id`, `round_id` 채워서).
@@ -780,12 +783,17 @@ paths:
       operationId: updateEvent
       tags: [calendar]
       summary: 일정 수정 (보낸 필드만, null이면 지움)
+      description: |
+        보낸 필드만 바꾸고 `null`이면 지운다. 바뀐 결과에 `POST`와 같은 규칙을 다시 적용한다.
+        `round_id`·`round_phase`를 바꾸면서 `key_date`를 안 보내면 새 회차 시험 시작일로 다시 채운다. `kind`는 바꿀 수 없다.
       requestBody:
         required: true
         content: { application/json: { schema: { $ref: '#/components/schemas/EventPatch' } } }
       responses:
         '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Event' } } } }
-        '400': { $ref: '#/components/responses/BadRequest' }
+        '400':
+          description: '`VALIDATION_FAILED` (fields에 이유) · `INVALID_CERT` · `INVALID_ROUND` · `DATE_OUTSIDE_ROUND`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '404': { $ref: '#/components/responses/NotFound' }
     delete:
