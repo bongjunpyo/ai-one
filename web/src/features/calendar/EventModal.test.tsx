@@ -48,6 +48,27 @@ describe("일정 추가 · 자격증 (09a)", () => {
     expect(new URLSearchParams(router.state.location.search).has("add")).toBe(false);
   });
 
+  // 실제 서버 10-28: 정보처리산업기사 3회 실기는 접수(~10-19)가 끝나 upcoming 목록에 없지만 자격증 화면은 그 회차를 넘긴다(jp #66 리뷰).
+  // 목은 MOCK_TODAY(10-18)라 접수가 열려 있어서 회차 응답을 바꿔 끼운다.
+  const rounds = (items: unknown[]) => server.use(http.get("*/api/v1/certs/:certId/rounds", ({ params }) => HttpResponse.json({ cert_id: params.certId, items })));
+
+  test("접수가 끝난 회차로 오면 — 회차가 사라졌다고 하지 않고 접수가 끝났다고 안내", async () => {
+    rounds([]);
+    const { dialog } = await open("add=cert&cert_id=qnet-2290&round_id=1036");
+    expect(await dialog.findByText("접수가 끝난 회차예요. 응시일을 직접 입력해 주세요.")).toBeInTheDocument();
+    expect(dialog.queryByText(/접수가 남은 회차가 없어요/)).toBeNull();
+    expect(dialog.getByText("정보처리산업기사")).toBeInTheDocument();
+    expect(value(dialog, "응시일")).toBe("");
+  });
+
+  test("접수가 끝난 회차로 왔는데 다른 회차가 있으면 — 안내 + 그 회차들, 직접 입력이 골라진 채로", async () => {
+    rounds([{ round_id: 2001, impl_year: 2027, impl_seq: 1, label: "국가기술자격 기사 (2027년도 제1회)", status: "upcoming", written_reg: { start: "2027-01-12", end: "2027-01-15" }, written_exam: { start: "2027-02-07", end: "2027-03-04" } }]);
+    const { dialog } = await open("add=cert&cert_id=qnet-2290&round_id=1036");
+    expect(await dialog.findByText("자격증 화면에서 고른 회차는 접수가 끝났어요. 다른 회차를 고르거나 응시일을 직접 입력해 주세요.")).toBeInTheDocument();
+    expect(dialog.getByRole("radio", { name: /2027년도 제1회 · 필기/ })).not.toBeChecked();
+    expect(dialog.getByRole("radio", { name: /회차 없이 날짜 직접 입력/ })).toBeChecked();
+  });
+
   test("채워진 자격증도 지우고 다시 고를 수 있다", async () => {
     const { user, dialog } = await open("add=cert&cert_id=qnet-2290&round_id=1036");
     await dialog.findByRole("radio", { name: /2026년도 제3회 · 실기/ });
@@ -80,7 +101,7 @@ describe("일정 추가 · 자격증 (09a)", () => {
     const { user, dialog } = await open("add=cert");
     await user.type(dialog.getByRole("combobox", { name: "자격증" }), "네트워크관리");
     await user.click(await screen.findByRole("option", { name: /^네트워크관리사/ }));
-    expect(await dialog.findByText("회차 정보가 없어요. 응시일을 직접 입력해 주세요.")).toBeInTheDocument();
+    expect(await dialog.findByText("접수가 남은 회차가 없어요. 응시일을 직접 입력해 주세요.")).toBeInTheDocument();
     setDate(dialog, "응시일", "2026-12-05");
     await user.click(dialog.getByRole("button", { name: "저장" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
@@ -152,6 +173,18 @@ describe("일정 수정", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(bodies).toEqual([{ memo: "기출 2회" }]);
     expect(db.events.find((e) => e.event_id === 2)).toMatchObject({ title: "네트워크관리사 2급", memo: "기출 2회" });
+  });
+
+  test("프로젝트 — 원래 마감일이 기간 끝과 같았으면 수정에서도 따라가고, 달랐으면 그대로", async () => {
+    const { dialog, unmount } = await open("edit=3");
+    setDate(dialog, "프로젝트 기간 끝", "2026-11-25");
+    expect(value(dialog, "마감일")).toBe("2026-11-25");
+    unmount();
+
+    db.events.find((e) => e.event_id === 3)!.key_date = "2026-11-18";
+    const second = await open("edit=3");
+    setDate(second.dialog, "프로젝트 기간 끝", "2026-11-25");
+    expect(value(second.dialog, "마감일")).toBe("2026-11-18");
   });
 
   test("삭제는 창 안에서 한 번 더 묻는다", async () => {

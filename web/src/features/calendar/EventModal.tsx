@@ -32,7 +32,8 @@ export function EventModal(props: Props) {
   const [form, setForm] = useState<Form>(initial);
   const [errors, setErrors] = useState<FormErrors>({});
   // 기본값이 따라가는 동안만 자동으로 바꾼다 — 사용자가 직접 고치면 그 값 유지
-  const auto = useRef({ period: !edit, due: !edit && !init?.date });
+  // 수정할 때도 원래 마감일이 기간 끝과 같았던 프로젝트는 마감일이 기간 끝을 따라간다(jp #66 리뷰 · dj 선택)
+  const auto = useRef({ period: !edit, due: edit ? edit.kind === "project" && !!edit.key_date && edit.key_date === edit.period?.end : !init?.date });
   const [confirmDel, setConfirmDel] = useState(false);
 
   // 자격증 화면 "캘린더에 추가"로 왔으면 자격증 · 회차를 채운다 — 한 번만(사용자가 지우고 다시 고를 수 있게)
@@ -57,11 +58,13 @@ export function EventModal(props: Props) {
   const chosen = form.round ? options.find((o) => o.round_id === form.round!.round_id && o.phase === form.round!.phase) : undefined;
 
   const prefilled = useRef(false);
+  const [missed, setMissed] = useState(false);
   useEffect(() => {
     if (prefilled.current || !init?.roundId || !rounds.data || form.cert?.cert_id !== init.certId) return;
     prefilled.current = true;
     const o = options.find((x) => x.round_id === init.roundId && (!init.phase || x.phase === init.phase));
     if (o) pickRound(o);
+    else setMissed(true);
     // 처음 한 번만 — 회차가 오고 자격증이 채워진 뒤
   }, [rounds.data, form.cert]);
 
@@ -137,7 +140,7 @@ export function EventModal(props: Props) {
 
         {cert ? (
           <>
-            <CertSearch value={form.cert} onChange={(c) => patch({ cert: c, round: null })} error={errors.cert} />
+            <CertSearch value={form.cert} onChange={(c) => (setMissed(false), patch({ cert: c, round: null }))} error={errors.cert} />
             {!form.cert ? (
               <p className="rounded-lg bg-bg px-3 py-2.5 text-[13px] text-muted">자격증을 고르면 회차가 나와요.</p>
             ) : certId && rounds.isPending ? (
@@ -145,7 +148,7 @@ export function EventModal(props: Props) {
                 회차를 불러오는 중이에요
               </p>
             ) : certId ? (
-              <RoundPicker options={options} value={form.round} onChange={pickRound} nextYear={Number(today.slice(0, 4)) + 1} error={errors.round} />
+              <RoundPicker options={options} value={form.round} onChange={pickRound} nextYear={Number(today.slice(0, 4)) + 1} missed={missed} error={errors.round} />
             ) : null}
             <Field
               id={keyId}
