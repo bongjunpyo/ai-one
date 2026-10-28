@@ -30,7 +30,7 @@ export function SignupPage() {
   let body: ReactNode;
   let foot: ReactNode;
   if (step === 2 && sent) {
-    head = { title: "인증번호 입력", desc: `${email}로 6자리 인증번호를 보냈어요. ${Math.round(sent.expiresIn / 60)}분 안에 입력해 주세요.` };
+    head = { title: "인증번호 입력", desc: `${email} 주소로 6자리 인증번호를 보냈어요. ${Math.round(sent.expiresIn / 60)}분 안에 입력해 주세요.` };
     body = (
       <CodeStep
         email={email}

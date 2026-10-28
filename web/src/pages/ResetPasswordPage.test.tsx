@@ -44,7 +44,7 @@ describe("비밀번호 재설정 (07)", () => {
     renderRoute("/reset-password");
     await user.type(await screen.findByLabelText("이메일"), "nobody@example.com");
     await user.click(screen.getByRole("button", { name: "인증번호 받기" }));
-    expect(await screen.findByText(/가입한 이메일이면 nobody@example\.com로 6자리 인증번호를 보냈어요/)).toBeInTheDocument();
+    expect(await screen.findByText(/가입한 이메일이면 nobody@example\.com 주소로 6자리 인증번호를 보냈어요/)).toBeInTheDocument();
   });
 
   test("새 비밀번호 규칙 · 확인 불일치는 칸마다 안내하고 보내지 않는다", async () => {

@@ -31,7 +31,7 @@ export function ResetPasswordPage() {
   const current: Step = step === 3 && token ? 3 : step === 2 && sent ? 2 : 1;
   if (current === 2 && sent) {
     title = "인증번호 입력";
-    desc = `가입한 이메일이면 ${email}로 6자리 인증번호를 보냈어요. ${Math.round(sent.expiresIn / 60)}분 안에 입력해 주세요.`;
+    desc = `가입한 이메일이면 ${email} 주소로 6자리 인증번호를 보냈어요. ${Math.round(sent.expiresIn / 60)}분 안에 입력해 주세요.`;
     body = (
       <CodeStep
         purpose="reset_password"
