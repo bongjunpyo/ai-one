@@ -599,7 +599,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <section class="task st-done" id="BE-06" data-status="done" data-phase="2" data-phase-name="Phase 2 — 로드맵 · 자격증" data-phase-range="10-26 월 ~ 10-30 금" data-est-jp="2" data-est-dj="0" data-left-jp="0" data-left-dj="0">
 <header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" checked aria-label="완료" title="완료"><span class="tid">BE-06</span><h3>/depts · /depts/{id}/jobs · /depts/{id}/roadmap</h3><span class="who jp">jp</span><span class="when">10-26 ~ 10-27 · 2일</span></header>
-<p class="stline"><span class="st done">완료</span>PR #47 (C31 서버 보완 PR #54 리뷰 대기)</p>
+<p class="stline"><span class="st done">완료</span>PR #47 · C31 서버 보완 PR #54</p>
 <dl class="kv">
 <dt>파일</dt><dd><ul>
 <li>만듦 <code>server/api/catalog.py</code> — <code>GET /depts</code>(세션 학교만, <code>?program</code>) · <code>GET /depts/{dept_id}/jobs</code> · <code>GET /depts/{dept_id}/roadmap</code>(<code>?entry_year</code> <code>?job</code>). 학과는 <code>get_dept_or_404</code>, 교육과정은 <code>resolve_curriculum</code>.</li>
