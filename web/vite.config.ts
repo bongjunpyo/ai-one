@@ -10,7 +10,7 @@ export default defineConfig({
   },
   server: {
     // 개발 중 API는 FastAPI(8000, docker compose up api)로 넘긴다.
-    // 프론트는 상대 경로 /api/v1만 쓴다 — 운영에서는 Vercel rewrites가 같은 일을 한다 (계획 C7).
+    // 프론트는 상대 경로 /api/v1만 쓴다 — 운영에서는 Cloudflare Pages Functions(functions/api/[[path]].ts)가 같은 일을 한다 (계획 C26).
     proxy: { "/api": "http://localhost:8000" },
   },
   test: {
