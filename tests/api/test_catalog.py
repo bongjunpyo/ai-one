@@ -4,7 +4,7 @@ import pytest
 from sqlalchemy import func, select, text
 
 from server.db.models import Department
-from tests.api.conftest import signup_and_login
+from tests.api.conftest import schema_required, signup_and_login
 
 D = "/api/v1/depts"
 SW = "시스템응용SW개발엔지니어"
@@ -59,6 +59,24 @@ def test_depts_sorted_by_program_then_ganada(client, me):
     keys = [(rank.get(d["program"], 9), d["name"]) for d in client.get(D).json()["items"]]
     assert keys == sorted(keys)                    # Python 문자열 비교 = 유니코드 순 = 가나다
 
+
+
+def test_depts_have_every_required_dept_field(client, me):
+    """10-27 INT: years_by_entry_year가 빠져 가입 화면이 입학년도 고르면 깨졌다 — 명세 required를 전부 낸다."""
+    need = schema_required("Dept")
+    for d in client.get(D).json()["items"]:
+        assert need <= set(d), (d["dept_id"], need - set(d))
+
+
+def test_years_by_entry_year_is_max_of_years_and_curriculum(client, me):
+    """C31: 입학년도별 학년 수 = max(수업연한, 그 교육과정 과목의 최대 학년)."""
+    items = {d["dept_id"]: d for d in client.get(D).json()["items"]}
+    for d in items.values():
+        assert list(d["years_by_entry_year"]) == [str(y) for y in d["entry_years"]], d["dept_id"]
+        assert all(n >= d["years"] for n in d["years_by_entry_year"].values()), d["dept_id"]
+    drone, game = items["mjc-droneinfo"], items["mjc-swcontent"]
+    assert (drone["years"], drone["years_by_entry_year"]["2024"], drone["years_by_entry_year"]["2026"]) == (2, 3, 2)
+    assert (game["years"], game["years_by_entry_year"]["2024"]) == (3, 3)     # 교육과정 2학년까지여도 수업연한 3
 
 # ── /jobs ────────────────────────────────────────────────
 
@@ -140,6 +158,12 @@ def test_roadmap_terms_cover_curriculum_years(client, me):
     new = client.get(f"{D}/mjc-droneinfo/roadmap", params={"entry_year": 2026}).json()
     assert [t["term"] for t in new["terms"]][-1] == "2-2"
 
+
+
+def test_roadmap_dept_has_required_fields(client, me):
+    rm = client.get(f"{D}/mjc-droneinfo/roadmap", params={"entry_year": 2024}).json()
+    assert schema_required("Dept") <= set(rm["dept"])
+    assert rm["dept"]["years_by_entry_year"]["2024"] == 3 == int(rm["terms"][-1]["term"][0])   # 학기 범위와 같은 값
 
 def test_roadmap_course_shape_and_order(client, me):
     rm = client.get(f"{D}/mjc-itc/roadmap").json()

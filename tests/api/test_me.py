@@ -4,7 +4,7 @@ import pytest
 from sqlalchemy import select, text
 
 from server.db.models import Department, User
-from tests.api.conftest import signup_and_login
+from tests.api.conftest import schema_required, signup_and_login
 
 M = "/api/v1/me"
 A = "/api/v1/auth"
@@ -89,6 +89,19 @@ def test_patch_entry_year_must_exist_exactly(client, me):
     assert r.status_code == 400 and err(r)["code"] == "INVALID_ENTRY_YEAR"
     assert client.patch(M, json={"entry_year": 2025}).json()["entry_year"] == 2025
 
+
+
+def test_me_dept_has_required_fields(client, me):
+    assert schema_required("Dept") <= set(client.get(M).json()["dept"])
+
+
+def test_patch_cur_year_follows_entry_year_curriculum(client, db):
+    """C31: 학년 상한은 바꾼 뒤의 학과 · 입학년도 교육과정 기준. 넘으면 400 — 자동으로 지우지 않는다."""
+    signup_and_login(client, dept_id="mjc-droneinfo", entry_year=2024)
+    assert client.patch(M, json={"cur_year": 3}).status_code == 200
+    r = client.patch(M, json={"entry_year": 2026})
+    assert r.status_code == 400 and err(r)["fields"]["cur_year"] == "이 학과는 2학년까지예요."
+    assert client.patch(M, json={"entry_year": 2026, "cur_year": 2}).status_code == 200
 
 def test_patch_cur_year_over_new_dept_years_400(client, me, db):
     years = db.scalar(select(Department.years).where(Department.dept_id == "mjc-itc"))

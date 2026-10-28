@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from server.core.errors import ApiError
 from server.db.models import Department, School, User
-from server.services.catalog import curriculum_exact, dept_entry_years, dept_in_school, dept_out
+from server.services.catalog import curriculum_exact, dept_in_school, dept_out, dept_top_years, grade_count
 from server.services.jobs import find_job
 from server.services.verification import my_verification
 
@@ -30,7 +30,7 @@ def me_of(db: Session, user: User) -> dict:
         "name": user.name,                                  # 승인된 서류의 이름 (C34) — 승인 전 null
         "school": school_brief(school),
         "verification": my_verification(db, user),
-        "dept": dept_out(dept, dept_entry_years(db, dept.dept_id)),
+        "dept": dept_out(dept, dept_top_years(db, dept.dept_id)),
         "entry_year": user.entry_year,
         "cur_year": user.cur_year,
         "cur_semester": user.cur_semester,
@@ -62,8 +62,9 @@ def update_me(db: Session, user: User, patch: dict, now: datetime) -> None:
     if cur is None:
         raise ApiError(400, "INVALID_ENTRY_YEAR", "그 입학년도의 교육과정이 없어요.")
     cur_year = patch["cur_year"] if "cur_year" in patch else user.cur_year
-    if cur_year is not None and dept.years is not None and cur_year > dept.years:
-        raise invalid("cur_year", f"이 학과는 {dept.years}학년까지예요.")
+    grades = grade_count(dept.years, dept_top_years(db, dept.dept_id)[entry_year])   # C31 — 바꾼 뒤 기준
+    if cur_year is not None and cur_year > grades:
+        raise invalid("cur_year", f"이 학과는 {grades}학년까지예요.")
 
     changed_curriculum = (dept.dept_id, entry_year) != (user.dept_id, user.entry_year)
     if "target_job" in patch:

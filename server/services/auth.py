@@ -19,7 +19,7 @@ from server.core.cookies import set_session_cookies
 from server.core.errors import ApiError
 from server.core.settings import Settings
 from server.db.models import AuthRefreshToken, Department, EmailVerification, School, User
-from server.services.catalog import dept_entry_years
+from server.services.catalog import dept_top_years, grade_count
 
 CODE_TTL = timedelta(minutes=3)              # C30
 RESEND_AFTER = timedelta(seconds=60)
@@ -143,11 +143,13 @@ def create_user(db: Session, body, now: datetime, cfg: Settings) -> User:
     dept = db.get(Department, body.dept_id)
     if dept is None or dept.school_id != school.school_id:
         raise ApiError(400, "INVALID_DEPT", "학과를 다시 골라 주세요.")
-    if body.entry_year not in dept_entry_years(db, dept.dept_id):
+    tops = dept_top_years(db, dept.dept_id)
+    if body.entry_year not in tops:
         raise ApiError(400, "INVALID_ENTRY_YEAR", "그 입학년도의 교육과정이 없어요.")
-    if body.cur_year is not None and dept.years is not None and body.cur_year > dept.years:
+    grades = grade_count(dept.years, tops[body.entry_year])                 # C31 — 그 입학년도 교육과정 기준
+    if body.cur_year is not None and body.cur_year > grades:
         raise ApiError(400, "VALIDATION_FAILED", "입력값을 확인해 주세요.",
-                       fields={"cur_year": f"이 학과는 {dept.years}학년까지예요."})
+                       fields={"cur_year": f"이 학과는 {grades}학년까지예요."})
     if user_by_email(db, claims.email) is not None:
         raise ApiError(409, "EMAIL_TAKEN", "이미 가입한 이메일이에요.")
     user = User(school_id=school.school_id, dept_id=dept.dept_id, email=claims.email, entry_year=body.entry_year,

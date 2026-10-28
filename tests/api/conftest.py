@@ -14,6 +14,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pytest
+import yaml
 from alembic import command
 from alembic.config import Config
 from fastapi.testclient import TestClient
@@ -119,3 +120,9 @@ def signup_and_login(client: TestClient, email: str = "t1@mjc.ac.kr", dept_id: s
                                                  "consent_privacy": True})
     assert r.status_code == 201, r.text
     return r.json()
+
+
+def schema_required(name: str) -> set[str]:
+    """명세 components.schemas.<name>.required — 응답에서 빠진 필드를 잡는다(계약 테스트는 경로만 본다)."""
+    spec = yaml.safe_load((Path(__file__).resolve().parents[2] / "docs/api/openapi.yaml").read_text(encoding="utf-8"))
+    return set(spec["components"]["schemas"][name]["required"])

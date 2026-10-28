@@ -8,7 +8,7 @@ from sqlalchemy import func, select, text
 
 from server.core import mailer
 from server.db.models import AuthRefreshToken, Department, EmailVerification, User
-from tests.api.conftest import last_code, signup_and_login
+from tests.api.conftest import last_code, schema_required, signup_and_login
 
 A = "/api/v1/auth"
 EMAIL = "t1@mjc.ac.kr"
@@ -156,7 +156,7 @@ def test_verify_signup_returns_schools(client, db):
     n = db.scalar(select(func.count()).select_from(Department).where(Department.school_id == "mjc"))
     assert len(mjc["departments"]) == n and mjc["entry_years"] == [2024, 2025, 2026]
     itc = next(d for d in mjc["departments"] if d["dept_id"] == "mjc-itc")
-    assert set(itc) == {"dept_id", "name", "program", "years", "has_profile", "entry_years"}
+    assert set(itc) == schema_required("Dept")                  # 명세 Dept 그대로 (C31 years_by_entry_year 포함)
 
 
 def test_verify_signup_lists_only_ready_schools(client, db):
@@ -255,6 +255,20 @@ def test_signup_cur_year_over_dept_years_400(client, db):
     r = client.post(f"{A}/signup", json=signup_body(verified_token(client), cur_year=years + 1))
     assert r.status_code == 400 and "cur_year" in err(r)["fields"]
 
+
+
+def test_signup_cur_year_up_to_curriculum_grades(client):
+    """C31: 드론정보 2024는 수업연한 2지만 3학년 과목이 있어 3학년까지 고를 수 있다."""
+    r = client.post(f"{A}/signup", json=signup_body(verified_token(client), dept_id="mjc-droneinfo",
+                                                    entry_year=2024, cur_year=3))
+    assert r.status_code == 201, r.text
+
+
+def test_signup_cur_year_over_curriculum_grades_400(client):
+    r = client.post(f"{A}/signup", json=signup_body(verified_token(client), dept_id="mjc-droneinfo",
+                                                    entry_year=2026, cur_year=3))
+    assert r.status_code == 400 and err(r)["code"] == "VALIDATION_FAILED"
+    assert err(r)["fields"]["cur_year"] == "이 학과는 2학년까지예요."
 
 def test_signup_201_sets_two_cookies_and_returns_me(client):
     r = client.post(f"{A}/signup", json=signup_body(verified_token(client), cur_year=1, cur_semester=2, consent_ai=True))

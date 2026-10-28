@@ -3,52 +3,65 @@
 모든 조회는 세션 학교 기준 — 다른 학교 학과는 404 (제품 원칙 §6).
 """
 
-from sqlalchemy import case, select
+from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 
 from server.core.errors import ApiError
-from server.db.models import Curriculum, Department, School, User
+from server.db.models import Course, Curriculum, Department, School, User
 
 _PROGRAM_ORDER = case({"regular": 0, "advanced": 1, "contract": 2}, value=Department.program, else_=9)
 
 
-def entry_years_by_dept(db: Session, school_id: str) -> dict[str, list[int]]:
+def grade_count(dept_years: int | None, top_course_year: int | None) -> int:
+    """그 교육과정의 학년 수 = max(수업연한, 교육과정 과목의 최대 학년) (C31).
+    "지금 학년" 상한(가입 · PATCH /me) · 로드맵 학기 범위 · 명세 Dept.years_by_entry_year가 모두 이 값."""
+    return max(dept_years or 0, top_course_year or 0) or 1
+
+
+def _top_course_years(db: Session, *where) -> dict[str, dict[int, int | None]]:
+    """학과 → {입학년도: 그 교육과정 과목의 최대 학년} — 입학년도 오름차순, 학년 없는 과목뿐이면 None."""
     rows = db.execute(
-        select(Curriculum.dept_id, Curriculum.entry_year)
+        select(Curriculum.dept_id, Curriculum.entry_year, func.max(Course.year))
         .join(Department, Department.dept_id == Curriculum.dept_id)
-        .where(Department.school_id == school_id)
+        .outerjoin(Course, Course.curriculum_id == Curriculum.curriculum_id)
+        .where(*where)
+        .group_by(Curriculum.dept_id, Curriculum.entry_year)
         .order_by(Curriculum.entry_year)
     ).all()
-    out: dict[str, list[int]] = {}
-    for dept_id, year in rows:
-        out.setdefault(dept_id, []).append(year)
+    out: dict[str, dict[int, int | None]] = {}
+    for dept_id, year, top in rows:
+        out.setdefault(dept_id, {})[year] = top
     return out
 
 
-def dept_entry_years(db: Session, dept_id: str) -> list[int]:
-    return list(db.scalars(select(Curriculum.entry_year).where(Curriculum.dept_id == dept_id)
-                           .order_by(Curriculum.entry_year)))
+def top_years_by_dept(db: Session, school_id: str) -> dict[str, dict[int, int | None]]:
+    return _top_course_years(db, Department.school_id == school_id)
 
 
-def dept_out(d: Department, entry_years: list[int]) -> dict:
-    """명세 Dept."""
+def dept_top_years(db: Session, dept_id: str) -> dict[int, int | None]:
+    return _top_course_years(db, Curriculum.dept_id == dept_id).get(dept_id, {})
+
+
+def dept_out(d: Department, top_years: dict[int, int | None]) -> dict:
+    """명세 Dept. top_years = dept_top_years / top_years_by_dept의 그 학과 값."""
     return {"dept_id": d.dept_id, "name": d.name, "program": d.program, "years": d.years,
-            "has_profile": d.profile_code is not None, "entry_years": entry_years}
+            "has_profile": d.profile_code is not None, "entry_years": list(top_years),
+            "years_by_entry_year": {str(y): grade_count(d.years, top) for y, top in top_years.items()}}
 
 
 def list_depts(db: Session, school_id: str, program: str | None = None) -> list[dict]:
     """세션 학교의 학과 — 일반 · 전공심화 · 계약 순, 가나다 순."""
-    years = entry_years_by_dept(db, school_id)
+    tops = top_years_by_dept(db, school_id)
     q = select(Department).where(Department.school_id == school_id)
     if program:
         q = q.where(Department.program == program)
     # DB 기본 정렬 규칙(en_US.utf8)은 한글을 가나다로 세우지 않는다. "C" = 유니코드 순 = 가나다 (영문은 한글 앞)
     q = q.order_by(_PROGRAM_ORDER, Department.name.collate("C"))
-    return [dept_out(d, years.get(d.dept_id, [])) for d in db.scalars(q)]
+    return [dept_out(d, tops.get(d.dept_id, {})) for d in db.scalars(q)]
 
 
 def school_entry_years(db: Session, school_id: str) -> list[int]:
-    return sorted({y for ys in entry_years_by_dept(db, school_id).values() for y in ys})
+    return sorted({y for ys in top_years_by_dept(db, school_id).values() for y in ys})
 
 
 def signup_schools(db: Session) -> list[dict]:
