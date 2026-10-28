@@ -1,10 +1,9 @@
 import { createBrowserRouter, type RouteObject } from "react-router";
 import { AppShell } from "./AppShell";
 import { RedirectIfAuthed, RequireAuth } from "./guards";
-import {
-  CertsPage, NotFoundPage,
-} from "@/pages/placeholders";
+import { NotFoundPage } from "@/pages/placeholders";
 import { CalendarPage } from "@/pages/CalendarPage";
+import { CertsPage } from "@/pages/CertsPage";
 import { IntroPage } from "@/pages/IntroPage";
 import { MyPage } from "@/pages/MyPage";
 import { ResetPasswordPage } from "@/pages/ResetPasswordPage";

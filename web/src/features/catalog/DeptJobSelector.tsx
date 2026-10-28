@@ -34,7 +34,7 @@ export function DeptJobSelector({ me, params, resolvedYear, extra }: Props) {
       <Select
         label="학과"
         value={params.deptId}
-        onChange={(id) => params.set({ dept: id === me.dept.dept_id ? null : id, year: null, job: null, term: null })}
+        onChange={(id) => params.set({ dept: id === me.dept.dept_id ? null : id, year: null, job: null, term: null, cert: null })}
         options={list.map((d) => ({ value: d.dept_id, label: d.program === "regular" ? d.name : `${d.name} · ${PROGRAM[d.program]}`, group: PROGRAM[d.program] }))}
         className="w-full sm:w-64"
       />

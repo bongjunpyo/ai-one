@@ -1,17 +1,6 @@
 import { Link } from "react-router";
 
-// 화면 자리. 각 작업 카드(FE-03~FE-10)가 이 파일의 컴포넌트를 실제 화면으로 바꾼다.
-function Stub({ title, task, children }: { title: string; task: string; children?: React.ReactNode }) {
-  return (
-    <section className="mx-auto max-w-[1200px] px-4 py-10">
-      <h1 className="text-[32px] font-bold tracking-tight text-ink">{title}</h1>
-      <p className="mt-2 text-muted">화면 준비 중이에요 ({task}).</p>
-      {children}
-    </section>
-  );
-}
-
-export const CertsPage = () => <Stub title="자격증" task="FE-07" />;
+// 없는 주소(*). 화면 자리(Stub)는 FE-07 · FE-08로 모두 실제 화면이 됐다.
 export function NotFoundPage() {
   return (
     <section className="mx-auto max-w-[1200px] px-4 py-24 text-center">

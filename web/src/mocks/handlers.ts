@@ -273,14 +273,14 @@ export const handlers = [
     const { items, note } = deptCertCards(q.dept, q.entryYear, q.job, (id) => u.writtenPassed.includes(id));
     return ok({ dept_id: q.dept.dept_id, entry_year: q.entryYear, job: q.job, note, items });
   }),
-  http.get(P("/certs"), ({ request }) => (currentUser() ? ok({ items: searchCerts(new URL(request.url).searchParams.get("q") ?? "") }) : unauth())),
+  // 자격증 공통 자료는 로그인 없이(C24 · 서버 deps.optional_user). 로그인 전이면 학교 자료(dept · job → 연결 과목)는 무시한다
+  http.get(P("/certs"), ({ request }) => ok({ items: searchCerts(new URL(request.url).searchParams.get("q") ?? "") })),
   http.get(P("/certs/:certId"), ({ request, params }) => {
     const u = currentUser();
-    if (!u) return unauth();
     const url = new URL(request.url);
     const deptId = url.searchParams.get("dept_id");
     let ctx: { dept: ReturnType<typeof getDept>; entryYear: number | null; job: ReturnType<typeof listJobs>[number] | null } = { dept: null, entryYear: null, job: null };
-    if (deptId) {
+    if (deptId && u) {
       const q = catalogQuery(url, deptId, u);
       if ("error" in q) return q.error;
       ctx = q;
@@ -289,7 +289,6 @@ export const handlers = [
     return d ? ok(d) : notFound();
   }),
   http.get(P("/certs/:certId/rounds"), ({ request, params }) => {
-    if (!currentUser()) return unauth();
     const id = String(params.certId);
     if (!catalog.certs[id]) return notFound();
     const url = new URL(request.url);

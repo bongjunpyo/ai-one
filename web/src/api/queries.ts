@@ -86,11 +86,17 @@ export function useDeptCerts(p: RoadmapParams | null) {
   });
 }
 
-export function useCert(certId: string | null | undefined, p: CertParams = {}) {
+/**
+ * 자격증 상세. /certs*는 쿠키가 없거나 만료돼도 401이 아니라 비로그인으로 답해서(C24 · BE-07) 학교 자료(연결 과목)가 빈 채로 온다.
+ * 로그인 상태(ensureSession)면 먼저 /me를 불러 — 만료됐으면 클라이언트가 갱신한다 — 쿠키를 살린 뒤 상세를 부른다(이슈 #57).
+ */
+export function useCert(certId: string | null | undefined, p: CertParams = {}, { ensureSession = false } = {}) {
   return useQuery({
     queryKey: qk.cert(certId ?? "", p),
-    queryFn: () =>
-      api<CertDetail>(`/certs/${encodeURIComponent(certId!)}${qs({ dept_id: p.deptId, entry_year: p.entryYear, job: p.job, year: p.year })}`),
+    queryFn: async () => {
+      if (ensureSession) await api<Me>("/me").catch(() => null);
+      return api<CertDetail>(`/certs/${encodeURIComponent(certId!)}${qs({ dept_id: p.deptId, entry_year: p.entryYear, job: p.job, year: p.year })}`);
+    },
     enabled: !!certId,
   });
 }
