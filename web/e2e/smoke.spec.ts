@@ -51,6 +51,8 @@ async function fakeEnrollmentCert(page: Page): Promise<Buffer> {
 test("smoke — 가입부터 로그아웃까지", async ({ page, request }) => {
   test.setTimeout(180_000);
   const email = `smoke.${Date.now()}@example.com`;
+  // 목은 응시일(10-24)과 오늘이 같은 달이면 달 이동을 안 거친다 — 브라우저 날짜를 9월로 고정해 실제 서버처럼 한 달 넘기게
+  if (MOCK) await page.clock.setFixedTime(new Date("2026-09-20T10:00:00+09:00"));
 
   // 1) 가입 (06a · 06b · 06c)
   await page.goto("/signup");
@@ -109,10 +111,13 @@ test("smoke — 가입부터 로그아웃까지", async ({ page, request }) => {
 
   // 6) 캘린더(05) — 응시일 칸에 칩, 공부 기간이 덮으니 겹침 1단계
   const title = `${Number(key.slice(0, 4))}년 ${Number(key.slice(5, 7))}월 달력`;
-  for (let i = 0; i < 12 && !(await page.getByRole("group", { name: title }).isVisible()); i++) {
+  // 누를 때마다 달 제목이 바뀔 때까지 기다린다 — 안 기다리면 같은 달을 두 번 읽고 한 달 더 넘어간다(jp #70 리뷰)
+  for (let i = 0; i < 12; i++) {
     const shown = (await page.getByRole("group", { name: /달력$/ }).getAttribute("aria-label")) ?? "";
+    if (shown === title) break;
     const [y, m] = shown.match(/\d+/g)!.map(Number);
     await page.getByRole("button", { name: y * 12 + m < Number(key.slice(0, 4)) * 12 + Number(key.slice(5, 7)) ? "다음 달" : "이전 달" }).click();
+    await expect(page.getByRole("group", { name: /달력$/ })).not.toHaveAttribute("aria-label", shown);
   }
   const cell = page.getByRole("group", { name: title }).getByRole("button", { name: new RegExp(`^${md(key)} `) });
   await expect(cell).toHaveAccessibleName(/겹친 기간 1개, 정보처리산업기사 \S+ 응시일/);
