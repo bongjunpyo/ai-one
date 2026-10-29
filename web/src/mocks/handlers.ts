@@ -1,12 +1,12 @@
-// MSW 핸들러 — 명세 1부(화면 01~05) 경로 전부 + /health. 오류 코드·상태는 명세 표 그대로.
+// MSW 핸들러 — 명세 1부(화면 01~05) 경로 전부 + /health + 2부 진행(이수 · 진행률 · 내 자격증, FE-10). 오류 코드·상태는 명세 표 그대로.
 import { http, HttpResponse, type JsonBodyType } from "msw";
 import {
-  buildRoadmap, catalog, certDetail, certRounds, certBrief, dayLoads, daysBetween, deptCertCards, getDept, jobKey, listDepts,
-  listJobs, MOCK_TODAY, resolveEntryYear, searchCerts,
+  buildRoadmap, catalog, certDetail, certRounds, certBrief, courseExists, dayLoads, daysBetween, deptCertCards, getDept, gradProgress, jobKey,
+  listDepts, listJobs, MOCK_TODAY, resolveEntryYear, searchCerts,
 } from "./catalog";
-import { currentUser, db, meOf, MOCK_CODE, NO_VERIFICATION, session, type MockUser } from "./state";
+import { currentUser, db, meOf, MOCK_CODE, NO_VERIFICATION, session, type MockCert, type MockUser } from "./state";
 import type { SignupBody } from "@/api/queries";
-import type { CalendarEvent, DateRange, Dept, DocType, EventInput, EventPatch } from "@/api/types";
+import type { CalendarEvent, DateRange, Dept, DocType, EventInput, EventPatch, UserCert, UserCourse } from "@/api/types";
 import { gradesOf } from "@/lib/grades";
 import { isStrongPassword, PW_RULE } from "@/lib/password";
 
@@ -47,6 +47,17 @@ function catalogQuery(url: URL, deptId: string, u: MockUser) {
   if (jobParam && !job) return { error: err(400, "INVALID_JOB", "이 학과에 없는 직무예요.") } as const;
   return { dept, entryYear, job } as const;
 }
+
+const coursesOut = (u: MockUser): UserCourse[] => [
+  ...u.completed.map((course_id) => ({ course_id, status: "completed" as const, taken_year: null, taken_semester: null })),
+  ...u.planned.map((course_id) => ({ course_id, status: "planned" as const, taken_year: null, taken_semester: null })),
+];
+const certOut = (c: MockCert): UserCert => ({
+  cert: certBrief(c.cert_id)!, status: c.status, target_round: null, acquired_on: c.acquired_on, score: c.score, score_expires_on: c.score_expires_on,
+  self_reported: true, updated_at: c.updated_at,
+});
+const CERT_STATUS = ["interested", "preparing", "registered", "written_passed", "acquired"];
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 const range = (r: DateRange | null | undefined) => (r ? { start: r.start, end: r.end } : null);
 const eventsOf = (u: MockUser) => db.events.filter((e) => e.user_id === u.user_id);
@@ -130,7 +141,7 @@ export const handlers = [
     const u: MockUser = {
       user_id: db.nextUserId++, email, password: b.password!, name: null, verification: NO_VERIFICATION, verifyTries: 0, dept_id: dept.dept_id, entry_year: entryYear,
       cur_year: b.cur_year ?? null, cur_semester: b.cur_semester ?? null, target_job: null, consent_ai: !!b.consent_ai,
-      created_at: new Date().toISOString(), completed: [], writtenPassed: [],
+      created_at: new Date().toISOString(), completed: [], planned: [], writtenPassed: [], certs: [],
     };
     db.users.push(u);
     session.set(u.user_id);
@@ -350,5 +361,54 @@ export const handlers = [
     const before = db.events.length;
     db.events = db.events.filter((x) => !(x.user_id === u.user_id && x.event_id === Number(params.eventId)));
     return db.events.length < before ? noContent() : notFound();
+  }),
+
+  // ── 2부: 진행 (FE-10) ──
+  http.get(P("/me/courses"), () => {
+    const u = currentUser();
+    return u ? ok({ items: coursesOut(u) }) : unauth();
+  }),
+  http.put(P("/me/courses"), async ({ request }) => {
+    const u = currentUser();
+    if (!u) return unauth();
+    const b = await body<{ items: UserCourse[] }>(request);
+    const items = b.items;
+    if (!Array.isArray(items) || items.length > 300 || items.some((i) => typeof i?.course_id !== "string" || (i.status !== "completed" && i.status !== "planned")))
+      return err(400, "VALIDATION_FAILED", "입력값을 확인해 주세요.");
+    const unknown = items.map((i) => i.course_id).filter((id) => !courseExists(id));
+    if (unknown.length) return err(400, "UNKNOWN_COURSE", "없는 과목이 있어요.", { details: { course_ids: unknown } });
+    u.completed = [...new Set(items.filter((i) => i.status === "completed").map((i) => i.course_id))];
+    u.planned = [...new Set(items.filter((i) => i.status === "planned" && !u.completed.includes(i.course_id)).map((i) => i.course_id))];
+    return ok({ items: coursesOut(u) });
+  }),
+  http.get(P("/me/progress"), () => {
+    const u = currentUser();
+    return u ? ok(gradProgress(getDept(u.dept_id)!, u.entry_year, u.completed)) : unauth();
+  }),
+  http.get(P("/me/certs"), () => {
+    const u = currentUser();
+    return u ? ok({ items: u.certs.map(certOut) }) : unauth();
+  }),
+  http.put(P("/me/certs/:certId"), async ({ request, params }) => {
+    const u = currentUser();
+    if (!u) return unauth();
+    const certId = String(params.certId);
+    if (!certBrief(certId)) return notFound();
+    const b = await body<Omit<MockCert, "cert_id" | "updated_at">>(request);
+    if (!CERT_STATUS.includes(b.status ?? "") || (b.acquired_on != null && !DATE_RE.test(b.acquired_on)))
+      return err(400, "VALIDATION_FAILED", "입력값을 확인해 주세요.", { fields: b.status ? { acquired_on: "날짜 형식이 아니에요." } : { status: "상태를 골라 주세요." } });
+    const rec: MockCert = {
+      cert_id: certId, status: b.status!, target_round_id: b.target_round_id ?? null, acquired_on: b.acquired_on ?? null, score: b.score ?? null,
+      score_expires_on: b.score_expires_on ?? null, updated_at: new Date().toISOString(),
+    };
+    u.certs = [...u.certs.filter((c) => c.cert_id !== certId), rec];
+    return ok(certOut(rec));
+  }),
+  http.delete(P("/me/certs/:certId"), ({ params }) => {
+    const u = currentUser();
+    if (!u) return unauth();
+    const before = u.certs.length;
+    u.certs = u.certs.filter((c) => c.cert_id !== String(params.certId));
+    return u.certs.length < before ? noContent() : notFound();
   }),
 ];

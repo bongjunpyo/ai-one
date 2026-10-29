@@ -185,3 +185,35 @@ describe("카탈로그 · 캘린더", () => {
     expect(r.body.events.map((e: { title: string }) => e.title)).toContain("캡스톤디자인II 최종 발표");
   });
 });
+
+describe("2부 진행 (FE-10) — 이수 과목 · 진행률 · 내 자격증", () => {
+  test("시연 계정은 1학년 9과목 이수 → 전공 27/66 · 교양필수 0/3 · 학기 2/6, 총 졸업학점은 안내만", async () => {
+    await login();
+    const p = await call("/me/progress");
+    expect(p.body.items.map((i: { key: string; done: number; required: number; ok: boolean }) => [i.key, i.done, i.required, i.ok])).toEqual([
+      ["major_min", 27, 66, false],
+      ["liberal_required_min", 0, 3, false],
+      ["min_semesters", 2, 6, false],
+    ]);
+    expect(p.body.advisory[0].label).toBe("총 졸업학점");
+  });
+
+  test("PUT /me/courses는 통째로 교체 · 없는 과목은 UNKNOWN_COURSE(details.course_ids)", async () => {
+    await login();
+    const bad = await call("/me/courses", { method: "PUT", body: { items: [{ course_id: "mjc-itc-없는과목", status: "completed" }] } });
+    expect([bad.status, bad.body.error.code, bad.body.error.details.course_ids]).toEqual([400, "UNKNOWN_COURSE", ["mjc-itc-없는과목"]]);
+    const ok = await call("/me/courses", { method: "PUT", body: { items: [{ course_id: "mjc-itc-운영체제", status: "completed" }] } });
+    expect(ok.body.items).toEqual([{ course_id: "mjc-itc-운영체제", status: "completed", taken_year: null, taken_semester: null }]);
+    expect((await call("/me/progress")).body.items[0]).toMatchObject({ done: 3 });
+  });
+
+  test("내 자격증: 덮어쓰기 PUT · 없는 자격증 404 · 삭제 204", async () => {
+    await login();
+    expect((await call("/me/certs")).body.items.map((c: { cert: { cert_id: string } }) => c.cert.cert_id)).toEqual(["qnet-6921"]);
+    const put = await call("/me/certs/kait-linux", { method: "PUT", body: { status: "acquired", acquired_on: "2026-07-20" } });
+    expect(put.body).toMatchObject({ cert: { cert_id: "kait-linux" }, status: "acquired", acquired_on: "2026-07-20", self_reported: true });
+    expect((await call("/me/certs/nope", { method: "PUT", body: { status: "acquired" } })).status).toBe(404);
+    expect((await call("/me/certs/kait-linux", { method: "DELETE" })).status).toBe(204);
+    expect((await call("/me/certs/kait-linux", { method: "DELETE" })).status).toBe(404);
+  });
+});

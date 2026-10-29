@@ -1,0 +1,156 @@
+import { useEffect, useMemo, useState } from "react";
+import { useBlocker } from "react-router";
+import { useMyCourses, useReplaceMyCourses, useRoadmap } from "@/api/queries";
+import type { Me, RoadmapCourse } from "@/api/types";
+import { Button } from "@/components/ui/Button";
+import { cx } from "@/lib/cx";
+
+// Figma 08b 이수 체크 (계획서 FE-10 · C16). 내 학과 · 입학년도 교과과정을 학기별로, 바꾼 것은 모아 두었다가 "저장"으로 PUT /me/courses 전체.
+// 계획(planned) 과목은 화면에 없지만 서버에 있으면 그대로 돌려보낸다. 저장 안 한 채 다른 화면 · 탭으로 가면 한 번 묻는다.
+const LEAVE = "저장하지 않은 이수 체크가 있어요. 그래도 나갈까요?";
+
+export function CompletedCoursesEditor({ me }: { me: Me }) {
+  const roadmap = useRoadmap({ deptId: me.dept.dept_id, entryYear: me.entry_year });
+  const mine = useMyCourses();
+  const replace = useReplaceMyCourses();
+  const saved = useMemo(() => new Set(mine.data?.filter((c) => c.status === "completed").map((c) => c.course_id)), [mine.data]);
+  const [checked, setChecked] = useState<Set<string> | null>(null);
+  useEffect(() => {
+    if (mine.data && checked === null) setChecked(new Set(saved));
+  }, [mine.data, saved, checked]);
+
+  const now = checked ?? saved;
+  const changed = (id: string) => now.has(id) !== saved.has(id);
+  const diff = new Set([...now, ...saved]).size - [...now].filter((id) => saved.has(id)).length;
+  const dirty = diff > 0;
+
+  const blocker = useBlocker(dirty);
+  useEffect(() => {
+    if (blocker.state !== "blocked") return;
+    if (window.confirm(LEAVE)) blocker.proceed();
+    else blocker.reset();
+  }, [blocker]);
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
+
+  function toggle(ids: string[], on: boolean) {
+    replace.reset();
+    setChecked((prev) => {
+      const next = new Set(prev ?? saved);
+      for (const id of ids) {
+        if (on) next.add(id);
+        else next.delete(id);
+      }
+      return next;
+    });
+  }
+  function save() {
+    const planned = (mine.data ?? []).filter((c) => c.status === "planned" && !now.has(c.course_id));
+    replace.mutate([...[...now].map((course_id) => ({ course_id, status: "completed" as const })), ...planned], {
+      onSuccess: (items) => setChecked(new Set(items.filter((c) => c.status === "completed").map((c) => c.course_id))),
+    });
+  }
+
+  const current = me.cur_year && me.cur_semester ? `${me.cur_year}-${me.cur_semester}` : null;
+  const groups = [
+    ...(roadmap.data?.terms.map((t) => ({ key: t.term, courses: t.courses })) ?? []),
+    ...(roadmap.data?.unscheduled.length ? [{ key: "학기 미정", courses: roadmap.data.unscheduled }] : []),
+  ].filter((g) => g.courses.length);
+
+  return (
+    <section aria-labelledby="completed-title" className="flex flex-col gap-4 rounded-2xl border border-line bg-panel p-5 sm:p-6">
+      <div>
+        <h2 id="completed-title" className="text-lg font-bold text-ink">
+          이수 체크
+        </h2>
+        <p className="mt-1 text-[13px] text-muted">
+          {roadmap.data?.data_as_of?.curriculum_title?.replaceAll("_", " · ") ?? `${me.entry_year}학년도 교과과정 · ${me.dept.name}`}. 체크한 뒤 <b>저장</b>해야 로드맵과
+          진행률에 반영돼요.
+        </p>
+      </div>
+
+      {roadmap.isPending || mine.isPending ? (
+        <p role="status" className="py-6 text-center text-sm text-muted">
+          불러오는 중이에요
+        </p>
+      ) : roadmap.isError || mine.isError ? (
+        <p role="alert" className="py-6 text-center text-sm text-muted">
+          교과과정을 불러오지 못했어요.
+        </p>
+      ) : (
+        <div className="flex flex-col gap-5">
+          {groups.map((g) => (
+            <TermGroup key={g.key} term={g.key} courses={g.courses} current={g.key === current} isOn={(id) => now.has(id)} changed={changed} onToggle={toggle} />
+          ))}
+        </div>
+      )}
+
+      <div className="sticky bottom-3 flex flex-wrap items-center justify-end gap-3 rounded-xl border border-line bg-panel/95 px-3 py-2.5 shadow-sm backdrop-blur">
+        <p role="status" className="mr-auto text-[13px] text-muted">
+          {replace.isError ? (
+            <span className="text-bad">저장하지 못했어요. 다시 시도해 주세요.</span>
+          ) : dirty ? (
+            <>
+              <b className="text-warn">바뀐 과목 {diff}개</b> · 저장하지 않았어요
+            </>
+          ) : replace.isSuccess ? (
+            "저장했어요"
+          ) : (
+            "바뀐 과목 없음"
+          )}
+        </p>
+        {dirty && (
+          <Button variant="ghost" size="sm" className="text-muted" onClick={() => (replace.reset(), setChecked(new Set(saved)))}>
+            되돌리기
+          </Button>
+        )}
+        <Button size="sm" className="px-4" disabled={!dirty} loading={replace.isPending} onClick={save}>
+          저장
+        </Button>
+      </div>
+    </section>
+  );
+}
+
+type GroupProps = {
+  term: string;
+  courses: RoadmapCourse[];
+  current: boolean;
+  isOn: (id: string) => boolean;
+  changed: (id: string) => boolean;
+  onToggle: (ids: string[], on: boolean) => void;
+};
+
+function TermGroup({ term, courses, current, isOn, changed, onToggle }: GroupProps) {
+  const on = courses.filter((c) => isOn(c.course_id));
+  const all = on.length === courses.length;
+  return (
+    <div role="group" aria-label={`${term} 과목`} className="flex flex-col gap-1">
+      <div className="flex flex-wrap items-center gap-2 border-b border-line pb-1.5 text-[13px]">
+        <b className="text-ink">{term}</b>
+        {current && <span className="rounded bg-accent-soft px-1.5 text-[11px] font-bold text-accent">이번 학기</span>}
+        <span className="text-muted">
+          {courses.length}과목 중 {on.length}개 · {on.reduce((n, c) => n + (c.credits ?? 0), 0)}학점
+        </span>
+        <label className="ml-auto flex cursor-pointer items-center gap-1.5 text-muted">
+          <input type="checkbox" checked={all} onChange={() => onToggle(courses.map((c) => c.course_id), !all)} aria-label={`${term} 전체`} className="size-[15px] accent-accent" />
+          이 학기 전체
+        </label>
+      </div>
+      {courses.map((c) => (
+        <label key={c.course_id} className={cx("flex cursor-pointer items-center gap-3 rounded-lg px-1 py-2 hover:bg-bg", changed(c.course_id) && "bg-warn-soft/60")}>
+          <input type="checkbox" checked={isOn(c.course_id)} onChange={(e) => onToggle([c.course_id], e.target.checked)} className="size-[18px] shrink-0 accent-accent" />
+          <span className="min-w-0 flex-1 text-sm text-ink">
+            {c.name}
+            {changed(c.course_id) && <span className="ml-1.5 text-[11px] font-bold text-warn">바뀜</span>}
+          </span>
+          <span className="shrink-0 text-[12px] text-muted">{[c.category, c.credits != null && `${c.credits}학점`].filter(Boolean).join(" · ")}</span>
+        </label>
+      ))}
+    </div>
+  );
+}

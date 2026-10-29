@@ -2,7 +2,8 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, ApiError, qs } from "./client";
 import type {
-  CalendarEvent, CertBrief, CertCard, CertDetail, DayLoad, Dept, EventInput, EventPatch, Job, Me, MyVerification, Roadmap, Round, operations,
+  CalendarEvent, CertBrief, CertCard, CertDetail, DayLoad, Dept, EventInput, EventPatch, Job, Me, MyVerification, Progress, Roadmap, Round, UserCert,
+  UserCourse, operations,
 } from "./types";
 
 /** 명세 operationId의 JSON 요청 본문 타입. */
@@ -33,6 +34,9 @@ export const qk = {
   rounds: (certId: string, p: { year?: number; upcoming?: boolean }) => ["rounds", certId, p.year ?? null, !!p.upcoming] as const,
   certSearch: (q: string) => ["certSearch", q] as const,
   events: (p: EventsParams) => ["events", p.from, p.to, p.kind ?? null] as const,
+  myCourses: ["myCourses"] as const,
+  progress: ["progress"] as const,
+  myCerts: ["myCerts"] as const,
 };
 
 /** 로그인한 사용자. 로그아웃 상태면 null (401은 오류가 아니라 상태). */
@@ -128,7 +132,50 @@ export function useEvents(p: EventsParams) {
   });
 }
 
+/** 내 이수 · 계획 과목 (2부 · FE-10). */
+export function useMyCourses() {
+  return useQuery({ queryKey: qk.myCourses, queryFn: () => api<{ items: UserCourse[] }>("/me/courses").then((r) => r.items) });
+}
+
+/** 졸업요건 진행률 — 판정 항목만 items, 나머지는 advisory (제품 원칙 §2). */
+export function useProgress() {
+  return useQuery({ queryKey: qk.progress, queryFn: () => api<Progress>("/me/progress") });
+}
+
+/** 내 자격증 상태 — FE-10은 취득(acquired)만 보여 준다. */
+export function useMyCerts() {
+  return useQuery({ queryKey: qk.myCerts, queryFn: () => api<{ items: UserCert[] }>("/me/certs").then((r) => r.items) });
+}
+
 // ── 변경 ────────────────────────────────────────────────
+
+/** 이수 · 계획 과목 통째로 교체. 로드맵의 '이수' 칩과 진행률이 바뀌므로 같이 다시 읽는다. */
+export function useReplaceMyCourses() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (items: UserCourse[]) => api<{ items: UserCourse[] }>("/me/courses", { method: "PUT", body: { items } }).then((r) => r.items),
+    onSuccess: (items) => {
+      qc.setQueryData(qk.myCourses, items);
+      for (const key of [qk.me, qk.progress, ["roadmap"]]) qc.invalidateQueries({ queryKey: key });
+    },
+  });
+}
+
+export function usePutMyCert() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ certId, body }: { certId: string; body: Body<"putMyCert"> }) => api<UserCert>(`/me/certs/${encodeURIComponent(certId)}`, { method: "PUT", body }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: qk.myCerts }),
+  });
+}
+
+export function useDeleteMyCert() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (certId: string) => api<void>(`/me/certs/${encodeURIComponent(certId)}`, { method: "DELETE" }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: qk.myCerts }),
+  });
+}
 
 /** 이메일로 인증번호 보내기 (가입 · 비밀번호 재설정). */
 export function useSendEmailCode() {

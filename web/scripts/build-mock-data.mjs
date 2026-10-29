@@ -150,7 +150,8 @@ const grades = Object.fromEntries(Object.entries(eligibility.grades).map(([g, e]
 
 const out = {
   _note: "생성 파일 — web/scripts/build-mock-data.mjs. 손으로 고치지 않는다.",
-  school: { school_id: "mjc", name: "명지전문대학", email_domains: ["mjc.ac.kr"] },
+  // 졸업요건(FE-10 진행률) — 판정 항목 · 지정 교양필수 · 안내 항목을 그대로
+  school: { school_id: "mjc", name: "명지전문대학", email_domains: ["mjc.ac.kr"], grad_rules: read("schools/mjc.json").grad_rules },
   depts, curricula, profiles, deptCerts, helps, certs, eligibility: grades,
 };
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
