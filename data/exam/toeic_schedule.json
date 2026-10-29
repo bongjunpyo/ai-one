@@ -1,0 +1,136 @@
+{
+  "lang-toeic": [
+    {
+      "impl_year": 2026,
+      "impl_seq": 581,
+      "qualgb": null,
+      "description": "TOEIC 정기시험 (2026년 제581회)",
+      "written_reg": [
+        "2026-09-14",
+        "2026-10-19"
+      ],
+      "written_reg_extra": [
+        "2026-10-21",
+        "2026-10-28"
+      ],
+      "written_exam": [
+        "2026-10-31",
+        "2026-10-31"
+      ],
+      "written_pass": "2026-11-10",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    },
+    {
+      "impl_year": 2026,
+      "impl_seq": 582,
+      "qualgb": null,
+      "description": "TOEIC 정기시험 (2026년 제582회)",
+      "written_reg": [
+        "2026-09-21",
+        "2026-10-26"
+      ],
+      "written_reg_extra": [
+        "2026-10-28",
+        "2026-11-05"
+      ],
+      "written_exam": [
+        "2026-11-08",
+        "2026-11-08"
+      ],
+      "written_pass": "2026-11-17",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    },
+    {
+      "impl_year": 2026,
+      "impl_seq": 583,
+      "qualgb": null,
+      "description": "TOEIC 정기시험 (2026년 제583회)",
+      "written_reg": [
+        "2026-09-28",
+        "2026-11-02"
+      ],
+      "written_reg_extra": [
+        "2026-11-04",
+        "2026-11-12"
+      ],
+      "written_exam": [
+        "2026-11-15",
+        "2026-11-15"
+      ],
+      "written_pass": "2026-11-24",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    },
+    {
+      "impl_year": 2026,
+      "impl_seq": 584,
+      "qualgb": null,
+      "description": "TOEIC 정기시험 (2026년 제584회)",
+      "written_reg": [
+        "2026-10-12",
+        "2026-11-16"
+      ],
+      "written_reg_extra": [
+        "2026-11-18",
+        "2026-11-26"
+      ],
+      "written_exam": [
+        "2026-11-29",
+        "2026-11-29"
+      ],
+      "written_pass": "2026-12-08",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    },
+    {
+      "impl_year": 2026,
+      "impl_seq": 585,
+      "qualgb": null,
+      "description": "TOEIC 정기시험 (2026년 제585회)",
+      "written_reg": [
+        "2026-10-26",
+        "2026-11-30"
+      ],
+      "written_reg_extra": [
+        "2026-12-02",
+        "2026-12-10"
+      ],
+      "written_exam": [
+        "2026-12-13",
+        "2026-12-13"
+      ],
+      "written_pass": "2026-12-22",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    },
+    {
+      "impl_year": 2026,
+      "impl_seq": 586,
+      "qualgb": null,
+      "description": "TOEIC 정기시험 (2026년 제586회)",
+      "written_reg": [
+        "2026-11-09",
+        "2026-12-14"
+      ],
+      "written_reg_extra": [
+        "2026-12-16",
+        "2026-12-23"
+      ],
+      "written_exam": [
+        "2026-12-27",
+        "2026-12-27"
+      ],
+      "written_pass": "2027-01-06",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    }
+  ]
+}

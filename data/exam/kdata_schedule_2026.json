@@ -1,0 +1,382 @@
+{
+  "kdata-adp": [
+    {
+      "impl_year": 2026,
+      "impl_seq": 36,
+      "qualgb": null,
+      "description": "데이터분석 전문가(ADP) (2026년 제36회)",
+      "written_reg": [
+        "2026-01-05",
+        "2026-01-09"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-02-07",
+        "2026-02-07"
+      ],
+      "written_pass": "2026-03-06",
+      "practical_reg": [
+        "2026-03-30",
+        "2026-04-03"
+      ],
+      "practical_exam": [
+        "2026-05-02",
+        "2026-05-02"
+      ],
+      "practical_pass": "2026-05-29"
+    },
+    {
+      "impl_year": 2026,
+      "impl_seq": 37,
+      "qualgb": null,
+      "description": "데이터분석 전문가(ADP) (2026년 제37회)",
+      "written_reg": [
+        "2026-07-06",
+        "2026-07-10"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-08-08",
+        "2026-08-08"
+      ],
+      "written_pass": "2026-09-04",
+      "practical_reg": [
+        "2026-09-14",
+        "2026-09-18"
+      ],
+      "practical_exam": [
+        "2026-10-17",
+        "2026-10-17"
+      ],
+      "practical_pass": "2026-11-13"
+    }
+  ],
+  "kdata-adsp": [
+    {
+      "impl_year": 2026,
+      "impl_seq": 48,
+      "qualgb": null,
+      "description": "데이터분석 준전문가(ADsP) (2026년 제48회)",
+      "written_reg": [
+        "2026-01-05",
+        "2026-01-09"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-02-07",
+        "2026-02-07"
+      ],
+      "written_pass": "2026-03-06",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    },
+    {
+      "impl_year": 2026,
+      "impl_seq": 49,
+      "qualgb": null,
+      "description": "데이터분석 준전문가(ADsP) (2026년 제49회)",
+      "written_reg": [
+        "2026-04-13",
+        "2026-04-17"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-05-17",
+        "2026-05-17"
+      ],
+      "written_pass": "2026-06-05",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    },
+    {
+      "impl_year": 2026,
+      "impl_seq": 50,
+      "qualgb": null,
+      "description": "데이터분석 준전문가(ADsP) (2026년 제50회)",
+      "written_reg": [
+        "2026-07-06",
+        "2026-07-10"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-08-08",
+        "2026-08-08"
+      ],
+      "written_pass": "2026-08-28",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    },
+    {
+      "impl_year": 2026,
+      "impl_seq": 51,
+      "qualgb": null,
+      "description": "데이터분석 준전문가(ADsP) (2026년 제51회)",
+      "written_reg": [
+        "2026-09-28",
+        "2026-10-02"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-10-31",
+        "2026-10-31"
+      ],
+      "written_pass": "2026-11-20",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    }
+  ],
+  "kdata-bigdata": [
+    {
+      "impl_year": 2026,
+      "impl_seq": 12,
+      "qualgb": null,
+      "description": "빅데이터분석기사 (2026년 제12회)",
+      "written_reg": [
+        "2026-03-03",
+        "2026-03-09"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-04-04",
+        "2026-04-04"
+      ],
+      "written_pass": "2026-04-27",
+      "practical_reg": [
+        "2026-05-18",
+        "2026-05-22"
+      ],
+      "practical_exam": [
+        "2026-06-20",
+        "2026-06-20"
+      ],
+      "practical_pass": "2026-07-10"
+    },
+    {
+      "impl_year": 2026,
+      "impl_seq": 13,
+      "qualgb": null,
+      "description": "빅데이터분석기사 (2026년 제13회)",
+      "written_reg": [
+        "2026-08-03",
+        "2026-08-07"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-09-05",
+        "2026-09-05"
+      ],
+      "written_pass": "2026-09-23",
+      "practical_reg": [
+        "2026-10-26",
+        "2026-10-30"
+      ],
+      "practical_exam": [
+        "2026-11-28",
+        "2026-11-28"
+      ],
+      "practical_pass": "2026-12-18"
+    }
+  ],
+  "kdata-dap": [
+    {
+      "impl_year": 2026,
+      "impl_seq": 65,
+      "qualgb": null,
+      "description": "데이터아키텍처 전문가(DAP) (2026년 제65회)",
+      "written_reg": [
+        "2026-02-09",
+        "2026-02-13"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-03-21",
+        "2026-03-21"
+      ],
+      "written_pass": "2026-04-17",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    },
+    {
+      "impl_year": 2026,
+      "impl_seq": 66,
+      "qualgb": null,
+      "description": "데이터아키텍처 전문가(DAP) (2026년 제66회)",
+      "written_reg": [
+        "2026-08-14",
+        "2026-08-21"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-09-19",
+        "2026-09-19"
+      ],
+      "written_pass": "2026-10-16",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    }
+  ],
+  "kdata-dasp": [
+    {
+      "impl_year": 2026,
+      "impl_seq": 60,
+      "qualgb": null,
+      "description": "데이터아키텍처 준전문가(DAsP) (2026년 제60회)",
+      "written_reg": [
+        "2026-02-09",
+        "2026-02-13"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-03-21",
+        "2026-03-21"
+      ],
+      "written_pass": "2026-04-10",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    },
+    {
+      "impl_year": 2026,
+      "impl_seq": 61,
+      "qualgb": null,
+      "description": "데이터아키텍처 준전문가(DAsP) (2026년 제61회)",
+      "written_reg": [
+        "2026-08-14",
+        "2026-08-21"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-09-19",
+        "2026-09-19"
+      ],
+      "written_pass": "2026-10-08",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    }
+  ],
+  "kdata-sqld": [
+    {
+      "impl_year": 2026,
+      "impl_seq": 60,
+      "qualgb": null,
+      "description": "SQL 개발자(SQLD) (2026년 제60회)",
+      "written_reg": [
+        "2026-02-02",
+        "2026-02-06"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-03-07",
+        "2026-03-07"
+      ],
+      "written_pass": "2026-03-27",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    },
+    {
+      "impl_year": 2026,
+      "impl_seq": 61,
+      "qualgb": null,
+      "description": "SQL 개발자(SQLD) (2026년 제61회)",
+      "written_reg": [
+        "2026-04-27",
+        "2026-05-01"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-05-31",
+        "2026-05-31"
+      ],
+      "written_pass": "2026-06-19",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    },
+    {
+      "impl_year": 2026,
+      "impl_seq": 62,
+      "qualgb": null,
+      "description": "SQL 개발자(SQLD) (2026년 제62회)",
+      "written_reg": [
+        "2026-07-20",
+        "2026-07-24"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-08-22",
+        "2026-08-22"
+      ],
+      "written_pass": "2026-09-11",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    },
+    {
+      "impl_year": 2026,
+      "impl_seq": 63,
+      "qualgb": null,
+      "description": "SQL 개발자(SQLD) (2026년 제63회)",
+      "written_reg": [
+        "2026-10-12",
+        "2026-10-16"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-11-14",
+        "2026-11-14"
+      ],
+      "written_pass": "2026-12-04",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    }
+  ],
+  "kdata-sqlp": [
+    {
+      "impl_year": 2026,
+      "impl_seq": 54,
+      "qualgb": null,
+      "description": "SQL 전문가(SQLP) (2026년 제54회)",
+      "written_reg": [
+        "2026-02-02",
+        "2026-02-06"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-03-07",
+        "2026-03-07"
+      ],
+      "written_pass": "2026-04-03",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    },
+    {
+      "impl_year": 2026,
+      "impl_seq": 55,
+      "qualgb": null,
+      "description": "SQL 전문가(SQLP) (2026년 제55회)",
+      "written_reg": [
+        "2026-07-20",
+        "2026-07-24"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-08-22",
+        "2026-08-22"
+      ],
+      "written_pass": "2026-09-18",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    }
+  ]
+}
