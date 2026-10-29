@@ -750,9 +750,9 @@ document.addEventListener("DOMContentLoaded", () => {
 <dt>완료 기준</dt><dd>커밋 <code>feat(web): FE-09 일정 추가·수정 — 회차 선택 · 프로젝트</code>.</dd>
 </dl></section>
 
-<section class="task both st-part" id="INT-3" data-status="part" data-phase="3" data-phase-name="Phase 3 — 캘린더" data-phase-range="10-29 목 ~ 11-03 화" data-est-jp="1" data-est-dj="1" data-left-jp="1" data-left-dj="0.3">
+<section class="task both st-part" id="INT-3" data-status="part" data-phase="3" data-phase-name="Phase 3 — 캘린더" data-phase-range="10-29 목 ~ 11-03 화" data-est-jp="1" data-est-dj="1" data-left-jp="0" data-left-dj="0.3">
 <header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="일부 완료" title="일부 완료"><span class="tid">INT-3</span><h3>통합 3 — 전체 흐름 + e2e smoke</h3><span class="who both">jp · dj</span><span class="when">11-02 ~ 11-03 · 1일</span></header>
-<p class="stline"><span class="st part">일부 완료</span>e2e smoke PR #70 — 목 초록 · 버그 0 · PENDING = 2부 15경로(#69 머지 뒤 확인). 실제 스택 smoke(dj Windows · jp macOS) 남음</p>
+<p class="stline"><span class="st part">일부 완료</span>e2e smoke PR #70 — 목 초록 · jp macOS 실제 스택 3번 통과(달 이동 고친 뒤, #70 코멘트) · 앱 버그 0 · PENDING = 2부 15경로. dj Windows 실제 스택 남음</p>
 <dl class="kv">
 <dt>파일</dt><dd><code>web/e2e/smoke.spec.ts</code>(Playwright) — 새 이메일 가입(인증번호는 Mailpit API <code>GET http://localhost:8025/api/v1/search?query=to:&lt;email&gt;</code>에서 추출) → 로드맵 칩 6개 → 자격증 → 정보처리산업기사 상세 → 캘린더에 추가 → 모달 저장 → 캘린더에 칩·색 → 마이페이지 → 로그아웃. 실행 <code>npm run e2e</code>(compose 스택 + dev 서버). CI에는 넣지 않고 마일스톤 전에 수동.</dd>
 <dt>완료 기준</dt><dd>두 컴퓨터에서 smoke 초록. 계약 테스트 PENDING == 2부 경로만. 발견한 버그는 <code>int-3</code> 라벨.</dd>
