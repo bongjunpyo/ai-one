@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { useBlocker } from "react-router";
+import { ApiError } from "@/api/client";
 import { useMyCourses, useReplaceMyCourses, useRoadmap } from "@/api/queries";
-import type { Me, RoadmapCourse } from "@/api/types";
+import type { Me, RoadmapCourse, UserCourse } from "@/api/types";
 import { Button } from "@/components/ui/Button";
 import { cx } from "@/lib/cx";
 
@@ -15,6 +16,7 @@ export function CompletedCoursesEditor({ me }: { me: Me }) {
   const replace = useReplaceMyCourses();
   const saved = useMemo(() => new Set(mine.data?.filter((c) => c.status === "completed").map((c) => c.course_id)), [mine.data]);
   const [checked, setChecked] = useState<Set<string> | null>(null);
+  const [dropped, setDropped] = useState(0);
   useEffect(() => {
     if (mine.data && checked === null) setChecked(new Set(saved));
   }, [mine.data, saved, checked]);
@@ -49,9 +51,21 @@ export function CompletedCoursesEditor({ me }: { me: Me }) {
     });
   }
   function save() {
-    const planned = (mine.data ?? []).filter((c) => c.status === "planned" && !now.has(c.course_id));
-    replace.mutate([...[...now].map((course_id) => ({ course_id, status: "completed" as const })), ...planned], {
-      onSuccess: (items) => setChecked(new Set(items.filter((c) => c.status === "completed").map((c) => c.course_id))),
+    const prev = new Map((mine.data ?? []).map((c) => [c.course_id, c]));
+    // PUT은 통째로 교체 — 서버에 있던 이수 연도 · 학기와 계획 과목은 그대로 돌려보내야 지워지지 않는다
+    const items = (skip: Set<string>): UserCourse[] => [
+      ...[...now].filter((id) => !skip.has(id)).map((id) => ({ ...(prev.get(id) ?? { course_id: id }), status: "completed" as const })),
+      ...(mine.data ?? []).filter((c) => c.status === "planned" && !now.has(c.course_id) && !skip.has(c.course_id)),
+    ];
+    const done = (result: UserCourse[]) => setChecked(new Set(result.filter((c) => c.status === "completed").map((c) => c.course_id)));
+    setDropped(0);
+    replace.mutate(items(new Set()), {
+      onSuccess: done,
+      onError: (err) => {
+        // 교과과정 자료에서 없어진 과목(UNKNOWN_COURSE)은 화면에 없어 뺄 수도 없다 — 빼고 한 번 더 저장한다
+        const ids = err instanceof ApiError && err.code === "UNKNOWN_COURSE" ? (err.details?.course_ids as string[] | undefined) : undefined;
+        if (ids?.length) replace.mutate(items(new Set(ids)), { onSuccess: (r) => (setDropped(ids.length), done(r)) });
+      },
     });
   }
 
@@ -84,7 +98,16 @@ export function CompletedCoursesEditor({ me }: { me: Me }) {
       ) : (
         <div className="flex flex-col gap-5">
           {groups.map((g) => (
-            <TermGroup key={g.key} term={g.key} courses={g.courses} current={g.key === current} isOn={(id) => now.has(id)} changed={changed} onToggle={toggle} />
+            <TermGroup
+              key={g.key}
+              term={g.key}
+              courses={g.courses}
+              current={g.key === current}
+              isOn={(id) => now.has(id)}
+              changed={changed}
+              onToggle={toggle}
+              disabled={replace.isPending}
+            />
           ))}
         </div>
       )}
@@ -98,13 +121,13 @@ export function CompletedCoursesEditor({ me }: { me: Me }) {
               <b className="text-warn">바뀐 과목 {diff}개</b> · 저장하지 않았어요
             </>
           ) : replace.isSuccess ? (
-            "저장했어요"
+            dropped ? `저장했어요 · 교과과정에 없는 과목 ${dropped}개는 뺐어요` : "저장했어요"
           ) : (
             "바뀐 과목 없음"
           )}
         </p>
         {dirty && (
-          <Button variant="ghost" size="sm" className="text-muted" onClick={() => (replace.reset(), setChecked(new Set(saved)))}>
+          <Button variant="ghost" size="sm" className="text-muted" disabled={replace.isPending} onClick={() => (replace.reset(), setChecked(new Set(saved)))}>
             되돌리기
           </Button>
         )}
@@ -123,9 +146,11 @@ type GroupProps = {
   isOn: (id: string) => boolean;
   changed: (id: string) => boolean;
   onToggle: (ids: string[], on: boolean) => void;
+  /** 저장하는 동안 잠근다 — 그 사이 체크는 서버 응답에 덮여 사라지므로 */
+  disabled: boolean;
 };
 
-function TermGroup({ term, courses, current, isOn, changed, onToggle }: GroupProps) {
+function TermGroup({ term, courses, current, isOn, changed, onToggle, disabled }: GroupProps) {
   const on = courses.filter((c) => isOn(c.course_id));
   const all = on.length === courses.length;
   return (
@@ -137,13 +162,13 @@ function TermGroup({ term, courses, current, isOn, changed, onToggle }: GroupPro
           {courses.length}과목 중 {on.length}개 · {on.reduce((n, c) => n + (c.credits ?? 0), 0)}학점
         </span>
         <label className="ml-auto flex cursor-pointer items-center gap-1.5 text-muted">
-          <input type="checkbox" checked={all} onChange={() => onToggle(courses.map((c) => c.course_id), !all)} aria-label={`${term} 전체`} className="size-[15px] accent-accent" />
+          <input type="checkbox" checked={all} disabled={disabled} onChange={() => onToggle(courses.map((c) => c.course_id), !all)} aria-label={`${term} 전체`} className="size-[15px] accent-accent" />
           이 학기 전체
         </label>
       </div>
       {courses.map((c) => (
         <label key={c.course_id} className={cx("flex cursor-pointer items-center gap-3 rounded-lg px-1 py-2 hover:bg-bg", changed(c.course_id) && "bg-warn-soft/60")}>
-          <input type="checkbox" checked={isOn(c.course_id)} onChange={(e) => onToggle([c.course_id], e.target.checked)} className="size-[18px] shrink-0 accent-accent" />
+          <input type="checkbox" checked={isOn(c.course_id)} disabled={disabled} onChange={(e) => onToggle([c.course_id], e.target.checked)} className="size-[18px] shrink-0 accent-accent" />
           <span className="min-w-0 flex-1 text-sm text-ink">
             {c.name}
             {changed(c.course_id) && <span className="ml-1.5 text-[11px] font-bold text-warn">바뀜</span>}

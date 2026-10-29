@@ -161,11 +161,16 @@ export function useReplaceMyCourses() {
   });
 }
 
+/** 내 자격증 상태가 바뀌면 자격증 카드 · 상세의 다음 회차(필기 합격 여부를 본다, C19)도 다시 읽는다. */
+const invalidateMyCerts = (qc: ReturnType<typeof useQueryClient>) => {
+  for (const key of [qk.myCerts, ["deptCerts"], ["cert"]]) qc.invalidateQueries({ queryKey: key });
+};
+
 export function usePutMyCert() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: ({ certId, body }: { certId: string; body: Body<"putMyCert"> }) => api<UserCert>(`/me/certs/${encodeURIComponent(certId)}`, { method: "PUT", body }),
-    onSuccess: () => qc.invalidateQueries({ queryKey: qk.myCerts }),
+    onSuccess: () => invalidateMyCerts(qc),
   });
 }
 
@@ -173,7 +178,7 @@ export function useDeleteMyCert() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (certId: string) => api<void>(`/me/certs/${encodeURIComponent(certId)}`, { method: "DELETE" }),
-    onSuccess: () => qc.invalidateQueries({ queryKey: qk.myCerts }),
+    onSuccess: () => invalidateMyCerts(qc),
   });
 }
 
@@ -261,8 +266,8 @@ export function usePatchMe() {
     onSuccess: (me, body) => {
       qc.setQueryData(qk.me, me);
       if (body.dept_id !== undefined || body.entry_year !== undefined) {
-        qc.invalidateQueries({ queryKey: ["roadmap"] });
-        qc.invalidateQueries({ queryKey: ["deptCerts"] });
+        // 학과 · 입학년도가 바뀌면 교과과정 · 졸업요건이 달라진다
+        for (const key of [["roadmap"], ["deptCerts"], qk.progress, qk.myCourses]) qc.invalidateQueries({ queryKey: key });
       }
     },
   });

@@ -141,7 +141,7 @@ export const handlers = [
     const u: MockUser = {
       user_id: db.nextUserId++, email, password: b.password!, name: null, verification: NO_VERIFICATION, verifyTries: 0, dept_id: dept.dept_id, entry_year: entryYear,
       cur_year: b.cur_year ?? null, cur_semester: b.cur_semester ?? null, target_job: null, consent_ai: !!b.consent_ai,
-      created_at: new Date().toISOString(), completed: [], planned: [], writtenPassed: [], certs: [],
+      created_at: new Date().toISOString(), completed: [], planned: [], certs: [],
     };
     db.users.push(u);
     session.set(u.user_id);
@@ -274,14 +274,15 @@ export const handlers = [
     const q = catalogQuery(new URL(request.url), String(params.deptId), u);
     if ("error" in q) return q.error;
     const mine = u.dept_id === q.dept.dept_id;
-    return ok(buildRoadmap(q.dept, q.entryYear, q.job, (id) => (mine && u.completed.includes(id) ? "completed" : null)));
+    return ok(buildRoadmap(q.dept, q.entryYear, q.job, (id) => (!mine ? null : u.completed.includes(id) ? "completed" : u.planned.includes(id) ? "planned" : null)));
   }),
   http.get(P("/depts/:deptId/certs"), ({ request, params }) => {
     const u = currentUser();
     if (!u) return unauth();
     const q = catalogQuery(new URL(request.url), String(params.deptId), u);
     if ("error" in q) return q.error;
-    const { items, note } = deptCertCards(q.dept, q.entryYear, q.job, (id) => u.writtenPassed.includes(id));
+    // 필기 합격 여부는 내 자격증 상태(PUT /me/certs)에서 — 실제 서버(user_certs)와 같은 출처
+    const { items, note } = deptCertCards(q.dept, q.entryYear, q.job, (id) => u.certs.some((c) => c.cert_id === id && c.status === "written_passed"));
     return ok({ dept_id: q.dept.dept_id, entry_year: q.entryYear, job: q.job, note, items });
   }),
   // 자격증 공통 자료는 로그인 없이(C24 · 서버 deps.optional_user). 로그인 전이면 학교 자료(dept · job → 연결 과목)는 무시한다
@@ -397,6 +398,8 @@ export const handlers = [
     const b = await body<Omit<MockCert, "cert_id" | "updated_at">>(request);
     if (!CERT_STATUS.includes(b.status ?? "") || (b.acquired_on != null && !DATE_RE.test(b.acquired_on)))
       return err(400, "VALIDATION_FAILED", "입력값을 확인해 주세요.", { fields: b.status ? { acquired_on: "날짜 형식이 아니에요." } : { status: "상태를 골라 주세요." } });
+    if (b.target_round_id != null && !certRounds(certId, {}).some((r) => r.round_id === b.target_round_id))
+      return err(400, "INVALID_ROUND", "그 자격증의 회차가 아니에요.");
     const rec: MockCert = {
       cert_id: certId, status: b.status!, target_round_id: b.target_round_id ?? null, acquired_on: b.acquired_on ?? null, score: b.score ?? null,
       score_expires_on: b.score_expires_on ?? null, updated_at: new Date().toISOString(),

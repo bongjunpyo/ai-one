@@ -24,9 +24,16 @@ const unit = (key: string) => (key === "min_semesters" ? "학기" : "학점");
 
 function GradProgress({ me }: { me: Me }) {
   const p = useProgress();
-  // 교과과정표에 교양 과목이 하나도 없으면 지정 교양필수는 체크로 채울 수 없다 — 그렇게 알려 준다
+  // 지정 교양필수 과목이 교과과정표에 없으면 체크로 채울 수 없다 — 그렇게 알려 준다(jp BE-09에서 안내 항목으로 옮길지 정하기 전까지)
   const roadmap = useRoadmap({ deptId: me.dept.dept_id, entryYear: me.entry_year });
-  const hasLiberal = !!roadmap.data && [...roadmap.data.terms.flatMap((t) => t.courses), ...roadmap.data.unscheduled].some((c) => c.category === "교양");
+  const courses = roadmap.data ? [...roadmap.data.terms.flatMap((t) => t.courses), ...roadmap.data.unscheduled] : [];
+  const uncheckable = (it: Progress["items"][number]) => {
+    if (it.key !== "liberal_required_min" || it.ok || !roadmap.data) return undefined;
+    // 이름에 과목이 적혀 있으면("지정 교양필수 (인성채플 · 성경과삶)") 그 과목이 있는지, 없으면 교양 과목이 하나라도 있는지
+    const names = it.label.match(/\(([^)]+)\)/)?.[1].split("·").map((s) => s.trim()).filter(Boolean);
+    if (names?.length) return courses.some((c) => names.includes(c.name)) ? undefined : "교과과정표 자료에 이 과목들이 없어 아직 체크할 수 없어요.";
+    return courses.some((c) => c.category === "교양") ? undefined : "교과과정표 자료에 교양 과목이 없어 아직 체크할 수 없어요.";
+  };
 
   return (
     <section aria-labelledby="grad-title" className="flex flex-col gap-4 rounded-2xl border border-line bg-panel p-5 sm:p-6">
@@ -49,7 +56,7 @@ function GradProgress({ me }: { me: Me }) {
           {p.data.items.length ? (
             <ul aria-label="졸업요건 항목" className="flex flex-col gap-4">
               {p.data.items.map((it) => (
-                <ProgressItem key={it.key} it={it} hint={it.key === "liberal_required_min" && !it.ok && roadmap.data && !hasLiberal ? "교과과정표 자료에 교양 과목이 없어 아직 체크할 수 없어요." : undefined} />
+                <ProgressItem key={it.key} it={it} hint={uncheckable(it)} />
               ))}
             </ul>
           ) : (

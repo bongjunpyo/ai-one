@@ -1,4 +1,5 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { delay, http, HttpResponse } from "msw";
 import userEvent from "@testing-library/user-event";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { server } from "@/mocks/server";
@@ -35,7 +36,7 @@ describe("졸업요건 진행률", () => {
   test("판정 항목은 수 · 남은 양, 채울 수 없는 교양필수는 안내, 총 졸업학점은 '안내만'", async () => {
     await open();
     expect(grad().getByText("전공 학점").closest("li")).toHaveTextContent("27 / 6639학점 남음");
-    expect(grad().getByText(/지정 교양필수/).closest("li")).toHaveTextContent("교과과정표 자료에 교양 과목이 없어 아직 체크할 수 없어요.");
+    expect(grad().getByText(/지정 교양필수/).closest("li")).toHaveTextContent("교과과정표 자료에 이 과목들이 없어 아직 체크할 수 없어요.");
     expect(grad().getByText("이수 학기").closest("li")).toHaveTextContent("2 / 64학기 남음");
     expect(screen.getByText("총 졸업학점").closest("p")).toHaveTextContent(/^안내만총 졸업학점 — 110학점/);
     expect(screen.getByText(/학교 공식 졸업사정이 아니에요/)).toHaveTextContent("확인 2026-10-05");
@@ -135,4 +136,59 @@ test("탭은 주소가 정본 — /me는 설정, 내 진행을 누르면 ?tab=pr
   await user.click(screen.getByRole("tab", { name: "내 진행" }));
   expect(router.state.location.search).toBe("?tab=progress");
   expect(await screen.findByRole("heading", { name: "이수 체크" })).toBeInTheDocument();
+});
+
+describe("코드 리뷰 반영 (#71)", () => {
+  const putBodies = () => {
+    const bodies: { items: Record<string, unknown>[] }[] = [];
+    server.events.on("request:start", async ({ request }) => {
+      if (request.method === "PUT" && request.url.endsWith("/me/courses")) bodies.push(await request.clone().json());
+    });
+    return bodies;
+  };
+  afterEach(() => server.events.removeAllListeners());
+
+  test("저장할 때 서버에 있던 이수 연도 · 학기는 그대로 보낸다 (PUT은 통째로 교체)", async () => {
+    server.use(http.get("*/api/v1/me/courses", () => HttpResponse.json({ items: [{ course_id: "mjc-itc-인터넷프로그래밍", status: "completed", taken_year: 2026, taken_semester: 1 }] })));
+    const bodies = putBodies();
+    const { user } = await open();
+    await user.click(course("운영체제"));
+    await user.click(screen.getByRole("button", { name: "저장" }));
+    await waitFor(() => expect(bodies).toHaveLength(1));
+    expect(bodies[0].items).toContainEqual({ course_id: "mjc-itc-인터넷프로그래밍", status: "completed", taken_year: 2026, taken_semester: 1 });
+    expect(bodies[0].items).toContainEqual({ course_id: "mjc-itc-운영체제", status: "completed" });
+  });
+
+  test("저장하는 동안은 체크를 잠근다 — 그 사이 체크가 응답에 덮여 사라지지 않게", async () => {
+    // 0.2초 기다린 뒤 아무것도 돌려주지 않으면 기본 목 처리기로 넘어간다
+    server.use(http.put("*/api/v1/me/courses", async () => void (await delay(200))));
+    const { user } = await open();
+    await user.click(course("운영체제"));
+    await user.click(screen.getByRole("button", { name: "저장" }));
+    expect(course("데이터베이스")).toBeDisabled();
+    await waitFor(() => expect(screen.getByText("저장했어요")).toBeInTheDocument());
+    expect(course("데이터베이스")).toBeEnabled();
+  });
+
+  test("교과과정에서 없어진 과목(UNKNOWN_COURSE)은 빼고 한 번 더 저장하고 알려 준다", async () => {
+    server.use(http.get("*/api/v1/me/courses", () => HttpResponse.json({ items: [{ course_id: "mjc-itc-없어진과목", status: "completed", taken_year: null, taken_semester: null }] })));
+    const bodies = putBodies();
+    const { user } = await open();
+    await user.click(course("운영체제"));
+    await user.click(screen.getByRole("button", { name: "저장" }));
+    await waitFor(() => expect(screen.getByText("저장했어요 · 교과과정에 없는 과목 1개는 뺐어요")).toBeInTheDocument());
+    expect(bodies.map((b) => b.items.map((i) => i.course_id))).toEqual([["mjc-itc-없어진과목", "mjc-itc-운영체제"], ["mjc-itc-운영체제"]]);
+  });
+
+  test("이미 목록에 있는 자격증은 다시 추가하지 않는다(덮어쓰기 방지)", async () => {
+    const { user } = await open();
+    await user.click(screen.getByRole("button", { name: "+ 취득 자격증 추가" }));
+    const form = within(screen.getByRole("group", { name: "취득 자격증 추가" }));
+    await user.type(form.getByRole("combobox", { name: "자격증" }), "프로그래밍기능");
+    await user.click(await screen.findByRole("option", { name: /^프로그래밍기능사/ }));
+    fireEvent.change(form.getByLabelText("취득일"), { target: { value: "2026-09-01" } });
+    await user.click(form.getByRole("button", { name: "추가" }));
+    expect(form.getByText("이미 목록에 있는 자격증이에요. 날짜를 바꾸려면 지우고 다시 추가해 주세요.")).toBeInTheDocument();
+    expect(db.users[0].certs.find((c) => c.cert_id === "qnet-6921")?.acquired_on).toBe("2026-06-12");
+  });
 });

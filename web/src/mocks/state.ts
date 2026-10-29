@@ -22,8 +22,7 @@ export type MockUser = {
   completed: string[];
   /** 계획 과목(PUT /me/courses status=planned) — 화면은 아직 안 쓰지만 보낸 그대로 돌려준다 */
   planned: string[];
-  writtenPassed: string[];
-  /** 내 자격증 상태(명세 UserCert, FE-10은 취득만 쓴다) */
+  /** 내 자격증 상태(명세 UserCert) — 필기 합격(written_passed)도 여기서 본다(C19). FE-10 화면은 취득만 쓴다 */
   certs: MockCert[];
 };
 export type MockCert = { cert_id: string; status: "interested" | "preparing" | "registered" | "written_passed" | "acquired"; target_round_id: number | null; acquired_on: string | null; score: number | null; score_expires_on: string | null; updated_at: string };
@@ -42,7 +41,7 @@ function seed() {
     name: "홍길동", verifyTries: 0,
     verification: { status: "approved", doc_type: "student_card", submitted_at: "2026-10-26T09:10:00+09:00", decided_at: "2026-10-26T13:00:00+09:00", reject_reason: null },
     target_job: "시스템응용SW개발엔지니어", consent_ai: false, created_at: "2026-10-26T09:00:00+09:00",
-    completed: itc2026.filter((c) => c.year === 1).map((c) => c.course_id), planned: [], writtenPassed: [],
+    completed: itc2026.filter((c) => c.year === 1).map((c) => c.course_id), planned: [],
     certs: [{ cert_id: "qnet-6921", status: "acquired", target_round_id: null, acquired_on: "2026-06-12", score: null, score_expires_on: null, updated_at: "2026-10-26T09:00:00+09:00" }],
   }];
   const ev = (id: number, e: Omit<CalendarEvent, "event_id" | "created_at" | "updated_at" | "memo"> & { memo?: string | null }): CalendarEvent & { user_id: number } => ({

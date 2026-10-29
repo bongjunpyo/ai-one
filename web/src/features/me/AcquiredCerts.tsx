@@ -59,7 +59,7 @@ export function AcquiredCerts() {
         </ul>
       )}
       {adding ? (
-        <AddCertForm onDone={() => setAdding(false)} />
+        <AddCertForm existing={certs.data ?? []} onDone={() => setAdding(false)} />
       ) : (
         <Button variant="secondary" size="sm" className="h-10" onClick={() => setAdding(true)}>
           + 취득 자격증 추가
@@ -94,7 +94,7 @@ function CertItem({ c, onDelete }: { c: UserCert; onDelete: () => void }) {
   );
 }
 
-function AddCertForm({ onDone }: { onDone: () => void }) {
+function AddCertForm({ existing, onDone }: { existing: UserCert[]; onDone: () => void }) {
   const dateId = useId();
   const put = usePutMyCert();
   const today = todayISO();
@@ -103,16 +103,18 @@ function AddCertForm({ onDone }: { onDone: () => void }) {
   const [errors, setErrors] = useState<{ cert?: string; date?: string; form?: string }>({});
 
   function submit() {
+    const old = existing.find((c) => c.cert.cert_id === cert?.cert_id);
     const e: typeof errors = {};
     if (!cert?.cert_id) e.cert = "자격증을 골라 주세요.";
+    // PUT은 덮어쓰기 — 이미 취득으로 적은 자격증을 말없이 바꾸지 않는다
+    else if (old?.status === "acquired") e.cert = "이미 목록에 있는 자격증이에요. 날짜를 바꾸려면 지우고 다시 추가해 주세요.";
     if (!date) e.date = "취득일을 골라 주세요.";
     else if (date > today) e.date = "오늘보다 뒤는 고를 수 없어요.";
     setErrors(e);
     if (Object.keys(e).length || !cert?.cert_id) return;
-    put.mutate(
-      { certId: cert.cert_id, body: { status: "acquired", acquired_on: date } },
-      { onSuccess: onDone, onError: () => setErrors({ form: "저장하지 못했어요. 다시 시도해 주세요." }) },
-    );
+    // 준비 중 등으로 적어 둔 자격증이면 점수는 지키고(점수형), 목표 회차는 취득했으니 비운다
+    const body = { status: "acquired" as const, acquired_on: date, score: old?.score ?? null, score_expires_on: old?.score_expires_on ?? null };
+    put.mutate({ certId: cert.cert_id, body }, { onSuccess: onDone, onError: () => setErrors({ form: "저장하지 못했어요. 다시 시도해 주세요." }) });
   }
 
   return (

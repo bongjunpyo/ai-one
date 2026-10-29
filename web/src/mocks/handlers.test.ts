@@ -217,3 +217,25 @@ describe("2부 진행 (FE-10) — 이수 과목 · 진행률 · 내 자격증", 
     expect((await call("/me/certs/kait-linux", { method: "DELETE" })).status).toBe(404);
   });
 });
+
+describe("목 2부 — 실제 서버와 같은 출처 (#71 리뷰)", () => {
+  const nextOf = async (certId: string) =>
+    (await call("/depts/mjc-itc/certs?entry_year=2026")).body.items.find((c: { cert_id: string | null }) => c.cert_id === certId)?.next_round;
+
+  test("필기 합격은 내 자격증 상태에서 — written_passed를 적으면 실기 회차가 다음 회차로", async () => {
+    await login();
+    expect(await nextOf("qnet-2290")).toBeNull();
+    await call("/me/certs/qnet-2290", { method: "PUT", body: { status: "written_passed" } });
+    expect(await nextOf("qnet-2290")).toMatchObject({ phase: "practical" });
+  });
+
+  test("계획 과목은 로드맵 my_status=planned · 그 자격증 회차가 아니면 INVALID_ROUND", async () => {
+    await login();
+    await call("/me/courses", { method: "PUT", body: { items: [{ course_id: "mjc-itc-운영체제", status: "planned" }] } });
+    const r = await call("/depts/mjc-itc/roadmap?entry_year=2026");
+    const os = r.body.terms.flatMap((t: { courses: { course_id: string; my_status: string | null }[] }) => t.courses).find((c: { course_id: string }) => c.course_id === "mjc-itc-운영체제");
+    expect(os.my_status).toBe("planned");
+    const bad = await call("/me/certs/qnet-2290", { method: "PUT", body: { status: "registered", target_round_id: 999 } });
+    expect([bad.status, bad.body.error.code]).toEqual([400, "INVALID_ROUND"]);
+  });
+});
