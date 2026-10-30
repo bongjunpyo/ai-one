@@ -81,7 +81,7 @@ export function CertDetailPanel({ detail: d, loggedIn, onLadder, today = new Dat
       <div className="mt-5 grid gap-4 lg:grid-cols-3">
         <EligibilityBlock e={d.eligibility} />
         <SubjectsBlock subjects={d.subjects} loggedIn={loggedIn} />
-        <RoundsBlock rounds={d.rounds} selected={round} onSelect={setRoundId} note={d.data_as_of.note} today={today} />
+        <RoundsBlock rounds={d.rounds} selected={round} onSelect={setRoundId} today={today} />
       </div>
     </section>
   );

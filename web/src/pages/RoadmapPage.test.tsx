@@ -91,6 +91,6 @@ describe("로드맵 (03a)", () => {
     await open("/roadmap?dept=mjc-electrical&term=2-2");
     expect(screen.getByLabelText("학과")).toHaveValue("mjc-electrical");
     expect(screen.getByRole("heading", { name: "2-2학기 수강 과목" })).toBeInTheDocument();
-    expect(screen.getByText(/교과과정표.* 기준 · 학교 공식 문서가 아니에요/)).toBeInTheDocument();
+    expect(screen.queryByText(/학교 공식 문서가 아니에요/)).toBeNull(); // 화면 아래 안내 줄은 뺐다(dj 10-30)
   });
 });

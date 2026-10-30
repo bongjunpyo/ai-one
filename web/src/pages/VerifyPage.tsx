@@ -20,7 +20,6 @@ export function VerifyPage() {
       <div className="flex flex-col gap-5 rounded-2xl border border-line bg-panel p-6 sm:px-10 sm:py-9">
         {v.status === "pending" ? <Pending me={me.data} /> : <Submit me={me.data} />}
       </div>
-      <p className="text-center text-xs text-muted">서류 확인 기준 인증이에요 · AI:ON은 학교 공식 서비스가 아니에요.</p>
     </section>
   );
 }

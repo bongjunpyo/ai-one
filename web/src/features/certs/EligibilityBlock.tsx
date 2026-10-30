@@ -8,10 +8,6 @@ const KIND: Record<Eligibility["paths"][number]["kind"], string> = {
 
 export function EligibilityBlock({ e }: { e: Eligibility }) {
   const id = useId();
-  const [url, checked] = (() => {
-    const m = e.source.match(/^(\S+)\s*\((.+)\)$/);
-    return m ? [m[1], m[2]] : [null, e.source];
-  })();
   return (
     <section aria-labelledby={id} className="flex flex-col gap-3 rounded-xl bg-bg p-4">
       <h3 id={id} className="font-bold text-accent">
@@ -44,17 +40,6 @@ export function EligibilityBlock({ e }: { e: Eligibility }) {
           </ul>
         </details>
       )}
-      <p className="text-xs leading-[1.5] text-muted">
-        {e.related_depts_text && <>관련 학과: {e.related_depts_text} · </>}학생별 응시 가능 여부는 판정하지 않아요 ·{" "}
-        {url ? (
-          <a href={url} target="_blank" rel="noreferrer" className="underline underline-offset-2">
-            출처 Q-Net
-          </a>
-        ) : (
-          "출처"
-        )}{" "}
-        ({checked})
-      </p>
     </section>
   );
 }

@@ -110,10 +110,6 @@ function Roadmap({ me }: { me: Me }) {
             empty="이 학기에 편성된 과목이 없어요."
           />
           {r.unscheduled.length > 0 && <CourseTable title="학기 미정 과목" courses={r.unscheduled} empty="" />}
-
-          <p className="text-xs leading-[1.6] text-muted">
-            {r.data_as_of.curriculum_title ?? `${r.entry_year}학년도 교과과정표`} 기준 · 학교 공식 문서가 아니에요 · 관련 자격증 시험과목 칩은 모두 규칙으로 찾은 "추정"이고 사람이 확인한 것만 ✓확정 · 점선 칩은 보조 과목이에요.
-          </p>
         </>
       ) : null}
     </section>

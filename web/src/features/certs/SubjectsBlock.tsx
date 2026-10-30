@@ -3,8 +3,8 @@ import type { CertDetail, ExamSubject, LinkedCourse } from "@/api/types";
 import { cx } from "@/lib/cx";
 
 // Figma 04 시험 과목 — 과목마다 이 학과에서 도움이 되는 과목(학기 · 핵심/보조 · 추정/확정). 직무 과목은 강조하고 먼저.
-// 칩 글자는 "학기 과목명"만(dj 10-30 — 꼬리표가 많아 읽기 어려움). 보조는 점선, 확정만 ✓확정, 나머지는 아래 한 줄이 "추정"이라고 알린다(제품 원칙 §2).
-// 핵심/보조 · 추정/확정 전체 글은 마우스를 올리면(title) · 화면 읽기 프로그램(sr-only)에 그대로 남긴다.
+// 칩 글자는 "학기 과목명"만(dj 10-30 — 꼬리표가 많아 읽기 어려움). 보조는 점선, 확정만 ✓확정. 칩 설명 줄은 뺐다(dj 10-30).
+// 핵심/보조 · 추정/확정 전체 글은 마우스를 올리면(title) · 화면 읽기 프로그램(sr-only)에 그대로 남긴다(제품 원칙 §2).
 // 로그인 전이면 서버가 연결 과목을 비워서 주므로, "없음"과 구분되게 로그인 안내를 보여 준다(이슈 #57).
 const SHOWN = 3;
 const rank = (c: LinkedCourse) => (c.job_match ? 0 : 2) + (c.strength === "core" ? 0 : 1);
@@ -37,11 +37,6 @@ export function SubjectsBlock({ subjects, loggedIn }: { subjects: CertDetail["su
             </ul>
           </div>
         ))}
-      {any && (
-        <p className="text-xs leading-[1.5] text-muted">
-          과목 아래 칩 = 이 학과에서 도움이 되는 과목(학기) · 점선은 보조 과목 · 모두 규칙으로 찾은 "추정"이고, 사람이 확인한 것만 ✓확정이에요.
-        </p>
-      )}
     </section>
   );
 }

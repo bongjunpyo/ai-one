@@ -9,7 +9,7 @@ const PHASE: Record<CourseHelp["phase"], string> = { written: "필기", practica
 const SESSION: Record<string, string> = { summer: "여름 계절", winter: "겨울 계절" };
 const SHOWN = 2;
 
-// 칩 글자는 "자격증 · 시험과목(필기/실기)"만(dj 10-30). 보조는 점선, 확정만 ✓확정, "추정"은 화면 아래 한 줄이 알린다(제품 원칙 §2) — 전체 글은 title · aria-label로
+// 칩 글자는 "자격증 · 시험과목(필기/실기)"만(dj 10-30). 보조는 점선, 확정만 ✓확정 — "추정"을 포함한 전체 글은 title · aria-label로(제품 원칙 §2, 화면 아래 설명 줄은 dj 10-30에 뺌)
 const helpText = (h: CourseHelp) => `${h.cert_name} · ${h.subject_name}(${PHASE[h.phase]})`;
 const labels = (h: CourseHelp) => ` · ${h.strength === "core" ? "핵심" : "보조"} · ${h.confidence === "confirmed" ? "확정" : "추정"}`;
 // 핵심 · 확정을 먼저
