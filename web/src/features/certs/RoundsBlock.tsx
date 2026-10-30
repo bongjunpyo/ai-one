@@ -11,9 +11,9 @@ const STATUS: Record<Round["status"], [string, string]> = {
 };
 const within = (today: string, r: DateRange | null | undefined) => !!r && r.start <= today && today <= r.end;
 
-type Props = { rounds: Round[]; selected: Round | null; onSelect: (roundId: number) => void; note?: string | null; today: string };
+type Props = { rounds: Round[]; selected: Round | null; onSelect: (roundId: number) => void; today: string };
 
-export function RoundsBlock({ rounds, selected, onSelect, note, today }: Props) {
+export function RoundsBlock({ rounds, selected, onSelect, today }: Props) {
   const id = useId();
   const selId = useId();
   const allClosed = rounds.length > 0 && rounds.every((r) => r.status === "closed");
@@ -73,7 +73,6 @@ export function RoundsBlock({ rounds, selected, onSelect, note, today }: Props) 
       ) : (
         <p className="text-sm text-muted">회차 정보가 없어요.</p>
       )}
-      <p className="text-xs leading-[1.5] text-muted">※ {note ? `${note}이에요. ` : ""}실제 일정은 큐넷 · 발급기관 공고를 확인하세요.</p>
     </section>
   );
 }

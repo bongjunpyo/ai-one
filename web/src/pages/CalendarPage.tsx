@@ -160,8 +160,6 @@ export function CalendarPage() {
         </aside>
       </div>
 
-      <p className="text-xs text-muted">내가 직접 입력한 일정이에요. 시험 날짜는 Q-Net 공고로 다시 확인하세요 · 학교 공식 문서가 아니에요.</p>
-
       {modal === "add" && <EventModal mode="add" init={addInit(sp)} today={today} onClose={closeModal} />}
       {modal === "edit" && editing && <EventModal mode="edit" event={editing} today={today} onClose={closeModal} />}
       <Modal open={modal === "edit" && !editing && !q.isPending} onClose={closeModal} title="일정 수정">

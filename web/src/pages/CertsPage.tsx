@@ -82,7 +82,6 @@ function Certs({ me }: { me: Me }) {
           </div>
 
           <NoDetailList cards={cards} />
-          <p className="text-xs text-muted">학과 소개 페이지 · Q-Net 자료 기준 · 학교 공식 문서가 아니에요.</p>
         </>
       )}
     </section>

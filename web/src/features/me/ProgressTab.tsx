@@ -5,7 +5,7 @@ import { AcquiredCerts } from "./AcquiredCerts";
 import { CompletedCoursesEditor } from "./CompletedCoursesEditor";
 
 // Figma 08b — 마이페이지 '내 진행' (계획서 FE-10 · C3 · C16). 졸업요건 진행률 · 이수 체크 · 취득 자격증.
-// 판정은 서버(GET /me/progress)가 한 것만 보여 준다 — 판정 항목은 ✓/남은 양, 나머지는 '안내만'(제품 원칙 §2). 포트폴리오 PDF 카드는 FE-11.
+// 판정은 서버(GET /me/progress)가 한 것만 보여 준다 — 판정 항목은 충족/남은 양(✓ 없이 — C36), 나머지는 '안내만'(제품 원칙 §2). 포트폴리오 PDF 카드는 FE-11.
 export function ProgressTab({ me }: { me: Me }) {
   return (
     <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-6">
@@ -89,7 +89,7 @@ function ProgressItem({ it, hint }: { it: Progress["items"][number]; hint?: stri
             <b>{it.done}</b> / {it.required}
           </span>
           <span className={cx("rounded px-1.5 py-0.5 text-[11px] font-bold", it.ok ? "bg-good-soft text-good" : "bg-bg text-muted ring-1 ring-line")}>
-            {it.ok ? "충족 ✓" : `${it.required - it.done}${unit(it.key)} 남음`}
+            {it.ok ? "충족" : `${it.required - it.done}${unit(it.key)} 남음`}
           </span>
         </span>
       </div>

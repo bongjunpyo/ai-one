@@ -75,22 +75,23 @@ describe("로드맵 (03a)", () => {
     expect(db.users[0].dept_id).toBe("mjc-itc");
   });
 
-  test("이수한 과목 · 자격증 시험과목 연결(추정)을 보여 준다", async () => {
+  test("이수한 과목 · 자격증 시험과목 연결을 보여 준다 (확인 여부 표시 없음 — C36)", async () => {
     const { user } = await open("/roadmap?term=1-1");
     const first = rows()[0];
     expect(within(first).getByText("이수")).toBeInTheDocument();
-    expect(within(first).getAllByRole("link", { name: /정보처리산업기사 · .* · (핵심|보조) · 추정/ }).length).toBeGreaterThan(0);
+    expect(within(first).getAllByRole("link", { name: /^정보처리산업기사 · .* · (핵심|보조)$/ }).length).toBeGreaterThan(0);
+    expect(within(first).queryByRole("link", { name: /추정|확정/ })).toBeNull();
     // 연결이 많은 과목은 2개만 먼저 보이고 펼친다
     const many = rows().find((r) => r.querySelector("[data-name]")?.textContent === "정보통신개론")!;
-    expect(within(many).getAllByRole("link", { name: /추정|확정/ })).toHaveLength(2);
+    expect(within(many).getAllByRole("link", { name: /· (핵심|보조)$/ })).toHaveLength(2);
     await user.click(within(many).getByRole("button", { name: /\+4개 더/ }));
-    expect(within(many).getAllByRole("link", { name: /추정|확정/ })).toHaveLength(6);
+    expect(within(many).getAllByRole("link", { name: /· (핵심|보조)$/ })).toHaveLength(6);
   });
 
   test("주소로 바로 열기 — ?dept · ?term", async () => {
     await open("/roadmap?dept=mjc-electrical&term=2-2");
     expect(screen.getByLabelText("학과")).toHaveValue("mjc-electrical");
     expect(screen.getByRole("heading", { name: "2-2학기 수강 과목" })).toBeInTheDocument();
-    expect(screen.getByText(/교과과정표.* 기준 · 학교 공식 문서가 아니에요/)).toBeInTheDocument();
+    expect(screen.queryByText(/학교 공식 문서가 아니에요/)).toBeNull(); // 화면 아래 안내 줄은 뺐다(dj 10-30)
   });
 });

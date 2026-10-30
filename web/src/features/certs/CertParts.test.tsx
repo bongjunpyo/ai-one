@@ -57,14 +57,13 @@ describe("상세 (04)", () => {
     expect(onLadder).toHaveBeenCalledWith("qnet-1320");
   });
 
-  test("응시 요건 — 요약 · 경로 8개(판정 못 하는 경로는 '안내만') · 판정하지 않는다는 안내", () => {
+  test("응시 요건 — 요약 · 경로 8개(판정 못 하는 경로는 '안내만')", () => {
     renderDetail();
     const box = within(screen.getByRole("region", { name: "응시 요건" }));
     expect(box.getByText(/관련학과의 전문대학\(2·3년제\) 졸업자나 졸업예정자/)).toBeInTheDocument();
     const paths = within(box.getByRole("list", { name: "응시 경로" })).getAllByRole("listitem");
     expect(paths).toHaveLength(8);
     expect(paths.filter((li) => li.textContent?.includes("안내만"))).toHaveLength(5);
-    expect(box.getByText(/학생별 응시 가능 여부는 판정하지 않아요/)).toBeInTheDocument();
   });
 
   test("시험 과목 — 필기 3 · 실기 1, 과목마다 이 학과 연결 과목(직무 과목 먼저) · 3개 넘으면 펼치기", async () => {
@@ -75,17 +74,18 @@ describe("상세 (04)", () => {
       .toEqual(["정보시스템 기반 기술", "프로그래밍언어 활용", "데이터베이스 활용"]);
     expect(within(box.getByRole("list", { name: "실기" })).getAllByRole("listitem")).toHaveLength(1);
     const first = within(box.getByRole("list", { name: "필기" })).getAllByRole("listitem")[0];
-    expect(within(first).getAllByTitle(/· (핵심|보조) · 추정$/)).toHaveLength(3);
-    expect(within(first).getAllByTitle(/추정$/)[0]).toHaveTextContent("3-1 컴퓨터구조실습"); // 직무 과목이 먼저
+    expect(within(first).getAllByTitle(/· (핵심|보조)$/)).toHaveLength(3); // 확인 여부(추정/확정)는 쓰지 않는다 (C36)
+    expect(within(first).getAllByTitle(/· (핵심|보조)$/)[0]).toHaveTextContent("3-1 컴퓨터구조실습"); // 직무 과목이 먼저
+    expect(box.queryByText(/확정|추정/)).toBeNull();
     await user.click(within(first).getByRole("button", { name: "+7개 더" }));
-    expect(within(first).getAllByTitle(/· (핵심|보조) · 추정$/)).toHaveLength(10);
+    expect(within(first).getAllByTitle(/· (핵심|보조)$/)).toHaveLength(10);
   });
 
   test("로그인 전이면 과목마다 '이 학과 관련 과목을 보려면 로그인이 필요합니다' (#57)", () => {
     renderDetail({ loggedIn: false });
     const box = within(screen.getByRole("region", { name: "시험 과목" }));
     expect(box.getAllByText("이 학과 관련 과목을 보려면 로그인이 필요합니다")).toHaveLength(4);
-    expect(box.queryByText(/추정$/)).toBeNull();
+    expect(box.queryByTitle(/· (핵심|보조)$/)).toBeNull();
   });
 
   test("접수 일정 — 회차를 고르고(기본: 접수 중 → 접수 전 → 가장 최근), 단계별 날짜 · 상태 · 캘린더 링크", async () => {
@@ -98,7 +98,6 @@ describe("상세 (04)", () => {
     expect(box.getByText("2026년 회차는 모두 끝났어요")).toBeInTheDocument();
     expect(box.getByText("필기 원서접수").nextSibling).toHaveTextContent("7.20 (월) ~ 7.23 (목)");
     expect(box.getByText("빈자리 추가접수")).toBeInTheDocument();
-    expect(box.getByText(/2027년 일정은 Q-Net 공고 전/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "캘린더에 추가" })).toHaveAttribute("href", expect.stringContaining("round_id=1036"));
     await user.selectOptions(select, "1038");
     expect(box.getByText("필기 원서접수").nextSibling).toHaveTextContent("1.12 (월) ~ 1.15 (목)");
