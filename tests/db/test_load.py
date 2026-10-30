@@ -1,4 +1,6 @@
 """실제 data/ 파일 전체를 테스트 DB에 적재해 검증한다."""
+from datetime import date
+
 from sqlalchemy import text
 
 from pipeline.load import load_all
@@ -174,6 +176,38 @@ def test_cert_rounds_unique_per_cert_and_seq(engine):
     with engine.connect() as c:
         assert c.execute(text("""SELECT count(*) FROM (SELECT 1 FROM exam_rounds WHERE cert_id IS NOT NULL
                                  GROUP BY cert_id, qualgb, impl_year, impl_seq, description HAVING count(*) > 1) d""")).scalar() == 0
+
+
+def test_rounds_beyond_qnet_loaded_with_their_source(engine):
+    """토익 · 데이터자격검정 회차(명세 listCertRounds, 10-29). 필기 · 실기 구분 없는 시험은 written_* 만."""
+    load_all(engine)
+    with engine.connect() as c:
+        src = dict(c.execute(text("SELECT cert_id, min(source) FROM exam_rounds "
+                                  "WHERE cert_id IN ('lang-toeic','kdata-adsp','kdata-adp') GROUP BY cert_id")).all())
+        assert src == {"lang-toeic": "toeic_page", "kdata-adsp": "kdata_file", "kdata-adp": "kdata_file"}
+        adsp = c.execute(text("SELECT impl_seq, written_exam IS NOT NULL, practical_reg IS NULL FROM exam_rounds "
+                              "WHERE cert_id='kdata-adsp' AND impl_year=2026 ORDER BY impl_seq")).all()
+        assert [tuple(r) for r in adsp] == [(48, True, True), (49, True, True), (50, True, True), (51, True, True)]
+        adp = c.execute(text("SELECT impl_seq FROM exam_rounds WHERE cert_id='kdata-adp' AND impl_year=2026 "
+                             "AND written_exam IS NOT NULL AND practical_exam IS NOT NULL ORDER BY impl_seq")).scalars()
+        assert list(adp) == [36, 37]                 # 필기 · 실기 두 행 → 한 회차
+        toeic = c.execute(text("SELECT written_reg_extra IS NOT NULL, written_pass FROM exam_rounds "
+                               "WHERE cert_id='lang-toeic' AND impl_seq=581")).one()
+        assert tuple(toeic) == (True, date(2026, 11, 10))   # 특별추가 → written_reg_extra, 성적발표 → written_pass
+
+
+def test_reload_prunes_stale_rounds_of_each_source(engine):
+    """출처마다 파일에 없는 회차를 지운다 — 다른 출처 회차는 건드리지 않는다."""
+    load_all(engine)
+    with engine.begin() as c:
+        c.execute(text("INSERT INTO exam_rounds (cert_id, impl_year, impl_seq, source, round_key) VALUES "
+                       "('kdata-adsp',2026,99,'kdata_file','stale-kdata'), ('lang-toeic',2026,999,'toeic_page','stale-toeic')"))
+        before = c.execute(text("SELECT count(*) FROM exam_rounds WHERE source='qnet_api'")).scalar()
+    stats = load_all(engine)
+    with engine.connect() as c:
+        assert c.execute(text("SELECT count(*) FROM exam_rounds WHERE round_key LIKE 'stale-%'")).scalar() == 0
+        assert c.execute(text("SELECT count(*) FROM exam_rounds WHERE source='qnet_api'")).scalar() == before
+    assert stats["stale_rounds_removed"] == 2
 
 
 def test_school_email_domain_loaded(engine):

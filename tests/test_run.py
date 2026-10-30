@@ -343,3 +343,41 @@ def test_mjc_faculty_step_drops_pages_of_excluded_programs(tmp_path, monkeypatch
     assert (raw / "F02.html").exists()
     rep = json.loads((out / "_report.json").read_text(encoding="utf-8"))
     assert rep["pages"] == 1 and rep["excluded_pages"] == ["F02"]
+
+
+def test_kdata_schedule_step(tmp_path):
+    csv_path = tmp_path / "kdata.csv"
+    csv_path.write_bytes(("순번,시험명,시험구분,회차,시험일,시험시작시간,접수시작일,접수마감일,시험장소,합격자발표일,시험유형\n"
+                          "1,데이터분석 준전문가(ADsP),일반검정,51,2026-10-31,10:00:00,2026-09-28,2026-10-02,전국,2026-11-20,필기\n")
+                         .encode("cp949"))
+    out = tmp_path / "exam"
+
+    main(["kdata-schedule", "--csv", str(csv_path), "--year", "2026", "--out", str(out)])
+
+    by_cert = json.loads((out / "kdata_schedule_2026.json").read_text(encoding="utf-8"))
+    assert [r["impl_seq"] for r in by_cert["kdata-adsp"]] == [51]
+
+
+def test_toeic_schedule_step_keeps_saved_past_rounds(tmp_path):
+    from pathlib import Path
+    out = tmp_path / "exam"; out.mkdir()
+    _write(out / "toeic_schedule.json", {"lang-toeic": [{"impl_seq": 580, "impl_year": 2026}]})
+
+    main(["toeic-schedule", "--html", str(Path(__file__).parent / "fixtures/toeic_schedule.html"), "--out", str(out)])
+
+    saved = json.loads((out / "toeic_schedule.json").read_text(encoding="utf-8"))
+    assert [r["impl_seq"] for r in saved["lang-toeic"]] == [580, 581, 586]
+
+
+def test_toeic_schedule_step_fetches_page_when_no_file_given(tmp_path, monkeypatch):
+    from pathlib import Path
+    from pipeline.sources import toeic
+    page = (Path(__file__).parent / "fixtures/toeic_schedule.html").read_text(encoding="utf-8")
+    seen = []
+    monkeypatch.setattr(toeic, "fetch", lambda raw_dir, today: seen.append(raw_dir) or page)
+    out = tmp_path / "exam"
+
+    main(["toeic-schedule", "--out", str(out), "--raw", str(tmp_path / "raw")])
+
+    assert seen == [tmp_path / "raw"]
+    assert len(json.loads((out / "toeic_schedule.json").read_text(encoding="utf-8"))["lang-toeic"]) == 2
