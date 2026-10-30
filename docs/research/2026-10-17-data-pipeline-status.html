@@ -90,6 +90,7 @@
   <div class="card"><div class="n">3,320</div><div class="l">과목 (자유전공·계약학과 제외)</div></div>
   <div class="card"><div class="n">613</div><div class="l">Q-Net 종목</div></div>
   <div class="card"><div class="n">474</div><div class="l">2026 종목별 시험 회차 (201종목 — 학과 안내 103 + 기사 전 종목 · 사회조사분석사, 10-29)</div></div>
+  <div class="card"><div class="n">24</div><div class="l">Q-Net 밖 회차 (데이터자격검정 7종 18 · 토익 6, 10-30)</div></div>
   <div class="card"><div class="n">808</div><div class="l">과목 ↔ 시험과목 연결</div></div>
   <div class="card"><div class="n">340</div><div class="l">테스트 통과 (컨테이너)</div></div>
 </div>
@@ -122,6 +123,7 @@
     <div class="node src"><b>교육부 교육과정 XLSX</b>교과목해설</div>
     <div class="node src"><b>NCS CSV 2종</b>능력단위↔자격 · 분류</div>
     <div class="node src"><b>ICQA · KAIT · KCA</b>Q-Net 밖 자격 시험과목 (사람이 옮김)</div>
+    <div class="node src"><b>데이터자격검정 일정 파일 · 토익 일정 페이지</b>Q-Net 밖 회차 (10-30)</div>
   </div>
   <div class="arrow">→</div>
   <div class="col">
@@ -129,6 +131,7 @@
     <div class="node step"><b>mjc-board → mjc-curricula</b>PDF 표 → 과목 JSON</div>
     <div class="node step"><b>mjc-faculty</b>학과 페이지 → 안내 자격 · 학과 연결</div>
     <div class="node step"><b>qnet-list · qnet-info · qnet-schedule(-certs)</b>자격 사전 · 시험과목 · 회차</div>
+    <div class="node step"><b>kdata-schedule · toeic-schedule</b>Q-Net 밖 회차 18 + 6</div>
     <div class="node step"><b>qnet-criteria</b>출제기준 표 → 항목 3,916</div>
     <div class="node step"><b>moe-descriptions</b>명지 과목 설명 498</div>
     <div class="node step"><b>ncs</b>자격별 능력단위 5,715</div>
@@ -162,11 +165,13 @@
 <tr><td>Q-Net 자격정보</td><td><code>pipeline.run qnet-info</code></td><td>Q-Net API</td><td><code>data/exam/qnet_info.json</code></td><td>513종목 · 시험과목 413 · 옛 이름 14</td></tr>
 <tr><td>시험일정 (등급)</td><td><code>pipeline.run qnet-schedule --year 2026</code></td><td>Q-Net API</td><td><code>qnet_schedule_2026_{T,S}.json</code></td><td>T 74 · S 75행 → 회차 T 62 · S 59</td></tr>
 <tr><td>시험일정 (종목별)</td><td><code>pipeline.run qnet-schedule-certs --year 2026</code></td><td>Q-Net API</td><td><code>qnet_schedule_2026_by_cert.json</code></td><td>201종목 · 908행 → 474회차 (학과 안내 103 + <code>data/dict/qnet_schedule_scope.json</code> 98: 기사 96 · 사회조사분석사 2. 2026 일정 없는 종목 6) — 10-29 DATA-04</td></tr>
+<tr><td>시험일정 (데이터자격검정)</td><td><code>pipeline.run kdata-schedule --csv … --year 2026</code></td><td>공공데이터포털 15062838 CSV</td><td><code>kdata_schedule_2026.json</code></td><td>7종 · 2026 일반검정 22행 → 18회차 (ADP · 빅데이터분석기사는 필기 · 실기 두 행 → 한 회차, 나머지는 필기만)</td></tr>
+<tr><td>시험일정 (토익)</td><td><code>pipeline.run toeic-schedule</code></td><td>한국TOEIC위원회 시험일정 페이지</td><td><code>toeic_schedule.json</code></td><td>581~586회 6회차 (페이지는 앞으로의 회차만 → 저장본에 쌓음)</td></tr>
 <tr><td>출제기준</td><td><code>pipeline.run qnet-criteria</code></td><td>출제기준 PDF 11</td><td><code>data/exam/qnet_criteria.json</code></td><td>7종 · 항목 3,916</td></tr>
 <tr><td>교과목해설</td><td><code>pipeline.run moe-descriptions --xlsx …</code></td><td>교육부 XLSX</td><td><code>data/descriptions/mjc_moe.json</code></td><td>명지 1,290행 → 설명 498 (계약학과 제외 후 DB 과목에 붙은 설명 374)</td></tr>
 <tr><td>NCS</td><td><code>pipeline.run ncs</code></td><td>NCS CSV 2</td><td><code>data/exam/ncs_cert_units.json</code></td><td>202종목 · 능력단위 5,715</td></tr>
 <tr><td><b>과목↔시험과목</b></td><td><code>pipeline.run links</code></td><td>위 산출물 전부 + 사전</td><td><code>data/links/mjc_course_subject_links.json</code></td><td><b>808건</b></td></tr>
-<tr><td>DB 적재</td><td><code>pipeline.load</code></td><td><code>data/</code></td><td>PostgreSQL</td><td>과목 3,320 · 시험과목 1,920 · 회차 595(10-29, 이전 409) · 연결 808 · 사다리 97</td></tr>
+<tr><td>DB 적재</td><td><code>pipeline.load</code></td><td><code>data/</code></td><td>PostgreSQL</td><td>과목 3,320 · 시험과목 1,920 · 회차 619(10-30: Q-Net 595 · 데이터자격검정 18 · 토익 6 — 10-29 595, 이전 409) · 연결 808 · 사다리 97</td></tr>
 <tr><td>검토표</td><td><code>pipeline.review make / score</code></td><td>연결</td><td><code>data/eval/*.xlsx</code></td><td>정보통신 113행 · 표시 전</td></tr>
 </table></div>
 <p class="small">회차: Q-Net은 한 회차를 정기·빈자리 추가접수 두 행으로 줍니다(종목별 248쌍 · 등급 T 12쌍). 한 회차로 합치고 늦은 접수는 <code>written_reg_extra</code>에 둡니다. 등급 S는 API가 모든 칸이 같은 행을 16개 겹쳐 주어 하나로 셉니다. 연결: DB = 파일 = 808건.<br><b>정정:</b> 10-17판의 "DB 617 &lt; 파일 641 — 짝이 맞는 것만 들어가고 같은 쌍은 합친다"는 틀린 설명이었습니다. 실제로는 적재 버그였습니다. 키워드 연결만 지우고 남은 연결을 모두 사람 확인으로 다뤄, 출제기준 연결 24건이 갱신되지 않고 집계에서 빠졌습니다(641 − 617 = 24). 10-18에 고쳤습니다(<code>1900c29</code>).</p>
@@ -178,6 +183,8 @@
 <tr><td>교과과정표 (2024~2026, 일반·전공심화·계약학과 — 계약학과는 서비스에서 제외)</td><td>명지전문대 교육과정 게시판</td><td>자동 수집 (공개 게시판 첨부)</td><td>과목·학년·학기·학점·인재양성유형</td><td><span class="badge ok">완료</span></td></tr>
 <tr><td>학과 소개 페이지</td><td>명지전문대 홈페이지</td><td>자동 수집 (원문 HTML 저장 후 재파싱 가능)</td><td>학과가 안내하는 자격증 → 연결 대상 제한</td><td><span class="badge ok">완료</span></td></tr>
 <tr><td>국가자격 종목 · 자격정보 · 시험일정</td><td>한국산업인력공단 Q-Net OpenAPI (공공데이터포털)</td><td>API 키 (<code>DATA_GO_KR_KEY</code>, <code>.env</code>)</td><td>자격 사전 · 시험과목 · 접수·시험일</td><td><span class="badge ok">2026 완료</span> <span class="badge draft">2027 미공고</span></td></tr>
+<tr><td>데이터자격검정 시험일정 (15062838)</td><td>한국데이터산업진흥원 · 공공데이터포털</td><td>공식 파일 내려받음 (CP949 CSV, 2006~2026 947행). dataq.or.kr · kdata.or.kr는 robots.txt가 전부 막아 사이트는 수집 안 함</td><td>ADP · ADsP · SQLP · SQLD · DAP · DAsP · 빅데이터분석기사 접수·시험·발표일</td><td><span class="badge ok">2026 완료</span> <span class="badge draft">2027 파일 2027-01-22 등록 예정</span></td></tr>
+<tr><td>토익 시험일정</td><td>한국TOEIC위원회 exam.toeic.co.kr</td><td>시험일정 페이지 1회 받음 (robots.txt 허용, 로그인 없음, 원문 <code>data/raw/toeic/</code>)</td><td>토익 정기시험 정기·특별추가 접수 · 시험일 · 성적 발표</td><td><span class="badge ok">581~586회 (10-29)</span></td></tr>
 <tr><td>출제기준 (정보처리산업기사·정보처리기사·프로그래밍기능사·컴퓨터그래픽기능사·산업안전산업기사·컬러리스트산업기사·전기기사)</td><td>Q-Net 자료실</td><td>Playwright로 보고서 뷰어 "PDF로 저장" 한 건씩 (robots 확인 불가 → 자동 크롤링 안 함)</td><td>시험과목 세부·세세항목 용어</td><td><span class="badge ok">7종</span></td></tr>
 <tr><td>교육과정_전문대학 (15152063)</td><td>교육부 · 공공데이터포털</td><td>사람이 내려받음 (160개교 133,946행)</td><td>교과목해설 → 과목 설명</td><td><span class="badge ok">완료</span></td></tr>
 <tr><td>NCS 능력단위별 자격종목 (15157045)</td><td>한국산업인력공단 · 공공데이터포털</td><td>Playwright 다운로드 (로그인 불필요, CP949 CSV)</td><td>자격 ↔ 능력단위 · 세분류</td><td><span class="badge ok">완료</span></td></tr>
@@ -190,7 +197,7 @@
 <h3>사람이 만든 사전 (근거 보조)</h3>
 <div class="tbl"><table>
 <tr><th>파일</th><th>내용</th><th>규모</th></tr>
-<tr><td><code>data/dict/certifications.json</code></td><td>Q-Net 밖 자격 (어학·대한상의·KCA 등). 발급기관 확인 여부 <code>issuer_checked</code></td><td class="num">55</td></tr>
+<tr><td><code>data/dict/certifications.json</code></td><td>Q-Net 밖 자격 (어학·대한상의·KCA · 데이터자격검정 7종(10-30) 등). 발급기관 확인 여부 <code>issuer_checked</code></td><td class="num">62</td></tr>
 <tr><td><code>data/dict/certifications_qnet_aliases.json</code></td><td>Q-Net 옛 이름 별칭 (예: 정보처리기능사 → 프로그래밍기능사)</td><td class="num">14</td></tr>
 <tr><td><code>data/dict/certifications_school_aliases.json</code></td><td>학과 페이지 표기 → Q-Net 공식 종목 (측량 및 지형정보(산업)기사 · 건설재료기사, 10-19 사용자 확정)</td><td class="num">3</td></tr>
 <tr><td><code>data/dict/subject_keywords.json</code></td><td>시험과목별 핵심/보조/제외 키워드 (IT 8종 + 토목·측량·지적·건설재료·건설안전 11종 — 10-19 추가, 출제기준 PDF 미대조)</td><td>시험과목 86</td></tr>
@@ -271,6 +278,7 @@
 <tr><td>10-19</td><td>사용자 확정 3건: 두 글자 일반어 9개 자동 핵심어 제외(연결 757 → 703) · 계약학과 스마트건설공학과(F01)와 AI융합서비스학과(F07) 분리(703 → 711, 학과 65 → 66) · 프로그래밍기능사를 정보처리 사다리의 기능사 단계로 확정 · F01 자격 표기 별칭 3개 + 토목·측량·지적 수동 키워드 52규칙(711 → 921)</td></tr>
 <tr><td>10-19</td><td>계약학과 7개를 서비스에서 제외(사용자 판단, dj 확인 전): 학과 66 → 59 · 과목 3,707 → 3,320 · 연결 921 → 808(핵심 242 → 224) · 학과 페이지 38 → 31 · 자격 문자열 298 → 257종(해석 174 → 159) · 2026 회차 456 → 409. 스마트건설공학과 → AI융합서비스학과 개명 여부는 사용자 판단일 뿐 1차 출처 미확인</td></tr>
 <tr><td>10-29</td><td>DATA-04: Q-Net 종목별 일정 범위를 학과 안내 종목 + 기사 전 종목(전공심화 학사학위로 바로 응시) + 사회조사분석사 1·2급으로 넓힘 — 103 → 201종목, 종목별 회차 288 → 474, DB 회차 409 → 595. 기사 109종 중 자기 회차 13 → 106(2026 시험 없는 3종 제외)</td></tr>
+<tr><td>10-30</td><td>DATA-04: Q-Net 밖 회차 — 데이터자격검정 7종(ADP · ADsP · SQLP · SQLD · DAP · DAsP · 빅데이터분석기사, 자격 사전 55 → 62) 2026 18회차 + 토익 581~586회 6회차. DB 회차 595 → 619. 적재는 출처별(<code>qnet_api</code> · <code>kdata_file</code> · <code>toeic_page</code>)로 읽고 지움</td></tr>
 </table></div>
 
 <!-- ───────────────────────── 8 -->
