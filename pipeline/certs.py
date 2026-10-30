@@ -87,6 +87,8 @@ def resolve_many(raw: str, index: dict[str, str]) -> list[str]:
     분야 종목: 분야를 밝히지 않은 이름(`소방설비기사`)은 모든 분야로, 밝힌 이름(`미용사(피부)`·`(기계, 전기)`)은
     그 분야들만 — 밝힌 분야 중 하나라도 사전에 없으면(`(풍력)`) 다른 분야로 바꾸지 않고 판정 불가."""
     hits: set[str] = set()
+    if (h := resolve(raw, index)):       # 원문 그대로가 별칭이면 그것도 — 꼬리 `자격증`을 떼면 놓친다(JPT, 10-30)
+        hits.add(h)
     for v in _variants(raw):
         if (h := resolve(v, index)):
             hits.add(h)
