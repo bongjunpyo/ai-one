@@ -568,5 +568,94 @@
     "kind": "exam",
     "issuer": "한국정보통신진흥협회(KAIT)",
     "issuer_checked": false
+  },
+  {
+    "cert_id": "kdata-adp",
+    "name": "데이터분석 전문가(ADP)",
+    "aliases": [
+      "ADP",
+      "데이터분석전문가"
+    ],
+    "source": "private_certified",
+    "kind": "exam",
+    "issuer": "한국데이터산업진흥원",
+    "issuer_checked": true,
+    "note": "시행기관: 공공데이터포털 15062838 「데이터 자격검정 시험 정보」(한국데이터산업진흥원). 옛 시험명에 '국가공인' 표기"
+  },
+  {
+    "cert_id": "kdata-adsp",
+    "name": "데이터분석 준전문가(ADsP)",
+    "aliases": [
+      "ADsP",
+      "데이터분석준전문가"
+    ],
+    "source": "private_certified",
+    "kind": "exam",
+    "issuer": "한국데이터산업진흥원",
+    "issuer_checked": true,
+    "note": "시행기관: 공공데이터포털 15062838 「데이터 자격검정 시험 정보」(한국데이터산업진흥원). 옛 시험명에 '국가공인' 표기"
+  },
+  {
+    "cert_id": "kdata-sqlp",
+    "name": "SQL 전문가(SQLP)",
+    "aliases": [
+      "SQLP",
+      "SQL전문가"
+    ],
+    "source": "private_certified",
+    "kind": "exam",
+    "issuer": "한국데이터산업진흥원",
+    "issuer_checked": true,
+    "note": "시행기관: 공공데이터포털 15062838 「데이터 자격검정 시험 정보」(한국데이터산업진흥원). 옛 시험명에 '국가공인' 표기"
+  },
+  {
+    "cert_id": "kdata-sqld",
+    "name": "SQL 개발자(SQLD)",
+    "aliases": [
+      "SQLD",
+      "SQL개발자"
+    ],
+    "source": "private_certified",
+    "kind": "exam",
+    "issuer": "한국데이터산업진흥원",
+    "issuer_checked": true,
+    "note": "시행기관: 공공데이터포털 15062838 「데이터 자격검정 시험 정보」(한국데이터산업진흥원). 옛 시험명에 '국가공인' 표기"
+  },
+  {
+    "cert_id": "kdata-dap",
+    "name": "데이터아키텍처 전문가(DAP)",
+    "aliases": [
+      "DAP",
+      "데이터아키텍처전문가"
+    ],
+    "source": "private_certified",
+    "kind": "exam",
+    "issuer": "한국데이터산업진흥원",
+    "issuer_checked": true,
+    "note": "시행기관: 공공데이터포털 15062838 「데이터 자격검정 시험 정보」(한국데이터산업진흥원). 옛 시험명에 '국가공인' 표기"
+  },
+  {
+    "cert_id": "kdata-dasp",
+    "name": "데이터아키텍처 준전문가(DAsP)",
+    "aliases": [
+      "DAsP",
+      "데이터아키텍처준전문가"
+    ],
+    "source": "private",
+    "kind": "exam",
+    "issuer": "한국데이터산업진흥원",
+    "issuer_checked": true,
+    "note": "시행기관: 공공데이터포털 15062838 「데이터 자격검정 시험 정보」(한국데이터산업진흥원). 옛 시험명에 '국가공인' 표기 없음 → 등록 민간자격으로 분류"
+  },
+  {
+    "cert_id": "kdata-bigdata",
+    "name": "빅데이터분석기사",
+    "grade": "기사",
+    "aliases": [],
+    "source": "national_other",
+    "kind": "exam",
+    "issuer": "한국데이터산업진흥원",
+    "issuer_checked": true,
+    "note": "국가기술자격 — Q-Net이 아니라 한국데이터산업진흥원이 시행(공공데이터포털 15062838 「데이터 자격검정 시험 정보」, 옛 시험명 '국가기술 빅데이터분석기사')"
   }
 ]

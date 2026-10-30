@@ -24,6 +24,10 @@ from server.db.models import (CertAlias, Certification, Course, CourseExamSubjec
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
+# 시험 회차 파일 → exam_rounds.source. 출처마다 따로 지운다(한 출처 파일이 줄어도 다른 출처 회차는 그대로)
+ROUND_SOURCES = [("qnet_schedule_*.json", "qnet_api"),       # Q-Net 시험일정 API
+                 ("kdata_schedule_*.json", "kdata_file"),    # 데이터자격검정 일정 파일(공공데이터포털 15062838)
+                 ("toeic_schedule.json", "toeic_page")]      # 한국TOEIC위원회 시험일정 페이지(지난 회차 누적)
 
 
 def _json(p: Path):
@@ -161,30 +165,37 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
         stats["stale_subjects_removed"] = len(drop)
         stats["stale_subjects_kept_for_human_links"] = len(stale) - len(drop)
 
-        # 시험 회차 (종목별 + 등급 단위). 정기·빈자리 추가접수 두 행은 한 회차로 합친다 (pipeline.rounds)
+        # 시험 회차 — 출처별 파일 (Q-Net 종목별 + 등급 단위 · 데이터자격검정 · 토익).
+        # Q-Net만 정기·빈자리 추가접수 두 행을 한 회차로 합친다 (pipeline.rounds). 나머지는 파일이 이미 한 회차 한 항목
         from pipeline.rounds import merge_extra_registration, round_key
         rounds: dict[str, dict] = {}
-        for f in sorted((DATA / "exam").glob("qnet_schedule_*.json")):
-            data = _json(f)
-            for cid, rs in (data.items() if isinstance(data, dict) else [(None, data)]):
-                for r in merge_extra_registration(rs):
-                    key = round_key(cid, r)
-                    rounds[key] = {
-                        "round_key": key, "cert_id": cid,
-                        "qualgb": r.get("qualgb"), "impl_year": r["impl_year"], "impl_seq": r["impl_seq"],
-                        "description": r.get("description"), "written_reg": _range(r["written_reg"]),
-                        "written_reg_extra": _range(r["written_reg_extra"]),
-                        "written_exam": _range(r["written_exam"]), "written_pass": _d(r["written_pass"]),
-                        "practical_reg": _range(r["practical_reg"]), "practical_exam": _range(r["practical_exam"]),
-                        "practical_pass": _d(r["practical_pass"]), "source": "qnet_api",
-                    }
+        for pattern, source in ROUND_SOURCES:
+            for f in sorted((DATA / "exam").glob(pattern)):
+                data = _json(f)
+                for cid, rs in (data.items() if isinstance(data, dict) else [(None, data)]):
+                    for r in (merge_extra_registration(rs) if source == "qnet_api" else rs):
+                        key = round_key(cid, r)
+                        rounds[key] = {
+                            "round_key": key, "cert_id": cid,
+                            "qualgb": r.get("qualgb"), "impl_year": r["impl_year"], "impl_seq": r["impl_seq"],
+                            "description": r.get("description"), "written_reg": _range(r["written_reg"]),
+                            "written_reg_extra": _range(r["written_reg_extra"]),
+                            "written_exam": _range(r["written_exam"]), "written_pass": _d(r["written_pass"]),
+                            "practical_reg": _range(r["practical_reg"]), "practical_exam": _range(r["practical_exam"]),
+                            "practical_pass": _d(r["practical_pass"]), "source": source,
+                        }
         _upsert(c, ExamRound, list(rounds.values()), ["round_key"])
-        years = {r["impl_year"] for r in rounds.values()}
-        if years:   # 적재한 연도에서 파일에 없는 회차는 지운다 (user_certs.target_round_id는 SET NULL)
-            gone = c.execute(delete(ExamRound).where(ExamRound.source == "qnet_api", ExamRound.impl_year.in_(years),
-                                                     ExamRound.round_key.not_in(list(rounds))))
-            stats["stale_rounds_removed"] = gone.rowcount
+        # 출처마다, 적재한 연도에서 파일에 없는 회차는 지운다 (user_certs.target_round_id는 SET NULL)
+        stats["stale_rounds_removed"] = 0
+        for _, source in ROUND_SOURCES:
+            keys = [k for k, r in rounds.items() if r["source"] == source]
+            years = {rounds[k]["impl_year"] for k in keys}
+            if years:
+                gone = c.execute(delete(ExamRound).where(ExamRound.source == source, ExamRound.impl_year.in_(years),
+                                                         ExamRound.round_key.not_in(keys)))
+                stats["stale_rounds_removed"] += gone.rowcount
         stats["exam_rounds"] = len(rounds)
+        stats["exam_rounds_by_source"] = {s: sum(r["source"] == s for r in rounds.values()) for _, s in ROUND_SOURCES}
 
         # 학과 페이지 자격 문자열 해석 (학과별로 지우고 다시)
         c.execute(delete(DeptProfileCert).where(DeptProfileCert.school_id == school))

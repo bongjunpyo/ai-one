@@ -6,6 +6,8 @@
     uv run python -m pipeline.run qnet-list
     uv run python -m pipeline.run qnet-info
     uv run python -m pipeline.run qnet-schedule --year 2027
+    uv run python -m pipeline.run kdata-schedule --csv data/raw/kdata/<받은 파일>.csv --year 2026
+    uv run python -m pipeline.run toeic-schedule
     uv run python -m pipeline.run ncs      # data/raw/ncs/의 CSV 두 개(사람이 받음) → 교차 확인 근거
 """
 
@@ -18,7 +20,7 @@ from pipeline.certs import build_index, resolve_many
 from pipeline.links import build_links, drop_overbroad, link_report
 from pipeline.env import load_env
 from pipeline.profiles import cert_report, is_excluded_page, link_profiles, referenced_certs
-from pipeline.sources import mjc_board, mjc_faculty, qnet
+from pipeline.sources import kdata, mjc_board, mjc_faculty, qnet, toeic
 from pipeline.sources.mjc_curricula import build_curriculum, dept_id_for
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -119,6 +121,25 @@ def step_qnet_schedule(a) -> None:
         page += 1
     _dump(ROOT / f"data/exam/qnet_schedule_{a.year}_{a.qualgb}.json", rounds)
     print(f"{a.year}년 {a.qualgb} 회차 {len(rounds)}개 저장")
+
+
+def step_kdata_schedule(a) -> None:
+    """데이터자격검정 시험일정 파일(공공데이터포털, 사람이 받음) → data/exam/kdata_schedule_{연도}.json"""
+    by_cert = kdata.parse_schedule(kdata.read_csv(Path(a.csv)), a.year)
+    _dump(Path(a.out) / f"kdata_schedule_{a.year}.json", by_cert)
+    print(f"{a.year}년 데이터자격검정 {len(by_cert)}종 · 회차 {sum(map(len, by_cert.values()))}개 저장")
+
+
+def step_toeic_schedule(a) -> None:
+    """토익 시험일정 페이지 → data/exam/toeic_schedule.json. 페이지는 앞으로의 회차만 보여 줘 저장본에 쌓는다."""
+    from datetime import date
+    page = Path(a.html).read_text(encoding="utf-8") if a.html else toeic.fetch(Path(a.raw), date.today())
+    new = toeic.parse_schedule(page)
+    path = Path(a.out) / "toeic_schedule.json"
+    old = json.loads(path.read_text(encoding="utf-8"))[toeic.CERT_ID] if path.exists() else []
+    rounds = toeic.merge_rounds(old, new)
+    _dump(path, {toeic.CERT_ID: rounds})
+    print(f"토익 회차 {len(rounds)}개 저장 (페이지 {len(new)} · 저장본에만 있는 지난 회차 {len(rounds) - len(new)})")
 
 
 def step_mjc_board(a) -> None:
@@ -413,6 +434,14 @@ def main(argv: list[str] | None = None) -> None:
     s = sub.add_parser("qnet-schedule", help="Q-Net 시험일정 → data/exam/")
     s.add_argument("--year", type=int, required=True)
     s.add_argument("--qualgb", default="T", choices=["T", "C", "W", "S"])
+    kd = sub.add_parser("kdata-schedule", help="데이터자격검정 시험일정 CSV(공공데이터포털 15062838) → data/exam/kdata_schedule_{연도}.json")
+    kd.add_argument("--csv", required=True)
+    kd.add_argument("--year", type=int, required=True)
+    kd.add_argument("--out", default=str(ROOT / "data/exam"))
+    te = sub.add_parser("toeic-schedule", help="토익 시험일정 페이지 → data/exam/toeic_schedule.json (지난 회차 유지)")
+    te.add_argument("--html", help="저장해 둔 페이지로 다시 변환(받지 않음)")
+    te.add_argument("--raw", default=str(ROOT / "data/raw/toeic"))
+    te.add_argument("--out", default=str(ROOT / "data/exam"))
     b = sub.add_parser("mjc-board", help="명지 교육과정 게시판 → 교과과정표 원본 + manifest")
     b.add_argument("--year-from", type=int, default=2024)
     b.add_argument("--year-to", type=int, default=2026)
@@ -424,11 +453,13 @@ def main(argv: list[str] | None = None) -> None:
     c.add_argument("--out", default=str(ROOT / "data/curricula/mjc"))
     a = p.parse_args(argv)
     load_env(ROOT / ".env")
-    step = {"mjc-board": step_mjc_board, "mjc-curricula": step_mjc_curricula, "mjc-faculty": step_mjc_faculty, "links": step_links, "ncs": step_ncs, "moe-descriptions": step_moe_descriptions, "qnet-criteria": step_qnet_criteria, "qnet-eligibility": step_qnet_eligibility, "qnet-list": step_qnet_list, "qnet-info": step_qnet_info, "qnet-schedule-certs": step_qnet_schedule_certs, "qnet-schedule": step_qnet_schedule}[a.step]
+    step = {"mjc-board": step_mjc_board, "mjc-curricula": step_mjc_curricula, "mjc-faculty": step_mjc_faculty, "links": step_links, "ncs": step_ncs, "moe-descriptions": step_moe_descriptions, "qnet-criteria": step_qnet_criteria, "qnet-eligibility": step_qnet_eligibility, "qnet-list": step_qnet_list, "qnet-info": step_qnet_info, "qnet-schedule-certs": step_qnet_schedule_certs, "qnet-schedule": step_qnet_schedule, "kdata-schedule": step_kdata_schedule, "toeic-schedule": step_toeic_schedule}[a.step]
     try:
         step(a)
     except qnet.QnetError as e:
         raise SystemExit(f"Q-Net 오류 — 이번 단계 산출물은 쓰지 않았습니다: {e}") from e
+    except (kdata.KDataError, toeic.ToeicError) as e:
+        raise SystemExit(f"일정 변환 실패 — 이번 단계 산출물은 쓰지 않았습니다: {e}") from e
 
 
 if __name__ == "__main__":
