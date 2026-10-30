@@ -75,10 +75,10 @@ describe("상세 (04)", () => {
       .toEqual(["정보시스템 기반 기술", "프로그래밍언어 활용", "데이터베이스 활용"]);
     expect(within(box.getByRole("list", { name: "실기" })).getAllByRole("listitem")).toHaveLength(1);
     const first = within(box.getByRole("list", { name: "필기" })).getAllByRole("listitem")[0];
-    expect(within(first).getAllByText(/· (핵심|보조) · 추정$/)).toHaveLength(3);
-    expect(within(first).getAllByText(/추정$/)[0]).toHaveTextContent("3-1 컴퓨터구조실습"); // 직무 과목이 먼저
+    expect(within(first).getAllByTitle(/· (핵심|보조) · 추정$/)).toHaveLength(3);
+    expect(within(first).getAllByTitle(/추정$/)[0]).toHaveTextContent("3-1 컴퓨터구조실습"); // 직무 과목이 먼저
     await user.click(within(first).getByRole("button", { name: "+7개 더" }));
-    expect(within(first).getAllByText(/· (핵심|보조) · 추정$/)).toHaveLength(10);
+    expect(within(first).getAllByTitle(/· (핵심|보조) · 추정$/)).toHaveLength(10);
   });
 
   test("로그인 전이면 과목마다 '이 학과 관련 과목을 보려면 로그인이 필요합니다' (#57)", () => {

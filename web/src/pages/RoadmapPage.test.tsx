@@ -79,7 +79,7 @@ describe("로드맵 (03a)", () => {
     const { user } = await open("/roadmap?term=1-1");
     const first = rows()[0];
     expect(within(first).getByText("이수")).toBeInTheDocument();
-    expect(within(first).getAllByText(/정보처리산업기사 · .* · (핵심|보조) · 추정/).length).toBeGreaterThan(0);
+    expect(within(first).getAllByRole("link", { name: /정보처리산업기사 · .* · (핵심|보조) · 추정/ }).length).toBeGreaterThan(0);
     // 연결이 많은 과목은 2개만 먼저 보이고 펼친다
     const many = rows().find((r) => r.querySelector("[data-name]")?.textContent === "정보통신개론")!;
     expect(within(many).getAllByRole("link", { name: /추정|확정/ })).toHaveLength(2);
