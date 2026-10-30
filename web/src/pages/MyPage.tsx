@@ -3,6 +3,7 @@ import { useMe } from "@/api/queries";
 import { PageStatus } from "@/components/PageStatus";
 import { ProgressTab } from "@/features/me/ProgressTab";
 import { SettingsTab } from "@/features/me/SettingsTab";
+import { PortfolioButton } from "@/features/portfolio/PortfolioButton";
 import { cx } from "@/lib/cx";
 import { Icon } from "@/features/verify/shared";
 
@@ -31,6 +32,7 @@ export function MyPage() {
             학교 인증 완료
           </span>
         )}
+        <PortfolioButton me={m} />
       </div>
       <p className="mt-1 text-[15px] text-muted">{sub}</p>
       <div role="tablist" aria-label="마이페이지" className="mb-6 mt-6 flex gap-6 border-b border-line">
