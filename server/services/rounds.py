@@ -57,14 +57,15 @@ def _any_reg_left(r, today: date) -> bool:
 
 def rounds_for_cert(db: Session, cert: Certification, years: list[int] | None, upcoming: bool,
                     today: date) -> list[ExamRound]:
-    """종목 지정 행이 있으면 그것만(등급 공통 행과 합치면 중복, 10-19 jp). 없을 때만 산업기사 → 「기사」 등급
-    공통 행, 기능사 · 그 외는 빈 목록(종목마다 회차가 달라 등급 회차를 쓸 수 없음). 시험 시작일 순."""
+    """종목 지정 행이 있으면 그것만(등급 공통 행과 합치면 중복, 10-19 jp). 없을 때만 Q-Net 산업기사 → 「기사」 등급
+    공통 행, 기능사 · 그 외는 빈 목록(종목마다 회차가 달라 등급 회차를 쓸 수 없음). 공통 행은 Q-Net 회차라
+    KCA 등 다른 기관 산업기사에는 쓰지 않는다(명세 listCertRounds, 10-30). 시험 시작일 순."""
     q = select(ExamRound)
     if years is not None:
         q = q.where(ExamRound.impl_year.in_(years))
     rows = list(db.scalars(q.where(ExamRound.cert_id == cert.cert_id)))
     if not rows and not db.scalar(select(ExamRound.round_id).where(ExamRound.cert_id == cert.cert_id).limit(1)):
-        if cert.grade == "산업기사":
+        if cert.grade == "산업기사" and cert.source == "qnet_tech":
             rows = list(db.scalars(q.where(ExamRound.cert_id.is_(None), ExamRound.qualgb == "T",
                                            ExamRound.description.like("% 기사 (%"))))
     if upcoming:
