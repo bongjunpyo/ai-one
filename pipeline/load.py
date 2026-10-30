@@ -27,7 +27,8 @@ DATA = ROOT / "data"
 # 시험 회차 파일 → exam_rounds.source. 출처마다 따로 지운다(한 출처 파일이 줄어도 다른 출처 회차는 그대로)
 ROUND_SOURCES = [("qnet_schedule_*.json", "qnet_api"),       # Q-Net 시험일정 API
                  ("kdata_schedule_*.json", "kdata_file"),    # 데이터자격검정 일정 파일(공공데이터포털 15062838)
-                 ("toeic_schedule.json", "toeic_page")]      # 한국TOEIC위원회 시험일정 페이지(지난 회차 누적)
+                 ("toeic_schedule.json", "toeic_page"),      # 한국TOEIC위원회 시험일정 페이지(지난 회차 누적)
+                 ("moel_plan_*.json", "moel_plan")]          # 고용노동부 국가기술자격 검정시행계획(PDF에서 손으로 옮김)
 
 
 def _json(p: Path):
@@ -165,15 +166,20 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
         stats["stale_subjects_removed"] = len(drop)
         stats["stale_subjects_kept_for_human_links"] = len(stale) - len(drop)
 
-        # 시험 회차 — 출처별 파일 (Q-Net 종목별 + 등급 단위 · 데이터자격검정 · 토익).
+        # 시험 회차 — 출처별 파일 (Q-Net 종목별 + 등급 단위 · 데이터자격검정 · 토익 · 검정시행계획).
         # Q-Net만 정기·빈자리 추가접수 두 행을 한 회차로 합친다 (pipeline.rounds). 나머지는 파일이 이미 한 회차 한 항목
         from pipeline.rounds import merge_extra_registration, round_key
         rounds: dict[str, dict] = {}
+        qnet_years: set[tuple[str, int]] = set()     # Q-Net 종목 회차가 있는 (자격, 연도) — 검정시행계획보다 Q-Net이 정본
         for pattern, source in ROUND_SOURCES:
             for f in sorted((DATA / "exam").glob(pattern)):
                 data = _json(f)
                 for cid, rs in (data.items() if isinstance(data, dict) else [(None, data)]):
                     for r in (merge_extra_registration(rs) if source == "qnet_api" else rs):
+                        if source == "qnet_api" and cid:
+                            qnet_years.add((cid, r["impl_year"]))
+                        elif source == "moel_plan" and (cid, r["impl_year"]) in qnet_years:
+                            continue
                         key = round_key(cid, r)
                         rounds[key] = {
                             "round_key": key, "cert_id": cid,

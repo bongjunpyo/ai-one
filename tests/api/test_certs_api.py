@@ -344,27 +344,48 @@ def test_rounds_own_rows_only_no_duplicates(client, db):
 
 
 def test_rounds_sanupgisa_without_own_rows_uses_gisa_grade(client, db):
-    """스마트공장산업기사: 종목 행 없음 → 「기사」 등급 공통 회차 3건."""
-    items = client.get(f"{C}/qnet-9772/rounds").json()["items"]
+    """건축산업기사: 종목 행 없음 → 「기사」 등급 공통 회차 3건."""
+    items = client.get(f"{C}/qnet-2530/rounds").json()["items"]
     assert [r["label"] for r in items] == [f"국가기술자격 기사 (2026년도 제{n}회)" for n in (1, 2, 3)]
 
 
+def test_rounds_occasional_plan_round_instead_of_gisa_grade(client, db):
+    """스마트공장산업기사: 검정시행계획 수시검정 제2회가 종목 행 → 「기사」 공통 회차를 쓰지 않는다. 실기는 미공고(null)."""
+    items = client.get(f"{C}/qnet-9772/rounds").json()["items"]
+    assert [(r["label"], r["written_reg"], r["practical_reg"], r["status"]) for r in items] == [
+        ("국가기술자격 수시검정 (2026년도 제2회)", {"start": "2026-11-02", "end": "2026-11-05"}, None, "upcoming")]
+
+
+def test_rounds_kca_from_moel_plan(client, db):
+    """KCA 정보보안산업기사: 검정시행계획 정기검정 1 · 2 · 4회(p.57 · p.59)."""
+    items = client.get(f"{C}/kca-infosec-industrial/rounds").json()["items"]
+    assert [r["label"] for r in items] == [f"KCA 국가기술자격 정기검정 (2026년도 제{n}회)" for n in (1, 2, 4)]
+    assert items[2]["practical_exam"] == {"start": "2026-11-14", "end": "2026-11-29"}
+
+
 def test_rounds_non_qnet_sanupgisa_is_empty(client, db):
-    """KCA 정보통신산업기사: 「기사」 공통 회차는 Q-Net 회차라 Q-Net 산업기사만 쓴다 —
-    명세 listCertRounds '공식 일정이 없는 자격(정보통신산업기사 …)은 빈 목록'."""
-    assert client.get(f"{C}/kca-infocomm-industrial/rounds").json()["items"] == []
-    assert client.get(f"{C}/kca-infocomm-industrial").json()["rounds"] == []
+    """KCA 통신선로산업기사: 2026 검정시행계획에 없고, 「기사」 공통 회차는 Q-Net 회차라 Q-Net 산업기사만 쓴다 —
+    명세 listCertRounds '공식 일정이 없는 자격은 빈 목록'."""
+    assert client.get(f"{C}/kca-line-industrial/rounds").json()["items"] == []
+    assert client.get(f"{C}/kca-line-industrial").json()["rounds"] == []
 
 
-def test_kca_card_without_subjects_or_rounds_has_no_detail(client, me):
-    """컴퓨터공학과 안내 정보보안산업기사: 시험과목 · 회차 모두 없음 → has_detail false(카드 '상세 정보 준비 중')."""
+def test_kca_card_with_plan_rounds_has_detail(client, me):
+    """컴퓨터공학과 안내 정보보안산업기사: 시험과목은 없어도 회차가 있으면 has_detail true. 10-18 기준 필기 접수가 남은
+    회차가 없어(4회 필기 접수 9.3 마감) 다음 회차는 없다."""
     r = client.get(f"{D}/mjc-mjcs/certs")
     assert r.status_code == 200, r.text
     c = card(r.json(), cert_id="kca-infosec-industrial")
+    assert c["has_detail"] is True and c["next_round"] is None
+
+
+def test_card_without_subjects_or_rounds_has_no_detail(client, me):
+    """컴퓨터공학과 안내 OCJP: 시험과목 · 회차 모두 없음 → has_detail false(카드 '상세 정보 준비 중')."""
+    c = card(client.get(f"{D}/mjc-mjcs/certs").json(), cert_id="vendor-oracle-java")
     assert c["has_detail"] is False and c["next_round"] is None
 
 
 def test_rounds_gineungsa_without_own_rows_is_empty(client, db):
-    """스마트공장기능사: 기능사 등급 회차는 종목마다 달라 쓰지 않는다."""
-    assert client.get(f"{C}/qnet-9771/rounds").json()["items"] == []
-    assert client.get(f"{C}/qnet-9771").json()["rounds"] == []
+    """가구제작기능사: 기능사 등급 회차는 종목마다 달라 쓰지 않는다."""
+    assert client.get(f"{C}/qnet-7140/rounds").json()["items"] == []
+    assert client.get(f"{C}/qnet-7140").json()["rounds"] == []
