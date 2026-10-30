@@ -161,7 +161,7 @@
 <tr><td>A4</td><td>범위</td><td>5개 화면 상세 + §10 대조 목록은 2부(형태 초안)</td><td>2부는 화면이 생기면 다시 다듬음</td></tr>
 <tr><td>A5</td><td>학과 선택</td><td>기본값 = 내 학과·내 직무. 다른 학과로 바꿔 <b>구경만</b>(저장 안 함). 직무만 "내 직무로 저장"</td><td>학과·입학년도 변경(전과)은 마이페이지 설정의 <code>PATCH /me</code></td></tr>
 <tr><td>A6</td><td>자격증 목록</td><td>학과가 안내한 자격 <b>전부</b>, 직무 관련도순. 이름을 해석 못 한 자격(예 ESDP)도 "상세 정보 준비 중" 카드로</td><td>정렬 = 선택 직무 과목과 연결된 수 ↓ → 학과 과목 연결 수 ↓ → 상세 있음 ↓ → 이름</td></tr>
-<tr><td>A7</td><td>캘린더 응시일</td><td><b>Q-Net 회차 선택 + 직접 입력.</b> 회차를 고르면 응시일 자동, 회차 없는 자격(민간·어학)은 날짜 직접</td><td>자격증 카드의 "캘린더에 추가"도 같은 API</td></tr>
+<tr><td>A7</td><td>캘린더 응시일</td><td><b>회차 선택 + 직접 입력.</b> 회차를 고르면 응시일 자동. 회차는 Q-Net과, Q-Net 밖은 시행기관 공식 일정이 있는 자격만(토익 · 데이터자격검정 7종, 10-29 보충). 공식 일정이 없는 자격은 날짜 직접</td><td>자격증 카드의 "캘린더에 추가"도 같은 API</td></tr>
 </table></div>
 
 <h3>기본값 B1~B10 (명세 작성 중 정함 — 이의 있으면 말해 주세요)</h3>
@@ -474,7 +474,7 @@ CREATE UNIQUE INDEX uq_verification_pending ON student_verifications (user_id) W
 <tr><td>CertDetail.eligibility</td><td>grade_eligibility(grade = certifications.grade; paths·definitions·summary·source_url·checked_at) + certifications.related_depts</td><td>B1. definitions[].term은 null 가능</td></tr>
 <tr><td>CertDetail.ladder</td><td>certifications.ladder_key가 같은 종목, grade 순</td><td>ladder_key NULL이면 빈 배열</td></tr>
 <tr><td>CertDetail.subjects</td><td>exam_subjects (phase, ord)</td><td>linked_courses는 dept_id의 교육과정 과목만</td></tr>
-<tr><td>Round</td><td>exam_rounds — cert_id 지정 회차만. 없을 때만 산업기사 → 「기사」 등급 공통 회차, 기능사 → 빈 목록</td><td>status는 오늘 기준 계산. 합치면 중복(10-19 jp)</td></tr>
+<tr><td>Round</td><td>exam_rounds — cert_id 지정 회차만. 없을 때만 산업기사 → 「기사」 등급 공통 회차, 기능사 → 빈 목록. 기사는 전 종목 종목별 회차를 적재(전공심화 학사학위로 바로 응시, 10-29). Q-Net 밖: 토익 · 데이터자격검정 7종 — 필기·실기 구분 없는 시험은 <code>written_*</code>만(정기 접수 · 추가 접수 · 시험일 · 성적·합격 발표)</td><td>status는 오늘 기준 계산. 합치면 중복(10-19 jp)</td></tr>
 <tr><td>Event · DayLoad</td><td>user_events</td><td>DayLoad는 서버 계산(B3)</td></tr>
 </table></div>
 
@@ -511,7 +511,7 @@ CREATE UNIQUE INDEX uq_verification_pending ON student_verifications (user_id) W
 <tr><td>교양 필수(인성채플 · 성경과삶)를 로드맵에 넣을지</td><td>팀</td><td>교과과정표가 전공 중심이라 로드맵에 교양이 거의 없음. grad_rules.required_courses로 학기 배치할 수 있음</td></tr>
 <tr><td>계절학기 과목 표시</td><td>이동제</td><td><code>session</code>(summer/winter) 값이 있는 과목을 학기 칩 안에 둘지 따로 둘지</td></tr>
 <tr><td>인증 메일 발송 수단</td><td>봉준표</td><td>SMTP(학교 계정?) 또는 메일 서비스. 해커톤 <code>mailer.py</code> 재사용 여부</td></tr>
-<tr><td>2027 시험 일정</td><td>—</td><td>Q-Net 공고 전. 2026-3회 이후 필기 회차 없음 → next_round null(C19), 카드 "2027 일정 공고 전"</td></tr>
+<tr><td>2027 시험 일정</td><td>—</td><td>Q-Net 공고 전(2026년도 공고가 2025-11-28 → 11월 말 예상, 공고 뒤 적재 — 계획서 DATA-04). 2026-3회 이후 필기 회차 없음 → next_round null(C19), 카드 "2027 일정 공고 전". 데이터자격검정 2027 파일은 공공데이터포털 차기 등록 2027-01-22(본선 뒤), 토익 2027은 공식 페이지 게시 뒤</td></tr>
 </table></div>
 </body>
 </html>
