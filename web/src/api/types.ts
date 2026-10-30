@@ -43,3 +43,6 @@ export type UserCert = S["UserCert"];
 export type UserCertInput = S["UserCertInput"];
 export type Activity = S["Activity"];
 export type ActivityInput = S["ActivityInput"];
+
+export type PortfolioBody = NonNullable<operations["exportPortfolioPdf"]["requestBody"]>["content"]["application/json"];
+export type PortfolioSection = NonNullable<PortfolioBody["sections"]>[number];

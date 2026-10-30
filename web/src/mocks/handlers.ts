@@ -1,12 +1,12 @@
 // MSW 핸들러 — 명세 1부(화면 01~05) 경로 전부 + /health. 오류 코드·상태는 명세 표 그대로.
-import { http, HttpResponse, type JsonBodyType } from "msw";
+import { delay, http, HttpResponse, type JsonBodyType } from "msw";
 import {
   buildRoadmap, catalog, certDetail, certRounds, certBrief, dayLoads, daysBetween, deptCertCards, getDept, jobKey, listDepts,
   listJobs, MOCK_TODAY, resolveEntryYear, searchCerts,
 } from "./catalog";
 import { currentUser, db, meOf, MOCK_CODE, NO_VERIFICATION, session, type MockUser } from "./state";
 import type { SignupBody } from "@/api/queries";
-import type { CalendarEvent, DateRange, Dept, DocType, EventInput, EventPatch } from "@/api/types";
+import type { CalendarEvent, DateRange, Dept, DocType, EventInput, EventPatch, PortfolioBody } from "@/api/types";
 import { gradesOf } from "@/lib/grades";
 import { isStrongPassword, PW_RULE } from "@/lib/password";
 
@@ -351,4 +351,25 @@ export const handlers = [
     db.events = db.events.filter((x) => !(x.user_id === u.user_id && x.event_id === Number(params.eventId)));
     return db.events.length < before ? noContent() : notFound();
   }),
+
+  // ── portfolio (2부, FE-11) — 실제 PDF는 서버(BE-10)가 만든다. 목은 내용이 고정된 한 쪽짜리 PDF ──
+  http.post(P("/me/portfolio.pdf"), async ({ request }) => {
+    const u = currentUser();
+    if (!u) return unauth();
+    const b = await body<PortfolioBody>(request);
+    if ((b.display_name?.length ?? 0) > 40) return err(400, "VALIDATION_FAILED", "입력값을 확인해 주세요.", { fields: { display_name: "40자까지 쓸 수 있어요." } });
+    await delay(import.meta.env.MODE === "test" ? 0 : 1500); // 화면에서 '만드는 중'이 보이게
+    return new HttpResponse(MOCK_PDF, { headers: { "Content-Type": "application/pdf" } });
+  }),
 ];
+
+const MOCK_PDF = [
+  "%PDF-1.4",
+  "1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj",
+  "2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj",
+  "3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj",
+  "4 0 obj<</Length 52>>stream\nBT /F1 18 Tf 72 760 Td (AI:ON portfolio - mock) Tj ET\nendstream endobj",
+  "5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj",
+  "trailer<</Root 1 0 R>>",
+  "%%EOF",
+].join("\n");

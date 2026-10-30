@@ -1,6 +1,7 @@
 import { useMe } from "@/api/queries";
 import { PageStatus } from "@/components/PageStatus";
 import { SettingsTab } from "@/features/me/SettingsTab";
+import { PortfolioButton } from "@/features/portfolio/PortfolioButton";
 import { Icon } from "@/features/verify/shared";
 
 // Figma 08a — 마이페이지. 탭은 "설정"만 — "내 진행"은 Phase 5(FE-10)에서 연다(계획서 FE-05). 포트폴리오 PDF 버튼도 FE-10에서.
@@ -22,6 +23,7 @@ export function MyPage() {
             학교 인증 완료
           </span>
         )}
+        <PortfolioButton me={m} />
       </div>
       <p className="mt-1 text-[15px] text-muted">{sub}</p>
       <div role="tablist" aria-label="마이페이지" className="mb-6 mt-6 flex border-b border-line">
