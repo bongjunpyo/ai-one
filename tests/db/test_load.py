@@ -196,6 +196,40 @@ def test_rounds_beyond_qnet_loaded_with_their_source(engine):
         assert tuple(toeic) == (True, date(2026, 11, 10))   # 특별추가 → written_reg_extra, 성적발표 → written_pass
 
 
+def test_moel_plan_rounds_loaded(engine):
+    """고용노동부 검정시행계획 회차(명세 listCertRounds, 10-30) — KCA · 대한상의 · 수시검정. 실기 미공고 수시검정은 practical_* NULL."""
+    stats = load_all(engine)
+    with engine.connect() as c:
+        rows = {tuple(r) for r in c.execute(text("SELECT cert_id, impl_seq, practical_reg IS NULL FROM exam_rounds "
+                                                  "WHERE source='moel_plan'"))}
+    assert stats["exam_rounds_by_source"]["moel_plan"] == len(rows) == 15
+    assert {("qnet-9772", 2, True), ("kca-infosec-industrial", 4, False), ("korcham-ecommerce", 1, False)} <= rows
+
+
+def test_moel_plan_skips_cert_year_that_qnet_has(engine, monkeypatch):
+    """같은 자격 · 연도에 Q-Net 회차가 생기면 검정시행계획 회차는 넣지 않고, 전에 넣은 것은 지운다(Q-Net이 정본 · 중복 방지)."""
+    import pipeline.load as L
+    load_all(engine)
+    real = L._json
+
+    def with_qnet_9772(p):
+        d = real(p)
+        if p.name == "qnet_schedule_2026_by_cert.json":
+            d = {**d, "qnet-9772": [{"impl_year": 2026, "impl_seq": 2, "qualgb": "T",
+                                     "description": "국가기술자격 수시검정 (2026년도 제2회)",
+                                     "written_reg": ["2026-11-02", "2026-11-05"], "written_exam": ["2026-11-21", "2026-11-21"],
+                                     "written_pass": "2026-12-02", "practical_reg": None, "practical_exam": None,
+                                     "practical_pass": None}]}
+        return d
+
+    monkeypatch.setattr(L, "_json", with_qnet_9772)
+    load_all(engine)
+    with engine.connect() as c:
+        src = c.execute(text("SELECT source FROM exam_rounds WHERE cert_id='qnet-9772'")).scalars().all()
+        assert src == ["qnet_api"]
+        assert c.execute(text("SELECT count(*) FROM exam_rounds WHERE source='moel_plan'")).scalar() == 14
+
+
 def test_reload_prunes_stale_rounds_of_each_source(engine):
     """출처마다 파일에 없는 회차를 지운다 — 다른 출처 회차는 건드리지 않는다."""
     load_all(engine)

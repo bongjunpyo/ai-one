@@ -1,0 +1,386 @@
+{
+  "kca-infosec-industrial": [
+    {
+      "impl_year": 2026,
+      "impl_seq": 1,
+      "qualgb": null,
+      "description": "KCA 국가기술자격 정기검정 (2026년도 제1회)",
+      "page": 57,
+      "written_reg": [
+        "2026-01-26",
+        "2026-01-29"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-02-09",
+        "2026-03-06"
+      ],
+      "written_pass": "2026-03-13",
+      "practical_reg": [
+        "2026-03-16",
+        "2026-03-19"
+      ],
+      "practical_exam": [
+        "2026-04-11",
+        "2026-04-26"
+      ],
+      "practical_pass": "2026-05-08"
+    },
+    {
+      "impl_year": 2026,
+      "impl_seq": 2,
+      "qualgb": null,
+      "description": "KCA 국가기술자격 정기검정 (2026년도 제2회)",
+      "page": 57,
+      "written_reg": [
+        "2026-05-11",
+        "2026-05-14"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-05-22",
+        "2026-06-15"
+      ],
+      "written_pass": "2026-06-19",
+      "practical_reg": [
+        "2026-06-22",
+        "2026-06-25"
+      ],
+      "practical_exam": [
+        "2026-07-25",
+        "2026-08-09"
+      ],
+      "practical_pass": "2026-08-28"
+    },
+    {
+      "impl_year": 2026,
+      "impl_seq": 4,
+      "qualgb": null,
+      "description": "KCA 국가기술자격 정기검정 (2026년도 제4회)",
+      "page": 57,
+      "written_reg": [
+        "2026-08-31",
+        "2026-09-03"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-09-14",
+        "2026-10-08"
+      ],
+      "written_pass": "2026-10-16",
+      "practical_reg": [
+        "2026-10-19",
+        "2026-10-22"
+      ],
+      "practical_exam": [
+        "2026-11-14",
+        "2026-11-29"
+      ],
+      "practical_pass": "2026-12-18"
+    }
+  ],
+  "kca-infocomm-industrial": [
+    {
+      "impl_year": 2026,
+      "impl_seq": 1,
+      "qualgb": null,
+      "description": "KCA 국가기술자격 정기검정 (2026년도 제1회)",
+      "page": 57,
+      "written_reg": [
+        "2026-01-26",
+        "2026-01-29"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-02-09",
+        "2026-03-06"
+      ],
+      "written_pass": "2026-03-13",
+      "practical_reg": [
+        "2026-03-16",
+        "2026-03-19"
+      ],
+      "practical_exam": [
+        "2026-04-11",
+        "2026-04-26"
+      ],
+      "practical_pass": "2026-05-08"
+    },
+    {
+      "impl_year": 2026,
+      "impl_seq": 2,
+      "qualgb": null,
+      "description": "KCA 국가기술자격 정기검정 (2026년도 제2회)",
+      "page": 57,
+      "written_reg": [
+        "2026-05-11",
+        "2026-05-14"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-05-22",
+        "2026-06-15"
+      ],
+      "written_pass": "2026-06-19",
+      "practical_reg": [
+        "2026-06-22",
+        "2026-06-25"
+      ],
+      "practical_exam": [
+        "2026-07-25",
+        "2026-08-09"
+      ],
+      "practical_pass": "2026-08-28"
+    },
+    {
+      "impl_year": 2026,
+      "impl_seq": 4,
+      "qualgb": null,
+      "description": "KCA 국가기술자격 정기검정 (2026년도 제4회)",
+      "page": 57,
+      "written_reg": [
+        "2026-08-31",
+        "2026-09-03"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-09-14",
+        "2026-10-08"
+      ],
+      "written_pass": "2026-10-16",
+      "practical_reg": [
+        "2026-10-19",
+        "2026-10-22"
+      ],
+      "practical_exam": [
+        "2026-11-14",
+        "2026-11-29"
+      ],
+      "practical_pass": "2026-12-18"
+    }
+  ],
+  "kca-radio-industrial": [
+    {
+      "impl_year": 2026,
+      "impl_seq": 1,
+      "qualgb": null,
+      "description": "KCA 국가기술자격 정기검정 (2026년도 제1회)",
+      "page": 57,
+      "written_reg": [
+        "2026-01-26",
+        "2026-01-29"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-02-09",
+        "2026-03-06"
+      ],
+      "written_pass": "2026-03-13",
+      "practical_reg": [
+        "2026-03-16",
+        "2026-03-19"
+      ],
+      "practical_exam": [
+        "2026-04-11",
+        "2026-04-26"
+      ],
+      "practical_pass": "2026-05-08"
+    },
+    {
+      "impl_year": 2026,
+      "impl_seq": 2,
+      "qualgb": null,
+      "description": "KCA 국가기술자격 정기검정 (2026년도 제2회)",
+      "page": 57,
+      "written_reg": [
+        "2026-05-11",
+        "2026-05-14"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-05-22",
+        "2026-06-15"
+      ],
+      "written_pass": "2026-06-19",
+      "practical_reg": [
+        "2026-06-22",
+        "2026-06-25"
+      ],
+      "practical_exam": [
+        "2026-07-25",
+        "2026-08-09"
+      ],
+      "practical_pass": "2026-08-28"
+    },
+    {
+      "impl_year": 2026,
+      "impl_seq": 4,
+      "qualgb": null,
+      "description": "KCA 국가기술자격 정기검정 (2026년도 제4회)",
+      "page": 57,
+      "written_reg": [
+        "2026-08-31",
+        "2026-09-03"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-09-14",
+        "2026-10-08"
+      ],
+      "written_pass": "2026-10-16",
+      "practical_reg": [
+        "2026-10-19",
+        "2026-10-22"
+      ],
+      "practical_exam": [
+        "2026-11-14",
+        "2026-11-29"
+      ],
+      "practical_pass": "2026-12-18"
+    }
+  ],
+  "kca-radioelec-industrial": [
+    {
+      "impl_year": 2026,
+      "impl_seq": 1,
+      "qualgb": null,
+      "description": "KCA 국가기술자격 정기검정 (2026년도 제1회)",
+      "page": 57,
+      "written_reg": [
+        "2026-01-26",
+        "2026-01-29"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-02-09",
+        "2026-03-06"
+      ],
+      "written_pass": "2026-03-13",
+      "practical_reg": [
+        "2026-03-16",
+        "2026-03-19"
+      ],
+      "practical_exam": [
+        "2026-03-28",
+        "2026-03-30"
+      ],
+      "practical_pass": "2026-04-10"
+    }
+  ],
+  "qnet-9772": [
+    {
+      "impl_year": 2026,
+      "impl_seq": 2,
+      "qualgb": null,
+      "description": "국가기술자격 수시검정 (2026년도 제2회)",
+      "page": 27,
+      "written_reg": [
+        "2026-11-02",
+        "2026-11-05"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-11-21",
+        "2026-11-21"
+      ],
+      "written_pass": "2026-12-02",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    }
+  ],
+  "qnet-9771": [
+    {
+      "impl_year": 2026,
+      "impl_seq": 2,
+      "qualgb": null,
+      "description": "국가기술자격 수시검정 (2026년도 제2회)",
+      "page": 27,
+      "written_reg": [
+        "2026-11-02",
+        "2026-11-05"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-11-21",
+        "2026-11-21"
+      ],
+      "written_pass": "2026-12-02",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    }
+  ],
+  "qnet-9774": [
+    {
+      "impl_year": 2026,
+      "impl_seq": 2,
+      "qualgb": null,
+      "description": "국가기술자격 수시검정 (2026년도 제2회)",
+      "page": 27,
+      "written_reg": [
+        "2026-11-02",
+        "2026-11-05"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-11-21",
+        "2026-11-21"
+      ],
+      "written_pass": "2026-12-02",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    }
+  ],
+  "qnet-9775": [
+    {
+      "impl_year": 2026,
+      "impl_seq": 2,
+      "qualgb": null,
+      "description": "국가기술자격 수시검정 (2026년도 제2회)",
+      "page": 27,
+      "written_reg": [
+        "2026-11-02",
+        "2026-11-05"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-11-21",
+        "2026-11-21"
+      ],
+      "written_pass": "2026-12-02",
+      "practical_reg": null,
+      "practical_exam": null,
+      "practical_pass": null
+    }
+  ],
+  "korcham-ecommerce": [
+    {
+      "impl_year": 2026,
+      "impl_seq": 1,
+      "qualgb": null,
+      "description": "대한상공회의소 국가기술자격 정기검정 (2026년도 제1회)",
+      "page": 31,
+      "written_reg": [
+        "2026-05-21",
+        "2026-05-27"
+      ],
+      "written_reg_extra": null,
+      "written_exam": [
+        "2026-06-13",
+        "2026-06-13"
+      ],
+      "written_pass": "2026-07-02",
+      "practical_reg": [
+        "2026-09-24",
+        "2026-09-30"
+      ],
+      "practical_exam": [
+        "2026-10-17",
+        "2026-10-17"
+      ],
+      "practical_pass": "2026-11-17"
+    }
+  ]
+}
