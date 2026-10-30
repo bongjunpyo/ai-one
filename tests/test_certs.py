@@ -52,6 +52,12 @@ IDX2 = build_index([
 ])
 
 
+def test_whole_string_alias_before_trimming_tail():
+    """사전 별칭이 원문 그대로면 그것으로 — `자격증` 꼬리를 떼고 찾다가 놓치지 않는다(JPT, 10-30)."""
+    idx = build_index([{"cert_id": "l-jpt", "name": "JPT", "aliases": ["JPT 공인외국어 자격증"]}])
+    assert resolve_many("JPT 공인외국어 자격증", idx) == ["l-jpt"]
+
+
 def test_paren_grade_expands_to_both():
     assert resolve_many("전기(산업)기사", IDX2) == ["q-e", "q-ei"]
 

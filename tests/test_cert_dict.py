@@ -24,7 +24,9 @@ IDX = build_index(load_cert_dict(Path(__file__).resolve().parent.parent / "data"
     ("전산회계운용사", "korcham-accounting"),     # 다른 자격 — 섞이면 안 됨
 ])
 def test_real_strings_resolve(raw, cert_id):
+    from pipeline.certs import resolve_many
     assert resolve(raw, IDX) == cert_id
+    assert resolve_many(raw, IDX) == [cert_id]        # 적재 · 학과 카드는 resolve_many를 쓴다
 
 
 def test_every_entry_declares_issuer_check():
