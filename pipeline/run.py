@@ -165,14 +165,29 @@ def step_mjc_curricula(a) -> None:
           f"이슈 있는 파일 {sum(1 for f in files if f['issues'])}")
 
 
+def schedule_targets(qnet_certs: list[dict], referenced: list[str], scope: dict) -> list[str]:
+    """일정을 받을 Q-Net 종목 = 학과 안내 종목 + 범위 파일의 등급 전 종목 + 지정 종목 (DATA-04).
+    종목코드 없는 항목은 조회할 수 없어 뺀다. 범위 파일의 cert_id가 사전에 없으면 멈춘다(오타를 조용히 넘기지 않게)."""
+    known = {c["cert_id"]: c for c in qnet_certs}
+    unknown = sorted(set(scope.get("cert_ids", {})) - set(known))
+    if unknown:
+        raise SystemExit(f"qnet_schedule_scope.json: 사전에 없는 종목 {unknown}")
+    grades = set(scope.get("grades", {}))
+    ids = set(referenced) | set(scope.get("cert_ids", {})) | {c["cert_id"] for c in qnet_certs if c.get("grade") in grades}
+    return sorted(i for i in ids if known.get(i, {}).get("qnet_jmcd"))
+
+
 def step_qnet_schedule_certs(a) -> None:
-    """학과 페이지가 안내하는 Q-Net 종목만 종목코드로 일정 조회 (기능사는 종목마다 회차가 다르다)."""
+    """학과 페이지가 안내하는 Q-Net 종목 + 범위 파일(data/dict/qnet_schedule_scope.json)의 종목을 종목코드로 일정 조회
+    (기능사는 종목마다 회차가 다르다. 기사는 전 종목 — 전공심화 학사학위로 바로 응시, DATA-04)."""
     index = build_index(load_cert_dict(Path(a.dict)))
     profiles = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(Path(a.depts).glob("[A-Z]*.json"))]
-    jmcd = {c["cert_id"]: c["qnet_jmcd"] for c in json.loads(
-        (Path(a.dict) / "certifications_qnet.json").read_text(encoding="utf-8"))}
+    qnet_certs = json.loads((Path(a.dict) / "certifications_qnet.json").read_text(encoding="utf-8"))
+    scope_file = Path(a.dict) / "qnet_schedule_scope.json"
+    scope = json.loads(scope_file.read_text(encoding="utf-8")) if scope_file.exists() else {}
+    jmcd = {c["cert_id"]: c.get("qnet_jmcd") for c in qnet_certs}
     by_cert = {}
-    for cid in referenced_certs(profiles, index, prefix="qnet-"):
+    for cid in schedule_targets(qnet_certs, referenced_certs(profiles, index, prefix="qnet-"), scope):
         params = {"numOfRows": PAGE, "pageNo": 1, "dataFormat": "xml", "implYy": a.year, "jmCd": jmcd[cid]}
         by_cert[cid] = qnet.parse_schedule(
             qnet.fetch(qnet.SCHEDULE_URL, params, ROOT / "data/raw/qnet/schedule", f"schedule_{a.year}_{jmcd[cid]}",
@@ -365,7 +380,7 @@ def main(argv: list[str] | None = None) -> None:
     i.add_argument("--dict", default=str(ROOT / "data/dict"))
     i.add_argument("--out", default=str(ROOT / "data/exam"))
     i.add_argument("--use-cache", action="store_true", help="이전에 받은 정상 원문 재사용(한도 절약)")
-    sc = sub.add_parser("qnet-schedule-certs", help="학과 안내 Q-Net 종목별 시험일정 → data/exam/qnet_schedule_{연도}_by_cert.json")
+    sc = sub.add_parser("qnet-schedule-certs", help="학과 안내 + 범위 파일(qnet_schedule_scope.json) Q-Net 종목별 시험일정 → data/exam/qnet_schedule_{연도}_by_cert.json")
     sc.add_argument("--year", type=int, required=True)
     sc.add_argument("--dict", default=str(ROOT / "data/dict"))
     sc.add_argument("--depts", default=str(ROOT / "data/depts/mjc"))

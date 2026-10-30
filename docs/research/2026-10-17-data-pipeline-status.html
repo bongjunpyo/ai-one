@@ -89,7 +89,7 @@
   <div class="card"><div class="n">192</div><div class="l">교과과정표 (2024~2026)</div></div>
   <div class="card"><div class="n">3,320</div><div class="l">과목 (자유전공·계약학과 제외)</div></div>
   <div class="card"><div class="n">613</div><div class="l">Q-Net 종목</div></div>
-  <div class="card"><div class="n">288</div><div class="l">2026 종목별 시험 회차 (103종목)</div></div>
+  <div class="card"><div class="n">474</div><div class="l">2026 종목별 시험 회차 (201종목 — 학과 안내 103 + 기사 전 종목 · 사회조사분석사, 10-29)</div></div>
   <div class="card"><div class="n">808</div><div class="l">과목 ↔ 시험과목 연결</div></div>
   <div class="card"><div class="n">340</div><div class="l">테스트 통과 (컨테이너)</div></div>
 </div>
@@ -161,12 +161,12 @@
 <tr><td>Q-Net 종목</td><td><code>pipeline.run qnet-list</code></td><td>Q-Net API</td><td><code>certifications_qnet.json</code></td><td>613종목</td></tr>
 <tr><td>Q-Net 자격정보</td><td><code>pipeline.run qnet-info</code></td><td>Q-Net API</td><td><code>data/exam/qnet_info.json</code></td><td>513종목 · 시험과목 413 · 옛 이름 14</td></tr>
 <tr><td>시험일정 (등급)</td><td><code>pipeline.run qnet-schedule --year 2026</code></td><td>Q-Net API</td><td><code>qnet_schedule_2026_{T,S}.json</code></td><td>T 74 · S 75행 → 회차 T 62 · S 59</td></tr>
-<tr><td>시험일정 (종목별)</td><td><code>pipeline.run qnet-schedule-certs --year 2026</code></td><td>Q-Net API</td><td><code>qnet_schedule_2026_by_cert.json</code></td><td>103종목 · 536행 → 288회차</td></tr>
+<tr><td>시험일정 (종목별)</td><td><code>pipeline.run qnet-schedule-certs --year 2026</code></td><td>Q-Net API</td><td><code>qnet_schedule_2026_by_cert.json</code></td><td>201종목 · 908행 → 474회차 (학과 안내 103 + <code>data/dict/qnet_schedule_scope.json</code> 98: 기사 96 · 사회조사분석사 2. 2026 일정 없는 종목 6) — 10-29 DATA-04</td></tr>
 <tr><td>출제기준</td><td><code>pipeline.run qnet-criteria</code></td><td>출제기준 PDF 11</td><td><code>data/exam/qnet_criteria.json</code></td><td>7종 · 항목 3,916</td></tr>
 <tr><td>교과목해설</td><td><code>pipeline.run moe-descriptions --xlsx …</code></td><td>교육부 XLSX</td><td><code>data/descriptions/mjc_moe.json</code></td><td>명지 1,290행 → 설명 498 (계약학과 제외 후 DB 과목에 붙은 설명 374)</td></tr>
 <tr><td>NCS</td><td><code>pipeline.run ncs</code></td><td>NCS CSV 2</td><td><code>data/exam/ncs_cert_units.json</code></td><td>202종목 · 능력단위 5,715</td></tr>
 <tr><td><b>과목↔시험과목</b></td><td><code>pipeline.run links</code></td><td>위 산출물 전부 + 사전</td><td><code>data/links/mjc_course_subject_links.json</code></td><td><b>808건</b></td></tr>
-<tr><td>DB 적재</td><td><code>pipeline.load</code></td><td><code>data/</code></td><td>PostgreSQL</td><td>과목 3,320 · 시험과목 1,920 · 회차 409 · 연결 808 · 사다리 97</td></tr>
+<tr><td>DB 적재</td><td><code>pipeline.load</code></td><td><code>data/</code></td><td>PostgreSQL</td><td>과목 3,320 · 시험과목 1,920 · 회차 595(10-29, 이전 409) · 연결 808 · 사다리 97</td></tr>
 <tr><td>검토표</td><td><code>pipeline.review make / score</code></td><td>연결</td><td><code>data/eval/*.xlsx</code></td><td>정보통신 113행 · 표시 전</td></tr>
 </table></div>
 <p class="small">회차: Q-Net은 한 회차를 정기·빈자리 추가접수 두 행으로 줍니다(종목별 248쌍 · 등급 T 12쌍). 한 회차로 합치고 늦은 접수는 <code>written_reg_extra</code>에 둡니다. 등급 S는 API가 모든 칸이 같은 행을 16개 겹쳐 주어 하나로 셉니다. 연결: DB = 파일 = 808건.<br><b>정정:</b> 10-17판의 "DB 617 &lt; 파일 641 — 짝이 맞는 것만 들어가고 같은 쌍은 합친다"는 틀린 설명이었습니다. 실제로는 적재 버그였습니다. 키워드 연결만 지우고 남은 연결을 모두 사람 확인으로 다뤄, 출제기준 연결 24건이 갱신되지 않고 집계에서 빠졌습니다(641 − 617 = 24). 10-18에 고쳤습니다(<code>1900c29</code>).</p>
@@ -270,6 +270,7 @@
 <tr><td>10-19</td><td>API 명세(PR #11) 대조 → 결정 반영 — <a href="#api">12절</a></td></tr>
 <tr><td>10-19</td><td>사용자 확정 3건: 두 글자 일반어 9개 자동 핵심어 제외(연결 757 → 703) · 계약학과 스마트건설공학과(F01)와 AI융합서비스학과(F07) 분리(703 → 711, 학과 65 → 66) · 프로그래밍기능사를 정보처리 사다리의 기능사 단계로 확정 · F01 자격 표기 별칭 3개 + 토목·측량·지적 수동 키워드 52규칙(711 → 921)</td></tr>
 <tr><td>10-19</td><td>계약학과 7개를 서비스에서 제외(사용자 판단, dj 확인 전): 학과 66 → 59 · 과목 3,707 → 3,320 · 연결 921 → 808(핵심 242 → 224) · 학과 페이지 38 → 31 · 자격 문자열 298 → 257종(해석 174 → 159) · 2026 회차 456 → 409. 스마트건설공학과 → AI융합서비스학과 개명 여부는 사용자 판단일 뿐 1차 출처 미확인</td></tr>
+<tr><td>10-29</td><td>DATA-04: Q-Net 종목별 일정 범위를 학과 안내 종목 + 기사 전 종목(전공심화 학사학위로 바로 응시) + 사회조사분석사 1·2급으로 넓힘 — 103 → 201종목, 종목별 회차 288 → 474, DB 회차 409 → 595. 기사 109종 중 자기 회차 13 → 106(2026 시험 없는 3종 제외)</td></tr>
 </table></div>
 
 <!-- ───────────────────────── 8 -->
