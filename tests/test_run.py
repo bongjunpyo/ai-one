@@ -105,6 +105,51 @@ def test_qnet_schedule_certs_step(tmp_path, monkeypatch):
     assert by_cert["qnet-2290"][0]["written_reg"] == ["2027-01-13", "2027-01-16"]
 
 
+def _scope_fixture(tmp_path, scope):
+    dicts = tmp_path / "dict"; dicts.mkdir()
+    _write(dicts / "certifications_qnet.json", [
+        {"cert_id": "qnet-2290", "name": "정보처리산업기사", "qnet_jmcd": "2290", "grade": "산업기사"},
+        {"cert_id": "qnet-1320", "name": "정보처리기사", "qnet_jmcd": "1320", "grade": "기사"},
+        {"cert_id": "qnet-9521", "name": "사회조사분석사2급", "qnet_jmcd": "9521", "grade": "서비스"},
+        {"cert_id": "qnet-6921", "name": "전자기기기능사", "qnet_jmcd": "6921", "grade": "기능사"},
+        {"cert_id": "qnet-0000", "name": "종목코드 없는 기사", "grade": "기사"}])
+    if scope is not None:
+        _write(dicts / "qnet_schedule_scope.json", scope)
+    depts = tmp_path / "depts"; depts.mkdir()
+    _write(depts / "A08.json", {"code": "A08", "certificates": ["정보처리 산업기사"]})
+    return dicts, depts
+
+
+def test_qnet_schedule_certs_scope_adds_grades_and_ids(tmp_path, monkeypatch):
+    """DATA-04: 학과 안내 종목 + 범위 파일의 등급 전 종목(기사 — 전공심화) + 지정 종목(사회조사분석사). 기능사는 그대로 학과 안내만."""
+    from pathlib import Path
+    from pipeline.sources import qnet
+    fix = Path(__file__).parent / "fixtures"
+    dicts, depts = _scope_fixture(tmp_path, {"grades": {"기사": "전공심화"}, "cert_ids": {"qnet-9521": "데이터분석"}})
+    seen = []
+    monkeypatch.setattr(qnet, "fetch", lambda url, params, raw, tag, **kw: seen.append(params["jmCd"]) or
+                        (fix / "qnet_schedule.xml").read_text(encoding="utf-8"))
+    monkeypatch.setattr(qnet, "INFO_DELAY", 0)
+    out = tmp_path / "exam"
+
+    main(["qnet-schedule-certs", "--year", "2027", "--dict", str(dicts), "--depts", str(depts), "--out", str(out)])
+
+    assert seen == ["1320", "2290", "9521"]                      # cert_id 순, 종목코드 없는 기사 · 안내 안 한 기능사는 빠짐
+    by_cert = json.loads((out / "qnet_schedule_2027_by_cert.json").read_text(encoding="utf-8"))
+    assert sorted(by_cert) == ["qnet-1320", "qnet-2290", "qnet-9521"]
+
+
+def test_qnet_schedule_certs_scope_unknown_id_stops(tmp_path, monkeypatch):
+    """범위 파일에 사전에 없는 cert_id를 적으면 조용히 건너뛰지 않고 멈춘다(오타)."""
+    import pytest
+    from pipeline.sources import qnet
+    dicts, depts = _scope_fixture(tmp_path, {"grades": {}, "cert_ids": {"qnet-9999": "오타"}})
+    monkeypatch.setattr(qnet, "fetch", lambda *a, **kw: pytest.fail("API를 부르면 안 된다"))
+    with pytest.raises(SystemExit, match="qnet-9999"):
+        main(["qnet-schedule-certs", "--year", "2027", "--dict", str(dicts), "--depts", str(depts),
+              "--out", str(tmp_path / "exam")])
+
+
 def test_links_step(tmp_path):
     cur = tmp_path / "cur" / "2026" / "regular"; cur.mkdir(parents=True)
     _write(cur / "mjc-itc.json", {"dept_id": "mjc-itc", "entry_year": 2026, "courses": [
