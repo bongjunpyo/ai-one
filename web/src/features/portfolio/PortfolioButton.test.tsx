@@ -64,7 +64,8 @@ describe("포트폴리오 PDF 저장 (11a~11c)", () => {
     expect(bodies).toEqual([{ sections: ["profile", "courses", "certs", "roadmap"], display_name: "홍길동 (정보통신)" }]);
     const a = click.mock.contexts[0] as HTMLAnchorElement;
     expect(a.download).toMatch(/^AION-포트폴리오-\d{4}-\d{2}-\d{2}\.pdf$/);
-    expect(URL.createObjectURL).toHaveBeenCalledWith(expect.any(Blob));
+    // fetch가 주는 Blob은 Node 판마다 클래스가 달라(jsdom Blob과 다름) instanceof 대신 크기로 본다
+    expect(URL.createObjectURL).toHaveBeenCalledWith(expect.objectContaining({ size: expect.any(Number) }));
     expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:mock-pdf");
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
