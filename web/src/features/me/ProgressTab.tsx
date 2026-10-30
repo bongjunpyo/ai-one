@@ -24,7 +24,8 @@ const unit = (key: string) => (key === "min_semesters" ? "학기" : "학점");
 
 function GradProgress({ me }: { me: Me }) {
   const p = useProgress();
-  // 지정 교양필수 과목이 교과과정표에 없으면 체크로 채울 수 없다 — 그렇게 알려 준다(jp BE-09에서 안내 항목으로 옮길지 정하기 전까지)
+  // 지정 교양필수 과목이 교과과정에 없으면 체크로 채울 수 없다 — 그렇게 알려 준다.
+  // 명지는 서버가 두 과목을 학기 미정 교양 과목으로 넣으므로(결정 13 · jp #71 답) 보통은 안 보이고, 그 과목이 없는 교과과정에서만 나온다
   const roadmap = useRoadmap({ deptId: me.dept.dept_id, entryYear: me.entry_year });
   const courses = roadmap.data ? [...roadmap.data.terms.flatMap((t) => t.courses), ...roadmap.data.unscheduled] : [];
   const uncheckable = (it: Progress["items"][number]) => {

@@ -46,7 +46,15 @@ export function resolveEntryYear(dept: Dept, requested?: number | null, mine?: n
   return lower.length ? Math.max(...lower) : null;
 }
 
-const coursesOf = (deptId: string, entryYear: number) => catalog.curricula[deptId]?.[String(entryYear)]?.courses ?? [];
+/** 결정 13 — 명지 졸업요건의 지정 교양필수(인성채플 · 성경과삶)는 교과과정표에 없어 학기 미정 교양 과목으로 더한다(jp #71 답 · BE-09 서버와 같게) */
+const requiredCourses = (deptId: string): BaseCourse[] =>
+  [...new Map(catalog.school.grad_rules.flatMap((r) => r.required_courses).map((c) => [c.name, c])).values()].map((c) => ({
+    course_id: `${deptId}-${c.name}`, name: c.name, year: null, semester: null, session: null, credits: c.credits, category: "교양", talent_type: null,
+  }));
+const coursesOf = (deptId: string, entryYear: number) => {
+  const base = catalog.curricula[deptId]?.[String(entryYear)]?.courses ?? [];
+  return base.length ? [...base, ...requiredCourses(deptId)] : base;
+};
 
 /** 직무 = 인재양성유형 (A2 · B8). 학점 합 ↓ → 이름. */
 export function listJobs(deptId: string, entryYear: number): Job[] {
@@ -96,7 +104,10 @@ export function buildRoadmap(dept: Dept, entryYear: number, job: Job | null, myS
 
 // ── 졸업요건 진행률 (FE-10 · 명세 GET /me/progress) ─────────────────
 
-const allCourseIds = new Set(Object.values(catalog.curricula).flatMap((byYear) => Object.values(byYear).flatMap((c) => c.courses.map((x) => x.course_id))));
+const allCourseIds = new Set([
+  ...Object.values(catalog.curricula).flatMap((byYear) => Object.values(byYear).flatMap((c) => c.courses.map((x) => x.course_id))),
+  ...Object.keys(catalog.curricula).flatMap((deptId) => requiredCourses(deptId).map((c) => c.course_id)),
+]);
 export const courseExists = (id: string) => allCourseIds.has(id);
 
 /** 판정 항목(judged)만 items — 체크한(completed) 과목으로 센 값. 나머지는 advisory. 수업연한이 같고 입학년도 구간에 드는 규칙, 없으면 빈 목록. */

@@ -2,6 +2,7 @@ import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { delay, http, HttpResponse } from "msw";
 import userEvent from "@testing-library/user-event";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
+import { buildRoadmap, getDept } from "@/mocks/catalog";
 import { server } from "@/mocks/server";
 import { db, meOf, resetMockDb, session } from "@/mocks/state";
 import { renderRoute } from "@/test/utils";
@@ -33,13 +34,31 @@ const certList = () => within(screen.getByRole("list", { name: "취득 자격증
 const course = (name: string) => screen.getByRole("checkbox", { name: new RegExp(`^${name}`) });
 
 describe("졸업요건 진행률", () => {
-  test("판정 항목은 수 · 남은 양, 채울 수 없는 교양필수는 안내, 총 졸업학점은 '안내만'", async () => {
+  test("판정 항목은 수 · 남은 양, 총 졸업학점은 '안내만'", async () => {
     await open();
     expect(grad().getByText("전공 학점").closest("li")).toHaveTextContent("27 / 6639학점 남음");
-    expect(grad().getByText(/지정 교양필수/).closest("li")).toHaveTextContent("교과과정표 자료에 이 과목들이 없어 아직 체크할 수 없어요.");
+    expect(grad().getByText(/지정 교양필수/).closest("li")).toHaveTextContent("0 / 33학점 남음");
+    expect(grad().getByText(/지정 교양필수/).closest("li")).not.toHaveTextContent("체크할 수 없어요");
     expect(grad().getByText("이수 학기").closest("li")).toHaveTextContent("2 / 64학기 남음");
     expect(screen.getByText("총 졸업학점").closest("p")).toHaveTextContent(/^안내만총 졸업학점 — 110학점/);
     expect(screen.getByText(/학교 공식 졸업사정이 아니에요/)).toHaveTextContent("확인 2026-10-05");
+  });
+
+  test("지정 교양필수(인성채플 · 성경과삶)는 '학기 미정'에서 체크 → 3 / 3 충족, 이수 학기에는 안 센다 (결정 13)", async () => {
+    const { user } = await open();
+    const extra = within(screen.getByRole("group", { name: "학기 미정 과목" }));
+    await user.click(extra.getByRole("checkbox", { name: /^인성채플/ }));
+    await user.click(extra.getByRole("checkbox", { name: /^성경과삶/ }));
+    await user.click(screen.getByRole("button", { name: "저장" }));
+    await waitFor(() => expect(grad().getByText(/지정 교양필수/).closest("li")).toHaveTextContent("3 / 3충족 ✓"));
+    expect(grad().getByText("이수 학기").closest("li")).toHaveTextContent("2 / 6");
+  });
+
+  test("교과과정에 그 과목이 없으면 체크할 수 없다고 안내", async () => {
+    const r = buildRoadmap(getDept("mjc-itc")!, 2026, null, () => null);
+    server.use(http.get("*/api/v1/depts/:deptId/roadmap", () => HttpResponse.json({ ...r, unscheduled: [] })));
+    await open();
+    expect(await grad().findByText("교과과정표 자료에 이 과목들이 없어 아직 체크할 수 없어요.")).toBeInTheDocument();
   });
 });
 
