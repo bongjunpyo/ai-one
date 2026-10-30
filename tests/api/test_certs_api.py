@@ -349,6 +349,21 @@ def test_rounds_sanupgisa_without_own_rows_uses_gisa_grade(client, db):
     assert [r["label"] for r in items] == [f"국가기술자격 기사 (2026년도 제{n}회)" for n in (1, 2, 3)]
 
 
+def test_rounds_non_qnet_sanupgisa_is_empty(client, db):
+    """KCA 정보통신산업기사: 「기사」 공통 회차는 Q-Net 회차라 Q-Net 산업기사만 쓴다 —
+    명세 listCertRounds '공식 일정이 없는 자격(정보통신산업기사 …)은 빈 목록'."""
+    assert client.get(f"{C}/kca-infocomm-industrial/rounds").json()["items"] == []
+    assert client.get(f"{C}/kca-infocomm-industrial").json()["rounds"] == []
+
+
+def test_kca_card_without_subjects_or_rounds_has_no_detail(client, me):
+    """컴퓨터공학과 안내 정보보안산업기사: 시험과목 · 회차 모두 없음 → has_detail false(카드 '상세 정보 준비 중')."""
+    r = client.get(f"{D}/mjc-mjcs/certs")
+    assert r.status_code == 200, r.text
+    c = card(r.json(), cert_id="kca-infosec-industrial")
+    assert c["has_detail"] is False and c["next_round"] is None
+
+
 def test_rounds_gineungsa_without_own_rows_is_empty(client, db):
     """스마트공장기능사: 기능사 등급 회차는 종목마다 달라 쓰지 않는다."""
     assert client.get(f"{C}/qnet-9771/rounds").json()["items"] == []

@@ -25,8 +25,8 @@
   ],
   "certificates": {
     "unique_strings": 257,
-    "resolved": 159,
-    "unresolved": 98,
+    "resolved": 160,
+    "unresolved": 97,
     "unresolved_top": [
       {
         "raw": "AI 프롬프트전문가",
@@ -54,10 +54,6 @@
       },
       {
         "raw": "ISO 9000/14000 품질경영진단사/심사원",
-        "pages": 1
-      },
-      {
-        "raw": "JPT 공인외국어 자격증",
         "pages": 1
       },
       {
@@ -226,6 +222,10 @@
       },
       {
         "raw": "비서자격증",
+        "pages": 1
+      },
+      {
+        "raw": "비주얼머천다이징(VMD)",
         "pages": 1
       }
     ]
