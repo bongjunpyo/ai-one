@@ -6,7 +6,8 @@ import { cx } from "@/lib/cx";
 import type { CertPick } from "./eventForm";
 
 // 일정 추가 창(09a)의 자격증 칸 — 이름 · 옛 이름 검색(1자부터, 0.3초 쉬었다가 GET /certs?q=). 목록에 없으면 적은 이름 그대로(명세 — cert_id 또는 title).
-type Props = { value: CertPick | null; onChange: (v: CertPick | null) => void; error?: string };
+// 마이페이지 취득 자격증(FE-10)은 cert_id로만 저장하므로 allowFree={false} — "직접 입력" 없이 목록 안에서만.
+type Props = { value: CertPick | null; onChange: (v: CertPick | null) => void; error?: string; allowFree?: boolean; hint?: string };
 type Option = { type: "cert"; cert: CertBrief } | { type: "free"; name: string };
 
 export const certMeta = (c: CertPick) => (c.cert_id === null ? "직접 입력" : [c.grade, sourceChip(c.source)].filter(Boolean).join(" · "));
@@ -20,7 +21,7 @@ function useDebounced<T>(value: T, ms: number) {
   return v;
 }
 
-export function CertSearch({ value, onChange, error }: Props) {
+export function CertSearch({ value, onChange, error, allowFree = true, hint }: Props) {
   const id = useId();
   const listId = useId();
   const msgId = useId();
@@ -32,8 +33,9 @@ export function CertSearch({ value, onChange, error }: Props) {
   const search = useCertSearch(term);
   const options: Option[] = [
     ...(term && search.data ? search.data.map((cert) => ({ type: "cert" as const, cert })) : []),
-    ...(q.trim() ? [{ type: "free" as const, name: q.trim() }] : []),
+    ...(allowFree && q.trim() ? [{ type: "free" as const, name: q.trim() }] : []),
   ];
+  const none = !allowFree && open && !!term && term === q.trim() && search.isSuccess && !options.length;
 
   function choose(o: Option) {
     onChange(o.type === "cert" ? { cert_id: o.cert.cert_id, name: o.cert.name, grade: o.cert.grade ?? null, source: o.cert.source } : { cert_id: null, name: o.name });
@@ -55,7 +57,7 @@ export function CertSearch({ value, onChange, error }: Props) {
     }
   }
 
-  const msg = error ?? '이름 · 옛 이름으로 찾아요. 자격증 화면의 "캘린더에 추가"로 오면 미리 채워져요.';
+  const msg = error ?? hint ?? '이름 · 옛 이름으로 찾아요. 자격증 화면의 "캘린더에 추가"로 오면 미리 채워져요.';
   return (
     <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-[13px] font-medium text-muted">
@@ -127,6 +129,11 @@ export function CertSearch({ value, onChange, error }: Props) {
                 </li>
               ))}
             </ul>
+          )}
+          {none && (
+            <p role="status" className="absolute inset-x-0 top-12 z-10 rounded-lg border border-line bg-panel px-3 py-2 text-sm text-muted shadow-lg">
+              ‘{q.trim()}’ — 목록에 없는 자격증이에요.
+            </p>
           )}
         </div>
       )}
