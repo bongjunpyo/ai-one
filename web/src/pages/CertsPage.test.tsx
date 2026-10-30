@@ -31,7 +31,7 @@ describe("자격증 (04)", () => {
     expect(await detailTitle()).toHaveTextContent("정보처리산업기사");
     const subjects = within(screen.getByRole("region", { name: "시험 과목" }));
     expect(within(subjects.getByRole("list", { name: "필기" })).getAllByRole("listitem")).toHaveLength(3);
-    expect(subjects.getAllByTitle(/· 추정$/).length).toBeGreaterThan(0);
+    expect(subjects.getAllByTitle(/· (핵심|보조)$/).length).toBeGreaterThan(0);
   });
 
   test("카드를 누르면 그 자격 상세 · 주소에 ?cert", async () => {

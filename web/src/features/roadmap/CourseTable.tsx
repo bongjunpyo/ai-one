@@ -3,16 +3,16 @@ import { Link } from "react-router";
 import type { CourseHelp, RoadmapCourse } from "@/api/types";
 import { cx } from "@/lib/cx";
 
-// Figma 03a 수강 과목 표 · CourseRow(7:116). 마지막 칸은 "관련 자격증 시험과목" — 규칙으로 찾은 연결은 "추정", 사람이 확인한 것만 "확정"(제품 원칙 §2).
+// Figma 03a 수강 과목 표 · CourseRow(7:116). 마지막 칸은 "관련 자격증 시험과목" — 도움이 되는 시험과목만 보여 주고 확인 여부(✓ · 추정/확정)는 표시하지 않는다(C36, 제품 원칙 §2).
 // Figma의 "이 직무에 필요한 이유" 칸은 근거 자료가 없어 쓰지 않는다(판정은 코드 — dj 10-28).
 const PHASE: Record<CourseHelp["phase"], string> = { written: "필기", practical: "실기", section: "과목별", required_course: "이수형" };
 const SESSION: Record<string, string> = { summer: "여름 계절", winter: "겨울 계절" };
 const SHOWN = 2;
 
-// 칩 글자는 "자격증 · 시험과목(필기/실기)"만(dj 10-30). 보조는 점선, 확정만 ✓확정 — "추정"을 포함한 전체 글은 title · aria-label로(제품 원칙 §2, 화면 아래 설명 줄은 dj 10-30에 뺌)
+// 칩 글자는 "자격증 · 시험과목(필기/실기)"만(dj 10-30). 보조는 점선이고, title · aria-label에 핵심/보조를 붙인다.
 const helpText = (h: CourseHelp) => `${h.cert_name} · ${h.subject_name}(${PHASE[h.phase]})`;
-const labels = (h: CourseHelp) => ` · ${h.strength === "core" ? "핵심" : "보조"} · ${h.confidence === "confirmed" ? "확정" : "추정"}`;
-// 핵심 · 확정을 먼저
+const labels = (h: CourseHelp) => ` · ${h.strength === "core" ? "핵심" : "보조"}`;
+// 핵심을 먼저, 같으면 사람이 확인한 연결을 앞으로(순서만 — 표시는 하지 않는다)
 const rank = (h: CourseHelp) => (h.strength === "core" ? 0 : 2) + (h.confidence === "confirmed" ? 0 : 1);
 
 type Props = { title: string; courses: RoadmapCourse[]; empty: string; badge?: string };
@@ -86,14 +86,9 @@ function Row({ c }: { c: RoadmapCourse }) {
                 to={`/certs?cert=${encodeURIComponent(h.cert_id)}`}
                 title={helpText(h) + labels(h)}
                 aria-label={helpText(h) + labels(h)}
-                className={cx(
-                  "rounded-md border px-2 py-0.5 text-xs hover:border-accent",
-                  h.strength !== "core" && "border-dashed",
-                  h.confidence === "confirmed" ? "border-accent/40 bg-accent-soft text-accent" : "border-line bg-panel text-ink",
-                )}
+                className={cx("rounded-md border border-line bg-panel px-2 py-0.5 text-xs text-ink hover:border-accent", h.strength !== "core" && "border-dashed")}
               >
                 {helpText(h)}
-                {h.confidence === "confirmed" && <span className="ml-1 font-bold">✓확정</span>}
               </Link>
             ))}
             {helps.length > SHOWN && (

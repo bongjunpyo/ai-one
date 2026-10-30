@@ -2,14 +2,14 @@ import { useId, useState } from "react";
 import type { CertDetail, ExamSubject, LinkedCourse } from "@/api/types";
 import { cx } from "@/lib/cx";
 
-// Figma 04 시험 과목 — 과목마다 이 학과에서 도움이 되는 과목(학기 · 핵심/보조 · 추정/확정). 직무 과목은 강조하고 먼저.
-// 칩 글자는 "학기 과목명"만(dj 10-30 — 꼬리표가 많아 읽기 어려움). 보조는 점선, 확정만 ✓확정. 칩 설명 줄은 뺐다(dj 10-30).
-// 핵심/보조 · 추정/확정 전체 글은 마우스를 올리면(title) · 화면 읽기 프로그램(sr-only)에 그대로 남긴다(제품 원칙 §2).
+// Figma 04 시험 과목 — 과목마다 이 학과에서 도움이 되는 과목(학기 · 핵심/보조). 직무 과목은 강조하고 먼저.
+// 칩 글자는 "학기 과목명"만(dj 10-30 — 꼬리표가 많아 읽기 어려움). 보조는 점선이고, 핵심/보조는 title · 화면 읽기 프로그램(sr-only)에 남긴다.
+// 확인 여부(✓ · 추정/확정)는 표시하지 않는다 — 데이터 confidence에만(C36, 제품 원칙 §2).
 // 로그인 전이면 서버가 연결 과목을 비워서 주므로, "없음"과 구분되게 로그인 안내를 보여 준다(이슈 #57).
 const SHOWN = 3;
 const rank = (c: LinkedCourse) => (c.job_match ? 0 : 2) + (c.strength === "core" ? 0 : 1);
 const term = (c: LinkedCourse) => (c.year && c.semester ? `${c.year}-${c.semester}` : "학기 미정");
-const labels = (c: LinkedCourse) => ` · ${c.strength === "core" ? "핵심" : "보조"} · ${c.confidence === "confirmed" ? "확정" : "추정"}`;
+const labels = (c: LinkedCourse) => ` · ${c.strength === "core" ? "핵심" : "보조"}`;
 
 export function SubjectsBlock({ subjects, loggedIn }: { subjects: CertDetail["subjects"]; loggedIn: boolean }) {
   const id = useId();
@@ -67,7 +67,6 @@ function Subject({ s, loggedIn }: { s: ExamSubject; loggedIn: boolean }) {
                 )}
               >
                 {term(c)} {c.name}
-                {c.confidence === "confirmed" && <span className="ml-1 font-bold text-accent">✓확정</span>}
                 <span className="sr-only">{labels(c)}</span>
               </span>
             ))}

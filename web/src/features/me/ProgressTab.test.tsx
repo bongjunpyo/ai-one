@@ -50,7 +50,8 @@ describe("졸업요건 진행률", () => {
     await user.click(extra.getByRole("checkbox", { name: /^인성채플/ }));
     await user.click(extra.getByRole("checkbox", { name: /^성경과삶/ }));
     await user.click(screen.getByRole("button", { name: "저장" }));
-    await waitFor(() => expect(grad().getByText(/지정 교양필수/).closest("li")).toHaveTextContent("3 / 3충족 ✓"));
+    await waitFor(() => expect(grad().getByText(/지정 교양필수/).closest("li")).toHaveTextContent("3 / 3충족"));
+    expect(grad().getByText(/지정 교양필수/).closest("li")).not.toHaveTextContent("✓"); // ✓ 없이 (C36)
     expect(grad().getByText("이수 학기").closest("li")).toHaveTextContent("2 / 6");
   });
 
