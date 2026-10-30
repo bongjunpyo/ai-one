@@ -9,8 +9,9 @@ const PHASE: Record<CourseHelp["phase"], string> = { written: "필기", practica
 const SESSION: Record<string, string> = { summer: "여름 계절", winter: "겨울 계절" };
 const SHOWN = 2;
 
-const helpText = (h: CourseHelp) =>
-  `${h.cert_name} · ${h.subject_name}(${PHASE[h.phase]}) · ${h.strength === "core" ? "핵심" : "보조"} · ${h.confidence === "confirmed" ? "확정" : "추정"}`;
+// 칩 글자는 "자격증 · 시험과목(필기/실기)"만(dj 10-30). 보조는 점선, 확정만 ✓확정, "추정"은 화면 아래 한 줄이 알린다(제품 원칙 §2) — 전체 글은 title · aria-label로
+const helpText = (h: CourseHelp) => `${h.cert_name} · ${h.subject_name}(${PHASE[h.phase]})`;
+const labels = (h: CourseHelp) => ` · ${h.strength === "core" ? "핵심" : "보조"} · ${h.confidence === "confirmed" ? "확정" : "추정"}`;
 // 핵심 · 확정을 먼저
 const rank = (h: CourseHelp) => (h.strength === "core" ? 0 : 2) + (h.confidence === "confirmed" ? 0 : 1);
 
@@ -83,12 +84,16 @@ function Row({ c }: { c: RoadmapCourse }) {
               <Link
                 key={`${h.cert_id}-${h.phase}-${h.subject_name}-${i}`}
                 to={`/certs?cert=${encodeURIComponent(h.cert_id)}`}
+                title={helpText(h) + labels(h)}
+                aria-label={helpText(h) + labels(h)}
                 className={cx(
                   "rounded-md border px-2 py-0.5 text-xs hover:border-accent",
+                  h.strength !== "core" && "border-dashed",
                   h.confidence === "confirmed" ? "border-accent/40 bg-accent-soft text-accent" : "border-line bg-panel text-ink",
                 )}
               >
                 {helpText(h)}
+                {h.confidence === "confirmed" && <span className="ml-1 font-bold">✓확정</span>}
               </Link>
             ))}
             {helps.length > SHOWN && (
