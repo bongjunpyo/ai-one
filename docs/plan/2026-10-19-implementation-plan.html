@@ -121,7 +121,7 @@
 
 <!-- ───────────────────────── 진행 현황 -->
 <section class="progress" id="progress">
-<h2>진행 현황 <span class="small" style="font-weight:400;color:var(--muted)">2026-10-30 밤 기준 · main 머지 = 완료</span></h2>
+<h2>진행 현황 <span class="small" style="font-weight:400;color:var(--muted)">2026-10-31 기준 · main 머지 = 완료</span></h2>
 <div id="progress-body"><noscript>스크립트를 켜면 진행 숫자가 보여요.</noscript></div>
 <p class="small">범례: <span class="st done">완료</span>main에 머지 · <span class="st review">리뷰 중</span>PR이 열려 있음 · <span class="st part">일부 완료</span>카드 일부만 끝남 · <span class="st todo">할 일</span> · <span class="st cond">조건부</span>집계에서 뺌.
 남은 일 = 끝나지 않은 카드의 예상 일수 합(일부 완료는 남은 몫 추정, 리뷰 중은 0). <b>상태를 바꿀 때</b>는 카드 머리의 체크박스(<code>checked</code>), 상태 줄, <code>data-status</code> · <code>data-left-*</code>를 같이 고치면 이 표가 다시 계산돼요.</p>
@@ -188,7 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <tr><td>W2</td><td>10-26 월 ~ 11-01 일</td><td><a class="tl done" href="#BE-06">BE-06</a> 학과·직무·로드맵 · <a class="tl done" href="#BE-07">BE-07</a> 자격증 · <a class="tl part" href="#OPS-02">OPS-02a</a> 서버 준비(10-27~28) · <a class="tl done" href="#BE-08">BE-08</a> 캘린더 · <a class="tl part" href="#DATA-04">DATA-04</a> 자격 회차 넓히기(10-29~31)</td><td><a class="tl done" href="#FE-06">FE-06</a> 로드맵 · <a class="tl done" href="#FE-07">FE-07</a> 자격증 · <a class="tl part" href="#OPS-03">OPS-03</a> Cloudflare Pages 설정(10-28) · <a class="tl done" href="#FE-08">FE-08</a> 캘린더</td><td><b><a class="tl done" href="#INT-2">INT-2</a></b> 로드맵·자격증(10-30 금)</td></tr>
 <tr><td>W3</td><td>11-02 월 ~ 11-06 금</td><td><a class="tl todo" href="#OPS-02">OPS-02b</a> 배포·적재 · <a class="tl todo" href="#OPS-04">OPS-04</a> 시연 데이터 · <a class="tl todo" href="#DOC-01">DOC-01</a> 보고서</td><td><a class="tl done" href="#FE-09">FE-09</a> 일정 모달 · <a class="tl done" href="#INT-3">INT-3</a> e2e · <a class="tl todo" href="#DOC-01">DOC-01</a> 캡처</td><td><b><a class="tl done" href="#INT-3">INT-3</a></b> 전체(11-03) · 11-05 버그 수정 · <b>11-06 제출</b></td></tr>
 <tr><td>W4</td><td>11-09 월 ~ 11-15 일</td><td><a class="tl todo" href="#BE-09">BE-09</a> 이수·진행률·자격증 상태</td><td><a class="tl done" href="#FE-10">FE-10</a> 마이페이지 내 진행</td><td><b><a class="tl todo" href="#INT-4">INT-4</a></b>(11-14) · 11-12 본선 결과 → Phase 8 착수 여부</td></tr>
-<tr><td>W5</td><td>11-16 월 ~ 11-22 일</td><td><a class="tl todo" href="#BE-10">BE-10</a> 포트폴리오 PDF · (조건부) <a class="tl cond" href="#DATA-03">DATA-03</a> 타 학교</td><td><a class="tl review" href="#FE-11">FE-11</a> PDF 저장 UI</td><td><b><a class="tl todo" href="#INT-5">INT-5</a></b>(11-21)</td></tr>
+<tr><td>W5</td><td>11-16 월 ~ 11-22 일</td><td><a class="tl todo" href="#BE-10">BE-10</a> 포트폴리오 PDF · (조건부) <a class="tl cond" href="#DATA-03">DATA-03</a> 타 학교</td><td><a class="tl done" href="#FE-11">FE-11</a> PDF 저장 UI</td><td><b><a class="tl todo" href="#INT-5">INT-5</a></b>(11-21)</td></tr>
 <tr><td>W6</td><td>11-23 월 ~ 11-29 일</td><td><a class="tl todo" href="#DATA-02">DATA-02</a> 공지·학사일정 수집 · <a class="tl part" href="#BE-11">BE-11</a> /chat</td><td><a class="tl todo" href="#FE-12">FE-12</a> 챗봇 패널</td><td>—</td></tr>
 <tr><td>W7</td><td>11-30 월 ~ 12-06 일</td><td><a class="tl part" href="#BE-11">BE-11</a> 마무리 · <a class="tl todo" href="#QA-01">QA-01</a></td><td><a class="tl todo" href="#FE-12">FE-12</a> 마무리 · <a class="tl todo" href="#QA-01">QA-01</a></td><td><b><a class="tl todo" href="#INT-6">INT-6</a></b>(12-03) · <a class="tl todo" href="#QA-01">QA-01</a> 버그 배시(12-04~05)</td></tr>
 <tr><td>W8</td><td>12-07 월 ~ 12-11 금</td><td colspan="2"><a class="tl todo" href="#DOC-02">DOC-02</a> 최종보고서 · 발표 자료 · 안정화</td><td><b>12-11 제출</b></td></tr>
@@ -886,9 +886,9 @@ document.addEventListener("DOMContentLoaded", () => {
 <dt>완료 기준</dt><dd>로컬에서 PDF 열어 한글 깨짐 없음. 커밋 <code>feat(api): BE-10 포트폴리오 PDF</code>.</dd>
 </dl></section>
 
-<section class="task dj st-review" id="FE-11" data-status="review" data-phase="6" data-phase-name="Phase 6 — 포트폴리오 PDF (C9)" data-phase-range="11-16 월 ~ 11-21 토" data-est-jp="0" data-est-dj="1" data-left-jp="0" data-left-dj="0">
-<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="리뷰 중" title="리뷰 중"><span class="tid">FE-11</span><h3>포트폴리오 PDF 저장 UI</h3><span class="who dj">dj</span><span class="when">11-18 ~ 11-20 · 1일</span></header>
-<p class="stline"><span class="st review">리뷰 중</span>PR #82 리뷰 대기 — Figma 11a~11c 시안(10-30 승인)대로 · 목 PDF로 확인, 서버 BE-10 전</p>
+<section class="task dj st-done" id="FE-11" data-status="done" data-phase="6" data-phase-name="Phase 6 — 포트폴리오 PDF (C9)" data-phase-range="11-16 월 ~ 11-21 토" data-est-jp="0" data-est-dj="1" data-left-jp="0" data-left-dj="0">
+<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" checked aria-label="완료" title="완료"><span class="tid">FE-11</span><h3>포트폴리오 PDF 저장 UI</h3><span class="who dj">dj</span><span class="when">11-18 ~ 11-20 · 1일</span></header>
+<p class="stline"><span class="st done">완료</span>PR #82 — 이름 · 넣을 내용 5개 · 만드는 중 · 오류 (Figma 11a~11c) · 목 PDF로 확인, 서버 BE-10 전 · 실제 다운로드(R6)는 BE-10 뒤 확인</p>
 <dl class="kv">
 <dt>파일</dt><dd><code>src/features/portfolio/PortfolioModal.tsx</code> — 마이페이지 상단 "포트폴리오 PDF 저장" → 이름(≤40, 서버 저장 안 함 안내) · 섹션 체크(기본 전부) → <code>apiBlob("/me/portfolio.pdf", {method:"POST", body})</code> → object URL → <code>&lt;a download&gt;</code> 클릭 → revoke. 진행 중 "만드는 중이에요 (10초 정도)". 5xx → "지금은 만들 수 없어요. 잠시 후 다시 시도해 주세요".</dd>
 <dt>단계</dt><dd>production(Cloudflare Pages Functions 경유)에서 실제 다운로드 확인. 바이너리가 안 넘어오면 R6 폴백(백엔드가 1회용 토큰 URL 응답 → 최상위 GET 이동)으로 명세 변경.</dd>
