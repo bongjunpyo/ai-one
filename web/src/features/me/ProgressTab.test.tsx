@@ -41,7 +41,7 @@ describe("졸업요건 진행률", () => {
     expect(grad().getByText(/지정 교양필수/).closest("li")).not.toHaveTextContent("체크할 수 없어요");
     expect(grad().getByText("이수 학기").closest("li")).toHaveTextContent("2 / 64학기 남음");
     expect(screen.getByText("총 졸업학점").closest("p")).toHaveTextContent(/^안내만총 졸업학점 — 110학점/);
-    expect(screen.getByText(/학교 공식 졸업사정이 아니에요/)).toHaveTextContent("확인 2026-10-05");
+    expect(screen.queryByText(/학교 공식 졸업사정이 아니에요/)).toBeNull(); // 화면 아래 안내 줄은 뺐다(dj 10-30)
   });
 
   test("지정 교양필수(인성채플 · 성경과삶)는 '학기 미정'에서 체크 → 3 / 3 충족, 이수 학기에는 안 센다 (결정 13)", async () => {

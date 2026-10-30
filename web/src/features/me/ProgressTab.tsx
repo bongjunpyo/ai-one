@@ -72,9 +72,6 @@ function GradProgress({ me }: { me: Me }) {
               </span>
             </p>
           ))}
-          <p className="text-xs text-muted">
-            졸업요건 자료{p.data.rule.checked_at && `(확인 ${p.data.rule.checked_at})`} 기준 · 체크한 과목으로 센 값이에요 · 학교 공식 졸업사정이 아니에요.
-          </p>
         </>
       )}
     </section>

@@ -65,7 +65,6 @@ export function AcquiredCerts() {
           + 취득 자격증 추가
         </Button>
       )}
-      <p className="text-xs text-muted">증빙은 확인하지 않아요. 포트폴리오 PDF에 "자기 기재"로 표시돼요.</p>
     </section>
   );
 }
