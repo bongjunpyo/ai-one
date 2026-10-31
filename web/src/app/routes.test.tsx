@@ -64,7 +64,7 @@ describe("헤더", () => {
 
   test("로고: 로그인 상태면 /roadmap으로", async () => {
     renderRoute("/certs", { me });
-    expect(await screen.findByRole("link", { name: "AI:ON 처음으로" })).toHaveAttribute("href", "/roadmap");
+    expect(await screen.findByRole("link", { name: "Fde 처음으로" })).toHaveAttribute("href", "/roadmap");
   });
 });
 
