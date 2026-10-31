@@ -19,7 +19,8 @@ from pathlib import Path
 from pipeline.certs import build_index, resolve_many
 from pipeline.links import build_links, drop_overbroad, link_report
 from pipeline.env import load_env
-from pipeline.profiles import cert_report, is_excluded_page, link_profiles, referenced_certs
+from pipeline.ladders import build_ladders, certs_from_entries, gisa_for_advanced
+from pipeline.profiles import cert_report, is_advanced, is_excluded_page, link_profiles, referenced_certs
 from pipeline.sources import kdata, mjc_board, mjc_faculty, qnet, toeic
 from pipeline.sources.mjc_curricula import build_curriculum, dept_id_for
 
@@ -220,12 +221,17 @@ def step_qnet_schedule_certs(a) -> None:
 
 
 def load_dept_certs(dict_dir: Path, depts_dir: Path) -> dict[str, set[str]]:
-    """교육과정 학과 → 그 학과 소개 페이지가 안내하는 자격 cert_id 집합 (links·review 공용)."""
-    index = build_index(load_cert_dict(dict_dir))
+    """교육과정 학과 → 그 학과 소개 페이지가 안내하는 자격 cert_id 집합 (links·review 공용).
+    전공심화 학과는 일반 학과 페이지를 쓰므로 산업기사를 같은 사다리의 기사로 바꾼다(C37)."""
+    entries = load_cert_dict(dict_dir)
+    index = build_index(entries)
+    certs = certs_from_entries(entries)
+    ladders = build_ladders(certs)
     links_map = json.loads((depts_dir / "_links.json").read_text(encoding="utf-8"))
     profiles = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in depts_dir.glob("[A-Z][0-9][0-9].json")}
-    return {d: {cid for s in profiles[code].get("certificates", []) for cid in resolve_many(s, index)}
-            for d, code in links_map.items() if code in profiles}
+    out = {d: {cid for s in profiles[code].get("certificates", []) for cid in resolve_many(s, index)}
+           for d, code in links_map.items() if code in profiles}
+    return {d: gisa_for_advanced(v, ladders, certs) if is_advanced(d) else v for d, v in out.items()}
 
 
 def link_inputs(a) -> dict:
