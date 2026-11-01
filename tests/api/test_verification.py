@@ -58,13 +58,13 @@ def me(client, db):
 
 @pytest.fixture
 def fake_ocr(monkeypatch):
-    monkeypatch.setattr(doc_ocr, "run_ocr", lambda img: list(CARD_WORDS))
+    monkeypatch.setattr(doc_ocr, "run_ocr", lambda img, det_side=None: list(CARD_WORDS))
     monkeypatch.setattr(doc_ocr, "find_faces", lambda img: [(330, 50, 380, 100)])
 
 
 @pytest.fixture
 def empty_ocr(monkeypatch):
-    monkeypatch.setattr(doc_ocr, "run_ocr", lambda img: [])
+    monkeypatch.setattr(doc_ocr, "run_ocr", lambda img, det_side=None: [])
     monkeypatch.setattr(doc_ocr, "find_faces", lambda img: [])
 
 
@@ -132,7 +132,7 @@ def test_submit_bad_doc_type_400(client, me, fake_ocr):
 
 
 def test_submit_student_card_without_face_400(client, me, monkeypatch, db):
-    monkeypatch.setattr(doc_ocr, "run_ocr", lambda img: list(CARD_WORDS))
+    monkeypatch.setattr(doc_ocr, "run_ocr", lambda img, det_side=None: list(CARD_WORDS))
     monkeypatch.setattr(doc_ocr, "find_faces", lambda img: [])
     r = submit(client)
     assert r.status_code == 400 and err(r)["code"] == "DOC_FACE_NOT_FOUND"
