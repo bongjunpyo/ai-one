@@ -143,7 +143,8 @@ def make(depts: list[str], out: Path) -> Path:
     dv = DataValidation(type="list", formula1='"O,X,?"', allow_blank=True, showErrorMessage=True,
                         errorTitle="O, X, ? 중 하나", error="정답 칸에는 O(맞음), X(틀림), ?(모름)만 넣을 수 있습니다.")
     ws.add_data_validation(dv)
-    dv.add(f"L2:L{ws.max_row}")
+    if ws.max_row >= 2:                       # 연결이 0건인 학과(C37 뒤 전공심화 보건의료정보 등)도 시트는 만든다
+        dv.add(f"L2:L{ws.max_row}")
 
     ms = wb.create_sheet("빠진연결")
     ms.append(MISSING_COLS)

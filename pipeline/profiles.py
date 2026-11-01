@@ -16,6 +16,11 @@ def page_program(code: str) -> str:
     return "contract" if code.startswith(CONTRACT_PREFIX) else "regular"
 
 
+def is_advanced(dept_id: str, school: str = "mjc") -> bool:
+    """전공심화 학과(dept_id `{학교}-adv-…`, departments.program = advanced)."""
+    return dept_id.startswith(f"{school}-adv-")
+
+
 def is_excluded_page(page: dict, units: dict) -> bool:
     """서비스에서 뺀 프로그램(units.excluded_programs)의 학과 페이지인가. 학과 단위(excluded)는 보지 않는다 —
     한 페이지를 여러 학과가 같이 쓸 수 있어(profile_overrides) 학과 하나를 뺐다고 페이지까지 지우면 안 된다."""
@@ -36,7 +41,7 @@ def link_profiles(dept_ids: list[str], profiles: list[dict], units: dict, school
             links[d] = by_name.get(overrides[d])
         elif d in by_dept:
             links[d] = by_dept[d]
-        elif d.startswith(f"{school}-adv-"):
+        elif is_advanced(d, school):
             links[d] = by_dept.get(d.replace("-adv-", "-", 1))
         else:
             links[d] = None

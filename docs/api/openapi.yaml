@@ -591,6 +591,8 @@ paths:
       description: |
         명세 결정 A6: 학과 소개 페이지가 안내한 자격 전부(dept_profile_certs). 이름을 cert_id로 해석하지 못한 것(예 ESDP)도
         `cert_id: null, has_detail: false`로 나온다 → 카드에 "상세 정보 준비 중".
+        전공심화 학과(`program: advanced`)는 안내 자격 중 산업기사를 같은 자격 사다리(ladder_key)의 기사로 바꿔 준다 — 전공심화 학사학위로
+        기사에 바로 응시할 수 있다(C37). 같은 사다리에 기사가 없으면 산업기사 그대로, 그 기사가 이미 목록에 있으면 산업기사만 빠진다. 기능사는 그대로.
         next_round는 로그인 사용자의 자격 상태(user_certs)를 반영한다(C19).
         정렬: job을 주면 job_linked_courses ↓ → linked_courses ↓ → has_detail ↓ → 이름. 없으면 linked_courses ↓ → has_detail ↓ → 이름.
         학과 소개 페이지가 없는 학과(departments.profile_code NULL)는 빈 목록 + `note`.
@@ -1254,7 +1256,7 @@ components:
 
     CourseHelp:
       type: object
-      description: 과목 → 자격증 시험과목 연결 1건 (course_exam_subject_links)
+      description: 과목 → 자격증 시험과목 연결 1건 (course_exam_subject_links). 학과가 안내한 자격의 시험과목만 — 전공심화 학과는 산업기사 대신 같은 사다리의 기사(C37)
       required: [cert_id, cert_name, phase, subject_name, strength, confidence]
       properties:
         cert_id: { type: string, example: qnet-2290 }
@@ -1337,7 +1339,7 @@ components:
       required: [cert_id, raw_name, name, has_detail, relevance, next_round]
       properties:
         cert_id: { type: [string, 'null'], description: 해석 못 한 학과 안내 문자열이면 null }
-        raw_name: { type: string, description: 학과 페이지 표기 원문, example: 정보처리 산업기사 }
+        raw_name: { type: string, description: '학과 페이지 표기 원문. 전공심화에서 기사로 바꾼 카드(C37)는 기사 정식 이름', example: 정보처리 산업기사 }
         name: { type: string, description: '정식 이름(없으면 raw_name)', example: 정보처리산업기사 }
         grade: { type: [string, 'null'] }
         kind: { type: [string, 'null'], enum: [exam, coursework, score, null] }

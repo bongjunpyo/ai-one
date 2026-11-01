@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from pipeline.ladders import build_ladders, certs_from_entries, ladder_members
+from pipeline.ladders import build_ladders, certs_from_entries, gisa_for_advanced, ladder_members
 from pipeline.run import load_cert_dict
 
 DICT = Path(__file__).resolve().parent.parent / "data" / "dict"
@@ -70,3 +70,15 @@ def test_programming_craftsman_is_the_foundation_step_of_the_info_processing_lad
     assert "정보처리기능사" in {a for c in certs if c["cert_id"] == "qnet-6921" for a in c["aliases"]}
     qnet = {e["cert_id"]: e for e in load_cert_dict(DICT) if e.get("qnet_jmcd")}
     assert {(qnet[c]["oblig_fld"], qnet[c]["md_oblig_fld"]) for c in ("qnet-6921", "qnet-2290", "qnet-1320")} == {("21", "211")}
+
+
+def test_advanced_swaps_sanupgisa_for_gisa_of_same_ladder():
+    """C37 — 전공심화 학과: 산업기사는 같은 사다리의 기사로. 기능사 · 사다리 없는 산업기사는 그대로."""
+    certs = [_c("g", "정보처리기사", "기사"), _c("s", "정보처리산업기사", "산업기사"), _c("f", "정보처리기능사", "기능사"),
+             _c("t", "통신선로산업기사", "산업기사")]
+    assert gisa_for_advanced({"s", "f", "t"}, build_ladders(certs), certs) == {"g", "f", "t"}
+
+
+def test_advanced_drops_sanupgisa_when_gisa_already_listed():
+    certs = [_c("e", "전기기사", "기사"), _c("ei", "전기산업기사", "산업기사")]
+    assert gisa_for_advanced({"e", "ei"}, build_ladders(certs), certs) == {"e"}
