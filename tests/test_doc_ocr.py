@@ -126,13 +126,13 @@ def test_upright_keeps_original_when_no_face_anywhere():
 
 def test_process_unreadable():
     with pytest.raises(DocError) as e:
-        d.process(png(white()), "enrollment_cert", "명지전문대학", "홍길동", ocr=lambda img: [box(0, 0, 9, 9, "가 나")],
+        d.process(png(white()), "enrollment_cert", "명지전문대학", "홍길동", ocr=lambda img, det_side=None: [box(0, 0, 9, 9, "가 나")],
                   faces=no_faces)
     assert code_of(e) == "DOC_UNREADABLE"
 
 
 def test_process_student_card_needs_face():
-    words = lambda img: [box(0, 0, 100, 20, "명지전문대학 재학증명서")]
+    words = lambda img, det_side=None: [box(0, 0, 100, 20, "명지전문대학 재학증명서")]
     with pytest.raises(DocError) as e:
         d.process(png(white()), "student_card", "명지전문대학", "홍길동", ocr=words, faces=no_faces)
     assert code_of(e) == "DOC_FACE_NOT_FOUND"
@@ -140,7 +140,7 @@ def test_process_student_card_needs_face():
 
 
 def test_process_masks_pixels_black():
-    words = lambda img: [box(100, 100, 300, 140, "학번2026123456"), box(10, 160, 200, 190, "명지전문대학")]
+    words = lambda img, det_side=None: [box(100, 100, 300, 140, "학번2026123456"), box(10, 160, 200, 190, "명지전문대학")]
     out = d.process(png(white()), "enrollment_cert", "명지전문대학", "홍길동", ocr=words, faces=no_faces)
     img = decode(out.masked_jpeg)
     assert img[100:140, 100:300].mean() < 10
@@ -149,7 +149,7 @@ def test_process_masks_pixels_black():
 
 def test_process_masks_face_with_padding():
     faces = lambda img: [(150, 50, 200, 100)]
-    words = lambda img: [box(10, 160, 200, 190, "명지전문대학")]
+    words = lambda img, det_side=None: [box(10, 160, 200, 190, "명지전문대학")]
     img = decode(d.process(png(white()), "student_card", "명지전문대학", "홍길동", ocr=words, faces=faces).masked_jpeg)
     assert img[25:125, 125:225].mean() < 10            # 여백 60% → 가로 · 세로 30px씩 넓게
 
@@ -157,17 +157,53 @@ def test_process_masks_face_with_padding():
 def test_process_output_is_jpeg_without_original():
     data = png(white())
     out = d.process(data, "enrollment_cert", "명지전문대학", "홍길동",
-                    ocr=lambda img: [box(10, 10, 200, 40, "명지전문대학")], faces=no_faces)
+                    ocr=lambda img, det_side=None: [box(10, 10, 200, 40, "명지전문대학")], faces=no_faces)
     assert out.masked_jpeg[:3] == b"\xff\xd8\xff" and out.masked_jpeg != data
     assert set(vars(out)) == {"masked_jpeg", "school_match", "name_match"}         # OCR 글자는 돌려주지 않는다
 
 
 def test_match_ignores_spaces_and_width():
-    words = lambda img: [box(0, 0, 100, 20, "명지 전문대학"), box(0, 40, 100, 60, "성명 홍 길 동")]
+    words = lambda img, det_side=None: [box(0, 0, 100, 20, "명지 전문대학"), box(0, 40, 100, 60, "성명 홍 길 동")]
     out = d.process(png(white()), "enrollment_cert", "명지전문대학", " 홍길동 ", ocr=words, faces=no_faces)
     assert (out.school_match, out.name_match) == (True, True)
     out = d.process(png(white()), "enrollment_cert", "명지전문대학", "김철수", ocr=words, faces=no_faces)
     assert (out.school_match, out.name_match) == (True, False)
+
+
+# 검출기는 크기에 따라 줄을 놓친다 — 실제 학생증에서 맨 아래 "명지전문대학 총장"이 원래 크기에선 안 잡히고 긴 변 960에선 잡혔다 (11-01)
+class by_side:
+    """det_side별로 다른 상자를 돌려주는 가짜 OCR. 부른 순서는 .calls에."""
+    def __init__(self, **passes: list[TextBox]):
+        self.passes, self.calls = passes, []
+
+    def __call__(self, img, det_side=None):
+        self.calls.append(det_side)
+        return self.passes.get(f"s{det_side}", [])
+
+
+def test_process_retries_smaller_detection_when_school_missing():
+    ocr = by_side(sNone=[box(0, 0, 100, 20, "성명 홍길동")], s960=[box(0, 170, 200, 190, "명지전문대학 총장")])
+    out = d.process(png(white()), "enrollment_cert", "명지전문대학", "홍길동", ocr=ocr, faces=no_faces)
+    assert (out.school_match, out.name_match) == (True, True)
+    assert ocr.calls == [None, 960]
+
+
+def test_process_no_retry_when_both_match():
+    ocr = by_side(sNone=[box(0, 0, 100, 20, "명지전문대학 홍길동")])
+    d.process(png(white()), "enrollment_cert", "명지전문대학", "홍길동", ocr=ocr, faces=no_faces)
+    assert ocr.calls == [None]
+
+
+def test_process_match_does_not_join_passes():
+    ocr = by_side(sNone=[box(0, 0, 100, 20, "재학증명서 명지")], s960=[box(0, 40, 100, 60, "전문대학 홍길동")])
+    out = d.process(png(white()), "enrollment_cert", "명지전문대학", "홍길동", ocr=ocr, faces=no_faces)
+    assert (out.school_match, out.name_match) == (False, True)       # 두 번의 결과를 이어 붙여 만든 "명지전문대학"은 아니다
+
+
+def test_process_masks_sensitive_boxes_found_only_in_retry():
+    ocr = by_side(sNone=[box(10, 10, 200, 40, "명지전문대학 재학증명서")], s960=[box(100, 100, 300, 140, "학번2026123456")])
+    img = decode(d.process(png(white()), "enrollment_cert", "명지전문대학", "홍길동", ocr=ocr, faces=no_faces).masked_jpeg)
+    assert img[100:140, 100:300].mean() < 10
 
 
 # ── 진짜 모델 (가짜 학생증) ───────────────────────────────
@@ -179,6 +215,13 @@ def card():
 def test_real_ocr_on_synthetic_card():
     text = d.norm("".join(b.text for b in d.run_ocr(card())))
     assert "명지전문대학" in text and "홍길동" in text and "2026123456" in text
+
+
+def test_real_ocr_retry_side_reads_and_restores_detector():
+    text = d.norm("".join(b.text for b in d.run_ocr(card(), det_side=960)))
+    assert "명지전문대학" in text and "홍길동" in text and "2026123456" in text
+    det = d._ocr_engine._load_det_model()
+    assert (det.limit_type, det.limit_side_len) == ("min", 736)      # 다음 요청은 원래 크기로
 
 
 yunet = pytest.mark.skipif(not os.path.exists(d.YUNET_MODEL), reason="YuNet 모델 없음 — Docker 이미지에서 돈다")

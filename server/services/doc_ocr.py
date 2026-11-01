@@ -28,6 +28,8 @@ TEXT_PAD = 0.15                                   # 글자 상자 높이의 15% 
 JPEG_QUALITY = 85
 MIN_CHARS = 4                                     # 공백 뺀 OCR 글자 합이 이보다 적으면 못 읽은 것
 OCR_THREADS = 2                                   # Pi CPU 4개 중 절반은 다른 요청용
+RETRY_DET_SIDES = (960,)                          # 학교 · 이름이 안 나오면 검출만 이 긴 변으로 다시 — 검출기는 크기에 따라
+                                                  # 줄을 놓친다(11-01 실제 학생증: 맨 아래 학교 이름이 1600에선 없고 960에선 있음)
 YUNET_MODEL = os.environ.get("YUNET_MODEL", "/opt/models/face_detection_yunet_2026may.onnx")
 
 _JPEG, _PNG = b"\xff\xd8\xff", b"\x89PNG\r\n\x1a\n"
@@ -103,7 +105,10 @@ _ocr_engine = None
 _face_detector = None
 
 
-def run_ocr(img: np.ndarray) -> list[TextBox]:
+def run_ocr(img: np.ndarray, det_side: int | None = None) -> list[TextBox]:
+    """det_side를 주면 글자 찾기(검출)만 긴 변 det_side로 줄여서 한다. 읽기(인식)와 상자 좌표는 원래 사진 기준.
+    엔진을 하나 더 만들지 않고(메모리) 잠근 채 검출 크기만 바꿨다가 되돌린다 — rapidocr 3.10 TextDetector는
+    부를 때마다 limit_type · limit_side_len으로 전처리를 새로 만든다."""
     global _ocr_engine
     with _ocr_lock:
         if _ocr_engine is None:
@@ -113,7 +118,16 @@ def run_ocr(img: np.ndarray) -> list[TextBox]:
                 "Rec.model_type": ModelType.MOBILE, "Global.log_level": "warning",
                 "EngineConfig.onnxruntime.intra_op_num_threads": OCR_THREADS,
                 "EngineConfig.onnxruntime.inter_op_num_threads": OCR_THREADS})
-        r = _ocr_engine(img)
+        if det_side is None:
+            r = _ocr_engine(img)
+        else:
+            det = _ocr_engine._load_det_model()
+            saved = det.limit_type, det.limit_side_len
+            det.limit_type, det.limit_side_len = "max", det_side
+            try:
+                r = _ocr_engine(img)
+            finally:
+                det.limit_type, det.limit_side_len = saved
     if r.txts is None or r.boxes is None:
         return []
     return [TextBox(points=[(int(x), int(y)) for x, y in b], text=t) for b, t in zip(r.boxes, r.txts)]
@@ -189,7 +203,7 @@ def sensitive_rects(boxes: list[TextBox]) -> list[Rect]:
 
 
 def process(data: bytes, doc_type: str, school_name: str, name: str, *,
-            ocr: Callable[[np.ndarray], list[TextBox]] = run_ocr,
+            ocr: Callable[..., list[TextBox]] = run_ocr,
             faces: Callable[[np.ndarray], list[Rect]] = find_faces) -> OcrResult:
     img, face_rects = upright(read_image(data), faces)
     boxes = ocr(img)
@@ -198,6 +212,14 @@ def process(data: bytes, doc_type: str, school_name: str, name: str, *,
         raise DocError("DOC_UNREADABLE", "글자를 읽지 못했어요. 밝은 곳에서 서류 전체가 나오게 다시 찍어 주세요.")
     if doc_type == "student_card" and not face_rects:
         raise DocError("DOC_FACE_NOT_FOUND", "학생증 사진 속 얼굴을 찾지 못했어요. 정면에서 다시 찍어 주세요.")
+    school, person = norm(school_name), norm(name)
+    texts = [text]                                         # 번마다 따로 — 이어 붙이면 경계에서 없는 글자가 생긴다
+    for side in RETRY_DET_SIDES:
+        if any(school in t for t in texts) and any(person in t for t in texts):
+            break
+        more = ocr(img, det_side=side)
+        boxes = boxes + more                               # 다시 찾은 학번 등도 가린다
+        texts.append(norm("".join(b.text for b in more)))
     h, w = img.shape[:2]
     masked = img.copy()
     for r in [pad(f, FACE_PAD, w, h) for f in face_rects]:
@@ -209,4 +231,5 @@ def process(data: bytes, doc_type: str, school_name: str, name: str, *,
     ok, jpeg = cv2.imencode(".jpg", masked, [cv2.IMWRITE_JPEG_QUALITY, JPEG_QUALITY])   # EXIF(위치 등) 없음
     if not ok:
         raise DocError("DOC_UNREADABLE", "사진을 처리하지 못했어요. 다시 찍어 주세요.")
-    return OcrResult(masked_jpeg=jpeg.tobytes(), school_match=norm(school_name) in text, name_match=norm(name) in text)
+    return OcrResult(masked_jpeg=jpeg.tobytes(), school_match=any(school in t for t in texts),
+                     name_match=any(person in t for t in texts))

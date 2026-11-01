@@ -43,7 +43,7 @@ def err(r):
 
 @pytest.fixture(autouse=True)
 def _ocr_and_outbox(monkeypatch):
-    monkeypatch.setattr(doc_ocr, "run_ocr", lambda img: [box(10, 10, 200, 40, "명지전문대학"),
+    monkeypatch.setattr(doc_ocr, "run_ocr", lambda img, det_side=None: [box(10, 10, 200, 40, "명지전문대학"),
                                                          box(10, 60, 200, 90, "성명 홍길동")])
     monkeypatch.setattr(doc_ocr, "find_faces", lambda img: [(330, 50, 380, 100)])
     mailer.outbox.clear()
