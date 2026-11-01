@@ -39,7 +39,7 @@ export function IntroPage() {
               졸업까지의 길이 보여요
             </h1>
             <p className="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-muted">
-              AI:ON은 학기별 수강 로드맵, 직무에 맞는 자격증, 공부·프로젝트 일정을 한곳에서 관리하는 진로 설계 서비스입니다.
+              Fde는 학기별 수강 로드맵, 직무에 맞는 자격증, 공부·프로젝트 일정을 한곳에서 관리하는 진로 설계 서비스입니다.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/signup" className="inline-flex h-11 items-center rounded-lg bg-accent px-5 text-[15px] font-bold text-white hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
@@ -80,7 +80,7 @@ export function IntroPage() {
 
       <section id="features" className="scroll-mt-16 bg-panel">
         <div className="mx-auto max-w-[1200px] px-4 py-20">
-          <h2 className="text-[28px] font-bold tracking-tight text-ink">AI:ON으로 할 수 있는 일</h2>
+          <h2 className="text-[28px] font-bold tracking-tight text-ink">Fde로 할 수 있는 일</h2>
           <ul className="mt-8 grid gap-6 md:grid-cols-3">
             {FEATURES.map((f) => (
               <li key={f.no} className="rounded-2xl bg-bg p-7">
@@ -109,7 +109,7 @@ export function IntroPage() {
 
       <footer className="border-t border-line bg-bg">
         <div className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-2 px-4 py-8 text-[13px] text-muted">
-          <p>© 2026 AI:ON</p>
+          <p>© 2026 Fde</p>
           <p>학교 공식 서비스가 아니에요 · 교육과정은 2026학년도 교과과정표 기준</p>
         </div>
       </footer>

@@ -54,7 +54,7 @@ export function SignupPage() {
   } else if (step === 3 && verified) {
     head = { title: "정보 입력", desc: "학과와 입학년도로 내 교육과정을 찾아요. 나중에 마이페이지에서 바꿀 수 있어요." };
     body = <ProfileStep verifyToken={verified.verify_token} schools={verified.schools ?? []} onRestart={restart} />;
-    foot = <span className="text-xs">AI:ON은 학교 공식 서비스가 아니에요.</span>;
+    foot = <span className="text-xs">Fde는 학교 공식 서비스가 아니에요.</span>;
   } else {
     head = { title: "이메일로 가입", desc: "메일로 받은 인증번호로 본인 메일인지 확인해요. 학교는 가입한 뒤 학생증 같은 서류로 확인해요." };
     body = (
