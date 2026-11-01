@@ -381,3 +381,21 @@ def test_toeic_schedule_step_fetches_page_when_no_file_given(tmp_path, monkeypat
 
     assert seen == [tmp_path / "raw"]
     assert len(json.loads((out / "toeic_schedule.json").read_text(encoding="utf-8"))["lang-toeic"]) == 2
+
+
+def test_dept_certs_advanced_uses_gisa_real_data():
+    """C37 — 실제 데이터: 전공심화 학과 안내 자격에 산업기사가 남지 않는다(같은 사다리에 기사가 있으면).
+    일반 학과는 그대로 — 정보통신공학과는 정보처리산업기사, 전공심화 정보통신공학과는 정보처리기사."""
+    from pathlib import Path
+    from pipeline.ladders import build_ladders, certs_from_entries
+    from pipeline.run import load_cert_dict, load_dept_certs
+    data = Path(__file__).resolve().parent.parent / "data"
+    dc = load_dept_certs(data / "dict", data / "depts/mjc")
+    assert "qnet-2290" in dc["mjc-itc"] and "qnet-1320" not in dc["mjc-itc"]
+    assert "qnet-1320" in dc["mjc-adv-itc"] and "qnet-2290" not in dc["mjc-adv-itc"]
+    certs = certs_from_entries(load_cert_dict(data / "dict"))
+    ladders, grade = build_ladders(certs), {c["cert_id"]: c["grade"] for c in certs}
+    has_gisa = {k for cid, k in ladders.items() if grade[cid] == "기사"}
+    left = [(d, c) for d, cs in dc.items() if d.startswith("mjc-adv-") for c in cs
+            if grade.get(c) == "산업기사" and ladders.get(c) in has_gisa]
+    assert left == []

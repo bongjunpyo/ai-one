@@ -62,9 +62,32 @@ def _has_detail(db: Session, cert: Certification, rounds: list) -> bool:
     return has_subject is not None or bool(rounds)
 
 
+def _gisa_of(db: Session, cert: Certification | None) -> Certification | None:
+    """같은 사다리(ladder_key)의 기사. 산업기사가 아니거나 사다리에 기사가 없으면 None."""
+    if cert is None or cert.grade != "산업기사" or not cert.ladder_key:
+        return None
+    return db.scalar(select(Certification).where(Certification.ladder_key == cert.ladder_key,
+                                                 Certification.grade == "기사"))
+
+
+def _advanced_rows(db: Session, rows: list[tuple[str, Certification | None]]) -> list[tuple[str, Certification | None]]:
+    """C37 — 전공심화 학과: 산업기사를 같은 사다리의 기사로(원문 표기도 기사 이름). 기사가 이미 목록에 있으면 산업기사만 빠진다."""
+    listed = {c.cert_id for _, c in rows if c is not None}
+    out = []
+    for raw, cert in rows:
+        gisa = _gisa_of(db, cert)
+        if gisa is None:
+            out.append((raw, cert))
+        elif gisa.cert_id not in listed:
+            listed.add(gisa.cert_id)
+            out.append((gisa.name, gisa))
+    return out
+
+
 def dept_cert_cards(db: Session, dept: Department, curriculum: Curriculum, key: str | None, user: User | None,
                     today: date) -> tuple[list[dict], str | None]:
-    """명세 CertCard 목록 + note. 학과 소개 페이지가 안내한 자격 전부(A6), (원문, cert_id) 중복은 하나로."""
+    """명세 CertCard 목록 + note. 학과 소개 페이지가 안내한 자격 전부(A6), (원문, cert_id) 중복은 하나로.
+    전공심화 학과는 산업기사 대신 같은 사다리의 기사(C37)."""
     if dept.profile_code is None:
         return [], NO_PROFILE_NOTE
     profile = db.scalars(select(DeptProfileCert).where(DeptProfileCert.school_id == dept.school_id,
@@ -77,12 +100,16 @@ def dept_cert_cards(db: Session, dept: Department, curriculum: Curriculum, key: 
     if user is not None:
         mine = dict(db.execute(select(UserCert.cert_id, UserCert.status).where(UserCert.user_id == user.user_id)).all())
 
+    rows = [(p.raw, db.get(Certification, p.cert_id) if p.cert_id else None) for p in profile]
+    if dept.program == "advanced":
+        rows = _advanced_rows(db, rows)
+
     items, seen = [], set()
-    for p in profile:
-        if (p.raw, p.cert_id) in seen:
+    for raw, cert in rows:
+        cert_id = cert.cert_id if cert else None
+        if (raw, cert_id) in seen:
             continue
-        seen.add((p.raw, p.cert_id))
-        cert = db.get(Certification, p.cert_id) if p.cert_id else None
+        seen.add((raw, cert_id))
         subjects, linked = set(), set()
         if cert is not None:
             for course_id, hs in helps.items():
@@ -92,13 +119,13 @@ def dept_cert_cards(db: Session, dept: Department, curriculum: Curriculum, key: 
                         linked.add(course_id)
         rounds = rounds_for_cert(db, cert, None, False, today) if cert else []
         items.append({
-            "cert_id": p.cert_id, "raw_name": p.raw, "name": cert.name if cert else p.raw,
+            "cert_id": cert_id, "raw_name": raw, "name": cert.name if cert else raw,
             "grade": cert.grade if cert else None, "kind": cert.kind if cert else None,
             "source": cert.source if cert else None,
             "has_detail": cert is not None and _has_detail(db, cert, rounds),
             "relevance": {"linked_subjects": len(subjects), "linked_courses": len(linked),
                           "job_linked_courses": len(linked & job_courses)},
-            "next_round": next_round(rounds, today, mine.get(p.cert_id or "") == "written_passed") if cert else None,
+            "next_round": next_round(rounds, today, mine.get(cert_id or "") == "written_passed") if cert else None,
         })
 
     def order(c: dict):        # A6: (job이면 job 연결 ↓) → 연결 과목 ↓ → 상세 있음 먼저 → 이름

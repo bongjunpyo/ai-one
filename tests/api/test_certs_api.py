@@ -389,3 +389,21 @@ def test_rounds_gineungsa_without_own_rows_is_empty(client, db):
     """가구제작기능사: 기능사 등급 회차는 종목마다 달라 쓰지 않는다."""
     assert client.get(f"{C}/qnet-7140/rounds").json()["items"] == []
     assert client.get(f"{C}/qnet-7140").json()["rounds"] == []
+
+
+def test_advanced_cards_show_gisa_instead_of_sanupgisa(client, me):
+    """C37 — 전공심화 정보통신: 정보처리산업기사 카드 대신 정보처리기사. 원문 표기도 기사 이름이라 '학과 안내 표기'가 안 붙는다."""
+    body = client.get(f"{D}/mjc-adv-itc/certs").json()
+    assert "qnet-2290" not in {c["cert_id"] for c in body["items"]}
+    c = card(body, cert_id="qnet-1320")
+    assert c["raw_name"] == c["name"] == "정보처리기사" and c["grade"] == "기사"
+    assert c["relevance"]["linked_courses"] > 0
+
+
+def test_advanced_drops_sanupgisa_when_gisa_already_listed(client, me):
+    """C37 — 전공심화 전기: 안내 자격에 기사가 이미 있어 산업기사 카드만 빠진다. 일반 전기공학과는 그대로."""
+    adv = client.get(f"{D}/mjc-adv-electrical/certs").json()["items"]
+    reg = client.get(f"{D}/mjc-electrical/certs").json()["items"]
+    assert [c["name"] for c in adv if c["grade"] == "산업기사"] == []
+    assert any(c["grade"] == "산업기사" for c in reg)
+    assert len({c["cert_id"] for c in adv}) == len(adv)

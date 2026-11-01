@@ -54,6 +54,14 @@ def build_ladders(certs: list[dict]) -> dict[str, str]:
             for v in g.values() for cid in v}
 
 
+def gisa_for_advanced(cert_ids: set[str], ladders: dict[str, str], certs: list[dict]) -> set[str]:
+    """C37 — 전공심화 학과(학사학위 → 기사 응시)의 안내 자격: 산업기사를 같은 사다리의 기사로 바꾼다.
+    사다리에 기사가 없으면 산업기사 그대로, 기사가 이미 있으면 산업기사만 빠진다(집합이라 하나로)."""
+    grade = {c["cert_id"]: c.get("grade") for c in certs}
+    gisa = {k: cid for cid, k in ladders.items() if grade.get(cid) == "기사"}
+    return {gisa.get(ladders.get(c, ""), c) if grade.get(c) == "산업기사" else c for c in cert_ids}
+
+
 def ladder_members(ladders: dict[str, str], certs: list[dict], cert_id: str) -> list[tuple[str, str]]:
     """그 자격이 속한 사다리 → [(등급, cert_id)] 낮은 단계부터. 사다리가 없으면 []."""
     k = ladders.get(cert_id)

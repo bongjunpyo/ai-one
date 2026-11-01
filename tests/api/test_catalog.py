@@ -129,6 +129,13 @@ def test_roadmap_c언어1_helps_qnet_2290_core(client, me):
     assert phases == sorted(phases, key=["written", "practical", "section", "required_course"].index)
 
 
+def test_roadmap_advanced_helps_use_gisa(client, me):
+    """C37 — 전공심화 정보통신 로드맵의 '도움이 되는 자격증'은 정보처리기사 시험과목, 정보처리산업기사는 없다."""
+    rm = client.get(f"{D}/mjc-adv-itc/roadmap").json()
+    helps = {h["cert_id"] for t in rm["terms"] for c in t["courses"] for h in c["helps"]}
+    assert "qnet-1320" in helps and "qnet-2290" not in helps
+
+
 def test_roadmap_invalid_job_400(client, me):
     r = client.get(f"{D}/mjc-itc/roadmap", params={"job": "없는직무"})
     assert r.status_code == 400 and err(r)["code"] == "INVALID_JOB"

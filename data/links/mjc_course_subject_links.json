@@ -1,7 +1,7 @@
 [
   {
     "course_id": "mjc-adv-beauty-헤어컬러조색실습",
-    "cert_id": "qnet-2982",
+    "cert_id": "qnet-1982",
     "subject": "written:3",
     "subject_name": "조색 및 색채관리",
     "strength": "support",
@@ -20,7 +20,7 @@
   },
   {
     "course_id": "mjc-adv-beauty-헤어컬러조색실습캡스톤디자인",
-    "cert_id": "qnet-2982",
+    "cert_id": "qnet-1982",
     "subject": "written:3",
     "subject_name": "조색 및 색채관리",
     "strength": "support",
@@ -68,6 +68,19 @@
   },
   {
     "course_id": "mjc-adv-cee-iot네트워크",
+    "cert_id": "qnet-1320",
+    "subject": "written:5",
+    "subject_name": "정보시스템구축관리",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "네트워크"
+    ],
+    "dept_id": "mjc-adv-cee"
+  },
+  {
+    "course_id": "mjc-adv-cee-iot네트워크",
     "cert_id": "qnet-2193",
     "subject": "written:3",
     "subject_name": "네트워크 일반",
@@ -78,28 +91,6 @@
       "네트워크"
     ],
     "dept_id": "mjc-adv-cee",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-adv-cee-iot네트워크",
-    "cert_id": "qnet-2290",
-    "subject": "written:1",
-    "subject_name": "정보시스템 기반 기술",
-    "strength": "core",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "네트워크"
-    ],
-    "dept_id": "mjc-adv-cee",
-    "criteria_matched": [
-      "네트워크"
-    ],
     "ncs": {
       "units": [],
       "units_description": [],
@@ -125,25 +116,29 @@
   },
   {
     "course_id": "mjc-adv-cee-임베디드운영체제",
-    "cert_id": "qnet-2290",
+    "cert_id": "qnet-1320",
     "subject": "written:1",
-    "subject_name": "정보시스템 기반 기술",
-    "strength": "core",
-    "basis": "keyword_manual",
+    "subject_name": "소프트웨어설계",
+    "strength": "support",
+    "basis": "criteria_term",
     "confidence": "estimated",
     "matched": [
       "운영체제"
     ],
-    "dept_id": "mjc-adv-cee",
-    "criteria_matched": [
+    "dept_id": "mjc-adv-cee"
+  },
+  {
+    "course_id": "mjc-adv-cee-임베디드운영체제",
+    "cert_id": "qnet-1320",
+    "subject": "written:4",
+    "subject_name": "프로그래밍언어활용",
+    "strength": "support",
+    "basis": "criteria_term",
+    "confidence": "estimated",
+    "matched": [
       "운영체제"
     ],
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": false,
-      "subclass": []
-    }
+    "dept_id": "mjc-adv-cee"
   },
   {
     "course_id": "mjc-adv-cee-임베디드프로세서제어",
@@ -160,9 +155,9 @@
   },
   {
     "course_id": "mjc-adv-civil-3차원측량및실습",
-    "cert_id": "qnet-2240",
+    "cert_id": "qnet-1250",
     "subject": "written:2",
-    "subject_name": "측량 및 토질",
+    "subject_name": "측량학",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -173,9 +168,9 @@
   },
   {
     "course_id": "mjc-adv-civil-gps측량및실습",
-    "cert_id": "qnet-2240",
+    "cert_id": "qnet-1250",
     "subject": "written:2",
-    "subject_name": "측량 및 토질",
+    "subject_name": "측량학",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -186,9 +181,9 @@
   },
   {
     "course_id": "mjc-adv-civil-강교설계및해석실무",
-    "cert_id": "qnet-2240",
-    "subject": "written:1",
-    "subject_name": "구조설계",
+    "cert_id": "qnet-1250",
+    "subject": "written:4",
+    "subject_name": "철근콘크리트 및 강구조",
     "strength": "core",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -199,9 +194,9 @@
   },
   {
     "course_id": "mjc-adv-civil-구조설계실무",
-    "cert_id": "qnet-2048",
+    "cert_id": "qnet-1250",
     "subject": "written:4",
-    "subject_name": "콘크리트 구조 및 유지관리",
+    "subject_name": "철근콘크리트 및 강구조",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -212,22 +207,9 @@
   },
   {
     "course_id": "mjc-adv-civil-구조설계실무",
-    "cert_id": "qnet-2240",
-    "subject": "written:1",
-    "subject_name": "구조설계",
-    "strength": "core",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "구조설계"
-    ],
-    "dept_id": "mjc-adv-civil"
-  },
-  {
-    "course_id": "mjc-adv-civil-구조설계실무",
-    "cert_id": "qnet-2240",
+    "cert_id": "qnet-1250",
     "subject": "practical:1",
-    "subject_name": "토목설계 및 시공실무",
+    "subject_name": "토목설계 및 시공 실무",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -238,9 +220,22 @@
   },
   {
     "course_id": "mjc-adv-civil-내진구조해석및설계실무",
-    "cert_id": "qnet-2240",
+    "cert_id": "qnet-1250",
     "subject": "written:1",
-    "subject_name": "구조설계",
+    "subject_name": "응용역학",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "구조해석"
+    ],
+    "dept_id": "mjc-adv-civil"
+  },
+  {
+    "course_id": "mjc-adv-civil-내진구조해석및설계실무",
+    "cert_id": "qnet-1250",
+    "subject": "written:4",
+    "subject_name": "철근콘크리트 및 강구조",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -251,9 +246,9 @@
   },
   {
     "course_id": "mjc-adv-civil-도로포장실무",
-    "cert_id": "qnet-2240",
+    "cert_id": "qnet-1250",
     "subject": "practical:1",
-    "subject_name": "토목설계 및 시공실무",
+    "subject_name": "토목설계 및 시공 실무",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -264,10 +259,10 @@
   },
   {
     "course_id": "mjc-adv-civil-수공설계실무",
-    "cert_id": "qnet-2240",
+    "cert_id": "qnet-1250",
     "subject": "written:3",
-    "subject_name": "수자원설계",
-    "strength": "core",
+    "subject_name": "수리학 및 수문학",
+    "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
@@ -277,9 +272,9 @@
   },
   {
     "course_id": "mjc-adv-civil-수공설계실무",
-    "cert_id": "qnet-2240",
+    "cert_id": "qnet-1250",
     "subject": "practical:1",
-    "subject_name": "토목설계 및 시공실무",
+    "subject_name": "토목설계 및 시공 실무",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -290,10 +285,10 @@
   },
   {
     "course_id": "mjc-adv-civil-수자원시스템계획",
-    "cert_id": "qnet-2240",
+    "cert_id": "qnet-1250",
     "subject": "written:3",
-    "subject_name": "수자원설계",
-    "strength": "core",
+    "subject_name": "수리학 및 수문학",
+    "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
@@ -303,9 +298,9 @@
   },
   {
     "course_id": "mjc-adv-civil-수치해석을활용한토목설계",
-    "cert_id": "qnet-2240",
+    "cert_id": "qnet-1250",
     "subject": "practical:1",
-    "subject_name": "토목설계 및 시공실무",
+    "subject_name": "토목설계 및 시공 실무",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -316,9 +311,22 @@
   },
   {
     "course_id": "mjc-adv-civil-시공측량및실습",
-    "cert_id": "qnet-2240",
+    "cert_id": "qnet-1048",
+    "subject": "written:3",
+    "subject_name": "콘크리트의 시공",
+    "strength": "support",
+    "basis": "keyword_auto",
+    "confidence": "estimated",
+    "matched": [
+      "시공"
+    ],
+    "dept_id": "mjc-adv-civil"
+  },
+  {
+    "course_id": "mjc-adv-civil-시공측량및실습",
+    "cert_id": "qnet-1250",
     "subject": "written:2",
-    "subject_name": "측량 및 토질",
+    "subject_name": "측량학",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -329,9 +337,9 @@
   },
   {
     "course_id": "mjc-adv-civil-시공측량및실습",
-    "cert_id": "qnet-2240",
+    "cert_id": "qnet-1250",
     "subject": "practical:1",
-    "subject_name": "토목설계 및 시공실무",
+    "subject_name": "토목설계 및 시공 실무",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -342,9 +350,9 @@
   },
   {
     "course_id": "mjc-adv-civil-지반설계",
-    "cert_id": "qnet-2240",
-    "subject": "written:2",
-    "subject_name": "측량 및 토질",
+    "cert_id": "qnet-1250",
+    "subject": "written:5",
+    "subject_name": "토질 및 기초",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -355,9 +363,9 @@
   },
   {
     "course_id": "mjc-adv-civil-지반설계",
-    "cert_id": "qnet-2240",
+    "cert_id": "qnet-1250",
     "subject": "practical:1",
-    "subject_name": "토목설계 및 시공실무",
+    "subject_name": "토목설계 및 시공 실무",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -368,7 +376,7 @@
   },
   {
     "course_id": "mjc-adv-civil-지반설계",
-    "cert_id": "qnet-2600",
+    "cert_id": "qnet-1750",
     "subject": "written:4",
     "subject_name": "토질 및 기초",
     "strength": "support",
@@ -381,9 +389,9 @@
   },
   {
     "course_id": "mjc-adv-civil-지반환경실무",
-    "cert_id": "qnet-2240",
-    "subject": "written:2",
-    "subject_name": "측량 및 토질",
+    "cert_id": "qnet-1250",
+    "subject": "written:5",
+    "subject_name": "토질 및 기초",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -394,7 +402,7 @@
   },
   {
     "course_id": "mjc-adv-civil-지반환경실무",
-    "cert_id": "qnet-2600",
+    "cert_id": "qnet-1750",
     "subject": "written:4",
     "subject_name": "토질 및 기초",
     "strength": "support",
@@ -407,9 +415,9 @@
   },
   {
     "course_id": "mjc-adv-civil-철도노반설계",
-    "cert_id": "qnet-2240",
+    "cert_id": "qnet-1250",
     "subject": "practical:1",
-    "subject_name": "토목설계 및 시공실무",
+    "subject_name": "토목설계 및 시공 실무",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -420,9 +428,9 @@
   },
   {
     "course_id": "mjc-adv-civil-측량설계실무",
-    "cert_id": "qnet-2240",
+    "cert_id": "qnet-1250",
     "subject": "written:2",
-    "subject_name": "측량 및 토질",
+    "subject_name": "측량학",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -432,23 +440,10 @@
     "dept_id": "mjc-adv-civil"
   },
   {
-    "course_id": "mjc-adv-civil-친수공간설계",
-    "cert_id": "qnet-2240",
-    "subject": "written:3",
-    "subject_name": "수자원설계",
-    "strength": "support",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "친수공간"
-    ],
-    "dept_id": "mjc-adv-civil"
-  },
-  {
     "course_id": "mjc-adv-civil-해안공학실습",
-    "cert_id": "qnet-2240",
+    "cert_id": "qnet-1250",
     "subject": "practical:1",
-    "subject_name": "토목설계 및 시공실무",
+    "subject_name": "토목설계 및 시공 실무",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -556,27 +551,42 @@
   },
   {
     "course_id": "mjc-adv-cse-네트워크보안실무",
-    "cert_id": "qnet-2290",
-    "subject": "written:1",
-    "subject_name": "정보시스템 기반 기술",
+    "cert_id": "qnet-1320",
+    "subject": "written:5",
+    "subject_name": "정보시스템구축관리",
     "strength": "core",
     "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "네트워크"
     ],
-    "dept_id": "mjc-adv-cse",
-    "criteria_matched": [
-      "네트워크"
+    "dept_id": "mjc-adv-cse"
+  },
+  {
+    "course_id": "mjc-adv-cse-소프트웨어공학",
+    "cert_id": "qnet-1320",
+    "subject": "written:1",
+    "subject_name": "소프트웨어설계",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "소프트웨어공학"
     ],
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "20010205"
-      ]
-    }
+    "dept_id": "mjc-adv-cse"
+  },
+  {
+    "course_id": "mjc-adv-cse-소프트웨어공학se",
+    "cert_id": "qnet-1320",
+    "subject": "written:1",
+    "subject_name": "소프트웨어설계",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "소프트웨어공학"
+    ],
+    "dept_id": "mjc-adv-cse"
   },
   {
     "course_id": "mjc-adv-cse-시스템보안실무",
@@ -622,9 +632,35 @@
   },
   {
     "course_id": "mjc-adv-cse-시스템보안실무",
-    "cert_id": "qnet-2290",
+    "cert_id": "qnet-1320",
     "subject": "written:1",
-    "subject_name": "정보시스템 기반 기술",
+    "subject_name": "소프트웨어설계",
+    "strength": "support",
+    "basis": "criteria_term_description",
+    "confidence": "estimated",
+    "matched": [
+      "운영체제"
+    ],
+    "dept_id": "mjc-adv-cse"
+  },
+  {
+    "course_id": "mjc-adv-cse-시스템보안실무",
+    "cert_id": "qnet-1320",
+    "subject": "written:4",
+    "subject_name": "프로그래밍언어활용",
+    "strength": "support",
+    "basis": "criteria_term_description",
+    "confidence": "estimated",
+    "matched": [
+      "운영체제"
+    ],
+    "dept_id": "mjc-adv-cse"
+  },
+  {
+    "course_id": "mjc-adv-cse-시스템보안실무",
+    "cert_id": "qnet-1320",
+    "subject": "written:5",
+    "subject_name": "정보시스템구축관리",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -632,14 +668,9 @@
       "보안"
     ],
     "dept_id": "mjc-adv-cse",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "20010205"
-      ]
-    }
+    "criteria_matched": [
+      "시스템보안"
+    ]
   },
   {
     "course_id": "mjc-adv-cse-시스템프로그래밍",
@@ -685,51 +716,48 @@
   },
   {
     "course_id": "mjc-adv-cse-시스템프로그래밍",
-    "cert_id": "qnet-2290",
+    "cert_id": "qnet-1320",
     "subject": "written:1",
-    "subject_name": "정보시스템 기반 기술",
+    "subject_name": "소프트웨어설계",
     "strength": "support",
-    "basis": "keyword_manual_description",
+    "basis": "criteria_term_description",
     "confidence": "estimated",
     "matched": [
       "운영체제"
     ],
-    "dept_id": "mjc-adv-cse",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "20010202"
-      ]
-    }
+    "dept_id": "mjc-adv-cse"
   },
   {
     "course_id": "mjc-adv-cse-시스템프로그래밍",
-    "cert_id": "qnet-2290",
+    "cert_id": "qnet-1320",
     "subject": "written:2",
-    "subject_name": "프로그래밍언어 활용",
+    "subject_name": "소프트웨어개발",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-adv-cse",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "20010202"
-      ]
-    }
+    "dept_id": "mjc-adv-cse"
+  },
+  {
+    "course_id": "mjc-adv-cse-시스템프로그래밍",
+    "cert_id": "qnet-1320",
+    "subject": "written:4",
+    "subject_name": "프로그래밍언어활용",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "프로그래밍"
+    ],
+    "dept_id": "mjc-adv-cse"
   },
   {
     "course_id": "mjc-adv-cse-자료구조",
-    "cert_id": "qnet-2290",
+    "cert_id": "qnet-1320",
     "subject": "written:2",
-    "subject_name": "프로그래밍언어 활용",
+    "subject_name": "소프트웨어개발",
     "strength": "core",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -737,14 +765,22 @@
       "자료구조"
     ],
     "dept_id": "mjc-adv-cse",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "20010202"
-      ]
-    }
+    "criteria_matched": [
+      "자료구조"
+    ]
+  },
+  {
+    "course_id": "mjc-adv-cse-자료구조",
+    "cert_id": "qnet-1320",
+    "subject": "written:4",
+    "subject_name": "프로그래밍언어활용",
+    "strength": "support",
+    "basis": "keyword_manual_description",
+    "confidence": "estimated",
+    "matched": [
+      "프로그래밍"
+    ],
+    "dept_id": "mjc-adv-cse"
   },
   {
     "course_id": "mjc-adv-electrical-전기설비시스템응용1",
@@ -779,25 +815,6 @@
     }
   },
   {
-    "course_id": "mjc-adv-electrical-전기설비시스템응용1",
-    "cert_id": "qnet-2150",
-    "subject": "practical:1",
-    "subject_name": "전기설비 견적 및 시공",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "전기설비"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
     "course_id": "mjc-adv-electrical-전기설비시스템응용2",
     "cert_id": "qnet-1160",
     "subject": "practical:1",
@@ -815,25 +832,6 @@
     "cert_id": "qnet-1431",
     "subject": "written:4",
     "subject_name": "전기설비 안전 관리",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "전기설비"
-    ],
-    "dept_id": "mjc-adv-electrical",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-adv-electrical-전기설비시스템응용2",
-    "cert_id": "qnet-2150",
-    "subject": "practical:1",
-    "subject_name": "전기설비 견적 및 시공",
     "strength": "support",
     "basis": "keyword_auto",
     "confidence": "estimated",
@@ -875,34 +873,8 @@
     "dept_id": "mjc-adv-electrical"
   },
   {
-    "course_id": "mjc-adv-electrical-전기철도응용",
-    "cert_id": "qnet-2036",
-    "subject": "practical:1",
-    "subject_name": "전기철도 실무",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "전기철도"
-    ],
-    "dept_id": "mjc-adv-electrical"
-  },
-  {
     "course_id": "mjc-adv-electrical-전력전자공학",
     "cert_id": "qnet-1740",
-    "subject": "written:1",
-    "subject_name": "전자공학",
-    "strength": "support",
-    "basis": "keyword_auto",
-    "confidence": "estimated",
-    "matched": [
-      "전자공학"
-    ],
-    "dept_id": "mjc-adv-electrical"
-  },
-  {
-    "course_id": "mjc-adv-electrical-전력전자공학",
-    "cert_id": "qnet-2160",
     "subject": "written:1",
     "subject_name": "전자공학",
     "strength": "support",
@@ -953,27 +925,8 @@
     "dept_id": "mjc-adv-electrical"
   },
   {
-    "course_id": "mjc-adv-idm-경영데이터분석실습",
-    "cert_id": "qnet-2290",
-    "subject": "written:3",
-    "subject_name": "데이터베이스 활용",
-    "strength": "support",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "데이터분석"
-    ],
-    "dept_id": "mjc-adv-idm",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": false,
-      "subclass": []
-    }
-  },
-  {
     "course_id": "mjc-adv-iid-감성콘텐츠디자인",
-    "cert_id": "qnet-2432",
+    "cert_id": "qnet-1512",
     "subject": "written:3",
     "subject_name": "디자인 재료 및 모형 제작관리",
     "strength": "support",
@@ -982,16 +935,7 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-adv-iid",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "08020102",
-        "08020110"
-      ]
-    }
+    "dept_id": "mjc-adv-iid"
   },
   {
     "course_id": "mjc-adv-iid-감성콘텐츠디자인",
@@ -1014,7 +958,7 @@
   },
   {
     "course_id": "mjc-adv-iid-공간디자인실습",
-    "cert_id": "qnet-2432",
+    "cert_id": "qnet-1512",
     "subject": "written:3",
     "subject_name": "디자인 재료 및 모형 제작관리",
     "strength": "support",
@@ -1023,20 +967,11 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-adv-iid",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "08020102",
-        "08020110"
-      ]
-    }
+    "dept_id": "mjc-adv-iid"
   },
   {
     "course_id": "mjc-adv-iid-디자인스튜디오1",
-    "cert_id": "qnet-2432",
+    "cert_id": "qnet-1512",
     "subject": "written:3",
     "subject_name": "디자인 재료 및 모형 제작관리",
     "strength": "support",
@@ -1045,20 +980,11 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-adv-iid",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "08020102",
-        "08020110"
-      ]
-    }
+    "dept_id": "mjc-adv-iid"
   },
   {
     "course_id": "mjc-adv-iid-디자인스튜디오ii캡스톤디자인",
-    "cert_id": "qnet-2432",
+    "cert_id": "qnet-1512",
     "subject": "written:3",
     "subject_name": "디자인 재료 및 모형 제작관리",
     "strength": "support",
@@ -1067,20 +993,11 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-adv-iid",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "08020102",
-        "08020110"
-      ]
-    }
+    "dept_id": "mjc-adv-iid"
   },
   {
     "course_id": "mjc-adv-iid-디자인창업",
-    "cert_id": "qnet-2432",
+    "cert_id": "qnet-1512",
     "subject": "written:3",
     "subject_name": "디자인 재료 및 모형 제작관리",
     "strength": "support",
@@ -1089,20 +1006,11 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-adv-iid",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "08020102",
-        "08020110"
-      ]
-    }
+    "dept_id": "mjc-adv-iid"
   },
   {
     "course_id": "mjc-adv-iid-시스템디자인1",
-    "cert_id": "qnet-2432",
+    "cert_id": "qnet-1512",
     "subject": "written:3",
     "subject_name": "디자인 재료 및 모형 제작관리",
     "strength": "support",
@@ -1111,20 +1019,11 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-adv-iid",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "08020102",
-        "08020110"
-      ]
-    }
+    "dept_id": "mjc-adv-iid"
   },
   {
     "course_id": "mjc-adv-iid-시스템디자인ii캡스톤디자인",
-    "cert_id": "qnet-2432",
+    "cert_id": "qnet-1512",
     "subject": "written:3",
     "subject_name": "디자인 재료 및 모형 제작관리",
     "strength": "support",
@@ -1133,20 +1032,11 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-adv-iid",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "08020102",
-        "08020110"
-      ]
-    }
+    "dept_id": "mjc-adv-iid"
   },
   {
     "course_id": "mjc-adv-iid-융합디자인세미나",
-    "cert_id": "qnet-2432",
+    "cert_id": "qnet-1512",
     "subject": "written:3",
     "subject_name": "디자인 재료 및 모형 제작관리",
     "strength": "support",
@@ -1155,37 +1045,46 @@
     "matched": [
       "디자인"
     ],
-    "dept_id": "mjc-adv-iid",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "08020102",
-        "08020110"
-      ]
-    }
+    "dept_id": "mjc-adv-iid"
+  },
+  {
+    "course_id": "mjc-adv-itc-소프트웨어공학",
+    "cert_id": "qnet-1320",
+    "subject": "written:1",
+    "subject_name": "소프트웨어설계",
+    "strength": "core",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "소프트웨어공학"
+    ],
+    "dept_id": "mjc-adv-itc"
   },
   {
     "course_id": "mjc-adv-itc-스마트로봇프로그래밍",
-    "cert_id": "qnet-2290",
+    "cert_id": "qnet-1320",
     "subject": "written:2",
-    "subject_name": "프로그래밍언어 활용",
+    "subject_name": "소프트웨어개발",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-adv-itc",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "20010205"
-      ]
-    }
+    "dept_id": "mjc-adv-itc"
+  },
+  {
+    "course_id": "mjc-adv-itc-스마트로봇프로그래밍",
+    "cert_id": "qnet-1320",
+    "subject": "written:4",
+    "subject_name": "프로그래밍언어활용",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "프로그래밍"
+    ],
+    "dept_id": "mjc-adv-itc"
   },
   {
     "course_id": "mjc-adv-itc-스마트로봇프로그래밍",
@@ -1210,9 +1109,9 @@
   },
   {
     "course_id": "mjc-adv-itc-자료구조",
-    "cert_id": "qnet-2290",
+    "cert_id": "qnet-1320",
     "subject": "written:2",
-    "subject_name": "프로그래밍언어 활용",
+    "subject_name": "소프트웨어개발",
     "strength": "core",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -1220,14 +1119,9 @@
       "자료구조"
     ],
     "dept_id": "mjc-adv-itc",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "20010202"
-      ]
-    }
+    "criteria_matched": [
+      "자료구조"
+    ]
   },
   {
     "course_id": "mjc-adv-itc-자료구조",
@@ -1280,52 +1174,6 @@
     "dept_id": "mjc-adv-jijuk"
   },
   {
-    "course_id": "mjc-adv-jijuk-3d공간정보구축",
-    "cert_id": "qnet-2330",
-    "subject": "written:3",
-    "subject_name": "지리정보시스템(GIS) 및 위성측위시스템(GNSS)",
-    "strength": "support",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "3D공간정보"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "14020302",
-        "14020303",
-        "14020304"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-jijuk-3d공간정보구축",
-    "cert_id": "qnet-2330",
-    "subject": "practical:1",
-    "subject_name": "측량및지형공간정보 실무",
-    "strength": "support",
-    "basis": "keyword_manual_description",
-    "confidence": "estimated",
-    "matched": [
-      "측량"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "14020302",
-        "14020303",
-        "14020304"
-      ]
-    }
-  },
-  {
     "course_id": "mjc-adv-jijuk-gis실습",
     "cert_id": "qnet-1380",
     "subject": "written:4",
@@ -1350,54 +1198,6 @@
       "GIS"
     ],
     "dept_id": "mjc-adv-jijuk"
-  },
-  {
-    "course_id": "mjc-adv-jijuk-gis실습",
-    "cert_id": "qnet-2330",
-    "subject": "written:3",
-    "subject_name": "지리정보시스템(GIS) 및 위성측위시스템(GNSS)",
-    "strength": "core",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "GIS"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "14020302",
-        "14020303",
-        "14020304"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-jijuk-gis실습",
-    "cert_id": "qnet-2340",
-    "subject": "written:3",
-    "subject_name": "토지정보체계론",
-    "strength": "support",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "GIS"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [
-        "공간정보 분석"
-      ],
-      "talent_mapped": true,
-      "subclass": [
-        "14020301",
-        "14020302",
-        "14020304"
-      ]
-    }
   },
   {
     "course_id": "mjc-adv-jijuk-gis프로젝트",
@@ -1426,52 +1226,6 @@
     "dept_id": "mjc-adv-jijuk"
   },
   {
-    "course_id": "mjc-adv-jijuk-gis프로젝트",
-    "cert_id": "qnet-2330",
-    "subject": "written:3",
-    "subject_name": "지리정보시스템(GIS) 및 위성측위시스템(GNSS)",
-    "strength": "core",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "GIS"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "14020302",
-        "14020303",
-        "14020304"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-jijuk-gis프로젝트",
-    "cert_id": "qnet-2340",
-    "subject": "written:3",
-    "subject_name": "토지정보체계론",
-    "strength": "support",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "GIS"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "14020301",
-        "14020302",
-        "14020304"
-      ]
-    }
-  },
-  {
     "course_id": "mjc-adv-jijuk-공간분석론및실습",
     "cert_id": "qnet-1380",
     "subject": "written:4",
@@ -1496,54 +1250,6 @@
       "공간분석"
     ],
     "dept_id": "mjc-adv-jijuk"
-  },
-  {
-    "course_id": "mjc-adv-jijuk-공간분석론및실습",
-    "cert_id": "qnet-2330",
-    "subject": "written:3",
-    "subject_name": "지리정보시스템(GIS) 및 위성측위시스템(GNSS)",
-    "strength": "support",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "공간분석"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "14020302",
-        "14020303",
-        "14020304"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-jijuk-공간분석론및실습",
-    "cert_id": "qnet-2340",
-    "subject": "written:3",
-    "subject_name": "토지정보체계론",
-    "strength": "support",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "공간분석"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [
-        "공간정보 분석"
-      ],
-      "talent_mapped": true,
-      "subclass": [
-        "14020301",
-        "14020302",
-        "14020304"
-      ]
-    }
   },
   {
     "course_id": "mjc-adv-jijuk-지적문제탐구",
@@ -1585,79 +1291,6 @@
     "dept_id": "mjc-adv-jijuk"
   },
   {
-    "course_id": "mjc-adv-jijuk-지적문제탐구",
-    "cert_id": "qnet-2330",
-    "subject": "practical:1",
-    "subject_name": "측량및지형공간정보 실무",
-    "strength": "support",
-    "basis": "keyword_manual_description",
-    "confidence": "estimated",
-    "matched": [
-      "측량"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "14020302",
-        "14020303",
-        "14020304"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-jijuk-지적문제탐구",
-    "cert_id": "qnet-2340",
-    "subject": "written:1",
-    "subject_name": "지적측량",
-    "strength": "support",
-    "basis": "keyword_manual_description",
-    "confidence": "estimated",
-    "matched": [
-      "지적측량"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [
-        "공간정보 분석"
-      ],
-      "talent_mapped": true,
-      "subclass": [
-        "14020301",
-        "14020302",
-        "14020304"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-jijuk-지적문제탐구",
-    "cert_id": "qnet-2340",
-    "subject": "practical:1",
-    "subject_name": "기초측량 및 세부측량",
-    "strength": "support",
-    "basis": "keyword_manual_description",
-    "confidence": "estimated",
-    "matched": [
-      "지적측량"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [
-        "공간정보 분석"
-      ],
-      "talent_mapped": true,
-      "subclass": [
-        "14020301",
-        "14020302",
-        "14020304"
-      ]
-    }
-  },
-  {
     "course_id": "mjc-adv-jijuk-지적실기",
     "cert_id": "qnet-1390",
     "subject": "practical:1",
@@ -1669,31 +1302,6 @@
       "지적실기"
     ],
     "dept_id": "mjc-adv-jijuk"
-  },
-  {
-    "course_id": "mjc-adv-jijuk-지적실기",
-    "cert_id": "qnet-2340",
-    "subject": "practical:1",
-    "subject_name": "기초측량 및 세부측량",
-    "strength": "support",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "지적실기"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [
-        "공간정보 분석"
-      ],
-      "talent_mapped": true,
-      "subclass": [
-        "14020301",
-        "14020302",
-        "14020304"
-      ]
-    }
   },
   {
     "course_id": "mjc-adv-jijuk-지적연습",
@@ -1709,29 +1317,6 @@
     "dept_id": "mjc-adv-jijuk"
   },
   {
-    "course_id": "mjc-adv-jijuk-지적연습",
-    "cert_id": "qnet-2340",
-    "subject": "written:4",
-    "subject_name": "지적학",
-    "strength": "support",
-    "basis": "keyword_manual_description",
-    "confidence": "estimated",
-    "matched": [
-      "지적조사"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "14020301",
-        "14020302",
-        "14020304"
-      ]
-    }
-  },
-  {
     "course_id": "mjc-adv-jijuk-지적조사론",
     "cert_id": "qnet-1390",
     "subject": "written:4",
@@ -1743,31 +1328,6 @@
       "지적조사"
     ],
     "dept_id": "mjc-adv-jijuk"
-  },
-  {
-    "course_id": "mjc-adv-jijuk-지적조사론",
-    "cert_id": "qnet-2340",
-    "subject": "written:4",
-    "subject_name": "지적학",
-    "strength": "support",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "지적조사"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [
-        "지적공부 관리"
-      ],
-      "talent_mapped": true,
-      "subclass": [
-        "14020301",
-        "14020302",
-        "14020304"
-      ]
-    }
   },
   {
     "course_id": "mjc-adv-jijuk-지적학세미나",
@@ -1783,31 +1343,6 @@
     "dept_id": "mjc-adv-jijuk"
   },
   {
-    "course_id": "mjc-adv-jijuk-지적학세미나",
-    "cert_id": "qnet-2340",
-    "subject": "written:4",
-    "subject_name": "지적학",
-    "strength": "core",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "지적학"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [
-        "지적공부 관리"
-      ],
-      "talent_mapped": true,
-      "subclass": [
-        "14020301",
-        "14020302",
-        "14020304"
-      ]
-    }
-  },
-  {
     "course_id": "mjc-adv-jijuk-지적행정론",
     "cert_id": "qnet-1390",
     "subject": "written:4",
@@ -1819,29 +1354,6 @@
       "지적행정"
     ],
     "dept_id": "mjc-adv-jijuk"
-  },
-  {
-    "course_id": "mjc-adv-jijuk-지적행정론",
-    "cert_id": "qnet-2340",
-    "subject": "written:4",
-    "subject_name": "지적학",
-    "strength": "support",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "지적행정"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "14020301",
-        "14020302",
-        "14020304"
-      ]
-    }
   },
   {
     "course_id": "mjc-adv-jijuk-측량문제탐구",
@@ -1896,102 +1408,6 @@
     "dept_id": "mjc-adv-jijuk"
   },
   {
-    "course_id": "mjc-adv-jijuk-측량문제탐구",
-    "cert_id": "qnet-2330",
-    "subject": "written:4",
-    "subject_name": "측량학",
-    "strength": "support",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "측량문제탐구"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "14020302",
-        "14020303",
-        "14020304"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-jijuk-측량문제탐구",
-    "cert_id": "qnet-2330",
-    "subject": "practical:1",
-    "subject_name": "측량및지형공간정보 실무",
-    "strength": "support",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "측량"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "14020302",
-        "14020303",
-        "14020304"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-jijuk-측량문제탐구",
-    "cert_id": "qnet-2340",
-    "subject": "written:1",
-    "subject_name": "지적측량",
-    "strength": "support",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "측량문제탐구"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [
-        "공간정보 분석"
-      ],
-      "talent_mapped": true,
-      "subclass": [
-        "14020301",
-        "14020302",
-        "14020304"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-jijuk-측량문제탐구",
-    "cert_id": "qnet-2340",
-    "subject": "practical:1",
-    "subject_name": "기초측량 및 세부측량",
-    "strength": "support",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "측량문제탐구"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [
-        "공간정보 분석"
-      ],
-      "talent_mapped": true,
-      "subclass": [
-        "14020301",
-        "14020302",
-        "14020304"
-      ]
-    }
-  },
-  {
     "course_id": "mjc-adv-jijuk-측량및공간정보학",
     "cert_id": "qnet-1380",
     "subject": "written:3",
@@ -2032,82 +1448,6 @@
     "dept_id": "mjc-adv-jijuk"
   },
   {
-    "course_id": "mjc-adv-jijuk-측량및공간정보학",
-    "cert_id": "qnet-2330",
-    "subject": "written:2",
-    "subject_name": "사진측량 및 원격탐사",
-    "strength": "support",
-    "basis": "keyword_manual_description",
-    "confidence": "estimated",
-    "matched": [
-      "사진측량",
-      "원격탐사"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [
-        "항공사진측량"
-      ],
-      "talent_mapped": true,
-      "subclass": [
-        "14020302",
-        "14020303",
-        "14020304"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-jijuk-측량및공간정보학",
-    "cert_id": "qnet-2330",
-    "subject": "written:4",
-    "subject_name": "측량학",
-    "strength": "support",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "측량및공간정보"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [
-        "항공사진측량"
-      ],
-      "talent_mapped": true,
-      "subclass": [
-        "14020302",
-        "14020303",
-        "14020304"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-jijuk-측량및공간정보학",
-    "cert_id": "qnet-2330",
-    "subject": "practical:1",
-    "subject_name": "측량및지형공간정보 실무",
-    "strength": "support",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "측량"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [
-        "항공사진측량"
-      ],
-      "talent_mapped": true,
-      "subclass": [
-        "14020302",
-        "14020303",
-        "14020304"
-      ]
-    }
-  },
-  {
     "course_id": "mjc-adv-jijuk-토지정보관리론",
     "cert_id": "qnet-1380",
     "subject": "written:4",
@@ -2132,90 +1472,6 @@
       "토지정보관리"
     ],
     "dept_id": "mjc-adv-jijuk"
-  },
-  {
-    "course_id": "mjc-adv-jijuk-토지정보관리론",
-    "cert_id": "qnet-2330",
-    "subject": "written:3",
-    "subject_name": "지리정보시스템(GIS) 및 위성측위시스템(GNSS)",
-    "strength": "support",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "토지정보관리"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "14020302",
-        "14020303",
-        "14020304"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-jijuk-토지정보관리론",
-    "cert_id": "qnet-2340",
-    "subject": "written:3",
-    "subject_name": "토지정보체계론",
-    "strength": "support",
-    "basis": "keyword_manual",
-    "confidence": "estimated",
-    "matched": [
-      "토지정보관리"
-    ],
-    "dept_id": "mjc-adv-jijuk",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "14020301",
-        "14020302",
-        "14020304"
-      ]
-    }
-  },
-  {
-    "course_id": "mjc-adv-medinfo-보건교육방법론",
-    "cert_id": "qnet-2381",
-    "subject": "written:1",
-    "subject_name": "산업재해 예방 및 안전보건교육",
-    "strength": "support",
-    "basis": "criteria_term",
-    "confidence": "estimated",
-    "matched": [
-      "교육방법"
-    ],
-    "dept_id": "mjc-adv-medinfo",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": false,
-      "subclass": []
-    }
-  },
-  {
-    "course_id": "mjc-adv-medinfo-보건의료데이터사이언스",
-    "cert_id": "qnet-2290",
-    "subject": "written:1",
-    "subject_name": "정보시스템 기반 기술",
-    "strength": "support",
-    "basis": "keyword_manual_description",
-    "confidence": "estimated",
-    "matched": [
-      "정보보호"
-    ],
-    "dept_id": "mjc-adv-medinfo",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": false,
-      "subclass": []
-    }
   },
   {
     "course_id": "mjc-adv-mjcd-3d영상그래픽1",
@@ -2295,75 +1551,87 @@
   },
   {
     "course_id": "mjc-adv-mjcs-게임프로그래밍응용",
-    "cert_id": "qnet-2290",
+    "cert_id": "qnet-1320",
     "subject": "written:2",
-    "subject_name": "프로그래밍언어 활용",
+    "subject_name": "소프트웨어개발",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-adv-mjcs",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "20010202"
-      ]
-    }
+    "dept_id": "mjc-adv-mjcs"
+  },
+  {
+    "course_id": "mjc-adv-mjcs-게임프로그래밍응용",
+    "cert_id": "qnet-1320",
+    "subject": "written:4",
+    "subject_name": "프로그래밍언어활용",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "프로그래밍"
+    ],
+    "dept_id": "mjc-adv-mjcs"
   },
   {
     "course_id": "mjc-adv-mjcs-고급컴퓨터프로그래밍",
-    "cert_id": "qnet-2290",
+    "cert_id": "qnet-1320",
     "subject": "written:2",
-    "subject_name": "프로그래밍언어 활용",
+    "subject_name": "소프트웨어개발",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-adv-mjcs",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "20010202"
-      ]
-    }
+    "dept_id": "mjc-adv-mjcs"
+  },
+  {
+    "course_id": "mjc-adv-mjcs-고급컴퓨터프로그래밍",
+    "cert_id": "qnet-1320",
+    "subject": "written:4",
+    "subject_name": "프로그래밍언어활용",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "프로그래밍"
+    ],
+    "dept_id": "mjc-adv-mjcs"
   },
   {
     "course_id": "mjc-adv-mjcs-스마트앱프로그래밍",
-    "cert_id": "qnet-2290",
+    "cert_id": "qnet-1320",
     "subject": "written:2",
-    "subject_name": "프로그래밍언어 활용",
+    "subject_name": "소프트웨어개발",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-adv-mjcs",
-    "ncs": {
-      "units": [
-        "앱프로그래밍"
-      ],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "08030209",
-        "20010202"
-      ]
-    }
+    "dept_id": "mjc-adv-mjcs"
+  },
+  {
+    "course_id": "mjc-adv-mjcs-스마트앱프로그래밍",
+    "cert_id": "qnet-1320",
+    "subject": "written:4",
+    "subject_name": "프로그래밍언어활용",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "프로그래밍"
+    ],
+    "dept_id": "mjc-adv-mjcs"
   },
   {
     "course_id": "mjc-adv-mjcs-알고리즘",
-    "cert_id": "qnet-2290",
+    "cert_id": "qnet-1320",
     "subject": "written:2",
-    "subject_name": "프로그래밍언어 활용",
+    "subject_name": "소프트웨어개발",
     "strength": "core",
     "basis": "keyword_manual",
     "confidence": "estimated",
@@ -2371,35 +1639,35 @@
       "알고리즘"
     ],
     "dept_id": "mjc-adv-mjcs",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "20010202"
-      ]
-    }
+    "criteria_matched": [
+      "알고리즘"
+    ]
   },
   {
     "course_id": "mjc-adv-mjcs-웹프로그래밍응용",
-    "cert_id": "qnet-2290",
+    "cert_id": "qnet-1320",
     "subject": "written:2",
-    "subject_name": "프로그래밍언어 활용",
+    "subject_name": "소프트웨어개발",
     "strength": "support",
     "basis": "keyword_manual",
     "confidence": "estimated",
     "matched": [
       "프로그래밍"
     ],
-    "dept_id": "mjc-adv-mjcs",
-    "ncs": {
-      "units": [],
-      "units_description": [],
-      "talent_mapped": true,
-      "subclass": [
-        "20010202"
-      ]
-    }
+    "dept_id": "mjc-adv-mjcs"
+  },
+  {
+    "course_id": "mjc-adv-mjcs-웹프로그래밍응용",
+    "cert_id": "qnet-1320",
+    "subject": "written:4",
+    "subject_name": "프로그래밍언어활용",
+    "strength": "support",
+    "basis": "keyword_manual",
+    "confidence": "estimated",
+    "matched": [
+      "프로그래밍"
+    ],
+    "dept_id": "mjc-adv-mjcs"
   },
   {
     "course_id": "mjc-adv-sls-스포츠시설론",
