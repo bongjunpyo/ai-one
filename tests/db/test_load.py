@@ -13,10 +13,26 @@ def _count(c, table):
 def test_counts_match_files(engine):
     stats = load_all(engine)
     with engine.connect() as c:
-        assert _count(c, "courses") == stats["courses"] == 3320      # 자유전공 3개(8과목)·계약학과 7개(387과목) 제외
+        assert stats["courses"] == 3320                                # 교과과정표 과목. 자유전공 3개(8과목)·계약학과 7개(387과목) 제외
+        assert stats["required_courses"] == 200                       # 지정 교양필수 2과목 × 일반 교육과정 100 (결정 13)
+        assert _count(c, "courses") == stats["courses"] + stats["required_courses"]
         assert _count(c, "curricula") == 170
         assert _count(c, "dept_profiles") == 31
         assert _count(c, "certifications") == stats["certifications"]
+
+
+def test_required_courses_added_unscheduled(engine):
+    """결정 13 · #71 jp 답 — 명지 졸업요건의 지정 교양필수는 교과과정표에 없어 학기 미정 교양 과목으로 넣는다.
+    전공심화에는 넣지 않는다(일반 2년제 규칙이 붙지 않게 졸업요건도 일반 학과만, BE-09)."""
+    load_all(engine)
+    with engine.connect() as c:
+        rows = c.execute(text("SELECT co.course_id, co.year, co.semester, co.category, co.credits FROM courses co "
+                              "JOIN curricula k USING (curriculum_id) WHERE k.dept_id='mjc-itc' AND k.entry_year=2026 "
+                              "AND co.year IS NULL ORDER BY co.course_id")).all()
+        assert rows == [("mjc-itc-성경과삶", None, None, "교양", 2), ("mjc-itc-인성채플", None, None, "교양", 1)]
+        assert c.execute(text("SELECT count(*) FROM courses co JOIN curricula k USING (curriculum_id) "
+                              "JOIN departments d USING (dept_id) WHERE d.program='advanced' "
+                              "AND co.name IN ('인성채플','성경과삶')")).scalar() == 0
 
 
 def test_reload_is_idempotent(engine):

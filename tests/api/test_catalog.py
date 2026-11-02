@@ -97,7 +97,9 @@ def test_roadmap_3y_has_6_terms_in_order(client, me):
     rm = client.get(f"{D}/mjc-itc/roadmap").json()
     assert [t["term"] for t in rm["terms"]] == ["1-1", "1-2", "2-1", "2-2", "3-1", "3-2"]
     assert rm["dept"]["dept_id"] == "mjc-itc" and rm["available_entry_years"] == [2024, 2025, 2026]
-    assert rm["data_as_of"]["curriculum_title"] and rm["unscheduled"] == [] and rm["job"] is None
+    assert rm["data_as_of"]["curriculum_title"] and rm["job"] is None
+    # 학기 미정 = 지정 교양필수 두 과목뿐 (결정 13 · BE-09)
+    assert sorted(c["name"] for c in rm["unscheduled"]) == ["성경과삶", "인성채플"]
 
 
 def test_roadmap_advanced_1y_has_2_terms(client, me):

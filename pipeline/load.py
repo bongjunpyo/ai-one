@@ -95,7 +95,8 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
             "dept_id": d, "school_id": school, "name": x["dept_name"], "program": x["program"],
             "years": x["years"], "profile_code": links.get(d),
         } for d, x in sorted(depts.items())], ["dept_id"])
-        n_courses = 0
+        n_courses = n_required = 0
+        required = list({r["name"]: r for g in sc["grad_rules"] for r in g.get("required_courses", [])}.values())
         for x in curs:
             _upsert(c, Curriculum, [{"dept_id": x["dept_id"], "entry_year": x["entry_year"], "source": x["source"]}],
                     ["dept_id", "entry_year"])
@@ -114,7 +115,17 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
             } for co in x["courses"]]
             _upsert(c, Course, rows, ["curriculum_id", "course_id"])
             n_courses += len(rows)
+            # 결정 13 · #71 jp 답 — 지정 교양필수는 교과과정표에 없어 학기 미정 교양 과목으로 넣는다.
+            # 졸업요건이 일반 학과에만 붙으므로(BE-09) 전공심화에는 넣지 않는다
+            if x["program"] == "regular":
+                have = {co["name"] for co in x["courses"]}
+                extra = [{"curriculum_id": cid, "course_id": f"{x['dept_id']}-{r['name']}", "name": r["name"],
+                          "year": None, "semester": None, "credits": r["credits"], "category": r["category"]}
+                         for r in required if r["name"] not in have]
+                _upsert(c, Course, extra, ["curriculum_id", "course_id"])
+                n_required += len(extra)
         stats["courses"] = n_courses
+        stats["required_courses"] = n_required
 
         # 자격 · 별칭 · 시험과목
         named = [e for e in entries if e.get("name")]
