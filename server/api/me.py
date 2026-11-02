@@ -1,4 +1,5 @@
-"""/me — 내 정보 조회 · 수정 · 탈퇴 · 비밀번호 변경 (명세 me 태그 4경로, 계획서 BE-05)."""
+"""/me — 내 정보 조회 · 수정 · 탈퇴 · 비밀번호 변경 (명세 me 태그 4경로, 계획서 BE-05)
++ 이수 과목 · 졸업요건 진행률 · 내 자격증 상태 (progress · my-certs 태그, 계획서 BE-09)."""
 
 from datetime import datetime
 from typing import Literal
@@ -15,6 +16,7 @@ from server.core.errors import ApiError
 from server.core.settings import Settings
 from server.db.models import EmailVerification, User
 from server.services import auth as auth_svc
+from server.services import progress as progress_svc
 from server.services.me import me_of, update_me
 
 router = APIRouter(prefix="/me", tags=["me"])
@@ -37,6 +39,17 @@ class DeleteIn(BaseModel):
 class PasswordIn(BaseModel):
     current_password: str = Field(min_length=1, max_length=256)
     new_password: str = Field(max_length=256)
+
+
+class UserCourseIn(BaseModel):
+    course_id: str = Field(max_length=160)
+    status: Literal["completed", "planned"]
+    taken_year: int | None = None
+    taken_semester: Literal[1, 2] | None = None
+
+
+class CoursesIn(BaseModel):
+    items: list[UserCourseIn] = Field(max_length=300)
 
 
 @router.get("", operation_id="getMe")
@@ -79,3 +92,22 @@ def change_password(body: PasswordIn, response: Response, user: User = Depends(c
     db.commit()
     response.status_code = 204
     return response
+
+
+# ── BE-09 이수 과목 · 졸업요건 진행률 ─────────────────────
+
+@router.get("/courses", operation_id="listMyCourses", tags=["progress"])
+def list_my_courses(user: User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
+    return {"items": progress_svc.list_courses(db, user)}
+
+
+@router.put("/courses", operation_id="replaceMyCourses", tags=["progress"])
+def replace_my_courses(body: CoursesIn, user: User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
+    items = progress_svc.replace_courses(db, user, [i.model_dump() for i in body.items])
+    db.commit()
+    return {"items": items}
+
+
+@router.get("/progress", operation_id="getProgress", tags=["progress"])
+def get_progress(user: User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
+    return progress_svc.grad_progress(db, user)

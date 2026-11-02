@@ -3,13 +3,52 @@
 판정은 grad_rules.judged의 키만 — 나머지는 advisory(안내). completed_courses는 BE-10(포트폴리오)도 쓴다.
 """
 
-from sqlalchemy import or_, select
+from sqlalchemy import delete, or_, select
 from sqlalchemy.orm import Session
 
+from server.core.errors import ApiError
 from server.db.models import Course, Curriculum, Department, GradRule, User, UserCourse
 from server.services.catalog import curriculum_exact
 
 NO_RULE = {"label": "졸업요건", "note": "입학년도에 맞는 졸업요건이 없어요"}
+
+
+def _course_out(uc: UserCourse) -> dict:
+    return {"course_id": uc.course_id, "status": uc.status, "taken_year": uc.taken_year,
+            "taken_semester": uc.taken_semester}
+
+
+def list_courses(db: Session, user: User) -> list[dict]:
+    """명세 UserCourse 목록 — 이수 학기 순, 학기 미정은 뒤. 지금 교육과정에 없는 옛 과목도 그대로 돌려준다
+    (화면이 UNKNOWN_COURSE를 보고 빼고 다시 저장한다, #71)."""
+    rows = db.scalars(select(UserCourse).where(UserCourse.user_id == user.user_id).order_by(
+        UserCourse.taken_year.asc().nulls_last(), UserCourse.taken_semester.asc().nulls_last(), UserCourse.course_id))
+    return [_course_out(uc) for uc in rows]
+
+
+def replace_courses(db: Session, user: User, items: list[dict]) -> list[dict]:
+    """PUT /me/courses — 내 교육과정 과목만, 통째로 교체. 같은 과목이 여럿이면 completed가 이긴다(목과 같음).
+    이수 학기를 비워 보내면 과목의 학년 · 학기. 커밋은 호출자."""
+    cur = curriculum_exact(db, user.dept_id, user.entry_year)
+    courses = ({c.course_id: c for c in db.scalars(select(Course).where(Course.curriculum_id == cur.curriculum_id))}
+               if cur is not None else {})
+    unknown = sorted({i["course_id"] for i in items} - courses.keys())
+    if unknown:
+        raise ApiError(400, "UNKNOWN_COURSE", "교과과정에 없는 과목이 있어요.", details={"course_ids": unknown})
+    merged: dict[str, dict] = {}
+    for i in items:
+        prev = merged.get(i["course_id"])
+        if prev is None or (prev["status"] != "completed" and i["status"] == "completed"):
+            merged[i["course_id"]] = i
+    db.execute(delete(UserCourse).where(UserCourse.user_id == user.user_id))
+    for cid, i in merged.items():
+        c = courses[cid]
+        given = i.get("taken_year") is not None or i.get("taken_semester") is not None
+        db.add(UserCourse(user_id=user.user_id, course_id=cid, status=i["status"],
+                          taken_year=i.get("taken_year") if given else c.year,
+                          taken_semester=i.get("taken_semester") if given else c.semester))
+    db.flush()
+    return list_courses(db, user)
 
 
 def select_rule(db: Session, user: User) -> GradRule | None:

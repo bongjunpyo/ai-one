@@ -6,7 +6,7 @@ from sqlalchemy import select
 
 from server.db.models import Course, Curriculum, User, UserCourse
 from server.services.progress import grad_progress
-from tests.api.conftest import signup_and_login
+from tests.api.conftest import schema_required, signup_and_login
 
 ITC_1_1 = ["mjc-itc-인터넷프로그래밍", "mjc-itc-프로그래밍언어실습", "mjc-itc-디지털공학개론", "mjc-itc-정보통신개론"]
 ITC_1_2 = "mjc-itc-c언어1"                    # 과목명 C언어I → id는 소문자 · 로마 숫자는 아라비아 숫자
@@ -80,3 +80,90 @@ def test_progress_ignores_other_curriculum(client, db):
     p = grad_progress(db, u)
     assert item(p, "major_min")["done"] == 0
     assert item(p, "min_semesters")["done"] == 0
+
+
+# ── 경로 /me/courses · /me/progress ─────────────────────
+
+C = "/api/v1/me/courses"
+
+
+def put(client, items):
+    return client.put(C, json={"items": items})
+
+
+def done(*ids):
+    return [{"course_id": i, "status": "completed"} for i in ids]
+
+
+def test_courses_require_login(client, db):
+    assert client.get(C).status_code == 401
+    assert put(client, []).status_code == 401
+    assert client.get("/api/v1/me/progress").status_code == 401
+
+
+def test_put_replaces_all(client, db):
+    signup_and_login(client)
+    r = put(client, done(*ITC_1_1))
+    assert r.status_code == 200, r.text
+    assert len(client.get(C).json()["items"]) == 4
+    r = put(client, done(ITC_1_1[0], REQUIRED[0]))
+    assert r.status_code == 200, r.text
+    items = client.get(C).json()["items"]
+    assert items == [                                           # 학기 있는 것 먼저, 학기 미정은 뒤
+        {"course_id": ITC_1_1[0], "status": "completed", "taken_year": 1, "taken_semester": 1},
+        {"course_id": REQUIRED[0], "status": "completed", "taken_year": None, "taken_semester": None},
+    ]
+    assert r.json()["items"] == items
+
+
+def test_put_keeps_given_term_and_planned(client, db):
+    signup_and_login(client)
+    r = put(client, [{"course_id": ITC_1_1[0], "status": "completed", "taken_year": 2, "taken_semester": 2},
+                     {"course_id": ITC_1_2, "status": "planned"}])
+    assert r.status_code == 200, r.text
+    assert {i["course_id"]: (i["status"], i["taken_year"], i["taken_semester"]) for i in r.json()["items"]} == {
+        ITC_1_1[0]: ("completed", 2, 2), ITC_1_2: ("planned", 1, 2)}
+
+
+def test_put_courses_unknown_400(client, db):
+    signup_and_login(client)
+    put(client, done(ITC_1_1[0]))
+    r = put(client, done(ITC_1_1[1], "nope", ONLY_2025))
+    assert r.status_code == 400
+    assert r.json()["error"]["code"] == "UNKNOWN_COURSE"
+    assert r.json()["error"]["details"]["course_ids"] == [ONLY_2025, "nope"]
+    assert [i["course_id"] for i in client.get(C).json()["items"]] == [ITC_1_1[0]]     # 바뀌지 않음
+
+
+def test_put_duplicate_course_completed_wins(client, db):
+    signup_and_login(client)
+    r = put(client, [{"course_id": ITC_1_1[0], "status": "planned"}, {"course_id": ITC_1_1[0], "status": "completed"},
+                     {"course_id": ITC_1_1[0], "status": "planned"}])
+    assert r.status_code == 200, r.text
+    assert [(i["course_id"], i["status"]) for i in r.json()["items"]] == [(ITC_1_1[0], "completed")]
+
+
+def test_put_over_300_400(client, db):
+    signup_and_login(client)
+    r = put(client, done(*[ITC_1_1[0]] * 301))
+    assert r.status_code == 400
+    assert r.json()["error"]["code"] == "VALIDATION_FAILED"
+
+
+def test_progress_endpoint_matches_schema(client, db):
+    signup_and_login(client)
+    put(client, done(*ITC_1_1))
+    r = client.get("/api/v1/me/progress")
+    assert r.status_code == 200, r.text
+    assert schema_required("Progress") <= r.json().keys()
+    assert item(r.json(), "major_min")["done"] == 12
+
+
+def test_roadmap_shows_my_status_and_required_courses(client, db):
+    signup_and_login(client)
+    put(client, done(ITC_1_1[0], REQUIRED[1]))
+    rm = client.get("/api/v1/depts/mjc-itc/roadmap", params={"entry_year": 2026}).json()
+    status = {c["course_id"]: c["my_status"] for t in rm["terms"] for c in t["courses"]}
+    assert status[ITC_1_1[0]] == "completed"
+    unscheduled = {c["course_id"]: c["my_status"] for c in rm["unscheduled"]}
+    assert unscheduled == {REQUIRED[0]: None, REQUIRED[1]: "completed"}

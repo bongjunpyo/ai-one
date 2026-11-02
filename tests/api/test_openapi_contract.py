@@ -14,9 +14,6 @@ ROOT = Path(__file__).resolve().parents[2]
 METHODS = ("get", "post", "put", "patch", "delete")
 
 PENDING = {
-    ("GET", "/me/courses"),
-    ("PUT", "/me/courses"),
-    ("GET", "/me/progress"),
     ("GET", "/me/recommendations"),
     ("GET", "/me/todo"),
     ("GET", "/me/certs"),
