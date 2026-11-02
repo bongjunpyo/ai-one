@@ -1,9 +1,12 @@
 """BE-09 내 자격증 상태 — GET /me/certs · PUT · DELETE /me/certs/{cert_id} (명세 my-certs · 계획서 BE-09 테스트 표).
 회차는 적재 데이터의 정보처리산업기사(qnet-2290) 2026년 회차 — test_events와 같다.
 """
+from datetime import date
+
 import pytest
 from sqlalchemy import select
 
+from server.core.deps import today_dep
 from server.db.models import ExamRound
 from tests.api.conftest import schema_required, signup_and_login
 
@@ -62,6 +65,18 @@ def test_put_cert_with_round_brief(client, db, rounds):
     assert (tr["round_id"], tr["phase"]) == (rounds[3], "written")
     r = client.put(f"{M}/{CERT}", json={"status": "written_passed", "target_round_id": rounds[3]})
     assert r.json()["target_round"]["phase"] == "practical"
+
+
+def test_target_round_reg_is_extra_after_regular_closes(client, app, db):
+    """C19 — 정기 접수가 끝나고 추가접수가 남았으면 추가접수 기간을 보여 준다(rounds.next_round와 같은 기준, 리뷰 11-02)."""
+    signup_and_login(client)
+    rid = db.scalar(select(ExamRound.round_id).where(ExamRound.cert_id == "lang-toeic", ExamRound.impl_seq == 581))
+    app.dependency_overrides[today_dep] = lambda: date(2026, 10, 20)     # 581회 정기 ~10-19 · 추가 10-21~10-28
+    r = client.put(f"{M}/lang-toeic", json={"status": "preparing", "target_round_id": rid})
+    assert r.status_code == 200, r.text
+    want = {"start": "2026-10-21", "end": "2026-10-28"}
+    assert r.json()["target_round"]["reg"] == want
+    assert client.get(M).json()["items"][0]["target_round"]["reg"] == want
 
 
 def test_put_cert_invalid_round_400(client, db):

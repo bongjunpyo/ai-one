@@ -69,9 +69,11 @@ def test_progress_without_rule_advisory(client, db):
 
 
 def test_progress_advanced_has_no_rule(client, db):
-    """전공심화 2년제에 일반 2년제 규칙(전공 45)이 붙지 않는다."""
+    """전공심화 2년제에 일반 2년제 규칙(전공 45)이 붙지 않는다. 안내는 입학년도가 아니라 과정 탓 (리뷰 11-02 —
+    '입학년도에 맞는'이라고 하면 학생이 입학년도를 바꿔 보게 된다)."""
     u = user_of(db, signup_and_login(client, dept_id="mjc-adv-beauty"))
-    assert grad_progress(db, u)["items"] == []
+    assert grad_progress(db, u) == {"rule": {}, "items": [],
+                                    "advisory": [{"label": "졸업요건", "note": "전공심화 과정의 졸업요건 자료가 아직 없어요"}]}
 
 
 def test_progress_ignores_other_curriculum(client, db):

@@ -10,7 +10,8 @@ from server.core.errors import ApiError
 from server.db.models import Course, Curriculum, Department, GradRule, User, UserCourse
 from server.services.catalog import curriculum_exact
 
-NO_RULE = {"label": "졸업요건", "note": "입학년도에 맞는 졸업요건이 없어요"}
+# 규칙이 없을 때 안내 — 전공심화는 입학년도가 아니라 과정에 규칙 자료가 없다 (리뷰 11-02)
+NO_RULE_NOTE = {"regular": "입학년도에 맞는 졸업요건이 없어요", "advanced": "전공심화 과정의 졸업요건 자료가 아직 없어요"}
 
 
 def _course_out(uc: UserCourse) -> dict:
@@ -94,7 +95,9 @@ def grad_progress(db: Session, user: User) -> dict:
     """명세 Progress."""
     rule = select_rule(db, user)
     if rule is None:
-        return {"rule": {}, "items": [], "advisory": [NO_RULE]}
+        program = db.get_one(Department, user.dept_id).program
+        note = NO_RULE_NOTE.get(program, "이 과정의 졸업요건 자료가 아직 없어요")
+        return {"rule": {}, "items": [], "advisory": [{"label": "졸업요건", "note": note}]}
     done = completed_courses(db, user)
     items, advisory = [], []
     for key in rule.judged:

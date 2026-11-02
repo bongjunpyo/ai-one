@@ -125,8 +125,9 @@ def get_progress(user: User = Depends(current_user), db: Session = Depends(get_d
 # ── BE-09 내 자격증 상태 ─────────────────────────────────
 
 @router.get("/certs", operation_id="listMyCerts", tags=["my-certs"])
-def list_my_certs(user: User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
-    return {"items": my_certs_svc.list_my_certs(db, user)}
+def list_my_certs(user: User = Depends(current_user), db: Session = Depends(get_db),
+                  today: date = Depends(today_dep)) -> dict:
+    return {"items": my_certs_svc.list_my_certs(db, user, today)}
 
 
 @router.put("/certs/{cert_id}", operation_id="putMyCert", tags=["my-certs"])

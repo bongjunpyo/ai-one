@@ -109,3 +109,14 @@ def next_round(rounds, today: date, written_passed: bool = False) -> dict | None
             cands.append((at, {"round_id": r.round_id, "label": r.description or "", "phase": "practical",
                                "reg": to_range(r.practical_reg), "exam": to_range(r.practical_exam)}))
     return min(cands, key=lambda c: c[0])[1] if cands else None
+
+
+def round_brief(r, today: date, written_passed: bool = False) -> dict:
+    """명세 RoundBrief — 사용자가 고른 회차 하나(내 자격증 목표 회차). next_round와 같은 C19 기준: 필기 접수가 있고
+    필기 합격 전이면 필기(정기 접수가 끝났으면 추가접수 기간), 아니면 실기."""
+    if _bounds(r.written_reg) and not (written_passed and _bounds(r.practical_reg)):
+        phase, reg, exam = "written", _current_written_reg(r, today), r.written_exam
+    else:
+        phase, reg, exam = "practical", r.practical_reg, r.practical_exam
+    return {"round_id": r.round_id, "label": r.description or "", "phase": phase,
+            "reg": to_range(reg), "exam": to_range(exam)}
