@@ -70,13 +70,23 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
         sc = _json(DATA / "schools" / f"{school}.json")
         _upsert(c, School, [{k: sc[k] for k in ("school_id", "name", "school_type", "email_domains", "status")}],
                 ["school_id"])
-        _upsert(c, GradRule, [{
-            "school_id": school, "years": g["years"], "entry_year_from": g["entry_year_from"],
+        rules = [{
+            "school_id": school, "program": g.get("program", "regular"), "years": g["years"],
+            "entry_year_from": g["entry_year_from"],
             "entry_year_to": g["entry_year_to"], "major_min": g.get("major_min"),
             "liberal_required_min": g.get("liberal_required_min"), "min_semesters": g.get("min_semesters"),
             "judged": g["judged"], "required_courses": g.get("required_courses", []),
             "advisory": g.get("advisory", []), "source": g["source"], "checked_at": _d(g["checked_at"]),
-        } for g in sc["grad_rules"]], ["school_id", "years", "entry_year_from"])
+        } for g in sc["grad_rules"]]
+        rule_keys = ["school_id", "program", "years", "entry_year_from"]
+        _upsert(c, GradRule, rules, rule_keys)
+        # 파일에서 사라진 규칙은 지운다 — 남으면 입학년도 구간이 겹쳐 옛 규칙이 붙는다 (11-02 2026~ → 2022~)
+        kept = {tuple(r[k] for k in rule_keys) for r in rules}
+        stale = [rid for rid, *key in c.execute(select(GradRule.rule_id, *(getattr(GradRule, k) for k in rule_keys))
+                                                 .where(GradRule.school_id == school)) if tuple(key) not in kept]
+        if stale:
+            c.execute(delete(GradRule).where(GradRule.rule_id.in_(stale)))
+        stats["stale_grad_rules_removed"] = len(stale)
 
         # 학과 소개 페이지
         profiles = [_json(f) for f in sorted(prof_dir.glob("[A-Z][0-9][0-9].json"))]

@@ -1,5 +1,6 @@
 """BE-09 이수 과목 · 졸업요건 진행률 — 계획서 BE-09 테스트 표 + 결정 13(지정 교양필수 학기 미정 과목).
-졸업요건은 data/schools/mjc.json — 2026 입학 3년제: 전공 66 · 지정 교양필수 3(인성채플 1 + 성경과삶 2) · 이수 학기 6.
+졸업요건은 data/schools/mjc.json — 학교 「2025 · 2026학년도 졸업사정 원칙」(졸업하는 해 기준, 2022 입학부터):
+일반 3년제 전공 66 · 지정 교양필수 3(인성채플 1 + 성경과삶 2) · 이수 학기 6 / 2년제 45 · 3 · 4 / 전공심화 1년제 전공 18 · 2년제 42.
 mjc-itc 2026 교과과정의 1-1 전공 과목은 모두 3학점.
 """
 from sqlalchemy import select
@@ -39,8 +40,8 @@ def test_progress_major_min_sum(client, db):
     complete(db, u, ITC_1_1)
     p = grad_progress(db, u)
     assert item(p, "major_min") == {"key": "major_min", "label": "전공 학점", "required": 66, "done": 12, "ok": False}
-    assert p["rule"] == {"years": 3, "entry_year_from": 2026, "source": "해커톤 DESIGN.md §5 / design-2 2.4",
-                         "checked_at": "2026-10-05"}
+    assert (p["rule"]["years"], p["rule"]["entry_year_from"], p["rule"]["checked_at"]) == (3, 2022, "2026-11-02")
+    assert "2026학년도 졸업사정 원칙" in p["rule"]["source"]
     assert [i["key"] for i in p["items"]] == ["major_min", "liberal_required_min", "min_semesters"]
     assert {"label": "총 졸업학점", "note": "110학점. 교양선택·일반선택이 데이터에 없어 판정하지 않음"} in p["advisory"]
 
@@ -61,17 +62,50 @@ def test_progress_required_courses_fill_liberal_not_semesters(client, db):
     assert item(p, "min_semesters")["done"] == 0              # 학기 미정 과목은 이수 학기에 안 센다
 
 
+def test_progress_2024_entry_uses_school_rule(client, db):
+    """11-02 — 규칙이 2026 입학부터라 2024 학번은 '자료 없음'이었다. 졸업사정 원칙은 졸업하는 해 기준이라
+    지금 재학생(2026년 2월 이후 졸업)은 학번과 상관없이 같은 값."""
+    u = user_of(db, signup_and_login(client, entry_year=2024))
+    p = grad_progress(db, u)
+    assert [(i["key"], i["required"]) for i in p["items"]] == [("major_min", 66), ("liberal_required_min", 3),
+                                                             ("min_semesters", 6)]
+
+
+def test_progress_rule_years_follow_entry_curriculum(client, db):
+    """C31 — 드론정보 2024 교육과정은 3학년까지(3년제), 2026은 2년제. 학과의 최신 수업연한(2)으로 고르면 2024 학번에
+    2년제 규칙(전공 45)이 붙는다."""
+    old = user_of(db, signup_and_login(client, dept_id="mjc-droneinfo", entry_year=2024))
+    assert item(grad_progress(db, old), "major_min")["required"] == 66
+    new = user_of(db, signup_and_login(client, email="t2@mjc.ac.kr", dept_id="mjc-droneinfo", entry_year=2026))
+    assert item(grad_progress(db, new), "major_min")["required"] == 45
+
+
 def test_progress_without_rule_advisory(client, db):
-    u = user_of(db, signup_and_login(client, entry_year=2025))
+    u = user_of(db, signup_and_login(client))
+    u.entry_year = 2021                                       # 규칙(2022~)보다 앞선 입학 — 가입으로는 못 만드는 값
     p = grad_progress(db, u)
     assert p == {"rule": {}, "items": [],
                  "advisory": [{"label": "졸업요건", "note": "입학년도에 맞는 졸업요건이 없어요"}]}
 
 
-def test_progress_advanced_has_no_rule(client, db):
-    """전공심화 2년제에 일반 2년제 규칙(전공 45)이 붙지 않는다. 안내는 입학년도가 아니라 과정 탓 (리뷰 11-02 —
-    '입학년도에 맞는'이라고 하면 학생이 입학년도를 바꿔 보게 된다)."""
+def test_progress_advanced_2y_judges_major_only(client, db):
+    """전공심화 2년제 = 전공 42 · 교양 9 · 총 55 (졸업사정 원칙). 일반 2년제 규칙(전공 45)이 붙지 않는다.
+    교양필수는 전문학사 때 이수했으면 인정이라 판정하지 않고 안내만."""
+    p = grad_progress(db, user_of(db, signup_and_login(client, dept_id="mjc-adv-beauty")))
+    assert [(i["key"], i["required"]) for i in p["items"]] == [("major_min", 42)]
+    assert (p["rule"]["years"], p["rule"]["entry_year_from"]) == (2, 2022)
+    assert {a["label"] for a in p["advisory"]} >= {"총 졸업학점", "교양 학점", "졸업사정 원칙"}
+
+
+def test_progress_advanced_1y_major_18(client, db):
+    p = grad_progress(db, user_of(db, signup_and_login(client, dept_id="mjc-adv-itc")))
+    assert [(i["key"], i["required"]) for i in p["items"]] == [("major_min", 18)]
+
+
+def test_progress_advanced_without_rule_note(client, db):
+    """규칙이 없으면 안내는 입학년도가 아니라 과정 탓 (리뷰 11-02 — '입학년도에 맞는'이라고 하면 학생이 입학년도를 바꿔 본다)."""
     u = user_of(db, signup_and_login(client, dept_id="mjc-adv-beauty"))
+    u.entry_year = 2021
     assert grad_progress(db, u) == {"rule": {}, "items": [],
                                     "advisory": [{"label": "졸업요건", "note": "전공심화 과정의 졸업요건 자료가 아직 없어요"}]}
 
