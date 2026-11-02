@@ -1,19 +1,22 @@
-import { Link, Navigate } from "react-router";
+import { useState } from "react";
+import { Navigate } from "react-router";
 import { useMe } from "@/api/queries";
 import type { Me } from "@/api/types";
 import { PageStatus } from "@/components/PageStatus";
+import { Button } from "@/components/ui/Button";
 import { docLabel, formatDateTime, Icon } from "@/features/verify/shared";
 import { VerifyForm } from "@/features/verify/VerifyForm";
 
 // Figma 10a~10d — 학생 인증 (C32~C34). 상태는 Me.verification이 정본이다.
-// none = 처음 · rejected = 사유 + 다시 내기 · pending = 인증 대기(서비스는 그대로 씀, C33) · approved = 볼 게 없으니 로드맵으로.
+// none = 처음 · rejected = 사유 + 다시 내기 · pending = 승인 대기 · approved = 볼 게 없으니 로드맵으로.
+// 승인 전에는 이 화면만 쓴다(C40, C33을 바꿈). 관리자는 학생 인증이 없으니 로드맵으로(C41).
 // 제목에 학교 이름을 넣지 않는다 — 학교가 늘어나도 그대로 쓰게 (dj 10-27).
 export function VerifyPage() {
   const me = useMe();
   if (me.isPending) return <PageStatus kind="loading" />;
   if (!me.data) return null; // RequireAuth가 먼저 막는다
   const v = me.data.verification;
-  if (v.status === "approved") return <Navigate replace to="/roadmap" />;
+  if (v.status === "approved" || me.data.is_admin) return <Navigate replace to="/roadmap" />;
 
   return (
     <section className="mx-auto flex w-full max-w-[480px] flex-col gap-5 px-4 py-10 sm:py-14">
@@ -48,8 +51,8 @@ function Submit({ me }: { me: Me }) {
         <h1 className="text-2xl font-bold leading-[1.5] text-ink">{rejected ? "서류를 다시 내 주세요" : "다니는 학교를 서류로 확인해요"}</h1>
         <p className="text-sm leading-[1.5] text-muted">
           {rejected
-            ? "사유를 확인하고 새로 찍어서 내면 다시 확인해요. 그동안에도 서비스는 그대로 쓸 수 있어요."
-            : "학생증·재학증명서·합격증 중 하나를 사진으로 내면 사람이 직접 확인해요. 보통 하루 안에 끝나고, 기다리는 동안에도 서비스는 그대로 쓸 수 있어요."}
+            ? "사유를 확인하고 새로 찍어서 내면 다시 확인해요. 승인되면 로드맵 · 자격증 · 캘린더를 쓸 수 있어요."
+            : "학생증·재학증명서·합격증 중 하나를 사진으로 내면 사람이 직접 확인해요. 보통 하루 안에 끝나고, 승인되면 로드맵 · 자격증 · 캘린더를 쓸 수 있어요."}
         </p>
       </div>
       <VerifyForm schoolName={me.school.name} retry={rejected} />
@@ -59,6 +62,9 @@ function Submit({ me }: { me: Me }) {
 
 function Pending({ me }: { me: Me }) {
   const v = me.verification;
+  const query = useMe();
+  // 다시 봤는데도 승인 전이면 그렇다고 알려 준다 — 승인됐으면 me가 바뀌어 VerifyPage가 로드맵으로 보낸다
+  const [checked, setChecked] = useState(false);
   const rows: [string, string][] = [
     ["서류", docLabel(v.doc_type)],
     ["학교", me.school.name],
@@ -70,11 +76,11 @@ function Pending({ me }: { me: Me }) {
         <span className="grid size-12 place-items-center rounded-full bg-warn-soft text-warn">
           <Icon name="clock" className="size-6" />
         </span>
-        <span className="rounded-full bg-warn-soft px-2.5 py-1 text-[13px] font-bold text-warn">인증 대기</span>
+        <span className="rounded-full bg-warn-soft px-2.5 py-1 text-[13px] font-bold text-warn">승인 대기</span>
       </div>
       <div className="flex flex-col gap-1.5">
         <h1 className="text-2xl font-bold leading-[1.5] text-ink">서류를 확인하고 있어요</h1>
-        <p className="text-sm leading-[1.5] text-muted">확인이 끝나면 메일로 알려 드려요. 보통 하루 안에 끝나요. 기다리는 동안에도 로드맵·자격증·캘린더를 모두 쓸 수 있어요.</p>
+        <p className="text-sm leading-[1.5] text-muted">관리자가 승인하면 메일로 알려 드려요. 보통 하루 안에 끝나요. 승인된 뒤부터 로드맵 · 자격증 · 캘린더를 쓸 수 있어요.</p>
       </div>
       <dl aria-label="낸 서류" role="list" className="overflow-hidden rounded-lg border border-line text-sm">
         {rows.map(([k, val]) => (
@@ -88,12 +94,14 @@ function Pending({ me }: { me: Me }) {
         <Icon name="eyeOff" className="mt-0.5 size-[15px] shrink-0" />
         얼굴·학번·생년월일을 가린 사진만 관리자가 보고, 확인이 끝나면 바로 지워요.
       </p>
-      <Link
-        to="/roadmap"
-        className="inline-flex h-11 items-center justify-center rounded-lg bg-accent text-[15px] font-bold text-white hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      >
-        로드맵 보러 가기
-      </Link>
+      <div className="flex flex-col gap-2">
+        <Button variant="secondary" className="w-full" loading={query.isFetching} onClick={() => query.refetch().then(() => setChecked(true))}>
+          승인됐는지 다시 보기
+        </Button>
+        <p role="status" className="min-h-5 text-center text-[13px] text-muted">
+          {checked && !query.isFetching ? "방금 다시 확인했어요. 아직 승인 전이에요." : ""}
+        </p>
+      </div>
     </>
   );
 }

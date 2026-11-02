@@ -68,47 +68,47 @@ describe("헤더", () => {
   });
 });
 
-describe("학생 인증 가드 · 상태 표시 (C33 · Figma 10e)", () => {
+describe("학생 인증 가드 (C40 · C41 — 승인 전에는 서류 인증 화면만)", () => {
   const withV = (verification: Me["verification"]) => ({ ...me, name: null, verification });
   const NONE = withV(NO_VERIFICATION);
   const PENDING = withV({ status: "pending", doc_type: "student_card", submitted_at: "2026-10-27T14:20:00+09:00", decided_at: null, reject_reason: null });
   const REJECTED = withV({ status: "rejected", doc_type: "student_card", submitted_at: "2026-10-27T14:20:00+09:00", decided_at: "2026-10-27T16:05:00+09:00", reject_reason: "사진이 흐려요." });
 
-  test.each(["/roadmap", "/certs", "/calendar", "/me"])("서류를 아직 안 냈으면 %s → /verify", async (path) => {
-    const { router } = renderRoute(path, { me: NONE });
-    await waitFor(() => expect(router.state.location.pathname).toBe("/verify"));
+  test.each([
+    ["서류를 아직 안 냈으면", NONE],
+    ["승인 대기면", PENDING],
+    ["반려면", REJECTED],
+  ] as const)("%s 어느 화면이든 /verify", async (_, who) => {
+    for (const path of ["/roadmap", "/certs", "/calendar", "/me"]) {
+      const { router, unmount } = renderRoute(path, { me: who });
+      await waitFor(() => expect(router.state.location.pathname).toBe("/verify"));
+      unmount();
+    }
   });
 
-  test("서류를 아직 안 냈으면 헤더에 탭 · 마이페이지 없이 로그아웃만", async () => {
-    renderRoute("/verify", { me: NONE });
-    await screen.findByRole("heading", { name: "다니는 학교를 서류로 확인해요" });
+  test.each([
+    ["안 냄", NONE, "다니는 학교를 서류로 확인해요"],
+    ["승인 대기", PENDING, "서류를 확인하고 있어요"],
+    ["반려", REJECTED, "서류를 다시 내 주세요"],
+  ] as const)("승인 전(%s)에는 헤더에 탭 · 마이페이지 없이 로그아웃만", async (_, who, heading) => {
+    renderRoute("/verify", { me: who });
+    await screen.findByRole("heading", { name: heading });
     const header = within(screen.getByRole("banner"));
-    expect(header.queryByRole("link", { name: "로드맵" })).toBeNull();
+    expect(header.queryByRole("navigation", { name: "주요 메뉴" })).toBeNull();
     expect(header.queryByRole("link", { name: "마이페이지" })).toBeNull();
     expect(header.getByRole("button", { name: "로그아웃" })).toBeInTheDocument();
   });
 
-  test("인증 대기면 다른 화면은 그대로 쓰고, 헤더 아래에 대기 배너 · 자세히 → /verify", async () => {
-    const { router } = renderRoute("/roadmap", { me: PENDING });
-    const banner = await screen.findByRole("status");
+  test("승인됐으면 그대로 쓰고 헤더 아래 상태 띠가 없다", async () => {
+    const { router } = renderRoute("/roadmap", { me });
+    expect(await within(screen.getByRole("banner")).findByRole("link", { name: "로드맵" })).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/roadmap");
-    expect(banner).toHaveTextContent("학교 인증 대기 중");
-    expect(within(banner).getByRole("link", { name: "자세히" })).toHaveAttribute("href", "/verify");
-    expect(within(screen.getByRole("banner")).getByRole("link", { name: "로드맵" })).toBeInTheDocument();
-  });
-
-  test("반려면 배너에 다시 내기 → /verify", async () => {
-    renderRoute("/calendar", { me: REJECTED });
-    const banner = await screen.findByRole("status");
-    expect(banner).toHaveTextContent("학교 인증이 반려됐어요");
-    expect(within(banner).getByRole("link", { name: "다시 내기 →" })).toHaveAttribute("href", "/verify");
-  });
-
-  test("/verify 화면 자신과 인증 완료면 배너 없음", async () => {
-    renderRoute("/verify", { me: PENDING });
-    await screen.findByRole("heading", { name: "서류를 확인하고 있어요" });
-    expect(screen.queryByRole("status")).toBeNull();
-    renderRoute("/roadmap", { me });
     expect(screen.queryByText(/학교 인증 대기 중|학교 인증이 반려됐어요/)).toBeNull();
+  });
+
+  test("관리자는 학생 인증 없이(none) 모든 화면을 쓴다", async () => {
+    const { router } = renderRoute("/calendar", { me: { ...NONE, is_admin: true } });
+    expect(await within(screen.getByRole("banner")).findByRole("link", { name: "마이페이지" })).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe("/calendar");
   });
 });

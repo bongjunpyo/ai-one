@@ -28,6 +28,16 @@ const curYearOver = (dept: Dept, entryYear: number, curYear: number | null | und
 };
 
 const SCHOOL = { school_id: catalog.school.school_id, name: catalog.school.name };
+// 학생 인증 승인 전(관리자 제외)이면 학교 자료 · 내 자료는 403 — 서버 deps.approved_user와 같은 기준 (C40, 명세 VerificationRequired)
+const canUse = (u: MockUser) => !!u.is_admin || u.verification.status === "approved";
+const GATED = ["/depts", "/depts/*", "/me/events", "/me/events/*", "/me/courses", "/me/progress", "/me/recommendations", "/me/todo", "/me/certs", "/me/certs/*", "/me/activities", "/me/activities/*", "/me/portfolio.pdf"];
+const verificationGate = GATED.map((p) =>
+  http.all(P(p), () => {
+    const u = currentUser();
+    // 로그인 전(401)과 승인 뒤는 다음 핸들러가 그대로 처리한다
+    if (u && !canUse(u)) return err(403, "VERIFICATION_REQUIRED", "학생 인증이 승인된 뒤에 쓸 수 있어요.");
+  }),
+);
 const DOC_TYPES: DocType[] = ["student_card", "enrollment_cert", "admission_letter"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const verifyToken = (purpose: string, email: string) => `mock-verify:${purpose}:${email.toLowerCase()}`;
@@ -92,6 +102,7 @@ function validateEvent(kind: "cert" | "project", b: Partial<EventInput>) {
 }
 
 export const handlers = [
+  ...verificationGate,
   http.get(P("/health"), () => ok({ status: "ok", db: true })),
 
   // ── auth ──
@@ -288,7 +299,9 @@ export const handlers = [
   // 자격증 공통 자료는 로그인 없이(C24 · 서버 deps.optional_user). 로그인 전이면 학교 자료(dept · job → 연결 과목)는 무시한다
   http.get(P("/certs"), ({ request }) => ok({ items: searchCerts(new URL(request.url).searchParams.get("q") ?? "") })),
   http.get(P("/certs/:certId"), ({ request, params }) => {
-    const u = currentUser();
+    // 승인 전이면 로그인 전처럼 학교 자료(연결 과목)를 주지 않는다 (C40 · 서버 optional_approved_user)
+    const me = currentUser();
+    const u = me && canUse(me) ? me : null;
     const url = new URL(request.url);
     const deptId = url.searchParams.get("dept_id");
     let ctx: { dept: ReturnType<typeof getDept>; entryYear: number | null; job: ReturnType<typeof listJobs>[number] | null } = { dept: null, entryYear: null, job: null };

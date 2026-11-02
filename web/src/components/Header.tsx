@@ -1,5 +1,6 @@
 import { NavLink, useNavigate } from "react-router";
 import { useLogout, useMe } from "@/api/queries";
+import { canUseService } from "@/lib/access";
 import { cx } from "@/lib/cx";
 import { Logo } from "./Logo";
 import { Button } from "./ui/Button";
@@ -22,8 +23,8 @@ export function Header() {
   const logout = useLogout();
   const navigate = useNavigate();
   const user = me.data;
-  // 서류를 아직 안 냈으면(C33) 탭을 눌러도 /verify로 돌아오니 로그아웃만 둔다 (Figma 10a)
-  const full = !!user && user.verification.status !== "none";
+  // 학생 인증 승인 전이면 탭을 눌러도 /verify로 돌아오니 로그아웃만 둔다 (C40 · Figma 10a)
+  const full = !!user && canUseService(user);
 
   // 좁은 화면(sm 미만)에서는 두 줄 — 위: 로고 · 버튼, 아래: 탭. sm부터는 한 줄(로고 | 탭 | 버튼)
   return (
