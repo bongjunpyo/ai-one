@@ -10,7 +10,7 @@ info:
     - 모든 경로는 `/api/v1` 아래. 요청·응답은 JSON(UTF-8). 포트폴리오만 PDF.
     - 인증은 httpOnly 쿠키(`access_token` 15분, `refresh_token` 14일). 401 `TOKEN_EXPIRED`면 `POST /auth/refresh` 후 재시도.
     - 게스트 모드 없음(v2 결정 9). `/auth/*` 일부를 뺀 모든 경로는 로그인 필요.
-    - 학생 인증이 승인되기 전(`Me.verification.status` ≠ approved, 관리자 제외)에는 학교 자료 · 내 자료 경로가 403 `VERIFICATION_REQUIRED` (C39).
+    - 학생 인증이 승인되기 전(`Me.verification.status` ≠ approved, 관리자 제외)에는 학교 자료 · 내 자료 경로가 403 `VERIFICATION_REQUIRED` (C40).
       그대로 되는 것: `/auth/*` · `/me`(조회 · 수정 · 탈퇴) · `/me/password` · `/me/verification` · 공개 자격증 `/certs*`(로그인 전과 같이 학교 자료 없음).
     - 학교 섞임 방지: 학교는 항상 세션의 school_id로 정한다. 다른 학교의 dept_id·cert 경로는 404.
       예외는 가입(`POST /auth/signup`) 하나 — 사용자가 고른 `school_id`를 verify 응답의 학교 목록과 대조해 받고, 그 뒤로는 세션 값만 쓴다(C32).
@@ -27,7 +27,7 @@ tags:
   - name: verification
     description: 학생 인증 — 서류 사진 + OCR + 관리자 승인 (C32~C35, 설계 docs/design/2026-10-27-student-verification.md)
   - name: admin
-    description: 관리자 — 학생 인증 승인·반려 · 회원 탈퇴 처리 (users.is_admin, C35 · C40). 화면은 마이페이지 관리자 탭(FE-14)
+    description: 관리자 — 학생 인증 승인·반려 · 회원 탈퇴 처리 (users.is_admin, C35 · C41). 화면은 마이페이지 관리자 탭(FE-14)
   - name: catalog
     description: 학과·직무·로드맵·자격증 (화면 03 로드맵, 04 자격증)
   - name: calendar
@@ -518,7 +518,7 @@ paths:
       summary: 회원 목록 (관리자 · 회원 탈퇴 처리 탭)
       description: |
         최근 가입한 회원부터. 관리자 계정도 목록에 나온다(`is_admin`) — 지울 수는 없다.
-        `q`를 주면 이메일에 그 글자가 들어간 회원만(대소문자 무시). 관리자가 아니면 403 `FORBIDDEN` (C40).
+        `q`를 주면 이메일에 그 글자가 들어간 회원만(대소문자 무시). 관리자가 아니면 403 `FORBIDDEN` (C41).
       parameters:
         - { name: q, in: query, schema: { type: string, minLength: 1, maxLength: 100 }, description: '이메일 일부' }
       responses:
@@ -543,7 +543,7 @@ paths:
       summary: 회원 탈퇴 처리 (관리자)
       description: |
         회원이 직접 탈퇴(`DELETE /me`)한 것과 똑같이 지운다 — 이수 과목 · 일정 · 자격증 입력값 · 학생 인증 기록 · 그 이메일의 인증번호 행(결정 41).
-        그 회원의 로그인(refresh 토큰)도 끊긴다. 메일은 보내지 않는다. 관리자 계정은 지울 수 없다(자기 자신 포함, C40).
+        그 회원의 로그인(refresh 토큰)도 끊긴다. 메일은 보내지 않는다. 관리자 계정은 지울 수 없다(자기 자신 포함, C41).
       parameters:
         - { name: user_id, in: path, required: true, schema: { type: integer } }
       responses:
@@ -711,7 +711,7 @@ paths:
         응시 요건은 판정이 아니라 안내다(명세 기본값 B1): 등급별 공통 경로 문구 + Q-Net '관련학과' 원문.
         로그인 없이도 된다(C24). 이때는 학교 자료를 주지 않는다 — `dept_id`·`entry_year`·`job`을 무시하고 모든 `linked_courses`는 빈 배열.
         로그인했으면 `dept_id`는 세션 학교의 학과여야 한다(아니면 404, 학교 섞임 방지).
-        학생 인증 승인 전(관리자 제외)이면 로그인 전과 같이 학교 자료를 주지 않는다 (C39).
+        학생 인증 승인 전(관리자 제외)이면 로그인 전과 같이 학교 자료를 주지 않는다 (C40).
       security: [ {}, { cookieAuth: [] } ]   # C24: 로그인 없이도 됨(공통 자료). 로그인했으면 세션을 쓴다
       parameters:
         - $ref: '#/components/parameters/CertId'
@@ -1192,7 +1192,7 @@ components:
       description: '`NOT_FOUND` — 없거나 다른 학교·다른 사용자의 것'
       content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
     VerificationRequired:
-      description: '`VERIFICATION_REQUIRED` — 학생 인증 승인 전(관리자 제외). 프론트는 서류 인증 화면(승인 대기 · 반려 · 제출)으로 보낸다 (C39)'
+      description: '`VERIFICATION_REQUIRED` — 학생 인증 승인 전(관리자 제외). 프론트는 서류 인증 화면(승인 대기 · 반려 · 제출)으로 보낸다 (C40)'
       content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
     TooMany:
       description: '`RESEND_TOO_SOON` · `CODE_LOCKED` · `LOGIN_LOCKED` (details.retry_after 초)'
@@ -1252,7 +1252,7 @@ components:
     MyVerification:
       type: object
       description: |
-        내 학생 인증 상태 (C32 · C39). 승인 전에는 서류 인증 화면만 쓴다(C39 — C33 "승인 전에도 그대로 쓴다"를 바꿈, 관리자 제외).
+        내 학생 인증 상태 (C32 · C40). 승인 전에는 서류 인증 화면만 쓴다(C40 — C33 "승인 전에도 그대로 쓴다"를 바꿈, 관리자 제외).
         `none` = 아직 안 냄 · `pending` = 인증 대기(승인 대기 화면만) · `approved` = 인증 완료 · `rejected` = 반려(다시 낼 수 있음, `reject_reason`).
         서류 확인 결과(학교·이름 일치 여부)는 관리자에게만 보인다.
       required: [status, doc_type, submitted_at, decided_at, reject_reason]
@@ -1284,7 +1284,7 @@ components:
 
     AdminUser:
       type: object
-      description: 관리자가 보는 회원 1명 (C40, 회원 탈퇴 처리 탭)
+      description: 관리자가 보는 회원 1명 (C41, 회원 탈퇴 처리 탭)
       required: [user_id, email, name, school, dept, entry_year, verification_status, is_admin, created_at]
       properties:
         user_id: { type: integer }
@@ -1336,7 +1336,7 @@ components:
         name: { type: [string, 'null'], description: '승인된 학생 인증의 이름(C34). 승인 전 null — 화면 인사말("OO 님")에 쓴다', example: 홍길동 }
         school: { $ref: '#/components/schemas/SchoolBrief' }
         verification: { $ref: '#/components/schemas/MyVerification' }
-        is_admin: { type: boolean, description: '관리자 계정(C40). true면 학생 인증 없이 모든 화면을 쓰고, 마이페이지 탭이 설정 · 로그인 승인 · 회원 탈퇴 처리로 바뀐다' }
+        is_admin: { type: boolean, description: '관리자 계정(C41). true면 학생 인증 없이 모든 화면을 쓰고, 마이페이지 탭이 설정 · 로그인 승인 · 회원 탈퇴 처리로 바뀐다' }
         dept: { $ref: '#/components/schemas/Dept' }
         entry_year: { type: integer }
         cur_year: { type: [integer, 'null'] }

@@ -87,10 +87,10 @@
 <tr><td>01 홈·로그아웃</td><td>앱 진입 (소개 페이지)</td><td><span class="GET">GET</span> <code>/me</code> → 401이면 로그아웃 헤더(로고 + 로그인 버튼). 소개 본문은 정적</td></tr>
 <tr><td>01b 로그인 모달</td><td>ID(개인 이메일, C32) · PWD 입력 → 로그인</td><td><span class="POST">POST</span> <code>/auth/login</code></td></tr>
 <tr><td>(가입 — Figma 미제작)</td><td>"회원가입하러가기" → 이메일(개인) → 인증번호 → 비밀번호·학교·학과·입학년도·동의</td><td><span class="POST">POST</span> <code>/auth/email/code</code> → <code>/auth/email/verify</code>(학교·학과·입학년도 목록 같이 옴) → <code>/auth/signup</code>(바로 로그인)</td></tr>
-<tr><td>(서류 인증 — Figma 미제작)</td><td>가입 직후 · <code>Me.verification.status = none</code>이면 매번: 서류 종류 · 이름 · 사진 1장 → 인증 대기. 반려면 사유 보고 다시. <b>승인 전에는 이 화면만</b> — 대기 중이면 승인 대기 화면, 헤더는 로그아웃만(C39)</td><td><span class="POST">POST</span> <code>/me/verification</code>(multipart) · 상태 <span class="GET">GET</span> <code>/me/verification</code> (C32~C34)</td></tr>
-<tr><td>(헤더 · 마이페이지)</td><td>"OO 님 · 학교 인증 완료" 표시. <s>승인 전에도 모든 화면 사용(C33)</s> → 승인 전에는 서류 인증 화면만(C39, 관리자 제외)</td><td><span class="GET">GET</span> <code>/me</code>의 <code>name</code> · <code>verification</code> · <code>is_admin</code></td></tr>
+<tr><td>(서류 인증 — Figma 미제작)</td><td>가입 직후 · <code>Me.verification.status = none</code>이면 매번: 서류 종류 · 이름 · 사진 1장 → 인증 대기. 반려면 사유 보고 다시. <b>승인 전에는 이 화면만</b> — 대기 중이면 승인 대기 화면, 헤더는 로그아웃만(C40)</td><td><span class="POST">POST</span> <code>/me/verification</code>(multipart) · 상태 <span class="GET">GET</span> <code>/me/verification</code> (C32~C34)</td></tr>
+<tr><td>(헤더 · 마이페이지)</td><td>"OO 님 · 학교 인증 완료" 표시. <s>승인 전에도 모든 화면 사용(C33)</s> → 승인 전에는 서류 인증 화면만(C40, 관리자 제외)</td><td><span class="GET">GET</span> <code>/me</code>의 <code>name</code> · <code>verification</code> · <code>is_admin</code></td></tr>
 <tr><td rowspan="2">(마이페이지 · 관리자 탭 — FE-14)</td><td>로그인 승인: 대기 · 승인 · 반려 목록 → 가린 사진 · 학교/이름 일치 → 승인 · 반려(사유)</td><td><span class="GET">GET</span> <code>/admin/verifications</code> · <code>/admin/verifications/{id}/image</code> · <span class="POST">POST</span> <code>…/approve</code> · <code>…/reject</code> (C35)</td></tr>
-<tr><td>회원 탈퇴 처리: 이메일로 찾기 → 회원 탈퇴시키기(이메일 다시 입력해 확인). 관리자 계정은 못 지움</td><td><span class="GET">GET</span> <code>/admin/users?q=</code> · <span class="DELETE">DELETE</span> <code>/admin/users/{id}</code> (C40)</td></tr>
+<tr><td>회원 탈퇴 처리: 이메일로 찾기 → 회원 탈퇴시키기(이메일 다시 입력해 확인). 관리자 계정은 못 지움</td><td><span class="GET">GET</span> <code>/admin/users?q=</code> · <span class="DELETE">DELETE</span> <code>/admin/users/{id}</code> (C41)</td></tr>
 <tr><td>02 홈·로그인</td><td>헤더: 로드맵·자격증·캘린더 탭, 마이페이지, 로그아웃</td><td><span class="GET">GET</span> <code>/me</code> · 로그아웃 <span class="POST">POST</span> <code>/auth/logout</code></td></tr>
 <tr><td rowspan="4">03a/03b 로드맵</td><td>진입 — 내 학과·내 직무가 미리 선택됨</td><td><span class="GET">GET</span> <code>/me</code> · <span class="GET">GET</span> <code>/depts</code> · <span class="GET">GET</span> <code>/depts/{dept_id}/jobs</code></td></tr>
 <tr><td>학과 선택 → 직무 선택</td><td><span class="GET">GET</span> <code>/depts/{dept_id}/jobs</code> → <span class="GET">GET</span> <code>/depts/{dept_id}/roadmap?job=</code></td></tr>
@@ -113,7 +113,7 @@
 <tr><td>401 처리</td><td><code>/auth/*</code> 밖의 401(<code>TOKEN_EXPIRED</code>·<code>UNAUTHENTICATED</code> 둘 다) → <code>POST /auth/refresh</code> 한 번(동시 요청도 한 번, C15) → 원래 요청 재시도. refresh도 401이면 소개 페이지 + 로그인 모달. <code>UNAUTHENTICATED</code>도 시도하는 이유: access 쿠키 <code>Max-Age</code>가 토큰 수명(15분)과 같으면 만료 순간 브라우저가 쿠키를 지워 서버는 <code>TOKEN_EXPIRED</code> 대신 <code>UNAUTHENTICATED</code>를 본다 (errata 10-21, FE-02)</td></tr>
 <tr><td>로그인 없이 되는 것</td><td><code>/auth/*</code>(로그아웃 제외) · <code>/health</code> · <b>자격증 공통 자료</b> <code>GET /certs</code> · <code>/certs/{cert_id}</code> · <code>/certs/{cert_id}/rounds</code>(C24, 10-20). 로그인 전 상세에는 학교 자료("이 학과 관련 과목")가 없다 — <code>linked_courses</code> 빈 배열. 학과·로드맵·학과 안내 자격·캘린더·내 정보는 로그인 후(게스트 모드 없음, v2 결정 9)</td></tr>
 <tr><td>학교 섞임 방지</td><td>학교는 항상 세션의 <code>school_id</code>. 요청에 학교 값을 받지 않음 — 예외는 가입(<code>/auth/signup</code>)의 <code>school_id</code> 하나(verify 응답 학교 목록과 대조, C32). 다른 학교 <code>dept_id</code>·다른 사람 <code>event_id</code>는 404(존재 여부도 숨김)</td></tr>
-<tr><td>승인 전 사용 (C39)</td><td>학생 인증이 승인되기 전(<code>Me.verification.status</code> ≠ approved)에는 학교 자료 · 내 자료 경로(<code>/depts*</code> · <code>/me/events*</code> · <code>/me/courses</code> · <code>/me/progress</code> · <code>/me/recommendations</code> · <code>/me/todo</code> · <code>/me/certs*</code> · <code>/me/activities*</code> · <code>/me/portfolio.pdf</code>)가 403 <code>VERIFICATION_REQUIRED</code>. 그대로 되는 것: <code>/auth/*</code> · <code>/me</code>(조회 · 수정 · 탈퇴) · <code>/me/password</code> · <code>/me/verification</code> · 공개 자격증 <code>/certs*</code>(로그인 전과 같이 학교 자료 없음). <b>관리자(<code>Me.is_admin</code>)는 학생 인증 없이 모두 쓴다</b>(C40). 화면은 승인 전이면 어느 경로든 서류 인증 화면으로 보낸다</td></tr>
+<tr><td>승인 전 사용 (C40)</td><td>학생 인증이 승인되기 전(<code>Me.verification.status</code> ≠ approved)에는 학교 자료 · 내 자료 경로(<code>/depts*</code> · <code>/me/events*</code> · <code>/me/courses</code> · <code>/me/progress</code> · <code>/me/recommendations</code> · <code>/me/todo</code> · <code>/me/certs*</code> · <code>/me/activities*</code> · <code>/me/portfolio.pdf</code>)가 403 <code>VERIFICATION_REQUIRED</code>. 그대로 되는 것: <code>/auth/*</code> · <code>/me</code>(조회 · 수정 · 탈퇴) · <code>/me/password</code> · <code>/me/verification</code> · 공개 자격증 <code>/certs*</code>(로그인 전과 같이 학교 자료 없음). <b>관리자(<code>Me.is_admin</code>)는 학생 인증 없이 모두 쓴다</b>(C41). 화면은 승인 전이면 어느 경로든 서류 인증 화면으로 보낸다</td></tr>
 <tr><td>날짜 · 기간</td><td>날짜 <code>YYYY-MM-DD</code>. 기간은 <code>{"start","end"}</code>이고 <b>end 포함</b>. DB <code>daterange</code>는 <code>[start, end+1)</code>이라 변환은 서버가 함</td></tr>
 <tr><td>빈 값</td><td>필드는 빼지 않고 <code>null</code>로 줌(스키마의 required 목록 = 항상 오는 키). 목록은 빈 배열</td></tr>
 <tr><td>목록 크기</td><td>페이지네이션 없음 — 학과 수십, 학과 과목 수십, 자격 수십 규모. 캘린더만 최대 92일</td></tr>
@@ -141,9 +141,9 @@
 <tr><td>400</td><td class="m">RANGE_TOO_LONG · UNKNOWN_COURSE</td><td>캘린더 조회 92일 초과 · 없는 course_id</td></tr>
 <tr><td>401</td><td class="m">UNAUTHENTICATED · TOKEN_EXPIRED · REFRESH_INVALID</td><td>쿠키 없음 · access 만료 · refresh 만료/폐기</td></tr>
 <tr><td>401</td><td class="m">INVALID_CREDENTIALS · VERIFY_TOKEN_INVALID</td><td>이메일·비밀번호 틀림(어느 쪽인지 안 알려 줌) · 인증 토큰 만료/위조</td></tr>
-<tr><td>403</td><td class="m">FORBIDDEN · VERIFICATION_REQUIRED</td><td>관리자 경로인데 관리자 아님 (C35) · 학생 인증 승인 전에 학교 자료 · 내 자료 경로 (C39). <s>SCHOOL_PREPARING</s>은 C32로 폐지 — 준비 중 학교는 가입 학교 목록에 안 나옴</td></tr>
+<tr><td>403</td><td class="m">FORBIDDEN · VERIFICATION_REQUIRED</td><td>관리자 경로인데 관리자 아님 (C35) · 학생 인증 승인 전에 학교 자료 · 내 자료 경로 (C40). <s>SCHOOL_PREPARING</s>은 C32로 폐지 — 준비 중 학교는 가입 학교 목록에 안 나옴</td></tr>
 <tr><td>404</td><td class="m">NOT_FOUND</td><td>없거나 내 것이 아님</td></tr>
-<tr><td>409</td><td class="m">EMAIL_TAKEN · VERIFICATION_EXISTS · ALREADY_DECIDED · CANNOT_DELETE_ADMIN</td><td>이미 가입한 이메일 · 이미 인증 대기 중이거나 완료 · 이미 승인·반려한 요청 · 관리자 계정은 탈퇴 처리 못 함 (C40)</td></tr>
+<tr><td>409</td><td class="m">EMAIL_TAKEN · VERIFICATION_EXISTS · ALREADY_DECIDED · CANNOT_DELETE_ADMIN</td><td>이미 가입한 이메일 · 이미 인증 대기 중이거나 완료 · 이미 승인·반려한 요청 · 관리자 계정은 탈퇴 처리 못 함 (C41)</td></tr>
 <tr><td>410</td><td class="m">CODE_EXPIRED</td><td>인증번호 3분 지남 (C30)</td></tr>
 <tr><td>413</td><td class="m">FILE_TOO_LARGE</td><td>서류 사진 10MB 초과</td></tr>
 <tr><td>422</td><td class="m">AI_UNSAFE_OUTPUT</td><td>AI 결과에 원문에 없는 사실이 생김(2부)</td></tr>
@@ -205,7 +205,7 @@
 <tr><td class="m GET">GET</td><td class="m">/admin/verifications/{id}/image</td><td>가린 서류 사진 (결정 뒤 404)</td><td>관리자</td><td>🔒</td></tr>
 <tr><td class="m POST">POST</td><td class="m">/admin/verifications/{id}/approve</td><td>승인 → 이름 · 인증 시각 기록, 사진 삭제, 결과 메일</td><td>관리자</td><td>🔒</td></tr>
 <tr><td class="m POST">POST</td><td class="m">/admin/verifications/{id}/reject</td><td>반려(사유) → 사진 삭제, 결과 메일</td><td>관리자</td><td>🔒</td></tr>
-<tr><td class="m GET">GET</td><td class="m">/admin/users?q=</td><td>회원 목록 · 이메일로 찾기 (관리자, C40)</td><td>관리자</td><td>🔒</td></tr>
+<tr><td class="m GET">GET</td><td class="m">/admin/users?q=</td><td>회원 목록 · 이메일로 찾기 (관리자, C41)</td><td>관리자</td><td>🔒</td></tr>
 <tr><td class="m DELETE">DELETE</td><td class="m">/admin/users/{id}</td><td>회원 탈퇴 처리 — <code>DELETE /me</code>와 같이 전부 삭제, 관리자 계정은 409</td><td>관리자</td><td>🔒</td></tr>
 <tr><td class="m GET">GET</td><td class="m">/depts</td><td>학과 목록</td><td>03·04</td><td>🔒</td></tr>
 <tr><td class="m GET">GET</td><td class="m">/depts/{dept_id}/jobs</td><td>학과의 직무(인재양성유형)</td><td>03·04</td><td>🔒</td></tr>
