@@ -16,9 +16,6 @@ METHODS = ("get", "post", "put", "patch", "delete")
 PENDING = {
     ("GET", "/me/recommendations"),
     ("GET", "/me/todo"),
-    ("GET", "/me/certs"),
-    ("PUT", "/me/certs/{cert_id}"),
-    ("DELETE", "/me/certs/{cert_id}"),
     ("GET", "/me/activities"),
     ("POST", "/me/activities"),
     ("PATCH", "/me/activities/{activity_id}"),

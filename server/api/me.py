@@ -1,7 +1,7 @@
 """/me — 내 정보 조회 · 수정 · 탈퇴 · 비밀번호 변경 (명세 me 태그 4경로, 계획서 BE-05)
 + 이수 과목 · 졸업요건 진행률 · 내 자격증 상태 (progress · my-certs 태그, 계획서 BE-09)."""
 
-from datetime import datetime
+from datetime import date, datetime
 from typing import Literal
 
 from fastapi import APIRouter, Depends, Response
@@ -11,11 +11,12 @@ from sqlalchemy.orm import Session
 
 from server.core import security
 from server.core.cookies import clear_session_cookies
-from server.core.deps import current_user, get_db, get_settings, now_dep
+from server.core.deps import current_user, get_db, get_settings, now_dep, today_dep
 from server.core.errors import ApiError
 from server.core.settings import Settings
 from server.db.models import EmailVerification, User
 from server.services import auth as auth_svc
+from server.services import my_certs as my_certs_svc
 from server.services import progress as progress_svc
 from server.services.me import me_of, update_me
 
@@ -50,6 +51,14 @@ class UserCourseIn(BaseModel):
 
 class CoursesIn(BaseModel):
     items: list[UserCourseIn] = Field(max_length=300)
+
+
+class UserCertIn(BaseModel):
+    status: Literal["interested", "preparing", "registered", "written_passed", "acquired"]
+    target_round_id: int | None = None
+    acquired_on: date | None = None
+    score: int | None = None
+    score_expires_on: date | None = None
 
 
 @router.get("", operation_id="getMe")
@@ -111,3 +120,25 @@ def replace_my_courses(body: CoursesIn, user: User = Depends(current_user), db: 
 @router.get("/progress", operation_id="getProgress", tags=["progress"])
 def get_progress(user: User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
     return progress_svc.grad_progress(db, user)
+
+
+# ── BE-09 내 자격증 상태 ─────────────────────────────────
+
+@router.get("/certs", operation_id="listMyCerts", tags=["my-certs"])
+def list_my_certs(user: User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
+    return {"items": my_certs_svc.list_my_certs(db, user)}
+
+
+@router.put("/certs/{cert_id}", operation_id="putMyCert", tags=["my-certs"])
+def put_my_cert(cert_id: str, body: UserCertIn, user: User = Depends(current_user), db: Session = Depends(get_db),
+                now: datetime = Depends(now_dep), today: date = Depends(today_dep)) -> dict:
+    out = my_certs_svc.put_my_cert(db, user, cert_id, body.model_dump(), now, today)
+    db.commit()
+    return out
+
+
+@router.delete("/certs/{cert_id}", operation_id="deleteMyCert", tags=["my-certs"], status_code=204)
+def delete_my_cert(cert_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)) -> Response:
+    my_certs_svc.delete_my_cert(db, user, cert_id)
+    db.commit()
+    return Response(status_code=204)

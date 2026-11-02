@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from pipeline.normalize import norm
+from server.core.errors import ApiError
 from server.db.models import (Certification, CertAlias, Course, CourseExamSubjectLink, Curriculum, Department,
                               DeptProfileCert, ExamSubject, GradeEligibility, User, UserCert)
 from server.services.jobs import job_key
@@ -18,6 +19,13 @@ from server.services.rounds import next_round, round_out, rounds_for_cert
 GRADE_ORDER = {"기능사": 0, "산업기사": 1, "기사": 2, "기능장": 3, "기술사": 4}
 NO_PROFILE_NOTE = "학과 소개 페이지가 없어 안내 자격이 없어요"
 SEARCH_LIMIT = 20
+
+
+def cert_or_404(db: Session, cert_id: str) -> Certification:
+    cert = db.get(Certification, cert_id)
+    if cert is None:
+        raise ApiError(404, "NOT_FOUND", "찾을 수 없습니다.")
+    return cert
 
 
 def _is_qnet(cert: Certification) -> bool:

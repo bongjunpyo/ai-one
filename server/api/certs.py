@@ -11,20 +11,13 @@ from sqlalchemy.orm import Session
 
 from server.core.deps import current_user, get_db, optional_user, today_dep
 from server.core.errors import ApiError
-from server.db.models import Certification, User
+from server.db.models import User
 from server.services.catalog import get_dept_or_404, resolve_curriculum
-from server.services.certs import cert_detail, dept_cert_cards, search_certs
+from server.services.certs import cert_detail, cert_or_404, dept_cert_cards, search_certs
 from server.services.jobs import find_job
 from server.services.rounds import round_out, rounds_for_cert
 
 router = APIRouter(tags=["catalog"])
-
-
-def _cert_or_404(db: Session, cert_id: str) -> Certification:
-    cert = db.get(Certification, cert_id)
-    if cert is None:
-        raise ApiError(404, "NOT_FOUND", "찾을 수 없습니다.")
-    return cert
 
 
 @router.get("/depts/{dept_id}/certs", operation_id="listDeptCerts")
@@ -50,7 +43,7 @@ def cert(cert_id: str, dept_id: str | None = None, entry_year: int | None = None
          job: str | None = Query(default=None, max_length=200), year: int | None = None,
          user: User | None = Depends(optional_user), db: Session = Depends(get_db),
          today: date = Depends(today_dep)) -> dict:
-    c = _cert_or_404(db, cert_id)
+    c = cert_or_404(db, cert_id)
     cur, key = None, None
     if user is not None and dept_id:
         dept = get_dept_or_404(db, user, dept_id)
@@ -66,6 +59,6 @@ def cert(cert_id: str, dept_id: str | None = None, entry_year: int | None = None
 @router.get("/certs/{cert_id}/rounds", operation_id="listCertRounds")
 def cert_rounds(cert_id: str, year: int | None = None, upcoming: bool = False, db: Session = Depends(get_db),
                 today: date = Depends(today_dep)) -> dict:
-    c = _cert_or_404(db, cert_id)
+    c = cert_or_404(db, cert_id)
     rounds = rounds_for_cert(db, c, [year] if year is not None else None, upcoming, today)
     return {"cert_id": c.cert_id, "items": [round_out(r, today) for r in rounds]}
