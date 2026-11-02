@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { dotClass } from "@/components/EventChip";
 import { dayTitle, daysBetween, md } from "@/lib/calendar";
 import { cx } from "@/lib/cx";
+import { singleStage } from "@/lib/stages";
 
 // Figma 05 옆 패널 — 고른 날에 걸친 일정(기간이 덮거나 그날이 응시일 · 마감일). 연필은 수정 창(FE-09), 휴지통은 그 자리에서 한 번 더 묻는다.
 type Props = {
@@ -16,9 +17,10 @@ type Props = {
   onEdit: (e: CalendarEvent) => void;
 };
 
-/** "국가기술자격 기사 (2026년도 제3회)" → "2026년도 제3회 · 실기" */
-export function roundText(r: NonNullable<CalendarEvent["round"]>) {
+/** "국가기술자격 기사 (2026년도 제3회)" → "2026년도 제3회 · 실기". 단계가 하나뿐인 시험(#74)의 회차는 "2026년 제582회"만 */
+export function roundText(r: NonNullable<CalendarEvent["round"]>, single = false) {
   const label = r.label.match(/\((\d{4}년도? 제\d+회)\)/)?.[1] ?? r.label;
+  if (single && r.phase === "written") return label;
   return `${label} · ${r.phase === "written" ? "필기" : "실기"}`;
 }
 
@@ -96,7 +98,7 @@ function EventItem({ e, date, today, onEdit, onDelete }: { e: CalendarEvent; dat
             </span>
           )}
         </p>
-        {cert && <p className="text-[12px] text-muted">{e.round ? roundText(e.round) : "회차 없이 직접 입력"}</p>}
+        {cert && <p className="text-[12px] text-muted">{e.round ? roundText(e.round, singleStage(e.cert)) : "회차 없이 직접 입력"}</p>}
         {e.memo && <p className="truncate text-[12px] text-ink/80">메모 · {e.memo}</p>}
       </div>
       <span className="flex shrink-0 gap-0.5 text-muted">

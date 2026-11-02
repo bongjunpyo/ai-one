@@ -103,4 +103,27 @@ describe("상세 (04)", () => {
     expect(box.getByText("필기 원서접수").nextSibling).toHaveTextContent("1.12 (월) ~ 1.15 (목)");
     expect(screen.getByRole("link", { name: "캘린더에 추가" })).toHaveAttribute("href", expect.stringContaining("round_id=1038"));
   });
+
+  test("단계가 하나뿐인 시험(#74) — '필기' 없이 원서접수 · 추가접수 · 시험, 점수로 보는 시험은 성적 발표", () => {
+    const toeic = {
+      ...detail, cert_id: "lang-toeic", name: "토익", grade: null, kind: "score" as const, ladder: [],
+      rounds: [{
+        round_id: 9001, impl_year: 2026, impl_seq: 582, label: "TOEIC 정기시험 (2026년 제582회)", status: "open" as const,
+        written_reg: { start: "2026-09-21", end: "2026-10-26" }, written_reg_extra: { start: "2026-10-28", end: "2026-11-05" },
+        written_exam: { start: "2026-11-08", end: "2026-11-08" }, written_pass: "2026-11-17",
+        practical_reg: null, practical_exam: null, practical_pass: null,
+      }],
+    };
+    const { unmount } = renderDetail({ detail: toeic });
+    const box = within(screen.getByRole("region", { name: "접수 일정" }));
+    expect(box.getByText("원서접수").nextSibling).toHaveTextContent("9.21 (월) ~ 10.26 (월)");
+    expect(box.getByText("추가접수")).toBeInTheDocument();
+    expect(box.getByText("시험")).toBeInTheDocument();
+    expect(box.getByText("성적 발표")).toBeInTheDocument();
+    expect(box.queryByText(/필기|실기/)).toBeNull();
+    unmount();
+    // 합격으로 보는 시험(ADsP)은 합격 발표
+    renderDetail({ detail: { ...toeic, name: "ADsP", kind: "exam" } });
+    expect(within(screen.getByRole("region", { name: "접수 일정" })).getByText("합격 발표")).toBeInTheDocument();
+  });
 });

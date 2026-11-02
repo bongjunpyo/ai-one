@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import type { CertDetail } from "@/api/types";
 import { cx } from "@/lib/cx";
+import { singleStage } from "@/lib/stages";
 import { EligibilityBlock } from "./EligibilityBlock";
 import { defaultRound, issuerOf, qnetUrl, sourceKind } from "./format";
 import { RoundsBlock } from "./RoundsBlock";
@@ -81,7 +82,7 @@ export function CertDetailPanel({ detail: d, loggedIn, onLadder, today = new Dat
       <div className="mt-5 grid gap-4 lg:grid-cols-3">
         <EligibilityBlock e={d.eligibility} />
         <SubjectsBlock subjects={d.subjects} loggedIn={loggedIn} />
-        <RoundsBlock rounds={d.rounds} selected={round} onSelect={setRoundId} today={today} />
+        <RoundsBlock rounds={d.rounds} selected={round} onSelect={setRoundId} today={today} single={singleStage(d, d.rounds)} score={d.kind === "score"} />
       </div>
     </section>
   );

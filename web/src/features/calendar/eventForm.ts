@@ -27,8 +27,8 @@ function regStatus(windows: (DateRange | null)[], today: string): RegStatus {
   return ws.some((w) => today < w.start) ? "upcoming" : "closed";
 }
 
-/** 회차 → 필기 · 실기 한 줄씩. 시험(시험일이 없으면 접수)이 끝난 단계는 뺀다. */
-export function phaseOptions(rounds: Round[], today: string): PhaseOption[] {
+/** 회차 → 필기 · 실기 한 줄씩. 시험(시험일이 없으면 접수)이 끝난 단계는 뺀다. 단계가 하나뿐인 시험(single, #74)은 회차 이름만. */
+export function phaseOptions(rounds: Round[], today: string, single = false): PhaseOption[] {
   return rounds.flatMap((r) =>
     (["written", "practical"] as const).flatMap((phase) => {
       const reg = (phase === "written" ? r.written_reg : r.practical_reg) ?? null;
@@ -36,7 +36,8 @@ export function phaseOptions(rounds: Round[], today: string): PhaseOption[] {
       const exam = (phase === "written" ? r.written_exam : r.practical_exam) ?? null;
       const last = exam?.end ?? reg?.end;
       if (!last || last < today) return [];
-      return [{ round_id: r.round_id, phase, year: r.impl_year, label: `${roundName(r.label)} · ${phaseName(phase)}`, reg, regExtra, exam, status: regStatus([reg, regExtra], today) }];
+      const label = single ? roundName(r.label) : `${roundName(r.label)} · ${phaseName(phase)}`;
+      return [{ round_id: r.round_id, phase, year: r.impl_year, label, reg, regExtra, exam, status: regStatus([reg, regExtra], today) }];
     }),
   );
 }
@@ -85,16 +86,17 @@ export function validate(f: Form, round?: PhaseOption): FormErrors {
   return e;
 }
 
-/** 일정 이름 — 프로젝트는 입력값, 자격증은 직접 적은 이름 · "{자격증} 실기" · "{자격증} 준비"(서버 기본값과 같음) */
-function titleOf(f: Form) {
+/** 일정 이름 — 프로젝트는 입력값, 자격증은 직접 적은 이름 · "{자격증} 실기" · "{자격증} 준비"(서버 기본값과 같음). 단계가 하나뿐인 시험은 "{자격증} 시험"(#74) */
+function titleOf(f: Form, single: boolean) {
   if (f.kind === "project") return f.title.trim();
   const c = f.cert!;
   if (c.cert_id === null) return c.name.trim();
-  return `${c.name} ${f.round ? phaseName(f.round.phase) : "준비"}`;
+  if (!f.round) return `${c.name} 준비`;
+  return `${c.name} ${single && f.round.phase === "written" ? "시험" : phaseName(f.round.phase)}`;
 }
 
-export function toInput(f: Form): EventInput {
-  const base = { title: titleOf(f), period: f.start && f.end ? { start: f.start, end: f.end } : null, key_date: f.key || null, memo: f.memo.trim() || null };
+export function toInput(f: Form, single = false): EventInput {
+  const base = { title: titleOf(f, single), period: f.start && f.end ? { start: f.start, end: f.end } : null, key_date: f.key || null, memo: f.memo.trim() || null };
   if (f.kind === "project") return { kind: "project", ...base };
   return { kind: "cert", ...base, cert_id: f.cert!.cert_id, round_id: f.round?.round_id ?? null, round_phase: f.round?.phase ?? null };
 }
@@ -102,8 +104,8 @@ export function toInput(f: Form): EventInput {
 const PATCH_KEYS = ["title", "cert_id", "round_id", "round_phase", "period", "key_date", "memo"] as const;
 
 /** 수정은 바뀐 칸만(계획서 FE-09). 자격증 · 회차를 그대로 두면 일정 이름도 보내지 않는다 — 사용자가 붙인 이름을 지키려고. */
-export function toPatch(before: Form, after: Form): EventPatch {
-  const a = toInput(before) as Record<string, unknown>;
-  const b = toInput(after) as Record<string, unknown>;
+export function toPatch(before: Form, after: Form, single = false): EventPatch {
+  const a = toInput(before, single) as Record<string, unknown>;
+  const b = toInput(after, single) as Record<string, unknown>;
   return Object.fromEntries(PATCH_KEYS.filter((k) => JSON.stringify(a[k] ?? null) !== JSON.stringify(b[k] ?? null)).map((k) => [k, b[k] ?? null])) as EventPatch;
 }
