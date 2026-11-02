@@ -2,7 +2,7 @@
 
 - 작성 2026-11-02 · 요청 dj(이동제) · 결정 jp(봉준표) 승인 필요 · 정리 Claude
 - 상태: **초안 — jp 승인 전**. 명세 정본은 `docs/api/openapi.yaml`. 이 문서와 다르면 yaml이 맞다
-- 결정 번호: 계획서에 **C39**(C33 변경) · **C40**(C35 보충)으로 기록 (§2)
+- 결정 번호: 계획서에 **C40**(C33 변경) · **C41**(C35 보충)으로 기록 (§2)
 - 앞 설계: [학생 인증 2026-10-27](2026-10-27-student-verification.md) (C32~C35)
 
 ## 1. 왜 바꾸나
@@ -16,8 +16,8 @@
 
 | # | 주제 | 결정 | 바뀌는 것 |
 |---|---|---|---|
-| C39 | 승인 전 사용 막기 | 학생 인증이 승인되기 전(`none` · `pending` · `rejected`)에는 **서류 인증 화면만** 쓴다. 서버가 학교 자료 · 내 자료 API를 403 `VERIFICATION_REQUIRED`로 막고, 화면은 어느 경로든 `/verify`로 보낸다. 헤더는 로고와 로그아웃만. 관리자는 해당 없음 | C33을 바꿈. FE-13 가드 · 배너 · 대기 문구 |
-| C40 | 관리자 계정 · 관리자 탭 · 회원 탈퇴 처리 | 관리자 = `users.is_admin`(C35 그대로). 관리자 계정은 학생 가입이 아니라 **Pi 명령어로 만든다**(이메일 인증 · 서류 인증 없음). 로그인 창은 학생과 같고, `Me.is_admin`으로 화면이 갈린다. 관리자도 로드맵 · 자격증 · 캘린더를 학생 화면 그대로 쓰고(계정의 학과 기준), **마이페이지 탭만 설정 · 로그인 승인 · 회원 탈퇴 처리**로 바뀐다. 관리자는 회원을 탈퇴시킬 수 있다(`DELETE /me`와 같은 삭제). 관리자 계정은 지울 수 없고, 관리자 마이페이지에는 탈퇴 카드가 없다 | C35 "관리자 화면은 11-06 뒤" → FE-14. 명세 admin에 2경로 |
+| C40 | 승인 전 사용 막기 | 학생 인증이 승인되기 전(`none` · `pending` · `rejected`)에는 **서류 인증 화면만** 쓴다. 서버가 학교 자료 · 내 자료 API를 403 `VERIFICATION_REQUIRED`로 막고, 화면은 어느 경로든 `/verify`로 보낸다. 헤더는 로고와 로그아웃만. 관리자는 해당 없음 | C33을 바꿈. FE-13 가드 · 배너 · 대기 문구 |
+| C41 | 관리자 계정 · 관리자 탭 · 회원 탈퇴 처리 | 관리자 = `users.is_admin`(C35 그대로). 관리자 계정은 학생 가입이 아니라 **Pi 명령어로 만든다**(이메일 인증 · 서류 인증 없음). 로그인 창은 학생과 같고, `Me.is_admin`으로 화면이 갈린다. 관리자도 로드맵 · 자격증 · 캘린더를 학생 화면 그대로 쓰고(계정의 학과 기준), **마이페이지 탭만 설정 · 로그인 승인 · 회원 탈퇴 처리**로 바뀐다. 관리자는 회원을 탈퇴시킬 수 있다(`DELETE /me`와 같은 삭제). 관리자 계정은 지울 수 없고, 관리자 마이페이지에는 탈퇴 카드가 없다 | C35 "관리자 화면은 11-06 뒤" → FE-14. 명세 admin에 2경로 |
 
 ## 3. 사용자 흐름
 
@@ -47,11 +47,11 @@ HTML 시안은 dj가 11-02에 승인했다. 지금 사이트 디자인(토큰 `w
 ## 5. 서버 (BE-13, jp)
 
 - `Me.is_admin` 추가(`users.is_admin` 그대로, 마이그레이션 없음).
-- **승인 전 차단(C39)**: 아래 경로는 `is_admin`도 아니고 승인된 인증도 없으면 403 `VERIFICATION_REQUIRED`.
+- **승인 전 차단(C40)**: 아래 경로는 `is_admin`도 아니고 승인된 인증도 없으면 403 `VERIFICATION_REQUIRED`.
   `/depts*` · `/me/events*` · `/me/courses` · `/me/progress` · `/me/recommendations` · `/me/todo` · `/me/certs*` · `/me/activities*` · `/me/portfolio.pdf` (뒤에 생길 `/chat`도 같은 규칙을 따를지는 BE-11 명세에서 정한다).
   그대로 되는 것: `/auth/*` · `GET/PATCH/DELETE /me` · `PUT /me/password` · `/me/verification` · 공개 자격증 `/certs*`. 단, 승인 전 사용자에게는 로그인 전과 같이 학교 자료(`linked_courses`)를 주지 않는다.
   "승인됨"의 판단은 `users.verified_at IS NOT NULL`로 충분하다(승인 때 기록, C35).
-- **관리자 계정 만들기(C40)**: Pi 명령어 하나를 더 둔다. 예 `python -m server.admin create <email> --dept <dept_id> --entry-year <연도>` — 비밀번호는 입력창(`getpass`)으로 받아 터미널 기록에 남기지 않는다. 이메일 인증 · 서류 인증 없이 `is_admin = true`, 동의 시각 = 만든 시각. 학교 메일이 아니어도 된다. 기존 `grant`는 그대로 둔다. 이름 · 옵션은 jp가 정한다.
+- **관리자 계정 만들기(C41)**: Pi 명령어 하나를 더 둔다. 예 `python -m server.admin create <email> --dept <dept_id> --entry-year <연도>` — 비밀번호는 입력창(`getpass`)으로 받아 터미널 기록에 남기지 않는다. 이메일 인증 · 서류 인증 없이 `is_admin = true`, 동의 시각 = 만든 시각. 학교 메일이 아니어도 된다. 기존 `grant`는 그대로 둔다. 이름 · 옵션은 jp가 정한다.
 - **`GET /admin/users?q=`**: 최근 가입한 회원부터. `q`는 이메일 부분 일치(대소문자 무시). 응답 `AdminUser` — 이름은 승인된 이름만, 상태는 `Me.verification.status`와 같은 계산.
 - **`DELETE /admin/users/{user_id}`**: `DELETE /me`와 같은 삭제 함수를 쓴다(결정 41 — 연결 행 CASCADE + 같은 이메일의 `email_verifications`, refresh 토큰 폐기). 관리자 계정이면 409 `CANNOT_DELETE_ADMIN`, 없으면 404. 메일은 보내지 않는다.
 - 로그에 이메일 · 이름을 남기지 않는다(결정 41, 명령어 `list`와 같은 원칙). 삭제 로그는 `user_id`만.

@@ -29,7 +29,7 @@ PENDING = {
     ("POST", "/me/activities/draft"),
     ("POST", "/me/activities/{activity_id}/polish"),
     ("POST", "/me/portfolio.pdf"),
-    ("GET", "/admin/users"),                                      # 관리자 회원 탈퇴 처리 C40 (BE-13)
+    ("GET", "/admin/users"),                                      # 관리자 회원 탈퇴 처리 C41 (BE-13)
     ("DELETE", "/admin/users/{user_id}"),
 }
 

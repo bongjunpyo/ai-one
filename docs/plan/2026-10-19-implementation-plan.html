@@ -197,7 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <!-- ───────────────────────── 2 -->
 <h2 id="decisions">2. 범위와 결정</h2>
-<h3>오늘(10-19) 정한 것 C1~C20 · 10-20~11-02 추가 C21~C40</h3>
+<h3>오늘(10-19) 정한 것 C1~C20 · 10-20~11-02 추가 C21~C41</h3>
 <p class="small">C1~C9는 dj가 답한 것, C10~C18은 계획을 짜며 정한 기본값입니다. 기본값에 이의가 있으면 PR 코멘트로 바꿉니다.</p>
 <div class="tbl"><table>
 <tr><th>#</th><th>주제</th><th>결정</th><th>영향</th></tr>
@@ -233,14 +233,14 @@ document.addEventListener("DOMContentLoaded", () => {
 <tr><td>C30</td><td>인증 규칙</td><td>비밀번호에 <b>특수문자</b> <code>!@#$%^&amp;*</code> 중 1개 이상 추가(8~64자 · 영문 · 숫자 유지, 목록 밖 기호는 거부) · 인증번호 유효 <b>10분 → 3분</b>(재발송 60초 · 5회 실패 15분 잠금은 그대로) · SMTP 없을 때 인증번호를 로그에 찍는 건 개발·테스트만, 운영은 503 <code>MAIL_UNAVAILABLE</code>(결정 41 — 로그에 인증번호 금지). 비밀번호에 쓸 수 있는 문자는 영문·숫자·<code>!@#$%^&amp;*</code>뿐</td><td>BE-03, BE-04, FE-04(가입) · FE-05(재설정·변경), 명세 <code>/auth/email/code</code> · <code>/auth/signup</code>. jp 10-26</td></tr>
 <tr><td>C31</td><td>학년 범위</td><td>학년 수는 <b>학과 · 입학년도별</b>: <code>Dept.years_by_entry_year[entry_year]</code> = max(수업연한, 그 교육과정 과목의 최대 학년). 가입·설정의 "지금 학년" 선택지, 서버 <code>cur_year</code> 검사(가입 · <code>PATCH /me</code>), 로드맵 학기 범위가 같은 값. 학제가 바뀐 학과 대응 — 드론정보공학과는 지금 2년제지만 2024 교육과정은 3학년까지(PR #47 dj 질문, (a)안)</td><td>BE-04 · BE-05 · BE-06(필드 · 검사), FE-04 · FE-05(선택지), 명세 <code>Dept</code>. jp 10-26</td></tr>
 <tr><td>C32</td><td>학생 인증 (C20 · A1 변경)</td><td><b>학교 메일 인증 폐지 → 서류 사진 + OCR + 관리자 승인</b>(에브리타임 방식). 로그인 아이디 = <b>개인 이메일</b>(인증번호로 본인 메일 확인 — 재설정에 필요). 학교는 가입 때 고른다(11-06까지 명지 하나), 바꾸려면 탈퇴 후 재가입. 서류 = 학생증 · 재학증명서 · 합격증 사진 1장. OCR = PaddleOCR PP-OCRv5 한국어 모델을 <b>RapidOCR(onnxruntime)</b>로 — paddlepaddle은 Python 3.13까지 · 리눅스 ARM 설치 파일 없음(서버는 3.14 · Pi). 이유: 학교·학과마다 메일 주소가 달라(명지만 해도 학교 메일 + 5개 학과 구글 메일 + MS 365) 학교를 늘릴 때마다 조사·등록이 감당 안 됨. 설계 <a href="../design/2026-10-27-student-verification.md">docs/design/2026-10-27-student-verification.md</a></td><td>명세 auth · verification · admin, BE-12, FE-13, BE-04 · FE-04 errata. jp 10-27 · dj 동의</td></tr>
-<tr><td>C33</td><td>승인 전 사용</td><td>서류를 내면 <b>인증 대기</b>로 서비스를 그대로 쓴다(서버는 막지 않음). 아직 안 낸 사용자(<code>Me.verification.status = none</code>)는 로그인할 때마다 서류 인증 화면으로 — "나중에 하기" 없음. 반려되면 사유를 보고 다시 낸다 <span class="small">(11-02 <a href="#C39">C39</a>로 바뀜 — 승인 전에는 서류 인증 화면만 쓰고 서버도 막는다)</span></td><td>FE-13(라우트 가드 · 배지). jp 10-27</td></tr>
+<tr><td>C33</td><td>승인 전 사용</td><td>서류를 내면 <b>인증 대기</b>로 서비스를 그대로 쓴다(서버는 막지 않음). 아직 안 낸 사용자(<code>Me.verification.status = none</code>)는 로그인할 때마다 서류 인증 화면으로 — "나중에 하기" 없음. 반려되면 사유를 보고 다시 낸다 <span class="small">(11-02 <a href="#C40">C40</a>로 바뀜 — 승인 전에는 서류 인증 화면만 쓰고 서버도 막는다)</span></td><td>FE-13(라우트 가드 · 배지). jp 10-27</td></tr>
 <tr><td>C34</td><td>서류 개인정보</td><td>얼굴 · 학번(숫자 7자리 이상) · 생년월일 · 주민번호는 <b>검게 가린다</b>. 저장 = 가린 사진(승인·반려 때 삭제) + 학교 · 이름(사용자가 입력, OCR은 서류에 있는지만 확인) + 일치 여부. <b>원본과 OCR 원문은 저장하지 않는다</b>(메모리에서만). 학생증인데 얼굴을 못 찾으면 저장하지 않고 다시 찍기. 이름은 승인 뒤 <code>users.name</code>(인사말). 제품 원칙 4(개인정보 최소화)에 이름 · 서류 사진 추가 — CLAUDE.md는 jp가 고침</td><td>BE-12, FE-13(동의 문구). jp 10-27</td></tr>
-<tr><td>C35</td><td>승인</td><td>관리자 = <code>users.is_admin</code>. 승인은 API 4개(<code>/admin/verifications*</code>) + Pi 명령어(<code>python -m server.admin</code>), 가린 사진은 관리자 브라우저에서 이미지 주소로. 새 요청은 관리자에게, 결과는 사용자에게 메일. <b>관리자 화면은 11-06 뒤</b> <span class="small">(11-02 <a href="#C40">C40</a> — 마이페이지 관리자 탭 FE-14 · 회원 탈퇴 처리 · 관리자 계정은 명령어로)</span></td><td>BE-12, (11-06 뒤) FE-14. jp 10-27 (명령어 먼저는 Claude 제안)</td></tr>
+<tr><td>C35</td><td>승인</td><td>관리자 = <code>users.is_admin</code>. 승인은 API 4개(<code>/admin/verifications*</code>) + Pi 명령어(<code>python -m server.admin</code>), 가린 사진은 관리자 브라우저에서 이미지 주소로. 새 요청은 관리자에게, 결과는 사용자에게 메일. <b>관리자 화면은 11-06 뒤</b> <span class="small">(11-02 <a href="#C41">C41</a> — 마이페이지 관리자 탭 FE-14 · 회원 탈퇴 처리 · 관리자 계정은 명령어로)</span></td><td>BE-12, (11-06 뒤) FE-14. jp 10-27 (명령어 먼저는 Claude 제안)</td></tr>
 <tr><td>C36</td><td>화면 안내 문구</td><td>로그인 뒤 화면 아래 안내 문구를 두지 않는다 — 로드맵 · 자격증 · 캘린더 · 서류 인증 아래 한 줄, 자격 상세 3블록(응시 요건 · 시험 과목 · 접수 일정)의 출처 · 기준 · "판정하지 않아요" · "공고를 확인하세요", 내 진행의 "공식 졸업사정 아님" · "증빙 확인 안 함"(꼬리표가 많아 읽기 어려움, dj 10-30). <b>"학교 공식 서비스가 아님"은 소개 · 가입 · 로그인 화면과 포트폴리오 PDF</b>, 데이터 기준일은 PDF(BE-10 <code>data_as_of</code> · <code>notices</code>). <b>과목↔자격 연결에는 확인 여부 표시를 두지 않는다</b> — ✓ 표시와 확인 여부 글자를 칩 · 마우스 올림(title) · 화면 읽기(aria-label) 어디에도 쓰지 않고 "도움이 되는 과목"으로만 보여 준다(사람 확인 여부는 데이터 <code>confidence</code>에만). 졸업요건 진행률도 ✓ 없이 "충족" · "n학점 남음". 판정 못 하는 응시 경로의 "(안내만)"과 사용자 입력의 "자기 기재" 표시는 그대로. 관련 학과 글(<code>related_depts_text</code>)은 화면에 나오지 않는다. 설계 5/5의 화면 고정 문구(공식 서비스 아님 · 데이터 기준일)를 바꾸고, CLAUDE.md 제품 원칙 §2 · §3을 이에 맞춘다(jp가 고침)</td><td>#75 · #71 · #81 · 화면 칩 · 진행률(dj). jp 10-31 (A안 + 확인 여부 표시 없음)</td></tr>
 <tr><td>C37</td><td>전공심화 자격</td><td>전공심화 학과는 자기 소개 페이지가 없어 같은 슬러그의 일반 학과 페이지를 쓰는데, 그 페이지는 2 · 3년제 졸업 기준이라 산업기사만 적혀 있다. 전공심화 학사학위는 기사 응시 자격이므로(Q-Net 응시자격 — 대학졸업자로 봄) <b>전공심화 학과는 안내 자격의 산업기사를 같은 자격 사다리(<code>ladder_key</code>)의 기사로 바꾼다</b>. 산업기사는 목록에서 빼고 같이 보여 주지 않는다. 같은 사다리에 기사가 없으면 산업기사 그대로, 기사가 이미 목록에 있으면 산업기사만 빠진다. 기능사는 그대로. 적용: 자격증 카드(A6) · 과목 ↔ 시험과목 연결(로드맵 "도움이 되는 자격증" · 자격 상세 연결 과목). 범위 10-31: 11개 학과 25건(정보처리 7 · 산업안전 3 · 컬러리스트 3 · 산업위생관리 2 · 대기환경 2 · 토목 · 건설재료시험 · 건설안전 · 콘크리트 · 전자 · 실내건축 · 제품디자인 · 시각디자인 각 1) + 기사가 이미 있던 전기 8 · 지적 3은 산업기사만 빠짐</td><td>jp 10-31 (같이 보여 주기 대신 바꾸기)</td></tr>
 <tr><td>C38</td><td>서비스 이름 · 로고</td><td>화면에 보이는 서비스 이름은 <b>Fde</b>(F만 대문자, 사이트 주소 <code>fde.stdrd.store</code>와 같음). 로고는 초안 3개 중 <b>03 Connected Plan</b> — 계단처럼 이어지는 세 단계 + 곡선(학기별 로드맵 · 자격증 · 일정을 하나의 계획으로), 주색 <code>#2C5A4E</code>(사이트 accent). 헤더 · 페이지 제목 · 파비콘 · 소개 · 가입 화면에 적용. 대회 이름 AI:ON 2026 · 저장소 · Figma 컬렉션 · 패키지 · API 이름은 그대로. 형태 · 색 · 파일은 <a href="../design/2026-10-28-fde-branding.md">docs/design/2026-10-28-fde-branding.md</a></td><td>jp 10-28 (Codex 시안 3개 중 3번). 화면은 web PR</td></tr>
-<tr id="C39"><td>C39</td><td>승인 전 사용 막기 (C33 변경)</td><td>학생 인증이 승인되기 전(<code>none</code> · <code>pending</code> · <code>rejected</code>)에는 <b>서류 인증 화면만</b> 쓴다 — 로그인 승인 = 가입 승인(dj 11-02). 서버는 학교 자료 · 내 자료 경로(<code>/depts*</code> · <code>/me/events*</code> · <code>/me/courses</code> · <code>/me/progress</code> · <code>/me/recommendations</code> · <code>/me/todo</code> · <code>/me/certs*</code> · <code>/me/activities*</code> · <code>/me/portfolio.pdf</code>)를 403 <code>VERIFICATION_REQUIRED</code>로 막는다. <code>/auth/*</code> · <code>/me</code>(조회 · 수정 · 탈퇴) · <code>/me/password</code> · <code>/me/verification</code> · 공개 자격증 <code>/certs*</code>는 그대로(승인 전이면 로그인 전처럼 학교 자료 없음). 화면은 어느 경로든 <code>/verify</code>로, 헤더는 로그아웃만, 대기 · 반려 배너는 없앤다. 관리자는 해당 없음. 설계 <a href="../design/2026-11-02-admin-page.md">docs/design/2026-11-02-admin-page.md</a></td><td>명세(VerificationRequired) · BE-13 · FE-14. dj 11-02 요청 · jp 승인 필요</td></tr>
-<tr id="C40"><td>C40</td><td>관리자 계정 · 관리자 탭 (C35 보충)</td><td>관리자 계정은 학생 가입이 아니라 <b>Pi 명령어로 만든다</b>(이메일 인증 · 서류 인증 없음, 비밀번호는 입력창으로). 로그인 창은 학생과 같고 <code>Me.is_admin</code>으로 화면이 갈린다. 관리자도 로드맵 · 자격증 · 캘린더를 학생 화면 그대로 쓰고, <b>마이페이지 탭만 설정 · 로그인 승인 · 회원 탈퇴 처리</b>(내 진행 · PDF · 탈퇴 카드 없음). 회원 탈퇴 처리 = <code>GET /admin/users?q=</code> · <code>DELETE /admin/users/{id}</code>(<code>DELETE /me</code>와 같은 삭제, 메일 없음), 관리자 계정은 409 <code>CANNOT_DELETE_ADMIN</code>. 관리자 지정 · 해제 화면은 없다(명령어로만)</td><td>명세 admin 2경로 · <code>Me.is_admin</code> · BE-13 · FE-14. dj 11-02 요청(시안 승인) · jp 승인 필요</td></tr>
+<tr id="C40"><td>C40</td><td>승인 전 사용 막기 (C33 변경)</td><td>학생 인증이 승인되기 전(<code>none</code> · <code>pending</code> · <code>rejected</code>)에는 <b>서류 인증 화면만</b> 쓴다 — 로그인 승인 = 가입 승인(dj 11-02). 서버는 학교 자료 · 내 자료 경로(<code>/depts*</code> · <code>/me/events*</code> · <code>/me/courses</code> · <code>/me/progress</code> · <code>/me/recommendations</code> · <code>/me/todo</code> · <code>/me/certs*</code> · <code>/me/activities*</code> · <code>/me/portfolio.pdf</code>)를 403 <code>VERIFICATION_REQUIRED</code>로 막는다. <code>/auth/*</code> · <code>/me</code>(조회 · 수정 · 탈퇴) · <code>/me/password</code> · <code>/me/verification</code> · 공개 자격증 <code>/certs*</code>는 그대로(승인 전이면 로그인 전처럼 학교 자료 없음). 화면은 어느 경로든 <code>/verify</code>로, 헤더는 로그아웃만, 대기 · 반려 배너는 없앤다. 관리자는 해당 없음. 설계 <a href="../design/2026-11-02-admin-page.md">docs/design/2026-11-02-admin-page.md</a></td><td>명세(VerificationRequired) · BE-13 · FE-14. dj 11-02 요청 · jp 승인 필요</td></tr>
+<tr id="C41"><td>C41</td><td>관리자 계정 · 관리자 탭 (C35 보충)</td><td>관리자 계정은 학생 가입이 아니라 <b>Pi 명령어로 만든다</b>(이메일 인증 · 서류 인증 없음, 비밀번호는 입력창으로). 로그인 창은 학생과 같고 <code>Me.is_admin</code>으로 화면이 갈린다. 관리자도 로드맵 · 자격증 · 캘린더를 학생 화면 그대로 쓰고, <b>마이페이지 탭만 설정 · 로그인 승인 · 회원 탈퇴 처리</b>(내 진행 · PDF · 탈퇴 카드 없음). 회원 탈퇴 처리 = <code>GET /admin/users?q=</code> · <code>DELETE /admin/users/{id}</code>(<code>DELETE /me</code>와 같은 삭제, 메일 없음), 관리자 계정은 409 <code>CANNOT_DELETE_ADMIN</code>. 관리자 지정 · 해제 화면은 없다(명령어로만)</td><td>명세 admin 2경로 · <code>Me.is_admin</code> · BE-13 · FE-14. dj 11-02 요청(시안 승인) · jp 승인 필요</td></tr>
 </table></div>
 
 <h3>11-06이 밀릴 때 줄이는 순서</h3>
@@ -294,7 +294,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <h3>인증 흐름 (A1 · B2 · C15)</h3>
 <pre>가입    이메일(개인) ─POST /auth/email/code─▶ 6자리 코드 메일 ─POST /auth/email/verify─▶ verify_token(30분) + 학교·학과·입학년도 목록
         ─POST /auth/signup(verify_token · 비밀번호 · 학교 · 학과 · 입학년도 · 동의)─▶ 201 Me + Set-Cookie 2개   (C32)
-서류    로그인 후 Me.verification.status = none → /verify ─POST /me/verification(사진)─▶ OCR · 가리기 → 인증 대기(승인 전에는 서류 인증 화면만, C39 — C33 바꿈)
+서류    로그인 후 Me.verification.status = none → /verify ─POST /me/verification(사진)─▶ OCR · 가리기 → 인증 대기(승인 전에는 서류 인증 화면만, C40 — C33 바꿈)
         관리자 승인·반려(/admin/verifications*, 명령어) → 사진 삭제 · 결과 메일 → Me.name · verification.status = approved
 로그인  POST /auth/login(email · password) → 5회 실패 시 15분 잠금 → Set-Cookie 2개
 갱신    401 TOKEN_EXPIRED → 프론트가 POST /auth/refresh 1회(단일 비행) → 새 쿠키 2개(회전, 30초 유예) → 원래 요청 재시도
@@ -306,11 +306,11 @@ document.addEventListener("DOMContentLoaded", () => {
 <tr><th>경로</th><th>화면</th><th>접근</th><th>비고</th></tr>
 <tr><td class="m">/</td><td>소개 페이지 (Figma 01) + 로그인 모달(01b)</td><td>로그아웃</td><td>로그인 상태면 <code>/roadmap</code>으로. <code>?next=</code>로 돌아갈 곳 유지</td></tr>
 <tr><td class="m">/signup · /reset-password</td><td>가입 3단계 · 비밀번호 재설정 (DES-01)</td><td>로그아웃</td><td></td></tr>
-<tr><td class="m">/verify</td><td>서류 인증 — 제출 · 인증 대기 · 반려 사유 (C32~C34)</td><td>로그인</td><td>승인 전(<code>none</code> · <code>pending</code> · <code>rejected</code>)이면 로그인 후 어느 경로든 여기로(C39, 관리자 제외. <s>none일 때만 — C33</s>)</td></tr>
+<tr><td class="m">/verify</td><td>서류 인증 — 제출 · 인증 대기 · 반려 사유 (C32~C34)</td><td>로그인</td><td>승인 전(<code>none</code> · <code>pending</code> · <code>rejected</code>)이면 로그인 후 어느 경로든 여기로(C40, 관리자 제외. <s>none일 때만 — C33</s>)</td></tr>
 <tr><td class="m">/roadmap</td><td>로드맵 (03a/03b)</td><td>로그인</td><td><code>?dept=&amp;year=&amp;job=&amp;term=</code> 상태를 URL에</td></tr>
 <tr><td class="m">/certs</td><td>자격증 (04)</td><td>로그인</td><td><code>?dept=&amp;year=&amp;job=&amp;cert=</code></td></tr>
 <tr><td class="m">/calendar</td><td>캘린더 (05)</td><td>로그인</td><td><code>?month=2026-11</code> · <code>?add=cert&amp;cert_id=&amp;round_id=&amp;phase=</code>로 모달 열기</td></tr>
-<tr><td class="m">/me</td><td>마이페이지 — 설정 | 내 진행 (C3). 관리자는 설정 | 로그인 승인 | 회원 탈퇴 처리 (C40)</td><td>로그인</td><td>'내 진행' 탭은 Phase 5에서 열림. 관리자 탭 <code>?tab=approvals</code> · <code>?tab=members</code>(FE-14)</td></tr>
+<tr><td class="m">/me</td><td>마이페이지 — 설정 | 내 진행 (C3). 관리자는 설정 | 로그인 승인 | 회원 탈퇴 처리 (C41)</td><td>로그인</td><td>'내 진행' 탭은 Phase 5에서 열림. 관리자 탭 <code>?tab=approvals</code> · <code>?tab=members</code>(FE-14)</td></tr>
 </table></div>
 
 <!-- ───────────────────────── 4 -->
@@ -672,7 +672,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li>새 <code>/verify</code>: 서류 종류(학생증 · 재학증명서 · 합격증) · 이름 · 사진 1장(카메라/앨범, JPEG·PNG, 10MB를 미리 검사) → <code>POST /me/verification</code>(multipart, 몇 초 걸림 — 진행 표시) → 인증 대기 안내. 오류 코드별 문구(<code>DOC_UNREADABLE</code> · <code>DOC_FACE_NOT_FOUND</code> · <code>FILE_TYPE</code> · <code>FILE_TOO_LARGE</code> · <code>VERIFICATION_EXISTS</code> · <code>VERIFY_LIMIT</code>). 반려면 사유 + 다시 내기.</li>
 <li>라우트 가드: <code>Me.verification.status = none</code>이면 로그인 후 어느 경로든 <code>/verify</code>(C33). 헤더 · 마이페이지에 "인증 대기" / "OO 님 · 학교 인증 완료" / "반려 — 다시 내기" 표시.</li>
 <li><code>npm run gen:api</code> · MSW 목(<code>verification</code> 네 상태, multipart 제출).</li>
-<li>관리자 화면은 11-06 뒤(C35). <span class="small">(11-02 → FE-14, C39로 가드가 승인 전 전체로 넓어짐)</span></li>
+<li>관리자 화면은 11-06 뒤(C35). <span class="small">(11-02 → FE-14, C40로 가드가 승인 전 전체로 넓어짐)</span></li>
 </ul></dd>
 <dt>테스트</dt><dd>가입 완주 → <code>/verify</code> · status none이면 <code>/roadmap</code> 접근 시 <code>/verify</code> · 제출 → 인증 대기 · 반려 사유 표시 · 10MB 초과 파일은 보내지 않음.</dd>
 <dt>완료 기준</dt><dd>커밋 <code>feat(web): FE-13 서류 인증 · 가입 학교 선택</code>. 구체 안내는 BE-12 서버 PR과 같이 올리는 이슈.</dd>
@@ -868,7 +868,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </dl></section>
 
 <section class="task st-todo" id="BE-13" data-status="todo" data-phase="5" data-phase-name="Phase 5 — 이수 체크 · 졸업요건 진행률 · 취득 자격증" data-phase-range="11-09 월 ~ 11-14 토" data-est-jp="1" data-est-dj="0" data-left-jp="1" data-left-dj="0">
-<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="할 일" title="할 일"><span class="tid">BE-13</span><h3>관리자 계정 · 회원 탈퇴 처리 · 승인 전 사용 막기 (C39 · C40)</h3><span class="who jp">jp</span><span class="when">11-12 ~ 11-13 · 1일</span></header>
+<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="할 일" title="할 일"><span class="tid">BE-13</span><h3>관리자 계정 · 회원 탈퇴 처리 · 승인 전 사용 막기 (C40 · C41)</h3><span class="who jp">jp</span><span class="when">11-12 ~ 11-13 · 1일</span></header>
 <p class="stline"><span class="st todo">할 일</span></p>
 <dl class="kv">
 <dt>목표</dt><dd>명세 <code>Me.is_admin</code> · <code>VerificationRequired</code> · <code>GET /admin/users</code> · <code>DELETE /admin/users/{user_id}</code>. 설계 <a href="../design/2026-11-02-admin-page.md">2026-11-02-admin-page.md</a> §5가 정본.</dd>
@@ -883,13 +883,13 @@ document.addEventListener("DOMContentLoaded", () => {
 </dl></section>
 
 <section class="task dj st-todo" id="FE-14" data-status="todo" data-phase="5" data-phase-name="Phase 5 — 이수 체크 · 졸업요건 진행률 · 취득 자격증" data-phase-range="11-09 월 ~ 11-14 토" data-est-jp="0" data-est-dj="1.5" data-left-jp="0" data-left-dj="1.5">
-<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="할 일" title="할 일"><span class="tid">FE-14</span><h3>관리자 마이페이지 탭 · 승인 대기 화면 (C39 · C40)</h3><span class="who dj">dj</span><span class="when">11-09 ~ 11-10 · 1.5일</span></header>
+<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="할 일" title="할 일"><span class="tid">FE-14</span><h3>관리자 마이페이지 탭 · 승인 대기 화면 (C40 · C41)</h3><span class="who dj">dj</span><span class="when">11-09 ~ 11-10 · 1.5일</span></header>
 <p class="stline"><span class="st todo">할 일</span></p>
 <dl class="kv">
 <dt>파일</dt><dd><ul>
 <li>MyPage: <code>Me.is_admin</code>이면 머리에 "관리자" 배지 · PDF 버튼 없음 · 탭 설정 · 로그인 승인(대기 건수) · 회원 탈퇴 처리(<code>?tab=approvals</code> · <code>?tab=members</code>). 설정은 학업 정보 · 내 계정 · 비밀번호 변경(탈퇴 카드 없음).</li>
 <li>새 <code>src/features/admin/</code> — <code>ApprovalsTab</code>(대기 · 승인 · 반려 필터, 목록 + 고른 요청의 가린 사진 · 일치 칩 · 승인 · 반려 사유 200자) · <code>MembersTab</code>(이메일 찾기 · 표 · 탈퇴 확인 창 — 이메일을 그대로 입력해야 버튼이 눌림, 관리자 줄은 버튼 없음). 훅 <code>useAdminVerifications</code> · <code>useApprove</code> · <code>useReject</code> · <code>useAdminUsers</code> · <code>useDeleteUser</code>.</li>
-<li>가드 · 헤더(C39): <code>is_admin</code>이 아니고 승인 전이면 어느 경로든 <code>/verify</code> · 헤더는 로그아웃만. 승인 대기 문구 "승인된 뒤부터 … 쓸 수 있어요" · [승인됐는지 다시 보기]. 반려 화면의 "그동안에도 서비스는 그대로" 문구 삭제. <code>StatusBanner</code> 삭제. 403 <code>VERIFICATION_REQUIRED</code>면 <code>/me</code> 다시 읽기.</li>
+<li>가드 · 헤더(C40): <code>is_admin</code>이 아니고 승인 전이면 어느 경로든 <code>/verify</code> · 헤더는 로그아웃만. 승인 대기 문구 "승인된 뒤부터 … 쓸 수 있어요" · [승인됐는지 다시 보기]. 반려 화면의 "그동안에도 서비스는 그대로" 문구 삭제. <code>StatusBanner</code> 삭제. 403 <code>VERIFICATION_REQUIRED</code>면 <code>/me</code> 다시 읽기.</li>
 <li><code>npm run gen:api</code> · MSW 목(관리자 세션 · 인증 요청 3건 · 회원 목록 · 삭제).</li>
 </ul></dd>
 <dt>테스트</dt><dd>승인 전 <code>/roadmap</code> → <code>/verify</code> · 관리자는 <code>/verify</code> 안 거침 · 관리자 탭 3개(학생 2개) · 승인 → <code>POST …/approve</code> 후 목록 갱신 · 사유 빈칸이면 반려 버튼 막힘 · 탈퇴시키기는 이메일이 같아야 눌림 → <code>DELETE /admin/users/{id}</code>.</dd>
