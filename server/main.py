@@ -14,7 +14,7 @@ from server.core.settings import Settings, settings
 
 API_PREFIX = "/api/v1"
 ROUTERS = [health.router, auth.router, me.router, verification.router, catalog.router, certs.router, events.router,
-           admin.router]
+           admin.router, admin.users_router]
 
 
 def create_app(s: Settings | None = None) -> FastAPI:

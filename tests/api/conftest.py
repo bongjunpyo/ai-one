@@ -108,9 +108,24 @@ def last_code(email: str) -> str:
     return next(m["code"] for m in reversed(mailer.outbox) if m["to"] == email.strip().lower() and "code" in m)
 
 
+def approve(client: TestClient, email: str) -> None:
+    """학생 인증 승인 상태로 — 관리자 승인이 남기는 users.verified_at만 (C40의 판단 기준, C35).
+    서류 제출 · 승인 흐름 자체는 test_verification · test_admin이 본다."""
+    gen = client.app.dependency_overrides[get_db]()
+    s = next(gen)
+    try:
+        s.execute(text("UPDATE users SET verified_at = now() WHERE email = :e"), {"e": email.strip().lower()})
+        s.commit()
+    finally:
+        gen.close()
+
+
 def signup_and_login(client: TestClient, email: str = "t1@mjc.ac.kr", dept_id: str = "mjc-itc",
-                     entry_year: int = 2026, password: str = "abcd1234!", school_id: str = "mjc") -> dict:
-    """가입 3단계 → 로그인된 client(쿠키 유지). 반환은 Me. 이후 API 테스트 공용 (계획서 BE-04 제공)."""
+                     entry_year: int = 2026, password: str = "abcd1234!", school_id: str = "mjc",
+                     approved: bool = True) -> dict:
+    """가입 3단계 → 로그인된 client(쿠키 유지). 반환은 가입 응답 Me. 이후 API 테스트 공용 (계획서 BE-04 제공).
+    approved=True(기본)면 학생 인증 승인까지 — 승인 전에는 학교 자료 · 내 자료가 막힌다(C40).
+    승인 전 사용자 · 서류 제출을 보는 테스트는 approved=False."""
     r = client.post("/api/v1/auth/email/code", json={"email": email, "purpose": "signup"})
     assert r.status_code == 200, r.text
     r = client.post("/api/v1/auth/email/verify", json={"email": email, "purpose": "signup", "code": last_code(email)})
@@ -119,6 +134,8 @@ def signup_and_login(client: TestClient, email: str = "t1@mjc.ac.kr", dept_id: s
                                                  "school_id": school_id, "dept_id": dept_id, "entry_year": entry_year,
                                                  "consent_privacy": True})
     assert r.status_code == 201, r.text
+    if approved:
+        approve(client, email)
     return r.json()
 
 
