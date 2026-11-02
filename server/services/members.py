@@ -28,11 +28,13 @@ def list_users(db: Session, q: str | None) -> list[dict]:
     return [{
         "user_id": u.user_id,
         "email": u.email,
-        "name": u.name,                                          # 승인된 서류의 이름 (C34) — 승인 전 · 관리자 null
+        # 명세 AdminUser: 이름 = 승인된 서류의 이름(C34, 승인 전 null) · 상태 = Me.verification.status.
+        # 관리자 줄은 둘 다 비운다(null · none) — 학생 계정을 grant한 관리자도 "학생"으로 보이지 않게
+        "name": None if u.is_admin else u.name,
         "school": school_brief(s),
         "dept": {"dept_id": d.dept_id, "name": d.name},
         "entry_year": u.entry_year,
-        "verification_status": status.get(u.user_id, "none"),
+        "verification_status": "none" if u.is_admin else status.get(u.user_id, "none"),
         "is_admin": u.is_admin,
         "created_at": u.created_at.isoformat(),
     } for u, s, d in rows]

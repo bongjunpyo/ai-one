@@ -29,15 +29,30 @@ def admin(app, db):
 
 
 @pytest.fixture
-def students(app, db, clock):
-    """S1(승인 · 일정 1개) → 1분 뒤 S2(승인 전). 로그인된 클라이언트 둘."""
+def students(app, db):
+    """S1(승인 · 일정 1개) · S2(승인 전). 로그인된 클라이언트 둘."""
     with TestClient(app) as a, TestClient(app) as b:
         signup_and_login(a, email=S1)
         r = a.post("/api/v1/me/events", json={"kind": "project", "title": "졸업작품", "key_date": "2026-10-20"})
         assert r.status_code == 201, r.text
-        clock.advance(minutes=1)
         signup_and_login(b, email=S2, approved=False)
         yield a, b
+
+
+def joined(db, **days: int) -> None:
+    """가입 시각을 정해 둔다 — users.created_at은 DB now()라 테스트 시계로 못 옮긴다."""
+    for email, d in days.items():
+        db.execute(text("UPDATE users SET created_at = timestamptz '2026-10-01 09:00+09' + make_interval(days => :d) "
+                        "WHERE email = :e"), {"d": d, "e": {"admin": ADMIN, "s1": S1, "s2": S2.lower()}[email]})
+    db.commit()
+
+
+def add_verification(db, email: str, status: str, minutes: int) -> None:
+    db.execute(text("INSERT INTO student_verifications (user_id, school_id, doc_type, claimed_name, school_match, "
+                    "name_match, status, created_at) SELECT user_id, 'mjc', 'student_card', '홍길동', true, true, :st, "
+                    "timestamptz '2026-10-10 09:00+09' + make_interval(mins => :m) FROM users WHERE email = :e"),
+               {"st": status, "m": minutes, "e": email.lower()})
+    db.commit()
 
 
 def uid(db, email: str) -> int:
@@ -60,21 +75,40 @@ def test_401_without_login(client, db):
 # ── 목록 ─────────────────────────────────────────────────
 
 def test_list_newest_first(admin, students, db):
+    joined(db, admin=0, s2=1, s1=2)                       # 가입 순서가 번호 순서와 다르다 → 가입 시각으로 정렬
     items = admin.get(U).json()["items"]
-    assert [i["email"] for i in items] == [S2.lower(), S1, ADMIN]
+    assert [i["email"] for i in items] == [S1, S2.lower(), ADMIN]
     assert all(set(i) == schema_required("AdminUser") for i in items)
-    s2, s1, adm = items
+    s1, s2, adm = items
     assert (s1["verification_status"], s1["is_admin"], s1["dept"], s1["entry_year"]) == \
         ("none", False, {"dept_id": "mjc-itc", "name": "정보통신공학과"}, 2026)
     assert (s2["name"], s2["school"]) == (None, {"school_id": "mjc", "name": "명지전문대학"})
     assert (adm["is_admin"], adm["verification_status"], adm["name"]) == (True, "none", None)
 
 
-def test_list_status_and_name_follow_verification(admin, students, db):
-    db.execute(text("UPDATE users SET name = '홍길동' WHERE email = :e"), {"e": S1})
+def test_list_status_is_latest_like_me(admin, students, db):
+    """상태 = 가장 최근 제출(Me.verification.status와 같은 계산). 이름은 승인된 이름."""
+    a, b = students
+    add_verification(db, S1, "pending", 2)
+    add_verification(db, S1, "rejected", 1)               # 먼저 낸 것 — 번호는 뒤지만 시각이 앞선다
+    add_verification(db, S2, "rejected", 1)
+    add_verification(db, S2, "approved", 2)
+    db.execute(text("UPDATE users SET name = '홍길동' WHERE email = :e"), {"e": S2.lower()})
+    db.commit()
+    by = {i["email"]: i for i in admin.get(U).json()["items"]}
+    assert (by[S1]["verification_status"], by[S2.lower()]["verification_status"]) == ("pending", "approved")
+    assert by[S1]["verification_status"] == a.get("/api/v1/me").json()["verification"]["status"]
+    assert by[S2.lower()]["verification_status"] == b.get("/api/v1/me").json()["verification"]["status"]
+    assert (by[S1]["name"], by[S2.lower()]["name"]) == (None, "홍길동")
+
+
+def test_list_admin_row_has_no_name_or_status(admin, students, db):
+    """명세 AdminUser — 관리자 줄은 이름 null · 상태 none (승인받은 학생 계정을 grant했어도)."""
+    add_verification(db, S1, "approved", 1)
+    db.execute(text("UPDATE users SET name = '홍길동', is_admin = true WHERE email = :e"), {"e": S1})
     db.commit()
     s1 = next(i for i in admin.get(U).json()["items"] if i["email"] == S1)
-    assert s1["name"] == "홍길동"
+    assert (s1["is_admin"], s1["name"], s1["verification_status"]) == (True, None, "none")
 
 
 def test_list_q_partial_case_insensitive(admin, students):
@@ -99,11 +133,11 @@ def counts(db, user_id: int, email: str) -> tuple[int, ...]:
 def test_delete_user_like_delete_me(admin, students, db):
     a, _ = students
     s1 = uid(db, S1)
-    db.execute(text("INSERT INTO student_verifications (user_id, school_id, doc_type, claimed_name, school_match, "
-                    "name_match, status, created_at) VALUES (:u, 'mjc', 'student_card', '홍길동', true, true, "
-                    "'rejected', now())"), {"u": s1})
+    add_verification(db, S1, "rejected", 1)
+    db.execute(text("INSERT INTO email_verifications (email, purpose, code_hash, expires_at, resend_at) "
+                    "VALUES (:e, 'reset_password', 'x', now(), now())"), {"e": S1})     # 가입 때 행은 이미 쓰고 지워짐
     db.commit()
-    assert counts(db, s1, S1)[1:] != (0, 0, 0, 0)
+    assert all(n > 0 for n in counts(db, s1, S1))
     r = admin.delete(f"{U}/{s1}")
     assert r.status_code == 204, r.text
     db.expire_all()
