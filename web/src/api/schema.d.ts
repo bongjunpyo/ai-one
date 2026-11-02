@@ -318,6 +318,48 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 회원 목록 (관리자 · 회원 탈퇴 처리 탭)
+         * @description 최근 가입한 회원부터. 관리자 계정도 목록에 나온다(`is_admin`) — 지울 수는 없다.
+         *     `q`를 주면 이메일에 그 글자가 들어간 회원만(대소문자 무시). 관리자가 아니면 403 `FORBIDDEN` (C41).
+         */
+        get: operations["listUsers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/users/{user_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * 회원 탈퇴 처리 (관리자)
+         * @description 회원이 직접 탈퇴(`DELETE /me`)한 것과 똑같이 지운다 — 이수 과목 · 일정 · 자격증 입력값 · 학생 인증 기록 · 그 이메일의 인증번호 행(결정 41).
+         *     그 회원의 로그인(refresh 토큰)도 끊긴다. 메일은 보내지 않는다. 관리자 계정은 지울 수 없다(자기 자신 포함, C41).
+         */
+        delete: operations["deleteUser"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/depts": {
         parameters: {
             query?: never;
@@ -444,6 +486,7 @@ export interface paths {
          *     응시 요건은 판정이 아니라 안내다(명세 기본값 B1): 등급별 공통 경로 문구 + Q-Net '관련학과' 원문.
          *     로그인 없이도 된다(C24). 이때는 학교 자료를 주지 않는다 — `dept_id`·`entry_year`·`job`을 무시하고 모든 `linked_courses`는 빈 배열.
          *     로그인했으면 `dept_id`는 세션 학교의 학과여야 한다(아니면 404, 학교 섞임 방지).
+         *     학생 인증 승인 전(관리자 제외)이면 로그인 전과 같이 학교 자료를 주지 않는다 (C40).
          */
         get: operations["getCert"];
         put?: never;
@@ -809,8 +852,8 @@ export interface components {
          */
         DocType: "student_card" | "enrollment_cert" | "admission_letter";
         /**
-         * @description 내 학생 인증 상태 (C32·C33). 승인 전에도 서비스는 그대로 쓴다.
-         *     `none` = 아직 안 냄 → 프론트가 서류 인증 화면으로 보냄 · `pending` = 인증 대기 · `approved` = 인증 완료 · `rejected` = 반려(다시 낼 수 있음, `reject_reason`).
+         * @description 내 학생 인증 상태 (C32 · C40). 승인 전에는 서류 인증 화면만 쓴다(C40 — C33 "승인 전에도 그대로 쓴다"를 바꿈, 관리자 제외).
+         *     `none` = 아직 안 냄 · `pending` = 인증 대기(승인 대기 화면만) · `approved` = 인증 완료 · `rejected` = 반려(다시 낼 수 있음, `reject_reason`).
          *     서류 확인 결과(학교·이름 일치 여부)는 관리자에게만 보인다.
          */
         MyVerification: {
@@ -858,6 +901,38 @@ export interface components {
             decided_at: string | null;
             /** @description 가린 사진이 남아 있음. 승인·반려하면 지워져 false (C34) */
             has_image: boolean;
+        };
+        /** @description 관리자가 보는 회원 1명 (C41, 회원 탈퇴 처리 탭) */
+        AdminUser: {
+            user_id: number;
+            /**
+             * Format: email
+             * @description 로그인 이메일
+             */
+            email: string;
+            /** @description 승인된 학생 인증의 이름(C34). 승인 전 · 관리자는 null */
+            name: string | null;
+            school: components["schemas"]["SchoolBrief"];
+            dept: {
+                /** @example mjc-itc */
+                dept_id: string;
+                /** @example 정보통신공학과 */
+                name: string;
+            };
+            /** @example 2026 */
+            entry_year: number;
+            /**
+             * @description Me.verification.status와 같은 값. 관리자는 none
+             * @enum {string}
+             */
+            verification_status: "none" | "pending" | "approved" | "rejected";
+            /** @description true면 지울 수 없다 */
+            is_admin: boolean;
+            /**
+             * Format: date-time
+             * @description 가입 시각
+             */
+            created_at: string;
         };
         Dept: {
             /** @example mjc-itc */
@@ -928,6 +1003,8 @@ export interface components {
             name: string | null;
             school: components["schemas"]["SchoolBrief"];
             verification: components["schemas"]["MyVerification"];
+            /** @description 관리자 계정(C41). true면 학생 인증 없이 모든 화면을 쓰고, 마이페이지 탭이 설정 · 로그인 승인 · 회원 탈퇴 처리로 바뀐다 */
+            is_admin: boolean;
             dept: components["schemas"]["Dept"];
             entry_year: number;
             cur_year: number | null;
@@ -1455,6 +1532,15 @@ export interface components {
         };
         /** @description `NOT_FOUND` — 없거나 다른 학교·다른 사용자의 것 */
         NotFound: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description `VERIFICATION_REQUIRED` — 학생 인증 승인 전(관리자 제외). 프론트는 서류 인증 화면(승인 대기 · 반려 · 제출)으로 보낸다 (C40) */
+        VerificationRequired: {
             headers: {
                 [name: string]: unknown;
             };
@@ -2254,6 +2340,81 @@ export interface operations {
             };
         };
     };
+    listUsers: {
+        parameters: {
+            query?: {
+                /** @description 이메일 일부 */
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 목록 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["AdminUser"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            /** @description `FORBIDDEN` — 관리자 아님 */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    deleteUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 삭제됨 */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            /** @description `FORBIDDEN` — 관리자 아님 */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            404: components["responses"]["NotFound"];
+            /** @description `CANNOT_DELETE_ADMIN` — 관리자 계정 */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     listDepts: {
         parameters: {
             query?: {
@@ -2278,6 +2439,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
         };
     };
     listDeptJobs: {
@@ -2309,6 +2471,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
             404: components["responses"]["NotFound"];
         };
     };
@@ -2348,6 +2511,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
             404: components["responses"]["NotFound"];
         };
     };
@@ -2394,6 +2558,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
             404: components["responses"]["NotFound"];
         };
     };
@@ -2538,6 +2703,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
         };
     };
     createEvent: {
@@ -2572,6 +2738,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
         };
     };
     deleteEvent: {
@@ -2593,6 +2760,7 @@ export interface operations {
                 content?: never;
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
             404: components["responses"]["NotFound"];
         };
     };
@@ -2630,6 +2798,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
             404: components["responses"]["NotFound"];
         };
     };
@@ -2654,6 +2823,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
         };
     };
     replaceMyCourses: {
@@ -2692,6 +2862,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
         };
     };
     getProgress: {
@@ -2713,6 +2884,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
         };
     };
     getRecommendations: {
@@ -2737,6 +2909,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
         };
     };
     getTodo: {
@@ -2760,6 +2933,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
         };
     };
     listMyCerts: {
@@ -2783,6 +2957,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
         };
     };
     putMyCert: {
@@ -2820,6 +2995,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
             404: components["responses"]["NotFound"];
         };
     };
@@ -2843,6 +3019,7 @@ export interface operations {
                 content?: never;
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
             404: components["responses"]["NotFound"];
         };
     };
@@ -2867,6 +3044,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
         };
     };
     createActivity: {
@@ -2893,6 +3071,7 @@ export interface operations {
             };
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
         };
     };
     deleteActivity: {
@@ -2914,6 +3093,7 @@ export interface operations {
                 content?: never;
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
             404: components["responses"]["NotFound"];
         };
     };
@@ -2943,6 +3123,7 @@ export interface operations {
             };
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
             404: components["responses"]["NotFound"];
         };
     };
@@ -2972,6 +3153,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
             /** @description `AI_DISABLED` · `AI_FAILED` */
             503: {
                 headers: {
@@ -3007,6 +3189,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
             404: components["responses"]["NotFound"];
             /** @description `AI_UNSAFE_OUTPUT` */
             422: {
@@ -3064,6 +3247,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
         };
     };
 }

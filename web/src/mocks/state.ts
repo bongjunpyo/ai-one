@@ -101,7 +101,7 @@ export function meOf(u: MockUser): Me {
   const dept = getDept(u.dept_id)!;
   const job = u.target_job ? listJobs(u.dept_id, u.entry_year).find((j) => j.job_key === u.target_job) ?? null : null;
   return {
-    user_id: u.user_id, email: u.email, name: u.name, verification: u.verification,
+    user_id: u.user_id, email: u.email, name: u.name, verification: u.verification, is_admin: false,
     school: { school_id: catalog.school.school_id, name: catalog.school.name }, dept,
     entry_year: u.entry_year, cur_year: u.cur_year, cur_semester: u.cur_semester, target_job: job, consent_ai: u.consent_ai,
     created_at: u.created_at,
