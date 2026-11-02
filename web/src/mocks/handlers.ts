@@ -4,7 +4,7 @@ import {
   buildRoadmap, catalog, certDetail, certRounds, certBrief, courseExists, dayLoads, daysBetween, deptCertCards, getDept, gradProgress, jobKey,
   listDepts, listJobs, MOCK_TODAY, resolveEntryYear, searchCerts,
 } from "./catalog";
-import { currentUser, db, meOf, MOCK_CODE, NO_VERIFICATION, session, type MockCert, type MockUser } from "./state";
+import { currentUser, db, meOf, MOCK_CODE, NO_VERIFICATION, session, type MockCert, type MockUser, type MockVerification } from "./state";
 import type { SignupBody } from "@/api/queries";
 import type { CalendarEvent, DateRange, Dept, DocType, EventInput, EventPatch, PortfolioBody, UserCert, UserCourse } from "@/api/types";
 import { gradesOf } from "@/lib/grades";
@@ -37,6 +37,44 @@ const parseVerify = (t: string | undefined, purpose: string) => {
 };
 
 /** 학과·연도·직무 쿼리를 해석한다. 잘못된 직무면 INVALID_JOB 응답. */
+/** 관리자만 — 아니면 401 · 403 응답을 돌려준다 */
+function adminOr(): MockUser | Response {
+  const a = currentUser();
+  if (!a) return unauth();
+  if (!a.is_admin) return err(403, "FORBIDDEN", "관리자만 쓸 수 있어요.");
+  return a;
+}
+const adminVerification = (v: MockVerification) => {
+  const u = db.users.find((x) => x.user_id === v.user_id);
+  return { verification_id: v.verification_id, user_id: v.user_id, email: u?.email ?? "", school: SCHOOL, doc_type: v.doc_type, claimed_name: v.claimed_name, school_match: v.school_match, name_match: v.name_match, status: v.status, reject_reason: v.reject_reason, created_at: v.created_at, decided_at: v.decided_at, has_image: v.has_image };
+};
+const adminUser = (u: MockUser) => {
+  const dept = getDept(u.dept_id)!;
+  // 관리자 줄은 이름 null · 상태 none (명세 AdminUser, 서버 BE-13과 같음)
+  return { user_id: u.user_id, email: u.email, name: u.is_admin ? null : u.verification.status === "approved" ? u.name : null, school: SCHOOL, dept: { dept_id: dept.dept_id, name: dept.name }, entry_year: u.entry_year, verification_status: u.is_admin ? "none" : u.verification.status, is_admin: !!u.is_admin, created_at: u.created_at };
+};
+/** 승인 · 반려 — 사진을 지우고(C34) 사용자 상태를 바꾼다. 승인이면 이름을 남긴다. */
+function decide(id: number, status: "approved" | "rejected", reason: string | null) {
+  const a = adminOr();
+  if (a instanceof Response) return a;
+  const v = db.verifications.find((x) => x.verification_id === id);
+  if (!v) return notFound();
+  if (v.status !== "pending") return err(409, "ALREADY_DECIDED", "이미 승인 · 반려한 요청이에요.");
+  const at = new Date().toISOString();
+  Object.assign(v, { status, reject_reason: reason, decided_at: at, has_image: false });
+  const u = db.users.find((x) => x.user_id === v.user_id);
+  if (u) {
+    u.verification = { ...u.verification, status, decided_at: at, reject_reason: reason };
+    if (status === "approved") u.name = v.claimed_name;
+  }
+  return ok(adminVerification(v));
+}
+/** 목 가린 사진 — 학생증 모양 그림에 얼굴 · 학번 · 생년월일 자리를 검게 */
+function maskedCardSvg(name: string) {
+  const esc = name.replace(/[<&>]/g, "");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="404" viewBox="0 0 640 404"><rect width="640" height="404" rx="24" fill="#eef1ee"/><rect width="640" height="88" rx="24" fill="#2c5a4e"/><rect y="64" width="640" height="24" fill="#2c5a4e"/><text x="36" y="56" font-size="28" font-weight="700" fill="#fff" font-family="sans-serif">명지전문대학</text><text x="604" y="54" font-size="18" font-weight="700" fill="#fff" text-anchor="end" font-family="sans-serif">STUDENT ID</text><rect x="36" y="124" width="170" height="224" rx="8" fill="#222"/><text x="121" y="242" font-size="18" fill="#fff" text-anchor="middle" font-family="sans-serif">얼굴 가림</text><text x="250" y="160" font-size="24" fill="#222" font-family="sans-serif">이름 ${esc}</text><text x="250" y="212" font-size="22" fill="#222" font-family="sans-serif">학번</text><rect x="310" y="190" width="180" height="28" rx="4" fill="#222"/><text x="250" y="264" font-size="22" fill="#222" font-family="sans-serif">생년월일</text><rect x="350" y="242" width="160" height="28" rx="4" fill="#222"/><text x="250" y="316" font-size="22" fill="#222" font-family="sans-serif">정보통신공학과</text><text x="604" y="384" font-size="14" fill="#888" text-anchor="end" font-family="sans-serif">목 · 가린 사진 예시</text></svg>`;
+}
+
 function catalogQuery(url: URL, deptId: string, u: MockUser) {
   const dept = getDept(deptId);
   if (!dept) return { error: notFound() } as const;
@@ -207,8 +245,59 @@ export const handlers = [
     // 목은 파일 이름으로 OCR 결과를 흉내 낸다(blur · noface) — 화면 오류 문구 확인용
     if (/blur/i.test(file.name)) return err(400, "DOC_UNREADABLE", "서류 글자를 읽지 못했어요.");
     if (docType === "student_card" && /noface/i.test(file.name)) return err(400, "DOC_FACE_NOT_FOUND", "학생증에서 얼굴 사진을 찾지 못했어요.");
-    u.verification = { status: "pending", doc_type: docType, submitted_at: new Date().toISOString(), decided_at: null, reject_reason: null };
+    const at = new Date().toISOString();
+    // 관리자 승인 탭이 보는 기록 — 서류 글자 확인 결과는 파일 이름으로 흉내 낸다(otherschool → 학교 불일치, othername → 이름 불일치)
+    db.verifications.push({ verification_id: db.nextVerificationId++, user_id: u.user_id, doc_type: docType, claimed_name: name, school_match: !/otherschool/i.test(file.name), name_match: !/othername/i.test(file.name), status: "pending", reject_reason: null, created_at: at, decided_at: null, has_image: true });
+    u.verification = { status: "pending", doc_type: docType, submitted_at: at, decided_at: null, reject_reason: null };
     return ok(u.verification, 201);
+  }),
+
+  // ── admin (C35 · C41, FE-14) — 관리자가 아니면 403 FORBIDDEN ──
+  http.get(P("/admin/verifications"), ({ request }) => {
+    const a = adminOr();
+    if (a instanceof Response) return a;
+    const status = new URL(request.url).searchParams.get("status") ?? "pending";
+    if (!["pending", "approved", "rejected"].includes(status)) return err(400, "VALIDATION_FAILED", "입력값을 확인해 주세요.");
+    // 오래된 것부터 (명세)
+    const items = db.verifications.filter((v) => v.status === status).sort((x, y) => x.created_at.localeCompare(y.created_at)).map(adminVerification);
+    return ok({ items });
+  }),
+  http.get(P("/admin/verifications/:id/image"), ({ params }) => {
+    const a = adminOr();
+    if (a instanceof Response) return a;
+    const v = db.verifications.find((x) => x.verification_id === Number(params.id));
+    if (!v?.has_image) return notFound(); // 승인 · 반려하면 지워진다 (C34)
+    return new HttpResponse(maskedCardSvg(v.claimed_name), { headers: { "Content-Type": "image/svg+xml", "Cache-Control": "no-store" } });
+  }),
+  http.post(P("/admin/verifications/:id/approve"), ({ params }) => decide(Number(params.id), "approved", null)),
+  http.post(P("/admin/verifications/:id/reject"), async ({ request, params }) => {
+    const reason = String((await body<{ reason: string }>(request)).reason ?? "").trim();
+    if (!reason || reason.length > 200) {
+      const a = adminOr();
+      if (a instanceof Response) return a;
+      return err(400, "VALIDATION_FAILED", "입력값을 확인해 주세요.", { fields: { reason: "반려 사유를 200자 안으로 적어 주세요." } });
+    }
+    return decide(Number(params.id), "rejected", reason);
+  }),
+  http.get(P("/admin/users"), ({ request }) => {
+    const a = adminOr();
+    if (a instanceof Response) return a;
+    const q = new URL(request.url).searchParams.get("q")?.toLowerCase() ?? "";
+    const items = db.users.filter((u) => !q || u.email.toLowerCase().includes(q)).sort((x, y) => y.created_at.localeCompare(x.created_at)).map(adminUser);
+    return ok({ items });
+  }),
+  http.delete(P("/admin/users/:id"), ({ params }) => {
+    const a = adminOr();
+    if (a instanceof Response) return a;
+    const id = Number(params.id);
+    const u = db.users.find((x) => x.user_id === id);
+    if (!u) return notFound();
+    if (u.is_admin) return err(409, "CANNOT_DELETE_ADMIN", "관리자 계정은 탈퇴 처리할 수 없어요.");
+    // DELETE /me와 같이 전부 지운다 (결정 41)
+    db.users = db.users.filter((x) => x.user_id !== id);
+    db.events = db.events.filter((e) => e.user_id !== id);
+    db.verifications = db.verifications.filter((v) => v.user_id !== id);
+    return noContent();
   }),
 
   // ── me ──

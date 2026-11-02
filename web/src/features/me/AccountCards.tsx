@@ -31,6 +31,11 @@ export function AccountCard({ me }: { me: Me }) {
       <Field id="me-email" label="이메일" hint="로그인 아이디예요. 바꿀 수 없어요.">
         {(p) => <input {...p} readOnly value={me.email} />}
       </Field>
+      {me.is_admin && (
+        <Field id="me-role" label="권한" hint="관리자 지정 · 해제는 서버 명령어로만 해요.">
+          {(p) => <input {...p} readOnly value="관리자" />}
+        </Field>
+      )}
       <Field id="me-school" label="학교" hint="학교를 바꾸려면 탈퇴 후 다시 가입해요.">
         {(p) => <input {...p} readOnly value={me.school.name} />}
       </Field>
