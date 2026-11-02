@@ -10,20 +10,24 @@ const STATUS: Record<Round["status"], [string, string]> = {
   closed: ["마감", "bg-panel text-muted ring-1 ring-line"],
 };
 const within = (today: string, r: DateRange | null | undefined) => !!r && r.start <= today && today <= r.end;
+// 단계가 하나뿐인 시험(토익 · ADsP …, #74)은 "필기"를 빼고, 점수로 보는 시험(토익)은 합격 대신 성적 발표
+const TWO = { reg: "필기 원서접수", extra: "빈자리 추가접수", exam: "필기 시험", pass: "필기 합격 발표" };
+const oneStage = (score: boolean) => ({ reg: "원서접수", extra: "추가접수", exam: "시험", pass: score ? "성적 발표" : "합격 발표" });
 
-type Props = { rounds: Round[]; selected: Round | null; onSelect: (roundId: number) => void; today: string };
+type Props = { rounds: Round[]; selected: Round | null; onSelect: (roundId: number) => void; today: string; single?: boolean; score?: boolean };
 
-export function RoundsBlock({ rounds, selected, onSelect, today }: Props) {
+export function RoundsBlock({ rounds, selected, onSelect, today, single = false, score = false }: Props) {
   const id = useId();
   const selId = useId();
   const allClosed = rounds.length > 0 && rounds.every((r) => r.status === "closed");
   const r = selected;
+  const w = single ? oneStage(score) : TWO;
   const rows: [string, string, boolean][] = r
     ? ([
-        ["필기 원서접수", span(r.written_reg), within(today, r.written_reg)],
-        r.written_reg_extra ? ["빈자리 추가접수", span(r.written_reg_extra), within(today, r.written_reg_extra)] : null,
-        r.written_exam ? ["필기 시험", span(r.written_exam), false] : null,
-        r.written_pass ? ["필기 합격 발표", md(r.written_pass), false] : null,
+        [w.reg, span(r.written_reg), within(today, r.written_reg)],
+        r.written_reg_extra ? [w.extra, span(r.written_reg_extra), within(today, r.written_reg_extra)] : null,
+        r.written_exam ? [w.exam, span(r.written_exam), false] : null,
+        r.written_pass ? [w.pass, md(r.written_pass), false] : null,
         r.practical_reg ? ["실기 원서접수", span(r.practical_reg), within(today, r.practical_reg)] : null,
         r.practical_exam ? ["실기 시험", span(r.practical_exam), false] : null,
         r.practical_pass ? ["최종 합격 발표", md(r.practical_pass), false] : null,

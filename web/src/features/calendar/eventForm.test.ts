@@ -20,6 +20,10 @@ describe("phaseOptions — 회차를 필기 · 실기 한 줄씩", () => {
     expect(phaseOptions([r3], "2026-08-01")[0].status).toBe("open");
   });
   test("회차 이름은 괄호 안만", () => expect(roundName("국가기술자격 기사 (2026년도 제3회)")).toBe("2026년도 제3회"));
+  test("단계가 하나뿐인 시험(토익 · ADsP, #74)은 회차 이름만 — · 필기를 붙이지 않는다", () => {
+    const toeic: Round = { ...r3, round_id: 9001, label: "TOEIC 정기시험 (2026년 제582회)", written_reg_extra: null, practical_reg: null, practical_exam: null, practical_pass: null };
+    expect(phaseOptions([toeic], "2026-07-21", true).map((x) => [x.label, x.phase])).toEqual([["2026년 제582회", "written"]]);
+  });
 });
 
 test("공부 기간 기본 — 응시일 30일 전 ~ 응시일", () => {
@@ -54,6 +58,14 @@ describe("toInput · toPatch", () => {
     });
     expect(toInput({ ...f, round: null }).title).toBe("정보처리산업기사 준비");
     expect(toInput({ ...f, cert: { cert_id: null, name: "SQLD" } })).toMatchObject({ title: "SQLD", cert_id: null });
+  });
+
+  test("단계가 하나뿐인 시험의 회차를 고르면 이름은 \"{자격증} 시험\" (#74)", () => {
+    const toeic = { cert_id: "lang-toeic", name: "토익", grade: null, source: "private" } as const;
+    const f: Form = { ...emptyForm("cert"), cert: toeic, round: { round_id: 9001, phase: "written" }, key: "2026-11-08" };
+    expect(toInput(f, true).title).toBe("토익 시험");
+    expect(toInput({ ...f, round: null }, true).title).toBe("토익 준비");
+    expect(toInput(f).title).toBe("토익 필기"); // 단계가 둘인 시험(ADP)은 그대로
   });
 
   test("수정은 바뀐 칸만 — 자격증 · 회차가 그대로면 사용자가 붙인 이름을 보내지 않는다", () => {

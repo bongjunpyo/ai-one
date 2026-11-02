@@ -7,6 +7,7 @@ import { Field } from "@/components/ui/Field";
 import { Modal } from "@/components/ui/Modal";
 import { md } from "@/lib/calendar";
 import { cx } from "@/lib/cx";
+import { singleStage } from "@/lib/stages";
 import { CertSearch } from "./CertSearch";
 import {
   emptyForm, fromEvent, phaseName, phaseOptions, roundName, studyPeriod, toInput, toPatch, validate,
@@ -48,13 +49,17 @@ export function EventModal(props: Props) {
 
   const certId = form.kind === "cert" && form.cert?.cert_id ? form.cert.cert_id : null;
   const rounds = useRounds(certId, { upcoming: true });
+  // 단계가 하나뿐인 시험(토익 · ADsP …)은 회차 줄 · 일정 이름에 "필기"를 쓰지 않는다 (#74)
+  const single = form.kind === "cert" && !!form.cert && form.cert.cert_id !== null && singleStage(form.cert, rounds.data);
   const options = useMemo(() => {
-    const o = phaseOptions(rounds.data ?? [], today);
+    const o = phaseOptions(rounds.data ?? [], today, single);
     // 수정 중인 일정의 회차가 이미 지났으면 그 회차도 그대로 보여 준다
-    if (edit?.round && edit.cert?.cert_id === certId && !o.some((x) => x.round_id === edit.round!.round_id && x.phase === edit.round!.phase))
-      o.unshift({ round_id: edit.round.round_id, phase: edit.round.phase, year: 0, label: `${roundName(edit.round.label)} · ${phaseName(edit.round.phase)}`, reg: null, regExtra: null, exam: null, status: "closed" });
+    if (edit?.round && edit.cert?.cert_id === certId && !o.some((x) => x.round_id === edit.round!.round_id && x.phase === edit.round!.phase)) {
+      const label = single && edit.round.phase === "written" ? roundName(edit.round.label) : `${roundName(edit.round.label)} · ${phaseName(edit.round.phase)}`;
+      o.unshift({ round_id: edit.round.round_id, phase: edit.round.phase, year: 0, label, reg: null, regExtra: null, exam: null, status: "closed" });
+    }
     return o;
-  }, [rounds.data, today, edit, certId]);
+  }, [rounds.data, today, edit, certId, single]);
   const chosen = form.round ? options.find((o) => o.round_id === form.round!.round_id && o.phase === form.round!.phase) : undefined;
 
   const prefilled = useRef(false);
@@ -96,8 +101,8 @@ export function EventModal(props: Props) {
     setErrors(errs);
     if (Object.keys(errs).length) return;
     const done = { onSuccess: onClose, onError: (err: unknown) => setErrors(serverErrors(err, form.kind)) };
-    if (!edit) return create.mutate(toInput(form), done);
-    const p = toPatch(initial, form);
+    if (!edit) return create.mutate(toInput(form, single), done);
+    const p = toPatch(initial, form, single);
     if (!Object.keys(p).length) return onClose();
     update.mutate({ id: edit.event_id, patch: p }, done);
   }
