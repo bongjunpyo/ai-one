@@ -23,6 +23,7 @@ services:
     build: .
     working_dir: /app
     command: uvicorn server.main:app --host 0.0.0.0 --port 8000 --workers 2
+    init: true                            # PID 1이 죽은 하위 프로세스(PDF용 Chromium)를 거둔다 (BE-10)
     volumes:
       - .:/app                            # Pi에 clone한 저장소 — 갱신은 git pull
     env_file:

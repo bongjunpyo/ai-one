@@ -30,6 +30,7 @@ class PortfolioIn(BaseModel):
 def export_portfolio_pdf(body: PortfolioIn, user: User = Depends(approved_user), db: Session = Depends(get_db),
                          today: date = Depends(today_dep)) -> Response:
     snapshot = svc.build_snapshot(db, user, body.sections, today)
+    db.commit()                                                  # 읽기 끝 — 렌더(Pi에서 수십 초) 동안 DB 연결을 풀에 돌려준다
     name = (body.display_name or "").strip() or None
     pdf = svc.render_pdf(svc.render_html(snapshot, name))        # 실패하면 500 — 기록도 남기지 않는다
     svc.record_export(db, user, snapshot)

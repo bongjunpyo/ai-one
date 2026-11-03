@@ -9,17 +9,21 @@ Chromium이 없는 환경(이미지 재빌드 전)에서는 PDF를 실제로 만
 
 import io
 import os
+import re
 import shutil
+import threading
+from pathlib import Path
 
 import pdfplumber
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 
+from server.core.deps import get_db
 from server.db.models import PortfolioExport, User, UserCert, UserCourse
 from server.services import portfolio as pf
 from tests.api.conftest import TODAY, signup_and_login
-from tests.api.test_progress import ITC_1_1, ITC_1_2, complete
+from tests.api.test_progress import ITC_1_1, ITC_1_2, ONLY_2025, complete
 
 P = "/api/v1/me/portfolio.pdf"
 ALL = ["profile", "courses", "certs", "activities", "roadmap"]
@@ -80,6 +84,27 @@ def test_snapshot_courses_by_term_and_progress(client, db):
     assert (major["done"], major["required"]) == (12, 66)
 
 
+def test_snapshot_courses_only_my_curriculum(client, db):
+    """다른 교육과정에만 있는 과목(입학년도를 바꾸기 전에 체크한 것)은 빠진다 — 진행률(completed_courses)과 같은 기준."""
+    u = user_of(db, signup_and_login(client))
+    complete(db, u, ITC_1_1[:1] + [ONLY_2025])
+    s = pf.build_snapshot(db, u, ["courses"], TODAY)
+    names = [c["name"] for t in s["courses"]["terms"] for c in t["courses"]]
+    assert names == ["인터넷프로그래밍"] and s["courses"]["completed_credits"] == 3
+    major = next(i for i in s["progress"]["items"] if i["key"] == "major_min")
+    assert major["done"] == s["courses"]["completed_credits"]
+
+
+def test_snapshot_without_curriculum(client, db):
+    u = user_of(db, signup_and_login(client))
+    complete(db, u, ITC_1_1)
+    u.entry_year = 2021                                                           # 교육과정 자료가 없는 입학년도
+    db.commit()
+    s = pf.build_snapshot(db, u, ["courses", "roadmap"], TODAY)
+    assert s["courses"]["terms"] == [] and s["courses"]["completed_credits"] == 0
+    assert s["roadmap"]["terms"] == [] and "교육과정 자료가 없어요" in s["roadmap"]["note"]
+
+
 def test_snapshot_roadmap_from_current_term_without_completed(client, db):
     u = user_of(db, signup_and_login(client))
     u.cur_year, u.cur_semester, u.target_job = 1, 2, JOB
@@ -126,7 +151,9 @@ def test_html_marks_advisory_and_self_reported(client, db):
     db.add(UserCert(user_id=u.user_id, cert_id="qnet-2290", status="acquired", self_reported=True))
     db.commit()
     html = pf.render_html(pf.build_snapshot(db, u, ALL, TODAY), None)
-    assert "(안내만)" in html and "자기 기재" in html and "추정" not in html
+    assert re.search(r'<ul class="advisory">\s*<li>총 졸업학점 \(안내만\) — 110학점', html)
+    assert '<td class="state">자기 기재</td>' in html
+    assert "추정" not in html
 
 
 # ── PDF · 경로 ───────────────────────────────────────────
@@ -177,9 +204,71 @@ def test_endpoint_default_body_is_all_sections(client, db):
 
 
 def test_render_failure_is_500_without_record(app, db, monkeypatch):
-    monkeypatch.setenv("CHROMIUM_BIN", "/bin/false")                              # 실행은 되지만 PDF를 안 만든다
+    monkeypatch.setenv("CHROMIUM_BIN", shutil.which("false"))                     # 실행은 되지만 PDF를 안 만든다
     with TestClient(app, raise_server_exceptions=False) as c:                     # 운영처럼 500 응답으로 받는다
         signup_and_login(c)
         r = c.post(P, json={})
         assert r.status_code == 500 and r.json()["error"]["code"] == "INTERNAL"  # 화면은 "지금은 만들 수 없어요"
     assert exports(db) == 0
+
+
+def test_render_waits_briefly_then_fails_when_busy(monkeypatch):
+    """다른 PDF를 만드는 중이면 잠깐만 기다리고 500 — 요청이 Cloudflare 제한(약 100초)을 넘겨 쌓이지 않게."""
+    busy = threading.BoundedSemaphore(1)
+    busy.acquire()
+    monkeypatch.setattr(pf, "_render_slot", busy)
+    monkeypatch.setattr(pf, "SLOT_WAIT", 0.2, raising=False)
+    result: list = []
+    t = threading.Thread(target=lambda: result.append(_raises(lambda: pf.render_pdf("<p>x</p>"))), daemon=True)
+    t.start()
+    t.join(timeout=5)
+    busy.release()
+    assert not t.is_alive() and result == [True]
+
+
+def test_render_timeout_kills_whole_process_group(monkeypatch, tmp_path):
+    """시간을 넘기면 Chromium이 띄운 하위 프로세스까지 죽인다 — 남으면 Pi에 쌓인다."""
+    script = tmp_path / "fake-chromium"
+    script.write_text("#!/bin/sh\nsleep 31.7 &\nwait\n")
+    script.chmod(0o755)
+    monkeypatch.setenv("CHROMIUM_BIN", str(script))
+    monkeypatch.setattr(pf, "RENDER_TIMEOUT", 0.5)
+    assert _raises(lambda: pf.render_pdf("<p>x</p>"))
+    assert not _running("31.7")
+
+
+def _raises(fn) -> bool:
+    try:
+        fn()
+    except RuntimeError:
+        return True
+    return False
+
+
+def _running(marker: str) -> bool:
+    """/proc에서 명령줄에 marker가 있는 살아 있는 프로세스 (좀비는 명령줄이 비어 안 잡힌다)."""
+    for d in Path("/proc").glob("[0-9]*"):
+        try:
+            if marker in (d / "cmdline").read_bytes().decode(errors="ignore"):
+                return True
+        except OSError:
+            continue
+    return False
+
+
+def test_endpoint_releases_db_before_render(client, db, monkeypatch):
+    """PDF를 만드는 동안(Pi에서 수십 초) DB 연결을 잡고 있지 않는다 — 동시 요청에 연결 풀이 바닥나지 않게."""
+    signup_and_login(client)
+    base = client.app.dependency_overrides[get_db]
+    sessions: list = []
+
+    def tracking():
+        for s in base():
+            sessions.append(s)
+            yield s
+
+    monkeypatch.setitem(client.app.dependency_overrides, get_db, tracking)
+    in_tx: list[bool] = []
+    monkeypatch.setattr(pf, "render_pdf", lambda html: in_tx.append(sessions[-1].in_transaction()) or b"%PDF-1.4 x")
+    r = client.post(P, json={})
+    assert r.status_code == 200 and in_tx == [False], r.text
