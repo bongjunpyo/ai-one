@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from server.core.errors import ApiError
 from server.db.models import Course, Curriculum, Department, GradRule, User, UserCourse
-from server.services.catalog import curriculum_exact
+from server.services.catalog import curriculum_exact, dept_top_years, grade_count
 
 # 규칙이 없을 때 안내 — 전공심화는 입학년도가 아니라 과정에 규칙 자료가 없다 (리뷰 11-02)
 NO_RULE_NOTE = {"regular": "입학년도에 맞는 졸업요건이 없어요", "advanced": "전공심화 과정의 졸업요건 자료가 아직 없어요"}
@@ -53,12 +53,12 @@ def replace_courses(db: Session, user: User, items: list[dict]) -> list[dict]:
 
 
 def select_rule(db: Session, user: User) -> GradRule | None:
-    """학교 · 학과 수업연한 · 입학년도 구간이 맞는 규칙. 규칙은 일반 학과 기준이라 전공심화에는 붙이지 않는다(BE-09)."""
+    """학교 · 과정(일반 · 전공심화) · 그 입학년도 교육과정의 학년 수(C31) · 입학년도 구간이 맞는 규칙.
+    학과의 최신 수업연한으로 고르면 드론정보 2024(3년제 교육과정)에 2년제 규칙이 붙는다 (11-02)."""
     dept = db.get_one(Department, user.dept_id)
-    if dept.program != "regular":
-        return None
+    years = grade_count(dept.years, dept_top_years(db, dept.dept_id).get(user.entry_year))
     return db.scalars(select(GradRule).where(
-        GradRule.school_id == user.school_id, GradRule.years == dept.years,
+        GradRule.school_id == user.school_id, GradRule.program == dept.program, GradRule.years == years,
         GradRule.entry_year_from <= user.entry_year,
         or_(GradRule.entry_year_to.is_(None), GradRule.entry_year_to >= user.entry_year),
     ).order_by(GradRule.entry_year_from.desc())).first()
