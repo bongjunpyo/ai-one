@@ -96,16 +96,18 @@ describe("서류를 아직 안 냄 (10a)", () => {
   });
 });
 
-describe("인증 대기 (10c)", () => {
-  test("낸 서류 · 학교 · 낸 날짜 · 로드맵으로 가기", async () => {
+describe("승인 대기 (10c · C40)", () => {
+  test("낸 서류 · 학교 · 낸 날짜 · 승인 뒤부터 쓸 수 있다는 안내 · 로드맵으로 가는 길 없음", async () => {
     renderRoute("/verify", { me: meWith(PENDING) });
     expect(await screen.findByRole("heading", { name: "서류를 확인하고 있어요" })).toBeInTheDocument();
-    expect(screen.getByText("인증 대기")).toBeInTheDocument();
+    expect(screen.getByText("승인 대기")).toBeInTheDocument();
+    expect(screen.getByText(/승인된 뒤부터 로드맵 · 자격증 · 캘린더를 쓸 수 있어요/)).toBeInTheDocument();
     const dl = within(screen.getByRole("list", { name: "낸 서류" }));
     expect(dl.getByText("학생증")).toBeInTheDocument();
     expect(dl.getByText("명지전문대학")).toBeInTheDocument();
     expect(dl.getByText(/10월 27일/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "로드맵 보러 가기" })).toHaveAttribute("href", "/roadmap");
+    expect(screen.queryByRole("link", { name: /로드맵/ })).toBeNull();
+    expect(screen.getByRole("button", { name: "승인됐는지 다시 보기" })).toBeInTheDocument();
     expect(screen.queryByLabelText("서류 사진")).toBeNull();
   });
 });
@@ -117,12 +119,17 @@ describe("반려 (10d)", () => {
     expect(screen.getByText("사유: 사진이 흐려서 학교 이름을 읽을 수 없어요.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "다시 제출하기" })).toBeDisabled();
     expect(screen.getByLabelText("서류 사진")).toBeInTheDocument();
+    expect(screen.queryByText(/그동안에도/)).toBeNull();
   });
 });
 
-describe("인증 완료", () => {
+describe("인증 완료 · 관리자", () => {
   test("/verify로 오면 로드맵으로", async () => {
     const { router } = renderRoute("/verify", { me: base });
+    await waitFor(() => expect(router.state.location.pathname).toBe("/roadmap"));
+  });
+  test("관리자는 학생 인증이 없으니(none) /verify로 와도 로드맵으로 (C41)", async () => {
+    const { router } = renderRoute("/verify", { me: { ...NONE, is_admin: true } });
     await waitFor(() => expect(router.state.location.pathname).toBe("/roadmap"));
   });
 });

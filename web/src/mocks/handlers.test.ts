@@ -136,6 +136,41 @@ describe("학생 인증 (C32~C34)", () => {
   });
 });
 
+describe("학생 인증 승인 전 막기 (C40 · 서버 approved_user와 같음)", () => {
+  beforeEach(async () => void (await login()));
+  const demo = () => db.users.find((u) => u.email === DEMO.email)!;
+  const pending = () => void (demo().verification = { status: "pending", doc_type: "student_card", submitted_at: "2026-11-03T09:00:00+09:00", decided_at: null, reject_reason: null });
+
+  test("승인 전이면 학교 자료 · 내 자료 403 VERIFICATION_REQUIRED, 계정 · 서류 인증 · 공개 자격증은 그대로", async () => {
+    pending();
+    for (const p of ["/depts", "/depts/mjc-itc/roadmap", "/me/events?from=2026-11-01&to=2026-11-30", "/me/courses", "/me/progress", "/me/certs"]) {
+      const r = await call(p);
+      expect([p, r.status, r.body.error?.code]).toEqual([p, 403, "VERIFICATION_REQUIRED"]);
+    }
+    expect((await call("/me/courses", { method: "PUT", body: { items: [] } })).status).toBe(403);
+    expect((await call("/me")).status).toBe(200);
+    expect((await call("/me/verification")).status).toBe(200);
+    expect((await call("/certs?q=정보처리")).status).toBe(200);
+    // 공개 자격증 상세는 되지만 학교 자료(연결 과목)는 로그인 전처럼 빈다
+    const d = await call("/certs/qnet-2290?dept_id=mjc-itc");
+    expect(d.status).toBe(200);
+    expect(d.body.subjects.written.every((s: { linked_courses: unknown[] }) => s.linked_courses.length === 0)).toBe(true);
+  });
+
+  test("승인됐거나 관리자면 그대로 200", async () => {
+    expect((await call("/depts")).status).toBe(200);
+    pending();
+    demo().is_admin = true;
+    expect((await call("/depts")).status).toBe(200);
+    expect((await call("/me")).body.is_admin).toBe(true);
+  });
+
+  test("로그인 전에는 막기보다 401이 먼저", async () => {
+    await call("/auth/logout", { method: "POST" });
+    expect((await call("/depts")).status).toBe(401);
+  });
+});
+
 describe("카탈로그 · 캘린더", () => {
   beforeEach(async () => void (await login()));
 
