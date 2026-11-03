@@ -7,6 +7,14 @@ ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
 
 RUN pip install --no-cache-dir uv==0.10.9
 
+# 포트폴리오 PDF(BE-10, C9): Debian 패키지 Chromium(화면 없는 판)으로 HTML → PDF, 한글은 Noto Sans CJK.
+# Playwright가 브라우저를 받는 대신 배포판 패키지 — 이미지 · Pi가 모두 Debian 13(trixie) arm64라 지원 목록에 묶이지 않는다(R8).
+# chromium-headless-shell은 전체 chromium과 같은 PDF를 만들고 디스크는 약 +610MB(전체판 +780MB), 11-03 비교
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends chromium-headless-shell fonts-noto-cjk \
+    && rm -rf /var/lib/apt/lists/*
+ENV CHROMIUM_BIN=/usr/bin/chromium-headless-shell
+
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-install-project

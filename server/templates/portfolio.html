@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+{# 밖으로 아무것도 읽지 않는다 — 글꼴은 이미지에 설치된 Noto Sans CJK(Dockerfile), 스타일은 이 파일 안 #}
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>포트폴리오</title>
+<style>
+  @page {
+    size: A4;
+    margin: 16mm 15mm 18mm;
+    @bottom-left { content: "Fde · 학교 공식 문서 아님 · {{ s.data_as_of.generated_on }}"; font: 8pt "Noto Sans CJK KR", sans-serif; color: #6a6962; }
+    @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "Noto Sans CJK KR", sans-serif; color: #6a6962; }
+  }
+  :root { --accent: #2c5a4e; --accent-soft: #e2eee8; --ink: #1c1c1a; --muted: #6a6962; --line: #e2e0d8;
+          --good: #2f6b3a; --good-soft: #e3f1e5; --warn: #96560f; --warn-soft: #fbefdd; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Noto Sans CJK KR", "Noto Sans KR", sans-serif; font-size: 9.5pt; line-height: 1.5;
+         color: var(--ink); word-break: keep-all; }
+  header { border-bottom: 2px solid var(--accent); padding-bottom: 10px; margin-bottom: 16px; }
+  .kicker { font-size: 8.5pt; font-weight: 700; letter-spacing: .08em; color: var(--accent); }
+  h1 { font-size: 20pt; margin: 2px 0 4px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); font-size: 9.5pt; }
+  h2 { font-size: 12pt; margin: 20px 0 8px; padding-left: 8px; border-left: 3px solid var(--accent); break-after: avoid; }
+  h3 { font-size: 10pt; margin: 12px 0 4px; break-after: avoid; }
+  .muted { color: var(--muted); }
+  .lead { break-after: avoid; }                       /* 제목 · 설명만 쪽 끝에 남지 않게 */
+  .small { font-size: 8.5pt; }
+  dl.profile { display: grid; grid-template-columns: 22mm 1fr 22mm 1fr; gap: 4px 10px; margin: 0; }
+  dl.profile dt { color: var(--muted); }
+  dl.profile dd { margin: 0; font-weight: 500; }
+  table { width: 100%; border-collapse: collapse; break-inside: avoid; table-layout: fixed; }  /* 학기마다 열 너비가 같게 */
+  th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 8.5pt; font-weight: 500; color: var(--muted); background: #f6f5f1; }
+  td.num, th.num { text-align: right; white-space: nowrap; width: 12mm; }
+  td.cat, th.cat { width: 16mm; white-space: nowrap; }
+  th.help { width: 46%; }
+  td.state, th.state { width: 16mm; white-space: nowrap; }
+  .term { break-inside: avoid; }
+  .chip { display: inline-block; font-size: 7.5pt; padding: 0 6px; border-radius: 8px; line-height: 15px; white-space: nowrap; }
+  .chip.done { background: var(--good-soft); color: var(--good); }
+  .chip.plan { background: var(--warn-soft); color: var(--warn); }
+  .chip.job { background: var(--accent-soft); color: var(--accent); }
+  .bars { break-inside: avoid; }
+  .bar-row { display: grid; grid-template-columns: 52mm 1fr 22mm; align-items: center; gap: 10px; padding: 4px 0; }
+  .bar { height: 7px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--accent); }
+  .bar-row .num { text-align: right; font-weight: 700; }
+  ul.advisory { margin: 6px 0 0; padding-left: 16px; color: var(--muted); font-size: 8.5pt; }
+  .certs-help { color: var(--muted); font-size: 8pt; }
+  .empty { color: var(--muted); padding: 6px 0; }
+  footer { margin-top: 22px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 8pt; break-inside: avoid; }
+  footer ul { margin: 4px 0 0; padding-left: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">PORTFOLIO</div>
+  <h1>{{ display_name or "포트폴리오" }}</h1>
+  {% if s.profile %}
+  <div class="sub">{{ s.profile.school }} · {{ s.profile.dept }} · {{ s.profile.entry_year }}학번</div>
+  {% endif %}
+</header>
+
+{% if s.profile %}
+<section>
+  <h2>기본 정보</h2>
+  <dl class="profile">
+    <dt>학교</dt><dd>{{ s.profile.school }}</dd>
+    <dt>학과</dt><dd>{{ s.profile.dept }}{% if s.profile.program == "advanced" %} (전공심화){% endif %}</dd>
+    <dt>입학년도</dt><dd>{{ s.profile.entry_year }}</dd>
+    <dt>지금 학기</dt><dd>{% if s.profile.cur_year %}{{ s.profile.cur_year }}학년{% if s.profile.cur_semester %} {{ s.profile.cur_semester }}학기{% endif %}{% else %}<span class="muted">입력 안 함</span>{% endif %}</dd>
+    <dt>희망 직무</dt><dd>{{ s.profile.target_job or "정하지 않음" }}</dd>
+  </dl>
+</section>
+{% endif %}
+
+{% if s.courses %}
+<section>
+  <h2>이수 과목</h2>
+  {% if s.courses.terms %}
+  <p class="small muted lead">이수 {{ s.courses.completed_credits }}학점{% if s.courses.planned_credits %} · 들을 예정 {{ s.courses.planned_credits }}학점{% endif %}</p>
+  {% for t in s.courses.terms %}
+  <div class="term">
+    <h3>{{ t.label }}</h3>
+    <table>
+      <thead><tr><th>과목</th><th class="cat">구분</th><th class="num">학점</th><th class="state">상태</th></tr></thead>
+      <tbody>
+      {% for c in t.courses %}
+        <tr><td>{{ c.name }}</td><td class="cat">{{ c.category or "" }}</td><td class="num">{{ c.credits if c.credits is not none else "" }}</td>
+            <td class="state">{% if c.completed %}<span class="chip done">이수</span>{% else %}<span class="chip plan">예정</span>{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endfor %}
+  {% else %}
+  <p class="empty">아직 체크한 과목이 없어요.</p>
+  {% endif %}
+
+  <h2>졸업요건 진행률</h2>
+  <div class="bars">
+  {% for i in s.progress["items"] %}
+    {% set pct = [100, (i.done * 100 / i.required) | round(0, "floor")] | min if i.required else 0 %}
+    <div class="bar-row">
+      <div>{{ i.label }}</div>
+      <div class="bar"><i style="width: {{ pct }}%"></i></div>
+      <div class="num">{{ i.done }} / {{ i.required }}</div>
+    </div>
+  {% endfor %}
+  </div>
+  {% if s.progress.advisory %}
+  <ul class="advisory">
+    {% for a in s.progress.advisory %}<li>{{ a.label }} (안내만) — {{ a.note }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% if s.progress.rule and s.progress.rule.source %}
+  <p class="small muted">기준: {{ s.progress.rule.source }} (확인 {{ s.progress.rule.checked_at }})</p>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if s.roadmap %}
+<section>
+  <h2>남은 학기 로드맵</h2>
+  <p class="small muted lead">{% if s.roadmap.job %}희망 직무 「{{ s.roadmap.job }}」 기준 — <span class="chip job">직무</span> 표시는 그 직무 과목{% else %}희망 직무를 정하지 않아 교육과정 전체를 보여요{% endif %}. 이미 이수한 과목은 뺐어요.</p>
+  {% if s.roadmap.note %}<p class="empty">{{ s.roadmap.note }}</p>{% endif %}
+  {% for t in s.roadmap.terms if t.courses %}
+  <div class="term">
+    <h3>{{ t.label }}</h3>
+    <table>
+      <thead><tr><th>과목</th><th class="cat">구분</th><th class="num">학점</th><th class="help">도움이 되는 자격증</th></tr></thead>
+      <tbody>
+      {% for c in t.courses %}
+        <tr><td>{{ c.name }}{% if c.job_match %} <span class="chip job">직무</span>{% endif %}{% if c.planned %} <span class="chip plan">예정</span>{% endif %}</td>
+            <td class="cat">{{ c.category or "" }}</td><td class="num">{{ c.credits if c.credits is not none else "" }}</td>
+            <td class="certs-help">{{ c.certs | join(", ") }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if s.certs %}
+<section>
+  <h2>취득 자격증</h2>
+  {% if s.certs.acquired %}
+  <table>
+    <thead><tr><th>자격증</th><th class="cat">등급</th><th>취득일 · 점수</th><th class="state">구분</th></tr></thead>
+    <tbody>
+    {% for c in s.certs.acquired %}
+      <tr><td>{{ c.name }}</td><td class="cat">{{ c.grade or "" }}</td>
+          <td>{{ c.acquired_on or "" }}{% if c.score is not none %}{% if c.acquired_on %} · {% endif %}{{ c.score }}점{% endif %}</td>
+          <td class="state">{% if c.self_reported %}자기 기재{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">아직 적은 취득 자격증이 없어요.</p>
+  {% endif %}
+</section>
+{% endif %}
+
+<footer>
+  <div>만든 날 {{ s.data_as_of.generated_on }}{% if s.data_as_of.curriculum_title %} · 교육과정 {{ s.data_as_of.curriculum_title }}{% endif %}</div>
+  <ul>{% for n in s.notices %}<li>{{ n }}</li>{% endfor %}</ul>
+</footer>
+</body>
+</html>
