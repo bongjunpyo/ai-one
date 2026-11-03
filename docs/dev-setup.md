@@ -25,7 +25,7 @@ docker compose run --rm app python -m pipeline.load   # data/ 파일 → DB 적�
 | 테스트 전체 (DB 포함) | `docker compose run --rm app pytest -q` |
 | API 테스트만 | `docker compose run --rm app pytest tests/api -q` |
 | 스키마 변경 반영 | `docker compose run --rm app alembic upgrade head` |
-| 의존성 변경 반영 (`pyproject.toml`·`uv.lock`을 pull로 받았을 때) | `docker compose build app` |
+| 의존성 변경 반영 (`pyproject.toml`·`uv.lock`·`Dockerfile`을 pull로 받았을 때) | `docker compose build app api` |
 | 데이터 다시 적재 (사용자 데이터 유지) | `docker compose run --rm app python -m pipeline.load` |
 | DB 직접 보기 (psql) | `docker compose exec db psql -U aione -d aione` |
 | DB 툴(DBeaver 등) 접속 | host `localhost` · port `5435` · db `aione` · user/pw `aione` / `aione` |
@@ -91,3 +91,4 @@ docker compose exec api python -m server.admin reject <번호> "<사유>"
 - 가린 사진: 관리자로 로그인한 브라우저에서 `/api/v1/admin/verifications/<번호>/image`.
 - 새 요청 알림 메일: `.env`의 `ADMIN_NOTIFY_EMAIL`(비우면 안 보냄). 개발은 Mailpit으로 간다.
 - 이미지를 다시 빌드하면(`docker compose build app api`) OCR · 얼굴 모델이 이미지 안에 받아진다 — 처음 한 번 몇 분.
+- 포트폴리오 PDF(BE-10)는 이미지 안의 `chromium-headless-shell` · `fonts-noto-cjk`로 만든다(Dockerfile). 이미지를 다시 빌드하기 전에는 PDF 테스트가 건너뛰어지고 `POST /me/portfolio.pdf`는 500.

@@ -21,6 +21,7 @@ services:
   app:
     build: .
     working_dir: /app
+    init: true                          # PID 1이 죽은 하위 프로세스(PDF용 Chromium)를 거둔다 (BE-10)
     volumes:
       - .:/app                          # 코드는 호스트와 공유, 가상환경은 이미지 안(/opt/venv)
     environment:
@@ -37,6 +38,7 @@ services:
     build: .
     working_dir: /app
     command: uvicorn server.main:app --host 0.0.0.0 --port 8000 --reload
+    init: true                          # PID 1이 죽은 하위 프로세스(PDF용 Chromium)를 거둔다 (BE-10)
     ports:
       - "8000:8000"
     volumes:
