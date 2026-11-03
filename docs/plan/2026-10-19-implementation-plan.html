@@ -906,9 +906,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <h3 class="phase" id="p6">Phase 6 — 포트폴리오 PDF (C9) <span class="range">11-16 월 ~ 11-21 토</span></h3>
 
-<section class="task st-todo" id="BE-10" data-status="todo" data-phase="6" data-phase-name="Phase 6 — 포트폴리오 PDF (C9)" data-phase-range="11-16 월 ~ 11-21 토" data-est-jp="3" data-est-dj="0" data-left-jp="3" data-left-dj="0">
-<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="할 일" title="할 일"><span class="tid">BE-10</span><h3>포트폴리오 PDF — 스냅샷 · 템플릿 · Chromium 렌더</h3><span class="who jp">jp</span><span class="when">11-16 ~ 11-20 · 3일</span></header>
-<p class="stline"><span class="st todo">할 일</span></p>
+<section class="task st-review" id="BE-10" data-status="review" data-phase="6" data-phase-name="Phase 6 — 포트폴리오 PDF (C9)" data-phase-range="11-16 월 ~ 11-21 토" data-est-jp="3" data-est-dj="0" data-left-jp="0" data-left-dj="0">
+<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="리뷰 중" title="리뷰 중"><span class="tid">BE-10</span><h3>포트폴리오 PDF — 스냅샷 · 템플릿 · Chromium 렌더</h3><span class="who jp">jp</span><span class="when">11-03 앞당김 (원래 11-16 ~ 11-20) · 3일</span></header>
+<p class="stline"><span class="st review">리뷰 중</span>PR #103 · 11-03 앞당김 — 운영에서 PDF 저장이 "찾을 수 없습니다"(서버에 경로 없음 404, FE-11 화면은 이미 나가 있음). 전체 775 통과 · 새 테스트 14개 · 실제 PDF A4 · 한글 확인. 운영 배포는 Pi 이미지 다시 빌드(+약 0.6GB, 디스크 확인 뒤)</p>
+<p class="small"><b>errata 11-03</b> — ① 렌더는 Playwright 대신 Debian <code>chromium-headless-shell</code>을 명령줄 <code>--print-to-pdf</code>로(C9 errata) — 이미지 · Pi가 Debian 13 arm64, Python 의존성 없음, 전체 chromium과 같은 PDF. ② <code>build_snapshot</code>은 <code>display_name</code>을 받지 않는다 — 명세 "서버에 저장 안 함"이라 이름은 <code>render_html</code>에만 넘기고 <code>portfolio_exports</code> 스냅샷에는 없다. ③ 남은 학기 로드맵은 지금 학기부터(지금 학기 포함) · 이미 이수한 과목은 뺀다. 지금 학기를 모르면 1-1부터. ④ 활동(activities)은 C2 범위 밖이라 요청에 있어도 넣지 않는다. ⑤ 렌더 실패는 500 <code>INTERNAL</code>(명세에 새 오류 코드 없이) · 기록 없음.</p>
 <dl class="kv">
 <dt>파일</dt><dd><ul>
 <li>수정 <code>Dockerfile</code> — <code>apt-get install -y fonts-noto-cjk</code>, 의존성 <code>playwright</code> 추가 후 <code>playwright install --with-deps chromium</code>(이미지 +약 500MB; Pi 디스크 확인). Pi 4는 ARM이라 arm64 Chromium 설치 확인(R8, C21).</li>
