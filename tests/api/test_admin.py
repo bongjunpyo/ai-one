@@ -53,14 +53,14 @@ def _ocr_and_outbox(monkeypatch):
 
 @pytest.fixture
 def student(client, db):
-    signup_and_login(client, email=STUDENT)
+    signup_and_login(client, email=STUDENT, approved=False)
     return client
 
 
 @pytest.fixture
 def admin(app, db):
     with TestClient(app) as c:
-        signup_and_login(c, email=ADMIN)
+        signup_and_login(c, email=ADMIN, approved=False)
         make_admin(db, ADMIN)
         yield c
 
@@ -96,7 +96,7 @@ def test_list_pending_oldest_first(student, admin, app, clock):
     submit(student)
     clock.advance(minutes=1)
     with TestClient(app) as other:
-        signup_and_login(other, email=OTHER)
+        signup_and_login(other, email=OTHER, approved=False)
         submit(other, name="김철수")
     items = admin.get(A).json()["items"]
     assert [i["email"] for i in items] == [STUDENT, OTHER]

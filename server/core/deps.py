@@ -88,6 +88,23 @@ def optional_user(request: Request, db: Session = Depends(get_db), now: datetime
     return db.get(User, user_id)
 
 
+def can_use_school_data(user: User) -> bool:
+    """학생 인증 승인(users.verified_at — 승인 때 기록, C35)이거나 관리자 (C40)."""
+    return user.is_admin or user.verified_at is not None
+
+
+def approved_user(user: User = Depends(current_user)) -> User:
+    """학교 자료 · 내 자료 경로(C40). 승인 전이면 403 VERIFICATION_REQUIRED — 화면은 서류 인증으로 보낸다."""
+    if not can_use_school_data(user):
+        raise ApiError(403, "VERIFICATION_REQUIRED", "학생 인증이 승인된 뒤에 쓸 수 있어요.")
+    return user
+
+
+def optional_approved_user(user: User | None = Depends(optional_user)) -> User | None:
+    """공개 경로(/certs*)용 — 승인 전 사용자는 로그인 전과 같이 None(학교 자료 없음, C40)."""
+    return user if user is not None and can_use_school_data(user) else None
+
+
 def admin_user(user: User = Depends(current_user)) -> User:
     """관리자 경로(C35). 관리자 지정은 Pi 명령어 `python -m server.admin grant <email>`."""
     if not user.is_admin:

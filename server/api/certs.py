@@ -9,7 +9,7 @@ from datetime import date
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
-from server.core.deps import current_user, get_db, optional_user, today_dep
+from server.core.deps import approved_user, get_db, optional_approved_user, today_dep
 from server.core.errors import ApiError
 from server.db.models import User
 from server.services.catalog import get_dept_or_404, resolve_curriculum
@@ -22,7 +22,7 @@ router = APIRouter(tags=["catalog"])
 
 @router.get("/depts/{dept_id}/certs", operation_id="listDeptCerts")
 def dept_certs(dept_id: str, entry_year: int | None = None, job: str | None = Query(default=None, max_length=200),
-               user: User = Depends(current_user), db: Session = Depends(get_db),
+               user: User = Depends(approved_user), db: Session = Depends(get_db),
                today: date = Depends(today_dep)) -> dict:
     dept = get_dept_or_404(db, user, dept_id)
     cur = resolve_curriculum(db, dept, entry_year, user)
@@ -41,7 +41,7 @@ def certs_search(q: str = Query(min_length=1, max_length=50), db: Session = Depe
 @router.get("/certs/{cert_id}", operation_id="getCert")
 def cert(cert_id: str, dept_id: str | None = None, entry_year: int | None = None,
          job: str | None = Query(default=None, max_length=200), year: int | None = None,
-         user: User | None = Depends(optional_user), db: Session = Depends(get_db),
+         user: User | None = Depends(optional_approved_user), db: Session = Depends(get_db),
          today: date = Depends(today_dep)) -> dict:
     c = cert_or_404(db, cert_id)
     cur, key = None, None
