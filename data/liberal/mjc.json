@@ -539,6 +539,96 @@
         "name_en": null
       },
       {
+        "name": "대인관계능력",
+        "program": "advanced",
+        "dept_ids": [
+          "mjc-adv-enter"
+        ],
+        "grade": 1,
+        "kind": "교양과정",
+        "exchange": false,
+        "credits": 2,
+        "semester": 1,
+        "offered_semesters": [
+          1
+        ],
+        "theory_hours": 1,
+        "practice_hours": 1,
+        "ncs": false,
+        "remote": false,
+        "competencies": {
+          "year": 2025,
+          "core": [
+            "의사소통"
+          ],
+          "sub": [],
+          "basic_skills": [],
+          "area": "B"
+        },
+        "description": "업무를 수행함에 있어 접촉하게 되는 사람들과 문제를 일으키지 않고 원만하게 지내는 능력을 기른다.",
+        "name_en": "Interpersonal Skills"
+      },
+      {
+        "name": "브랜드메이킹",
+        "program": "advanced",
+        "dept_ids": [
+          "mjc-adv-enter"
+        ],
+        "grade": 1,
+        "kind": "교양과정",
+        "exchange": false,
+        "credits": 2,
+        "semester": 2,
+        "offered_semesters": [
+          2
+        ],
+        "theory_hours": 2,
+        "practice_hours": 0,
+        "ncs": false,
+        "remote": false,
+        "competencies": {
+          "year": 2025,
+          "core": [
+            "창의성"
+          ],
+          "sub": [],
+          "basic_skills": [],
+          "area": "B"
+        },
+        "description": null,
+        "name_en": null
+      },
+      {
+        "name": "글로벌트렌드",
+        "program": "advanced",
+        "dept_ids": [
+          "mjc-adv-enter"
+        ],
+        "grade": 2,
+        "kind": "교양과정",
+        "exchange": false,
+        "credits": 2,
+        "semester": 2,
+        "offered_semesters": [
+          2
+        ],
+        "theory_hours": 2,
+        "practice_hours": 0,
+        "ncs": false,
+        "remote": false,
+        "competencies": {
+          "year": 2025,
+          "core": [
+            "전문성"
+          ],
+          "sub": [],
+          "basic_skills": [],
+          "area": "B"
+        },
+        "description": null,
+        "name_en": null
+      },
+      {
         "name": "1인창작미디어활용",
         "program": "regular",
         "dept_ids": null,
@@ -4071,6 +4161,42 @@
             "문제해결능력"
           ],
           "basic_skills": [
+            "문제해결능력"
+          ],
+          "area": "B"
+        },
+        "description": null,
+        "name_en": null
+      },
+      {
+        "name": "정보역량강화코딩기초",
+        "program": "regular",
+        "dept_ids": [
+          "mjc-cse"
+        ],
+        "grade": 1,
+        "kind": "핵심역량",
+        "exchange": false,
+        "credits": 2,
+        "semester": 1,
+        "offered_semesters": [
+          1
+        ],
+        "theory_hours": 1,
+        "practice_hours": 1,
+        "ncs": true,
+        "remote": false,
+        "competencies": {
+          "year": 2025,
+          "core": [
+            "창의성"
+          ],
+          "sub": [
+            "정보능력",
+            "문제해결능력"
+          ],
+          "basic_skills": [
+            "정보능력",
             "문제해결능력"
           ],
           "area": "B"

@@ -247,9 +247,12 @@ def test_run_converts_raw_files_to_data(tmp_path):
     assert [s["data_idx"] for s in data["sources"]["posts"]] == ["BD0000000003", "BD0000000004"]
     itc = sorted(c["name"] for c in data["years"]["2026"] if c["dept_ids"] == ["mjc-itc"])
     assert itc == ["IT문제해결능력", "IT의사소통능력", "기술변화대응력"]
-    # 교육과정 학과 이름 어디에도 없는 두 이름 — 같은 학과인지 자료로 확인 못 해 붙이지 않는다(사람이 별칭 파일에)
-    assert rep["unmatched_depts"] == {"엔터융합비즈니스과": ["글로벌트렌드", "대인관계능력", "브랜드메이킹"],
-                                      "인터넷응용보안공학과": ["정보역량강화코딩기초"]}
+    # 교육과정 학과 이름 어디에도 없는 두 이름 — 근거를 대조해 jp 확인(11-04) 뒤 별칭 파일에 넣었다(_evidence)
+    assert rep["unmatched_depts"] == {}
+    adv = sorted((c["name"], c["grade"], c["semester"]) for c in data["years"]["2025"] if c["dept_ids"] == ["mjc-adv-enter"])
+    assert adv == [("글로벌트렌드", 2, 2), ("대인관계능력", 1, 1), ("브랜드메이킹", 1, 2)]
+    cse = [(c["name"], c["grade"], c["semester"]) for c in data["years"]["2025"] if c["dept_ids"] == ["mjc-cse"]]
+    assert cse == [("정보역량강화코딩기초", 1, 1)]
     assert rep["excluded_rows"] == 2                                        # 계약학과 2행은 서비스 밖
     assert rep["files"]["2026_BD0000000004.pdf"]["issues"] == ["rows 144 != subtotal 143"]
     c = next(c for c in data["years"]["2026"] if c["name"] == "의사소통능력")
