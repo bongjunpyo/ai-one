@@ -34,13 +34,14 @@ const certList = () => within(screen.getByRole("list", { name: "취득 자격증
 const course = (name: string) => screen.getByRole("checkbox", { name: new RegExp(`^${name}`) });
 
 describe("졸업요건 진행률", () => {
-  test("판정 항목은 수 · 남은 양, 총 졸업학점은 '안내만'", async () => {
+  test("판정 항목은 수 · 남은 양, 총 졸업학점은 막대 없이 글로만('안내만' 꼬리표 없음 — dj 11-04)", async () => {
     await open();
     expect(grad().getByText("전공 학점").closest("li")).toHaveTextContent("27 / 6639학점 남음");
     expect(grad().getByText(/지정 교양필수/).closest("li")).toHaveTextContent("0 / 33학점 남음");
     expect(grad().getByText(/지정 교양필수/).closest("li")).not.toHaveTextContent("체크할 수 없어요");
     expect(grad().getByText("이수 학기").closest("li")).toHaveTextContent("2 / 64학기 남음");
-    expect(screen.getByText("총 졸업학점").closest("p")).toHaveTextContent(/^안내만총 졸업학점 — 110학점/);
+    expect(screen.getByText("총 졸업학점").closest("p")).toHaveTextContent(/^총 졸업학점 — 110학점/);
+    expect(screen.getByRole("heading", { name: "졸업요건" }).closest("section")).not.toHaveTextContent("안내만");
     expect(screen.queryByText(/학교 공식 졸업사정이 아니에요/)).toBeNull(); // 화면 아래 안내 줄은 뺐다(dj 10-30)
   });
 

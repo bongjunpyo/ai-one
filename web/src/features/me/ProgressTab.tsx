@@ -5,7 +5,8 @@ import { AcquiredCerts } from "./AcquiredCerts";
 import { CompletedCoursesEditor } from "./CompletedCoursesEditor";
 
 // Figma 08b — 마이페이지 '내 진행' (계획서 FE-10 · C3 · C16). 졸업요건 진행률 · 이수 체크 · 취득 자격증.
-// 판정은 서버(GET /me/progress)가 한 것만 보여 준다 — 판정 항목은 충족/남은 양(✓ 없이 — C36), 나머지는 '안내만'(제품 원칙 §2). 포트폴리오 PDF 카드는 FE-11.
+// 판정은 서버(GET /me/progress)가 한 것만 보여 준다 — 판정 항목은 충족/남은 양(✓ 없이 — C36), 나머지(advisory)는 진행 막대 없이 글로만(제품 원칙 §2).
+// advisory에는 '안내만' 꼬리표를 붙이지 않는다 — 서버 문구가 이미 "판정하지 않음"을 말해 겹친다(dj 11-04). 포트폴리오 PDF 카드는 FE-11.
 export function ProgressTab({ me }: { me: Me }) {
   return (
     <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-6">
@@ -64,12 +65,9 @@ function GradProgress({ me }: { me: Me }) {
             <p className="text-sm text-muted">이 입학년도의 졸업요건 자료가 아직 없어요.</p>
           )}
           {p.data.advisory.map((a, i) => (
-            <p key={i} className="flex gap-2 rounded-lg bg-bg px-3 py-2.5 text-[13px] text-ink">
-              <span className="h-fit shrink-0 rounded bg-panel px-1.5 py-0.5 text-[11px] font-bold text-muted ring-1 ring-line">안내만</span>
-              <span>
-                <b>{a.label}</b>
-                {a.note && <> — {a.note}</>}
-              </span>
+            <p key={i} className="rounded-lg bg-bg px-3 py-2.5 text-[13px] text-ink">
+              <b>{a.label}</b>
+              {a.note && <> — {a.note}</>}
             </p>
           ))}
         </>
