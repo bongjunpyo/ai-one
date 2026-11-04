@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, Query, Response
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy.orm import Session
 
-from server.core.deps import current_user, get_db, today_dep
+from server.core.deps import approved_user, get_db, today_dep
 from server.db.models import User
 from server.services import calendar as svc
 
@@ -53,25 +53,25 @@ def _values(body: _EventFields, only_set: bool) -> dict:
 
 @router.get("", operation_id="listEvents")
 def list_events(frm: date = Query(alias="from"), to: date = Query(), kind: Literal["cert", "project"] | None = None,
-                user: User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
+                user: User = Depends(approved_user), db: Session = Depends(get_db)) -> dict:
     return svc.list_events(db, user, frm, to, kind)
 
 
 @router.post("", operation_id="createEvent", status_code=201)
-def create_event(body: EventIn, user: User = Depends(current_user), db: Session = Depends(get_db),
+def create_event(body: EventIn, user: User = Depends(approved_user), db: Session = Depends(get_db),
                  today: date = Depends(today_dep)) -> dict:
     return svc.event_out(db, svc.create_event(db, user, _values(body, only_set=False), today))
 
 
 @router.patch("/{event_id}", operation_id="updateEvent")
-def update_event(event_id: int, body: EventPatchIn, user: User = Depends(current_user),
+def update_event(event_id: int, body: EventPatchIn, user: User = Depends(approved_user),
                  db: Session = Depends(get_db), today: date = Depends(today_dep)) -> dict:
     e = svc.get_own(db, user, event_id)
     return svc.event_out(db, svc.update_event(db, e, _values(body, only_set=True), today))
 
 
 @router.delete("/{event_id}", operation_id="deleteEvent", status_code=204)
-def delete_event(event_id: int, user: User = Depends(current_user), db: Session = Depends(get_db)) -> Response:
+def delete_event(event_id: int, user: User = Depends(approved_user), db: Session = Depends(get_db)) -> Response:
     db.delete(svc.get_own(db, user, event_id))
     db.commit()
     return Response(status_code=204)

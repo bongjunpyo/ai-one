@@ -53,7 +53,7 @@ def _outbox():
 
 @pytest.fixture
 def me(client, db):
-    return signup_and_login(client)
+    return signup_and_login(client, approved=False)
 
 
 @pytest.fixture

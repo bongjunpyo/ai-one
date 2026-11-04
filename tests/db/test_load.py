@@ -23,7 +23,7 @@ def test_counts_match_files(engine):
 
 def test_required_courses_added_unscheduled(engine):
     """결정 13 · #71 jp 답 — 명지 졸업요건의 지정 교양필수는 교과과정표에 없어 학기 미정 교양 과목으로 넣는다.
-    전공심화에는 넣지 않는다(일반 2년제 규칙이 붙지 않게 졸업요건도 일반 학과만, BE-09)."""
+    전공심화에는 넣지 않는다(전공심화 교양필수는 전문학사 때 이수했으면 인정이라 판정하지 않는다, BE-09)."""
     load_all(engine)
     with engine.connect() as c:
         rows = c.execute(text("SELECT co.course_id, co.year, co.semester, co.category, co.credits FROM courses co "
@@ -33,6 +33,23 @@ def test_required_courses_added_unscheduled(engine):
         assert c.execute(text("SELECT count(*) FROM courses co JOIN curricula k USING (curriculum_id) "
                               "JOIN departments d USING (dept_id) WHERE d.program='advanced' "
                               "AND co.name IN ('인성채플','성경과삶')")).scalar() == 0
+
+
+def test_grad_rules_by_program_from_school_principle(engine):
+    """11-02 학교 「2025 · 2026학년도 졸업사정 원칙」 — 일반 2 · 3년제 + 전공심화 1 · 2년제, 2022 입학부터.
+    파일에서 사라진 규칙(옛 2026 시작 행)은 다시 적재할 때 지운다 — 남으면 2026 입학생에게 옛 규칙이 붙는다."""
+    load_all(engine)
+    with engine.begin() as c:
+        c.execute(text("INSERT INTO grad_rules (school_id, program, years, entry_year_from, judged, source, checked_at) "
+                       "VALUES ('mjc', 'regular', 3, 2026, '{}', 'stale', '2026-10-05')"))
+    stats = load_all(engine)
+    with engine.connect() as c:
+        rows = c.execute(text("SELECT program, years, entry_year_from, major_min, judged FROM grad_rules "
+                              "WHERE school_id='mjc' ORDER BY program DESC, years")).all()
+    full = ["major_min", "liberal_required_min", "min_semesters"]
+    assert [tuple(r) for r in rows] == [("regular", 2, 2022, 45, full), ("regular", 3, 2022, 66, full),
+                                        ("advanced", 1, 2022, 18, ["major_min"]), ("advanced", 2, 2022, 42, ["major_min"])]
+    assert stats["stale_grad_rules_removed"] == 1
 
 
 def test_reload_is_idempotent(engine):

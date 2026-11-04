@@ -34,6 +34,12 @@ export function setSessionLostHandler(fn: () => void): void {
   onSessionLost = fn;
 }
 
+let onVerificationRequired: () => void = () => {};
+/** 학생 인증 승인 전이라 서버가 막았을 때(403 VERIFICATION_REQUIRED, C40) 부를 함수 — app/session.ts가 me를 다시 읽게 한다. */
+export function setVerificationRequiredHandler(fn: () => void): void {
+  onVerificationRequired = fn;
+}
+
 // 동시에 여러 요청이 401을 받아도 refresh는 한 번만 (계획 C15)
 let refreshing: Promise<boolean> | null = null;
 function refreshOnce(): Promise<boolean> {
@@ -86,6 +92,8 @@ async function request(path: string, init: RequestInit2 = {}, retried = false): 
     if (await refreshOnce()) return request(path, init, true);
     onSessionLost();
   }
+  // 화면이 들고 있던 me가 오래돼(승인 상태가 바뀜) 막힌 경로를 불렀다 — me를 새로 읽으면 가드가 서류 인증으로 보낸다
+  if (res.status === 403 && err.code === "VERIFICATION_REQUIRED") onVerificationRequired();
   throw err;
 }
 

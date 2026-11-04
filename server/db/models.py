@@ -101,10 +101,11 @@ class Course(Base):
 
 
 class GradRule(Base):
-    """졸업요건 (학교·수업연한·입학년도 구간). 판정 항목만 judged에, 나머지는 advisory(안내)."""
+    """졸업요건 (학교·과정·수업연한·입학년도 구간). 판정 항목만 judged에, 나머지는 advisory(안내)."""
     __tablename__ = "grad_rules"
     rule_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     school_id: Mapped[str] = mapped_column(ForeignKey("schools.school_id"))
+    program: Mapped[str] = mapped_column(String(16), server_default="regular")    # 0009 — regular | advanced (departments.program과 같은 값)
     years: Mapped[int] = mapped_column(SmallInteger)
     entry_year_from: Mapped[int] = mapped_column(SmallInteger)
     entry_year_to: Mapped[int | None] = mapped_column(SmallInteger)
@@ -116,7 +117,7 @@ class GradRule(Base):
     advisory: Mapped[list] = mapped_column(JSONB, server_default=text("'[]'::jsonb"))
     source: Mapped[str] = mapped_column(Text)
     checked_at: Mapped[date] = mapped_column(Date)
-    __table_args__ = (UniqueConstraint("school_id", "years", "entry_year_from"),)
+    __table_args__ = (UniqueConstraint("school_id", "program", "years", "entry_year_from"),)
 
 
 # ② 자격 데이터 ---------------------------------------------------------------

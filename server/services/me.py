@@ -2,10 +2,11 @@
 
 from datetime import datetime
 
+from sqlalchemy import delete
 from sqlalchemy.orm import Session
 
 from server.core.errors import ApiError
-from server.db.models import Department, School, User
+from server.db.models import Department, EmailVerification, School, User
 from server.services.catalog import curriculum_exact, dept_in_school, dept_out, dept_top_years, grade_count
 from server.services.jobs import find_job
 from server.services.verification import my_verification
@@ -30,6 +31,7 @@ def me_of(db: Session, user: User) -> dict:
         "name": user.name,                                  # 승인된 서류의 이름 (C34) — 승인 전 null
         "school": school_brief(school),
         "verification": my_verification(db, user),
+        "is_admin": user.is_admin,                          # 관리자면 학생 인증 없이 다 쓴다 (C41)
         "dept": dept_out(dept, dept_top_years(db, dept.dept_id)),
         "entry_year": user.entry_year,
         "cur_year": user.cur_year,
@@ -38,6 +40,13 @@ def me_of(db: Session, user: User) -> dict:
         "consent_ai": user.consent_ai_at is not None,
         "created_at": user.created_at.isoformat(),
     }
+
+
+def delete_account(db: Session, user: User) -> None:
+    """탈퇴 — 본인(DELETE /me)과 관리자 처리(DELETE /admin/users/{id})가 같이 쓴다 (결정 41, C41). 커밋은 호출자.
+    사용자 표(이수 · 일정 · 자격증 · 학생 인증 …) + refresh 토큰은 ON DELETE CASCADE. 인증번호는 FK가 없어 이메일로 지운다."""
+    db.execute(delete(EmailVerification).where(EmailVerification.email == user.email))
+    db.delete(user)
 
 
 def update_me(db: Session, user: User, patch: dict, now: datetime) -> None:
