@@ -201,5 +201,6 @@ def test_roadmap_shows_my_status_and_required_courses(client, db):
     rm = client.get("/api/v1/depts/mjc-itc/roadmap", params={"entry_year": 2026}).json()
     status = {c["course_id"]: c["my_status"] for t in rm["terms"] for c in t["courses"]}
     assert status[ITC_1_1[0]] == "completed"
-    unscheduled = {c["course_id"]: c["my_status"] for c in rm["unscheduled"]}
-    assert unscheduled == {REQUIRED[0]: None, REQUIRED[1]: "completed"}
+    unscheduled = {c["course_id"]: c["my_status"] for c in rm["unscheduled"]}   # 공통 교양(DATA-05)도 학기 미정
+    assert (unscheduled[REQUIRED[0]], unscheduled[REQUIRED[1]]) == (None, "completed")
+    assert [cid for cid, st in unscheduled.items() if st] == [REQUIRED[1]]
