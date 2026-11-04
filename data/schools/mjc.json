@@ -7,34 +7,62 @@
   "status": "ready",
   "grad_rules": [
     {
-      "program": "regular", "years": 3, "entry_year_from": 2022, "entry_year_to": null,
-      "major_min": 66, "liberal_required_min": 3, "min_semesters": 6,
+      "program": "regular", "years": 3, "entry_year_from": 2022, "entry_year_to": 2024,
+      "major_min": 66, "liberal_min": null, "liberal_required_min": 3, "min_semesters": 6,
       "judged": ["major_min", "liberal_required_min", "min_semesters"],
       "required_courses": [
         {"name": "인성채플", "credits": 1, "category": "교양"},
         {"name": "성경과삶", "credits": 2, "category": "교양"}
       ],
       "advisory": [
-        {"label": "총 졸업학점", "note": "110학점. 교양선택·일반선택이 데이터에 없어 판정하지 않음"},
-        {"label": "교양 학점", "note": "10학점 이상(지정 교양필수 3학점 포함). 교양선택이 데이터에 없어 판정하지 않음"},
+        {"label": "총 졸업학점", "note": "110학점. 일반선택이 데이터에 없어 판정하지 않음"},
+        {"label": "교양 학점", "note": "10학점 이상(지정 교양필수 3학점 포함). 2024학년도 이전 교양 교육과정표가 없어 판정하지 않음"},
         {"label": "졸업사정 원칙", "note": "졸업하는 해의 학교 원칙을 따라요. 지금 값은 2026학년도 원칙(2027년 2·8월 졸업)"}
       ],
-      "source": "명지전문대학 학사공지 「2025학년도 졸업사정 원칙」(2025-03-26) · 「2026학년도 졸업사정 원칙」(2026-09-02)", "checked_at": "2026-11-02"
+      "source": "명지전문대학 학사공지 「2025학년도 졸업사정 원칙」(2025-03-26) · 「2026학년도 졸업사정 원칙」(2026-09-02)", "checked_at": "2026-11-04"
     },
     {
-      "program": "regular", "years": 2, "entry_year_from": 2022, "entry_year_to": null,
-      "major_min": 45, "liberal_required_min": 3, "min_semesters": 4,
+      "program": "regular", "years": 3, "entry_year_from": 2025, "entry_year_to": null,
+      "major_min": 66, "liberal_min": 10, "liberal_required_min": 3, "min_semesters": 6,
+      "judged": ["major_min", "liberal_min", "liberal_required_min", "min_semesters"],
+      "required_courses": [
+        {"name": "인성채플", "credits": 1, "category": "교양"},
+        {"name": "성경과삶", "credits": 2, "category": "교양"}
+      ],
+      "advisory": [
+        {"label": "총 졸업학점", "note": "110학점. 일반선택이 데이터에 없어 판정하지 않음"},
+        {"label": "졸업사정 원칙", "note": "졸업하는 해의 학교 원칙을 따라요. 지금 값은 2026학년도 원칙(2027년 2·8월 졸업)"}
+      ],
+      "source": "명지전문대학 학사공지 「2025학년도 졸업사정 원칙」(2025-03-26) · 「2026학년도 졸업사정 원칙」(2026-09-02)", "checked_at": "2026-11-04"
+    },
+    {
+      "program": "regular", "years": 2, "entry_year_from": 2022, "entry_year_to": 2024,
+      "major_min": 45, "liberal_min": null, "liberal_required_min": 3, "min_semesters": 4,
       "judged": ["major_min", "liberal_required_min", "min_semesters"],
       "required_courses": [
         {"name": "인성채플", "credits": 1, "category": "교양"},
         {"name": "성경과삶", "credits": 2, "category": "교양"}
       ],
       "advisory": [
-        {"label": "총 졸업학점", "note": "75학점. 교양선택·일반선택이 데이터에 없어 판정하지 않음"},
-        {"label": "교양 학점", "note": "6학점 이상(지정 교양필수 3학점 포함). 교양선택이 데이터에 없어 판정하지 않음"},
+        {"label": "총 졸업학점", "note": "75학점. 일반선택이 데이터에 없어 판정하지 않음"},
+        {"label": "교양 학점", "note": "6학점 이상(지정 교양필수 3학점 포함). 2024학년도 이전 교양 교육과정표가 없어 판정하지 않음"},
         {"label": "졸업사정 원칙", "note": "졸업하는 해의 학교 원칙을 따라요. 지금 값은 2026학년도 원칙(2027년 2·8월 졸업)"}
       ],
-      "source": "명지전문대학 학사공지 「2025학년도 졸업사정 원칙」(2025-03-26) · 「2026학년도 졸업사정 원칙」(2026-09-02)", "checked_at": "2026-11-02"
+      "source": "명지전문대학 학사공지 「2025학년도 졸업사정 원칙」(2025-03-26) · 「2026학년도 졸업사정 원칙」(2026-09-02)", "checked_at": "2026-11-04"
+    },
+    {
+      "program": "regular", "years": 2, "entry_year_from": 2025, "entry_year_to": null,
+      "major_min": 45, "liberal_min": 6, "liberal_required_min": 3, "min_semesters": 4,
+      "judged": ["major_min", "liberal_min", "liberal_required_min", "min_semesters"],
+      "required_courses": [
+        {"name": "인성채플", "credits": 1, "category": "교양"},
+        {"name": "성경과삶", "credits": 2, "category": "교양"}
+      ],
+      "advisory": [
+        {"label": "총 졸업학점", "note": "75학점. 일반선택이 데이터에 없어 판정하지 않음"},
+        {"label": "졸업사정 원칙", "note": "졸업하는 해의 학교 원칙을 따라요. 지금 값은 2026학년도 원칙(2027년 2·8월 졸업)"}
+      ],
+      "source": "명지전문대학 학사공지 「2025학년도 졸업사정 원칙」(2025-03-26) · 「2026학년도 졸업사정 원칙」(2026-09-02)", "checked_at": "2026-11-04"
     },
     {
       "program": "advanced", "years": 1, "entry_year_from": 2022, "entry_year_to": null,
@@ -42,7 +70,7 @@
       "judged": ["major_min"],
       "required_courses": [],
       "advisory": [
-        {"label": "총 졸업학점", "note": "24학점. 교양이 데이터에 없어 판정하지 않음"},
+        {"label": "총 졸업학점", "note": "24학점. 전문학사 과정에서 이수한 교양 인정분이 데이터에 없어 판정하지 않음"},
         {"label": "교양 학점", "note": "6학점 이상(인성채플 · 성경과삶 3학점 포함 — 전문학사 과정에서 이수했으면 인정). 판정하지 않음"},
         {"label": "졸업사정 원칙", "note": "졸업하는 해의 학교 원칙을 따라요. 지금 값은 2026학년도 원칙(2027년 2·8월 졸업)"}
       ],
@@ -54,14 +82,14 @@
       "judged": ["major_min"],
       "required_courses": [],
       "advisory": [
-        {"label": "총 졸업학점", "note": "55학점. 교양이 데이터에 없어 판정하지 않음"},
+        {"label": "총 졸업학점", "note": "55학점. 전문학사 과정에서 이수한 교양 인정분이 데이터에 없어 판정하지 않음"},
         {"label": "교양 학점", "note": "9학점 이상(인성채플 · 성경과삶 3학점 포함 — 전문학사 과정에서 이수했으면 인정). 판정하지 않음"},
         {"label": "졸업사정 원칙", "note": "졸업하는 해의 학교 원칙을 따라요. 지금 값은 2026학년도 원칙(2027년 2·8월 졸업)"}
       ],
       "source": "명지전문대학 학사공지 「2025학년도 졸업사정 원칙」(2025-03-26) · 「2026학년도 졸업사정 원칙」(2026-09-02)", "checked_at": "2026-11-02"
     }
   ],
-  "grad_rules_note": "학교 졸업사정 원칙은 졸업하는 해 기준(2025학년도 원칙 = 2026년 2·8월 졸업, 2026학년도 = 2027년). 두 원칙의 본과정 · 전공심화 값이 같아 지금 재학생(2022 입학부터)에게 한 규칙. 2024학년도 원칙(2025년 졸업)은 3년제 전공 81 · 교양필수에 생활영어 2 — 이미 졸업한 학생 대상이라 넣지 않음. 원본 PDF는 data/raw/mjc/grad_rules/ (Git 밖). 확인 2026-11-02 jp",
+  "grad_rules_note": "학교 졸업사정 원칙은 졸업하는 해 기준(2025학년도 원칙 = 2026년 2·8월 졸업, 2026학년도 = 2027년). 두 원칙의 본과정 · 전공심화 값이 같아 지금 재학생(2022 입학부터)에게 한 규칙. 본과정 교양 학점은 교양 교육과정표(2025 · 2026학년도, DATA-05)가 있는 2025 입학부터 판정하고 2022 ~ 2024 입학은 안내만 — 규칙을 입학년도로 둘로 나눔(C42, 확인 2026-11-04 jp). 전공심화 교양은 전문학사 과정 이수분도 인정이라 안내만. 2024학년도 원칙(2025년 졸업)은 3년제 전공 81 · 교양필수에 생활영어 2 — 이미 졸업한 학생 대상이라 넣지 않음. 원본 PDF는 data/raw/mjc/grad_rules/ (Git 밖). 확인 2026-11-02 jp",
   "unverified": [
     "2027학년도 이후 졸업사정 원칙 (2028년 졸업부터) — 학사공지에 나오면 값 확인",
     "교육과정 적용 연도 기준",
