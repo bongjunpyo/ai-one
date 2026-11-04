@@ -16,7 +16,9 @@ from sqlalchemy import Engine, create_engine, delete, select
 from sqlalchemy.dialects.postgresql import insert
 
 from pipeline.certs import build_index, resolve_many
+from pipeline import liberal
 from pipeline.env import load_env
+from pipeline.ids import course_slug
 from pipeline.ladders import build_ladders, certs_from_entries
 from pipeline.normalize import norm
 from server.db.models import (CertAlias, Certification, Course, CourseExamSubjectLink, Curriculum, Department,
@@ -63,6 +65,8 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
     qinfo = _json(DATA / "exam" / "qnet_info.json") if (DATA / "exam" / "qnet_info.json").exists() else {}
     moe = DATA / "descriptions" / f"{school}_moe.json"
     descs = _json(moe)["courses"] if moe.exists() else {}
+    lib_file = DATA / "liberal" / f"{school}.json"            # 교양 교육과정표 (DATA-05, pipeline.run mjc-liberal)
+    lib = _json(lib_file) if lib_file.exists() else None
     stats: dict[str, int] = {}
 
     with engine.begin() as c:
@@ -105,7 +109,7 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
             "dept_id": d, "school_id": school, "name": x["dept_name"], "program": x["program"],
             "years": x["years"], "profile_code": links.get(d),
         } for d, x in sorted(depts.items())], ["dept_id"])
-        n_courses = n_required = 0
+        n_courses = n_required = n_liberal = n_lib_skipped = 0
         required = list({r["name"]: r for g in sc["grad_rules"] for r in g.get("required_courses", [])}.values())
         for x in curs:
             _upsert(c, Curriculum, [{"dept_id": x["dept_id"], "entry_year": x["entry_year"], "source": x["source"]}],
@@ -125,17 +129,27 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
             } for co in x["courses"]]
             _upsert(c, Course, rows, ["curriculum_id", "course_id"])
             n_courses += len(rows)
-            # 결정 13 · #71 jp 답 — 지정 교양필수는 교과과정표에 없어 학기 미정 교양 과목으로 넣는다.
+            have = {course_slug(co["name"]) for co in x["courses"]}
+            # 교양 교육과정표 — 공통 교양은 재학 중 열린 학년도의 것(학기 미정), 학과 교양은 그 학년 · 학기(liberal.assign).
+            # 학과 교육과정에 같은 이름이 있으면 그 과목을 둔다
+            if lib is not None:
+                lib_rows, skipped = liberal.assign(lib, x)
+                _upsert(c, Course, [{"curriculum_id": cid, **r} for r in lib_rows], ["curriculum_id", "course_id"])
+                n_liberal += len(lib_rows)
+                n_lib_skipped += len(skipped)
+                have |= {course_slug(r["name"]) for r in lib_rows}
+            # 결정 13 · #71 jp 답 — 지정 교양필수는 교과과정표에 없어 학기 미정 교양 과목으로 넣는다(교양표에 이미 있으면 그것).
             # 졸업요건이 일반 학과에만 붙으므로(BE-09) 전공심화에는 넣지 않는다
             if x["program"] == "regular":
-                have = {co["name"] for co in x["courses"]}
                 extra = [{"curriculum_id": cid, "course_id": f"{x['dept_id']}-{r['name']}", "name": r["name"],
                           "year": None, "semester": None, "credits": r["credits"], "category": r["category"]}
-                         for r in required if r["name"] not in have]
+                         for r in required if course_slug(r["name"]) not in have]
                 _upsert(c, Course, extra, ["curriculum_id", "course_id"])
                 n_required += len(extra)
         stats["courses"] = n_courses
         stats["required_courses"] = n_required
+        stats["liberal_courses"] = n_liberal
+        stats["liberal_skipped_same_name"] = n_lib_skipped
 
         # 자격 · 별칭 · 시험과목
         named = [e for e in entries if e.get("name")]

@@ -1,0 +1,45 @@
+{
+  "board": "https://www.mjc.ac.kr/bbs/data/list.do?menu_idx=2104",
+  "posts": [
+    {
+      "year": 2025,
+      "title": "2025학년도 교양과정 교육과정표 안내",
+      "data_idx": "BD0000000002",
+      "attach_idx": "BF0000000001",
+      "filename": "2025학년도 교양과정 교육과정표 안내.pdf",
+      "file": "2025_BD0000000002.pdf",
+      "bytes": 398001,
+      "sha256": "209d019ef2bbd912915ad1fabecb4138e7b5f48e11abd326d4d295a58837489a",
+      "fetched_at": "2026-11-04T02:57:15"
+    },
+    {
+      "year": 2025,
+      "title": "2025학년도 교양과정 교육과정표 변경 안내",
+      "data_idx": "BD0000000003",
+      "attach_idx": "BF0000000002",
+      "filename": "2025학년도 교양과정 교육과정표(2학기 변경) 안내.pdf",
+      "file": "2025_BD0000000003.pdf",
+      "bytes": 487049,
+      "sha256": "46f0bcefc8d48e855a51f51fe6d9d54efefeee299a7674f0a605dc9b02c29c7d",
+      "fetched_at": "2026-11-04T02:57:19"
+    },
+    {
+      "year": 2026,
+      "title": "2026학년도 교양과정 교육과정표 안내",
+      "data_idx": "BD0000000004",
+      "attach_idx": "BF0000000003",
+      "filename": "2026학년도 교양과정 교육과정표 안내.pdf",
+      "file": "2026_BD0000000004.pdf",
+      "bytes": 446814,
+      "sha256": "b7e07fea8cb19e506cc570f194f48548f306d16ab63e6642253a3445ac5382b7",
+      "fetched_at": "2026-11-04T02:57:23"
+    }
+  ],
+  "intro": {
+    "url": "https://www.mjc.ac.kr/ibuilder.do?menu_idx=2105",
+    "file": "intro.html",
+    "bytes": 290156,
+    "sha256": "6f9d282d5a14bb34fc6998eb9036e327da1d9c7010b5ee59b6c0d4a87c34f1f7",
+    "fetched_at": "2026-11-04T02:57:24"
+  }
+}

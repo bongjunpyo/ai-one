@@ -2,6 +2,8 @@
 
     uv run python -m pipeline.run mjc-board --year-from 2024 --year-to 2026
     uv run python -m pipeline.run mjc-curricula
+    uv run python -m pipeline.run mjc-liberal-board   # 교양 교육과정표 PDF + 교과목 소개 원본
+    uv run python -m pipeline.run mjc-liberal         # → data/liberal/mjc.json
     uv run python -m pipeline.run mjc-faculty
     uv run python -m pipeline.run qnet-list
     uv run python -m pipeline.run qnet-info
@@ -21,7 +23,8 @@ from pipeline.links import build_links, drop_overbroad, link_report
 from pipeline.env import load_env
 from pipeline.ladders import build_ladders, certs_from_entries, gisa_for_advanced
 from pipeline.profiles import cert_report, is_advanced, is_excluded_page, link_profiles, referenced_certs
-from pipeline.sources import kdata, mjc_board, mjc_faculty, qnet, toeic
+from pipeline import liberal
+from pipeline.sources import kdata, mjc_board, mjc_faculty, mjc_liberal, qnet, toeic
 from pipeline.sources.mjc_curricula import build_curriculum, dept_id_for
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -185,6 +188,34 @@ def step_mjc_curricula(a) -> None:
     _dump(out / "_report.json", {"parsed": len(files), "skipped": skipped, "files": files})
     print(f"교육과정 {len(files)}개 변환 · 건너뜀 {len(skipped)} · "
           f"이슈 있는 파일 {sum(1 for f in files if f['issues'])}")
+
+
+def step_mjc_liberal_board(a) -> None:
+    m = mjc_liberal.crawl(Path(a.out))
+    print(f"교양표 {len(m['posts'])}개 · 교과목 소개 저장 → {a.out}/manifest.json")
+
+
+def step_mjc_liberal(a) -> None:
+    """교양표 PDF(학년도마다, 같은 해의 변경 안내는 뒤) + 교과목 소개 → data/liberal/mjc.json + _report_mjc.json"""
+    raw, out = Path(a.raw), Path(a.out)
+    m = json.loads((raw / "manifest.json").read_text(encoding="utf-8"))
+    units = json.loads(Path(a.units).read_text(encoding="utf-8"))
+    aliases = json.loads(Path(a.aliases).read_text(encoding="utf-8"))
+    posts = sorted(m["posts"], key=lambda p: (p["year"], p["data_idx"]))
+    parsed, files = [], {}
+    for p in posts:
+        courses, issues = liberal.parse_pdf(raw / p["file"], p["year"])
+        parsed.append((p["year"], courses))
+        files[p["file"]] = {"year": p["year"], "rows": len(courses), "issues": issues}
+    intro = liberal.parse_intro((raw / m["intro"]["file"]).read_text(encoding="utf-8"))
+    data, rep = liberal.build("mjc", parsed, intro, units, aliases)
+    sources = {"posts": [{k: p.get(k) for k in ("year", "title", "data_idx", "attach_idx", "filename", "file", "sha256")}
+                         for p in posts],
+               "intro": {k: m["intro"].get(k) for k in ("url", "file", "sha256")}}
+    _dump(out / "mjc.json", {"school_id": data["school_id"], "sources": sources, "years": data["years"]})
+    _dump(out / "_report_mjc.json", {"files": files, "intro_courses": len(intro), **rep})
+    print(f"교양 {' · '.join(f'{y}년 {sum(v.values())}' for y, v in rep['years'].items())} · "
+          f"학과 못 찾음 {len(rep['unmatched_depts'])} · 이슈 {sum(len(f['issues']) for f in files.values())}")
 
 
 def schedule_targets(qnet_certs: list[dict], referenced: list[str], scope: dict) -> list[str]:
@@ -457,9 +488,16 @@ def main(argv: list[str] | None = None) -> None:
     c.add_argument("--raw", default=str(ROOT / "data/raw/mjc/curricula"))
     c.add_argument("--units", default=str(ROOT / "data/schools/mjc_units.json"))
     c.add_argument("--out", default=str(ROOT / "data/curricula/mjc"))
+    lb = sub.add_parser("mjc-liberal-board", help="명지 교양 교육과정표 PDF + 교과목 소개 → data/raw/mjc/liberal/")
+    lb.add_argument("--out", default=str(ROOT / "data/raw/mjc/liberal"))
+    lv = sub.add_parser("mjc-liberal", help="교양 원본 → data/liberal/mjc.json + _report_mjc.json")
+    lv.add_argument("--raw", default=str(ROOT / "data/raw/mjc/liberal"))
+    lv.add_argument("--units", default=str(ROOT / "data/schools/mjc_units.json"))
+    lv.add_argument("--aliases", default=str(ROOT / "data/dict/mjc_liberal_units.json"))
+    lv.add_argument("--out", default=str(ROOT / "data/liberal"))
     a = p.parse_args(argv)
     load_env(ROOT / ".env")
-    step = {"mjc-board": step_mjc_board, "mjc-curricula": step_mjc_curricula, "mjc-faculty": step_mjc_faculty, "links": step_links, "ncs": step_ncs, "moe-descriptions": step_moe_descriptions, "qnet-criteria": step_qnet_criteria, "qnet-eligibility": step_qnet_eligibility, "qnet-list": step_qnet_list, "qnet-info": step_qnet_info, "qnet-schedule-certs": step_qnet_schedule_certs, "qnet-schedule": step_qnet_schedule, "kdata-schedule": step_kdata_schedule, "toeic-schedule": step_toeic_schedule}[a.step]
+    step = {"mjc-board": step_mjc_board, "mjc-curricula": step_mjc_curricula, "mjc-liberal-board": step_mjc_liberal_board, "mjc-liberal": step_mjc_liberal, "mjc-faculty": step_mjc_faculty, "links": step_links, "ncs": step_ncs, "moe-descriptions": step_moe_descriptions, "qnet-criteria": step_qnet_criteria, "qnet-eligibility": step_qnet_eligibility, "qnet-list": step_qnet_list, "qnet-info": step_qnet_info, "qnet-schedule-certs": step_qnet_schedule_certs, "qnet-schedule": step_qnet_schedule, "kdata-schedule": step_kdata_schedule, "toeic-schedule": step_toeic_schedule}[a.step]
     try:
         step(a)
     except qnet.QnetError as e:

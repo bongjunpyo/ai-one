@@ -92,7 +92,9 @@ class Course(Base):
     ncs: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
     field_based: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
     talent_type: Mapped[str | None] = mapped_column(Text)
-    description: Mapped[str | None] = mapped_column(Text)                          # 교육부 교과목해설 (있으면)
+    description: Mapped[str | None] = mapped_column(Text)                          # 교육부 교과목해설 · 교양 교과목 소개 (있으면)
+    # 교양 교육과정표의 역량(DATA-05) {year, core[], sub[], basic_skills[](NCS 직업기초능력), area} — 교양만, 나머지는 {}
+    competencies: Mapped[dict] = mapped_column(JSONB, server_default=text("'{}'::jsonb"))
     __table_args__ = (
         CheckConstraint("semester IN (1,2)"),
         CheckConstraint("credits >= 0"),

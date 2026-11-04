@@ -98,8 +98,10 @@ def test_roadmap_3y_has_6_terms_in_order(client, me):
     assert [t["term"] for t in rm["terms"]] == ["1-1", "1-2", "2-1", "2-2", "3-1", "3-2"]
     assert rm["dept"]["dept_id"] == "mjc-itc" and rm["available_entry_years"] == [2024, 2025, 2026]
     assert rm["data_as_of"]["curriculum_title"] and rm["job"] is None
-    # 학기 미정 = 지정 교양필수 두 과목뿐 (결정 13 · BE-09)
-    assert sorted(c["name"] for c in rm["unscheduled"]) == ["성경과삶", "인성채플"]
+    # 학기 미정 = 2026 교양 교육과정표의 공통 교양 75과목(DATA-05) — 지정 교양필수 두 과목(결정 13 · BE-09) 포함
+    names = {c["name"] for c in rm["unscheduled"]}
+    assert len(names) == 75 and {"성경과삶", "인성채플", "의사소통능력"} <= names
+    assert {c["category"] for c in rm["unscheduled"]} == {"교양"}
 
 
 def test_roadmap_advanced_1y_has_2_terms(client, me):
@@ -110,7 +112,7 @@ def test_roadmap_advanced_1y_has_2_terms(client, me):
 def test_roadmap_itc_1_2_credits_15_job_credits_6(client, me):
     rm = client.get(f"{D}/mjc-itc/roadmap", params={"job": SW}).json()
     t = next(t for t in rm["terms"] if t["term"] == "1-2")
-    assert (t["credits"], t["job_credits"]) == (15, 6)
+    assert (t["credits"], t["job_credits"]) == (17, 6)            # 전공 15 + 학과 교양 「기술변화대응력」 2 (DATA-05)
     assert rm["job"]["job_key"] == SW
 
 

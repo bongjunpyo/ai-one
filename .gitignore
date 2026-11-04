@@ -9,6 +9,8 @@ data/raw/mjc/curricula/**/*.hwp
 data/raw/mjc/curricula/**/*.xlsx
 data/raw/mjc/faculty/*.html
 data/raw/mjc/grad_rules/*.pdf
+data/raw/mjc/liberal/*.pdf
+data/raw/mjc/liberal/*.html
 data/raw/qnet/info/
 data/raw/qnet/schedule/
 data/raw/qnet/criteria/

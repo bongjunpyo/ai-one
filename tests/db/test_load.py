@@ -14,25 +14,53 @@ def test_counts_match_files(engine):
     stats = load_all(engine)
     with engine.connect() as c:
         assert stats["courses"] == 3320                                # 교과과정표 과목. 자유전공 3개(8과목)·계약학과 7개(387과목) 제외
-        assert stats["required_courses"] == 200                       # 지정 교양필수 2과목 × 일반 교육과정 100 (결정 13)
-        assert _count(c, "courses") == stats["courses"] + stats["required_courses"]
+        # 지정 교양필수(인성채플 · 성경과삶)는 이제 교양 교육과정표(DATA-05)에서 들어와 따로 넣을 것이 없다
+        assert stats["required_courses"] == 0
+        assert _count(c, "courses") == stats["courses"] + stats["liberal_courses"] + stats["required_courses"]
         assert _count(c, "curricula") == 170
         assert _count(c, "dept_profiles") == 31
         assert _count(c, "certifications") == stats["certifications"]
 
 
 def test_required_courses_added_unscheduled(engine):
-    """결정 13 · #71 jp 답 — 명지 졸업요건의 지정 교양필수는 교과과정표에 없어 학기 미정 교양 과목으로 넣는다.
-    전공심화에는 넣지 않는다(전공심화 교양필수는 전문학사 때 이수했으면 인정이라 판정하지 않는다, BE-09)."""
+    """결정 13 · #71 jp 답 — 명지 졸업요건의 지정 교양필수는 학기 미정 교양 과목. 11-04부터 교양 교육과정표(DATA-05)에서 들어온다
+    (같은 course_id라 예전 이수 기록이 그대로 이어진다). 전공심화 교양표에도 있어 전공심화 교육과정에도 들어간다 —
+    졸업요건 판정은 여전히 일반 과정만(BE-09)."""
     load_all(engine)
     with engine.connect() as c:
         rows = c.execute(text("SELECT co.course_id, co.year, co.semester, co.category, co.credits FROM courses co "
                               "JOIN curricula k USING (curriculum_id) WHERE k.dept_id='mjc-itc' AND k.entry_year=2026 "
-                              "AND co.year IS NULL ORDER BY co.course_id")).all()
+                              "AND co.name IN ('인성채플','성경과삶') ORDER BY co.course_id")).all()
         assert rows == [("mjc-itc-성경과삶", None, None, "교양", 2), ("mjc-itc-인성채플", None, None, "교양", 1)]
+        # 일반 교육과정 100개 모두에 두 과목이 한 번씩
         assert c.execute(text("SELECT count(*) FROM courses co JOIN curricula k USING (curriculum_id) "
-                              "JOIN departments d USING (dept_id) WHERE d.program='advanced' "
-                              "AND co.name IN ('인성채플','성경과삶')")).scalar() == 0
+                              "JOIN departments d USING (dept_id) WHERE d.program='regular' "
+                              "AND co.name IN ('인성채플','성경과삶')")).scalar() == 200
+
+
+def test_liberal_courses_loaded(engine):
+    """교양 교육과정표(DATA-05) — 공통 교양은 재학 중에 열린 학년도의 것을 학기 미정으로, 학과 교양은 그 학년 · 학기에."""
+    stats = load_all(engine)
+    with engine.connect() as c:
+        def courses(dept, entry, where="TRUE"):
+            return {r[0]: r[1:] for r in c.execute(text(
+                "SELECT co.name, co.year, co.semester, co.category, co.credits, co.competencies, co.description "
+                "FROM courses co JOIN curricula k USING (curriculum_id) "
+                f"WHERE k.dept_id=:d AND k.entry_year=:e AND co.category='교양' AND {where}"), {"d": dept, "e": entry})}
+        itc26 = courses("mjc-itc", 2026)
+        year, sem, cat, credits, comp, desc = itc26["의사소통능력"]
+        assert (year, sem, cat, credits) == (None, None, "교양", 2)
+        assert comp["year"] == 2026 and comp["basic_skills"] == ["의사소통능력"] and comp["core"] == ["소통과협력"]
+        assert desc.startswith("업무를 수행함에")
+        assert itc26["IT의사소통능력"][:2] == (1, 1)                     # 2026 표 정보통신공학과 1학년 1학기
+        assert "논리적글쓰기" not in itc26                               # 2025 표에만 — 2026 입학생은 들을 수 없다
+        assert "논리적글쓰기" in courses("mjc-itc", 2024)                 # 2024 ~ 2026 재학
+        assert stats["liberal_courses"] == _liberal_rows(c)
+    assert stats["liberal_skipped_same_name"] > 0                       # 학과 교육과정에 같은 이름 과목이 이미 있으면 그것을 둔다
+
+
+def _liberal_rows(c):
+    return c.execute(text("SELECT count(*) FROM courses WHERE competencies <> '{}'::jsonb")).scalar()
 
 
 def test_grad_rules_by_program_from_school_principle(engine):
