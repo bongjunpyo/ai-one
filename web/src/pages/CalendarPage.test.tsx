@@ -100,7 +100,7 @@ describe("캘린더 (05)", () => {
 
   test("일정 추가 · 수정은 주소로 창을 연다 (?add · ?edit — 창 내용은 FE-09)", async () => {
     const { user, router } = await open();
-    await user.click(screen.getByRole("button", { name: "+ 일정 추가" }));
+    await user.click(screen.getByRole("button", { name: "일정 추가" }));
     expect(screen.getByRole("dialog", { name: "일정 추가" })).toBeInTheDocument();
     expect(search(router).get("add")).toBe("cert");
     await user.click(screen.getByRole("button", { name: "닫기" }));

@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router";
+import { AI_ICONS, AuthFrame, InfoAside } from "@/features/auth/AuthFrame";
 import { CodeStep } from "@/features/auth/CodeStep";
 import { EmailStep } from "@/features/auth/EmailStep";
 import { NewPasswordStep } from "@/features/auth/NewPasswordStep";
@@ -25,8 +26,8 @@ export function ResetPasswordPage() {
     setStep(1);
   };
 
-  let title = "비밀번호 재설정";
-  let desc: ReactNode = "가입한 이메일로 인증번호를 보내 드려요. 확인하면 새 비밀번호를 정할 수 있어요.";
+  let title = "이메일";
+  let desc: ReactNode = null;
   let body: ReactNode;
   const current: Step = step === 3 && token ? 3 : step === 2 && sent ? 2 : 1;
   if (current === 2 && sent) {
@@ -68,15 +69,24 @@ export function ResetPasswordPage() {
   }
 
   return (
-    <section className="mx-auto w-full max-w-[480px] px-4 py-10 sm:py-14">
-      <div className="rounded-2xl border border-line bg-panel p-6 sm:p-8">
-        <Stepper steps={STEPS} step={current} label="재설정 단계" />
-        <h1 className="mt-5 text-2xl font-bold text-ink">{title}</h1>
-        <p className="mt-2 text-sm leading-relaxed text-muted">{desc}</p>
-        <div className="mt-6">{body}</div>
-      </div>
-      <p className="mt-6 text-center text-sm text-muted">
-        {current === 2 ? (
+    <AuthFrame
+      title="비밀번호 재설정"
+      desc="가입한 이메일로 인증번호를 보내 드려요. 확인하면 새 비밀번호를 정할 수 있어요."
+      top={<Stepper steps={STEPS} step={current} label="재설정 단계" />}
+      boxTitle={title}
+      boxDesc={desc}
+      aside={
+        <InfoAside
+          title="이렇게 바꿔요"
+          items={[
+            [AI_ICONS.mail, <>가입할 때 쓴 이메일(로그인 아이디)로 <b className="text-ink">6자리 인증번호</b>를 받아요.</>],
+            [AI_ICONS.key, <>인증번호를 확인하면 <b className="text-ink">새 비밀번호</b>를 정해요.</>],
+            [AI_ICONS.logout, "새 비밀번호로 바꾸면 다른 기기에서는 로그아웃돼요."],
+          ]}
+        />
+      }
+      foot={
+        current === 2 ? (
           <>
             이메일을 잘못 적었나요?{" "}
             <button type="button" onClick={() => restart(null)} className="font-bold text-accent underline underline-offset-2">
@@ -90,8 +100,10 @@ export function ResetPasswordPage() {
               로그인
             </Link>
           </>
-        )}
-      </p>
-    </section>
+        )
+      }
+    >
+      {body}
+    </AuthFrame>
   );
 }

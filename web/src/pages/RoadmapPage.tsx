@@ -51,7 +51,7 @@ function Roadmap({ me }: { me: Me }) {
             extra={
               r && (
                 <span className="mb-2 inline-flex h-9 items-center rounded-full bg-lav px-4 text-sm font-bold text-navy">
-                  <span className="fd-num text-accent">{r.dept.years}</span>년제 · <span className="fd-num ml-1 text-accent">{terms.length}</span>학기
+                  {r.dept.years}년제 · {terms.length}학기
                 </span>
               )
             }

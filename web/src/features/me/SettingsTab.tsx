@@ -6,19 +6,19 @@ import { cx } from "@/lib/cx";
 import { AccountCard, Card, DeleteCard, PasswordCard } from "./AccountCards";
 import { ProfileForm } from "./ProfileForm";
 
-// Figma 08a — 마이페이지 설정 탭 (계획서 FE-05 · C3). 왼쪽: 학업 정보 · AI 동의 / 오른쪽: 내 계정 · 비밀번호 변경 · 탈퇴.
+// 시안 D(C43) · Figma 08a — 마이페이지 설정 탭 (계획서 FE-05 · C3). 왼쪽: 학업 정보 · 비밀번호 변경 / 오른쪽: 내 계정 · AI 동의 · 탈퇴.
 export function SettingsTab({ me }: { me: Me }) {
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[1fr_360px]">
+    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
       <div className="flex flex-col gap-6">
         <Card title="학업 정보">
           <ProfileForm me={me} />
         </Card>
-        <AiConsentCard on={me.consent_ai} />
+        <PasswordCard />
       </div>
       <div className="flex flex-col gap-6">
         <AccountCard me={me} />
-        <PasswordCard />
+        <AiConsentCard on={me.consent_ai} />
         <DeleteCard />
       </div>
     </div>
@@ -31,10 +31,10 @@ function AiConsentCard({ on }: { on: boolean }) {
   const [open, setOpen] = useState(false);
   const save = (v: boolean) => v !== on && patch.mutate({ consent_ai: v });
   return (
-    <section className="flex items-center gap-3 rounded-2xl border border-line bg-panel px-6 py-5">
+    <section className="fd-box flex items-center gap-3">
       <ConsentBadge required={false} />
-      <span className="min-w-0 flex-1 text-[15px] font-bold text-ink">{AI_TITLE}</span>
-      <button type="button" onClick={() => setOpen(true)} aria-label={`${AI_TITLE} 보기`} className="shrink-0 text-[13px] text-muted underline underline-offset-2 hover:text-ink">
+      <span className="min-w-0 flex-1 text-base font-bold text-ink">{AI_TITLE}</span>
+      <button type="button" onClick={() => setOpen(true)} aria-label={`${AI_TITLE} 보기`} className="shrink-0 text-[13.5px] font-medium text-accent underline underline-offset-[3px] hover:text-navy">
         보기
       </button>
       <button
@@ -45,11 +45,11 @@ function AiConsentCard({ on }: { on: boolean }) {
         disabled={patch.isPending}
         onClick={() => save(!on)}
         className={cx(
-          "relative h-6 w-11 shrink-0 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60",
-          on ? "bg-accent" : "bg-line",
+          "relative h-[26px] w-[46px] shrink-0 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60",
+          on ? "bg-accent" : "bg-[#d9d5e6]",
         )}
       >
-        <span aria-hidden className={cx("absolute top-0.5 size-5 rounded-full bg-white shadow transition-[left]", on ? "left-[22px]" : "left-0.5")} />
+        <span aria-hidden className={cx("absolute top-[3px] size-5 rounded-full bg-white shadow transition-[left]", on ? "left-[23px]" : "left-[3px]")} />
       </button>
       <AiConsentDialog
         open={open}

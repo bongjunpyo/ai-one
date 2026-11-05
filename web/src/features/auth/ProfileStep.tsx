@@ -166,14 +166,14 @@ export function ProfileStep({ verifyToken, schools, onRestart }: Props) {
         />
       </div>
 
-      <fieldset className="flex flex-col gap-2.5 rounded-lg bg-bg p-3.5">
-        <legend className="sr-only">동의</legend>
+      <fieldset className="flex flex-col gap-2.5">
+        <legend className="mb-2 text-sm font-bold text-navy">동의</legend>
         <ConsentRow required title={PRIVACY_TITLE} checked={privacy} onChange={setPrivacy} onView={() => setDialog("privacy")} />
         <ConsentRow required={false} title={AI_TITLE} checked={ai} onChange={setAi} onView={() => setDialog("ai")} />
       </fieldset>
 
       {alert && (
-        <p role="alert" className="rounded-lg bg-bad-soft px-3.5 py-2.5 text-sm text-bad">
+        <p role="alert" className="rounded-2xl bg-bad-soft px-4 py-3 text-sm text-bad">
           {alert}
         </p>
       )}
@@ -203,13 +203,13 @@ export function ProfileStep({ verifyToken, schools, onRestart }: Props) {
 
 function ConsentRow({ required, title, checked, onChange, onView }: { required: boolean; title: string; checked: boolean; onChange: (v: boolean) => void; onView: () => void }) {
   return (
-    <div className="flex items-center gap-2.5">
-      <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-sm text-ink">
-        <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="size-4 shrink-0 accent-accent" />
+    <div className="flex items-center gap-3 rounded-[14px] border border-line bg-panel px-4 py-3.5">
+      <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-[15px] font-medium text-ink">
+        <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="size-5 shrink-0 accent-accent" />
         <ConsentBadge required={required} />
         <span>{title}</span>
       </label>
-      <button type="button" onClick={onView} aria-label={`${title} 보기`} className="shrink-0 text-[13px] text-muted underline underline-offset-2 hover:text-ink">
+      <button type="button" onClick={onView} aria-label={`${title} 보기`} className="shrink-0 text-[13.5px] font-medium text-accent underline underline-offset-[3px] hover:text-navy">
         보기
       </button>
     </div>

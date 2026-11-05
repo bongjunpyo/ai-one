@@ -78,7 +78,11 @@ export function CalendarPage() {
             return (
               <button key={o.label} type="button" role="radio" aria-checked={on} onClick={() => set({ kind: o.key })} className="focus-visible:outline-2 focus-visible:outline-accent">
                 {o.label}
-                {all.data && <span className="fd-num ml-1.5 text-[13px] font-bold opacity-80">{n}</span>}
+                {all.data && (
+                  <span aria-hidden className="fd-num ml-1.5 text-[13px] font-bold opacity-80">
+                    {n}
+                  </span>
+                )}
               </button>
             );
           })}

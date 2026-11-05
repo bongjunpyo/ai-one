@@ -8,16 +8,16 @@ import { Field } from "@/components/ui/Field";
 import { cx } from "@/lib/cx";
 import { isStrongPassword, PW_RULE } from "@/lib/password";
 
-// Figma 08a 오른쪽 — 내 계정 · 비밀번호 변경 · 탈퇴 (계획서 FE-05, 결정 41).
+// 시안 D(C43) · Figma 08a — 내 계정 · 비밀번호 변경 · 탈퇴 (계획서 FE-05, 결정 41). 상자는 시안 D 테두리 상자, 탈퇴는 빨간 제목.
 
 export function Card({ title, children, tone = "plain" }: { title: string; children: ReactNode; tone?: "plain" | "danger" }) {
   const id = useId();
   return (
     <section
       aria-labelledby={id}
-      className={cx("flex flex-col gap-4 rounded-2xl border p-6", tone === "danger" ? "border-bad/60 bg-bad-soft" : "border-line bg-panel")}
+      className="fd-box flex flex-col gap-4"
     >
-      <h2 id={id} className={cx("text-lg font-bold", tone === "danger" ? "text-bad" : "text-ink")}>
+      <h2 id={id} className={cx("fd-h2", tone === "danger" && "text-bad")}>
         {title}
       </h2>
       {children}

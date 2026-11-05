@@ -52,13 +52,13 @@ describe("헤더", () => {
     expect(within(header).queryByRole("navigation", { name: "주요 메뉴" })).toBeNull();
   });
 
-  test("로그인: 로드맵·자격증·캘린더 탭 + 마이페이지 + 로그아웃, 지금 탭에 aria-current", async () => {
+  test("로그인: 로드맵·자격증·캘린더 탭 + '{이름} 님'(마이페이지) + 로그아웃, 지금 탭에 aria-current", async () => {
     renderRoute("/certs", { me });
     const header = await screen.findByRole("banner");
     const nav = within(header).getByRole("navigation", { name: "주요 메뉴" });
     expect(within(nav).getAllByRole("link").map((a) => a.textContent)).toEqual(["로드맵", "자격증", "캘린더"]);
     expect(within(nav).getByRole("link", { name: "자격증" })).toHaveAttribute("aria-current", "page");
-    expect(within(header).getByRole("link", { name: "마이페이지" })).toBeInTheDocument();
+    expect(within(header).getByRole("link", { name: /마이페이지/ })).toHaveTextContent(`${me.name} 님`);
     expect(within(header).getByRole("button", { name: "로그아웃" })).toBeInTheDocument();
   });
 
@@ -95,7 +95,7 @@ describe("학생 인증 가드 (C40 · C41 — 승인 전에는 서류 인증 �
     await screen.findByRole("heading", { name: heading });
     const header = within(screen.getByRole("banner"));
     expect(header.queryByRole("navigation", { name: "주요 메뉴" })).toBeNull();
-    expect(header.queryByRole("link", { name: "마이페이지" })).toBeNull();
+    expect(header.queryByRole("link", { name: /마이페이지/ })).toBeNull();
     expect(header.getByRole("button", { name: "로그아웃" })).toBeInTheDocument();
   });
 
@@ -108,7 +108,7 @@ describe("학생 인증 가드 (C40 · C41 — 승인 전에는 서류 인증 �
 
   test("관리자는 학생 인증 없이(none) 모든 화면을 쓴다", async () => {
     const { router } = renderRoute("/calendar", { me: { ...NONE, is_admin: true } });
-    expect(await within(screen.getByRole("banner")).findByRole("link", { name: "마이페이지" })).toBeInTheDocument();
+    expect(await within(screen.getByRole("banner")).findByRole("link", { name: /마이페이지/ })).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/calendar");
   });
 });

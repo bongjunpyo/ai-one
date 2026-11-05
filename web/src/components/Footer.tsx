@@ -13,7 +13,7 @@ export function Footer() {
             <span className="font-medium text-white">학교 공식 서비스가 아니에요</span>
             <span aria-hidden className="text-[#777]">·</span>
             <span>
-              지원 학교 <b className="font-medium text-white">명지전문대학</b>
+              지원 학교 <b className="font-medium text-white">명지전문대학</b> · 이메일로 가입하고, 학생증 같은 서류로 학교를 확인해요
             </span>
           </div>
         )}
