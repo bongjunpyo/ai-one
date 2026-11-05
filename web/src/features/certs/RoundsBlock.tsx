@@ -7,7 +7,7 @@ import { md, span } from "./format";
 const STATUS: Record<Round["status"], [string, string]> = {
   open: ["접수 중", "bg-good-soft text-good"],
   upcoming: ["접수 전", "bg-accent-soft text-accent"],
-  closed: ["마감", "bg-panel text-muted ring-1 ring-line"],
+  closed: ["마감", "bg-panel text-sub shadow-[inset_0_0_0_1px_#d9d5e6]"],
 };
 const within = (today: string, r: DateRange | null | undefined) => !!r && r.start <= today && today <= r.end;
 // 단계가 하나뿐인 시험(토익 · ADsP …, #74)은 "필기"를 빼고, 점수로 보는 시험(토익)은 합격 대신 성적 발표
@@ -34,9 +34,9 @@ export function RoundsBlock({ rounds, selected, onSelect, today, single = false,
       ].filter(Boolean) as [string, string, boolean][]).filter(([, v], i) => i > 0 || v !== "—")
     : [];
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-3 rounded-xl bg-bg p-4">
+    <section aria-labelledby={id} className="fd-inbox flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2">
-        <h3 id={id} className="font-bold text-accent">
+        <h3 id={id} className="text-[19px] font-bold text-accent">
           접수 일정
         </h3>
         {rounds.length > 0 && (
@@ -48,7 +48,7 @@ export function RoundsBlock({ rounds, selected, onSelect, today, single = false,
               id={selId}
               value={r?.round_id ?? ""}
               onChange={(e) => onSelect(Number(e.target.value))}
-              className="h-8 rounded-lg border border-line bg-panel px-2 text-[13px] text-ink focus-visible:outline-2 focus-visible:outline-accent"
+              className="h-9 rounded-full border-0 bg-panel px-3.5 text-[13.5px] font-semibold text-ink shadow-[inset_0_0_0_1px_var(--color-line)] focus-visible:outline-2 focus-visible:outline-accent"
             >
               {rounds.map((x) => (
                 <option key={x.round_id} value={x.round_id}>
@@ -62,14 +62,14 @@ export function RoundsBlock({ rounds, selected, onSelect, today, single = false,
       {r ? (
         <>
           <div className="flex flex-wrap items-center gap-2">
-            <span className={cx("rounded px-1.5 py-0.5 text-[11px] font-bold", STATUS[r.status][1])}>{STATUS[r.status][0]}</span>
+            <span className={cx("fd-chip", STATUS[r.status][1])}>{STATUS[r.status][0]}</span>
             {allClosed && <span className="text-[13px] text-muted">{r.impl_year}년 회차는 모두 끝났어요</span>}
           </div>
-          <dl className="flex flex-col text-sm">
+          <dl className="flex flex-col gap-1.5 text-sm">
             {rows.map(([k, v, now]) => (
-              <div key={k} className="flex items-center justify-between gap-3 border-b border-line py-2.5 last:border-b-0">
-                <dt className="font-medium text-ink">{k}</dt>
-                <dd className={cx("text-right", now ? "font-bold text-good" : "text-muted")}>{v}</dd>
+              <div key={k} className={cx("flex items-center justify-between gap-3 rounded-xl px-3.5 py-3", now ? "bg-good-soft" : "bg-panel")}>
+                <dt className="font-bold text-ink">{k}</dt>
+                <dd className={cx("fd-num text-right text-[13.5px] font-medium", now ? "font-bold text-good" : "text-sub")}>{v}</dd>
               </div>
             ))}
           </dl>

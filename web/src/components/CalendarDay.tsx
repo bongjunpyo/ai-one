@@ -3,7 +3,8 @@ import { heatClass } from "@/lib/calendar";
 import { cx } from "@/lib/cx";
 import { dotClass, EventChip } from "./EventChip";
 
-// Figma CalendarDay(7:136) — 날짜 · 겹침 색(Heat 0~4) · 응시일/마감일 칩 2개 + "+n"(C12). 좁은 화면은 칩 대신 점.
+// 시안 D4(C43) 날짜 칸 — 둥근 칸 · 겹침 색(Heat 0~4) · 응시일/마감일 칩 2개 + "+n"(C12). 좁은 화면은 칩 대신 점.
+// 일요일 빨강 · 토요일 보라 숫자, 오늘은 주황 "오늘" 꼬리표, 고른 날은 보라 테두리.
 type Props = {
   date: string;
   inMonth: boolean;
@@ -13,9 +14,10 @@ type Props = {
   selected: boolean;
   isToday: boolean;
   onSelect: (date: string) => void;
+  weekday?: number;
 };
 
-export function CalendarDay({ date, inMonth, level, dues, label, selected, isToday, onSelect }: Props) {
+export function CalendarDay({ date, inMonth, level, dues, label, selected, isToday, onSelect, weekday }: Props) {
   return (
     <button
       type="button"
@@ -24,19 +26,23 @@ export function CalendarDay({ date, inMonth, level, dues, label, selected, isTod
       aria-pressed={selected}
       aria-current={isToday ? "date" : undefined}
       className={cx(
-        "relative flex min-h-[54px] w-full min-w-0 flex-col items-start gap-1 p-1 text-left focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent sm:min-h-[96px] sm:p-2",
-        heatClass(level),
-        !inMonth && "opacity-40",
-        selected && "z-10 shadow-[inset_0_0_0_2px_var(--color-ink),inset_0_0_0_4px_white]",
+        "relative flex min-h-[54px] w-full min-w-0 flex-col items-start gap-1 rounded-[10px] border p-1 text-left sm:min-h-[96px] sm:rounded-[14px] sm:p-2",
+        "focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent",
+        level > 0 ? heatClass(level) : inMonth ? "bg-panel" : "bg-[#fbfaff]",
+        selected ? "z-10 border-accent shadow-[inset_0_0_0_1px_var(--color-accent)]" : "border-[#ece9f3]",
+        !inMonth && "opacity-50",
       )}
     >
-      <span
-        className={cx(
-          "grid h-6 min-w-6 place-items-center rounded-full px-1 text-[13px] font-medium",
-          isToday && (level === 4 ? "bg-white text-ink" : "bg-ink text-white"),
-        )}
-      >
-        {Number(date.slice(8))}
+      <span className="flex items-center gap-1">
+        <span
+          className={cx(
+            "fd-num text-[13px] font-semibold sm:text-[15px]",
+            level === 4 ? "text-white" : weekday === 0 ? "text-[#e5484d]" : weekday === 6 ? "text-accent" : "text-ink",
+          )}
+        >
+          {Number(date.slice(8))}
+        </span>
+        {isToday && <span className="rounded-lg bg-c-orange px-1.5 text-[10px] font-bold leading-4 text-white">오늘</span>}
       </span>
       {dues.slice(0, 2).map((e) => (
         <EventChip key={e.event_id} kind={e.kind} className="hidden sm:block">

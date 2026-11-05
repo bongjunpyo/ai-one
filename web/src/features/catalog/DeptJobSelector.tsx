@@ -30,13 +30,13 @@ export function DeptJobSelector({ me, params, resolvedYear, extra }: Props) {
   }, [jobs.data, job, set]);
 
   return (
-    <div className="flex flex-wrap items-end gap-x-3 gap-y-3">
+    <div className="flex flex-wrap items-end gap-x-3.5 gap-y-3">
       <Select
         label="학과"
         value={params.deptId}
         onChange={(id) => params.set({ dept: id === me.dept.dept_id ? null : id, year: null, job: null, term: null, cert: null })}
         options={list.map((d) => ({ value: d.dept_id, label: d.program === "regular" ? d.name : `${d.name} · ${PROGRAM[d.program]}`, group: PROGRAM[d.program] }))}
-        className="w-full sm:w-64"
+        className="w-full sm:w-[270px]"
       />
       <Select
         label="입학년도"
@@ -44,9 +44,9 @@ export function DeptJobSelector({ me, params, resolvedYear, extra }: Props) {
         onChange={(y) => params.set({ year: y, term: null })}
         placeholder="입학년도"
         options={[...(dept?.entry_years ?? [])].sort((a, b) => b - a).map((y) => ({ value: String(y), label: `${y}학번` }))}
-        className="w-[calc(50%-6px)] sm:w-32"
+        className="w-[calc(50%-7px)] sm:w-[150px]"
       />
-      <span aria-hidden className="hidden pb-3 text-muted sm:block">
+      <span aria-hidden className="hidden pb-3.5 text-xl text-faint sm:block">
         →
       </span>
       <Select
@@ -55,7 +55,7 @@ export function DeptJobSelector({ me, params, resolvedYear, extra }: Props) {
         onChange={(j) => params.set({ job: j })}
         disabled={!jobs.data}
         options={[{ value: "", label: "직무 선택 안 함" }, ...(jobs.data?.items ?? []).map((j) => ({ value: j.job_key, label: j.name }))]}
-        className="w-full sm:w-72"
+        className="w-full sm:w-[310px]"
       />
       {extra}
     </div>

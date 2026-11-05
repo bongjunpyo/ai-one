@@ -49,22 +49,22 @@ export function Modal({ open, onClose, title, children, footer, width = 480 }: P
   if (!open) return null;
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink/45 px-4 py-[8vh]"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#140f29]/45 px-4 py-[6vh]"
       onMouseDown={(e) => e.target === e.currentTarget && closeRef.current()}
     >
-      <div ref={boxRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} className="w-full rounded-2xl bg-panel p-7 shadow-2xl outline-none" style={{ maxWidth: width }}>
+      <div ref={boxRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} className="w-full rounded-[26px] bg-panel p-6 shadow-[0_30px_80px_rgba(30,20,70,0.28)] outline-none sm:px-8 sm:py-[30px]" style={{ maxWidth: width }}>
         <div className="flex items-start justify-between gap-4">
-          <h2 id={titleId} className="text-xl font-bold text-ink">
+          <h2 id={titleId} className="text-[22px] font-bold text-accent sm:text-2xl">
             {title}
           </h2>
-          <button type="button" aria-label="닫기" onClick={() => closeRef.current()} className="-m-1 rounded-md p-1 text-muted hover:bg-bg focus-visible:outline-2 focus-visible:outline-accent">
-            <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2">
+          <button type="button" aria-label="닫기" onClick={() => closeRef.current()} className="grid size-9 shrink-0 place-items-center rounded-full bg-bg text-sub hover:text-ink focus-visible:outline-2 focus-visible:outline-accent">
+            <svg aria-hidden viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M18 6 6 18M6 6l12 12" strokeLinecap="round" />
             </svg>
           </button>
         </div>
         <div className="mt-5">{children}</div>
-        {footer && <div className="mt-6 flex justify-end gap-2">{footer}</div>}
+        {footer && <div className="mt-6 flex justify-end gap-2.5">{footer}</div>}
       </div>
     </div>,
     document.body,
