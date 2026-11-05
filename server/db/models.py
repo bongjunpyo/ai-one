@@ -112,6 +112,7 @@ class GradRule(Base):
     entry_year_from: Mapped[int] = mapped_column(SmallInteger)
     entry_year_to: Mapped[int | None] = mapped_column(SmallInteger)
     major_min: Mapped[int | None] = mapped_column(SmallInteger)
+    liberal_min: Mapped[int | None] = mapped_column(SmallInteger)                                      # 0011 — 교양 학점(지정 교양필수 포함, C42)
     liberal_required_min: Mapped[int | None] = mapped_column(SmallInteger)
     min_semesters: Mapped[int | None] = mapped_column(SmallInteger)
     judged: Mapped[list[str]] = mapped_column(ARRAY(Text))

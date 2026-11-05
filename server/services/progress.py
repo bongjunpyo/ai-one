@@ -81,6 +81,8 @@ def _measure(rule: GradRule, key: str, done: list[tuple[Course, UserCourse]]) ->
     """판정 키 → (이름, 이수한 양). 모르는 키는 None."""
     if key == "major_min":
         return "전공 학점", sum(c.credits or 0 for c, _ in done if c.category == "전공")
+    if key == "liberal_min":                    # C42 — 지정 교양필수 · 공통 교양 · 학과 교양 모두 (DATA-05)
+        return "교양 학점", sum(c.credits or 0 for c, _ in done if c.category == "교양")
     if key == "liberal_required_min":
         names = [r["name"] for r in rule.required_courses]
         return f"지정 교양필수 ({' · '.join(names)})", sum(c.credits or 0 for c, _ in done if c.name in names)
