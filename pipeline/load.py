@@ -77,7 +77,7 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
         rules = [{
             "school_id": school, "program": g.get("program", "regular"), "years": g["years"],
             "entry_year_from": g["entry_year_from"],
-            "entry_year_to": g["entry_year_to"], "major_min": g.get("major_min"),
+            "entry_year_to": g["entry_year_to"], "major_min": g.get("major_min"), "liberal_min": g.get("liberal_min"),
             "liberal_required_min": g.get("liberal_required_min"), "min_semesters": g.get("min_semesters"),
             "judged": g["judged"], "required_courses": g.get("required_courses", []),
             "advisory": g.get("advisory", []), "source": g["source"], "checked_at": _d(g["checked_at"]),
