@@ -1359,7 +1359,7 @@ components:
 
     RoadmapCourse:
       type: object
-      required: [course_id, name, credits, category, session, offered_semesters, talent_type, job_match, liberal, helps]
+      required: [course_id, name, credits, category, session, talent_type, job_match, helps]
       properties:
         course_id: { type: string, example: mjc-itc-인터넷프로그래밍 }
         name: { type: string, example: 인터넷프로그래밍 }
