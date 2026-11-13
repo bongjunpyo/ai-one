@@ -22,7 +22,7 @@
   "years": {
     "2025": {
       "common": 94,
-      "dept": 55,
+      "dept": 59,
       "advanced": 14
     },
     "2026": {
@@ -34,20 +34,12 @@
   "unmatched_depts": {
     "": [
       "뷰티매너교육"
-    ],
-    "엔터융합비즈니스과": [
-      "글로벌트렌드",
-      "대인관계능력",
-      "브랜드메이킹"
-    ],
-    "인터넷응용보안공학과": [
-      "정보역량강화코딩기초"
     ]
   },
   "excluded_rows": 4,
   "descriptions": {
     "courses_with": 59,
-    "courses_without": 132,
+    "courses_without": 135,
     "unused": [
       "인문기초소양"
     ]

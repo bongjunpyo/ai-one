@@ -72,11 +72,15 @@ def test_grad_rules_by_program_from_school_principle(engine):
                        "VALUES ('mjc', 'regular', 3, 2026, '{}', 'stale', '2026-10-05')"))
     stats = load_all(engine)
     with engine.connect() as c:
-        rows = c.execute(text("SELECT program, years, entry_year_from, major_min, judged FROM grad_rules "
-                              "WHERE school_id='mjc' ORDER BY program DESC, years")).all()
-    full = ["major_min", "liberal_required_min", "min_semesters"]
-    assert [tuple(r) for r in rows] == [("regular", 2, 2022, 45, full), ("regular", 3, 2022, 66, full),
-                                        ("advanced", 1, 2022, 18, ["major_min"]), ("advanced", 2, 2022, 42, ["major_min"])]
+        rows = c.execute(text("SELECT program, years, entry_year_from, entry_year_to, major_min, liberal_min, judged "
+                              "FROM grad_rules WHERE school_id='mjc' ORDER BY program DESC, years, entry_year_from")).all()
+    # 교양 학점은 교양 교육과정표가 있는 2025 입학부터 판정(C42) — 일반 과정 규칙을 입학년도로 둘로 나눈다
+    old = ["major_min", "liberal_required_min", "min_semesters"]
+    new = ["major_min", "liberal_min", "liberal_required_min", "min_semesters"]
+    assert [tuple(r) for r in rows] == [
+        ("regular", 2, 2022, 2024, 45, None, old), ("regular", 2, 2025, None, 45, 6, new),
+        ("regular", 3, 2022, 2024, 66, None, old), ("regular", 3, 2025, None, 66, 10, new),
+        ("advanced", 1, 2022, None, 18, None, ["major_min"]), ("advanced", 2, 2022, None, 42, None, ["major_min"])]
     assert stats["stale_grad_rules_removed"] == 1
 
 
