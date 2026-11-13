@@ -270,7 +270,8 @@
     { "term": "1-2", "year": 1, "semester": 2, "credits": 15, "job_credits": 6,
       "courses": [
         { "course_id": "mjc-itc-c언어1", "name": "C언어I", "credits": 3, "category": "전공",
-          "session": null, "theory_hours": 0, "practice_hours": 3, "ncs": true, "field_based": false,
+          "session": null, "offered_semesters": [2], "liberal": null,
+          "theory_hours": 0, "practice_hours": 3, "ncs": true, "field_based": false,
           "talent_type": "시스템응용SW개발엔지니어", "job_match": true,
           "description": null, "my_status": "completed",
           "helps": [
@@ -285,7 +286,18 @@
     …,
     { "term": "3-2", "year": 3, "semester": 2, … }
   ],
-  "unscheduled": [],
+  "unscheduled": [                                            ← 교양필수 → 대면 → 원격 순, 같은 묶음은 이름순 (C43)
+    { "course_id": "mjc-itc-성경과삶", "name": "성경과삶", "credits": 2, "category": "교양",
+      "offered_semesters": [1, 2], "liberal": { "mandatory": true, "remote": true, "note": null }, … },
+    …,
+    { "course_id": "mjc-itc-topik한국어활용", "name": "TOPIK한국어활용", "credits": 2, "category": "교양",
+      "offered_semesters": [1, 2], "liberal": { "mandatory": false, "remote": false, "note": "외국인 전용" }, … },
+    …,
+    { "course_id": "mjc-itc-aidx인공지능처음만나다", "name": "AI·DX인공지능,처음만나다", "credits": 1,
+      "category": "교양", "offered_semesters": [1, 2],
+      "liberal": { "mandatory": false, "remote": true, "note": null }, … },
+    …
+  ],
   "data_as_of": { "curriculum_title": "2026학년도 교과과정표_정보통신공학과" }
 }</pre>
 
@@ -474,6 +486,8 @@ CREATE UNIQUE INDEX uq_verification_pending ON student_verifications (user_id) W
 <tr><td>Job</td><td>courses.talent_type (해당 curriculum) + dept_profiles.talent_types</td><td>공백 제거 후 같은 이름끼리 합침</td></tr>
 <tr><td>RoadmapCourse.helps</td><td>course_exam_subject_links ⨝ exam_subjects ⨝ certifications</td><td>links.course_id는 교육과정 연도와 무관한 id → 같은 이름 과목은 연도 상관없이 같은 연결</td></tr>
 <tr><td>RoadmapCourse.my_status</td><td>user_courses</td><td>내 학과일 때만</td></tr>
+<tr><td>RoadmapCourse.offered_semesters</td><td>courses.offered_semesters</td><td>교과과정표 · 교양 교육과정표의 편성학기. 모르면 빈 배열 (C43)</td></tr>
+<tr><td>RoadmapCourse.liberal</td><td>courses.liberal (0012, jsonb) ← <code>pipeline.liberal.assign</code></td><td>교양표에서 온 교양만. <code>mandatory</code> = 이수구분 교양필수 · <code>remote</code> = 원격강좌 칸 · <code>note</code> = <code>data/dict/mjc_liberal_limits.json</code>(시간표 · 학사공지 근거). 학점교류(교양표 표시)와 다른 과정 학생만 듣는 교양(이 파일)은 넣지 않음 (C43)</td></tr>
 <tr><td>CertCard</td><td>dept_profile_certs(raw, cert_id) ⨝ certifications</td><td>relevance = 그 학과 과목과의 links 집계</td></tr>
 <tr><td>CertDetail.eligibility</td><td>grade_eligibility(grade = certifications.grade; paths·definitions·summary·source_url·checked_at) + certifications.related_depts</td><td>B1. definitions[].term은 null 가능</td></tr>
 <tr><td>CertDetail.ladder</td><td>certifications.ladder_key가 같은 종목, grade 순</td><td>ladder_key NULL이면 빈 배열</td></tr>
