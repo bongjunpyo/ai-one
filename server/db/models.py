@@ -92,7 +92,9 @@ class Course(Base):
     ncs: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
     field_based: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
     talent_type: Mapped[str | None] = mapped_column(Text)
-    description: Mapped[str | None] = mapped_column(Text)                          # 교육부 교과목해설 (있으면)
+    description: Mapped[str | None] = mapped_column(Text)                          # 교육부 교과목해설 · 교양 교과목 소개 (있으면)
+    # 교양 교육과정표의 역량(DATA-05) {year, core[], sub[], basic_skills[](NCS 직업기초능력), area} — 교양만, 나머지는 {}
+    competencies: Mapped[dict] = mapped_column(JSONB, server_default=text("'{}'::jsonb"))
     __table_args__ = (
         CheckConstraint("semester IN (1,2)"),
         CheckConstraint("credits >= 0"),
@@ -110,6 +112,7 @@ class GradRule(Base):
     entry_year_from: Mapped[int] = mapped_column(SmallInteger)
     entry_year_to: Mapped[int | None] = mapped_column(SmallInteger)
     major_min: Mapped[int | None] = mapped_column(SmallInteger)
+    liberal_min: Mapped[int | None] = mapped_column(SmallInteger)                                      # 0011 — 교양 학점(지정 교양필수 포함, C42)
     liberal_required_min: Mapped[int | None] = mapped_column(SmallInteger)
     min_semesters: Mapped[int | None] = mapped_column(SmallInteger)
     judged: Mapped[list[str]] = mapped_column(ARRAY(Text))

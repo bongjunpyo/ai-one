@@ -1,6 +1,7 @@
 """BE-09 이수 과목 · 졸업요건 진행률 — 계획서 BE-09 테스트 표 + 결정 13(지정 교양필수 학기 미정 과목).
 졸업요건은 data/schools/mjc.json — 학교 「2025 · 2026학년도 졸업사정 원칙」(졸업하는 해 기준, 2022 입학부터):
 일반 3년제 전공 66 · 지정 교양필수 3(인성채플 1 + 성경과삶 2) · 이수 학기 6 / 2년제 45 · 3 · 4 / 전공심화 1년제 전공 18 · 2년제 42.
+교양 학점(3년제 10 · 2년제 6)은 교양 교육과정표가 있는 2025 입학부터 판정(C42) — 2022 ~ 2024 입학은 안내만.
 mjc-itc 2026 교과과정의 1-1 전공 과목은 모두 3학점.
 """
 from sqlalchemy import select
@@ -40,10 +41,10 @@ def test_progress_major_min_sum(client, db):
     complete(db, u, ITC_1_1)
     p = grad_progress(db, u)
     assert item(p, "major_min") == {"key": "major_min", "label": "전공 학점", "required": 66, "done": 12, "ok": False}
-    assert (p["rule"]["years"], p["rule"]["entry_year_from"], p["rule"]["checked_at"]) == (3, 2022, "2026-11-02")
+    assert (p["rule"]["years"], p["rule"]["entry_year_from"], p["rule"]["checked_at"]) == (3, 2025, "2026-11-04")
     assert "2026학년도 졸업사정 원칙" in p["rule"]["source"]
-    assert [i["key"] for i in p["items"]] == ["major_min", "liberal_required_min", "min_semesters"]
-    assert {"label": "총 졸업학점", "note": "110학점. 교양선택·일반선택이 데이터에 없어 판정하지 않음"} in p["advisory"]
+    assert [i["key"] for i in p["items"]] == ["major_min", "liberal_min", "liberal_required_min", "min_semesters"]
+    assert {"label": "총 졸업학점", "note": "110학점. 일반선택이 데이터에 없어 판정하지 않음"} in p["advisory"]
 
 
 def test_progress_min_semesters_counts_distinct_terms(client, db):
@@ -62,6 +63,25 @@ def test_progress_required_courses_fill_liberal_not_semesters(client, db):
     assert item(p, "min_semesters")["done"] == 0              # 학기 미정 과목은 이수 학기에 안 센다
 
 
+def test_progress_liberal_credits_judged_from_2025_entry(client, db):
+    """C42 — 교양 교육과정표(2025 · 2026)로 교양 과목이 들어온 2025 입학부터 교양 학점을 판정한다.
+    지정 교양필수(인성채플 1 · 성경과삶 2) · 공통 교양(의사소통능력 2) · 학과 교양(IT의사소통능력 2)을 모두 센다. 전공은 안 센다."""
+    u = user_of(db, signup_and_login(client, entry_year=2025))
+    complete(db, u, REQUIRED + ["mjc-itc-의사소통능력", "mjc-itc-it의사소통능력", ITC_1_1[0]])
+    p = grad_progress(db, u)
+    assert item(p, "liberal_min") == {"key": "liberal_min", "label": "교양 학점", "required": 10, "done": 7, "ok": False}
+    assert item(p, "liberal_required_min")["done"] == 3
+    assert [i["key"] for i in p["items"]] == ["major_min", "liberal_min", "liberal_required_min", "min_semesters"]
+    assert "교양 학점" not in {a["label"] for a in p["advisory"]}
+
+
+def test_progress_liberal_credits_2y_is_six(client, db):
+    u = user_of(db, signup_and_login(client, dept_id="mjc-skysvc", entry_year=2025))
+    complete(db, u, ["mjc-skysvc-인성채플", "mjc-skysvc-성경과삶", "mjc-skysvc-의사소통능력", "mjc-skysvc-수리능력"])  # 1+2+2+2
+    assert item(grad_progress(db, u), "liberal_min") == {"key": "liberal_min", "label": "교양 학점", "required": 6,
+                                                         "done": 7, "ok": True}
+
+
 def test_progress_2024_entry_uses_school_rule(client, db):
     """11-02 — 규칙이 2026 입학부터라 2024 학번은 '자료 없음'이었다. 졸업사정 원칙은 졸업하는 해 기준이라
     지금 재학생(2026년 2월 이후 졸업)은 학번과 상관없이 같은 값."""
@@ -69,6 +89,10 @@ def test_progress_2024_entry_uses_school_rule(client, db):
     p = grad_progress(db, u)
     assert [(i["key"], i["required"]) for i in p["items"]] == [("major_min", 66), ("liberal_required_min", 3),
                                                              ("min_semesters", 6)]
+    # 2024학년도 교양표가 없어 그해 들은 교양을 체크할 수 없다 — 교양 학점은 안내만 (C42)
+    assert (p["rule"]["entry_year_from"], p["rule"]["checked_at"]) == (2022, "2026-11-04")
+    assert {"label": "교양 학점", "note": "10학점 이상(지정 교양필수 3학점 포함). 2024학년도 이전 교양 교육과정표가 없어 "
+                                    "판정하지 않음"} in p["advisory"]
 
 
 def test_progress_rule_years_follow_entry_curriculum(client, db):
@@ -193,6 +217,8 @@ def test_progress_endpoint_matches_schema(client, db):
     assert r.status_code == 200, r.text
     assert schema_required("Progress") <= r.json().keys()
     assert item(r.json(), "major_min")["done"] == 12
+    assert item(r.json(), "liberal_min") == {"key": "liberal_min", "label": "교양 학점", "required": 10, "done": 0,
+                                             "ok": False}
 
 
 def test_roadmap_shows_my_status_and_required_courses(client, db):
@@ -201,5 +227,6 @@ def test_roadmap_shows_my_status_and_required_courses(client, db):
     rm = client.get("/api/v1/depts/mjc-itc/roadmap", params={"entry_year": 2026}).json()
     status = {c["course_id"]: c["my_status"] for t in rm["terms"] for c in t["courses"]}
     assert status[ITC_1_1[0]] == "completed"
-    unscheduled = {c["course_id"]: c["my_status"] for c in rm["unscheduled"]}
-    assert unscheduled == {REQUIRED[0]: None, REQUIRED[1]: "completed"}
+    unscheduled = {c["course_id"]: c["my_status"] for c in rm["unscheduled"]}   # 공통 교양(DATA-05)도 학기 미정
+    assert (unscheduled[REQUIRED[0]], unscheduled[REQUIRED[1]]) == (None, "completed")
+    assert [cid for cid, st in unscheduled.items() if st] == [REQUIRED[1]]
