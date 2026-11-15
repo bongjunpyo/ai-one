@@ -201,6 +201,7 @@ def step_mjc_liberal(a) -> None:
     m = json.loads((raw / "manifest.json").read_text(encoding="utf-8"))
     units = json.loads(Path(a.units).read_text(encoding="utf-8"))
     aliases = json.loads(Path(a.aliases).read_text(encoding="utf-8"))
+    limits = json.loads(Path(a.limits).read_text(encoding="utf-8"))
     posts = sorted(m["posts"], key=lambda p: (p["year"], p["data_idx"]))
     parsed, files = [], {}
     for p in posts:
@@ -208,7 +209,7 @@ def step_mjc_liberal(a) -> None:
         parsed.append((p["year"], courses))
         files[p["file"]] = {"year": p["year"], "rows": len(courses), "issues": issues}
     intro = liberal.parse_intro((raw / m["intro"]["file"]).read_text(encoding="utf-8"))
-    data, rep = liberal.build("mjc", parsed, intro, units, aliases)
+    data, rep = liberal.build("mjc", parsed, intro, units, aliases, limits)
     sources = {"posts": [{k: p.get(k) for k in ("year", "title", "data_idx", "attach_idx", "filename", "file", "sha256")}
                          for p in posts],
                "intro": {k: m["intro"].get(k) for k in ("url", "file", "sha256")}}
@@ -494,6 +495,7 @@ def main(argv: list[str] | None = None) -> None:
     lv.add_argument("--raw", default=str(ROOT / "data/raw/mjc/liberal"))
     lv.add_argument("--units", default=str(ROOT / "data/schools/mjc_units.json"))
     lv.add_argument("--aliases", default=str(ROOT / "data/dict/mjc_liberal_units.json"))
+    lv.add_argument("--limits", default=str(ROOT / "data/dict/mjc_liberal_limits.json"))     # C43 제외 · 안내
     lv.add_argument("--out", default=str(ROOT / "data/liberal"))
     a = p.parse_args(argv)
     load_env(ROOT / ".env")

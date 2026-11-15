@@ -71,7 +71,9 @@
           "area": "I"
         },
         "description": "정보통신 기술을 기반으로 실세계와 가상 세계의 다양한 사물들을 연결하여 진보된 서비스를 제공하기 위한 서비스 기반 시설인 사물인터넷을 공부한다. 사람, 사물, 공간을 초연결, 초지능화하는 산업시스템 구조가 등장하고 이를 토대로 사회시스템이 혁신되는 필요한 핵심기술 및 구현방법에 대해 학습한다.",
-        "name_en": "The Fourth Industrial Revolution Core Technology and Industry"
+        "name_en": "The Fourth Industrial Revolution Core Technology and Industry",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI활용경력설계와진로개발",
@@ -108,7 +110,9 @@
           "area": "D"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "경력설계와진로개발",
@@ -145,7 +149,9 @@
           "area": "D"
         },
         "description": "사회변화가 개인의 생애에 미치는 영향에 대해 탐색하고 자신의 성격적 특징을 이해하여 진로설계 과정에서 활용할 수 있는 방법을 학습한다. 자신의 성격강점을 파악하고 대학생의 경력관리를 이해하여 합리적인 진로설계를 가능하게 한다.",
-        "name_en": "Carrer Design & Life Course Development"
+        "name_en": "Carrer Design & Life Course Development",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "교양중국어",
@@ -182,7 +188,9 @@
           "area": "U"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "문학과사회",
@@ -214,7 +222,9 @@
           "area": "I"
         },
         "description": "거시적, 통시적으로 연구되어온 역사, 사회학적 현실 인식이 미처 담지 못한 현실에 대한 미시적 관점에서의 관찰을 시도함으로써 문학을 통해 세계를 입체적, 심층적으로 이해하고 인식하는 기회를 경험한다. 이를 위해 다양한 비판논리를 눈여겨보는 학습을 통해서 세계를 읽는 보다 넓은 시각을 견지한다.",
-        "name_en": "Literature and Society"
+        "name_en": "Literature and Society",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "비즈니스커뮤니케이션",
@@ -251,7 +261,9 @@
           "area": "I"
         },
         "description": "기업은 고객을 대체 불가능한 자산으로 인식하고 고객중심 경영을 도입한다. 고객 접점에서 올바른 현장비즈니스 커뮤니케이션 실무자 양성에 목표를 둔다.",
-        "name_en": "Business Communication"
+        "name_en": "Business Communication",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "성경과삶",
@@ -286,7 +298,9 @@
           "area": "L"
         },
         "description": "성경을 통하여 구약과 신약의 이야기를 이해하고 그 가운데 의사소통과 문제해결 사례들과 대인관계 사례들을 학습함으로 참된 인성 함양과 이 시대의 대학생들에게 요청되는 직업기초 및 기초학습능력 향상을 도모하고 실천적인 삶을 살아갈 수 있도록 돕는 것에 그 목표가 있다.",
-        "name_en": "The Bible and Human Life"
+        "name_en": "The Bible and Human Life",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "실용영어",
@@ -324,7 +338,9 @@
           "area": "U"
         },
         "description": "영어권 생활문화에서 기본적으로 사용되는 표현과 어휘를 사용하고 상대와의 대화에서 자신이 말하고자 하는 의도를 정확하게 표현한다. 또한 빈출어휘와 기본 구조를 사용하여 자연스럽게 의사표현을 하며 완곡어법, 긍정, 부정, 숫자 등 다양한 상황, 활동 및 관련 지식을 구체적으로 제시한다. 따라서 학생들이 영어로 의사소통하는데 익숙해 질 수 있도록 한다.",
-        "name_en": "Practical English"
+        "name_en": "Practical English",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "심리학개론",
@@ -359,7 +375,9 @@
           "area": "I"
         },
         "description": "심리학의 기초적 이론을 토대로 사고능력 및 대인관계 능력, 사회인으로서의 기초적인 윤리와 대화하는 방법 등을 학습하여 인간에 대한 이해를 넓히고 ‘같이’라는 가치를 실천한다.",
-        "name_en": "Introduction to Psychology"
+        "name_en": "Introduction to Psychology",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "인간관계론",
@@ -396,7 +414,9 @@
           "area": "I"
         },
         "description": "조직에서 어떻게 하면 다른 구성원들과 함께 좋은 인간관계를 만들 수있는지에 대해 방향을 제시하고자 한다.구체적인 실천 방법의 밑거름이 되는 기본적인 이론과 개념에 대해 학습한다. 또한 일상적인 인간관계 개선을 출발점으로 사회생활까지 확장하여 다양한 사례를 접할 수 있도록 한다. 조직 내 업무가 원활하게 진행될 수 있는 대인관계 스킬을 학습한다.",
-        "name_en": "Human Relations Approach"
+        "name_en": "Human Relations Approach",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "인성채플",
@@ -431,7 +451,9 @@
           "area": "L"
         },
         "description": "기독교 생활의 최고 경험이며 표현인 예배 의식을 통하여 학생들로 하여금 신앙인으로서 기본 덕성인 경건성과 윤리성을 함양함을 목적으로 한다.",
-        "name_en": "Chapel and Humanity"
+        "name_en": "Chapel and Humanity",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "창업길잡이",
@@ -466,7 +488,9 @@
           "area": "D"
         },
         "description": "직업생활에 필요한 기업가 정신을 알아보고, 어떤 가치있는 것을 구축하거나 창조하는 것과 팀을 조직하는 것, 다른 사람이 발견하지 못하는 기회를 찾아내어 기회를 만들고, 포착하고 쫓아가는 방법을 익히고, 필요한 자원을 발견하고 획득하고, 관리하는 것으로 기타 삶에서비즈니스생활의 의미를 찾게 해준다.",
-        "name_en": "The Company Establishment Guide"
+        "name_en": "The Company Establishment Guide",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "통합예술개론",
@@ -499,7 +523,9 @@
           "area": "I"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "현대사회와윤리문제",
@@ -536,7 +562,9 @@
           "area": "I"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "대인관계능력",
@@ -566,7 +594,9 @@
           "area": "B"
         },
         "description": "업무를 수행함에 있어 접촉하게 되는 사람들과 문제를 일으키지 않고 원만하게 지내는 능력을 기른다.",
-        "name_en": "Interpersonal Skills"
+        "name_en": "Interpersonal Skills",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "브랜드메이킹",
@@ -596,7 +626,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "글로벌트렌드",
@@ -626,7 +658,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "1인창작미디어활용",
@@ -661,7 +695,9 @@
           "area": "D"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "53개아이디어로읽는교양건축",
@@ -698,7 +734,9 @@
           "area": "U"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI·DX 데이터로보는세상",
@@ -730,7 +768,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI·DX 딥러닝,뇌를닮은알고리즘",
@@ -762,7 +802,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI·DX 생성형인공지능과나의일상",
@@ -794,7 +836,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI·DX 인공지능,처음만나다",
@@ -826,7 +870,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI를활용한논리적글쓰기",
@@ -863,7 +909,9 @@
           "area": "U"
         },
         "description": "논리적 사고와 글쓰기 훈련을 통해 삶과 사회에 중요한 쟁점을 합리적으로 해결할 수 있는 능력을 갖춘다. 아울러 훈련 과정에서 AI 도구를 적극 활용함으로써 시대가 요구하는 신속성과 정확성, 논리성의 능력을 갖춘 인재로 성장한다.",
-        "name_en": "Logical Writing-sample"
+        "name_en": "Logical Writing-sample",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI시대의철학과심리",
@@ -896,7 +944,9 @@
           "area": "U"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI활용창의융합형리빙랩",
@@ -926,7 +976,9 @@
           "area": "L"
         },
         "description": "‘리빙랩' 방식을 통한 공공 및 지역사회에서의 활동으로 다양한 분야에 대한 통합적인 이해를 넓힌다. 시민적 참여의 가치관과 공동체 의식을 함양한다. 민주사회의 창의적이고 지성적인 참여자로 자신의 책임을 완수하고 지도력을 발휘할 수 있는 인격의 형성을 목적으로 한다.",
-        "name_en": "Creative Living Lab"
+        "name_en": "Creative Living Lab",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "ESG와환경",
@@ -959,7 +1011,9 @@
           "area": "I"
         },
         "description": "본 교과는 환경오염이 어떻게 생태계에 영향을 미치고 있는지, 생태계는 환경오염에 어떻게 반응하는지, 환경과 인간의 문제에 대한 심각성을 인식하여 그 원인 및 대책에 대한 이해를 돕고자 한다. 또한 다양한 사례를 통해 이를 극복하기 위한 대안을 고민하며 일상생활의 유익한 정보를 습득하여 친환경적인 생활을 지향하는 것을 목표로 한다.",
-        "name_en": "ESG and the Environment"
+        "name_en": "ESG and the Environment",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "K-뷰티케어",
@@ -987,7 +1041,9 @@
           "area": "L"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "MJ-CORE",
@@ -1026,7 +1082,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "MJ-CORE PLUS",
@@ -1061,7 +1119,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "SMART직업역량",
@@ -1096,7 +1156,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "간호기초생물학",
@@ -1125,7 +1187,9 @@
           "area": "I"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "갓생을위한뷰티헬스케어",
@@ -1154,7 +1218,9 @@
           "area": "L"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "공연예술과삶",
@@ -1189,7 +1255,9 @@
           "area": "L"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "교양건축과문화",
@@ -1226,7 +1294,9 @@
           "area": "U"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "교양건축과안목",
@@ -1263,7 +1333,9 @@
           "area": "I"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "교양건축학개론",
@@ -1300,7 +1372,9 @@
           "area": "U"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "기술능력",
@@ -1333,7 +1407,9 @@
           "area": "B"
         },
         "description": "업무를 수행함에 있어 도구, 장치 등을 포함하여 필요한 기술에는 어떠한 것들이 있는지 이해하고, 실제로 업무를 수행함에 있어 적절한 기술을 선택하여 적용하는 능력을 기른다.",
-        "name_en": "Technology-Using Skills"
+        "name_en": "Technology-Using Skills",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "기업가정신및창업실무",
@@ -1367,7 +1443,9 @@
           "area": "D"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "논리적글쓰기",
@@ -1404,7 +1482,9 @@
           "area": "U"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "대인관계능력",
@@ -1440,7 +1520,9 @@
           "area": "B"
         },
         "description": "업무를 수행함에 있어 접촉하게 되는 사람들과 문제를 일으키지 않고 원만하게 지내는 능력을 기른다.",
-        "name_en": "Interpersonal Skills"
+        "name_en": "Interpersonal Skills",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "대중음악의이해",
@@ -1475,7 +1557,9 @@
           "area": "L"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "독서와토론",
@@ -1512,7 +1596,9 @@
           "area": "U"
         },
         "description": "독서 활동 및 토론 활동을 최대한 경험하는 과목이다. 지정된 도서를 읽고 자신의 의견을 먼저 글로 정리한 후 매주 수업에서 다른 학생들과 활발하게 토론을 벌이게 된다. '독서'와 '토론'은 시대를 막론하고 민주적 리더십의 핵심 능력으로 인정되어 온 영역이다. 유교적 전통으로 인해 토론문화가 부진했던 우리나라에서도 이미 토론이 프로젝트 선별의 새로운 기준으로 등장하기 시작했다. 집중적 독서와 활발한 토론 경험은 학생들의 민주적 리더십 함양의 중요한 계기로 작용할 것이다.",
-        "name_en": "Reading and Discussion"
+        "name_en": "Reading and Discussion",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "디자인과삶",
@@ -1547,7 +1633,9 @@
           "area": "L"
         },
         "description": "인간의 삶과 공존하는 디자인의 역사와 중요성을 연구한다. 여러 분야의 디자인과 각 분야의 주목할 만한 디자이너들을 소개하고, 인류 역사의 발전과 함께 변천해온 디자인의 역할과 기능을 알아보게 된다. 또한 디자인에 대한 기본개념과 관련 전문지식을 접할 수 있는, 디자인에 한층 가깝게 다가올 수 있는 기회가 될 것이다.",
-        "name_en": "Design & Life"
+        "name_en": "Design & Life",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "디지털리터러시",
@@ -1586,7 +1674,9 @@
           "area": "U"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "디지털사진과이미지리터러시",
@@ -1614,7 +1704,9 @@
           "area": "L"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "문제해결능력",
@@ -1651,7 +1743,9 @@
           "area": "B"
         },
         "description": "업무를 수행함에 있어 문제 상황이 발생하였을 경우, 창조적이고 논리적인 사고를 통하여 이를 올바르게 인식하고 적절히 해결하는 능력을 기른다.",
-        "name_en": "Problem-solving Skills"
+        "name_en": "Problem-solving Skills",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "문화콘텐츠와역량",
@@ -1686,7 +1780,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "미술로읽는성경",
@@ -1721,7 +1817,9 @@
           "area": "L"
         },
         "description": "유럽의 미술은 헤브라이즘의 삽화라고 해도 무방할 정도로 성화가 많은 비중을 차지하고 있으므로 성경을 알지 못하고 명화를 본다면 그 많은 명화는 화려한 장식이나 다를 것이 없으며 서구 유럽의 문화로 이해하기 어렵다. 또한 서양의 사상과 예술, 문화를 지배했던 성경을 통해 서양미술의 미학을 읽는 시도이다.",
-        "name_en": "A Bible Study by Holy Pictures"
+        "name_en": "A Bible Study by Holy Pictures",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "미술사",
@@ -1750,7 +1848,9 @@
           "area": "I"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "미술의이해",
@@ -1781,7 +1881,9 @@
           "area": "I"
         },
         "description": "우리와 다른 문화사회적 배경으로 형성된 서양 미술을 역사적 이해 없이 접근한다면 겉돌기만 할 뿐이다. 또한 어렵고 딱딱한 인문학을 미술로 접근해서 좀 더 가까이 이해하려는 것이 본 강의의 방향이다. 그림이 있으면 글이 쉽게 읽히기 때문이다. 그러므로 서양문명 전체를 이해하는 과정의 한 방편으로 미술을 역사, 사회, 문화적 측면에서 분석하고 그 예술정신을 파악하여 올바른 미술 감상의 방법을 제시하고자 한다.",
-        "name_en": "Appreciation of Arts"
+        "name_en": "Appreciation of Arts",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "믹데이터개론",
@@ -1811,7 +1913,9 @@
           "area": "I"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "봉사하는삶",
@@ -1844,7 +1948,9 @@
           "area": "L"
         },
         "description": "사회봉사와 참여를 통한 사회적 연대감을 증진시킨다. ※ '졸업학기(조기)취업자의 학점인정에 따른 출석인정' 불가 교과목 : 출석 및 봉사 실적 필수",
-        "name_en": "Social Service"
+        "name_en": "Social Service",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "비즈니스커뮤니케이션스킬",
@@ -1879,7 +1985,9 @@
           "area": "I"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "사회적가치실현",
@@ -1917,7 +2025,9 @@
           "area": "I"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "삶과법",
@@ -1950,7 +2060,9 @@
           "area": "D"
         },
         "description": "명지전문대학 교육수요자 만족도 조사 결과보고서(2019.11)에 따라 도출된 교과목으로써 자유롭고 인간다운 삶의 기초로서 재산(토지, 물질)의 중요성을 이해하고, 근대 이후 법으로써 제도화된 재산권에 대하여 민법을 중심으로 살펴봄으로써, 사회생활과 직장생활에 필수적인 관련 법률과 제도를 익혀 지적소양 및 통찰력을 키우고자 한다.",
-        "name_en": "Life and Law"
+        "name_en": "Life and Law",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "색채심리와현대생활",
@@ -1979,7 +2091,9 @@
           "area": "I"
         },
         "description": "색채심리학의 이론과 원리를 이해하고, 이를 바탕으로 현대 생활에서 색채를 효과적으로 활용할 수 있는 능력을 기르는 수업이다. 색채가 인간의 감정, 행동, 인식에 미치는 영향을 파악하고, 다양한 실생활 상황에서 색채를 전략적으로 사용할 수 있는 지식을 습득한다.",
-        "name_en": "Color Psychology and Modern Life"
+        "name_en": "Color Psychology and Modern Life",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "생활속시각디자인",
@@ -2008,7 +2122,9 @@
           "area": "I"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "생활스포츠",
@@ -2043,7 +2159,9 @@
           "area": "L"
         },
         "description": "현대사회의 인간의 삶에 있어서 건강에 대한 관심이 매우 높아져 가고 중요한 부분을 차지하고 있다. 본 과목은 전반적인 운동에 대한 입문 과정으로서 운동에 대해 이해하고 직접 체험함으로써 건강의 증진뿐만 아니라 기술의 향상과 스포츠 문화에 대해 전반적으로 이해 할 수 있다.",
-        "name_en": "Community Sport"
+        "name_en": "Community Sport",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "생활영어",
@@ -2080,7 +2198,9 @@
           "area": "U"
         },
         "description": "일상적인 생활에 필요한 영어를 학습하고 습득하여 영어가 필요한 실생활에 활용하고자 하며 기본적인 말하기와 듣기 능력에 초점을 맞춘 교과과정으로서 실생활에 필요한 대화 능력을 개발하는 데 그 목적을 둔다. 또한 듣기와 말하기에 필요한 어휘, 간단한 문법 등을 학습하고자 한다.",
-        "name_en": "Practical English"
+        "name_en": "Practical English",
+        "excluded": false,
+        "note": "2026학년도 1 · 2학기 폐강 — 대체 교과목 토익기초문법 · 토익청취(L/C) · 토익리딩(R/C) 중 1과목"
       },
       {
         "name": "생활일본어",
@@ -2116,7 +2236,9 @@
           "area": "U"
         },
         "description": "일본어의 기본 어휘와 문형을 습득하고 이를 토대로 실용회화를 익힌다. 나아가 일본 문화를 학습함으로써 한일문화 지식의 안목을 높이고자 한다.",
-        "name_en": "Practical Japanese"
+        "name_en": "Practical Japanese",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "생활중국어",
@@ -2150,7 +2272,9 @@
           "area": "U"
         },
         "description": "중국어의 발음, 어휘, 문법에 관한 기초이론을 학습시키고, 회화실습을 통하여 생활중국어를 구사할 수 있도록 교육한다. 또한 체계적인 어휘와 문법 설명, 상황을 통한 문형과 표현연습을 통해 중국어를 배우기 시작한 모든 학습자들이 중국어 발음은 물론 실생활에 필요한 중국어 회화표현력과 의사소통 능력을 갖추도록 하고자 한다.",
-        "name_en": "Practical Chinese"
+        "name_en": "Practical Chinese",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "성경과삶",
@@ -2185,7 +2309,9 @@
           "area": "L"
         },
         "description": "성경을 통하여 구약과 신약의 이야기를 이해하고 그 가운데 의사소통과 문제해결 사례들과 대인관계 사례들을 학습함으로 참된 인성 함양과 이 시대의 대학생들에게 요청되는 직업기초 및 기초학습능력 향상을 도모하고 실천적인 삶을 살아갈 수 있도록 돕는 것에 그 목표가 있다.",
-        "name_en": "The Bible and Human Life"
+        "name_en": "The Bible and Human Life",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "소비자행동과심리이해",
@@ -2220,7 +2346,9 @@
           "area": "I"
         },
         "description": "본 교과목은 소비자 행동과 심리의 기초 이론을 바탕으로 마케팅 전략에 필요한 소비자 이해 능력을 개발하는 것을 목표로 한다. 학생들은 소비자의 욕구, 동기, 의사 결정 과정을 분석하며, 이를 바탕으로 효과적인 마케팅 메시지와 전략을 수립할 수 있는 역량을 함양하게 된다.",
-        "name_en": "Consumer Behavior and Psychology"
+        "name_en": "Consumer Behavior and Psychology",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "소셜미디어와패션트렌드",
@@ -2254,7 +2382,9 @@
           "area": "L"
         },
         "description": "인스타그램, 틱톡, 유튜브, 온라인 커뮤니티 등 소셜미디어 환경에서 패션트렌드가 형성·확산되는 과정을 탐구하고, 이를 기반으로 소통과 협력 역량을 강화하는 원격 교양 교과목이다. 플랫폼 알고리즘, 인플루언서, 사용자 생성 콘텐츠(UGC) 등 디지털 환경의 특성을 이해하며, 다양한 이해관계자와 효과적으로 소통하고 협업할 수 있는 실천적 능력을 기르는 것을 목표로 한다.",
-        "name_en": "Social Media and Fashion Trends"
+        "name_en": "Social Media and Fashion Trends",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "소자본창업실무",
@@ -2289,7 +2419,9 @@
           "area": "D"
         },
         "description": "창업준비절차, 창업을 위한 실무에 대해 이해하고 실제 창업 시 필요역량을 개발할 수 있다. 실천계획 수립을 통해 창업시뮬레이션을 시현한다. 성공기업의 사례를 통해 경영진단의 요령을 습득할 수 있다.",
-        "name_en": "Entrepreneurship and Business Practices"
+        "name_en": "Entrepreneurship and Business Practices",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "수리능력",
@@ -2327,7 +2459,9 @@
           "area": "B"
         },
         "description": "업무를 수행함에 있어 사칙연산, 통계, 확률의 의미를 정확하게 이해하고, 이를 업무에 적용하는 능력을 기른다.",
-        "name_en": "Numerical Skills"
+        "name_en": "Numerical Skills",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "쉽게듣는클래식음악",
@@ -2364,7 +2498,9 @@
           "area": "L"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "쉽게하는코딩",
@@ -2398,7 +2534,9 @@
           "area": "U"
         },
         "description": "4차 산업혁명 시대의 도래에 따른 청년들의 창업 마인드 향상, 4차 산업혁명에서 요구하는 새로운 기술군들에 대한 파악 및 이해, 사회적경제를 기반으로 아이템 발굴을 위한 입체적 수업방식 적용, 주제별 사례분석을 통한 창업아이템 분석 및 동향 파악을 한다.",
-        "name_en": "Easily Possible Coding"
+        "name_en": "Easily Possible Coding",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "스타트업창업과CEO의역량",
@@ -2433,7 +2571,9 @@
           "area": "D"
         },
         "description": "CEO의 경영 마인드와 스타트업의 사회적 역할, 국민경제에서의 스타트업 기업의 의의, 경영의 순환과정 이해, 적략적 사고 기반의 기업경영, 스타트업 경영과 환경 및 정부 지원을 알아본다.",
-        "name_en": "Entrepreneurship and Business Practices"
+        "name_en": "Entrepreneurship and Business Practices",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "슬기로운직장생활",
@@ -2462,7 +2602,9 @@
           "area": "D"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "실용금융",
@@ -2496,7 +2638,9 @@
           "area": "D"
         },
         "description": "실용금융이란 금융상품의 이해, 부채와 신용관리, 연금, 보험, 금융소비자보호 제도 등 실제 금융생활에 도움이 되는 금융지식을 의미하고, 대학생이 꼭 알아야 하는 금융기초지식 및 추후 독립적인 사회인으로서 갖추어야 할 기본적인 금융역량을 전달하는 강좌이다.",
-        "name_en": "Practical Finance"
+        "name_en": "Practical Finance",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "심리학과의만남",
@@ -2534,7 +2678,9 @@
           "area": "I"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "아이디어개발과창업",
@@ -2569,7 +2715,9 @@
           "area": "D"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "여대생경력개발",
@@ -2606,7 +2754,9 @@
           "area": "D"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "여행서비스실무",
@@ -2634,7 +2784,9 @@
           "area": "D"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "예비부모교육",
@@ -2669,7 +2821,9 @@
           "area": "L"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "웹3.0 메타버스 콘텐츠 제작",
@@ -2699,7 +2853,9 @@
           "area": "I"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "융복합문제해결능력",
@@ -2732,7 +2888,9 @@
           "area": "I"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "음악과힐링",
@@ -2767,7 +2925,9 @@
           "area": "L"
         },
         "description": "개인의 감정표현과 사회 구성원 사이의 소통에서 지대한 역할을 하는 음악을 힐링의 관점에서 고찰해본다. 시대의 흐름과 요구에 따른 음악의 여러 변화와 시도들이 다양한 장르의 음악을 통해 소개되며 이는 전반적인 음악에 대한 이해와 지식을 습득하게 될 뿐 아니라, 학습자의 인성 계발과 정서에 긍정적인 영향을 주고 동시에 음악을 접하는 새로운 시각을 넓혀서 인간 사회를 향한 올바른 사고와 삶의 질적인 향상을 가져오게 한다.",
-        "name_en": "Music and Healing"
+        "name_en": "Music and Healing",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "음악으로읽는오페라이야기",
@@ -2800,7 +2960,9 @@
           "area": "L"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "의사소통능력",
@@ -2836,7 +2998,9 @@
           "area": "B"
         },
         "description": "업무를 수행함에 있어 글과 말을 읽고 들음으로써 다른 사람이 뜻한 바를 파악하고, 자기가 뜻한 바를 글과 말을 통해 정확하게 쓰거나 말하는 능력을 기른다.",
-        "name_en": "Communications Skills"
+        "name_en": "Communications Skills",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "인문기초소양(건축)",
@@ -2873,7 +3037,9 @@
           "area": "U"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "인문기초소양(철학)",
@@ -2910,7 +3076,9 @@
           "area": "U"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "인성채플",
@@ -2945,7 +3113,9 @@
           "area": "L"
         },
         "description": "기독교 생활의 최고 경험이며 표현인 예배 의식을 통하여 학생들로 하여금 신앙인으로서 기본 덕성인 경건성과 윤리성을 함양함을 목적으로 한다.",
-        "name_en": "Chapel and Humanity"
+        "name_en": "Chapel and Humanity",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "일상과마주하는교양건축1",
@@ -2982,7 +3152,9 @@
           "area": "U"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "일상과마주하는교양건축2",
@@ -3019,7 +3191,9 @@
           "area": "U"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "일상과마주하는교양건축3",
@@ -3056,7 +3230,9 @@
           "area": "I"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "자기개발능력",
@@ -3094,7 +3270,9 @@
           "area": "B"
         },
         "description": "업무를 추진하는데 스스로를 관리하고 개발하는 능력을 기른다.",
-        "name_en": "Self-development Skills"
+        "name_en": "Self-development Skills",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "자원관리능력",
@@ -3131,7 +3309,9 @@
           "area": "B"
         },
         "description": "업무를 수행하는데 시간, 자본, 재료 및 시설, 인적자원 등의 자원 가운데 무엇이 얼마나 필요한지를 확인하고, 이용 가능한 자원을 최대한 수집하여 실제 업무에 어떻게 활용할 것인지를 계획하고, 계획대로 업무 수행에 이를 할당하는 능력을 기른다.",
-        "name_en": "Resources Management Skills"
+        "name_en": "Resources Management Skills",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "저출산사회와인구변화",
@@ -3166,7 +3346,9 @@
           "area": "L"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "정보능력",
@@ -3204,7 +3386,9 @@
           "area": "B"
         },
         "description": "업무와 관련된 정보를 수집하고, 이를 분석하여 의미있는 정보를 찾아내며, 의미있는 정보를 업무수행에 적절하도록 조직하고, 조직된 정보를 관리하며, 업무수행에 이러한 정보를 활용하고, 이러한 제 과정에 컴퓨터를 사용하는 능력을 기른다.",
-        "name_en": "Information Skills"
+        "name_en": "Information Skills",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "조직이해능력",
@@ -3241,7 +3425,9 @@
           "area": "B"
         },
         "description": "업무를 원활하게 수행하기 위해 국제적인 추세를 포함하여 조직의 체제와 경영에 대해 이해하는 능력을 기른다.",
-        "name_en": "Organization-understanding Skills"
+        "name_en": "Organization-understanding Skills",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "직업윤리",
@@ -3278,7 +3464,9 @@
           "area": "B"
         },
         "description": "업무를 수행함에 있어 원만한 직업생활을 위해 필요한 태도, 매너, 올바른 직업관을 기른다.",
-        "name_en": "Vocational Ethics"
+        "name_en": "Vocational Ethics",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "진로개발과진로설정",
@@ -3313,7 +3501,9 @@
           "area": "D"
         },
         "description": "최근 채용동향을 올바르게 이해하고 이에 맞춰 취업을 준비하기 위한 기초적인 지식(K)과 스킬(S), 태도(A)를 함양할 수 있다. 나의 강점을 도출하고 이를 직무역량으로 발전시킨다. 보유한 직무역량 기반의 적합 직무를 탐색하고 경력개발경로를 설계할 수 있다.",
-        "name_en": "Development and Set a Goal for Career"
+        "name_en": "Development and Set a Goal for Career",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "창업과기업가정신",
@@ -3341,7 +3531,9 @@
           "area": "D"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "창의융합형리빙랩",
@@ -3371,7 +3563,9 @@
           "area": "L"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "처음만나는심리학",
@@ -3400,7 +3594,9 @@
           "area": "I"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "청년창업",
@@ -3434,7 +3630,9 @@
           "area": "D"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "취업역량과경력개발",
@@ -3470,7 +3668,9 @@
           "area": "D"
         },
         "description": "최근 취업트렌드와 취업준비를 위한 단계별 실행 전략, 강점 분석과 직무결정, 기업의 분류에 따른 채용방식의 차이점, 현업 인사담당자의 경험을 통한 역량 기반 입사지원서 작성법과 면접 스킬을 강화한다.",
-        "name_en": "Employment Competency and Career Development"
+        "name_en": "Employment Competency and Career Development",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "취업전략과사회진출",
@@ -3507,7 +3707,9 @@
           "area": "D"
         },
         "description": "역량기반 채용 트렌드와 직무 중심 경력개발의 중요성을 이해하고, 자기분석을 기반으로 한 직무역량 탐색 이후 적합 직무를 도출한다. 직무중심의 역량기반 입사지원서의 올바른 작성법을 이해하고 구비한다. 면접 FAQ에 대한 숙지 및 모의면접을 통해 실전 취업의 대응력을 강화할 수 있다.",
-        "name_en": "Employment Strategy"
+        "name_en": "Employment Strategy",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "컴퓨터활용능력",
@@ -3543,7 +3745,9 @@
           "area": "U"
         },
         "description": "21세기의 정보화분야가 일상화로 변화함에 따라 컴퓨터에 의한 사무자동화의 업무를 위한 컴퓨터일반과 프로그램 스프레드시트 활용능력을 평가하는 국가기술자격시험을 대비하고 취업 후 사무업무처리의 효율을 높이고 자신의 능력을 배양하여 사회에 적응하도록 지도한다.",
-        "name_en": "Ability of Computer Application"
+        "name_en": "Ability of Computer Application",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "케이팝의이해",
@@ -3576,7 +3780,9 @@
           "area": "L"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "테마중국어",
@@ -3605,7 +3811,9 @@
           "area": "U"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "토익기초문법",
@@ -3642,7 +3850,9 @@
           "area": "U"
         },
         "description": "국제일반사무직 분야에서 전문적인 지식과 기술을 습득하기 위해서는 기본 소양으로 영어의사소통능력을 갖추어야 한다. 이를 위하여 어휘력를 기반으로 문장을 다루는 TOEIC Part 5를 중심으로 문법능력 향상시키고자 한다.",
-        "name_en": "Basic Grammar for TOEIC"
+        "name_en": "Basic Grammar for TOEIC",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "토익리딩(R/C)",
@@ -3675,7 +3885,9 @@
           "area": "U"
         },
         "description": "취업에 요구되는 기본 자격인 토익 읽기 파트 시험에 대비하는교과목으로서 토익 성적 향상을 위한 시험 유형 대비 및 독해 능력 향상에 중점을 둔다.",
-        "name_en": "TOEIC Reading"
+        "name_en": "TOEIC Reading",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "토익청취(L/C)",
@@ -3708,7 +3920,9 @@
           "area": "U"
         },
         "description": "취업에 요구되는 기본 자격인 토익 듣기 시험에 대비하는 교과목으로서 토익 성적 향상을 위한 시험 유형 대비 및 청취 능력 향상에 중점을둔다.",
-        "name_en": "TOEIC Listening"
+        "name_en": "TOEIC Listening",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "프레젠테이션잘하기",
@@ -3745,7 +3959,9 @@
           "area": "D"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "한국사탐구",
@@ -3780,7 +3996,9 @@
           "area": "I"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "현대패션브랜드",
@@ -3815,7 +4033,9 @@
           "area": "D"
         },
         "description": "글로벌 및 국내 현대 패션브랜드의 정체성, 마케팅·커뮤니케이션 전략, 디지털 전환 양상을 분석함으로써, 변화하는 패션산업 환경 속에서 자기개발과 진로개발 역량을 강화하는 것을 목표로 한다. 특히 브랜드 전략 수립과 홍보·컬렉션 기획 과정에서 AI 및 디지털 기술의 활용 사례를 중심으로 탐구한다.",
-        "name_en": "Contemporary Fashion Brand"
+        "name_en": "Contemporary Fashion Brand",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "진로탐색과자기계발",
@@ -3850,7 +4070,9 @@
           "area": "D"
         },
         "description": "진로 및 취업 역량을 개발할 수 있도록 지원프로그램을 구축하고 이를 통해 대학생활 중 맞춤형 취업전략을 수립하여 실질적인 취업 활동이 가능하도록 한다. 취업 마인드를 향상하고 자기 이해를 증진하며 적성과 진로를 파악할 수 있다. 진로로드맵 및 취업 전략을 수립할 수 있도록 한다. 전략적인 진로활동이 될 수 있도록 돕는다.",
-        "name_en": "Career Exploration and Self-Development"
+        "name_en": "Career Exploration and Self-Development",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "영상창작기술Ⅰ",
@@ -3883,7 +4105,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "영상창작기술Ⅱ",
@@ -3916,7 +4140,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "공학도를위한자기개발능력",
@@ -3950,7 +4176,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "비즈니스문제해결능력",
@@ -3980,7 +4208,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "글로벌커뮤니케이션",
@@ -4014,7 +4244,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "비즈니스의사소통능력",
@@ -4052,7 +4284,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "중국미디어콘텐츠를통한협업능력",
@@ -4092,7 +4326,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "비즈니스문제해결능력",
@@ -4131,7 +4367,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "창의적물리문제해결",
@@ -4166,7 +4404,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "정보역량강화코딩기초",
@@ -4202,7 +4442,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "임베디드및전기전자",
@@ -4233,7 +4475,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "교육현장에서의정보능력",
@@ -4267,7 +4511,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "교직인성과공감능력",
@@ -4301,7 +4547,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "교직인성과대인관계",
@@ -4336,7 +4584,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "IE정보능력",
@@ -4370,7 +4620,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "융복합디자인",
@@ -4407,7 +4659,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "산업디자인론",
@@ -4444,7 +4698,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "디자인트렌드",
@@ -4481,7 +4737,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "IT문제해결능력",
@@ -4518,7 +4776,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "IT의사소통능력",
@@ -4554,7 +4814,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "기술변화대응력",
@@ -4590,7 +4852,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "지적수리능력",
@@ -4628,7 +4892,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "지적정보능력",
@@ -4665,7 +4931,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "병원서비스와직업윤리",
@@ -4703,7 +4971,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "기계문제해결능력",
@@ -4735,7 +5005,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "기계정보능력",
@@ -4768,7 +5040,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "인공지능과코딩실습",
@@ -4798,7 +5072,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "의사소통과글쓰기",
@@ -4834,7 +5110,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "문예창작을위한창의적발상",
@@ -4870,7 +5148,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "유연한사고를위한독서",
@@ -4906,7 +5186,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "창의적디자인표현",
@@ -4944,7 +5226,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "창의적아이디어",
@@ -4982,7 +5266,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "비즈니스컴퓨팅",
@@ -5020,7 +5306,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "SW개발문제해결능력",
@@ -5056,7 +5344,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "SW자기개발능력",
@@ -5093,7 +5383,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "IT직업윤리",
@@ -5127,7 +5419,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "행정갈등문제해결",
@@ -5161,7 +5455,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "행정조직의이해",
@@ -5195,7 +5491,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "행정직업윤리",
@@ -5229,7 +5527,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "부동산대인관계",
@@ -5259,7 +5559,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "부동산문제해결",
@@ -5293,7 +5595,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "부동산자기개발",
@@ -5323,7 +5627,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "뮤직커뮤니케이션",
@@ -5354,7 +5660,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "사운드코웍",
@@ -5392,7 +5700,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "서비스문제해결능력",
@@ -5426,7 +5736,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "서비스의사소통능력",
@@ -5461,7 +5773,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "서비스직업윤리",
@@ -5497,7 +5811,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "스포츠지도자의의사소통능력",
@@ -5538,7 +5854,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "혁신적사고와문제해결능력",
@@ -5574,7 +5892,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "포트폴리오와자기개발능력",
@@ -5608,7 +5928,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "사회복지의대인관계능력",
@@ -5642,7 +5964,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "사회복지의정보활용",
@@ -5676,7 +6000,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "글로벌어카운팅",
@@ -5711,7 +6037,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "교육복지전문가의직업윤리",
@@ -5746,7 +6074,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "뷰티매너교육",
@@ -5786,7 +6116,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "발상과표현을위한디자인창의력",
@@ -5824,7 +6156,9 @@
           "area": "B"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       }
     ],
     "2026": [
@@ -5855,7 +6189,9 @@
           "area": "A(자유학예)"
         },
         "description": "정보통신 기술을 기반으로 실세계와 가상 세계의 다양한 사물들을 연결하여 진보된 서비스를 제공하기 위한 서비스 기반 시설인 사물인터넷을 공부한다. 사람, 사물, 공간을 초연결, 초지능화하는 산업시스템 구조가 등장하고 이를 토대로 사회시스템이 혁신되는 필요한 핵심기술 및 구현방법에 대해 학습한다.",
-        "name_en": "The Fourth Industrial Revolution Core Technology and Industry"
+        "name_en": "The Fourth Industrial Revolution Core Technology and Industry",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI활용경력설계와진로개발",
@@ -5884,7 +6220,9 @@
           "area": "D(소양,체험)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "교양중국어",
@@ -5912,7 +6250,9 @@
           "area": "D(소양,체험)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "문학과사회",
@@ -5941,7 +6281,9 @@
           "area": "A(자유학예)"
         },
         "description": "거시적, 통시적으로 연구되어온 역사, 사회학적 현실 인식이 미처 담지 못한 현실에 대한 미시적 관점에서의 관찰을 시도함으로써 문학을 통해 세계를 입체적, 심층적으로 이해하고 인식하는 기회를 경험한다. 이를 위해 다양한 비판논리를 눈여겨보는 학습을 통해서 세계를 읽는 보다 넓은 시각을 견지한다.",
-        "name_en": "Literature and Society"
+        "name_en": "Literature and Society",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "비즈니스커뮤니케이션",
@@ -5970,7 +6312,9 @@
           "area": "E(기초문해)"
         },
         "description": "기업은 고객을 대체 불가능한 자산으로 인식하고 고객중심 경영을 도입한다. 고객 접점에서 올바른 현장비즈니스 커뮤니케이션 실무자 양성에 목표를 둔다.",
-        "name_en": "Business Communication"
+        "name_en": "Business Communication",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "성경과삶",
@@ -5999,7 +6343,9 @@
           "area": "D(소양,체험)"
         },
         "description": "성경을 통하여 구약과 신약의 이야기를 이해하고 그 가운데 의사소통과 문제해결 사례들과 대인관계 사례들을 학습함으로 참된 인성 함양과 이 시대의 대학생들에게 요청되는 직업기초 및 기초학습능력 향상을 도모하고 실천적인 삶을 살아갈 수 있도록 돕는 것에 그 목표가 있다.",
-        "name_en": "The Bible and Human Life"
+        "name_en": "The Bible and Human Life",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "실용영어",
@@ -6028,7 +6374,9 @@
           "area": "D(소양,체험)"
         },
         "description": "영어권 생활문화에서 기본적으로 사용되는 표현과 어휘를 사용하고 상대와의 대화에서 자신이 말하고자 하는 의도를 정확하게 표현한다. 또한 빈출어휘와 기본 구조를 사용하여 자연스럽게 의사표현을 하며 완곡어법, 긍정, 부정, 숫자 등 다양한 상황, 활동 및 관련 지식을 구체적으로 제시한다. 따라서 학생들이 영어로 의사소통하는데 익숙해 질 수 있도록 한다.",
-        "name_en": "Practical English"
+        "name_en": "Practical English",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "심리학개론",
@@ -6057,7 +6405,9 @@
           "area": "A(자유학예)"
         },
         "description": "심리학의 기초적 이론을 토대로 사고능력 및 대인관계 능력, 사회인으로서의 기초적인 윤리와 대화하는 방법 등을 학습하여 인간에 대한 이해를 넓히고 ‘같이’라는 가치를 실천한다.",
-        "name_en": "Introduction to Psychology"
+        "name_en": "Introduction to Psychology",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "인간관계론",
@@ -6086,7 +6436,9 @@
           "area": "E(기초문해)"
         },
         "description": "조직에서 어떻게 하면 다른 구성원들과 함께 좋은 인간관계를 만들 수있는지에 대해 방향을 제시하고자 한다.구체적인 실천 방법의 밑거름이 되는 기본적인 이론과 개념에 대해 학습한다. 또한 일상적인 인간관계 개선을 출발점으로 사회생활까지 확장하여 다양한 사례를 접할 수 있도록 한다. 조직 내 업무가 원활하게 진행될 수 있는 대인관계 스킬을 학습한다.",
-        "name_en": "Human Relations Approach"
+        "name_en": "Human Relations Approach",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "인성채플",
@@ -6115,7 +6467,9 @@
           "area": "D(소양,체험)"
         },
         "description": "기독교 생활의 최고 경험이며 표현인 예배 의식을 통하여 학생들로 하여금 신앙인으로서 기본 덕성인 경건성과 윤리성을 함양함을 목적으로 한다.",
-        "name_en": "Chapel and Humanity"
+        "name_en": "Chapel and Humanity",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "창업길잡이",
@@ -6144,7 +6498,9 @@
           "area": "D(소양,체험)"
         },
         "description": "직업생활에 필요한 기업가 정신을 알아보고, 어떤 가치있는 것을 구축하거나 창조하는 것과 팀을 조직하는 것, 다른 사람이 발견하지 못하는 기회를 찾아내어 기회를 만들고, 포착하고 쫓아가는 방법을 익히고, 필요한 자원을 발견하고 획득하고, 관리하는 것으로 기타 삶에서비즈니스생활의 의미를 찾게 해준다.",
-        "name_en": "The Company Establishment Guide"
+        "name_en": "The Company Establishment Guide",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "53개아이디어로읽는교양건축",
@@ -6173,7 +6529,9 @@
           "area": "A(자유학예)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI,인간,그리고사회",
@@ -6202,7 +6560,9 @@
           "area": "A(자유학예)"
         },
         "description": "AI 기술은 인간의 감정, 인지, 의사결정뿐 아니라 사회 구조, 문화, 커뮤니케이션 방식에 큰 변화를 가져오고 있다. 본 교과목은 인간？AI 상호작용(Human？Machine Communication), 디지털 커뮤니케이션 이론, AI의 사회적 영향, 윤리적 쟁점 등을 다학제적으로 탐구한다. 학습자는 AI 기술이 인간 경험과 사회적 상호작용에 미치는 영향을 해석하고, 미래 사회에서 요구되는 비판적 사고와 윤리적 판단 능력을 기르게 된다.",
-        "name_en": "AI, Humans, and Society"
+        "name_en": "AI, Humans, and Society",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI·DX데이터로보는세상",
@@ -6231,7 +6591,9 @@
           "area": "E(기초문해)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI·DX딥러닝,뇌를닮은알고리즘",
@@ -6260,7 +6622,9 @@
           "area": "E(기초문해)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI·DX생성형인공지능과나의일상",
@@ -6289,7 +6653,9 @@
           "area": "E(기초문해)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI·DX인공지능,처음만나다",
@@ -6318,7 +6684,9 @@
           "area": "E(기초문해)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI기반디지털리터러시",
@@ -6347,7 +6715,9 @@
           "area": "E(기초문해)"
         },
         "description": "4차 산업혁명 시대가 요구하는 기술변화에 대하여 이해하고, 미래 기술군들의 변화 추이를 학습하여 미래 IT분야의 창의적인 아이디어 발상 등을 통한 창업에 대한 마인드를 키울 수 있도록 한 학습내용을 담고 있다. AI시대 디지털리터러시를 기반으로 한 AI분야를 이해한다.",
-        "name_en": "Digital Literacy"
+        "name_en": "Digital Literacy",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI를활용한논리적글쓰기",
@@ -6376,7 +6746,9 @@
           "area": "E(기초문해)"
         },
         "description": "논리적 사고와 글쓰기 훈련을 통해 삶과 사회에 중요한 쟁점을 합리적으로 해결할 수 있는 능력을 갖춘다. 아울러 훈련 과정에서 AI 도구를 적극 활용함으로써 시대가 요구하는 신속성과 정확성, 논리성의 능력을 갖춘 인재로 성장한다.",
-        "name_en": "Logical Writing-sample"
+        "name_en": "Logical Writing-sample",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI시대예술로읽는패션사",
@@ -6405,7 +6777,9 @@
           "area": "A(자유학예)"
         },
         "description": "인공지능과 디지털 기술이 보편화된 시대의 관점에서 예술과 패션 역사를 재해석하는 융합 교양 교과목이다. 전통적 패션사·예술사 서사를 단순 연대기가 아닌 기술·미디어 변화와의 관계 속에서 읽어내도록 하여, 예술·패션·기술이 교차하는 문화적 맥락을 이해하고 변화에 능동적으로 대응하는 혁신적 도전인의 기반을 형성하는 것을 목표로 한다.",
-        "name_en": "Fashion History through Art in the Age of AI"
+        "name_en": "Fashion History through Art in the Age of AI",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI시대의철학과심리",
@@ -6434,7 +6808,9 @@
           "area": "A(자유학예)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI시대청년창업",
@@ -6463,7 +6839,9 @@
           "area": "D(소양,체험)"
         },
         "description": "4차 산업혁명 시대의 도래에 따른 청년들의 창업 마인드 향상, 4차 산업혁명에서 요구하는 새로운 기술군들에 대한 파악 및 이해, 사회적경제를 기반으로 아이템 발굴을 위한 입체적 수업방식 적용, 주제별 사례분석을 통한 창업아이템 분석 및 동향 파악을 한다.",
-        "name_en": "Youth Startup"
+        "name_en": "Youth Startup",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI와마케팅기초",
@@ -6492,7 +6870,9 @@
           "area": "A(자유학예)"
         },
         "description": "본 교과목은 디지털 마케팅 실무에 필요한 마케팅 기초 이론과 생성형 AI 도구의 원리를 바탕으로 AI를 활용한 콘텐츠 기획 및 메시지 설계 전략을 학습한다. 특히, 본 교과목은 <AI 프롬프트 활용능력 2급>자격시험(한국생산성본부) 준비 과정과 연계되어 있어 자격시험에 필요한 핵심 이론과 실습 내용을 함께 학습할 수 있다. 종합적으로 창의적인 콘텐츠 기획과 제작의 기본 역량을 배양하여 디지털 환경에서의 마케팅 실무에 대한 이해를 도울 수 있도록 구성하였다.",
-        "name_en": "Fundamentals of AI and Marketing"
+        "name_en": "Fundamentals of AI and Marketing",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI활용기초중국어",
@@ -6521,7 +6901,9 @@
           "area": "D(소양,체험)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI활용창의융합형리빙랩",
@@ -6550,7 +6932,9 @@
           "area": "D(소양,체험)"
         },
         "description": "‘리빙랩' 방식을 통한 공공 및 지역사회에서의 활동으로 다양한 분야에 대한 통합적인 이해를 넓힌다. 시민적 참여의 가치관과 공동체 의식을 함양한다. 민주사회의 창의적이고 지성적인 참여자로 자신의 책임을 완수하고 지도력을 발휘할 수 있는 인격의 형성을 목적으로 한다.",
-        "name_en": "Creative Living Lab"
+        "name_en": "Creative Living Lab",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI활용프레젠테이션잘하기",
@@ -6579,7 +6963,9 @@
           "area": "D(소양,체험)"
         },
         "description": "본 교과목은 설득력 있는 프레젠테이션의 핵심 원리와 실전 제작·발표 역량을 함께 기르는 데 목적이 있다. 학습자는 청중과 목적에 맞는 메시지 구성과 논리적 전개 방식을 이해하고, AI를 활용해 정보를 수집·정리·검증한 뒤 이를 바탕으로 핵심 메시지 도출, 슬라이드 구조화, 시각화를 통해 PPT를 제작한다. 또한 전달력을 높이는 발표 운영 및 커뮤니케이션 테크닉을 실습하며 기획부터 발표까지의 전 과정을 수행할 수 있는 역량을 강화한다",
-        "name_en": "Presentation Skill"
+        "name_en": "Presentation Skill",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "ESG와환경",
@@ -6608,7 +6994,9 @@
           "area": "A(자유학예)"
         },
         "description": "본 교과는 환경오염이 어떻게 생태계에 영향을 미치고 있는지, 생태계는 환경오염에 어떻게 반응하는지, 환경과 인간의 문제에 대한 심각성을 인식하여 그 원인 및 대책에 대한 이해를 돕고자 한다. 또한 다양한 사례를 통해 이를 극복하기 위한 대안을 고민하며 일상생활의 유익한 정보를 습득하여 친환경적인 생활을 지향하는 것을 목표로 한다.",
-        "name_en": "ESG and the Environment"
+        "name_en": "ESG and the Environment",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "TOPIK한국어활용",
@@ -6637,7 +7025,9 @@
           "area": "E(기초문해)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": "외국인 전용"
       },
       {
         "name": "교양건축과문화",
@@ -6666,7 +7056,9 @@
           "area": "A(자유학예)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "교양건축과안목",
@@ -6695,7 +7087,9 @@
           "area": "A(자유학예)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "교양건축학개론",
@@ -6724,7 +7118,9 @@
           "area": "A(자유학예)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "기술능력",
@@ -6755,7 +7151,9 @@
           "area": "E(기초문해)"
         },
         "description": "업무를 수행함에 있어 도구, 장치 등을 포함하여 필요한 기술에는 어떠한 것들이 있는지 이해하고, 실제로 업무를 수행함에 있어 적절한 기술을 선택하여 적용하는 능력을 기른다.",
-        "name_en": "Technology-Using Skills"
+        "name_en": "Technology-Using Skills",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "대인관계능력",
@@ -6786,7 +7184,9 @@
           "area": "D(소양,체험)"
         },
         "description": "업무를 수행함에 있어 접촉하게 되는 사람들과 문제를 일으키지 않고 원만하게 지내는 능력을 기른다.",
-        "name_en": "Interpersonal Skills"
+        "name_en": "Interpersonal Skills",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "독서와토론",
@@ -6815,7 +7215,9 @@
           "area": "E(기초문해)"
         },
         "description": "독서 활동 및 토론 활동을 최대한 경험하는 과목이다. 지정된 도서를 읽고 자신의 의견을 먼저 글로 정리한 후 매주 수업에서 다른 학생들과 활발하게 토론을 벌이게 된다. '독서'와 '토론'은 시대를 막론하고 민주적 리더십의 핵심 능력으로 인정되어 온 영역이다. 유교적 전통으로 인해 토론문화가 부진했던 우리나라에서도 이미 토론이 프로젝트 선별의 새로운 기준으로 등장하기 시작했다. 집중적 독서와 활발한 토론 경험은 학생들의 민주적 리더십 함양의 중요한 계기로 작용할 것이다.",
-        "name_en": "Reading and Discussion"
+        "name_en": "Reading and Discussion",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "디자인과기술의융합",
@@ -6844,7 +7246,9 @@
           "area": "A(자유학예)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "디자인과삶",
@@ -6872,7 +7276,9 @@
           "area": "D(소양,체험)"
         },
         "description": "인간의 삶과 공존하는 디자인의 역사와 중요성을 연구한다. 여러 분야의 디자인과 각 분야의 주목할 만한 디자이너들을 소개하고, 인류 역사의 발전과 함께 변천해온 디자인의 역할과 기능을 알아보게 된다. 또한 디자인에 대한 기본개념과 관련 전문지식을 접할 수 있는, 디자인에 한층 가깝게 다가올 수 있는 기회가 될 것이다.",
-        "name_en": "Design & Life"
+        "name_en": "Design & Life",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "디자인과생활",
@@ -6901,7 +7307,9 @@
           "area": "A(자유학예)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "문제해결능력",
@@ -6932,7 +7340,9 @@
           "area": "D(소양,체험)"
         },
         "description": "업무를 수행함에 있어 문제 상황이 발생하였을 경우, 창조적이고 논리적인 사고를 통하여 이를 올바르게 인식하고 적절히 해결하는 능력을 기른다.",
-        "name_en": "Problem-solving Skills"
+        "name_en": "Problem-solving Skills",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "미술로읽는성경",
@@ -6961,7 +7371,9 @@
           "area": "D(소양,체험)"
         },
         "description": "유럽의 미술은 헤브라이즘의 삽화라고 해도 무방할 정도로 성화가 많은 비중을 차지하고 있으므로 성경을 알지 못하고 명화를 본다면 그 많은 명화는 화려한 장식이나 다를 것이 없으며 서구 유럽의 문화로 이해하기 어렵다. 또한 서양의 사상과 예술, 문화를 지배했던 성경을 통해 서양미술의 미학을 읽는 시도이다.",
-        "name_en": "A Bible Study by Holy Pictures"
+        "name_en": "A Bible Study by Holy Pictures",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "미술의이해",
@@ -6990,7 +7402,9 @@
           "area": "A(자유학예)"
         },
         "description": "우리와 다른 문화사회적 배경으로 형성된 서양 미술을 역사적 이해 없이 접근한다면 겉돌기만 할 뿐이다. 또한 어렵고 딱딱한 인문학을 미술로 접근해서 좀 더 가까이 이해하려는 것이 본 강의의 방향이다. 그림이 있으면 글이 쉽게 읽히기 때문이다. 그러므로 서양문명 전체를 이해하는 과정의 한 방편으로 미술을 역사, 사회, 문화적 측면에서 분석하고 그 예술정신을 파악하여 올바른 미술 감상의 방법을 제시하고자 한다.",
-        "name_en": "Appreciation of Arts"
+        "name_en": "Appreciation of Arts",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "봉사하는삶",
@@ -7019,7 +7433,9 @@
           "area": "D(소양,체험)"
         },
         "description": "사회봉사와 참여를 통한 사회적 연대감을 증진시킨다. ※ '졸업학기(조기)취업자의 학점인정에 따른 출석인정' 불가 교과목 : 출석 및 봉사 실적 필수",
-        "name_en": "Social Service"
+        "name_en": "Social Service",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "비즈니스커뮤니케이션스킬",
@@ -7048,7 +7464,9 @@
           "area": "A(자유학예)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "사회적가치실현",
@@ -7077,7 +7495,9 @@
           "area": "A(자유학예)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "삶과법",
@@ -7106,7 +7526,9 @@
           "area": "D(소양,체험)"
         },
         "description": "명지전문대학 교육수요자 만족도 조사 결과보고서(2019.11)에 따라 도출된 교과목으로써 자유롭고 인간다운 삶의 기초로서 재산(토지, 물질)의 중요성을 이해하고, 근대 이후 법으로써 제도화된 재산권에 대하여 민법을 중심으로 살펴봄으로써, 사회생활과 직장생활에 필수적인 관련 법률과 제도를 익혀 지적소양 및 통찰력을 키우고자 한다.",
-        "name_en": "Life and Law"
+        "name_en": "Life and Law",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "색채심리와현대생활",
@@ -7135,7 +7557,9 @@
           "area": "A(자유학예)"
         },
         "description": "색채심리학의 이론과 원리를 이해하고, 이를 바탕으로 현대 생활에서 색채를 효과적으로 활용할 수 있는 능력을 기르는 수업이다. 색채가 인간의 감정, 행동, 인식에 미치는 영향을 파악하고, 다양한 실생활 상황에서 색채를 전략적으로 사용할 수 있는 지식을 습득한다.",
-        "name_en": "Color Psychology and Modern Life"
+        "name_en": "Color Psychology and Modern Life",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "생성형AI와스마트한대학생활",
@@ -7164,7 +7588,9 @@
           "area": "A(자유학예)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "생활속심리와학습이야기",
@@ -7193,7 +7619,9 @@
           "area": "A(자유학예)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "생활속중국어표현법",
@@ -7222,7 +7650,9 @@
           "area": "D(소양,체험)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "생활스포츠",
@@ -7251,7 +7681,9 @@
           "area": "D(소양,체험)"
         },
         "description": "현대사회의 인간의 삶에 있어서 건강에 대한 관심이 매우 높아져 가고 중요한 부분을 차지하고 있다. 본 과목은 전반적인 운동에 대한 입문 과정으로서 운동에 대해 이해하고 직접 체험함으로써 건강의 증진뿐만 아니라 기술의 향상과 스포츠 문화에 대해 전반적으로 이해 할 수 있다.",
-        "name_en": "Community Sport"
+        "name_en": "Community Sport",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "생활영어",
@@ -7280,7 +7712,9 @@
           "area": "D(소양,체험)"
         },
         "description": "일상적인 생활에 필요한 영어를 학습하고 습득하여 영어가 필요한 실생활에 활용하고자 하며 기본적인 말하기와 듣기 능력에 초점을 맞춘 교과과정으로서 실생활에 필요한 대화 능력을 개발하는 데 그 목적을 둔다. 또한 듣기와 말하기에 필요한 어휘, 간단한 문법 등을 학습하고자 한다.",
-        "name_en": "Practical English"
+        "name_en": "Practical English",
+        "excluded": false,
+        "note": "2026학년도 1 · 2학기 폐강 — 대체 교과목 토익기초문법 · 토익청취(L/C) · 토익리딩(R/C) 중 1과목"
       },
       {
         "name": "생활일본어",
@@ -7309,7 +7743,9 @@
           "area": "D(소양,체험)"
         },
         "description": "일본어의 기본 어휘와 문형을 습득하고 이를 토대로 실용회화를 익힌다. 나아가 일본 문화를 학습함으로써 한일문화 지식의 안목을 높이고자 한다.",
-        "name_en": "Practical Japanese"
+        "name_en": "Practical Japanese",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "성경과삶",
@@ -7338,7 +7774,9 @@
           "area": "D(소양,체험)"
         },
         "description": "성경을 통하여 구약과 신약의 이야기를 이해하고 그 가운데 의사소통과 문제해결 사례들과 대인관계 사례들을 학습함으로 참된 인성 함양과 이 시대의 대학생들에게 요청되는 직업기초 및 기초학습능력 향상을 도모하고 실천적인 삶을 살아갈 수 있도록 돕는 것에 그 목표가 있다.",
-        "name_en": "The Bible and Human Life"
+        "name_en": "The Bible and Human Life",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "소비자행동과심리이해",
@@ -7367,7 +7805,9 @@
           "area": "A(자유학예)"
         },
         "description": "본 교과목은 소비자 행동과 심리의 기초 이론을 바탕으로 마케팅 전략에 필요한 소비자 이해 능력을 개발하는 것을 목표로 한다. 학생들은 소비자의 욕구, 동기, 의사 결정 과정을 분석하며, 이를 바탕으로 효과적인 마케팅 메시지와 전략을 수립할 수 있는 역량을 함양하게 된다.",
-        "name_en": "Consumer Behavior and Psychology"
+        "name_en": "Consumer Behavior and Psychology",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "소셜미디어와패션트렌드",
@@ -7396,7 +7836,9 @@
           "area": "A(자유학예)"
         },
         "description": "인스타그램, 틱톡, 유튜브, 온라인 커뮤니티 등 소셜미디어 환경에서 패션트렌드가 형성·확산되는 과정을 탐구하고, 이를 기반으로 소통과 협력 역량을 강화하는 원격 교양 교과목이다. 플랫폼 알고리즘, 인플루언서, 사용자 생성 콘텐츠(UGC) 등 디지털 환경의 특성을 이해하며, 다양한 이해관계자와 효과적으로 소통하고 협업할 수 있는 실천적 능력을 기르는 것을 목표로 한다.",
-        "name_en": "Social Media and Fashion Trends"
+        "name_en": "Social Media and Fashion Trends",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "소자본창업실무",
@@ -7425,7 +7867,9 @@
           "area": "D(소양,체험)"
         },
         "description": "창업준비절차, 창업을 위한 실무에 대해 이해하고 실제 창업 시 필요역량을 개발할 수 있다. 실천계획 수립을 통해 창업시뮬레이션을 시현한다. 성공기업의 사례를 통해 경영진단의 요령을 습득할 수 있다.",
-        "name_en": "Entrepreneurship and Business Practices"
+        "name_en": "Entrepreneurship and Business Practices",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "수리능력",
@@ -7456,7 +7900,9 @@
           "area": "E(기초문해)"
         },
         "description": "업무를 수행함에 있어 사칙연산, 통계, 확률의 의미를 정확하게 이해하고, 이를 업무에 적용하는 능력을 기른다.",
-        "name_en": "Numerical Skills"
+        "name_en": "Numerical Skills",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "쉽게하는코딩",
@@ -7484,7 +7930,9 @@
           "area": "E(기초문해)"
         },
         "description": "4차 산업혁명 시대의 도래에 따른 청년들의 창업 마인드 향상, 4차 산업혁명에서 요구하는 새로운 기술군들에 대한 파악 및 이해, 사회적경제를 기반으로 아이템 발굴을 위한 입체적 수업방식 적용, 주제별 사례분석을 통한 창업아이템 분석 및 동향 파악을 한다.",
-        "name_en": "Easily Possible Coding"
+        "name_en": "Easily Possible Coding",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "스마트중국어회화",
@@ -7513,7 +7961,9 @@
           "area": "D(소양,체험)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "스타트업창업과CEO의역량",
@@ -7542,7 +7992,9 @@
           "area": "D(소양,체험)"
         },
         "description": "CEO의 경영 마인드와 스타트업의 사회적 역할, 국민경제에서의 스타트업 기업의 의의, 경영의 순환과정 이해, 적략적 사고 기반의 기업경영, 스타트업 경영과 환경 및 정부 지원을 알아본다.",
-        "name_en": "Entrepreneurship and Business Practices"
+        "name_en": "Entrepreneurship and Business Practices",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "스포츠로보는세상",
@@ -7571,7 +8023,9 @@
           "area": "A(자유학예)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "실용금융",
@@ -7600,7 +8054,9 @@
           "area": "D(소양,체험)"
         },
         "description": "실용금융이란 금융상품의 이해, 부채와 신용관리, 연금, 보험, 금융소비자보호 제도 등 실제 금융생활에 도움이 되는 금융지식을 의미하고, 대학생이 꼭 알아야 하는 금융기초지식 및 추후 독립적인 사회인으로서 갖추어야 할 기본적인 금융역량을 전달하는 강좌이다.",
-        "name_en": "Practical Finance"
+        "name_en": "Practical Finance",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "액션!ESG라이프",
@@ -7629,7 +8085,9 @@
           "area": "A(자유학예)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "융복합문제해결능력",
@@ -7657,7 +8115,9 @@
           "area": "A(자유학예)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "음악과힐링",
@@ -7686,7 +8146,9 @@
           "area": "A(자유학예)"
         },
         "description": "개인의 감정표현과 사회 구성원 사이의 소통에서 지대한 역할을 하는 음악을 힐링의 관점에서 고찰해본다. 시대의 흐름과 요구에 따른 음악의 여러 변화와 시도들이 다양한 장르의 음악을 통해 소개되며 이는 전반적인 음악에 대한 이해와 지식을 습득하게 될 뿐 아니라, 학습자의 인성 계발과 정서에 긍정적인 영향을 주고 동시에 음악을 접하는 새로운 시각을 넓혀서 인간 사회를 향한 올바른 사고와 삶의 질적인 향상을 가져오게 한다.",
-        "name_en": "Music and Healing"
+        "name_en": "Music and Healing",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "의사소통능력",
@@ -7717,7 +8179,9 @@
           "area": "E(기초문해)"
         },
         "description": "업무를 수행함에 있어 글과 말을 읽고 들음으로써 다른 사람이 뜻한 바를 파악하고, 자기가 뜻한 바를 글과 말을 통해 정확하게 쓰거나 말하는 능력을 기른다.",
-        "name_en": "Communications Skills"
+        "name_en": "Communications Skills",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "인문기초소양(철학)",
@@ -7746,7 +8210,9 @@
           "area": "A(자유학예)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "인성채플",
@@ -7775,7 +8241,9 @@
           "area": "D(소양,체험)"
         },
         "description": "기독교 생활의 최고 경험이며 표현인 예배 의식을 통하여 학생들로 하여금 신앙인으로서 기본 덕성인 경건성과 윤리성을 함양함을 목적으로 한다.",
-        "name_en": "Chapel and Humanity"
+        "name_en": "Chapel and Humanity",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "자기개발능력",
@@ -7806,7 +8274,9 @@
           "area": "D(소양,체험)"
         },
         "description": "업무를 추진하는데 스스로를 관리하고 개발하는 능력을 기른다.",
-        "name_en": "Self-development Skills"
+        "name_en": "Self-development Skills",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "자원관리능력",
@@ -7837,7 +8307,9 @@
           "area": "D(소양,체험)"
         },
         "description": "업무를 수행하는데 시간, 자본, 재료 및 시설, 인적자원 등의 자원 가운데 무엇이 얼마나 필요한지를 확인하고, 이용 가능한 자원을 최대한 수집하여 실제 업무에 어떻게 활용할 것인지를 계획하고, 계획대로 업무 수행에 이를 할당하는 능력을 기른다.",
-        "name_en": "Resources Management Skills"
+        "name_en": "Resources Management Skills",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "정보능력",
@@ -7868,7 +8340,9 @@
           "area": "E(기초문해)"
         },
         "description": "업무와 관련된 정보를 수집하고, 이를 분석하여 의미있는 정보를 찾아내며, 의미있는 정보를 업무수행에 적절하도록 조직하고, 조직된 정보를 관리하며, 업무수행에 이러한 정보를 활용하고, 이러한 제 과정에 컴퓨터를 사용하는 능력을 기른다.",
-        "name_en": "Information Skills"
+        "name_en": "Information Skills",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "조직이해능력",
@@ -7899,7 +8373,9 @@
           "area": "D(소양,체험)"
         },
         "description": "업무를 원활하게 수행하기 위해 국제적인 추세를 포함하여 조직의 체제와 경영에 대해 이해하는 능력을 기른다.",
-        "name_en": "Organization-understanding Skills"
+        "name_en": "Organization-understanding Skills",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "직업윤리",
@@ -7930,7 +8406,9 @@
           "area": "A(자유학예)"
         },
         "description": "업무를 수행함에 있어 원만한 직업생활을 위해 필요한 태도, 매너, 올바른 직업관을 기른다.",
-        "name_en": "Vocational Ethics"
+        "name_en": "Vocational Ethics",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "진로개발과진로설정",
@@ -7958,7 +8436,9 @@
           "area": "D(소양,체험)"
         },
         "description": "최근 채용동향을 올바르게 이해하고 이에 맞춰 취업을 준비하기 위한 기초적인 지식(K)과 스킬(S), 태도(A)를 함양할 수 있다. 나의 강점을 도출하고 이를 직무역량으로 발전시킨다. 보유한 직무역량 기반의 적합 직무를 탐색하고 경력개발경로를 설계할 수 있다.",
-        "name_en": "Development and Set a Goal for Career"
+        "name_en": "Development and Set a Goal for Career",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "진로탐색과자기계발",
@@ -7986,7 +8466,9 @@
           "area": "D(소양,체험)"
         },
         "description": "진로 및 취업 역량을 개발할 수 있도록 지원프로그램을 구축하고 이를 통해 대학생활 중 맞춤형 취업전략을 수립하여 실질적인 취업 활동이 가능하도록 한다. 취업 마인드를 향상하고 자기 이해를 증진하며 적성과 진로를 파악할 수 있다. 진로로드맵 및 취업 전략을 수립할 수 있도록 한다. 전략적인 진로활동이 될 수 있도록 돕는다.",
-        "name_en": "Career Exploration and Self-Development"
+        "name_en": "Career Exploration and Self-Development",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "취업역량과경력개발",
@@ -8014,7 +8496,9 @@
           "area": "D(소양,체험)"
         },
         "description": "최근 취업트렌드와 취업준비를 위한 단계별 실행 전략, 강점 분석과 직무결정, 기업의 분류에 따른 채용방식의 차이점, 현업 인사담당자의 경험을 통한 역량 기반 입사지원서 작성법과 면접 스킬을 강화한다.",
-        "name_en": "Employment Competency and Career Development"
+        "name_en": "Employment Competency and Career Development",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "취업전략과사회진출",
@@ -8042,7 +8526,9 @@
           "area": "D(소양,체험)"
         },
         "description": "역량기반 채용 트렌드와 직무 중심 경력개발의 중요성을 이해하고, 자기분석을 기반으로 한 직무역량 탐색 이후 적합 직무를 도출한다. 직무중심의 역량기반 입사지원서의 올바른 작성법을 이해하고 구비한다. 면접 FAQ에 대한 숙지 및 모의면접을 통해 실전 취업의 대응력을 강화할 수 있다.",
-        "name_en": "Employment Strategy"
+        "name_en": "Employment Strategy",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "캠퍼스웰니스프로젝트",
@@ -8071,7 +8557,9 @@
           "area": "D(소양,체험)"
         },
         "description": "대학생 시기는 건강 습관 형성과 삶의 질 향상에 있어 결정적인 시기임에도 불구하고, 운동 부족, 불규칙한 식습관, 스트레스와 중독 문제, 성 건강에 대한 이해 부족 등 다양한 위험 요인이 증가하고 있다. 본 교과목은 대학생의 전인적 건강역량을 증진하기 위해 운동, 영양·식생활, 정신건강·응급처지 및 성 건강 영역을 통합적으로 학습하도록 설계되었다.",
-        "name_en": "Campus Wellness Project"
+        "name_en": "Campus Wellness Project",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "컴퓨터활용기초",
@@ -8100,7 +8588,9 @@
           "area": "E(기초문해)"
         },
         "description": "-전문직업인의 기본인 컴퓨터의 이론과 실무능력을 겸비할 수 있도록 한다. -세계화, 전문화, 정보화 에 적응할 수 있도록 최신 트렌드에 맞는 컴퓨터 소양을 익힐 수 있다.",
-        "name_en": "Fundamentals of Computer Applications"
+        "name_en": "Fundamentals of Computer Applications",
+        "excluded": true,
+        "note": null
       },
       {
         "name": "컴퓨터활용능력",
@@ -8129,7 +8619,9 @@
           "area": "E(기초문해)"
         },
         "description": "21세기의 정보화분야가 일상화로 변화함에 따라 컴퓨터에 의한 사무자동화의 업무를 위한 컴퓨터일반과 프로그램 스프레드시트 활용능력을 평가하는 국가기술자격시험을 대비하고 취업 후 사무업무처리의 효율을 높이고 자신의 능력을 배양하여 사회에 적응하도록 지도한다.",
-        "name_en": "Ability of Computer Application"
+        "name_en": "Ability of Computer Application",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "테마중국어",
@@ -8158,7 +8650,9 @@
           "area": "D(소양,체험)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "토익기초문법",
@@ -8187,7 +8681,9 @@
           "area": "E(기초문해)"
         },
         "description": "국제일반사무직 분야에서 전문적인 지식과 기술을 습득하기 위해서는 기본 소양으로 영어의사소통능력을 갖추어야 한다. 이를 위하여 어휘력를 기반으로 문장을 다루는 TOEIC Part 5를 중심으로 문법능력 향상시키고자 한다.",
-        "name_en": "Basic Grammar for TOEIC"
+        "name_en": "Basic Grammar for TOEIC",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "토익리딩(R/C)",
@@ -8216,7 +8712,9 @@
           "area": "E(기초문해)"
         },
         "description": "취업에 요구되는 기본 자격인 토익 읽기 파트 시험에 대비하는교과목으로서 토익 성적 향상을 위한 시험 유형 대비 및 독해 능력 향상에 중점을 둔다.",
-        "name_en": "TOEIC Reading"
+        "name_en": "TOEIC Reading",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "토익청취(L/C)",
@@ -8245,7 +8743,9 @@
           "area": "E(기초문해)"
         },
         "description": "취업에 요구되는 기본 자격인 토익 듣기 시험에 대비하는 교과목으로서 토익 성적 향상을 위한 시험 유형 대비 및 청취 능력 향상에 중점을둔다.",
-        "name_en": "TOEIC Listening"
+        "name_en": "TOEIC Listening",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "퍼스널컬러와AID스타일링",
@@ -8274,7 +8774,9 @@
           "area": "A(자유학예)"
         },
         "description": "퍼스널컬러 진단과 스타일링 이론을 바탕으로, 생성형 AI와 디지털 도구를 활용하여 개인의 이미지·정체성을 설계하고 미래지향적 스타일링을 기획하는 융합 교양 교과목이다. 색채 이론과 체형·이미지 분석을 기초로 하되, 디지털·AI 기반 스타일링 도구와 협업 환경을 접목함으로써, 미래기술융합능력과 문제해결능력, 협업능력을 통합적으로 개발하는 것을 목표로 한다.",
-        "name_en": "Personal Color and AI Styling"
+        "name_en": "Personal Color and AI Styling",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "헬시뷰티플레져",
@@ -8303,7 +8805,9 @@
           "area": "A(자유학예)"
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "현대패션브랜드",
@@ -8332,7 +8836,9 @@
           "area": "D(소양,체험)"
         },
         "description": "글로벌 및 국내 현대 패션브랜드의 정체성, 마케팅·커뮤니케이션 전략, 디지털 전환 양상을 분석함으로써, 변화하는 패션산업 환경 속에서 자기개발과 진로개발 역량을 강화하는 것을 목표로 한다. 특히 브랜드 전략 수립과 홍보·컬렉션 기획 과정에서 AI 및 디지털 기술의 활용 사례를 중심으로 탐구한다.",
-        "name_en": "Contemporary Fashion Brand"
+        "name_en": "Contemporary Fashion Brand",
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI컨셉디자인",
@@ -8366,7 +8872,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "창의융합사고와창작1",
@@ -8400,7 +8908,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "창의융합사고와창작2",
@@ -8434,7 +8944,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "크리에이티브디지털드로잉",
@@ -8468,7 +8980,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "영상창작기술Ⅰ",
@@ -8500,7 +9014,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "영상창작기술Ⅱ",
@@ -8532,7 +9048,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "공학적 문제해결",
@@ -8566,7 +9084,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "비즈니스문제해결능력",
@@ -8598,7 +9118,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "비즈니스문제해결능력",
@@ -8630,7 +9152,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "비즈니스의사소통능력",
@@ -8662,7 +9186,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "중국미디어컨텐츠를통한협업능력",
@@ -8694,7 +9220,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "이산수학",
@@ -8726,7 +9254,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI드론과임베디드",
@@ -8758,7 +9288,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "교직인성과 공감능력",
@@ -8790,7 +9322,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "교직인성과 대인관계",
@@ -8822,7 +9356,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "전기공업수학",
@@ -8856,7 +9392,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "IE정보능력",
@@ -8888,7 +9426,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "디자인트렌드",
@@ -8918,7 +9458,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "융복합디자인",
@@ -8948,7 +9490,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "디자인론",
@@ -8978,7 +9522,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "IT문제해결능력",
@@ -9008,7 +9554,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "IT의사소통능력",
@@ -9038,7 +9586,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "기술변화대응력",
@@ -9068,7 +9618,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "지적수리능력",
@@ -9100,7 +9652,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "지적정보능력",
@@ -9132,7 +9686,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "병원서비스와직업윤리",
@@ -9164,7 +9720,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "기계문제해결능력",
@@ -9198,7 +9756,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "기계정보능력",
@@ -9232,7 +9792,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "AI기계공학기술창업",
@@ -9266,7 +9828,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "의사소통과글쓰기",
@@ -9300,7 +9864,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "문예창작을위한창의적발상",
@@ -9334,7 +9900,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "유연한사고를위한독서",
@@ -9368,7 +9936,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "창의적디자인표현",
@@ -9398,7 +9968,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "창의적아이디어",
@@ -9428,7 +10000,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "비즈니스컴퓨팅",
@@ -9460,7 +10034,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "IT직업윤리",
@@ -9492,7 +10068,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "행정갈등문제해결",
@@ -9522,7 +10100,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "행정조직의 이해",
@@ -9552,7 +10132,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "행정직업윤리",
@@ -9582,7 +10164,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "부동산 대인관계",
@@ -9614,7 +10198,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "부동산 자기개발",
@@ -9646,7 +10232,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "부동산 문제해결",
@@ -9678,7 +10266,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "뮤직커뮤니케이션",
@@ -9713,7 +10303,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "서비스문제해결능력",
@@ -9747,7 +10339,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "서비스의사소통능력",
@@ -9781,7 +10375,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "서비스직업윤리",
@@ -9815,7 +10411,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "스포츠지도자의의사소통능력",
@@ -9847,7 +10445,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "포트폴리오와 자기개발 능력",
@@ -9877,7 +10477,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "혁신적사고와문제해결능력",
@@ -9907,7 +10509,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "사회복지의대인관계능력",
@@ -9941,7 +10545,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "사회복지의정보활용",
@@ -9975,7 +10581,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "글로벌어카운팅",
@@ -10007,7 +10615,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "교육복지전문가의직업윤리",
@@ -10039,7 +10649,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "뷰티매너교육",
@@ -10071,7 +10683,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "뷰티매너교육",
@@ -10103,7 +10717,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "뷰티매너교육",
@@ -10135,7 +10751,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "뷰티매너교육",
@@ -10167,7 +10785,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       },
       {
         "name": "발상과표현을위한디자인창의력",
@@ -10197,7 +10817,9 @@
           "area": null
         },
         "description": null,
-        "name_en": null
+        "name_en": null,
+        "excluded": false,
+        "note": null
       }
     ]
   }

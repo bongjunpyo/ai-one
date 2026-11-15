@@ -63,6 +63,27 @@ def _liberal_rows(c):
     return c.execute(text("SELECT count(*) FROM courses WHERE competencies <> '{}'::jsonb")).scalar()
 
 
+
+def test_liberal_unscheduled_without_exchange_or_other_program_courses(engine):
+    """C43 — 학점교류(2025 표, 다른 대학 개설)와 다른 과정 학생만 듣는 교양(컴퓨터활용기초)은 넣지 않는다.
+    교양표에서 온 교양에는 liberal {mandatory, remote, note}, 학과 교과과정표 과목은 null."""
+    load_all(engine)
+    with engine.connect() as c:
+        def unscheduled(dept, entry):
+            return {r[0]: r[1] for r in c.execute(text(
+                "SELECT co.name, co.liberal FROM courses co JOIN curricula k USING (curriculum_id) "
+                "WHERE k.dept_id=:d AND k.entry_year=:e AND co.category='교양' AND co.year IS NULL"), {"d": dept, "e": entry})}
+        itc24, itc26 = unscheduled("mjc-itc", 2024), unscheduled("mjc-itc", 2026)
+        assert (len(itc24), len(itc26)) == (101, 74)                        # 11-09 조사: 114 → 101 · 75 → 74
+        assert "미술사" not in itc24 and "테마중국어" in itc24                # 2025 학점교류 · 2026은 본과정 공통 교양
+        assert "컴퓨터활용기초" not in itc26
+        assert itc26["성경과삶"] == {"mandatory": True, "remote": True, "note": None}
+        assert itc26["인성채플"] == {"mandatory": True, "remote": False, "note": None}
+        assert itc26["TOPIK한국어활용"] == {"mandatory": False, "remote": False, "note": "외국인 전용"}
+        assert itc26["생활영어"]["note"].startswith("2026학년도 1 · 2학기 폐강")
+        assert c.execute(text("SELECT co.liberal FROM courses co JOIN curricula k USING (curriculum_id) "
+                              "WHERE k.dept_id='mjc-itc' AND k.entry_year=2026 AND co.name='C언어I'")).scalar() is None
+
 def test_grad_rules_by_program_from_school_principle(engine):
     """11-02 학교 「2025 · 2026학년도 졸업사정 원칙」 — 일반 2 · 3년제 + 전공심화 1 · 2년제, 2022 입학부터.
     파일에서 사라진 규칙(옛 2026 시작 행)은 다시 적재할 때 지운다 — 남으면 2026 입학생에게 옛 규칙이 붙는다."""
@@ -346,6 +367,31 @@ def test_reload_removes_departments_gone_from_files(engine):
         assert c.execute(text("SELECT count(*) FROM course_exam_subject_links WHERE course_id='mjc-gone-x'")).scalar() == 0
         assert c.execute(text("SELECT count(*) FROM users WHERE dept_id='mjc-kept'")).scalar() == 1
     assert stats["stale_depts_removed"] == 1 and stats["stale_depts_kept_for_users"] == 1
+
+
+def test_reload_removes_courses_gone_from_files(engine):
+    """파일에서 사라진 과목(교양표에서 뺀 학점교류 · 컴퓨터활용기초 등)은 지운다 (C43).
+    학생이 체크했거나 사람 확인 연결이 걸린 과목은 남기고 보고한다."""
+    load_all(engine)
+    with engine.begin() as c:
+        cid = c.execute(text("SELECT curriculum_id FROM curricula WHERE dept_id='mjc-itc' AND entry_year=2026")).scalar()
+        for x in ("gone", "checked", "human"):
+            c.execute(text("INSERT INTO courses (curriculum_id, course_id, name, year, semester, credits, category) "
+                           "VALUES (:c, :i, :n, NULL, NULL, 2, '교양')"), {"c": cid, "i": f"mjc-itc-old-{x}", "n": x})
+        uid = c.execute(text("INSERT INTO users (school_id, dept_id, email, entry_year, consent_privacy_at, "
+                             "password_hash) VALUES ('mjc','mjc-itc','t@mjc.ac.kr',2026, now(), 'x') "
+                             "RETURNING user_id")).scalar()
+        c.execute(text("INSERT INTO user_courses (user_id, course_id, status) VALUES (:u, 'mjc-itc-old-checked', "
+                       "'completed')"), {"u": uid})
+        sid = c.execute(text("SELECT subject_id FROM exam_subjects WHERE cert_id='qnet-2290' LIMIT 1")).scalar()
+        c.execute(text("INSERT INTO course_exam_subject_links (course_id, subject_id, strength, basis, evidence, "
+                       "confidence) VALUES ('mjc-itc-old-human', :s, 'support', 'human', '{}', 'confirmed')"),
+                  {"s": sid})
+    stats = load_all(engine)
+    with engine.connect() as c:
+        left = {r[0] for r in c.execute(text("SELECT course_id FROM courses WHERE course_id LIKE 'mjc-itc-old-%'"))}
+        assert left == {"mjc-itc-old-checked", "mjc-itc-old-human"}
+    assert stats["stale_courses_removed"] == 1 and stats["stale_courses_kept"] == 2
 
 
 def test_cert_ladders_loaded(engine):

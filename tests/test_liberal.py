@@ -209,6 +209,40 @@ def test_assign_skips_names_already_in_curriculum_and_other_programs():
         == ["심화공통"]
 
 
+
+def test_assign_skips_exchange_and_excluded_and_sets_liberal():
+    """C43 — 학점교류(다른 대학 개설)와 다른 과정 학생만 듣는 교양(excluded)은 넣지 않는다.
+    넣는 교양에는 liberal {mandatory: 이수구분 교양필수, remote: 원격강좌, note: 안내 문구}."""
+    data = {"years": {"2026": [
+        dict(_c("필수", kind="교양필수", remote=True), dept_ids=None, note=None, excluded=False),
+        dict(_c("교류", exchange=True), dept_ids=None, note=None, excluded=False),
+        dict(_c("다른과정반"), dept_ids=None, note=None, excluded=True),
+        dict(_c("토픽"), dept_ids=None, note="외국인 전용", excluded=False),
+        dict(_c("학과교양", grade=1), dept_ids=["mjc-itc"]),                 # 예전 데이터 — note · excluded 없음
+    ]}}
+    got = {r["name"]: r for r in lib.assign(data, _cur(2026))[0]}
+    assert sorted(got) == ["토픽", "필수", "학과교양"]
+    assert got["필수"]["liberal"] == {"mandatory": True, "remote": True, "note": None}
+    assert got["토픽"]["liberal"] == {"mandatory": False, "remote": False, "note": "외국인 전용"}
+    assert got["학과교양"]["liberal"] == {"mandatory": False, "remote": False, "note": None}
+
+
+def test_build_marks_limits_from_dict():
+    """C43 — 사람이 근거와 함께 정한 제외 · 안내(data/dict/mjc_liberal_limits.json)를 과목에 표시한다. 이름은 띄어쓰기 무시."""
+    limits = {"courses": {"가": {"exclude": True, "_evidence": "시간표"}, "나 ": {"note": "외국인 전용", "_evidence": "시간표"}}}
+    data, rep = lib.build("mjc", [(2025, [_c("가"), _c("나")]), (2026, [_c("나"), _c("다")])], {}, UNITS, ALIASES, limits)
+    got = {(y, c["name"]): (c["excluded"], c["note"]) for y, cs in data["years"].items() for c in cs}
+    assert got == {("2025", "가"): (True, None), ("2025", "나"): (False, "외국인 전용"),
+                   ("2026", "나"): (False, "외국인 전용"), ("2026", "다"): (False, None)}
+    assert rep["limits"] == {"excluded": ["가"], "noted": ["나"]}
+
+
+def test_build_limits_name_not_in_tables_fails():
+    """제한 파일의 과목명이 교양표 어디에도 없으면 멈춘다 — 오타를 조용히 넘기지 않게."""
+    with pytest.raises(ValueError, match="없는과목"):
+        lib.build("mjc", [(2026, [_c("가")])], {}, UNITS, ALIASES, {"courses": {"없는과목": {"exclude": True}}})
+
+
 # ── 수집 · 변환 단계 ─────────────────────────────────────
 
 def test_pick_posts_only_liberal_curriculum_tables():
@@ -262,3 +296,9 @@ def test_run_converts_raw_files_to_data(tmp_path):
     assert rep["competencies_completed"]["basic_skills"] == {"정보능": "정보능력"}
     assert "core" not in rep["competencies_completed"]                       # 「의사소통」은 그대로
     assert "정보능" not in rep["non_ncs_basic_skills"]
+    # C43 — data/dict/mjc_liberal_limits.json: 2026 시간표에 [외국인요양보호사] 반만 → 제외 · [외국인전용] · 생활영어 폐강 → 안내
+    by = {(y, c["name"]): c for y, cs in data["years"].items() for c in cs}
+    assert by[("2026", "컴퓨터활용기초")]["excluded"] is True
+    assert by[("2026", "TOPIK한국어활용")]["note"] == "외국인 전용"
+    assert by[("2026", "생활영어")]["note"].startswith("2026학년도 1 · 2학기 폐강")
+    assert rep["limits"] == {"excluded": ["컴퓨터활용기초"], "noted": ["TOPIK한국어활용", "생활영어"]}

@@ -922,10 +922,10 @@ document.addEventListener("DOMContentLoaded", () => {
 <dt>파일</dt><dd><ul>
 <li>새 <code>data/dict/mjc_liberal_limits.json</code> — 과목명 → <code>exclude</code>(넣지 않음) 또는 <code>note</code>(문구) + <code>_evidence</code>(학사공지 번호 · 시간표 파일). 처음 값: 컴퓨터활용기초 exclude · TOPIK한국어활용 · 생활영어 note.</li>
 <li><code>pipeline/liberal.py</code> <code>assign</code> — 학점교류(<code>exchange</code>) · limits <code>exclude</code> 빼기, 행에 <code>liberal {mandatory, remote, note}</code>. 빼고 붙인 수는 보고서에.</li>
-<li>마이그레이션 0012 <code>courses.liberal</code>(jsonb, null) · <code>server/db/models.py</code> · <code>pipeline/load.py</code>.</li>
+<li>마이그레이션 0012 <code>courses.liberal</code>(jsonb, null) · <code>server/db/models.py</code> · <code>pipeline/load.py</code> — 재적재 때 파일에 없는 과목은 지운다(학생이 체크했거나 사람 확인 연결이 걸린 과목은 남기고 <code>stale_courses_kept</code>로 보고). 운영 DB에 이미 들어간 학점교류 · 컴퓨터활용기초 892행이 여기서 빠진다(11-13 추가).</li>
 <li><code>server/services/roadmap.py</code> — <code>_course_out</code>에 <code>offered_semesters</code> · <code>liberal</code>, 정렬 키(전공 → 교양[필수 → 대면 → 원격 → 교양표 밖] → 일반선택 → 교직, 이름순).</li>
 </ul></dd>
-<dt>테스트</dt><dd><code>assign</code>이 학점교류 · exclude를 빼고 note를 붙임 · limits 파일의 과목명이 교양표에 없으면 실패 · 로드맵 과목이 <code>schema_required("RoadmapCourse")</code>를 다 가짐 · 학기 미정 순서 · 0012 업그레이드 · 다운그레이드.</dd>
+<dt>테스트</dt><dd><code>assign</code>이 학점교류 · exclude를 빼고 note를 붙임 · limits 파일의 과목명이 교양표에 없으면 실패 · 로드맵 과목이 <code>schema_required("RoadmapCourse")</code>를 다 가짐 · 학기 미정 순서 · 0012 업그레이드 · 다운그레이드 · 재적재 때 파일에 없는 과목은 지우고 체크 · 사람 확인 과목은 남김.</dd>
 <dt>완료 기준</dt><dd>로컬 · Pi 적재 뒤 학기 미정 교양 114 → 101 · 75 → 74를 PR에 숫자로. 커밋 <code>feat(pipeline): DATA-06 …</code>.</dd>
 </dl></section>
 
