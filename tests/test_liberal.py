@@ -234,7 +234,30 @@ def test_build_marks_limits_from_dict():
     got = {(y, c["name"]): (c["excluded"], c["note"]) for y, cs in data["years"].items() for c in cs}
     assert got == {("2025", "가"): (True, None), ("2025", "나"): (False, "외국인 전용"),
                    ("2026", "나"): (False, "외국인 전용"), ("2026", "다"): (False, None)}
-    assert rep["limits"] == {"excluded": ["가"], "noted": ["나"]}
+    assert rep["limits"] == {"excluded": ["가"], "noted": ["나"], "credits": [], "renamed": []}
+
+
+def test_build_limits_fix_credits_and_name_from_dict():
+    """원본 표의 오류를 근거와 함께 바로잡는다 — credits(합계 칸 오기) · name(해마다 표기가 달라 두 과목이 되는 것)."""
+    limits = {"courses": {"건축": {"credits": 1, "_evidence": "학기 칸 · 시간표"},
+                          "미디어컨텐츠": {"name": "미디어콘텐츠", "_evidence": "같은 과목"}}}
+    data, rep = lib.build("mjc", [(2025, [_c("건축", credits=3), _c("미디어콘텐츠", dept="정보통신공학과", grade=1)]),
+                                  (2026, [_c("건축", credits=1), _c("미디어컨텐츠", dept="정보통신공학과", grade=2)])],
+                          {}, UNITS, ALIASES, limits)
+    got = {(y, c["name"]): c["credits"] for y, cs in data["years"].items() for c in cs}
+    assert got == {("2025", "건축"): 1, ("2025", "미디어콘텐츠"): 2, ("2026", "건축"): 1, ("2026", "미디어콘텐츠"): 2}
+    assert rep["limits"]["credits"] == ["건축"] and rep["limits"]["renamed"] == ["미디어컨텐츠 → 미디어콘텐츠"]
+
+
+def test_assign_open_courses_offered_while_enrolled():
+    """통합전공교과(과목코드 T) — 교과과정표 · 교양표에 없어 사람이 확인한 것만. 재학 중 열린 학년도의 것을 일반선택 · 학기 미정으로."""
+    data = {"years": {"2026": [{"name": "디자인씽킹", "code": "T00104", "credits": 2, "offered_semesters": [2]},
+                               {"name": "있는과목", "code": "T1", "credits": 1, "offered_semesters": [1]}]}}
+    rows = lib.assign_open(data, _cur(2024, names=("있는과목",)))
+    assert rows == [{"course_id": "mjc-itc-디자인씽킹", "name": "디자인씽킹", "year": None, "semester": None,
+                     "offered_semesters": [2], "credits": 2, "category": "일반선택"}]
+    assert lib.assign_open(data, _cur(2024, years=2)) == []                  # 2024 ~ 2025 재학 — 2026 개설은 안 넣는다
+    assert lib.assign_open(data, _cur(2026, program="advanced")) == []        # 전공심화에는 근거가 없다
 
 
 def test_build_limits_name_not_in_tables_fails():
@@ -301,4 +324,6 @@ def test_run_converts_raw_files_to_data(tmp_path):
     assert by[("2026", "컴퓨터활용기초")]["excluded"] is True
     assert by[("2026", "TOPIK한국어활용")]["note"] == "외국인 전용"
     assert by[("2026", "생활영어")]["note"].startswith("2026학년도 1 · 2학기 폐강")
-    assert rep["limits"] == {"excluded": ["컴퓨터활용기초"], "noted": ["TOPIK한국어활용", "생활영어"]}
+    assert rep["limits"] == {"excluded": ["컴퓨터활용기초"], "noted": ["TOPIK한국어활용", "생활영어"],
+                             "credits": ["교양건축과문화", "교양건축과안목"],
+                             "renamed": ["중국미디어컨텐츠를통한협업능력 → 중국미디어콘텐츠를통한협업능력"]}

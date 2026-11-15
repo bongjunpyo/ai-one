@@ -16,7 +16,9 @@ def test_counts_match_files(engine):
         assert stats["courses"] == 3320                                # 교과과정표 과목. 자유전공 3개(8과목)·계약학과 7개(387과목) 제외
         # 지정 교양필수(인성채플 · 성경과삶)는 이제 교양 교육과정표(DATA-05)에서 들어와 따로 넣을 것이 없다
         assert stats["required_courses"] == 0
-        assert _count(c, "courses") == stats["courses"] + stats["liberal_courses"] + stats["required_courses"]
+        assert _count(c, "courses") == (stats["courses"] + stats["liberal_courses"] + stats["required_courses"]
+                                        + stats["open_courses"])
+        assert stats["open_courses"] == 450                            # 통합전공교과 6과목 × 2026 재학 일반 교육과정 75
         assert _count(c, "curricula") == 170
         assert _count(c, "dept_profiles") == 31
         assert _count(c, "certifications") == stats["certifications"]
@@ -83,6 +85,30 @@ def test_liberal_unscheduled_without_exchange_or_other_program_courses(engine):
         assert itc26["생활영어"]["note"].startswith("2026학년도 1 · 2학기 폐강")
         assert c.execute(text("SELECT co.liberal FROM courses co JOIN curricula k USING (curriculum_id) "
                               "WHERE k.dept_id='mjc-itc' AND k.entry_year=2026 AND co.name='C언어I'")).scalar() is None
+
+def test_open_courses_and_table_fixes_loaded(engine):
+    """11-15 검증 — 통합전공교과(공개 표에 없음, jp 수강신청내역서 확인)는 일반선택 · 학기 미정으로.
+    교양건축 2과목은 1학점(2025 변경표 합계 칸 오기), 중국미디어콘텐츠는 한 과목."""
+    load_all(engine)
+    with engine.connect() as c:
+        def rows(dept, entry, where):
+            got = c.execute(text("SELECT co.name, co.credits, co.year, co.semester FROM courses co JOIN curricula k "
+                                  f"USING (curriculum_id) WHERE k.dept_id=:d AND k.entry_year=:e AND {where}"),
+                             {"d": dept, "e": entry}).all()
+            return sorted(tuple(r) for r in got)
+        opens = rows("mjc-itc", 2026, "co.category='일반선택'")
+        assert [tuple(r) for r in opens] == [
+            ("AI활용웹개발", 1, None, None), ("Ai와마케팅커뮤니케이션", 3, None, None), ("디자인씽킹", 2, None, None),
+            ("진로설정동행세미나", 1, None, None), ("창업캡스톤디자인2", 3, None, None),
+            ("퍼스널컬러와AI활용스타일링", 3, None, None)]
+        assert len(rows("mjc-itc", 2024, "co.category='일반선택'")) == 6       # 3년제 — 2026 재학
+        assert rows("mjc-sls", 2024, "co.category='일반선택'") == []            # 2년제 2024 입학 — 2026 재학 아님
+        assert rows("mjc-adv-itc", 2026, "co.category='일반선택'") == []
+        assert [tuple(r)[:2] for r in rows("mjc-sls", 2024, "co.name LIKE '교양건축과%'")] == [
+            ("교양건축과문화", 1), ("교양건축과안목", 1)]
+        assert [tuple(r) for r in rows("mjc-china", 2025, "co.name LIKE '중국미디어%'")] == [
+            ("중국미디어콘텐츠를통한협업능력", 2, 2, 1)]
+
 
 def test_grad_rules_by_program_from_school_principle(engine):
     """11-02 학교 「2025 · 2026학년도 졸업사정 원칙」 — 일반 2 · 3년제 + 전공심화 1 · 2년제, 2022 입학부터.

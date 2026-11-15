@@ -39,7 +39,7 @@
   "excluded_rows": 4,
   "descriptions": {
     "courses_with": 59,
-    "courses_without": 135,
+    "courses_without": 134,
     "unused": [
       "인문기초소양"
     ]
@@ -75,6 +75,13 @@
     "noted": [
       "TOPIK한국어활용",
       "생활영어"
+    ],
+    "credits": [
+      "교양건축과문화",
+      "교양건축과안목"
+    ],
+    "renamed": [
+      "중국미디어컨텐츠를통한협업능력 → 중국미디어콘텐츠를통한협업능력"
     ]
   }
 }

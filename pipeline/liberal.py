@@ -236,9 +236,11 @@ FIELDS = ("name", "program", "dept_ids", "grade", "kind", "exchange", "credits",
 def build(school: str, parsed: list[tuple[int, list[dict]]], intro: dict, units: dict,
           aliases: dict, limits: dict | None = None) -> tuple[dict, dict]:
     """(학년도, 과목[])들 → {years: {학년도: 과목[]}} + 보고서. 같은 학년도 안은 합치고 뒤 원본(변경 안내)이 이긴다.
-    limits(data/dict/mjc_liberal_limits.json, C43) — 과목마다 excluded(다른 과정 학생만 듣는 것) · note(안내 문구).
+    limits(data/dict/mjc_liberal_limits.json, C43) — 과목마다 excluded(다른 과정 학생만 듣는 것) · note(안내 문구),
+    원본 표 오류 바로잡기 credits(학점) · name(해마다 표기가 달라 두 과목이 되는 것을 한 이름으로).
     제한 파일의 과목명이 표 어디에도 없으면 ValueError."""
     rules = {course_slug(n): v for n, v in ((limits or {}).get("courses") or {}).items()}
+    hit: dict[str, str] = {}                 # 제한 파일 과목 slug → 표에 적힌 이름
     years: dict[int, dict] = {}
     unmatched: dict[str, list[str]] = {}
     excluded_programs, excluded = set(units.get("excluded_programs", [])), 0     # 계약학과 — 서비스 밖(mjc_units.json)
@@ -254,16 +256,19 @@ def build(school: str, parsed: list[tuple[int, list[dict]]], intro: dict, units:
                 if dept_ids is None:
                     unmatched.setdefault(c["dept"], []).append(c["name"])
                     continue
+            rule = rules.get(course_slug(c["name"])) or {}
+            if rule:
+                hit[course_slug(c["name"])] = c["name"]
+                c = {**c, "name": rule.get("name", c["name"]), "credits": rule.get("credits", c["credits"])}
             slug = course_slug(c["name"])
             desc = intro.get(slug) or {}
-            rule = rules.get(slug) or {}
             bucket[(c["program"], tuple(dept_ids or ()), slug)] = {
                 **{k: c.get(k) for k in FIELDS}, "dept_ids": dept_ids,
                 "description": desc.get("description"), "name_en": desc.get("name_en"),
                 "excluded": bool(rule.get("exclude")), "note": rule.get("note")}
     completed = complete_clipped([c for b in years.values() for c in b.values()])
     used = {course_slug(c["name"]) for b in years.values() for c in b.values()}
-    if missing := sorted(set(rules) - used):
+    if missing := sorted(set(rules) - set(hit)):
         raise ValueError(f"제한 파일의 과목이 교양표에 없다: {missing}")
     marked = {c["name"]: c for b in years.values() for c in b.values() if c["excluded"] or c["note"]}
     with_desc = {s for s in used if s in intro}
@@ -280,7 +285,9 @@ def build(school: str, parsed: list[tuple[int, list[dict]]], intro: dict, units:
         "non_ncs_basic_skills": sorted({s for b in years.values() for c in b.values()
                                         for s in c["competencies"].get("basic_skills", []) if s not in NCS_BASIC}),
         "limits": {"excluded": sorted(n for n, c in marked.items() if c["excluded"]),
-                   "noted": sorted(n for n, c in marked.items() if c["note"])},
+                   "noted": sorted(n for n, c in marked.items() if c["note"]),
+                   "credits": sorted(hit[s] for s, v in rules.items() if "credits" in v),
+                   "renamed": sorted(f"{hit[s]} → {v['name']}" for s, v in rules.items() if "name" in v)},
     }
     data = {"school_id": school, "years": {
         str(y): sorted(b.values(), key=lambda c: (c["program"], c["dept_ids"] or [], c["grade"] or 0, c["name"]))
@@ -330,3 +337,20 @@ def assign(data: dict, cur: dict) -> tuple[list[dict], list[str]]:
         })
     rows.sort(key=lambda r: (r["year"] or 99, r["semester"] or 0, r["name"]))
     return rows, sorted(skipped)
+
+
+def assign_open(data: dict, cur: dict) -> list[dict]:
+    """통합전공교과(과목코드 T — 학과 교과과정표 · 교양표에 없는 개설 과목, data/dict/mjc_open_courses.json).
+    일반 과정 교육과정에, 재학 중 열린 학년도의 것을 일반선택 · 학기 미정으로. 졸업학점 인정 구분은 자료에 없어 판정에 쓰지 않는다."""
+    if cur["program"] != "regular":
+        return []
+    entry = cur["entry_year"]
+    n = max(cur.get("years") or 0, max((co.get("year") or 0 for co in cur["courses"]), default=0)) or 1
+    have = {course_slug(co["name"]) for co in cur["courses"]}
+    chosen: dict[str, dict] = {}
+    for y in sorted(data["years"], key=int):
+        if entry <= int(y) <= entry + n - 1:
+            chosen.update({course_slug(c["name"]): c for c in data["years"][y]})
+    return sorted(({"course_id": f"{cur['dept_id']}-{slug}", "name": c["name"], "year": None, "semester": None,
+                    "offered_semesters": c.get("offered_semesters", []), "credits": c["credits"], "category": "일반선택"}
+                   for slug, c in chosen.items() if slug not in have), key=lambda r: r["name"])

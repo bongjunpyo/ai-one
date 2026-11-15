@@ -68,6 +68,8 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
     descs = _json(moe)["courses"] if moe.exists() else {}
     lib_file = DATA / "liberal" / f"{school}.json"            # 교양 교육과정표 (DATA-05, pipeline.run mjc-liberal)
     lib = _json(lib_file) if lib_file.exists() else None
+    open_file = DATA / "dict" / f"{school}_open_courses.json"   # 통합전공교과 — 공개 표에 없어 사람이 확인한 것 (11-15)
+    opens = _json(open_file) if open_file.exists() else None
     stats: dict[str, int] = {}
 
     with engine.begin() as c:
@@ -110,7 +112,7 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
             "dept_id": d, "school_id": school, "name": x["dept_name"], "program": x["program"],
             "years": x["years"], "profile_code": links.get(d),
         } for d, x in sorted(depts.items())], ["dept_id"])
-        n_courses = n_required = n_liberal = n_lib_skipped = 0
+        n_courses = n_required = n_liberal = n_lib_skipped = n_open = 0
         made: dict[int, set[str]] = {}          # 교육과정별로 이번에 넣은 과목 — 나머지는 아래에서 지운다
         required = list({r["name"]: r for g in sc["grad_rules"] for r in g.get("required_courses", [])}.values())
         for x in curs:
@@ -142,6 +144,12 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
                 n_lib_skipped += len(skipped)
                 made[cid] |= {r["course_id"] for r in lib_rows}
                 have |= {course_slug(r["name"]) for r in lib_rows}
+            if opens is not None:
+                open_rows = [r for r in liberal.assign_open(opens, x) if course_slug(r["name"]) not in have]
+                _upsert(c, Course, [{"curriculum_id": cid, **r} for r in open_rows], ["curriculum_id", "course_id"])
+                n_open += len(open_rows)
+                made[cid] |= {r["course_id"] for r in open_rows}
+                have |= {course_slug(r["name"]) for r in open_rows}
             # 결정 13 · #71 jp 답 — 지정 교양필수는 교과과정표에 없어 학기 미정 교양 과목으로 넣는다(교양표에 이미 있으면 그것).
             # 졸업요건이 일반 학과에만 붙으므로(BE-09) 전공심화에는 넣지 않는다
             if x["program"] == "regular":
@@ -155,6 +163,7 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
         stats["required_courses"] = n_required
         stats["liberal_courses"] = n_liberal
         stats["liberal_skipped_same_name"] = n_lib_skipped
+        stats["open_courses"] = n_open
         # 파일에서 사라진 과목(교양표에서 뺀 학점교류 · 컴퓨터활용기초 등, C43)은 지운다.
         # 학생이 체크했거나 사람 확인 연결이 걸린 과목은 남기고 보고한다(지우면 이수 학점 · 연결이 끊긴다)
         stale = [(k, i) for k, i in c.execute(select(Course.curriculum_id, Course.course_id)

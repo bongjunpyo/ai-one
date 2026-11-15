@@ -1266,7 +1266,7 @@
         "grade": null,
         "kind": "교양과정",
         "exchange": false,
-        "credits": 2,
+        "credits": 1,
         "semester": 1,
         "offered_semesters": [
           1,
@@ -1305,7 +1305,7 @@
         "grade": null,
         "kind": "교양과정",
         "exchange": false,
-        "credits": 3,
+        "credits": 1,
         "semester": 1,
         "offered_semesters": [
           1,
@@ -9191,7 +9191,7 @@
         "note": null
       },
       {
-        "name": "중국미디어컨텐츠를통한협업능력",
+        "name": "중국미디어콘텐츠를통한협업능력",
         "program": "regular",
         "dept_ids": [
           "mjc-china"
