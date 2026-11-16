@@ -117,6 +117,16 @@ export function PasswordCard() {
 }
 
 export function DeleteCard() {
+  return (
+    <Card title="탈퇴" tone="danger">
+      <p className="text-sm leading-[1.5] text-ink">탈퇴하면 이수 과목·일정·자격증 입력값과 학생 인증 기록이 모두 지워져요.</p>
+      <DeleteForm id="me-delete-pw" />
+    </Card>
+  );
+}
+
+/** 비밀번호 확인 → 페이지 안 2단계 확인 → DELETE /me → 소개 화면. 설정의 탈퇴 카드와 승인 전 화면의 탈퇴 창(FE-14 ②)이 같이 쓴다. */
+export function DeleteForm({ id }: { id: string }) {
   const del = useDeleteMe();
   const navigate = useNavigate();
   const [password, setPassword] = useState("");
@@ -145,41 +155,38 @@ export function DeleteCard() {
   }
 
   return (
-    <Card title="탈퇴" tone="danger">
-      <p className="text-sm leading-[1.5] text-ink">탈퇴하면 이수 과목·일정·자격증 입력값과 학생 인증 기록이 모두 지워져요.</p>
-      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
-        <Field id="me-delete-pw" label="비밀번호 확인" error={error}>
-          {(p) => (
-            <input
-              {...p}
-              type="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => {
-                setPassword(e.target.value);
-                setConfirming(false);
-              }}
-            />
-          )}
-        </Field>
-        {confirming ? (
-          <div className="flex flex-col gap-3 rounded-lg border border-bad/40 bg-panel p-4">
-            <p className="text-sm font-bold text-bad">정말 탈퇴할까요? 한 번 지우면 되돌릴 수 없어요.</p>
-            <div className="flex gap-2">
-              <Button variant="secondary" className="flex-1" onClick={() => setConfirming(false)}>
-                취소
-              </Button>
-              <Button variant="danger" className="flex-1" loading={del.isPending} onClick={onConfirm}>
-                네, 탈퇴할게요
-              </Button>
-            </div>
-          </div>
-        ) : (
-          <Button type="submit" variant="danger" className="w-full">
-            탈퇴하기
-          </Button>
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+      <Field id={id} label="비밀번호 확인" error={error}>
+        {(p) => (
+          <input
+            {...p}
+            type="password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              setConfirming(false);
+            }}
+          />
         )}
-      </form>
-    </Card>
+      </Field>
+      {confirming ? (
+        <div className="flex flex-col gap-3 rounded-lg border border-bad/40 bg-panel p-4">
+          <p className="text-sm font-bold text-bad">정말 탈퇴할까요? 한 번 지우면 되돌릴 수 없어요.</p>
+          <div className="flex gap-2">
+            <Button variant="secondary" className="flex-1" onClick={() => setConfirming(false)}>
+              취소
+            </Button>
+            <Button variant="danger" className="flex-1" loading={del.isPending} onClick={onConfirm}>
+              네, 탈퇴할게요
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <Button type="submit" variant="danger" className="w-full">
+          탈퇴하기
+        </Button>
+      )}
+    </form>
   );
 }

@@ -46,7 +46,6 @@ const parseVerify = (t: string | undefined, purpose: string) => {
   return m && m[1] === purpose ? m[2] : null;
 };
 
-/** 학과·연도·직무 쿼리를 해석한다. 잘못된 직무면 INVALID_JOB 응답. */
 /** 관리자만 — 아니면 401 · 403 응답을 돌려준다 */
 function adminOr(): MockUser | Response {
   const a = currentUser();
@@ -85,6 +84,7 @@ function maskedCardSvg(name: string) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="404" viewBox="0 0 640 404"><rect width="640" height="404" rx="24" fill="#eef1ee"/><rect width="640" height="88" rx="24" fill="#2c5a4e"/><rect y="64" width="640" height="24" fill="#2c5a4e"/><text x="36" y="56" font-size="28" font-weight="700" fill="#fff" font-family="sans-serif">명지전문대학</text><text x="604" y="54" font-size="18" font-weight="700" fill="#fff" text-anchor="end" font-family="sans-serif">STUDENT ID</text><rect x="36" y="124" width="170" height="224" rx="8" fill="#222"/><text x="121" y="242" font-size="18" fill="#fff" text-anchor="middle" font-family="sans-serif">얼굴 가림</text><text x="250" y="160" font-size="24" fill="#222" font-family="sans-serif">이름 ${esc}</text><text x="250" y="212" font-size="22" fill="#222" font-family="sans-serif">학번</text><rect x="310" y="190" width="180" height="28" rx="4" fill="#222"/><text x="250" y="264" font-size="22" fill="#222" font-family="sans-serif">생년월일</text><rect x="350" y="242" width="160" height="28" rx="4" fill="#222"/><text x="250" y="316" font-size="22" fill="#222" font-family="sans-serif">정보통신공학과</text><text x="604" y="384" font-size="14" fill="#888" text-anchor="end" font-family="sans-serif">목 · 가린 사진 예시</text></svg>`;
 }
 
+/** 학과·연도·직무 쿼리를 해석한다. 잘못된 직무면 INVALID_JOB 응답. */
 function catalogQuery(url: URL, deptId: string, u: MockUser) {
   const dept = getDept(deptId);
   if (!dept) return { error: notFound() } as const;

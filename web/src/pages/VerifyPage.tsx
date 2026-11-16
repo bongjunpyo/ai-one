@@ -4,6 +4,8 @@ import { useMe } from "@/api/queries";
 import type { Me } from "@/api/types";
 import { PageStatus } from "@/components/PageStatus";
 import { Button } from "@/components/ui/Button";
+import { Modal } from "@/components/ui/Modal";
+import { DeleteForm } from "@/features/me/AccountCards";
 import { docLabel, formatDateTime, Icon } from "@/features/verify/shared";
 import { VerifyForm } from "@/features/verify/VerifyForm";
 
@@ -23,7 +25,29 @@ export function VerifyPage() {
       <div className="flex flex-col gap-5 rounded-2xl border border-line bg-panel p-6 sm:px-10 sm:py-9">
         {v.status === "pending" ? <Pending me={me.data} /> : <Submit me={me.data} />}
       </div>
+      <Withdraw />
     </section>
+  );
+}
+
+// 승인 전에는 마이페이지에 못 가니 탈퇴 길을 여기 둔다(dj 11-03, FE-14 ②). 설정의 탈퇴 카드와 같은 확인 순서.
+function Withdraw() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <p className="text-center text-[13px] text-muted">
+        계정을 지우려면{" "}
+        <button type="button" onClick={() => setOpen(true)} className="font-medium text-sub underline underline-offset-2 hover:text-bad focus-visible:outline-2 focus-visible:outline-accent">
+          탈퇴하기
+        </button>
+      </p>
+      <Modal open={open} onClose={() => setOpen(false)} title="탈퇴">
+        <div className="flex flex-col gap-4">
+          <p className="text-sm leading-[1.5] text-ink">탈퇴하면 계정과 학생 인증 기록이 모두 지워져요. 낸 서류 사진도 함께 지워요.</p>
+          <DeleteForm id="verify-delete-pw" />
+        </div>
+      </Modal>
+    </>
   );
 }
 
