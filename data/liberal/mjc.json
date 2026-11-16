@@ -37,6 +37,352 @@
     }
   },
   "years": {
+    "2024": [
+      {
+        "name": "건축과ESG1",
+        "program": "regular",
+        "dept_ids": null,
+        "grade": null,
+        "kind": "교양과정",
+        "exchange": false,
+        "credits": null,
+        "semester": 1,
+        "offered_semesters": [
+          1,
+          2
+        ],
+        "theory_hours": null,
+        "practice_hours": null,
+        "ncs": false,
+        "remote": true,
+        "competencies": {},
+        "description": null,
+        "name_en": null,
+        "excluded": false,
+        "note": "2024학년도 개설 과목 — 학점은 공개 자료에 없음"
+      },
+      {
+        "name": "건축과ESG2",
+        "program": "regular",
+        "dept_ids": null,
+        "grade": null,
+        "kind": "교양과정",
+        "exchange": false,
+        "credits": null,
+        "semester": 1,
+        "offered_semesters": [
+          1,
+          2
+        ],
+        "theory_hours": null,
+        "practice_hours": null,
+        "ncs": false,
+        "remote": true,
+        "competencies": {},
+        "description": null,
+        "name_en": null,
+        "excluded": false,
+        "note": "2024학년도 개설 과목 — 학점은 공개 자료에 없음"
+      },
+      {
+        "name": "건축과정보소양1",
+        "program": "regular",
+        "dept_ids": null,
+        "grade": null,
+        "kind": "교양과정",
+        "exchange": false,
+        "credits": null,
+        "semester": 1,
+        "offered_semesters": [
+          1,
+          2
+        ],
+        "theory_hours": null,
+        "practice_hours": null,
+        "ncs": false,
+        "remote": true,
+        "competencies": {},
+        "description": null,
+        "name_en": null,
+        "excluded": false,
+        "note": "2024학년도 개설 과목 — 학점은 공개 자료에 없음"
+      },
+      {
+        "name": "건축과정보소양2",
+        "program": "regular",
+        "dept_ids": null,
+        "grade": null,
+        "kind": "교양과정",
+        "exchange": false,
+        "credits": null,
+        "semester": 1,
+        "offered_semesters": [
+          1,
+          2
+        ],
+        "theory_hours": null,
+        "practice_hours": null,
+        "ncs": false,
+        "remote": true,
+        "competencies": {},
+        "description": null,
+        "name_en": null,
+        "excluded": false,
+        "note": "2024학년도 개설 과목 — 학점은 공개 자료에 없음"
+      },
+      {
+        "name": "건축과철학1",
+        "program": "regular",
+        "dept_ids": null,
+        "grade": null,
+        "kind": "교양과정",
+        "exchange": false,
+        "credits": null,
+        "semester": 1,
+        "offered_semesters": [
+          1,
+          2
+        ],
+        "theory_hours": null,
+        "practice_hours": null,
+        "ncs": false,
+        "remote": true,
+        "competencies": {},
+        "description": null,
+        "name_en": null,
+        "excluded": false,
+        "note": "2024학년도 개설 과목 — 학점은 공개 자료에 없음"
+      },
+      {
+        "name": "건축과철학2",
+        "program": "regular",
+        "dept_ids": null,
+        "grade": null,
+        "kind": "교양과정",
+        "exchange": false,
+        "credits": null,
+        "semester": 1,
+        "offered_semesters": [
+          1,
+          2
+        ],
+        "theory_hours": null,
+        "practice_hours": null,
+        "ncs": false,
+        "remote": true,
+        "competencies": {},
+        "description": null,
+        "name_en": null,
+        "excluded": false,
+        "note": "2024학년도 개설 과목 — 학점은 공개 자료에 없음"
+      },
+      {
+        "name": "메타버스와미래사회",
+        "program": "regular",
+        "dept_ids": null,
+        "grade": null,
+        "kind": "교양과정",
+        "exchange": false,
+        "credits": null,
+        "semester": 1,
+        "offered_semesters": [
+          1,
+          2
+        ],
+        "theory_hours": null,
+        "practice_hours": null,
+        "ncs": false,
+        "remote": false,
+        "competencies": {},
+        "description": null,
+        "name_en": null,
+        "excluded": false,
+        "note": "2024학년도 개설 과목 — 학점은 공개 자료에 없음"
+      },
+      {
+        "name": "실용중국어",
+        "program": "regular",
+        "dept_ids": null,
+        "grade": null,
+        "kind": "교양과정",
+        "exchange": false,
+        "credits": null,
+        "semester": 1,
+        "offered_semesters": [
+          1
+        ],
+        "theory_hours": null,
+        "practice_hours": null,
+        "ncs": false,
+        "remote": true,
+        "competencies": {},
+        "description": null,
+        "name_en": null,
+        "excluded": false,
+        "note": "2024학년도 1학기 개설 — 미래융합학부만 수강 가능. 학점은 공개 자료에 없음"
+      },
+      {
+        "name": "인간과우주",
+        "program": "regular",
+        "dept_ids": null,
+        "grade": null,
+        "kind": "교양과정",
+        "exchange": false,
+        "credits": null,
+        "semester": 1,
+        "offered_semesters": [
+          1,
+          2
+        ],
+        "theory_hours": null,
+        "practice_hours": null,
+        "ncs": false,
+        "remote": true,
+        "competencies": {},
+        "description": null,
+        "name_en": null,
+        "excluded": false,
+        "note": "2024학년도 개설 과목 — 학점은 공개 자료에 없음"
+      },
+      {
+        "name": "정보소양과ESG1",
+        "program": "regular",
+        "dept_ids": null,
+        "grade": null,
+        "kind": "교양과정",
+        "exchange": false,
+        "credits": null,
+        "semester": 1,
+        "offered_semesters": [
+          1,
+          2
+        ],
+        "theory_hours": null,
+        "practice_hours": null,
+        "ncs": false,
+        "remote": true,
+        "competencies": {},
+        "description": null,
+        "name_en": null,
+        "excluded": false,
+        "note": "2024학년도 개설 과목 — 학점은 공개 자료에 없음"
+      },
+      {
+        "name": "정보소양과ESG2",
+        "program": "regular",
+        "dept_ids": null,
+        "grade": null,
+        "kind": "교양과정",
+        "exchange": false,
+        "credits": null,
+        "semester": 1,
+        "offered_semesters": [
+          1,
+          2
+        ],
+        "theory_hours": null,
+        "practice_hours": null,
+        "ncs": false,
+        "remote": true,
+        "competencies": {},
+        "description": null,
+        "name_en": null,
+        "excluded": false,
+        "note": "2024학년도 개설 과목 — 학점은 공개 자료에 없음"
+      },
+      {
+        "name": "철학과ESG1",
+        "program": "regular",
+        "dept_ids": null,
+        "grade": null,
+        "kind": "교양과정",
+        "exchange": false,
+        "credits": null,
+        "semester": 1,
+        "offered_semesters": [
+          1,
+          2
+        ],
+        "theory_hours": null,
+        "practice_hours": null,
+        "ncs": false,
+        "remote": true,
+        "competencies": {},
+        "description": null,
+        "name_en": null,
+        "excluded": false,
+        "note": "2024학년도 개설 과목 — 학점은 공개 자료에 없음"
+      },
+      {
+        "name": "철학과ESG2",
+        "program": "regular",
+        "dept_ids": null,
+        "grade": null,
+        "kind": "교양과정",
+        "exchange": false,
+        "credits": null,
+        "semester": 1,
+        "offered_semesters": [
+          1,
+          2
+        ],
+        "theory_hours": null,
+        "practice_hours": null,
+        "ncs": false,
+        "remote": true,
+        "competencies": {},
+        "description": null,
+        "name_en": null,
+        "excluded": false,
+        "note": "2024학년도 개설 과목 — 학점은 공개 자료에 없음"
+      },
+      {
+        "name": "철학과정보소양1",
+        "program": "regular",
+        "dept_ids": null,
+        "grade": null,
+        "kind": "교양과정",
+        "exchange": false,
+        "credits": null,
+        "semester": 1,
+        "offered_semesters": [
+          1,
+          2
+        ],
+        "theory_hours": null,
+        "practice_hours": null,
+        "ncs": false,
+        "remote": true,
+        "competencies": {},
+        "description": null,
+        "name_en": null,
+        "excluded": false,
+        "note": "2024학년도 개설 과목 — 학점은 공개 자료에 없음"
+      },
+      {
+        "name": "철학과정보소양2",
+        "program": "regular",
+        "dept_ids": null,
+        "grade": null,
+        "kind": "교양과정",
+        "exchange": false,
+        "credits": null,
+        "semester": 1,
+        "offered_semesters": [
+          1,
+          2
+        ],
+        "theory_hours": null,
+        "practice_hours": null,
+        "ncs": false,
+        "remote": true,
+        "competencies": {},
+        "description": null,
+        "name_en": null,
+        "excluded": false,
+        "note": "2024학년도 개설 과목 — 학점은 공개 자료에 없음"
+      }
+    ],
     "2025": [
       {
         "name": "4차산업혁명핵심기술과산업",
@@ -7248,7 +7594,7 @@
         "description": null,
         "name_en": null,
         "excluded": false,
-        "note": null
+        "note": "서울지역 전문대학 간 학점교류 — 다른 대학이 여는 원격강좌"
       },
       {
         "name": "디자인과삶",
@@ -7309,7 +7655,7 @@
         "description": null,
         "name_en": null,
         "excluded": false,
-        "note": null
+        "note": "서울지역 전문대학 간 학점교류 — 다른 대학이 여는 원격강좌"
       },
       {
         "name": "문제해결능력",
@@ -7590,7 +7936,7 @@
         "description": null,
         "name_en": null,
         "excluded": false,
-        "note": null
+        "note": "서울지역 전문대학 간 학점교류 — 다른 대학이 여는 원격강좌"
       },
       {
         "name": "생활속심리와학습이야기",
@@ -7621,7 +7967,7 @@
         "description": null,
         "name_en": null,
         "excluded": false,
-        "note": null
+        "note": "서울지역 전문대학 간 학점교류 — 다른 대학이 여는 원격강좌"
       },
       {
         "name": "생활속중국어표현법",
@@ -8025,7 +8371,7 @@
         "description": null,
         "name_en": null,
         "excluded": false,
-        "note": null
+        "note": "서울지역 전문대학 간 학점교류 — 다른 대학이 여는 원격강좌"
       },
       {
         "name": "실용금융",
@@ -8087,7 +8433,7 @@
         "description": null,
         "name_en": null,
         "excluded": false,
-        "note": null
+        "note": "서울지역 전문대학 간 학점교류 — 다른 대학이 여는 원격강좌"
       },
       {
         "name": "융복합문제해결능력",
@@ -8807,7 +9153,7 @@
         "description": null,
         "name_en": null,
         "excluded": false,
-        "note": null
+        "note": "서울지역 전문대학 간 학점교류 — 다른 대학이 여는 원격강좌"
       },
       {
         "name": "현대패션브랜드",

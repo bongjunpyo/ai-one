@@ -249,6 +249,23 @@ def test_build_limits_fix_credits_and_name_from_dict():
     assert rep["limits"]["credits"] == ["건축"] and rep["limits"]["renamed"] == ["미디어컨텐츠 → 미디어콘텐츠"]
 
 
+def test_build_adds_timetable_only_courses_of_a_year():
+    """교양표가 없는 학년도(2024)에 시간표로만 확인되는 공통 교양 — 그 학년도 행으로 넣는다. 표에 있는 과목이면 표가 이긴다.
+    학점은 시간표에 없으면 None, 안내 문구는 파일 것."""
+    extra = {"years": {"2024": [{"name": "옛과목", "credits": None, "offered_semesters": [1, 2], "remote": True,
+                                 "note": "2024학년도 개설", "_evidence": "시간표"}],
+                       "2025": [{"name": "가", "credits": None, "offered_semesters": [1], "remote": False, "note": "x"}]}}
+    data, rep = lib.build("mjc", [(2025, [_c("가")])], {}, UNITS, ALIASES, None, extra)
+    old = data["years"]["2024"][0]
+    assert (old["name"], old["credits"], old["offered_semesters"], old["remote"], old["note"], old["program"], old["dept_ids"],
+            old["kind"], old["exchange"]) == ("옛과목", None, [1, 2], True, "2024학년도 개설", "regular", None, "교양과정", False)
+    assert [(c["name"], c["credits"], c["note"]) for c in data["years"]["2025"]] == [("가", 2, None)]
+    assert rep["timetable_only"] == {"2024": ["옛과목"]}
+    got = {r["name"]: r for r in lib.assign(data, _cur(2024, years=2))[0]}
+    assert got["옛과목"]["credits"] is None and got["옛과목"]["liberal"] == {"mandatory": False, "remote": True, "note": "2024학년도 개설"}
+    assert "옛과목" not in {r["name"] for r in lib.assign(data, _cur(2025))[0]}
+
+
 def test_assign_open_courses_offered_while_enrolled():
     """통합전공교과(과목코드 T) — 교과과정표 · 교양표에 없어 사람이 확인한 것만. 재학 중 열린 학년도의 것을 일반선택 · 학기 미정으로."""
     data = {"years": {"2026": [{"name": "디자인씽킹", "code": "T00104", "credits": 2, "offered_semesters": [2]},
@@ -324,6 +341,7 @@ def test_run_converts_raw_files_to_data(tmp_path):
     assert by[("2026", "컴퓨터활용기초")]["excluded"] is True
     assert by[("2026", "TOPIK한국어활용")]["note"] == "외국인 전용"
     assert by[("2026", "생활영어")]["note"].startswith("2026학년도 1 · 2학기 폐강")
-    assert rep["limits"] == {"excluded": ["컴퓨터활용기초"], "noted": ["TOPIK한국어활용", "생활영어"],
+    assert rep["limits"] == {"excluded": ["컴퓨터활용기초"], "noted": ["TOPIK한국어활용", "디자인과기술의융합", "디자인과생활", "생성형AI와스마트한대학생활",
+                                       "생활속심리와학습이야기", "생활영어", "스포츠로보는세상", "액션!ESG라이프", "헬시뷰티플레져"],
                              "credits": ["교양건축과문화", "교양건축과안목"],
                              "renamed": ["중국미디어컨텐츠를통한협업능력 → 중국미디어콘텐츠를통한협업능력"]}

@@ -209,7 +209,8 @@ def step_mjc_liberal(a) -> None:
         parsed.append((p["year"], courses))
         files[p["file"]] = {"year": p["year"], "rows": len(courses), "issues": issues}
     intro = liberal.parse_intro((raw / m["intro"]["file"]).read_text(encoding="utf-8"))
-    data, rep = liberal.build("mjc", parsed, intro, units, aliases, limits)
+    extra = json.loads(Path(a.timetable).read_text(encoding="utf-8"))
+    data, rep = liberal.build("mjc", parsed, intro, units, aliases, limits, extra)
     sources = {"posts": [{k: p.get(k) for k in ("year", "title", "data_idx", "attach_idx", "filename", "file", "sha256")}
                          for p in posts],
                "intro": {k: m["intro"].get(k) for k in ("url", "file", "sha256")}}
@@ -496,6 +497,7 @@ def main(argv: list[str] | None = None) -> None:
     lv.add_argument("--units", default=str(ROOT / "data/schools/mjc_units.json"))
     lv.add_argument("--aliases", default=str(ROOT / "data/dict/mjc_liberal_units.json"))
     lv.add_argument("--limits", default=str(ROOT / "data/dict/mjc_liberal_limits.json"))     # C43 제외 · 안내
+    lv.add_argument("--timetable", default=str(ROOT / "data/dict/mjc_liberal_timetable.json"))   # 교양표 없는 해의 시간표 과목
     lv.add_argument("--out", default=str(ROOT / "data/liberal"))
     a = p.parse_args(argv)
     load_env(ROOT / ".env")

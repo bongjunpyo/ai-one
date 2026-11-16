@@ -62,7 +62,7 @@ def test_liberal_courses_loaded(engine):
 
 
 def _liberal_rows(c):
-    return c.execute(text("SELECT count(*) FROM courses WHERE competencies <> '{}'::jsonb")).scalar()
+    return c.execute(text("SELECT count(*) FROM courses WHERE liberal IS NOT NULL")).scalar()
 
 
 
@@ -76,7 +76,13 @@ def test_liberal_unscheduled_without_exchange_or_other_program_courses(engine):
                 "SELECT co.name, co.liberal FROM courses co JOIN curricula k USING (curriculum_id) "
                 "WHERE k.dept_id=:d AND k.entry_year=:e AND co.category='교양' AND co.year IS NULL"), {"d": dept, "e": entry})}
         itc24, itc26 = unscheduled("mjc-itc", 2024), unscheduled("mjc-itc", 2026)
-        assert (len(itc24), len(itc26)) == (101, 74)                        # 11-09 조사: 114 → 101 · 75 → 74
+        # 11-09 조사: 114 → 101 · 75 → 74. 11-16: 2024 입학에 2024년에만 열린 교양 15과목(교양 시간표) → 116
+        assert (len(itc24), len(itc26), len(unscheduled("mjc-itc", 2025))) == (116, 74, 101)
+        assert itc24["건축과철학1"] == {"mandatory": False, "remote": True,
+                                    "note": "2024학년도 개설 과목 — 학점은 공개 자료에 없음"}
+        assert itc24["실용중국어"]["note"].startswith("2024학년도 1학기 개설 — 미래융합학부만")
+        assert "메타버스와미래사회" in itc24 and "메타버스와미래사회" not in itc26
+        assert itc26["디자인과생활"]["note"].startswith("서울지역 전문대학 간 학점교류")
         assert "미술사" not in itc24 and "테마중국어" in itc24                # 2025 학점교류 · 2026은 본과정 공통 교양
         assert "컴퓨터활용기초" not in itc26
         assert itc26["성경과삶"] == {"mandatory": True, "remote": True, "note": None}
