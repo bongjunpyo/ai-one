@@ -399,3 +399,18 @@ def test_dept_certs_advanced_uses_gisa_real_data():
     left = [(d, c) for d, cs in dc.items() if d.startswith("mjc-adv-") for c in cs
             if grade.get(c) == "산업기사" and ladders.get(c) in has_gisa]
     assert left == []
+
+
+def test_mjc_curricula_applies_fixes_and_reports_unused(tmp_path):
+    raw, units, out = _curricula_setup(tmp_path, ["정보통신공학과"])
+    fixes = tmp_path / "fixes.json"
+    _write(fixes, {"fixes": [
+        {"dept_id": "mjc-itc", "entry_year": 2026, "year": 1, "semester": 1, "name": "인터넷프로그래밍",
+         "set": {"credits": 9}, "_evidence": "e"},
+        {"dept_id": "mjc-none", "entry_year": 2026, "year": 1, "semester": 1, "name": "x",
+         "set": {"credits": 1}, "_evidence": "e"}]})
+    main(["mjc-curricula", "--raw", str(raw), "--units", str(units), "--out", str(out), "--fixes", str(fixes)])
+    cur = json.loads((out / "2026/regular/mjc-itc.json").read_text(encoding="utf-8"))
+    assert next(c for c in cur["courses"] if c["name"] == "인터넷프로그래밍")["credits"] == 9
+    rep = json.loads((out / "_report.json").read_text(encoding="utf-8"))
+    assert rep["fixes"] == {"applied": 1, "unused": ["mjc-none 2026 x"]}     # 만들지 않은 교육과정의 것은 보고만

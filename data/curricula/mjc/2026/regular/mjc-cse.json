@@ -398,7 +398,7 @@
       "offered_semesters": [
         1
       ],
-      "credits": 1,
+      "credits": 3,
       "category": "전공",
       "teaching": false,
       "theory_hours": 1,
@@ -416,7 +416,7 @@
       "offered_semesters": [
         1
       ],
-      "credits": 3,
+      "credits": 1,
       "category": "전공",
       "teaching": false,
       "theory_hours": 0,
@@ -515,6 +515,24 @@
       "field_based": false,
       "talent_type": "통신및정보보호시스템전문가",
       "course_id": "mjc-cse-네트워크프로그래밍"
+    }
+  ],
+  "fixes": [
+    {
+      "year": 3,
+      "semester": 1,
+      "name": "보안시스템운영 및 실습",
+      "set": {
+        "credits": 3
+      }
+    },
+    {
+      "year": 3,
+      "semester": 1,
+      "name": "취창업실무",
+      "set": {
+        "credits": 1
+      }
     }
   ]
 }

@@ -155,7 +155,8 @@ def step_mjc_board(a) -> None:
 def step_mjc_curricula(a) -> None:
     raw, out = Path(a.raw), Path(a.out)
     units = json.loads(Path(a.units).read_text(encoding="utf-8"))
-    files, skipped, written = [], [], {}
+    fixes = json.loads(Path(a.fixes).read_text(encoding="utf-8"))["fixes"]   # 원본 표의 오기 바로잡기(사람 확인)
+    files, skipped, written, fixed = [], [], {}, set()
     excluded = set(units.get("excluded", []))      # 서비스에서 뺀 학과(dept_id) — 원본이 있어도 변환하지 않는다
     excluded_programs = set(units.get("excluded_programs", []))   # 프로그램째 뺀다(계약학과) — 새 학과가 생겨도 같이 빠진다
     for e in json.loads((raw / "manifest.json").read_text(encoding="utf-8")):
@@ -169,7 +170,9 @@ def step_mjc_curricula(a) -> None:
         if dept_id in excluded:
             skipped.append({"file": e["file"], "reason": f"excluded: {dept_id}"})
             continue
-        cur, issues = build_curriculum("mjc", e, raw / e["file"], units)
+        cur, issues = build_curriculum("mjc", e, raw / e["file"], units, fixes)
+        if cur.get("fixes"):      # 그 교육과정의 것은 전부 적용됐거나 build_curriculum이 멈췄다
+            fixed |= {i for i, f in enumerate(fixes) if (f["dept_id"], f["entry_year"]) == (cur["dept_id"], e["year"])}
         if not cur["courses"]:
             skipped.append({"file": e["file"], "reason": "; ".join(issues)})
             continue
@@ -185,7 +188,9 @@ def step_mjc_curricula(a) -> None:
     for f in out.glob("*/*/*.json"):   # 원본 목록에 없는 학과 파일(학과명 변경·삭제)은 지운다 — 출력 = 원본 목록
         if f not in written and not f.name.startswith("_"):
             f.unlink()
-    _dump(out / "_report.json", {"parsed": len(files), "skipped": skipped, "files": files})
+    unused = [f"{f['dept_id']} {f['entry_year']} {f['name']}" for i, f in enumerate(fixes) if i not in fixed]
+    _dump(out / "_report.json", {"parsed": len(files), "skipped": skipped,
+                                 "fixes": {"applied": len(fixed), "unused": unused}, "files": files})
     print(f"교육과정 {len(files)}개 변환 · 건너뜀 {len(skipped)} · "
           f"이슈 있는 파일 {sum(1 for f in files if f['issues'])}")
 
@@ -489,6 +494,7 @@ def main(argv: list[str] | None = None) -> None:
     c = sub.add_parser("mjc-curricula", help="교과과정표 PDF → data/curricula/mjc/{입학년도}/{과정}/")
     c.add_argument("--raw", default=str(ROOT / "data/raw/mjc/curricula"))
     c.add_argument("--units", default=str(ROOT / "data/schools/mjc_units.json"))
+    c.add_argument("--fixes", default=str(ROOT / "data/dict/mjc_curriculum_fixes.json"))
     c.add_argument("--out", default=str(ROOT / "data/curricula/mjc"))
     lb = sub.add_parser("mjc-liberal-board", help="명지 교양 교육과정표 PDF + 교과목 소개 → data/raw/mjc/liberal/")
     lb.add_argument("--out", default=str(ROOT / "data/raw/mjc/liberal"))
