@@ -7,7 +7,7 @@ import { EmailStep } from "@/features/auth/EmailStep";
 import { ProfileStep } from "@/features/auth/ProfileStep";
 import { Stepper } from "@/features/auth/Stepper";
 
-// 시안 D(C43) · Figma 06a · 06b · 06c — 가입 3단계. 위 띠는 '이메일로 가입' + 단계, 상자 제목이 지금 단계 (계획서 FE-04 · FE-13). 단계 상태는 이 페이지만 들고, 새로고침하면 1단계부터(계획서에서 허용).
+// 시안 D(C46) · Figma 06a · 06b · 06c — 가입 3단계. 위 띠는 '이메일로 가입' + 단계, 상자 제목이 지금 단계 (계획서 FE-04 · FE-13). 단계 상태는 이 페이지만 들고, 새로고침하면 1단계부터(계획서에서 허용).
 // C32 — 이메일은 본인 확인용(로그인 아이디), 학교는 3단계에서 고르고 가입 뒤 /verify에서 서류로 확인한다.
 type Step = 1 | 2 | 3;
 type Sent = { expiresIn: number; resendAt: number };

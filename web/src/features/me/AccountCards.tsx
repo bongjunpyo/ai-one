@@ -8,7 +8,7 @@ import { Field } from "@/components/ui/Field";
 import { cx } from "@/lib/cx";
 import { isStrongPassword, PW_RULE } from "@/lib/password";
 
-// 시안 D(C43) · Figma 08a — 내 계정 · 비밀번호 변경 · 탈퇴 (계획서 FE-05, 결정 41). 상자는 시안 D 테두리 상자, 탈퇴는 빨간 제목.
+// 시안 D(C46) · Figma 08a — 내 계정 · 비밀번호 변경 · 탈퇴 (계획서 FE-05, 결정 41). 상자는 시안 D 테두리 상자, 탈퇴는 빨간 제목.
 
 export function Card({ title, children, tone = "plain" }: { title: string; children: ReactNode; tone?: "plain" | "danger" }) {
   const id = useId();

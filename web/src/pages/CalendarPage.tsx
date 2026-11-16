@@ -13,7 +13,7 @@ import { UpcomingPanel } from "@/features/calendar/UpcomingPanel";
 import { eventsByDay, monthGrid, monthOf, parseMonth, shiftMonth, todayISO, weekday } from "@/lib/calendar";
 import { cx } from "@/lib/cx";
 
-// 시안 D4(C43) · Figma 05 — 캘린더 (계획서 FE-08 · C12 · 명세 B3). 월 · 종류는 주소(?month=2026-11&kind=cert)가 정본.
+// 시안 D4(C46) · Figma 05 — 캘린더 (계획서 FE-08 · C12 · 명세 B3). 월 · 종류는 주소(?month=2026-11&kind=cert)가 정본.
 // 일정 추가 · 수정 창(FE-09)은 ?add= · ?edit= 로 연다(자격증 화면 "캘린더에 추가"도 ?add=cert&cert_id&round_id).
 // 위 띠: 제목 · 설명 · 전체/자격증/프로젝트(이 달 개수). 본문: 월 이동 · 이번 달 일정 · 일정 추가 / 둥근 칸 달력 + 범례 / 그날 패널 · 다가오는 일정.
 const KINDS = [

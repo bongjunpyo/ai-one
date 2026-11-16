@@ -4,7 +4,7 @@ import { canUseService } from "@/lib/access";
 import { cx } from "@/lib/cx";
 import { Logo } from "./Logo";
 
-// 시안 D(C43, Figma 172:954) 머리 — 로고 | 로드맵 · 자격증 · 캘린더 큰 탭 | 오른쪽 알약 버튼.
+// 시안 D(C46, Figma 172:954) 머리 — 로고 | 로드맵 · 자격증 · 캘린더 큰 탭 | 오른쪽 알약 버튼.
 // 로그인 뒤: "{이름} 님"(→ 마이페이지) · 로그아웃. 로그인 전: 로그인 · 회원가입. 마이페이지는 탭이 아니라 이름 버튼으로 간다(11-03 dj).
 export const NAV_TABS = [
   { to: "/roadmap", label: "로드맵" },

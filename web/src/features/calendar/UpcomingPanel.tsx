@@ -5,7 +5,7 @@ import { cx } from "@/lib/cx";
 import { singleStage } from "@/lib/stages";
 import { roundText } from "./DayPanel";
 
-// 시안 D4(C43) "다가오는 일정" — 오늘부터 91일 안의 응시일 · 마감일을 가까운 순으로(GET /me/events는 한 번에 최대 92일).
+// 시안 D4(C46) "다가오는 일정" — 오늘부터 91일 안의 응시일 · 마감일을 가까운 순으로(GET /me/events는 한 번에 최대 92일).
 // 누르면 그 날짜가 있는 달로 가서 그날을 고른다. 새 API 없이 기존 일정 조회만 쓴다.
 const RANGE = 91;
 const SHOWN = 5;

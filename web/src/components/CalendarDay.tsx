@@ -3,7 +3,7 @@ import { heatClass } from "@/lib/calendar";
 import { cx } from "@/lib/cx";
 import { dotClass, EventChip } from "./EventChip";
 
-// 시안 D4(C43) 날짜 칸 — 둥근 칸 · 겹침 색(Heat 0~4) · 응시일/마감일 칩 2개 + "+n"(C12). 좁은 화면은 칩 대신 점.
+// 시안 D4(C46) 날짜 칸 — 둥근 칸 · 겹침 색(Heat 0~4) · 응시일/마감일 칩 2개 + "+n"(C12). 좁은 화면은 칩 대신 점.
 // 일요일 빨강 · 토요일 보라 숫자, 오늘은 주황 "오늘" 꼬리표, 고른 날은 보라 테두리.
 type Props = {
   date: string;

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { PageTop } from "@/components/PageTop";
 
-// 시안 D(C43) 가입 · 비밀번호 재설정 · 서류 인증의 틀 — 위 띠(화면 이름 · 설명 · 단계) / 왼쪽 상자(지금 단계) · 오른쪽 연보라 안내.
+// 시안 D(C46) 가입 · 비밀번호 재설정 · 서류 인증의 틀 — 위 띠(화면 이름 · 설명 · 단계) / 왼쪽 상자(지금 단계) · 오른쪽 연보라 안내.
 type Props = {
   title: string;
   desc?: ReactNode;

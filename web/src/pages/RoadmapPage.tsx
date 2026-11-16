@@ -10,7 +10,7 @@ import { useCatalogParams } from "@/features/catalog/useCatalogParams";
 import { CourseTable } from "@/features/roadmap/CourseTable";
 import { TermChips } from "@/features/roadmap/TermChips";
 
-// 시안 D2(C43) · Figma 03a · 03b — 학기별 로드맵 (계획서 FE-06 · 명세 A3 · A5 · C13 · C31).
+// 시안 D2(C46) · Figma 03a · 03b — 학기별 로드맵 (계획서 FE-06 · 명세 A3 · A5 · C13 · C31).
 // 학과 과목 전부를 학기 칩으로 보여 주고, 고른 직무의 과목을 강조한다. 학기 칩 범위는 응답의 terms(C31)를 그대로 쓴다.
 const defaultTerm = (me: Me, mine: boolean) => (mine && me.cur_year && me.cur_semester ? `${me.cur_year}-${me.cur_semester}` : "1-1");
 

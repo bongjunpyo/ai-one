@@ -7,7 +7,7 @@ import { SettingsTab } from "@/features/me/SettingsTab";
 import { PortfolioButton } from "@/features/portfolio/PortfolioButton";
 import { Icon } from "@/features/verify/shared";
 
-// 시안 D5(C43) · Figma 08a · 08b — 마이페이지. 위 띠: 제목 · 학교 인증 완료 · 포트폴리오 PDF(FE-11) · 이름 줄 · 탭(설정 · 내 진행).
+// 시안 D5(C46) · Figma 08a · 08b — 마이페이지. 위 띠: 제목 · 학교 인증 완료 · 포트폴리오 PDF(FE-11) · 이름 줄 · 탭(설정 · 내 진행).
 // 고른 탭은 주소(?tab=progress)가 정본. 왼쪽 메뉴가 아니라 위 띠의 탭으로 고른다(11-03 dj).
 const TABS = [
   { key: null, label: "설정" },

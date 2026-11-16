@@ -2,7 +2,7 @@ import type { CertCard } from "@/api/types";
 import { cx } from "@/lib/cx";
 import { nextRoundText, relevanceStars, sourceChip } from "./format";
 
-// 시안 D3(C43) 추천 카드 — 한 줄 5장 · 색 동그라미 아이콘 · 관련도 점 3개 · 과목 수 큰 숫자 · 종류 칩(+ 취득).
+// 시안 D3(C46) 추천 카드 — 한 줄 5장 · 색 동그라미 아이콘 · 관련도 점 3개 · 과목 수 큰 숫자 · 종류 칩(+ 취득).
 // 학과 소개 페이지가 안내한 자격 중 상세(시험과목 · 회차)가 있는 것만 카드로 — 나머지는 NoDetailList에 이름만(A6). 순서는 서버가 준 직무 관련도 순 그대로.
 type Props = { cards: CertCard[]; selected: string | null; onSelect: (certId: string) => void; acquired?: Set<string> };
 

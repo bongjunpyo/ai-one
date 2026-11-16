@@ -8,7 +8,7 @@ import { defaultRound, issuerOf, qnetUrl, sourceKind } from "./format";
 import { RoundsBlock } from "./RoundsBlock";
 import { SubjectsBlock } from "./SubjectsBlock";
 
-// 시안 D3(C43) · Figma 04 상세 — 카드 아래 전체 폭, 보라 2px 테두리. 머리(종류 · 발급기관 · 연 n회 · 큐넷 · 캘린더에 추가) · 자격 단계 · 응시 요건 · 시험 과목 · 접수 일정.
+// 시안 D3(C46) · Figma 04 상세 — 카드 아래 전체 폭, 보라 2px 테두리. 머리(종류 · 발급기관 · 연 n회 · 큐넷 · 캘린더에 추가) · 자격 단계 · 응시 요건 · 시험 과목 · 접수 일정.
 type Props = {
   detail: CertDetail;
   /** 로그인 전이면 시험과목의 "이 학과 관련 과목" 자리에 로그인 안내(#57) */

@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* 디자인 토큰 — 시안 D 보라(C43 · Figma "시안 D" 172:954 · 226:954, 11-05). 이전: AI:ON 초록 accent #2C5A4E.
+/* 디자인 토큰 — 시안 D 보라(C46 · Figma "시안 D" 172:954 · 226:954, 11-05). 이전: AI:ON 초록 accent #2C5A4E.
    Figma 값이 바뀌면 여기만 고친다. 컴포넌트에서는 bg-accent · text-muted · border-line 처럼 토큰 이름으로 쓴다. */
 @theme {
   --font-sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;

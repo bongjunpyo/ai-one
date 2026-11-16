@@ -8,7 +8,7 @@ import { AI_ICONS, AuthFrame, InfoAside } from "@/features/auth/AuthFrame";
 import { docLabel, formatDateTime, Icon } from "@/features/verify/shared";
 import { VerifyForm } from "@/features/verify/VerifyForm";
 
-// 시안 D(C43) · Figma 10a~10d — 학생 인증 (C32~C34). 상태는 Me.verification이 정본이다.
+// 시안 D(C46) · Figma 10a~10d — 학생 인증 (C32~C34). 상태는 Me.verification이 정본이다.
 // none = 처음 · rejected = 사유 + 다시 내기 · pending = 승인 대기 · approved = 볼 게 없으니 로드맵으로.
 // 승인 전에는 이 화면만 쓴다(C40, C33을 바꿈). 관리자는 학생 인증이 없으니 로드맵으로(C41).
 // 제목에 학교 이름을 넣지 않는다 — 학교가 늘어나도 그대로 쓰게 (dj 10-27). "사진은 이렇게 다뤄요"는 오른쪽 연보라 칸(시안 D).

@@ -8,7 +8,7 @@ import type { CertPick } from "@/features/calendar/eventForm";
 import { sourceChip } from "@/features/certs/format";
 import { todayISO } from "@/lib/calendar";
 
-// 시안 D5(C43) · Figma 08b 취득 자격증 (계획서 FE-10). 목록(이름 · '자기 기재' · 취득일) · 그 자리 2단계 삭제 · 카드 안에서 추가(PUT /me/certs/{id} status=acquired).
+// 시안 D5(C46) · Figma 08b 취득 자격증 (계획서 FE-10). 목록(이름 · '자기 기재' · 취득일) · 그 자리 2단계 삭제 · 카드 안에서 추가(PUT /me/certs/{id} status=acquired).
 // 증빙은 확인하지 않는다(제품 원칙 §3 — 사용자가 적은 값은 "자기 기재").
 const dot = (d: string) => d.replaceAll("-", ".");
 

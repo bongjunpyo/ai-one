@@ -1,6 +1,6 @@
 import { cx } from "@/lib/cx";
 
-// 시안 D(C43) 가입(06a~06c) · 비밀번호 재설정(07)의 단계 표시 — 흰 알약 칸 · 번호 동그라미, 지금 단계는 보라 테두리. step은 1부터.
+// 시안 D(C46) 가입(06a~06c) · 비밀번호 재설정(07)의 단계 표시 — 흰 알약 칸 · 번호 동그라미, 지금 단계는 보라 테두리. step은 1부터.
 export function Stepper({ steps, step, label }: { steps: readonly string[]; step: number; label: string }) {
   return (
     <ol aria-label={label} className="flex flex-wrap items-center gap-2 sm:gap-3">

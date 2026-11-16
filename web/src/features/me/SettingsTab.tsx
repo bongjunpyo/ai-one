@@ -6,7 +6,7 @@ import { cx } from "@/lib/cx";
 import { AccountCard, Card, DeleteCard, PasswordCard } from "./AccountCards";
 import { ProfileForm } from "./ProfileForm";
 
-// 시안 D(C43) · Figma 08a — 마이페이지 설정 탭 (계획서 FE-05 · C3). 왼쪽: 학업 정보 · 비밀번호 변경 / 오른쪽: 내 계정 · AI 동의 · 탈퇴.
+// 시안 D(C46) · Figma 08a — 마이페이지 설정 탭 (계획서 FE-05 · C3). 왼쪽: 학업 정보 · 비밀번호 변경 / 오른쪽: 내 계정 · AI 동의 · 탈퇴.
 export function SettingsTab({ me }: { me: Me }) {
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">

@@ -4,7 +4,7 @@ import { cx } from "@/lib/cx";
 import { AcquiredCerts } from "./AcquiredCerts";
 import { CompletedCoursesEditor } from "./CompletedCoursesEditor";
 
-// 시안 D5(C43) · Figma 08b — 마이페이지 '내 진행' (계획서 FE-10 · C3 · C16). 졸업요건 진행률 카드 · 참고 요건 · 이수 체크(학기 탭) · 취득 자격증.
+// 시안 D5(C46) · Figma 08b — 마이페이지 '내 진행' (계획서 FE-10 · C3 · C16). 졸업요건 진행률 카드 · 참고 요건 · 이수 체크(학기 탭) · 취득 자격증.
 // 판정은 서버(GET /me/progress)가 한 것만 보여 준다 — 판정 항목은 충족/남은 양(✓ 없이 — C36), 나머지(advisory)는 진행 막대 없이 글로만(제품 원칙 §2).
 // advisory에는 '안내만' 꼬리표를 붙이지 않는다 — 서버 문구가 이미 "판정하지 않음"을 말해 겹친다(dj 11-04). 그래서 시안의 "안내만 하는 요건" 제목도 "참고 요건"으로.
 export function ProgressTab({ me }: { me: Me }) {

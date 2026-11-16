@@ -5,7 +5,7 @@ import { LoginModal } from "@/features/auth/LoginModal";
 import { svgIcon } from "@/features/certs/CertCardGrid";
 import { cx } from "@/lib/cx";
 
-// 시안 D1(C43) · Figma 01 소개 페이지 + 01b 로그인 모달. 로그아웃 상태만 본다 — 로그인 상태면 RedirectIfAuthed가 /roadmap으로 (C4).
+// 시안 D1(C46) · Figma 01 소개 페이지 + 01b 로그인 모달. 로그아웃 상태만 본다 — 로그인 상태면 RedirectIfAuthed가 /roadmap으로 (C4).
 // 모달은 ?login=1로 연다: 헤더의 "로그인", 보호된 화면에서 튕겨 온 경우(RequireAuth가 붙임).
 // 위: 할 수 있는 일 · 전문대 취업 통계 카드(출처) · 로그인하면 보이는 내 진행 예시. 아래: 자격증 찾아보기 · 나의 3년 로드맵 예시 · 만든 기능.
 // 자격증 화면은 로그인(승인) 뒤에만 열려서(C40) 검색 결과를 누르면 로그인 창이 먼저 뜬다 — 시안의 "로그인 없이도 돼요"는 쓰지 않는다.

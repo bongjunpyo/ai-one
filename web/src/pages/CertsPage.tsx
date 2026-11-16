@@ -8,7 +8,7 @@ import { useCatalogParams } from "@/features/catalog/useCatalogParams";
 import { CertCardGrid, NoDetailList, svgIcon } from "@/features/certs/CertCardGrid";
 import { CertDetailPanel } from "@/features/certs/CertDetailPanel";
 
-// 시안 D3(C43) · Figma 04 — 자격증 (계획서 FE-07 · 명세 A6 · A7 · C19 · C24). 학과 소개 페이지가 안내한 자격을 직무 관련도 순으로,
+// 시안 D3(C46) · Figma 04 — 자격증 (계획서 FE-07 · 명세 A6 · A7 · C19 · C24). 학과 소개 페이지가 안내한 자격을 직무 관련도 순으로,
 // 카드를 고르면 아래에 상세. 고른 자격은 ?cert — 로드맵의 시험과목 칩 · 자격 단계에서 학과 목록에 없는 자격으로도 온다.
 // 검색 칸(시안 D3): "추천 안에서"는 카드 이름으로 거르고, "전체 자격증"은 기존 GET /certs?q=(일정 추가 창과 같은 API)로 찾아 상세를 연다.
 export function CertsPage() {

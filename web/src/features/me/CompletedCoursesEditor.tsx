@@ -6,7 +6,7 @@ import type { Me, RoadmapCourse, UserCourse } from "@/api/types";
 import { Button } from "@/components/ui/Button";
 import { cx } from "@/lib/cx";
 
-// 시안 D5(C43) · Figma 08b 이수 체크 (계획서 FE-10 · C16). 내 학과 · 입학년도 교과과정을 학기 탭으로 하나씩, 바꾼 것은 모아 두었다가 "저장"으로 PUT /me/courses 전체.
+// 시안 D5(C46) · Figma 08b 이수 체크 (계획서 FE-10 · C16). 내 학과 · 입학년도 교과과정을 학기 탭으로 하나씩, 바꾼 것은 모아 두었다가 "저장"으로 PUT /me/courses 전체.
 // 계획(planned) 과목은 화면에 없지만 서버에 있으면 그대로 돌려보낸다. 저장 안 한 채 다른 화면 · 탭으로 가면 한 번 묻는다.
 const LEAVE = "저장하지 않은 이수 체크가 있어요. 그래도 나갈까요?";
 

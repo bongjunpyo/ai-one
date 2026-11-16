@@ -7,7 +7,7 @@ import { dayTitle, daysBetween, md } from "@/lib/calendar";
 import { cx } from "@/lib/cx";
 import { singleStage } from "@/lib/stages";
 
-// 시안 D4(C43) · Figma 05 옆 패널 — 고른 날에 걸친 일정(기간이 덮거나 그날이 응시일 · 마감일). 연필은 수정 창(FE-09), 휴지통은 그 자리에서 한 번 더 묻는다.
+// 시안 D4(C46) · Figma 05 옆 패널 — 고른 날에 걸친 일정(기간이 덮거나 그날이 응시일 · 마감일). 연필은 수정 창(FE-09), 휴지통은 그 자리에서 한 번 더 묻는다.
 type Props = {
   date: string;
   day: DayLoad | undefined;
