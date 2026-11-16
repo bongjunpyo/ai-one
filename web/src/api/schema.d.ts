@@ -1049,6 +1049,16 @@ export interface components {
              * @enum {string|null}
              */
             session: "summer" | "winter" | null;
+            /**
+             * @description 열리는 학기 — 교과과정표 · 교양 교육과정표의 편성학기. `[1]` 1학기만 · `[2]` 2학기만 · `[1, 2]` 매 학기. 모르면 빈 배열 (C43)
+             * @example [
+             *       1,
+             *       2
+             *     ]
+             */
+            offered_semesters?: (1 | 2)[];
+            /** @description 교양 교육과정표에서 온 교양 과목만 값. 전공 · 학과 교과과정표에만 있는 교양은 null (C43) */
+            liberal?: components["schemas"]["LiberalInfo"] | null;
             theory_hours?: number | null;
             practice_hours?: number | null;
             ncs?: boolean;
@@ -1063,6 +1073,18 @@ export interface components {
             /** @enum {string|null} */
             my_status?: "completed" | "planned" | null;
             helps: components["schemas"]["CourseHelp"][];
+        };
+        /** @description 교양 교육과정표의 그 과목 값(여러 학년도에 있으면 늦은 해 값, C42). 판정이 아니라 표 · 공지에 적힌 그대로 (C43) */
+        LiberalInfo: {
+            /** @description 이수구분이 교양필수(성경과삶 · 인성채플) */
+            mandatory: boolean;
+            /** @description 원격강좌 */
+            remote: boolean;
+            /**
+             * @description 수강 안내 — 시간표 · 학사공지에 근거해 사람이 정한 문구(`data/dict/mjc_liberal_limits.json`). 없으면 null
+             * @example 외국인 전용
+             */
+            note: string | null;
         };
         Term: {
             /** @example 1-2 */
@@ -1083,7 +1105,11 @@ export interface components {
             available_entry_years: number[];
             job: components["schemas"]["Job"] | null;
             terms: components["schemas"]["Term"][];
-            /** @description 학년·학기 없는 과목(교과과정표에 빈칸) */
+            /**
+             * @description 학년·학기 없는 과목 — 교과과정표에 빈칸인 과목 + 공통 교양(C42).
+             *     순서: 전공 → 교양 → 일반선택 → 교직, 교양 안에서는 교양필수(`liberal.mandatory`) → 대면 → 원격(`liberal.remote`) → 교양표에 없는 교양(`liberal` null), 같은 묶음은 이름순 (C43).
+             *     학점교류 교양(다른 대학 개설)과 다른 과정 학생만 듣는 교양(예 외국인요양보호사 반만 열리는 과목)은 넣지 않는다 (C43).
+             */
             unscheduled: components["schemas"]["RoadmapCourse"][];
             data_as_of: {
                 /** @example 2026학년도 교과과정표_정보통신공학과 */
