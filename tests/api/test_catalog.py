@@ -207,5 +207,7 @@ def test_roadmap_unscheduled_liberal_groups_in_order(client, me):
     names = {c["name"]: c for c in un}
     assert "컴퓨터활용기초" not in names and sum(c["category"] == "교양" for c in un) == 74
     assert names["TOPIK한국어활용"]["liberal"]["note"] == "외국인 전용"
+    assert names["테마중국어"]["liberal"]["note"].startswith("수강신청 묶음 이름 「생활중국어Ⅰ」(2과목 · 2학점)")   # C45 ⑤
+    assert not any("활용능력Ⅰ" in c["name"] or "생활중국어Ⅰ" in c["name"] for c in un)        # 묶음은 과목으로 넣지 않는다
     assert all(set(c["offered_semesters"]) <= {1, 2} for c in un)
     assert names["취업전략과사회진출"]["offered_semesters"] == [2]
