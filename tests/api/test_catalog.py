@@ -100,12 +100,12 @@ def test_roadmap_3y_has_6_terms_in_order(client, me):
     assert rm["data_as_of"]["curriculum_title"] and rm["job"] is None
     # 학기 미정 = 2026 교양 교육과정표의 공통 교양 75과목(DATA-05) − 컴퓨터활용기초(C43) = 74
     # — 지정 교양필수 두 과목(결정 13 · BE-09) 포함
-    # + 통합전공교과 6과목(일반선택, 11-15 jp 수강신청내역서 · 2026-1 교양 시간표)
+    # + 통합전공교과 13과목(일반선택, jp 수강신청내역서 11-15 · 수강신청 시스템 전체조회 11-17 · 2026-1 교양 시간표)
     names = {c["name"] for c in rm["unscheduled"] if c["category"] == "교양"}
     assert len(names) == 74 and {"성경과삶", "인성채플", "의사소통능력"} <= names
     assert {c["category"] for c in rm["unscheduled"]} == {"교양", "일반선택"}
     opens = [c for c in rm["unscheduled"] if c["category"] == "일반선택"]
-    assert len(opens) == 6 and rm["unscheduled"][-6:] == opens and all(c["liberal"] is None for c in opens)
+    assert len(opens) == 13 and rm["unscheduled"][-13:] == opens and all(c["liberal"] is None for c in opens)
     assert next(c for c in opens if c["name"] == "디자인씽킹")["offered_semesters"] == [2]
 
 

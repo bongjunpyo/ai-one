@@ -368,6 +368,11 @@ def assign_open(data: dict, cur: dict) -> list[dict]:
     for y in sorted(data["years"], key=int):
         if entry <= int(y) <= entry + n - 1:
             chosen.update({course_slug(c["name"]): c for c in data["years"][y]})
+    def wanted(slug: str, c: dict) -> bool:
+        if c.get("dept_ids") and cur["dept_id"] not in c["dept_ids"]:      # 학과 전용 — 그 학과 교육과정에만
+            return False
+        return slug not in have and not any(course_slug(n) in have for n in c.get("same_as", []))   # 이름만 바뀐 같은 과목
+
     return sorted(({"course_id": f"{cur['dept_id']}-{slug}", "name": c["name"], "year": None, "semester": None,
                     "offered_semesters": c.get("offered_semesters", []), "credits": c["credits"], "category": "일반선택"}
-                   for slug, c in chosen.items() if slug not in have), key=lambda r: r["name"])
+                   for slug, c in chosen.items() if wanted(slug, c)), key=lambda r: r["name"])

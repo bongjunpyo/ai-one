@@ -277,6 +277,16 @@ def test_assign_open_courses_offered_while_enrolled():
     assert lib.assign_open(data, _cur(2026, program="advanced")) == []        # 전공심화에는 근거가 없다
 
 
+def test_assign_open_dept_only_and_same_as():
+    """11-17 수강신청 시스템 전체조회 — 학과 전용 통합전공교과는 그 학과에만(dept_ids), 이름만 바뀐 같은 과목(same_as)이 있으면 넣지 않는다."""
+    data = {"years": {"2026": [{"name": "전체", "credits": 2, "offered_semesters": [2]},
+                               {"name": "학과전용", "credits": 3, "offered_semesters": [2], "dept_ids": ["mjc-itc"]},
+                               {"name": "남의학과", "credits": 3, "offered_semesters": [2], "dept_ids": ["mjc-acting"]},
+                               {"name": "AI새이름", "credits": 3, "offered_semesters": [2], "same_as": ["옛 이름"]}]}}
+    assert [r["name"] for r in lib.assign_open(data, _cur(2026))] == ["AI새이름", "전체", "학과전용"]
+    assert [r["name"] for r in lib.assign_open(data, _cur(2026, names=("옛이름",)))] == ["전체", "학과전용"]
+
+
 def test_build_limits_name_not_in_tables_fails():
     """제한 파일의 과목명이 교양표 어디에도 없으면 멈춘다 — 오타를 조용히 넘기지 않게."""
     with pytest.raises(ValueError, match="없는과목"):

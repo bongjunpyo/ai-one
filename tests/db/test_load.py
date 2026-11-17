@@ -18,7 +18,7 @@ def test_counts_match_files(engine):
         assert stats["required_courses"] == 0
         assert _count(c, "courses") == (stats["courses"] + stats["liberal_courses"] + stats["required_courses"]
                                         + stats["open_courses"])
-        assert stats["open_courses"] == 450                            # 통합전공교과 6과목 × 2026 재학 일반 교육과정 75
+        assert stats["open_courses"] == 979                            # 통합전공교과 16과목(전체 13 · 학과 전용 3) — 2026 재학 일반 교육과정 75
         assert _count(c, "curricula") == 170
         assert _count(c, "dept_profiles") == 31
         assert _count(c, "certifications") == stats["certifications"]
@@ -104,10 +104,18 @@ def test_open_courses_and_table_fixes_loaded(engine):
             return sorted(tuple(r) for r in got)
         opens = rows("mjc-itc", 2026, "co.category='일반선택'")
         assert [tuple(r) for r in opens] == [
+            ("AI공학캡스톤디자인", 2, None, None), ("AI기반창업아이디어보호", 2, None, None), ("AI융합캡스톤디자인", 2, None, None),
+            ("AI창의캡스톤디자인", 2, None, None), ("AI프로그래밍기초", 3, None, None), ("AI활용앱개발", 2, None, None),
             ("AI활용웹개발", 1, None, None), ("Ai와마케팅커뮤니케이션", 3, None, None), ("디자인씽킹", 2, None, None),
-            ("진로설정동행세미나", 1, None, None), ("창업캡스톤디자인2", 3, None, None),
+            ("딥러닝", 3, None, None), ("진로설정동행세미나", 1, None, None), ("창업캡스톤디자인2", 3, None, None),
             ("퍼스널컬러와AI활용스타일링", 3, None, None)]
-        assert len(rows("mjc-itc", 2024, "co.category='일반선택'")) == 6       # 3년제 — 2026 재학
+        assert len(rows("mjc-itc", 2024, "co.category='일반선택'")) == 13      # 3년제 — 2026 재학
+        # 11-17 수강신청 시스템 전체조회 — 학과 전용은 그 학과에만, 이름만 바뀐 과목 · 이미 전공인 과목은 겹쳐 넣지 않는다
+        acting = {r[0] for r in rows("mjc-acting", 2026, "co.category='일반선택'")}
+        assert {"공연창작융합캡스톤디자인실습Ⅱ", "공연창작융합캡스톤디자인실습Ⅳ"} <= acting and len(acting) == 15
+        assert "AI지능형설계제작실습" in {r[0] for r in rows("mjc-mee", 2026, "co.category='일반선택'")}
+        assert "AI지능형설계제작실습" not in {r[0] for r in rows("mjc-mee", 2025, "co.category='일반선택'")}   # 지능형설계제작실습(2-2)
+        assert "딥러닝" not in {r[0] for r in rows("mjc-cee", 2025, "co.category='일반선택'")}                  # 이미 전공 과목
         assert rows("mjc-sls", 2024, "co.category='일반선택'") == []            # 2년제 2024 입학 — 2026 재학 아님
         assert rows("mjc-adv-itc", 2026, "co.category='일반선택'") == []
         assert [tuple(r)[:2] for r in rows("mjc-sls", 2024, "co.name LIKE '교양건축과%'")] == [
