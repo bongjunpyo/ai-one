@@ -18,7 +18,7 @@ def test_counts_match_files(engine):
         assert stats["required_courses"] == 0
         assert _count(c, "courses") == (stats["courses"] + stats["liberal_courses"] + stats["required_courses"]
                                         + stats["open_courses"])
-        assert stats["open_courses"] == 979                            # 통합전공교과 16과목(전체 13 · 학과 전용 3) — 2026 재학 일반 교육과정 75
+        assert stats["open_courses"] == 1000                           # 23과목 — 통합전공교과 16(전체 13 · 학과 전용 3) + 연극영상학과 일반선택 7, 2026 재학 일반 교육과정 75
         assert _count(c, "curricula") == 170
         assert _count(c, "dept_profiles") == 31
         assert _count(c, "certifications") == stats["certifications"]
@@ -112,7 +112,10 @@ def test_open_courses_and_table_fixes_loaded(engine):
         assert len(rows("mjc-itc", 2024, "co.category='일반선택'")) == 13      # 3년제 — 2026 재학
         # 11-17 수강신청 시스템 전체조회 — 학과 전용은 그 학과에만, 이름만 바뀐 과목 · 이미 전공인 과목은 겹쳐 넣지 않는다
         acting = {r[0] for r in rows("mjc-acting", 2026, "co.category='일반선택'")}
-        assert {"공연창작융합캡스톤디자인실습Ⅱ", "공연창작융합캡스톤디자인실습Ⅳ"} <= acting and len(acting) == 15
+        assert {"공연창작융합캡스톤디자인실습Ⅱ", "공연창작융합캡스톤디자인실습Ⅳ"} <= acting and len(acting) == 22
+        assert {"발성과발음II", "연극개론II", "영상예술개론Ⅱ", "극장일반상식II", "세계연극사II", "영상제작실습II",
+                "영화제작실습II"} <= acting                                 # 교과과정표에 없는 연극영상학과 일반선택 7 (11-22)
+        assert "발성과발음II" not in {r[0] for r in rows("mjc-itc", 2026, "co.category='일반선택'")}
         assert "AI지능형설계제작실습" in {r[0] for r in rows("mjc-mee", 2026, "co.category='일반선택'")}
         assert "AI지능형설계제작실습" not in {r[0] for r in rows("mjc-mee", 2025, "co.category='일반선택'")}   # 지능형설계제작실습(2-2)
         assert "딥러닝" not in {r[0] for r in rows("mjc-cee", 2025, "co.category='일반선택'")}                  # 이미 전공 과목
