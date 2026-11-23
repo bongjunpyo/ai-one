@@ -209,6 +209,90 @@ def test_assign_skips_names_already_in_curriculum_and_other_programs():
         == ["심화공통"]
 
 
+
+def test_assign_skips_exchange_and_excluded_and_sets_liberal():
+    """C43 — 학점교류(다른 대학 개설)와 다른 과정 학생만 듣는 교양(excluded)은 넣지 않는다.
+    넣는 교양에는 liberal {mandatory: 이수구분 교양필수, remote: 원격강좌, note: 안내 문구}."""
+    data = {"years": {"2026": [
+        dict(_c("필수", kind="교양필수", remote=True), dept_ids=None, note=None, excluded=False),
+        dict(_c("교류", exchange=True), dept_ids=None, note=None, excluded=False),
+        dict(_c("다른과정반"), dept_ids=None, note=None, excluded=True),
+        dict(_c("토픽"), dept_ids=None, note="외국인 전용", excluded=False),
+        dict(_c("학과교양", grade=1), dept_ids=["mjc-itc"]),                 # 예전 데이터 — note · excluded 없음
+    ]}}
+    got = {r["name"]: r for r in lib.assign(data, _cur(2026))[0]}
+    assert sorted(got) == ["토픽", "필수", "학과교양"]
+    assert got["필수"]["liberal"] == {"mandatory": True, "remote": True, "note": None}
+    assert got["토픽"]["liberal"] == {"mandatory": False, "remote": False, "note": "외국인 전용"}
+    assert got["학과교양"]["liberal"] == {"mandatory": False, "remote": False, "note": None}
+
+
+def test_build_marks_limits_from_dict():
+    """C43 — 사람이 근거와 함께 정한 제외 · 안내(data/dict/mjc_liberal_limits.json)를 과목에 표시한다. 이름은 띄어쓰기 무시."""
+    limits = {"courses": {"가": {"exclude": True, "_evidence": "시간표"}, "나 ": {"note": "외국인 전용", "_evidence": "시간표"}}}
+    data, rep = lib.build("mjc", [(2025, [_c("가"), _c("나")]), (2026, [_c("나"), _c("다")])], {}, UNITS, ALIASES, limits)
+    got = {(y, c["name"]): (c["excluded"], c["note"]) for y, cs in data["years"].items() for c in cs}
+    assert got == {("2025", "가"): (True, None), ("2025", "나"): (False, "외국인 전용"),
+                   ("2026", "나"): (False, "외국인 전용"), ("2026", "다"): (False, None)}
+    assert rep["limits"] == {"excluded": ["가"], "noted": ["나"], "credits": [], "renamed": []}
+
+
+def test_build_limits_fix_credits_and_name_from_dict():
+    """원본 표의 오류를 근거와 함께 바로잡는다 — credits(합계 칸 오기) · name(해마다 표기가 달라 두 과목이 되는 것)."""
+    limits = {"courses": {"건축": {"credits": 1, "_evidence": "학기 칸 · 시간표"},
+                          "미디어컨텐츠": {"name": "미디어콘텐츠", "_evidence": "같은 과목"}}}
+    data, rep = lib.build("mjc", [(2025, [_c("건축", credits=3), _c("미디어콘텐츠", dept="정보통신공학과", grade=1)]),
+                                  (2026, [_c("건축", credits=1), _c("미디어컨텐츠", dept="정보통신공학과", grade=2)])],
+                          {}, UNITS, ALIASES, limits)
+    got = {(y, c["name"]): c["credits"] for y, cs in data["years"].items() for c in cs}
+    assert got == {("2025", "건축"): 1, ("2025", "미디어콘텐츠"): 2, ("2026", "건축"): 1, ("2026", "미디어콘텐츠"): 2}
+    assert rep["limits"]["credits"] == ["건축"] and rep["limits"]["renamed"] == ["미디어컨텐츠 → 미디어콘텐츠"]
+
+
+def test_build_adds_timetable_only_courses_of_a_year():
+    """교양표가 없는 학년도(2024)에 시간표로만 확인되는 공통 교양 — 그 학년도 행으로 넣는다. 표에 있는 과목이면 표가 이긴다.
+    학점은 시간표에 없으면 None, 안내 문구는 파일 것."""
+    extra = {"years": {"2024": [{"name": "옛과목", "credits": None, "offered_semesters": [1, 2], "remote": True,
+                                 "note": "2024학년도 개설", "_evidence": "시간표"}],
+                       "2025": [{"name": "가", "credits": None, "offered_semesters": [1], "remote": False, "note": "x"}]}}
+    data, rep = lib.build("mjc", [(2025, [_c("가")])], {}, UNITS, ALIASES, None, extra)
+    old = data["years"]["2024"][0]
+    assert (old["name"], old["credits"], old["offered_semesters"], old["remote"], old["note"], old["program"], old["dept_ids"],
+            old["kind"], old["exchange"]) == ("옛과목", None, [1, 2], True, "2024학년도 개설", "regular", None, "교양과정", False)
+    assert [(c["name"], c["credits"], c["note"]) for c in data["years"]["2025"]] == [("가", 2, None)]
+    assert rep["timetable_only"] == {"2024": ["옛과목"]}
+    got = {r["name"]: r for r in lib.assign(data, _cur(2024, years=2))[0]}
+    assert got["옛과목"]["credits"] is None and got["옛과목"]["liberal"] == {"mandatory": False, "remote": True, "note": "2024학년도 개설"}
+    assert "옛과목" not in {r["name"] for r in lib.assign(data, _cur(2025))[0]}
+
+
+def test_assign_open_courses_offered_while_enrolled():
+    """통합전공교과(과목코드 T) — 교과과정표 · 교양표에 없어 사람이 확인한 것만. 재학 중 열린 학년도의 것을 일반선택 · 학기 미정으로."""
+    data = {"years": {"2026": [{"name": "디자인씽킹", "code": "T00104", "credits": 2, "offered_semesters": [2]},
+                               {"name": "있는과목", "code": "T1", "credits": 1, "offered_semesters": [1]}]}}
+    rows = lib.assign_open(data, _cur(2024, names=("있는과목",)))
+    assert rows == [{"course_id": "mjc-itc-디자인씽킹", "name": "디자인씽킹", "year": None, "semester": None,
+                     "offered_semesters": [2], "credits": 2, "category": "일반선택"}]
+    assert lib.assign_open(data, _cur(2024, years=2)) == []                  # 2024 ~ 2025 재학 — 2026 개설은 안 넣는다
+    assert lib.assign_open(data, _cur(2026, program="advanced")) == []        # 전공심화에는 근거가 없다
+
+
+def test_assign_open_dept_only_and_same_as():
+    """11-17 수강신청 시스템 전체조회 — 학과 전용 통합전공교과는 그 학과에만(dept_ids), 이름만 바뀐 같은 과목(same_as)이 있으면 넣지 않는다."""
+    data = {"years": {"2026": [{"name": "전체", "credits": 2, "offered_semesters": [2]},
+                               {"name": "학과전용", "credits": 3, "offered_semesters": [2], "dept_ids": ["mjc-itc"]},
+                               {"name": "남의학과", "credits": 3, "offered_semesters": [2], "dept_ids": ["mjc-acting"]},
+                               {"name": "AI새이름", "credits": 3, "offered_semesters": [2], "same_as": ["옛 이름"]}]}}
+    assert [r["name"] for r in lib.assign_open(data, _cur(2026))] == ["AI새이름", "전체", "학과전용"]
+    assert [r["name"] for r in lib.assign_open(data, _cur(2026, names=("옛이름",)))] == ["전체", "학과전용"]
+
+
+def test_build_limits_name_not_in_tables_fails():
+    """제한 파일의 과목명이 교양표 어디에도 없으면 멈춘다 — 오타를 조용히 넘기지 않게."""
+    with pytest.raises(ValueError, match="없는과목"):
+        lib.build("mjc", [(2026, [_c("가")])], {}, UNITS, ALIASES, {"courses": {"없는과목": {"exclude": True}}})
+
+
 # ── 수집 · 변환 단계 ─────────────────────────────────────
 
 def test_pick_posts_only_liberal_curriculum_tables():
@@ -262,3 +346,24 @@ def test_run_converts_raw_files_to_data(tmp_path):
     assert rep["competencies_completed"]["basic_skills"] == {"정보능": "정보능력"}
     assert "core" not in rep["competencies_completed"]                       # 「의사소통」은 그대로
     assert "정보능" not in rep["non_ncs_basic_skills"]
+    # C43 — data/dict/mjc_liberal_limits.json: 2026 시간표에 [외국인요양보호사] 반만 → 제외 · [외국인전용] · 생활영어 폐강 → 안내
+    by = {(y, c["name"]): c for y, cs in data["years"].items() for c in cs}
+    assert by[("2026", "컴퓨터활용기초")]["excluded"] is True
+    assert by[("2026", "TOPIK한국어활용")]["note"] == "외국인 전용"
+    assert by[("2026", "생활영어")]["note"].startswith("2026학년도 1 · 2학기 폐강")
+    # C45 ⑤ — 묶음 등록명(AI·DX 활용능력 · 일상과함께하는교양건축 · 생활중국어 Ⅰ · Ⅱ)은 묶이는 1학점 과목 12개에 안내 문구로
+    cells = ["53개아이디어로읽는교양건축", "교양건축과문화", "교양건축과안목", "교양건축학개론",
+             "AI·DX데이터로보는세상", "AI·DX딥러닝,뇌를닮은알고리즘", "AI·DX생성형인공지능과나의일상", "AI·DX인공지능,처음만나다",
+             "AI활용기초중국어", "생활속중국어표현법", "스마트중국어회화", "테마중국어"]
+    for n, bundle in zip(cells, ["일상과함께하는교양건축"] * 4 + ["AI·DX 활용능력"] * 4 + ["생활중국어"] * 4):
+        c = by[("2026", n)]
+        assert c["credits"] == 1 and c["note"] == (f"수강신청 묶음 이름 「{bundle}Ⅰ」(2과목 · 2학점) · 「{bundle}Ⅱ」(3과목 · 3학점)"
+                                                   " — 들은 1학점 과목에 체크"), n
+    assert by[("2025", "AI·DX 데이터로보는세상")]["note"] == by[("2026", "AI·DX데이터로보는세상")]["note"]
+    assert not any("메타모포시스" in (c["note"] or "") for c in by.values())      # 7과목이 확인되지 않아 붙이지 않는다
+    other = ["TOPIK한국어활용", "디자인과기술의융합", "디자인과생활", "생성형AI와스마트한대학생활",
+             "생활속심리와학습이야기", "생활영어", "스포츠로보는세상", "액션!ESG라이프", "헬시뷰티플레져"]
+    ai25 = ["AI·DX 데이터로보는세상", "AI·DX 딥러닝,뇌를닮은알고리즘", "AI·DX 생성형인공지능과나의일상", "AI·DX 인공지능,처음만나다"]
+    assert rep["limits"] == {"excluded": ["컴퓨터활용기초"], "noted": sorted(other + cells + ai25),   # 2025 표는 띄어 쓴 이름
+                             "credits": ["교양건축과문화", "교양건축과안목"],
+                             "renamed": ["중국미디어컨텐츠를통한협업능력 → 중국미디어콘텐츠를통한협업능력"]}

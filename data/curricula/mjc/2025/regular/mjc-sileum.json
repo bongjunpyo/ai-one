@@ -175,7 +175,7 @@
       "course_id": "mjc-sileum-뮤직비지니스2"
     },
     {
-      "name": "시창 〮 청음 I",
+      "name": "시창 〮 청음 II",
       "year": 1,
       "semester": 2,
       "session": null,
@@ -190,7 +190,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "실용음악전문인",
-      "course_id": "mjc-sileum-시창〮청음1-2"
+      "course_id": "mjc-sileum-시창〮청음2"
     },
     {
       "name": "합주실기 II",
@@ -515,6 +515,16 @@
       "field_based": false,
       "talent_type": "실용음악전문인",
       "course_id": "mjc-sileum-전공실기4"
+    }
+  ],
+  "fixes": [
+    {
+      "year": 1,
+      "semester": 2,
+      "name": "시창 〮 청음 I",
+      "set": {
+        "name": "시창 〮 청음 II"
+      }
     }
   ]
 }

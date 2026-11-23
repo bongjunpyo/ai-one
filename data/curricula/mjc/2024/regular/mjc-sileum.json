@@ -355,7 +355,7 @@
       "course_id": "mjc-sileum-합주실기3"
     },
     {
-      "name": "Ensemble II",
+      "name": "Ensemble III",
       "year": 2,
       "semester": 1,
       "session": null,
@@ -370,7 +370,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "실용음악전문인",
-      "course_id": "mjc-sileum-ensemble2-2"
+      "course_id": "mjc-sileum-ensemble3"
     },
     {
       "name": "실용음악편곡법",
@@ -499,7 +499,7 @@
       "course_id": "mjc-sileum-합주실기4"
     },
     {
-      "name": "Ensemble II",
+      "name": "Ensemble IV",
       "year": 2,
       "semester": 2,
       "session": null,
@@ -514,7 +514,7 @@
       "ncs": true,
       "field_based": false,
       "talent_type": "실용음악전문인",
-      "course_id": "mjc-sileum-ensemble2-3"
+      "course_id": "mjc-sileum-ensemble4"
     },
     {
       "name": "미디어뮤직",
@@ -569,6 +569,24 @@
       "field_based": false,
       "talent_type": "실용음악전문인",
       "course_id": "mjc-sileum-전공실기4"
+    }
+  ],
+  "fixes": [
+    {
+      "year": 2,
+      "semester": 1,
+      "name": "Ensemble II",
+      "set": {
+        "name": "Ensemble III"
+      }
+    },
+    {
+      "year": 2,
+      "semester": 2,
+      "name": "Ensemble II",
+      "set": {
+        "name": "Ensemble IV"
+      }
     }
   ]
 }
