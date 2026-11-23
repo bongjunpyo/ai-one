@@ -22,33 +22,33 @@ export function RoundPicker({ options, value, onChange, nextYear, missed, error 
   const on = (o: PhaseOption | null) => (o ? value?.round_id === o.round_id && value.phase === o.phase : value === null);
   return (
     <fieldset className="flex flex-col gap-2">
-      <legend className="mb-1.5 text-[13px] font-medium text-muted">회차</legend>
+      <legend className="mb-2 text-sm font-bold text-navy">회차</legend>
       {missed && <p className={notice}>자격증 화면에서 고른 회차는 접수가 끝났어요. 다른 회차를 고르거나 응시일을 직접 입력해 주세요.</p>}
       {[...options, null].map((o) => (
         <label
           key={o ? `${o.round_id}-${o.phase}` : "manual"}
-          className={cx("flex cursor-pointer gap-3 rounded-xl p-3 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent", on(o) ? "border-[1.5px] border-accent" : "border border-line")}
+          className={cx("flex cursor-pointer gap-3 rounded-[14px] px-4 py-3.5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent", on(o) ? "border-2 border-accent bg-sky-1" : "border border-line bg-panel")}
         >
-          <input type="radio" name="round" checked={on(o)} onChange={() => onChange(o)} className="mt-1 accent-accent" />
+          <input type="radio" name="round" checked={on(o)} onChange={() => onChange(o)} className="mt-1 size-[18px] accent-accent" />
           {o ? (
             <span className="flex flex-col gap-0.5">
               <span className="flex flex-wrap items-center gap-1.5">
-                <b className="text-sm text-ink">{o.label}</b>
+                <b className="text-[15px] text-ink">{o.label}</b>
                 {(o.reg || o.exam) && (
-                  <span className={cx("rounded px-1.5 text-[11px] font-bold", o.status === "open" ? "bg-accent-soft text-accent" : "bg-bg text-muted ring-1 ring-line")}>{STATUS_LABEL[o.status]}</span>
+                  <span className={cx("fd-chip", o.status === "open" ? "bg-accent-soft text-accent" : "bg-bg text-sub")}>{STATUS_LABEL[o.status]}</span>
                 )}
               </span>
               {(o.reg || o.exam) && (
-                <span className="text-[12px] text-muted">{[o.reg && `접수 ${span(o.reg)}`, o.exam && `시험 ${span(o.exam)}`].filter(Boolean).join(" · ")}</span>
+                <span className="fd-num text-[13px] font-medium text-muted">{[o.reg && `접수 ${span(o.reg)}`, o.exam && `시험 ${span(o.exam)}`].filter(Boolean).join(" · ")}</span>
               )}
             </span>
           ) : (
-            <b className="text-sm text-ink">회차 없이 날짜 직접 입력</b>
+            <b className="text-[15px] text-ink">회차 없이 날짜 직접 입력</b>
           )}
         </label>
       ))}
       {error && <p className="text-xs text-bad">{error}</p>}
-      <p className="text-[12px] leading-[1.5] text-muted">
+      <p className="text-[13px] leading-[1.5] text-muted">
         접수가 남은 회차만 보여요.{!options.some((o) => o.year >= nextYear) && ` ${nextYear}년 일정은 Q-Net 공고 전이에요.`}
       </p>
     </fieldset>

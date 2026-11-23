@@ -115,15 +115,17 @@ describe("로그인 모달", () => {
 });
 
 describe("소개 페이지", () => {
-  test("시작하기 → /signup, 지원 학교·공식 아님 안내, 헤더 로그인 → 모달", async () => {
+  test("헤더 회원가입 → /signup, 지원 학교·공식 아님 안내(로그인 전 푸터), 헤더 로그인 → 모달", async () => {
     const user = userEvent.setup();
     const { router } = renderRoute("/");
     expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent("학과와 직무만 고르면졸업까지의 길이 보여요");
-    expect(screen.getByRole("link", { name: "시작하기" })).toHaveAttribute("href", "/signup");
     expect(screen.getByText(/이메일로 가입하고, 학생증 같은 서류로 학교를 확인해요/)).toBeInTheDocument();
     expect(screen.getByText(/학교 공식 서비스가 아니에요/)).toBeInTheDocument();
     await user.click(screen.getAllByRole("button", { name: "로그인" })[0]);
     expect(await screen.findByRole("dialog", { name: "로그인" })).toBeInTheDocument();
     expect(router.state.location.search).toBe("?login=1");
+    await user.click(screen.getByRole("button", { name: "닫기" }));
+    await user.click(within(screen.getByRole("banner")).getByRole("button", { name: "회원가입" }));
+    expect(router.state.location.pathname).toBe("/signup");
   });
 });

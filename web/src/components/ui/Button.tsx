@@ -1,16 +1,16 @@
 import type { ButtonHTMLAttributes } from "react";
 import { cx } from "@/lib/cx";
 
-// Figma Button(4:21) — Primary · Secondary · Ghost. Danger는 탈퇴 버튼(08a)용.
+// 시안 D 알약 버튼 — Primary(보라 채움) · Secondary(흰 바탕 테두리) · Ghost. Danger는 탈퇴 버튼(빨간 테두리).
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 
 const VARIANT: Record<ButtonVariant, string> = {
-  primary: "bg-accent text-white hover:bg-accent/90",
-  secondary: "border border-line bg-panel text-ink hover:bg-bg",
+  primary: "bg-accent text-white shadow-lift hover:bg-accent/90",
+  secondary: "border border-[#ddd] bg-panel text-ink hover:border-accent hover:text-accent",
   ghost: "text-ink hover:bg-bg",
-  danger: "bg-bad text-white hover:bg-bad/90",
+  danger: "border border-[#f1b8bb] bg-panel text-bad hover:bg-bad-soft",
 };
-const SIZE = { md: "h-11 px-5 text-[15px]", sm: "h-9 px-3.5 text-sm" };
+const SIZE = { md: "h-12 px-6 text-[15px]", sm: "h-10 px-5 text-sm" };
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: ButtonVariant; size?: keyof typeof SIZE; loading?: boolean };
 
@@ -21,9 +21,9 @@ export function Button({ variant = "primary", size = "md", loading = false, disa
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cx(
-        "inline-flex items-center justify-center gap-2 rounded-lg font-bold transition-colors",
+        "inline-flex items-center justify-center gap-2 rounded-full font-bold transition-colors",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-        "disabled:cursor-not-allowed disabled:opacity-50",
+        "disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none",
         SIZE[size], VARIANT[variant], className,
       )}
       {...rest}

@@ -20,8 +20,8 @@ export function SubjectsBlock({ subjects, loggedIn }: { subjects: CertDetail["su
   ];
   const any = groups.some(([, list]) => list.length);
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-3 rounded-xl bg-bg p-4">
-      <h3 id={id} className="font-bold text-accent">
+    <section aria-labelledby={id} className="fd-inbox flex flex-col gap-3">
+      <h3 id={id} className="text-[19px] font-bold text-accent">
         시험 과목
       </h3>
       {!any && <p className="text-sm text-muted">시험과목 자료가 없어요.</p>}
@@ -30,7 +30,7 @@ export function SubjectsBlock({ subjects, loggedIn }: { subjects: CertDetail["su
         .map(([title, list]) => (
           <div key={title}>
             <p className="text-[13px] text-muted">{title}</p>
-            <ul aria-label={title} className="mt-1.5 flex flex-col gap-2">
+            <ul aria-label={title} className="mt-2 flex flex-col gap-2">
               {list.map((s) => (
                 <Subject key={s.subject_id} s={s} loggedIn={loggedIn} />
               ))}
@@ -46,10 +46,9 @@ function Subject({ s, loggedIn }: { s: ExamSubject; loggedIn: boolean }) {
   const linked = [...s.linked_courses].sort((a, b) => rank(a) - rank(b));
   const shown = all ? linked : linked.slice(0, SHOWN);
   return (
-    <li className="text-sm text-ink">
-      <span>• </span>
-      <span data-subject>{s.name}</span>
-      <div className="mt-1 flex flex-wrap items-center gap-1 pl-3">
+    <li className="rounded-xl bg-panel px-3.5 py-3 text-sm text-ink">
+      <span data-subject className="text-[15px] font-bold">{s.name}</span>
+      <div className="mt-2 flex flex-wrap items-center gap-1.5">
         {!loggedIn ? (
           <span className="text-xs text-muted">이 학과 관련 과목을 보려면 로그인이 필요합니다</span>
         ) : linked.length === 0 ? (
@@ -61,9 +60,9 @@ function Subject({ s, loggedIn }: { s: ExamSubject; loggedIn: boolean }) {
                 key={c.course_id}
                 title={`${term(c)} ${c.name}${labels(c)}`}
                 className={cx(
-                  "rounded border px-1.5 py-0.5 text-[11px]",
+                  "inline-flex h-7 items-center rounded-full border px-2.5 text-xs",
                   c.strength !== "core" && "border-dashed",
-                  c.job_match ? "border-accent/40 bg-accent-soft font-bold text-accent" : "border-line bg-panel text-ink",
+                  c.job_match ? "border-[#d2c8f6] bg-[#f6f3ff] font-medium text-accent" : "border-line bg-panel text-navy",
                 )}
               >
                 {term(c)} {c.name}
@@ -71,7 +70,7 @@ function Subject({ s, loggedIn }: { s: ExamSubject; loggedIn: boolean }) {
               </span>
             ))}
             {linked.length > SHOWN && (
-              <button type="button" onClick={() => setAll(!all)} className="text-[11px] text-muted underline underline-offset-2 hover:text-ink">
+              <button type="button" onClick={() => setAll(!all)} className="text-xs font-medium text-accent underline underline-offset-[3px] hover:text-navy">
                 {all ? "접기" : `+${linked.length - SHOWN}개 더`}
               </button>
             )}

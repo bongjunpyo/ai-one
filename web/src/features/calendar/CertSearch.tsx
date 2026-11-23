@@ -60,7 +60,7 @@ export function CertSearch({ value, onChange, error, allowFree = true, hint }: P
   const msg = error ?? hint ?? '이름 · 옛 이름으로 찾아요. 자격증 화면의 "캘린더에 추가"로 오면 미리 채워져요.';
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-[13px] font-medium text-muted">
+      <label htmlFor={id} className="text-sm font-bold text-navy">
         자격증
       </label>
       {value ? (
@@ -100,12 +100,12 @@ export function CertSearch({ value, onChange, error, allowFree = true, hint }: P
             onBlur={() => setOpen(false)}
             onKeyDown={onKeyDown}
             className={cx(
-              "h-11 w-full rounded-lg border bg-panel px-3.5 text-[15px] text-ink placeholder:text-muted/70 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent",
+              "h-[52px] w-full rounded-xl border bg-panel px-[18px] text-[15px] text-ink shadow-soft placeholder:text-faint focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent",
               error ? "border-bad" : "border-line",
             )}
           />
           {open && options.length > 0 && (
-            <ul id={listId} role="listbox" aria-label="자격증 검색 결과" className="absolute inset-x-0 top-12 z-10 max-h-64 overflow-y-auto rounded-lg border border-line bg-panel py-1 shadow-lg">
+            <ul id={listId} role="listbox" aria-label="자격증 검색 결과" className="absolute inset-x-0 top-[58px] z-10 max-h-64 overflow-y-auto rounded-2xl border border-line bg-panel py-1.5 shadow-[0_20px_50px_rgba(30,20,70,0.18)]">
               {options.map((o, i) => (
                 <li
                   key={o.type === "cert" ? o.cert.cert_id : "free"}

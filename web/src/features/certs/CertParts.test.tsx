@@ -22,7 +22,9 @@ describe("카드 (04)", () => {
     expect(buttons.map((b) => b.querySelector("[data-name]")?.textContent)).toEqual(["정보처리산업기사", "프로그래밍기능사", "정보통신산업기사", "네트워크관리사", "리눅스마스터"]);
     expect(buttons[0]).toHaveAttribute("aria-pressed", "true");
     expect(buttons[0]).toHaveTextContent("국가기술");
-    expect(buttons[0]).toHaveTextContent("산업기사 · 직무 과목 11 · 학과 과목 18");
+    // 시안 D3 — 학과 과목 수를 큰 숫자로, 직무 과목 수는 옆에(aria-label에 둘 다)
+    expect(buttons[0]).toHaveTextContent("산업기사");
+    expect(within(buttons[0]).getByLabelText("학과 과목 18 · 직무 과목 11")).toHaveTextContent("18과목 · 직무 11");
     expect(within(buttons[0]).getByLabelText("관련도 3/3")).toBeInTheDocument();
     expect(within(buttons[3]).getByLabelText("관련도 2/3")).toBeInTheDocument();
     expect(buttons[0]).toHaveTextContent(/\d{4} 일정 공고 전/);
