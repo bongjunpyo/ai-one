@@ -121,7 +121,7 @@
 
 <!-- ───────────────────────── 진행 현황 -->
 <section class="progress" id="progress">
-<h2>진행 현황 <span class="small" style="font-weight:400;color:var(--muted)">2026-11-16 기준 · main 머지 = 완료</span></h2>
+<h2>진행 현황 <span class="small" style="font-weight:400;color:var(--muted)">2026-11-23 기준 · main 머지 = 완료</span></h2>
 <div id="progress-body"><noscript>스크립트를 켜면 진행 숫자가 보여요.</noscript></div>
 <p class="small">범례: <span class="st done">완료</span>main에 머지 · <span class="st review">리뷰 중</span>PR이 열려 있음 · <span class="st part">일부 완료</span>카드 일부만 끝남 · <span class="st todo">할 일</span> · <span class="st cond">조건부</span>집계에서 뺌.
 남은 일 = 끝나지 않은 카드의 예상 일수 합(일부 완료는 남은 몫 추정, 리뷰 중은 0). <b>상태를 바꿀 때</b>는 카드 머리의 체크박스(<code>checked</code>), 상태 줄, <code>data-status</code> · <code>data-left-*</code>를 같이 고치면 이 표가 다시 계산돼요.</p>
@@ -187,8 +187,8 @@ document.addEventListener("DOMContentLoaded", () => {
 <tr><td>W1</td><td>10-19 월 ~ 10-25 일</td><td><a class="tl done" href="#T0">T0</a> 병합 · <a class="tl done" href="#BE-01">BE-01</a> 골격 · <a class="tl done" href="#BE-02">BE-02</a> 마이그레이션 0006 · <a class="tl todo" href="#DATA-01">DATA-01</a> 메일 경로 · <a class="tl done" href="#BE-03">BE-03</a> 보안·메일러 · <a class="tl done" href="#BE-04">BE-04</a> /auth · <a class="tl done" href="#BE-05">BE-05</a> /me</td><td><a class="tl done" href="#FE-01">FE-01</a> 스캐폴드 · <a class="tl done" href="#FE-02">FE-02</a> 클라이언트·목·셸 · <a class="tl done" href="#DES-01">DES-01</a> Figma 보완 · <a class="tl done" href="#FE-03">FE-03</a> 소개·로그인 · <a class="tl done" href="#FE-04">FE-04</a> 가입 · <a class="tl done" href="#FE-05">FE-05</a> 재설정·설정</td><td><a class="tl part" href="#OPS-01">OPS-01</a> CI(10-21) · <b><a class="tl done" href="#INT-1">INT-1</a></b> 인증(10-26 월)</td></tr>
 <tr><td>W2</td><td>10-26 월 ~ 11-01 일</td><td><a class="tl done" href="#BE-06">BE-06</a> 학과·직무·로드맵 · <a class="tl done" href="#BE-07">BE-07</a> 자격증 · <a class="tl part" href="#OPS-02">OPS-02a</a> 서버 준비(10-27~28) · <a class="tl done" href="#BE-08">BE-08</a> 캘린더 · <a class="tl part" href="#DATA-04">DATA-04</a> 자격 회차 넓히기(10-29~31)</td><td><a class="tl done" href="#FE-06">FE-06</a> 로드맵 · <a class="tl done" href="#FE-07">FE-07</a> 자격증 · <a class="tl done" href="#OPS-03">OPS-03</a> Cloudflare Pages 설정(10-28) · <a class="tl done" href="#FE-08">FE-08</a> 캘린더</td><td><b><a class="tl done" href="#INT-2">INT-2</a></b> 로드맵·자격증(10-30 금)</td></tr>
 <tr><td>W3</td><td>11-02 월 ~ 11-06 금</td><td><a class="tl todo" href="#OPS-02">OPS-02b</a> 배포·적재 · <a class="tl done" href="#BE-09">BE-09</a> 이수·진행률·자격증 상태(11-02 앞당김) · <a class="tl todo" href="#OPS-04">OPS-04</a> 시연 데이터 · <a class="tl done" href="#DOC-01">DOC-01</a> 보고서</td><td><a class="tl done" href="#FE-09">FE-09</a> 일정 모달 · <a class="tl done" href="#INT-3">INT-3</a> e2e · <a class="tl done" href="#DOC-01">DOC-01</a> 캡처</td><td><b><a class="tl done" href="#INT-3">INT-3</a></b> 전체(11-03) · 11-05 버그 수정 · <b>11-06 제출</b></td></tr>
-<tr><td>W4</td><td>11-09 월 ~ 11-15 일</td><td><a class="tl done" href="#BE-13">BE-13</a> 관리자 · 승인 전 막기(11-02 앞당김) · <a class="tl todo" href="#DATA-06">DATA-06</a> 교양 학기 미정 정리</td><td><a class="tl done" href="#FE-10">FE-10</a> 마이페이지 내 진행 · <a class="tl review" href="#FE-14">FE-14</a> 관리자 탭 · 승인 대기 · <a class="tl todo" href="#FE-15">FE-15</a> 교양 묶음</td><td><b><a class="tl todo" href="#INT-4">INT-4</a></b>(11-14) · 11-13 본선 진출(40팀) → Phase 8 착수 여부 jp 결정 대기</td></tr>
-<tr><td>W5</td><td>11-16 월 ~ 11-22 일</td><td><a class="tl done" href="#BE-10">BE-10</a> 포트폴리오 PDF(11-03 앞당김) · (조건부) <a class="tl cond" href="#DATA-03">DATA-03</a> 타 학교</td><td><a class="tl done" href="#FE-11">FE-11</a> PDF 저장 UI</td><td><b><a class="tl todo" href="#INT-5">INT-5</a></b>(11-21)</td></tr>
+<tr><td>W4</td><td>11-09 월 ~ 11-15 일</td><td><a class="tl done" href="#BE-13">BE-13</a> 관리자 · 승인 전 막기(11-02 앞당김) · <a class="tl todo" href="#DATA-06">DATA-06</a> 교양 학기 미정 정리</td><td><a class="tl done" href="#FE-10">FE-10</a> 마이페이지 내 진행 · <a class="tl review" href="#FE-14">FE-14</a> 관리자 탭 · 승인 대기 · <a class="tl todo" href="#FE-15">FE-15</a> 교양 묶음</td><td><b><a class="tl part" href="#INT-4">INT-4</a></b>(11-14) · 11-13 본선 진출(40팀) → Phase 8 착수 여부 jp 결정 대기</td></tr>
+<tr><td>W5</td><td>11-16 월 ~ 11-22 일</td><td><a class="tl done" href="#BE-10">BE-10</a> 포트폴리오 PDF(11-03 앞당김) · (조건부) <a class="tl cond" href="#DATA-03">DATA-03</a> 타 학교</td><td><a class="tl done" href="#FE-11">FE-11</a> PDF 저장 UI</td><td><b><a class="tl part" href="#INT-5">INT-5</a></b>(11-21)</td></tr>
 <tr><td>W6</td><td>11-23 월 ~ 11-29 일</td><td><a class="tl todo" href="#DATA-02">DATA-02</a> 공지·학사일정 수집 · <a class="tl part" href="#BE-11">BE-11</a> /chat</td><td><a class="tl todo" href="#FE-12">FE-12</a> 챗봇 패널</td><td>—</td></tr>
 <tr><td>W7</td><td>11-30 월 ~ 12-06 일</td><td><a class="tl part" href="#BE-11">BE-11</a> 마무리 · <a class="tl todo" href="#QA-01">QA-01</a></td><td><a class="tl todo" href="#FE-12">FE-12</a> 마무리 · <a class="tl todo" href="#QA-01">QA-01</a></td><td><b><a class="tl todo" href="#INT-6">INT-6</a></b>(12-03) · <a class="tl todo" href="#QA-01">QA-01</a> 버그 배시(12-04~05)</td></tr>
 <tr><td>W8</td><td>12-07 월 ~ 12-11 금</td><td colspan="2"><a class="tl todo" href="#DOC-02">DOC-02</a> 최종보고서 · 판넬 · 대표 사진 · 시연 영상 · 안정화 · 데이터 갱신(12-10)</td><td><b>12-11(금) 23:59 제출</b> — 대회 사이트 팀 페이지 · 마지막에 「최종 확정」</td></tr>
@@ -942,9 +942,9 @@ document.addEventListener("DOMContentLoaded", () => {
 <dt>완료 기준</dt><dd>커밋 <code>feat(web): FE-15 학기 미정 교양 묶음</code>.</dd>
 </dl></section>
 
-<section class="task both st-todo" id="INT-4" data-status="todo" data-phase="5" data-phase-name="Phase 5 — 이수 체크 · 졸업요건 진행률 · 취득 자격증" data-phase-range="11-09 월 ~ 11-14 토" data-est-jp="0.3" data-est-dj="0.3" data-left-jp="0.3" data-left-dj="0.3">
-<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="할 일" title="할 일"><span class="tid">INT-4</span><h3>통합 4</h3><span class="who both">jp · dj</span><span class="when">11-14 토 · 0.3일</span></header>
-<p class="stline"><span class="st todo">할 일</span></p>
+<section class="task both st-part" id="INT-4" data-status="part" data-phase="5" data-phase-name="Phase 5 — 이수 체크 · 졸업요건 진행률 · 취득 자격증" data-phase-range="11-09 월 ~ 11-14 토" data-est-jp="0.3" data-est-dj="0.3" data-left-jp="0.3" data-left-dj="0.1">
+<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="일부 완료" title="일부 완료"><span class="tid">INT-4</span><h3>통합 4</h3><span class="who both">jp · dj</span><span class="when">11-14 토 · 0.3일</span></header>
+<p class="stline"><span class="st part">일부 완료</span>로컬 통과 — dj Windows 실제 스택 11-23, 이슈 #118(4 / 4 · 전공 12/66 · 버그 0) · production 반영(OPS-02 갱신 절차) 남음 — dj 남은 0.1일은 추정</p>
 <dl class="kv"><dt>시나리오</dt><dd>이수 체크 4과목 저장 → 로드맵에 '이수' 칩 → 진행률 전공 12/66 → 취득 자격증 1개 추가 → production 반영(OPS-02 갱신 절차).</dd></dl></section>
 
 <h3 class="phase" id="p6">Phase 6 — 포트폴리오 PDF (C9) <span class="range">11-16 월 ~ 11-21 토</span></h3>
@@ -975,9 +975,9 @@ document.addEventListener("DOMContentLoaded", () => {
 <dt>완료 기준</dt><dd>커밋 <code>feat(web): FE-11 포트폴리오 PDF 저장</code>.</dd>
 </dl></section>
 
-<section class="task both st-todo" id="INT-5" data-status="todo" data-phase="6" data-phase-name="Phase 6 — 포트폴리오 PDF (C9)" data-phase-range="11-16 월 ~ 11-21 토" data-est-jp="0.3" data-est-dj="0.3" data-left-jp="0.3" data-left-dj="0.3">
-<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="할 일" title="할 일"><span class="tid">INT-5</span><h3>통합 5</h3><span class="who both">jp · dj</span><span class="when">11-21 토 · 0.3일</span></header>
-<p class="stline"><span class="st todo">할 일</span></p>
+<section class="task both st-part" id="INT-5" data-status="part" data-phase="6" data-phase-name="Phase 6 — 포트폴리오 PDF (C9)" data-phase-range="11-16 월 ~ 11-21 토" data-est-jp="0.3" data-est-dj="0.3" data-left-jp="0.3" data-left-dj="0.1">
+<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="일부 완료" title="일부 완료"><span class="tid">INT-5</span><h3>통합 5</h3><span class="who both">jp · dj</span><span class="when">11-21 토 · 0.3일</span></header>
+<p class="stline"><span class="st part">일부 완료</span>로컬 통과 — 11-23, 이슈 #118(4 / 4 · PDF 1.0초 · C9 6개 섹션 · 한글 · portfolio_exports 1행 · 버그 1 프론트 「활동」 체크) · demo1(OPS-04 전)은 가짜 계정으로 대신 · Cloudflare Pages 경유 다운로드 남음 — dj 남은 0.1일은 추정</p>
 <dl class="kv"><dt>시나리오</dt><dd>demo1로 이수·취득 자격증 입력 → PDF 저장 → 열어서 6개 섹션 확인 → portfolio_exports 행 확인.</dd></dl></section>
 
 <h3 class="phase" id="p7">Phase 7 — 학교 공지 · 학사일정 챗봇 (C8) <span class="range">11-23 월 ~ 12-03 목</span></h3>
