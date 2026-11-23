@@ -26,7 +26,7 @@ const detailTitle = () => screen.findByRole("heading", { level: 2, name: /산업
 describe("자격증 (04)", () => {
   test("처음엔 내 학과 · 직무의 추천 자격증 5개, 첫 카드(정보처리산업기사) 상세 — 필기 3과목 · 이 학과 연결 과목", async () => {
     await open();
-    expect(screen.getByRole("heading", { name: /추천 자격증 5개/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /추천 자격증 총 5개/ })).toBeInTheDocument();
     expect(card("정보처리산업기사")).toHaveAttribute("aria-pressed", "true");
     expect(await detailTitle()).toHaveTextContent("정보처리산업기사");
     const subjects = within(screen.getByRole("region", { name: "시험 과목" }));

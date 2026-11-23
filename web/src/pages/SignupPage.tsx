@@ -1,12 +1,13 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { VerifyCodeResult } from "@/api/queries";
+import { AI_ICONS, AuthFrame, InfoAside } from "@/features/auth/AuthFrame";
 import { CodeStep } from "@/features/auth/CodeStep";
 import { EmailStep } from "@/features/auth/EmailStep";
 import { ProfileStep } from "@/features/auth/ProfileStep";
 import { Stepper } from "@/features/auth/Stepper";
 
-// Figma 06a · 06b · 06c — 가입 3단계 (계획서 FE-04 · FE-13). 단계 상태는 이 페이지만 들고, 새로고침하면 1단계부터(계획서에서 허용).
+// 시안 D(C46) · Figma 06a · 06b · 06c — 가입 3단계. 위 띠는 '이메일로 가입' + 단계, 상자 제목이 지금 단계 (계획서 FE-04 · FE-13). 단계 상태는 이 페이지만 들고, 새로고침하면 1단계부터(계획서에서 허용).
 // C32 — 이메일은 본인 확인용(로그인 아이디), 학교는 3단계에서 고르고 가입 뒤 /verify에서 서류로 확인한다.
 type Step = 1 | 2 | 3;
 type Sent = { expiresIn: number; resendAt: number };
@@ -26,7 +27,7 @@ export function SignupPage() {
     setStep(1);
   };
 
-  let head: { title: string; desc: ReactNode };
+  let head: { title: string; desc: ReactNode | null };
   let body: ReactNode;
   let foot: ReactNode;
   if (step === 2 && sent) {
@@ -56,7 +57,7 @@ export function SignupPage() {
     body = <ProfileStep verifyToken={verified.verify_token} schools={verified.schools ?? []} onRestart={restart} />;
     foot = <span className="text-xs">Fde는 학교 공식 서비스가 아니에요.</span>;
   } else {
-    head = { title: "이메일로 가입", desc: "메일로 받은 인증번호로 본인 메일인지 확인해요. 학교는 가입한 뒤 학생증 같은 서류로 확인해요." };
+    head = { title: "이메일", desc: null };
     body = (
       <EmailStep
         email={email}
@@ -82,14 +83,25 @@ export function SignupPage() {
   const current: Step = step === 2 && sent ? 2 : step === 3 && verified ? 3 : 1;
 
   return (
-    <section className="mx-auto w-full max-w-[480px] px-4 py-10 sm:py-14">
-      <div className="rounded-2xl border border-line bg-panel p-6 sm:p-8">
-        <Stepper steps={STEPS} step={current} label="가입 단계" />
-        <h1 className="mt-5 text-2xl font-bold text-ink">{head.title}</h1>
-        <p className="mt-2 text-sm leading-relaxed text-muted">{head.desc}</p>
-        <div className="mt-6">{body}</div>
-      </div>
-      <p className="mt-6 text-center text-sm text-muted">{foot}</p>
-    </section>
+    <AuthFrame
+      title="이메일로 가입"
+      desc="메일로 받은 인증번호로 본인 메일인지 확인해요. 학교는 가입한 뒤 학생증 같은 서류로 확인해요."
+      top={<Stepper steps={STEPS} step={current} label="가입 단계" />}
+      boxTitle={head.title}
+      boxDesc={head.desc}
+      foot={foot}
+      aside={
+        <InfoAside
+          title="가입 안내"
+          items={[
+            [AI_ICONS.mail, <>메일로 받은 인증번호로 <b className="text-ink">본인 메일인지</b> 확인해요.</>],
+            [AI_ICONS.shield, <>지원 학교 <b className="text-ink">명지전문대학</b> · 이메일로 가입하고, 학생증 같은 서류로 학교를 확인해요.</>],
+            [AI_ICONS.info, <b className="text-ink">Fde는 학교 공식 서비스가 아니에요.</b>],
+          ]}
+        />
+      }
+    >
+      {body}
+    </AuthFrame>
   );
 }

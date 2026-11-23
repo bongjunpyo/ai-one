@@ -80,7 +80,7 @@ export interface paths {
         put?: never;
         /**
          * 가입 (성공 시 바로 로그인)
-         * @description 개인정보 수집 동의는 필수(결정 41 → users.consent_privacy_at). AI 동의는 선택(consent_ai_at) — 챗봇 질문에 AI(로컬 LLM Gemma, 우리 서버 안에서 처리 · 외부 전송 없음 · 대화 저장 안 함)가 답하는 데 대한 동의. 동의하지 않거나 AI 서버가 꺼져 있으면 챗봇은 공지 검색 결과만(결정 42 재개정 2026-10-23 · 이슈 #26).
+         * @description 개인정보 수집 동의는 필수(결정 41 → users.consent_privacy_at). AI 동의는 선택(consent_ai_at) — 챗봇 질문에 AI(NVIDIA API Catalog의 Gemma — 질문 · 대화 · 공지 발췌를 NVIDIA(미국)로 보냄, 계정 정보는 보내지 않음 · 우리 서버는 대화 저장 안 함, 계획 C44)가 답하는 데 대한 동의. 화면의 동의 문구는 C44(개인정보 · 약관 내용은 「자세히 보기」 안에만). 동의하지 않거나 AI 서버가 꺼져 있으면 챗봇은 공지 검색 결과만(결정 42 재개정 2026-10-23 · 이슈 #26).
          *     비밀번호 규칙: 8~64자. 쓸 수 있는 문자는 영문·숫자·`!@#$%^&*`뿐이다(공백·한글·다른 기호는 안 됨). 영문·숫자·특수문자(`!@#$%^&*`)를 각 1개 이상 넣는다. 어기면 400 `WEAK_PASSWORD` (계획 C30). 재설정·변경의 `new_password`도 같은 규칙.
          *     `cur_year`는 1 ~ 고른 학과·입학년도의 `Dept.years_by_entry_year[entry_year]`(verify 응답 schools[].departments에 있음). 넘으면 400 `VALIDATION_FAILED`(fields.cur_year) (C31).
          *     `school_id`는 verify 응답 `schools` 중 하나(아니면 400 `INVALID_SCHOOL`), `dept_id`는 그 학교의 학과(아니면 400 `INVALID_DEPT`). 가입 뒤 학교는 바꿀 수 없다 — 바꾸려면 탈퇴 후 재가입(C32).
@@ -1049,6 +1049,16 @@ export interface components {
              * @enum {string|null}
              */
             session: "summer" | "winter" | null;
+            /**
+             * @description 열리는 학기 — 교과과정표 · 교양 교육과정표의 편성학기. `[1]` 1학기만 · `[2]` 2학기만 · `[1, 2]` 매 학기. 모르면 빈 배열 (C43)
+             * @example [
+             *       1,
+             *       2
+             *     ]
+             */
+            offered_semesters?: (1 | 2)[];
+            /** @description 교양 교육과정표에서 온 교양 과목만 값. 전공 · 학과 교과과정표에만 있는 교양은 null (C43) */
+            liberal?: components["schemas"]["LiberalInfo"] | null;
             theory_hours?: number | null;
             practice_hours?: number | null;
             ncs?: boolean;
@@ -1063,6 +1073,18 @@ export interface components {
             /** @enum {string|null} */
             my_status?: "completed" | "planned" | null;
             helps: components["schemas"]["CourseHelp"][];
+        };
+        /** @description 교양 교육과정표의 그 과목 값(여러 학년도에 있으면 늦은 해 값, C42). 판정이 아니라 표 · 공지에 적힌 그대로 (C43) */
+        LiberalInfo: {
+            /** @description 이수구분이 교양필수(성경과삶 · 인성채플) */
+            mandatory: boolean;
+            /** @description 원격강좌 */
+            remote: boolean;
+            /**
+             * @description 수강 안내 — 시간표 · 학사공지에 근거해 사람이 정한 문구(`data/dict/mjc_liberal_limits.json`). 없으면 null
+             * @example 외국인 전용
+             */
+            note: string | null;
         };
         Term: {
             /** @example 1-2 */
@@ -1083,7 +1105,11 @@ export interface components {
             available_entry_years: number[];
             job: components["schemas"]["Job"] | null;
             terms: components["schemas"]["Term"][];
-            /** @description 학년·학기 없는 과목(교과과정표에 빈칸) */
+            /**
+             * @description 학년·학기 없는 과목 — 교과과정표에 빈칸인 과목 + 공통 교양(C42).
+             *     순서: 전공 → 교양 → 일반선택 → 교직, 교양 안에서는 교양필수(`liberal.mandatory`) → 대면 → 원격(`liberal.remote`) → 교양표에 없는 교양(`liberal` null), 같은 묶음은 이름순 (C43).
+             *     학점교류 교양(다른 대학 개설)과 다른 과정 학생만 듣는 교양(예 외국인요양보호사 반만 열리는 과목)은 넣지 않는다 (C43).
+             */
             unscheduled: components["schemas"]["RoadmapCourse"][];
             data_as_of: {
                 /** @example 2026학년도 교과과정표_정보통신공학과 */
