@@ -2,7 +2,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, ApiError, qs } from "./client";
 import type {
-  CalendarEvent, CertBrief, CertCard, CertDetail, DayLoad, Dept, EventInput, EventPatch, Job, Me, MyVerification, Progress, Roadmap, Round, UserCert,
+  AdminUser, AdminVerification, CalendarEvent, CertBrief, CertCard, CertDetail, DayLoad, Dept, EventInput, EventPatch, Job, Me, MyVerification, Progress, Roadmap, Round, UserCert,
   UserCourse, operations,
 } from "./types";
 
@@ -37,6 +37,8 @@ export const qk = {
   myCourses: ["myCourses"] as const,
   progress: ["progress"] as const,
   myCerts: ["myCerts"] as const,
+  adminVerifications: (status: AdminVerification["status"]) => ["admin", "verifications", status] as const,
+  adminUsers: (q: string) => ["admin", "users", q] as const,
 };
 
 /** 로그인한 사용자. 로그아웃 상태면 null (401은 오류가 아니라 상태). */
@@ -145,6 +147,54 @@ export function useProgress() {
 /** 내 자격증 상태 — FE-10은 취득(acquired)만 보여 준다. */
 export function useMyCerts() {
   return useQuery({ queryKey: qk.myCerts, queryFn: () => api<{ items: UserCert[] }>("/me/certs").then((r) => r.items) });
+}
+
+// ── 관리자 (C35 · C41, FE-14) ───────────────────────────
+
+/** 학생 인증 요청 — 오래된 것부터 (명세 listVerifications). */
+export function useAdminVerifications(status: AdminVerification["status"], enabled = true) {
+  return useQuery({
+    queryKey: qk.adminVerifications(status),
+    queryFn: () => api<{ items: AdminVerification[] }>(`/admin/verifications${qs({ status })}`).then((r) => r.items),
+    enabled,
+  });
+}
+
+/** 회원 목록 — 최근 가입부터, q는 이메일 일부 (명세 listUsers). */
+export function useAdminUsers(q: string) {
+  return useQuery({
+    queryKey: qk.adminUsers(q),
+    queryFn: () => api<{ items: AdminUser[] }>(`/admin/users${qs({ q: q || null })}`).then((r) => r.items),
+    placeholderData: keepPreviousData,
+  });
+}
+
+/** 승인 · 반려 — 요청 목록(세 상태)과 회원 목록의 인증 상태가 바뀐다. */
+const invalidateAdmin = (qc: ReturnType<typeof useQueryClient>) => void qc.invalidateQueries({ queryKey: ["admin"] });
+
+export function useApproveVerification() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) => api<AdminVerification>(`/admin/verifications/${id}/approve`, { method: "POST" }),
+    onSettled: () => invalidateAdmin(qc),
+  });
+}
+
+export function useRejectVerification() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, reason }: { id: number; reason: string }) => api<AdminVerification>(`/admin/verifications/${id}/reject`, { method: "POST", body: { reason } }),
+    onSettled: () => invalidateAdmin(qc),
+  });
+}
+
+/** 회원 탈퇴 처리 — DELETE /me와 같이 전부 지운다(결정 41). 관리자 계정은 409 CANNOT_DELETE_ADMIN. */
+export function useDeleteUser() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (userId: number) => api<void>(`/admin/users/${userId}`, { method: "DELETE" }),
+    onSettled: () => invalidateAdmin(qc),
+  });
 }
 
 // ── 변경 ────────────────────────────────────────────────

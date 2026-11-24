@@ -123,6 +123,54 @@ describe("반려 (10d)", () => {
   });
 });
 
+describe("승인 전 탈퇴 (FE-14 ②)", () => {
+  const openWithdraw = async (user: ReturnType<typeof userEvent.setup>) => {
+    await user.click(await screen.findByRole("button", { name: "탈퇴하기" }));
+    return within(screen.getByRole("dialog", { name: "탈퇴" }));
+  };
+
+  test("서류를 내기 전 · 승인 대기 · 반려 화면 모두 아래에 탈퇴하기가 있다", async () => {
+    for (const me of [NONE, meWith(PENDING), meWith(REJECTED)]) {
+      const { unmount } = renderRoute("/verify", { me });
+      expect(await screen.findByRole("button", { name: "탈퇴하기" })).toBeInTheDocument();
+      unmount();
+    }
+  });
+
+  test("비밀번호 확인 → 한 번 더 확인 → DELETE /me {password} → 소개 화면", async () => {
+    fetchMock.mockResolvedValueOnce(new Response(null, { status: 204 }));
+    const user = userEvent.setup();
+    const { router } = renderRoute("/verify", { me: meWith(PENDING) });
+    const dialog = await openWithdraw(user);
+    expect(dialog.getByText(/낸 서류 사진도 함께 지워요/)).toBeInTheDocument();
+    await user.click(dialog.getByRole("button", { name: "탈퇴하기" }));
+    expect(dialog.getByText("비밀번호를 입력해 주세요.")).toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+    await user.type(dialog.getByLabelText("비밀번호 확인"), "aion1234");
+    await user.click(dialog.getByRole("button", { name: "탈퇴하기" }));
+    expect(fetchMock).not.toHaveBeenCalled(); // 아직 2단계 확인 전
+    await user.click(dialog.getByRole("button", { name: "네, 탈퇴할게요" }));
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(String(url)).toMatch(/\/api\/v1\/me$/);
+    expect(init.method).toBe("DELETE");
+    expect(JSON.parse(init.body)).toEqual({ password: "aion1234" });
+    await waitFor(() => expect(router.state.location.pathname).toBe("/"));
+  });
+
+  test("비밀번호가 틀리면(401 INVALID_CREDENTIALS) 창 안에 안내하고 그대로 둔다", async () => {
+    fetchMock.mockResolvedValueOnce(json(401, { error: { code: "INVALID_CREDENTIALS", message: "x" } }));
+    const user = userEvent.setup();
+    const { router } = renderRoute("/verify", { me: NONE });
+    const dialog = await openWithdraw(user);
+    await user.type(dialog.getByLabelText("비밀번호 확인"), "wrong-pw");
+    await user.click(dialog.getByRole("button", { name: "탈퇴하기" }));
+    await user.click(dialog.getByRole("button", { name: "네, 탈퇴할게요" }));
+    expect(await dialog.findByText("비밀번호가 맞지 않아요.")).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(1); // 비밀번호 틀림은 세션 갱신 · 재시도하지 않는다
+    expect(router.state.location.pathname).toBe("/verify");
+  });
+});
+
 describe("인증 완료 · 관리자", () => {
   test("/verify로 오면 로드맵으로", async () => {
     const { router } = renderRoute("/verify", { me: base });

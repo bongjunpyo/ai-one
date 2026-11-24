@@ -2,7 +2,7 @@
 // 인증은 httpOnly 쿠키라 JS가 토큰을 만지지 않는다 — credentials: "include"만 붙인다 (명세 공통 규칙).
 import type { ApiErrorBody } from "./types";
 
-const PREFIX = "/api/v1";
+export const PREFIX = "/api/v1";
 // 브라우저는 같은 출처의 상대 경로. jsdom 테스트는 location.origin이 있어 절대 경로가 된다.
 const base = () => (typeof window !== "undefined" ? window.location.origin : "") + PREFIX;
 
