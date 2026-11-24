@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { cx } from "@/lib/cx";
 
-// Figma Select(4:22) — 라벨 + 값. 접근성과 모바일 때문에 네이티브 <select>를 쓴다.
+// 시안 D 선택칸 — 입력칸과 같은 모양. 접근성과 모바일 때문에 네이티브 <select>를 쓴다.
 export type SelectOption = { value: string; label: string; group?: string; disabled?: boolean };
 
 type Props = {
@@ -27,8 +27,8 @@ export function Select({ label, value, onChange, options, placeholder, disabled,
     </option>
   );
   return (
-    <div className={cx("flex flex-col gap-1.5", className)}>
-      <label htmlFor={sid} className="text-[13px] font-medium text-muted">
+    <div className={cx("flex flex-col gap-2", className)}>
+      <label htmlFor={sid} className="text-sm font-bold text-navy">
         {label}
       </label>
       <div className="relative">
@@ -40,8 +40,8 @@ export function Select({ label, value, onChange, options, placeholder, disabled,
           aria-invalid={error ? true : undefined}
           aria-describedby={error || hint ? `${sid}-msg` : undefined}
           className={cx(
-            "h-11 w-full appearance-none rounded-lg border bg-panel pl-3.5 pr-10 text-[15px] text-ink",
-            "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent disabled:bg-bg disabled:text-muted",
+            "h-[52px] w-full appearance-none rounded-xl border bg-panel pl-[18px] pr-11 text-[15px] text-ink shadow-soft",
+            "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent disabled:bg-bg disabled:text-muted disabled:shadow-none",
             error ? "border-bad" : "border-line",
           )}
         >
@@ -58,12 +58,12 @@ export function Select({ label, value, onChange, options, placeholder, disabled,
               ))
             : options.map(opt)}
         </select>
-        <svg aria-hidden viewBox="0 0 24 24" className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg aria-hidden viewBox="0 0 24 24" className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-sub" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </div>
       {(error || hint) && (
-        <p id={`${sid}-msg`} className={cx("text-xs", error ? "text-bad" : "text-muted")}>
+        <p id={`${sid}-msg`} className={cx("text-[13px] leading-relaxed", error ? "font-medium text-bad" : "text-muted")}>
           {error ?? hint}
         </p>
       )}

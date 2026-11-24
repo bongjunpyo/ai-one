@@ -16,7 +16,9 @@ def test_counts_match_files(engine):
         assert stats["courses"] == 3320                                # 교과과정표 과목. 자유전공 3개(8과목)·계약학과 7개(387과목) 제외
         # 지정 교양필수(인성채플 · 성경과삶)는 이제 교양 교육과정표(DATA-05)에서 들어와 따로 넣을 것이 없다
         assert stats["required_courses"] == 0
-        assert _count(c, "courses") == stats["courses"] + stats["liberal_courses"] + stats["required_courses"]
+        assert _count(c, "courses") == (stats["courses"] + stats["liberal_courses"] + stats["required_courses"]
+                                        + stats["open_courses"])
+        assert stats["open_courses"] == 1000                           # 23과목 — 통합전공교과 16(전체 13 · 학과 전용 3) + 연극영상학과 일반선택 7, 2026 재학 일반 교육과정 75
         assert _count(c, "curricula") == 170
         assert _count(c, "dept_profiles") == 31
         assert _count(c, "certifications") == stats["certifications"]
@@ -60,7 +62,69 @@ def test_liberal_courses_loaded(engine):
 
 
 def _liberal_rows(c):
-    return c.execute(text("SELECT count(*) FROM courses WHERE competencies <> '{}'::jsonb")).scalar()
+    return c.execute(text("SELECT count(*) FROM courses WHERE liberal IS NOT NULL")).scalar()
+
+
+
+def test_liberal_unscheduled_without_exchange_or_other_program_courses(engine):
+    """C43 — 학점교류(2025 표, 다른 대학 개설)와 다른 과정 학생만 듣는 교양(컴퓨터활용기초)은 넣지 않는다.
+    교양표에서 온 교양에는 liberal {mandatory, remote, note}, 학과 교과과정표 과목은 null."""
+    load_all(engine)
+    with engine.connect() as c:
+        def unscheduled(dept, entry):
+            return {r[0]: r[1] for r in c.execute(text(
+                "SELECT co.name, co.liberal FROM courses co JOIN curricula k USING (curriculum_id) "
+                "WHERE k.dept_id=:d AND k.entry_year=:e AND co.category='교양' AND co.year IS NULL"), {"d": dept, "e": entry})}
+        itc24, itc26 = unscheduled("mjc-itc", 2024), unscheduled("mjc-itc", 2026)
+        # 11-09 조사: 114 → 101 · 75 → 74. 11-16: 2024 입학에 2024년에만 열린 교양 15과목(교양 시간표) → 116
+        assert (len(itc24), len(itc26), len(unscheduled("mjc-itc", 2025))) == (116, 74, 101)
+        assert itc24["건축과철학1"] == {"mandatory": False, "remote": True,
+                                    "note": "2024학년도 개설 과목 — 학점은 공개 자료에 없음"}
+        assert itc24["실용중국어"]["note"].startswith("2024학년도 1학기 개설 — 미래융합학부만")
+        assert "메타버스와미래사회" in itc24 and "메타버스와미래사회" not in itc26
+        assert itc26["디자인과생활"]["note"].startswith("서울지역 전문대학 간 학점교류")
+        assert "미술사" not in itc24 and "테마중국어" in itc24                # 2025 학점교류 · 2026은 본과정 공통 교양
+        assert "컴퓨터활용기초" not in itc26
+        assert itc26["성경과삶"] == {"mandatory": True, "remote": True, "note": None}
+        assert itc26["인성채플"] == {"mandatory": True, "remote": False, "note": None}
+        assert itc26["TOPIK한국어활용"] == {"mandatory": False, "remote": False, "note": "외국인 전용"}
+        assert itc26["생활영어"]["note"].startswith("2026학년도 1 · 2학기 폐강")
+        assert c.execute(text("SELECT co.liberal FROM courses co JOIN curricula k USING (curriculum_id) "
+                              "WHERE k.dept_id='mjc-itc' AND k.entry_year=2026 AND co.name='C언어I'")).scalar() is None
+
+def test_open_courses_and_table_fixes_loaded(engine):
+    """11-15 검증 — 통합전공교과(공개 표에 없음, jp 수강신청내역서 확인)는 일반선택 · 학기 미정으로.
+    교양건축 2과목은 1학점(2025 변경표 합계 칸 오기), 중국미디어콘텐츠는 한 과목."""
+    load_all(engine)
+    with engine.connect() as c:
+        def rows(dept, entry, where):
+            got = c.execute(text("SELECT co.name, co.credits, co.year, co.semester FROM courses co JOIN curricula k "
+                                  f"USING (curriculum_id) WHERE k.dept_id=:d AND k.entry_year=:e AND {where}"),
+                             {"d": dept, "e": entry}).all()
+            return sorted(tuple(r) for r in got)
+        opens = rows("mjc-itc", 2026, "co.category='일반선택'")
+        assert [tuple(r) for r in opens] == [
+            ("AI공학캡스톤디자인", 2, None, None), ("AI기반창업아이디어보호", 2, None, None), ("AI융합캡스톤디자인", 2, None, None),
+            ("AI창의캡스톤디자인", 2, None, None), ("AI프로그래밍기초", 3, None, None), ("AI활용앱개발", 2, None, None),
+            ("AI활용웹개발", 1, None, None), ("Ai와마케팅커뮤니케이션", 3, None, None), ("디자인씽킹", 2, None, None),
+            ("딥러닝", 3, None, None), ("진로설정동행세미나", 1, None, None), ("창업캡스톤디자인2", 3, None, None),
+            ("퍼스널컬러와AI활용스타일링", 3, None, None)]
+        assert len(rows("mjc-itc", 2024, "co.category='일반선택'")) == 13      # 3년제 — 2026 재학
+        # 11-17 수강신청 시스템 전체조회 — 학과 전용은 그 학과에만, 이름만 바뀐 과목 · 이미 전공인 과목은 겹쳐 넣지 않는다
+        acting = {r[0] for r in rows("mjc-acting", 2026, "co.category='일반선택'")}
+        assert {"공연창작융합캡스톤디자인실습Ⅱ", "공연창작융합캡스톤디자인실습Ⅳ"} <= acting and len(acting) == 22
+        assert {"발성과발음II", "연극개론II", "영상예술개론Ⅱ", "극장일반상식II", "세계연극사II", "영상제작실습II",
+                "영화제작실습II"} <= acting                                 # 교과과정표에 없는 연극영상학과 일반선택 7 (11-22)
+        assert "발성과발음II" not in {r[0] for r in rows("mjc-itc", 2026, "co.category='일반선택'")}
+        assert "AI지능형설계제작실습" in {r[0] for r in rows("mjc-mee", 2026, "co.category='일반선택'")}
+        assert "AI지능형설계제작실습" not in {r[0] for r in rows("mjc-mee", 2025, "co.category='일반선택'")}   # 지능형설계제작실습(2-2)
+        assert "딥러닝" not in {r[0] for r in rows("mjc-cee", 2025, "co.category='일반선택'")}                  # 이미 전공 과목
+        assert rows("mjc-sls", 2024, "co.category='일반선택'") == []            # 2년제 2024 입학 — 2026 재학 아님
+        assert rows("mjc-adv-itc", 2026, "co.category='일반선택'") == []
+        assert [tuple(r)[:2] for r in rows("mjc-sls", 2024, "co.name LIKE '교양건축과%'")] == [
+            ("교양건축과문화", 1), ("교양건축과안목", 1)]
+        assert [tuple(r) for r in rows("mjc-china", 2025, "co.name LIKE '중국미디어%'")] == [
+            ("중국미디어콘텐츠를통한협업능력", 2, 2, 1)]
 
 
 def test_grad_rules_by_program_from_school_principle(engine):
@@ -346,6 +410,31 @@ def test_reload_removes_departments_gone_from_files(engine):
         assert c.execute(text("SELECT count(*) FROM course_exam_subject_links WHERE course_id='mjc-gone-x'")).scalar() == 0
         assert c.execute(text("SELECT count(*) FROM users WHERE dept_id='mjc-kept'")).scalar() == 1
     assert stats["stale_depts_removed"] == 1 and stats["stale_depts_kept_for_users"] == 1
+
+
+def test_reload_removes_courses_gone_from_files(engine):
+    """파일에서 사라진 과목(교양표에서 뺀 학점교류 · 컴퓨터활용기초 등)은 지운다 (C43).
+    학생이 체크했거나 사람 확인 연결이 걸린 과목은 남기고 보고한다."""
+    load_all(engine)
+    with engine.begin() as c:
+        cid = c.execute(text("SELECT curriculum_id FROM curricula WHERE dept_id='mjc-itc' AND entry_year=2026")).scalar()
+        for x in ("gone", "checked", "human"):
+            c.execute(text("INSERT INTO courses (curriculum_id, course_id, name, year, semester, credits, category) "
+                           "VALUES (:c, :i, :n, NULL, NULL, 2, '교양')"), {"c": cid, "i": f"mjc-itc-old-{x}", "n": x})
+        uid = c.execute(text("INSERT INTO users (school_id, dept_id, email, entry_year, consent_privacy_at, "
+                             "password_hash) VALUES ('mjc','mjc-itc','t@mjc.ac.kr',2026, now(), 'x') "
+                             "RETURNING user_id")).scalar()
+        c.execute(text("INSERT INTO user_courses (user_id, course_id, status) VALUES (:u, 'mjc-itc-old-checked', "
+                       "'completed')"), {"u": uid})
+        sid = c.execute(text("SELECT subject_id FROM exam_subjects WHERE cert_id='qnet-2290' LIMIT 1")).scalar()
+        c.execute(text("INSERT INTO course_exam_subject_links (course_id, subject_id, strength, basis, evidence, "
+                       "confidence) VALUES ('mjc-itc-old-human', :s, 'support', 'human', '{}', 'confirmed')"),
+                  {"s": sid})
+    stats = load_all(engine)
+    with engine.connect() as c:
+        left = {r[0] for r in c.execute(text("SELECT course_id FROM courses WHERE course_id LIKE 'mjc-itc-old-%'"))}
+        assert left == {"mjc-itc-old-checked", "mjc-itc-old-human"}
+    assert stats["stale_courses_removed"] == 1 and stats["stale_courses_kept"] == 2
 
 
 def test_cert_ladders_loaded(engine):

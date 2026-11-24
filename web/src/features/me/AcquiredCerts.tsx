@@ -8,7 +8,7 @@ import type { CertPick } from "@/features/calendar/eventForm";
 import { sourceChip } from "@/features/certs/format";
 import { todayISO } from "@/lib/calendar";
 
-// Figma 08b 취득 자격증 (계획서 FE-10). 목록(이름 · '자기 기재' · 취득일) · 그 자리 2단계 삭제 · 카드 안에서 추가(PUT /me/certs/{id} status=acquired).
+// 시안 D5(C46) · Figma 08b 취득 자격증 (계획서 FE-10). 목록(이름 · '자기 기재' · 취득일) · 그 자리 2단계 삭제 · 카드 안에서 추가(PUT /me/certs/{id} status=acquired).
 // 증빙은 확인하지 않는다(제품 원칙 §3 — 사용자가 적은 값은 "자기 기재").
 const dot = (d: string) => d.replaceAll("-", ".");
 
@@ -21,8 +21,8 @@ export function AcquiredCerts() {
   const acquired = (certs.data ?? []).filter((c) => c.status === "acquired").sort((a, b) => (b.acquired_on ?? "").localeCompare(a.acquired_on ?? ""));
 
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-3 rounded-2xl border border-line bg-panel p-5 sm:p-6">
-      <h2 id={id} className="text-lg font-bold text-ink">
+    <section aria-labelledby={id} className="fd-box flex flex-col gap-3">
+      <h2 id={id} className="fd-h2">
         취득 자격증
       </h2>
       {certs.isPending ? (
@@ -34,7 +34,7 @@ export function AcquiredCerts() {
           자격증 목록을 불러오지 못했어요.
         </p>
       ) : (
-        <ul aria-label="취득 자격증 목록" className="flex flex-col divide-y divide-line">
+        <ul aria-label="취득 자격증 목록" className="flex flex-col divide-y divide-[#f0edf5]">
           {acquired.length === 0 && <li className="py-3 text-[13px] text-muted">아직 적은 자격증이 없어요.</li>}
           {acquired.map((c) =>
             confirm === c.cert.cert_id ? (
@@ -61,7 +61,7 @@ export function AcquiredCerts() {
       {adding ? (
         <AddCertForm existing={certs.data ?? []} onDone={() => setAdding(false)} />
       ) : (
-        <Button variant="secondary" size="sm" className="h-10" onClick={() => setAdding(true)}>
+        <Button variant="secondary" size="sm" className="mt-1 h-12 border-[1.5px] border-dashed border-[#c8bfe3] bg-[#fbfaff] text-accent! hover:border-accent" onClick={() => setAdding(true)}>
           + 취득 자격증 추가
         </Button>
       )}
@@ -71,19 +71,19 @@ export function AcquiredCerts() {
 
 function CertItem({ c, onDelete }: { c: UserCert; onDelete: () => void }) {
   return (
-    <li className="flex items-start gap-2 py-3">
+    <li className="flex items-start gap-2 py-3.5">
       <div className="min-w-0 flex-1">
-        <p className="flex flex-wrap items-center gap-1.5 text-sm font-bold text-ink">
+        <p className="flex flex-wrap items-center gap-2 text-base font-medium text-ink">
           {c.cert.name}
-          <span className="rounded bg-warn-soft px-1.5 text-[11px] font-bold text-warn">자기 기재</span>
+          <span className="fd-chip bg-bg text-sub">자기 기재</span>
         </p>
-        <p className="text-[12px] text-muted">{[c.acquired_on && `취득일 ${dot(c.acquired_on)}`, c.cert.grade, sourceChip(c.cert.source)].filter(Boolean).join(" · ")}</p>
+        <p className="mt-0.5 text-[13px] text-sub">{[c.acquired_on && `취득일 ${dot(c.acquired_on)}`, c.cert.grade, sourceChip(c.cert.source)].filter(Boolean).join(" · ")}</p>
       </div>
       <button
         type="button"
         onClick={onDelete}
         aria-label={`${c.cert.name} 삭제`}
-        className="grid size-8 shrink-0 place-items-center rounded-md text-muted hover:bg-bg hover:text-bad focus-visible:outline-2 focus-visible:outline-accent"
+        className="grid size-8 shrink-0 place-items-center rounded-full text-muted hover:bg-bg hover:text-bad focus-visible:outline-2 focus-visible:outline-accent"
       >
         <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" />
@@ -117,7 +117,7 @@ function AddCertForm({ existing, onDone }: { existing: UserCert[]; onDone: () =>
   }
 
   return (
-    <div role="group" aria-label="취득 자격증 추가" className="flex flex-col gap-3 rounded-xl bg-bg p-3">
+    <div role="group" aria-label="취득 자격증 추가" className="fd-inbox flex flex-col gap-3 p-4">
       <CertSearch value={cert} onChange={(c) => (setCert(c), setErrors((x) => ({ ...x, cert: undefined })))} error={errors.cert} allowFree={false} hint="이름 · 옛 이름으로 찾아요." />
       <Field id={dateId} label="취득일" hint="오늘보다 뒤는 고를 수 없어요." error={errors.date}>
         {(p) => <input {...p} type="date" value={date} max={today} onChange={(e) => (setDate(e.target.value), setErrors((x) => ({ ...x, date: undefined })))} />}

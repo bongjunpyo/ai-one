@@ -111,13 +111,13 @@ export function CodeStep({ email, resendAt, onResendAt, onVerified, onExpired, p
           aria-describedby={error || locked ? `${id}-msg` : undefined}
           className="absolute inset-0 z-10 size-full cursor-text opacity-0"
         />
-        <div aria-hidden className="grid grid-cols-6 gap-2">
+        <div aria-hidden className="grid grid-cols-6 gap-2 sm:gap-2.5">
           {Array.from({ length: LEN }, (_, i) => (
             <div
               key={i}
               className={cx(
-                "grid h-14 place-items-center rounded-lg border-[1.5px] bg-panel text-2xl font-bold text-ink",
-                invalid ? "border-bad" : focused && i === Math.min(code.length, LEN - 1) ? "border-accent" : "border-line",
+                "fd-num grid h-14 place-items-center rounded-[14px] border-[1.5px] bg-panel text-2xl font-bold text-ink shadow-soft sm:h-[66px] sm:text-[26px]",
+                invalid ? "border-bad ring-3 ring-bad/10" : focused && i === Math.min(code.length, LEN - 1) ? "border-accent ring-3 ring-accent/15" : "border-line",
                 locked && "bg-bg text-muted",
               )}
             >

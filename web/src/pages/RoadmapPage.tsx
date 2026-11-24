@@ -3,13 +3,14 @@ import { ApiError } from "@/api/client";
 import { useMe, usePatchMe, useRoadmap } from "@/api/queries";
 import type { Me } from "@/api/types";
 import { PageStatus } from "@/components/PageStatus";
+import { PageTop } from "@/components/PageTop";
 import { Button } from "@/components/ui/Button";
 import { DeptJobSelector } from "@/features/catalog/DeptJobSelector";
 import { useCatalogParams } from "@/features/catalog/useCatalogParams";
 import { CourseTable } from "@/features/roadmap/CourseTable";
 import { TermChips } from "@/features/roadmap/TermChips";
 
-// Figma 03a · 03b — 학기별 로드맵 (계획서 FE-06 · 명세 A3 · A5 · C13 · C31).
+// 시안 D2(C46) · Figma 03a · 03b — 학기별 로드맵 (계획서 FE-06 · 명세 A3 · A5 · C13 · C31).
 // 학과 과목 전부를 학기 칩으로 보여 주고, 고른 직무의 과목을 강조한다. 학기 칩 범위는 응답의 terms(C31)를 그대로 쓴다.
 const defaultTerm = (me: Me, mine: boolean) => (mine && me.cur_year && me.cur_semester ? `${me.cur_year}-${me.cur_semester}` : "1-1");
 
@@ -40,27 +41,27 @@ function Roadmap({ me }: { me: Me }) {
   const canSave = mine && myYear && !!job && job !== (me.target_job?.job_key ?? null);
 
   return (
-    <section className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 py-10">
-      <div>
-        <h1 className="text-[32px] font-bold leading-[1.4] text-ink">로드맵</h1>
-        <p className="mt-1 text-[15px] text-muted">학과와 희망 직무를 고르면 학기별로 들어야 할 과목을 보여드려요.</p>
-      </div>
-
-      <DeptJobSelector
-        me={me}
-        params={params}
-        resolvedYear={r?.entry_year}
-        extra={
-          r && (
-            <span className="mb-2 rounded-full bg-accent-soft px-3 py-1 text-[13px] font-bold text-accent">
-              {r.dept.years}년제 · {terms.length}학기
-            </span>
-          )
-        }
-      />
+    <>
+      <PageTop title="로드맵" desc="학과와 희망 직무를 고르면 학기별로 들어야 할 과목을 보여드려요.">
+        <div className="mt-6">
+          <DeptJobSelector
+            me={me}
+            params={params}
+            resolvedYear={r?.entry_year}
+            extra={
+              r && (
+                <span className="mb-2 inline-flex h-9 items-center rounded-full bg-lav px-4 text-sm font-bold text-navy">
+                  {r.dept.years}년제 · {terms.length}학기
+                </span>
+              )
+            }
+          />
+        </div>
+      </PageTop>
+      <div className="fd-wrap flex flex-col gap-6 pb-16 pt-8">
 
       {!mine && (
-        <div role="status" className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-accent-soft px-4 py-3 text-sm text-ink">
+        <div role="status" className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl bg-lav px-5 py-3.5 text-sm text-navy">
           <span>다른 학과를 보는 중이에요. 내 정보에는 저장되지 않아요.</span>
           <button type="button" onClick={() => set({ dept: null, year: null, job: null, term: null })} className="font-bold text-accent underline underline-offset-2">
             내 학과로 돌아가기
@@ -68,7 +69,7 @@ function Roadmap({ me }: { me: Me }) {
         </div>
       )}
       {(canSave || saved) && (
-        <div className="flex flex-wrap items-center gap-3 rounded-lg border border-line bg-panel px-4 py-3 text-sm">
+        <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-line-strong bg-panel px-5 py-3.5 text-sm shadow-box">
           {canSave ? (
             <>
               <span className="text-ink">이 직무를 내 직무로 저장하면 다음에 열 때도 이 직무로 보여요.</span>
@@ -95,10 +96,10 @@ function Roadmap({ me }: { me: Me }) {
         <PageStatus kind="error" onRetry={() => roadmap.refetch()} />
       ) : r && current ? (
         <>
-          <section className="rounded-2xl border border-line bg-panel p-5 sm:p-6">
-            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-lg font-bold text-ink">학기별 로드맵</h2>
-              <p className="text-[13px] text-muted">학기를 누르면 해당 학기 과목이 아래에 표시돼요</p>
+          <section className="fd-box">
+            <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="fd-h2">학기별 로드맵</h2>
+              <p className="text-sm text-sub">학기를 누르면 해당 학기 과목이 아래에 표시돼요</p>
             </div>
             <TermChips terms={terms} selected={current.term} withJob={!!r.job} onSelect={(t) => set({ term: t })} />
           </section>
@@ -112,6 +113,7 @@ function Roadmap({ me }: { me: Me }) {
           {r.unscheduled.length > 0 && <CourseTable title="학기 미정 과목" courses={r.unscheduled} empty="" />}
         </>
       ) : null}
-    </section>
+      </div>
+    </>
   );
 }

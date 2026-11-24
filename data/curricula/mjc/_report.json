@@ -90,6 +90,10 @@
       "reason": "excluded program: contract"
     }
   ],
+  "fixes": {
+    "applied": 5,
+    "unused": []
+  },
   "files": [
     {
       "file": "2026/advanced/요양보건관리전공_BF0000000678.pdf",

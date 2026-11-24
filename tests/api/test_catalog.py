@@ -98,10 +98,15 @@ def test_roadmap_3y_has_6_terms_in_order(client, me):
     assert [t["term"] for t in rm["terms"]] == ["1-1", "1-2", "2-1", "2-2", "3-1", "3-2"]
     assert rm["dept"]["dept_id"] == "mjc-itc" and rm["available_entry_years"] == [2024, 2025, 2026]
     assert rm["data_as_of"]["curriculum_title"] and rm["job"] is None
-    # 학기 미정 = 2026 교양 교육과정표의 공통 교양 75과목(DATA-05) — 지정 교양필수 두 과목(결정 13 · BE-09) 포함
-    names = {c["name"] for c in rm["unscheduled"]}
-    assert len(names) == 75 and {"성경과삶", "인성채플", "의사소통능력"} <= names
-    assert {c["category"] for c in rm["unscheduled"]} == {"교양"}
+    # 학기 미정 = 2026 교양 교육과정표의 공통 교양 75과목(DATA-05) − 컴퓨터활용기초(C43) = 74
+    # — 지정 교양필수 두 과목(결정 13 · BE-09) 포함
+    # + 통합전공교과 13과목(일반선택, jp 수강신청내역서 11-15 · 수강신청 시스템 전체조회 11-17 · 2026-1 교양 시간표)
+    names = {c["name"] for c in rm["unscheduled"] if c["category"] == "교양"}
+    assert len(names) == 74 and {"성경과삶", "인성채플", "의사소통능력"} <= names
+    assert {c["category"] for c in rm["unscheduled"]} == {"교양", "일반선택"}
+    opens = [c for c in rm["unscheduled"] if c["category"] == "일반선택"]
+    assert len(opens) == 13 and rm["unscheduled"][-13:] == opens and all(c["liberal"] is None for c in opens)
+    assert next(c for c in opens if c["name"] == "디자인씽킹")["offered_semesters"] == [2]
 
 
 def test_roadmap_advanced_1y_has_2_terms(client, me):
@@ -178,11 +183,31 @@ def test_roadmap_dept_has_required_fields(client, me):
 
 def test_roadmap_course_shape_and_order(client, me):
     rm = client.get(f"{D}/mjc-itc/roadmap").json()
-    keys = {"course_id", "name", "credits", "category", "session", "theory_hours", "practice_hours", "ncs",
-            "field_based", "talent_type", "job_match", "description", "my_status", "helps"}
+    keys = {"course_id", "name", "credits", "category", "session", "offered_semesters", "theory_hours", "practice_hours",
+            "ncs", "field_based", "talent_type", "job_match", "description", "my_status", "liberal", "helps"}
     order = {"전공": 0, "교양": 1, "일반선택": 2, "교직": 3}
     for t in rm["terms"]:
         assert all(set(c) == keys for c in t["courses"])
         ranks = [(order.get(c["category"], 9), c["name"]) for c in t["courses"]]
         assert ranks == sorted(ranks)
         assert t["credits"] == sum(c["credits"] or 0 for c in t["courses"])
+
+
+def test_roadmap_unscheduled_liberal_groups_in_order(client, me):
+    """C43 — 학기 미정 교양은 교양필수 → 대면 → 원격 → 교양표 밖 순, 같은 묶음은 이름순. 학점교류 · 다른 과정 전용은 없다."""
+    un = client.get(f"{D}/mjc-itc/roadmap").json()["unscheduled"]
+    order = {"전공": 0, "교양": 1, "일반선택": 2, "교직": 3}
+
+    def group(c):
+        lib = c["liberal"]
+        return 3 if lib is None else 0 if lib["mandatory"] else 2 if lib["remote"] else 1
+    ranks = [(order.get(c["category"], 9), group(c) if c["category"] == "교양" else 0, c["name"]) for c in un]
+    assert ranks == sorted(ranks)
+    assert [c["name"] for c in un[:2]] == ["성경과삶", "인성채플"]
+    names = {c["name"]: c for c in un}
+    assert "컴퓨터활용기초" not in names and sum(c["category"] == "교양" for c in un) == 74
+    assert names["TOPIK한국어활용"]["liberal"]["note"] == "외국인 전용"
+    assert names["테마중국어"]["liberal"]["note"].startswith("수강신청 묶음 이름 「생활중국어Ⅰ」(2과목 · 2학점)")   # C45 ⑤
+    assert not any("활용능력Ⅰ" in c["name"] or "생활중국어Ⅰ" in c["name"] for c in un)        # 묶음은 과목으로 넣지 않는다
+    assert all(set(c["offered_semesters"]) <= {1, 2} for c in un)
+    assert names["취업전략과사회진출"]["offered_semesters"] == [2]

@@ -1,0 +1,61 @@
+{
+  "_about": "명지 학과 교과과정표(PDF) 원본의 오기를 바로잡는다 — 과목명(name) · 학점(credits)만. 사람이 다른 연도 교과과정표 · 학과 홈페이지 · 교육부 자료와 대조해 근거(_evidence)를 적은 것만 넣는다. (dept_id, entry_year, year, semester, name)이 표의 한 행과 맞지 않으면 pipeline.run mjc-curricula가 멈춘다. 바로잡은 교육과정 파일에는 fixes가 남는다.",
+  "_checked_at": "2026-11-16",
+  "fixes": [
+    {
+      "dept_id": "mjc-sileum",
+      "entry_year": 2024,
+      "year": 2,
+      "semester": 1,
+      "name": "Ensemble II",
+      "set": {
+        "name": "Ensemble III"
+      },
+      "_evidence": "2024학년도 교과과정표(실용음악과, BD0000000453)는 1-2 · 2-1 · 2-2에 모두 「Ensemble II」. 2025(BD0000000517) · 2026(BD0000000587) 교과과정표는 같은 자리(학점 2 · 실습 2)에 Ensemble II · III · IV (11-16 jp 확인)"
+    },
+    {
+      "dept_id": "mjc-sileum",
+      "entry_year": 2024,
+      "year": 2,
+      "semester": 2,
+      "name": "Ensemble II",
+      "set": {
+        "name": "Ensemble IV"
+      },
+      "_evidence": "2024학년도 교과과정표(실용음악과, BD0000000453)는 1-2 · 2-1 · 2-2에 모두 「Ensemble II」. 2025(BD0000000517) · 2026(BD0000000587) 교과과정표는 같은 자리(학점 2 · 실습 2)에 Ensemble II · III · IV (11-16 jp 확인)"
+    },
+    {
+      "dept_id": "mjc-sileum",
+      "entry_year": 2025,
+      "year": 1,
+      "semester": 2,
+      "name": "시창 〮 청음 I",
+      "set": {
+        "name": "시창 〮 청음 II"
+      },
+      "_evidence": "2025학년도 교과과정표(실용음악과, BD0000000517)는 1-1 · 1-2에 모두 「시창 · 청음 I」. 2024(BD0000000453) · 2026(BD0000000587) 교과과정표는 1-2가 「시창 · 청음 II」(학점 3 · 이론 2 · 실습 1 같음) (11-16 jp 확인)"
+    },
+    {
+      "dept_id": "mjc-cse",
+      "entry_year": 2026,
+      "year": 3,
+      "semester": 1,
+      "name": "보안시스템운영 및 실습",
+      "set": {
+        "credits": 3
+      },
+      "_evidence": "2026학년도 교과과정표(컴퓨터보안공학과, BD0000000557) 3-1에서 보안시스템운영 및 실습 1학점(이론 1 · 실습 2) · 취창업실무 3학점(이론 0 · 실습 1) — 두 행의 학점이 서로 바뀜. 학과 홈페이지 교과과정(cse.mjc.ac.kr menu_idx=2127): 보안시스템운영 및 실습 3학점(이론 1 · 실습 2) · 취창업실무 1학점. 2025 교과과정표(BD0000000498)와 교육부 교과목해설 데이터도 취창업실무 1학점 (11-16 jp 확인)"
+    },
+    {
+      "dept_id": "mjc-cse",
+      "entry_year": 2026,
+      "year": 3,
+      "semester": 1,
+      "name": "취창업실무",
+      "set": {
+        "credits": 1
+      },
+      "_evidence": "2026학년도 교과과정표(컴퓨터보안공학과, BD0000000557) 3-1에서 보안시스템운영 및 실습 1학점(이론 1 · 실습 2) · 취창업실무 3학점(이론 0 · 실습 1) — 두 행의 학점이 서로 바뀜. 학과 홈페이지 교과과정(cse.mjc.ac.kr menu_idx=2127): 보안시스템운영 및 실습 3학점(이론 1 · 실습 2) · 취창업실무 1학점. 2025 교과과정표(BD0000000498)와 교육부 교과목해설 데이터도 취창업실무 1학점 (11-16 jp 확인)"
+    }
+  ]
+}

@@ -27,7 +27,8 @@ const SERVER_PHOTO_ERROR: Record<string, string> = {
 
 const sizeText = (bytes: number) => (bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)}MB` : `${Math.max(1, Math.round(bytes / 1024))}KB`);
 
-export function VerifyForm({ schoolName, retry }: { schoolName: string; retry: boolean }) {
+/** policy=false면 '사진은 이렇게 다뤄요'를 그리지 않는다 — 시안 D는 오른쪽 연보라 칸에 따로 둔다 */
+export function VerifyForm({ schoolName, retry, policy = true }: { schoolName: string; retry: boolean; policy?: boolean }) {
   const submit = useSubmitVerification();
   const qc = useQueryClient();
   const [docType, setDocType] = useState<DocType>("student_card");
@@ -83,14 +84,14 @@ export function VerifyForm({ schoolName, retry }: { schoolName: string; retry: b
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
       <fieldset className="flex flex-col gap-1.5">
-        <legend className="mb-1.5 text-[13px] font-medium text-muted">서류 종류</legend>
+        <legend className="mb-2 text-sm font-bold text-navy">서류 종류</legend>
         <div className="grid grid-cols-3 gap-2">
           {DOC_TYPES.map((d) => (
             <label
               key={d.value}
               className={cx(
-                "flex h-10 cursor-pointer items-center justify-center rounded-lg text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-accent",
-                docType === d.value ? "border-[1.5px] border-accent bg-accent-soft font-bold text-accent" : "border border-line bg-panel font-medium text-ink hover:bg-bg",
+                "flex h-12 cursor-pointer items-center justify-center rounded-xl text-[15px] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-accent",
+                docType === d.value ? "border-2 border-accent bg-[#f6f3ff] font-bold text-accent" : "border border-line bg-panel font-medium text-sub hover:border-accent/50",
               )}
             >
               <input type="radio" name="doc_type" value={d.value} checked={docType === d.value} onChange={() => setDocType(d.value)} className="sr-only" />
@@ -114,7 +115,7 @@ export function VerifyForm({ schoolName, retry }: { schoolName: string; retry: b
       </Field>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={fileId} className="text-[13px] font-medium text-muted">
+        <label htmlFor={fileId} className="text-sm font-bold text-navy">
           서류 사진
         </label>
         <input
@@ -130,7 +131,7 @@ export function VerifyForm({ schoolName, retry }: { schoolName: string; retry: b
           }}
         />
         {file ? (
-          <div className={cx("flex items-center gap-3.5 rounded-lg bg-panel p-3", photoError ? "border-[1.5px] border-bad" : "border border-line")}>
+          <div className={cx("flex items-center gap-3.5 rounded-2xl bg-panel p-3.5", photoError ? "border-[1.5px] border-[#f1b8bb]" : "border border-line")}>
             <span className="grid h-12 w-[76px] shrink-0 place-items-center overflow-hidden rounded-md border border-line bg-bg text-muted">
               {preview ? <img src={preview} alt="" className="size-full object-cover" /> : <Icon name="camera" className="size-5" />}
             </span>
@@ -138,31 +139,31 @@ export function VerifyForm({ schoolName, retry }: { schoolName: string; retry: b
               <span className="truncate text-sm font-medium text-ink">{file.name}</span>
               <span className="text-xs text-muted">{sizeText(file.size)}</span>
             </span>
-            <label htmlFor={fileId} className="shrink-0 cursor-pointer text-[13px] text-muted underline underline-offset-2 hover:text-ink">
+            <label htmlFor={fileId} className="shrink-0 cursor-pointer text-[13px] font-medium text-accent underline underline-offset-[3px] hover:text-navy">
               다시 고르기
             </label>
           </div>
         ) : (
           <label
             htmlFor={fileId}
-            className="flex h-[132px] cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-[1.5px] border-dashed border-line bg-bg text-center hover:border-accent/50"
+            className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-[1.5px] border-dashed border-[#c8bfe3] bg-[#fbfaff] px-5 py-[30px] text-center hover:border-accent"
           >
-            <span className="grid size-10 place-items-center rounded-full bg-accent-soft text-accent">
-              <Icon name="camera" className="size-5" />
+            <span className="grid size-[54px] place-items-center rounded-full bg-lav text-accent">
+              <Icon name="camera" className="size-[26px]" />
             </span>
-            <span className="text-sm font-bold text-ink">사진 찍기 또는 앨범에서 고르기</span>
+            <span className="text-base font-bold text-accent">사진 찍기 또는 앨범에서 고르기</span>
             <span className="text-xs text-muted">JPEG · PNG · 10MB 이하 · 1장</span>
           </label>
         )}
-        <p id={`${fileId}-msg`} className={cx("text-xs leading-[1.5]", photoError ? "text-bad" : "text-muted")}>
+        <p id={`${fileId}-msg`} className={cx("text-[13px] leading-[1.5]", photoError ? "rounded-2xl bg-bad-soft px-4 py-3 text-[14.5px] font-medium text-[#9b2c30]" : "text-muted")}>
           {photoError ?? PHOTO_HINT[docType]}
         </p>
       </div>
 
-      <PhotoPolicy />
+      {policy && <PhotoPolicy />}
 
       {alert && (
-        <p role="alert" className="rounded-lg bg-bad-soft px-3.5 py-2.5 text-sm text-bad">
+        <p role="alert" className="rounded-2xl bg-bad-soft px-4 py-3 text-sm text-bad">
           {alert}
         </p>
       )}

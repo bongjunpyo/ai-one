@@ -26,7 +26,7 @@ const open = async (path = "/me?tab=progress") => {
   const user = userEvent.setup();
   const view = renderRoute(path, { me: meOf(db.users[0]) });
   await screen.findByRole("list", { name: "졸업요건 항목" });
-  await screen.findByRole("group", { name: "1-1 과목" });
+  await screen.findByRole("group", { name: "2-1 과목" }); // 시안 D5 학기 탭 — 처음엔 지금 학기
   return { user, ...view };
 };
 const grad = () => within(screen.getByRole("list", { name: "졸업요건 항목" }));
@@ -36,22 +36,23 @@ const course = (name: string) => screen.getByRole("checkbox", { name: new RegExp
 describe("졸업요건 진행률", () => {
   test("판정 항목은 수 · 남은 양, 총 졸업학점은 막대 없이 글로만('안내만' 꼬리표 없음 — dj 11-04)", async () => {
     await open();
-    expect(grad().getByText("전공 학점").closest("li")).toHaveTextContent("27 / 6639학점 남음");
-    expect(grad().getByText(/지정 교양필수/).closest("li")).toHaveTextContent("0 / 33학점 남음");
+    expect(grad().getByText("전공 학점").closest("li")).toHaveTextContent("27 / 66학점39학점 남음");
+    expect(grad().getByText(/지정 교양필수/).closest("li")).toHaveTextContent("0 / 3학점3학점 남음");
     expect(grad().getByText(/지정 교양필수/).closest("li")).not.toHaveTextContent("체크할 수 없어요");
-    expect(grad().getByText("이수 학기").closest("li")).toHaveTextContent("2 / 64학기 남음");
+    expect(grad().getByText("이수 학기").closest("li")).toHaveTextContent("2 / 6학기4학기 남음");
     expect(screen.getByText("총 졸업학점").closest("p")).toHaveTextContent(/^총 졸업학점 — 110학점/);
-    expect(screen.getByRole("heading", { name: "졸업요건" }).closest("section")).not.toHaveTextContent("안내만");
+    expect(screen.getByRole("heading", { name: "졸업요건 진행률" }).closest("section")).not.toHaveTextContent("안내만");
     expect(screen.queryByText(/학교 공식 졸업사정이 아니에요/)).toBeNull(); // 화면 아래 안내 줄은 뺐다(dj 10-30)
   });
 
   test("지정 교양필수(인성채플 · 성경과삶)는 '학기 미정'에서 체크 → 3 / 3 충족, 이수 학기에는 안 센다 (결정 13)", async () => {
     const { user } = await open();
+    await user.click(screen.getByRole("tab", { name: /^학기 미정/ }));
     const extra = within(screen.getByRole("group", { name: "학기 미정 과목" }));
     await user.click(extra.getByRole("checkbox", { name: /^인성채플/ }));
     await user.click(extra.getByRole("checkbox", { name: /^성경과삶/ }));
     await user.click(screen.getByRole("button", { name: "저장" }));
-    await waitFor(() => expect(grad().getByText(/지정 교양필수/).closest("li")).toHaveTextContent("3 / 3충족"));
+    await waitFor(() => expect(grad().getByText(/지정 교양필수/).closest("li")).toHaveTextContent("3 / 3학점충족"));
     expect(grad().getByText(/지정 교양필수/).closest("li")).not.toHaveTextContent("✓"); // ✓ 없이 (C36)
     expect(grad().getByText("이수 학기").closest("li")).toHaveTextContent("2 / 6");
   });

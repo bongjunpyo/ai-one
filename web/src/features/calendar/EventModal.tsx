@@ -117,11 +117,11 @@ export function EventModal(props: Props) {
       <form onSubmit={submit} noValidate className="flex flex-col gap-4">
         {edit ? (
           <p className="text-[13px] text-muted">
-            <span className={cx("mr-1.5 rounded px-1.5 py-0.5 text-[11px] font-bold", cert ? "bg-accent-soft text-accent" : "bg-project-soft text-project")}>{cert ? "자격증 일정" : "프로젝트 일정"}</span>
+            <span className={cx("fd-chip mr-1.5", cert ? "bg-accent-soft text-accent" : "bg-project-soft text-project")}>{cert ? "자격증 일정" : "프로젝트 일정"}</span>
             종류는 바꿀 수 없어요. 바꾸려면 지우고 새로 만들어 주세요.
           </p>
         ) : (
-          <div role="radiogroup" aria-labelledby={kindId} className="grid grid-cols-2 gap-1 rounded-[10px] border border-line bg-bg p-1 text-[13px]">
+          <div role="radiogroup" aria-labelledby={kindId} className="fd-seg self-start">
             <span id={kindId} className="sr-only">
               종류
             </span>
@@ -133,8 +133,8 @@ export function EventModal(props: Props) {
                 aria-checked={form.kind === k}
                 onClick={() => (setForm((f) => ({ ...f, kind: k })), setErrors({}))}
                 className={cx(
-                  "rounded-lg py-1.5 focus-visible:outline-2 focus-visible:outline-accent",
-                  form.kind === k ? cx("bg-panel font-bold shadow-sm", k === "project" ? "text-project" : "text-ink") : "text-muted hover:text-ink",
+                  "min-w-[88px] justify-center focus-visible:outline-2 focus-visible:outline-accent",
+                  form.kind !== k && "hover:text-ink",
                 )}
               >
                 {k === "cert" ? "자격증" : "프로젝트"}
@@ -242,13 +242,13 @@ const errKey = (k: string) => (k === "start" || k === "end" ? "period" : k);
 function PeriodField({ label, form, onChange, hint, error }: { label: string; form: Form; onChange: (w: "start" | "end", v: string) => void; hint?: string; error?: string }) {
   const msgId = useId();
   const cls = cx(
-    "h-11 w-full min-w-0 rounded-lg border bg-panel px-3 text-[15px] min-[420px]:flex-1 text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent",
+    "h-[52px] w-full min-w-0 rounded-xl border bg-panel px-4 text-[15px] min-[420px]:flex-1 text-ink shadow-soft focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent",
     error ? "border-bad" : "border-line",
   );
   const a11y = { "aria-invalid": error ? true : undefined, "aria-describedby": hint || error ? msgId : undefined };
   return (
     <fieldset className="flex flex-col gap-1.5">
-      <legend className="mb-1.5 text-[13px] font-medium text-muted">{label}</legend>
+      <legend className="mb-2 text-sm font-bold text-navy">{label}</legend>
       {/* 날짜 칸은 브라우저가 정한 최소 폭이 있어 좁은 화면(420px 미만)에서는 위아래로 */}
       <div className="flex flex-col gap-2 min-[420px]:flex-row min-[420px]:items-center">
         <input type="date" aria-label={`${label} 시작`} value={form.start} onChange={(e) => onChange("start", e.target.value)} className={cls} {...a11y} />
@@ -258,7 +258,7 @@ function PeriodField({ label, form, onChange, hint, error }: { label: string; fo
         <input type="date" aria-label={`${label} 끝`} value={form.end} min={form.start || undefined} onChange={(e) => onChange("end", e.target.value)} className={cls} {...a11y} />
       </div>
       {(error || hint) && (
-        <p id={msgId} className={cx("text-xs", error ? "text-bad" : "text-muted")}>
+        <p id={msgId} className={cx("text-[13px]", error ? "font-medium text-bad" : "text-muted")}>
           {error ?? hint}
         </p>
       )}
@@ -270,8 +270,8 @@ function MemoField({ value, onChange }: { value: string; onChange: (v: string) =
   const id = useId();
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="flex justify-between text-[13px] font-medium text-muted">
-        메모 (선택)<span className="font-normal tabular-nums">{value.length} / 500</span>
+      <label htmlFor={id} className="flex justify-between text-sm font-bold text-navy">
+        메모 (선택)<span className="fd-num text-[12.5px] font-medium text-faint">{value.length} / 500</span>
       </label>
       <textarea
         id={id}
@@ -279,7 +279,7 @@ function MemoField({ value, onChange }: { value: string; onChange: (v: string) =
         maxLength={500}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="resize-none rounded-lg border border-line bg-panel px-3.5 py-2.5 text-[15px] text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
+        className="min-h-[88px] resize-none rounded-xl border border-line bg-panel px-4 py-3 text-[15px] text-ink shadow-soft focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
       />
     </div>
   );
