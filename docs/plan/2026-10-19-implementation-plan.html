@@ -1009,7 +1009,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li><code>pipeline.run mjc-notices [--since YYYY-MM-DD]</code> → <code>data/notices/mjc/notices.json</code>, <code>schedule.json</code>.</li>
 <li>테스트 <code>tests/test_mjc_notices.py</code> + fixtures <code>tests/fixtures/mjc/notice_list_p1.html</code> · <code>notice_view.html</code> · <code>schedule.html</code>(한 번 저장).</li>
 </ul></dd>
-<dt>완료 기준</dt><dd>최근 180일 공지 적재 파일 생성, 테스트 통과. 커밋 <code>feat(pipeline): DATA-02 명지 공지·학사공지·학사일정 수집</code>. 수집은 수동(시연 전날 1회).</dd>
+<dt>완료 기준</dt><dd>최근 180일 공지 적재 파일 생성, 테스트 통과. 커밋 <code>feat(pipeline): DATA-02 명지 공지·학사공지·학사일정 수집</code>. 수집은 수동(시연 전날 1회). <b>errata 11-24</b>: <code>notices.json</code>(공지 본문)은 Git에 올리지 않는다 — 본문에 사람 이름이 나올 수 있고 저장소를 공개하기 때문(.gitignore). <code>schedule.json</code> · <code>_report.json</code>만 커밋하고, Pi에서는 <code>pipeline.run mjc-notices</code>를 직접 돌린 뒤 <code>pipeline.load</code>. 학사일정은 화면이 POST가 아니라 <code>?year=&amp;hakgi=</code> GET. 11-24 수집: 공지 114(공지사항 76 · 학사공지 38, 2026-05-28 이후 + 고정 공지 13) · 학사일정 51 · 본문이 그림뿐이라 글자가 50자 미만인 공지 25.</dd>
 </dl></section>
 
 <section class="task st-part" id="BE-11" data-status="part" data-phase="7" data-phase-name="Phase 7 — 학교 공지 · 학사일정 챗봇 (C8)" data-phase-range="11-23 월 ~ 12-03 목" data-est-jp="2.5" data-est-dj="0" data-left-jp="2" data-left-dj="0">

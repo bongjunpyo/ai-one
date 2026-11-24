@@ -24,7 +24,7 @@ from pipeline.env import load_env
 from pipeline.ladders import build_ladders, certs_from_entries, gisa_for_advanced
 from pipeline.profiles import cert_report, is_advanced, is_excluded_page, link_profiles, referenced_certs
 from pipeline import liberal
-from pipeline.sources import kdata, mjc_board, mjc_faculty, mjc_liberal, qnet, toeic
+from pipeline.sources import kdata, mjc_board, mjc_faculty, mjc_liberal, mjc_notices, qnet, toeic
 from pipeline.sources.mjc_curricula import build_curriculum, dept_id_for
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -198,6 +198,23 @@ def step_mjc_curricula(a) -> None:
 def step_mjc_liberal_board(a) -> None:
     m = mjc_liberal.crawl(Path(a.out))
     print(f"교양표 {len(m['posts'])}개 · 교과목 소개 저장 → {a.out}/manifest.json")
+
+
+def step_mjc_notices(a) -> None:
+    """공지사항 · 학사공지(최근 --days일) + 학사일정 → data/notices/mjc/ (DATA-02). 시연 전에 사람이 한 번 돌린다."""
+    from datetime import date, timedelta
+    today = date.today()
+    since = date.fromisoformat(a.since) if a.since else today - timedelta(days=a.days)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    notices = mjc_notices.collect(mjc_notices.BOARDS, since, Path(a.raw))
+    schedule = mjc_notices.collect_schedule([(y, h) for y in a.years or [today.year] for h in (1, 2)])
+    stamp = {"fetched_at": today.isoformat(), "since": since.isoformat()}
+    (out / "notices.json").write_text(json.dumps({**stamp, "notices": notices}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (out / "schedule.json").write_text(json.dumps({**stamp, "schedule": schedule}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    rep = {**stamp, **mjc_notices.report(notices, schedule)}
+    (out / "_report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(" · ".join(f"{k} {v}" for k, v in rep.items()))
 
 
 def step_mjc_liberal(a) -> None:
@@ -505,9 +522,15 @@ def main(argv: list[str] | None = None) -> None:
     lv.add_argument("--limits", default=str(ROOT / "data/dict/mjc_liberal_limits.json"))     # C43 제외 · 안내
     lv.add_argument("--timetable", default=str(ROOT / "data/dict/mjc_liberal_timetable.json"))   # 교양표 없는 해의 시간표 과목
     lv.add_argument("--out", default=str(ROOT / "data/liberal"))
+    nt = sub.add_parser("mjc-notices", help="명지 공지사항 · 학사공지 · 학사일정 → data/notices/mjc/ (DATA-02)")
+    nt.add_argument("--since", help="이 날짜 이후 글 (YYYY-MM-DD). 없으면 --days")
+    nt.add_argument("--days", type=int, default=180)
+    nt.add_argument("--years", type=int, nargs="*", help="학사일정 학년도 (기본: 올해)")
+    nt.add_argument("--out", default=str(ROOT / "data/notices/mjc"))
+    nt.add_argument("--raw", default=str(ROOT / "data/raw/mjc/notices"))
     a = p.parse_args(argv)
     load_env(ROOT / ".env")
-    step = {"mjc-board": step_mjc_board, "mjc-curricula": step_mjc_curricula, "mjc-liberal-board": step_mjc_liberal_board, "mjc-liberal": step_mjc_liberal, "mjc-faculty": step_mjc_faculty, "links": step_links, "ncs": step_ncs, "moe-descriptions": step_moe_descriptions, "qnet-criteria": step_qnet_criteria, "qnet-eligibility": step_qnet_eligibility, "qnet-list": step_qnet_list, "qnet-info": step_qnet_info, "qnet-schedule-certs": step_qnet_schedule_certs, "qnet-schedule": step_qnet_schedule, "kdata-schedule": step_kdata_schedule, "toeic-schedule": step_toeic_schedule}[a.step]
+    step = {"mjc-notices": step_mjc_notices, "mjc-board": step_mjc_board, "mjc-curricula": step_mjc_curricula, "mjc-liberal-board": step_mjc_liberal_board, "mjc-liberal": step_mjc_liberal, "mjc-faculty": step_mjc_faculty, "links": step_links, "ncs": step_ncs, "moe-descriptions": step_moe_descriptions, "qnet-criteria": step_qnet_criteria, "qnet-eligibility": step_qnet_eligibility, "qnet-list": step_qnet_list, "qnet-info": step_qnet_info, "qnet-schedule-certs": step_qnet_schedule_certs, "qnet-schedule": step_qnet_schedule, "kdata-schedule": step_kdata_schedule, "toeic-schedule": step_toeic_schedule}[a.step]
     try:
         step(a)
     except qnet.QnetError as e:
