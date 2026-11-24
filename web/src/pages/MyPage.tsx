@@ -82,7 +82,7 @@ export function MyPage() {
                 {badge && (
                   <span
                     aria-label={`대기 ${pendingCount}건`}
-                    className={cx("fd-num ml-1.5 rounded-full px-1.5 py-px align-[2px] text-[11px] font-bold", on ? "bg-accent text-white" : "bg-warn-soft text-warn")}
+                    className="fd-num ml-1.5 inline-grid h-[22px] min-w-[22px] place-items-center rounded-full bg-accent px-1.5 align-[2px] text-xs font-bold text-white"
                   >
                     {pendingCount}
                   </span>

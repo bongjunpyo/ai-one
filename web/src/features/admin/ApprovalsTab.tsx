@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { cx } from "@/lib/cx";
 import { docLabel, formatDateTime, Icon } from "@/features/verify/shared";
 
-// FE-14 마이페이지 관리자 '로그인 승인' 탭 (C35 · C40, 시안 a2 · a3). 승인 = 가입 승인 — 승인 전 학생은 서류 인증 화면만 쓴다.
+// FE-14 마이페이지 관리자 '로그인 승인' 탭 (C35 · C40, 시안 a2 · a3 → 시안 D A2(C46)). 승인 = 가입 승인 — 승인 전 학생은 서류 인증 화면만 쓴다.
 // 서류 글자 확인(학교 · 이름 일치)은 참고만, 결정은 관리자가 한다(제품 원칙 1).
 
 type Status = AdminVerification["status"];
@@ -26,7 +26,7 @@ const REASON_CHIPS = ["사진이 흐려요", "학교 이름이 안 보여요", "
 const MAX_REASON = 200;
 
 function Match({ ok, label }: { ok: boolean; label: string }) {
-  return <span className={cx("rounded px-1.5 py-0.5 text-[11px] font-bold", ok ? "bg-good-soft text-good" : "bg-bad-soft text-bad")}>{`${label} ${ok ? "일치" : "불일치"}`}</span>;
+  return <span className={cx("fd-chip", ok ? "bg-good-soft text-good" : "bg-bad-soft text-bad")}>{`${label} ${ok ? "일치" : "불일치"}`}</span>;
 }
 
 export function ApprovalsTab() {
@@ -39,83 +39,82 @@ export function ApprovalsTab() {
   const selected = items.find((v) => v.verification_id === selectedId) ?? items[0] ?? null;
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[1fr_440px]">
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div role="group" aria-label="요청 상태" className="flex gap-1 rounded-lg bg-panel p-1 ring-1 ring-line">
-            {FILTERS.map((f) => (
-              <button
-                key={f.key}
-                type="button"
-                aria-pressed={f.key === status}
-                onClick={() => {
-                  setStatus(f.key);
-                  setSelectedId(null);
-                  setDone(null);
-                }}
-                className={cx(
-                  "rounded-md px-3 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-accent",
-                  f.key === status ? "bg-accent font-bold text-white" : "font-medium text-muted hover:text-ink",
-                )}
-              >
-                {f.label}
-                {f.key === "pending" && pendingCount ? ` ${pendingCount}` : ""}
-              </button>
-            ))}
-          </div>
-          <span className="text-[13px] text-muted">먼저 낸 것이 위 · 승인 전에는 학생이 서비스를 못 써요</span>
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div role="group" aria-label="요청 상태" className="fd-seg">
+          {FILTERS.map((f) => (
+            <button
+              key={f.key}
+              type="button"
+              aria-pressed={f.key === status}
+              onClick={() => {
+                setStatus(f.key);
+                setSelectedId(null);
+                setDone(null);
+              }}
+              className={cx("focus-visible:outline-2 focus-visible:outline-accent", f.key !== status && "hover:text-accent")}
+            >
+              {f.label}
+              {f.key === "pending" && pendingCount ? <span className="fd-num ml-1">{pendingCount}</span> : null}
+            </button>
+          ))}
         </div>
-        {done && (
-          <p role="status" className="rounded-lg bg-good-soft px-3.5 py-2.5 text-sm font-medium text-good">
-            {done}
-          </p>
-        )}
-        {list.isPending ? (
-          <p className="text-sm text-muted">불러오는 중이에요</p>
-        ) : list.isError ? (
-          <p role="alert" className="text-sm text-muted">
-            요청 목록을 불러오지 못했어요.
-          </p>
-        ) : items.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-line px-4 py-8 text-center text-sm text-muted">
-            {status === "pending" ? "기다리는 요청이 없어요." : status === "approved" ? "승인한 요청이 없어요." : "반려한 요청이 없어요."}
-          </p>
-        ) : (
-          <ul aria-label="인증 요청" className="flex flex-col gap-2.5">
-            {items.map((v) => {
-              const on = v.verification_id === selected?.verification_id;
-              return (
-                <li key={v.verification_id}>
-                  <button
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() => setSelectedId(v.verification_id)}
-                    className={cx(
-                      "flex w-full flex-col gap-2 rounded-xl border bg-panel px-4 py-3.5 text-left focus-visible:outline-2 focus-visible:outline-accent",
-                      on ? "border-[1.5px] border-accent" : "border-line hover:border-accent/60",
-                    )}
-                  >
-                    <span className="flex items-center justify-between gap-2">
-                      <b className="text-[15px] font-bold text-ink">{v.claimed_name}</b>
-                      <span className="text-[13px] text-muted">
-                        #{v.verification_id} · {formatDateTime(v.created_at)}
-                      </span>
-                    </span>
-                    <span className="text-sm text-muted">
-                      {v.email} · {docLabel(v.doc_type)}
-                    </span>
-                    <span className="flex gap-1.5">
-                      <Match ok={v.school_match} label="학교" />
-                      <Match ok={v.name_match} label="이름" />
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        )}
+        <span className="text-sm text-sub">먼저 낸 것이 위 · 승인 전에는 학생이 서비스를 못 써요</span>
       </div>
-      {selected && <Detail key={selected.verification_id} v={selected} onDone={setDone} />}
+      <div className="grid items-start gap-6 lg:grid-cols-[420px_minmax(0,1fr)]">
+        <div className="flex flex-col gap-3">
+          {done && (
+            <p role="status" className="rounded-[14px] bg-good-soft px-4 py-3 text-sm font-medium text-good">
+              {done}
+            </p>
+          )}
+          {list.isPending ? (
+            <p className="text-sm text-muted">불러오는 중이에요</p>
+          ) : list.isError ? (
+            <p role="alert" className="text-sm text-muted">
+              요청 목록을 불러오지 못했어요.
+            </p>
+          ) : items.length === 0 ? (
+            <p className="rounded-[20px] border border-dashed border-line-strong bg-panel px-4 py-10 text-center text-sm text-muted">
+              {status === "pending" ? "기다리는 요청이 없어요." : status === "approved" ? "승인한 요청이 없어요." : "반려한 요청이 없어요."}
+            </p>
+          ) : (
+            <ul aria-label="인증 요청" className="flex flex-col gap-3">
+              {items.map((v) => {
+                const on = v.verification_id === selected?.verification_id;
+                return (
+                  <li key={v.verification_id}>
+                    <button
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => setSelectedId(v.verification_id)}
+                      className={cx(
+                        "flex w-full flex-col gap-1.5 rounded-[20px] px-5 py-[18px] text-left focus-visible:outline-2 focus-visible:outline-accent",
+                        on ? "border-2 border-accent bg-sky-1 shadow-[0_12px_30px_rgba(91,63,209,0.14)]" : "border border-line-strong bg-panel shadow-[0_6px_20px_rgba(74,32,121,0.05)] hover:border-accent/60",
+                      )}
+                    >
+                      <span className="flex items-center justify-between gap-2">
+                        <b className="text-[17px] font-bold text-ink">{v.claimed_name}</b>
+                        <span className="fd-num text-[13px] font-medium text-muted">
+                          #{v.verification_id} · {formatDateTime(v.created_at)}
+                        </span>
+                      </span>
+                      <span className="text-[13.5px] text-sub">
+                        {v.email} · {docLabel(v.doc_type)}
+                      </span>
+                      <span className="flex gap-1.5">
+                        <Match ok={v.school_match} label="학교" />
+                        <Match ok={v.name_match} label="이름" />
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+        {selected && <Detail key={selected.verification_id} v={selected} onDone={setDone} />}
+      </div>
     </div>
   );
 }
@@ -147,42 +146,44 @@ function Detail({ v, onDone }: { v: AdminVerification; onDone: (msg: string) => 
   const trimmed = reason.trim();
 
   return (
-    <aside aria-label={`요청 #${v.verification_id} ${v.claimed_name}`} className="flex flex-col gap-4 rounded-2xl border border-line bg-panel p-6">
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="text-lg font-bold text-ink">
-          #{v.verification_id} {v.claimed_name}
-        </h2>
-        <span className={cx("rounded-full px-2.5 py-1 text-[12px] font-bold", STATUS_CHIP[v.status][1])}>{STATUS_CHIP[v.status][0]}</span>
+    <aside aria-label={`요청 #${v.verification_id} ${v.claimed_name}`} className="fd-box flex flex-col gap-4">
+      <div className="flex flex-col gap-1.5">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h2 className="mr-1 text-2xl font-bold text-ink">
+            #{v.verification_id} {v.claimed_name}
+          </h2>
+          <span className={cx("fd-chip", STATUS_CHIP[v.status][1])}>{STATUS_CHIP[v.status][0]}</span>
+          <Match ok={v.school_match} label="학교" />
+          <Match ok={v.name_match} label="이름" />
+        </div>
+        <p className="text-[13px] text-muted">서류 글자에서 자동으로 찾은 결과 · 참고만</p>
       </div>
       {v.has_image ? (
-        <img src={`${PREFIX}/admin/verifications/${v.verification_id}/image`} alt={`${v.claimed_name}의 가린 서류 사진`} className="w-full rounded-xl border border-line bg-bg" />
+        <div className="grid place-items-center rounded-2xl bg-[repeating-linear-gradient(45deg,#f3f0fb_0_12px,#ece7f8_12px_24px)] p-5">
+          <img src={`${PREFIX}/admin/verifications/${v.verification_id}/image`} alt={`${v.claimed_name}의 가린 서류 사진`} className="max-h-[340px] w-auto max-w-full rounded-xl bg-panel object-contain shadow-[0_10px_30px_rgba(59,42,140,0.15)]" />
+        </div>
       ) : (
-        <p className="flex items-center gap-2 rounded-xl bg-bg px-4 py-6 text-[13px] text-muted">
+        <p className="flex items-center gap-2 rounded-2xl bg-bg px-4 py-6 text-[13.5px] text-muted">
           <Icon name="eyeOff" className="size-[15px] shrink-0" />
           승인 · 반려해서 사진을 지웠어요.
         </p>
       )}
-      <div className="flex flex-wrap items-center gap-1.5">
-        <Match ok={v.school_match} label="학교" />
-        <Match ok={v.name_match} label="이름" />
-        <span className="ml-auto text-[12px] text-muted">서류 글자에서 자동으로 찾은 결과 · 참고만</span>
-      </div>
-      <dl aria-label="요청 정보" role="list" className="overflow-hidden rounded-lg border border-line text-sm">
+      <dl aria-label="요청 정보" role="list" className="grid grid-cols-[110px_1fr] gap-x-4 gap-y-3 text-[15px]">
         {rows.map(([k, val]) => (
-          <div key={k} role="listitem" className="grid grid-cols-[6rem_1fr] gap-3 border-b border-line px-3.5 py-2.5 last:border-b-0">
+          <div key={k} role="listitem" className="contents">
             <dt className="text-muted">{k}</dt>
-            <dd className="break-all text-ink">{val}</dd>
+            <dd className="break-all font-medium text-ink">{val}</dd>
           </div>
         ))}
       </dl>
       {error && (
-        <p role="alert" className="rounded-lg bg-bad-soft px-3.5 py-2.5 text-sm text-bad">
+        <p role="alert" className="rounded-[14px] bg-bad-soft px-4 py-3 text-sm text-bad">
           {error}
         </p>
       )}
       {pending && !rejecting && (
-        <div className="flex gap-2">
-          <Button variant="secondary" className="flex-1 text-bad!" onClick={() => setRejecting(true)}>
+        <div className="mt-2 flex gap-2.5">
+          <Button variant="danger" className="flex-1" onClick={() => setRejecting(true)}>
             반려
           </Button>
           <Button
@@ -196,7 +197,7 @@ function Detail({ v, onDone }: { v: AdminVerification; onDone: (msg: string) => 
       )}
       {pending && rejecting && (
         <form
-          className="flex flex-col gap-3 rounded-xl border border-bad/40 bg-bad-soft p-4"
+          className="mt-2 flex flex-col gap-3 rounded-2xl border border-bad/40 bg-bad-soft p-4"
           onSubmit={(e) => {
             e.preventDefault();
             if (!trimmed) return;
@@ -213,17 +214,17 @@ function Detail({ v, onDone }: { v: AdminVerification; onDone: (msg: string) => 
             maxLength={MAX_REASON}
             value={reason}
             onChange={(e) => setReason(e.target.value)}
-            className="resize-none rounded-lg border border-line bg-panel px-3.5 py-2.5 text-[15px] leading-[1.5] text-ink focus-visible:outline-2 focus-visible:outline-accent"
+            className="resize-none rounded-xl border border-line-strong bg-panel px-3.5 py-2.5 text-[15px] leading-[1.5] text-ink focus-visible:outline-2 focus-visible:outline-accent"
           />
           <span className="flex justify-between gap-2 text-[12px] text-muted">
             <span>학생에게 메일과 서류 인증 화면으로 그대로 보여요.</span>
-            <span className="tabular-nums">
+            <span className="fd-num">
               {reason.length} / {MAX_REASON}
             </span>
           </span>
           <div role="group" aria-label="자주 쓰는 사유" className="flex flex-wrap gap-1.5">
             {REASON_CHIPS.map((c, i) => (
-              <button key={c} type="button" onClick={() => setReason(REASONS[i])} className="rounded-full border border-line bg-panel px-2.5 py-1 text-[12px] text-ink hover:border-accent focus-visible:outline-2 focus-visible:outline-accent">
+              <button key={c} type="button" onClick={() => setReason(REASONS[i])} className="rounded-full border border-line-strong bg-panel px-3 py-1 text-[12.5px] text-ink hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent">
                 {c}
               </button>
             ))}
@@ -238,7 +239,7 @@ function Detail({ v, onDone }: { v: AdminVerification; onDone: (msg: string) => 
           </div>
         </form>
       )}
-      <p className="flex items-start gap-2 text-[12px] leading-[1.5] text-muted">
+      <p className="flex items-start justify-end gap-2 text-[13px] leading-[1.5] text-muted">
         <Icon name="eyeOff" className="mt-0.5 size-[14px] shrink-0" />
         승인하거나 반려하면 사진은 바로 지워져요. 결과는 학생에게 메일로 가요.
       </p>

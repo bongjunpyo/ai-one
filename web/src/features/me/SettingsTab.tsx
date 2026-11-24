@@ -3,6 +3,7 @@ import { usePatchMe } from "@/api/queries";
 import type { Me } from "@/api/types";
 import { AI_TITLE, AiConsentDialog, ConsentBadge } from "@/features/auth/consents";
 import { cx } from "@/lib/cx";
+import { Icon } from "@/features/verify/shared";
 import { AccountCard, Card, DeleteCard, PasswordCard } from "./AccountCards";
 import { ProfileForm } from "./ProfileForm";
 
@@ -21,7 +22,10 @@ export function SettingsTab({ me }: { me: Me }) {
         <AccountCard me={me} />
         <AiConsentCard on={me.consent_ai} />
         {me.is_admin ? (
-          <p className="fd-box text-[13.5px] leading-[1.6] text-muted">관리자 계정에는 탈퇴가 없어요. 관리자를 해제한 뒤에 탈퇴할 수 있어요.</p>
+          <p className="flex items-start gap-2.5 rounded-[14px] bg-lav px-4 py-3.5 text-[13.5px] leading-[1.6] text-sub">
+            <Icon name="alert" className="mt-0.5 size-[18px] shrink-0 text-navy" />
+            관리자 계정에는 탈퇴가 없어요. 관리자를 해제한 뒤에 탈퇴할 수 있어요.
+          </p>
         ) : (
           <DeleteCard />
         )}
