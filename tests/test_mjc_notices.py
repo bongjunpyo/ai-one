@@ -93,5 +93,5 @@ def test_collect_schedule_gets_each_term_once_and_dedupes():
     out = mn.collect_schedule([(2026, 1), (2026, 2)], get=get, delay=0)
     assert calls == ["https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104&year=2026&hakgi=1",
                      "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104&year=2026&hakgi=2"]
-    assert len(out) == 28 and out[0]["source"] == "schedule" and out[0]["starts_on"] == "2026-09-01"
+    assert len(out) == 26 and out[0]["source"] == "schedule" and out[0]["starts_on"] == "2026-09-01"   # 28줄 중 달에 걸친 일정 2개는 두 달에 다 나온다
     assert [o["starts_on"] for o in out] == sorted(o["starts_on"] for o in out)
