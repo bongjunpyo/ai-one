@@ -1,7 +1,7 @@
 """환경변수 → Settings. 목록은 계획서 §4 「환경변수 (백엔드)」.
 
 .env는 pipeline.env.load_env로 읽는다(셸 값이 우선). 키 값은 로그에 남기지 않는다.
-AI(OpenAI · FactChat) 키는 결정 42 개정(PR #21) 뒤 BE-11에서 더한다.
+챗봇 AI는 LLM_BASE_URL · LLM_MODEL(C47 로컬 Gemma) — 비어 있으면 /chat이 검색 결과만 돌려준다.
 """
 
 import os
@@ -35,6 +35,10 @@ class Settings:
     smtp_from_name: str = "fde.stdrd.store"
     smtp_use_tls: bool = True
     admin_notify_email: str = ""                          # 새 학생 인증 요청 알림 받을 주소 (BE-12). 비면 안 보냄
+    llm_base_url: str = ""                                # 챗봇 AI(OpenAI 호환, C47 — jp 맥 Ollama). 비면 검색 결과만
+    llm_model: str = ""
+    llm_api_key: str = field(default="", repr=False)      # 로컬 Ollama는 키가 없다
+    llm_timeout_seconds: float = 10.0
 
     @property
     def is_prod(self) -> bool:
@@ -59,6 +63,10 @@ class Settings:
             smtp_from_name=e.get("SMTP_FROM_NAME", "fde.stdrd.store"),
             smtp_use_tls=_bool(e.get("SMTP_USE_TLS"), True),
             admin_notify_email=e.get("ADMIN_NOTIFY_EMAIL", ""),
+            llm_base_url=e.get("LLM_BASE_URL", ""),
+            llm_model=e.get("LLM_MODEL", ""),
+            llm_api_key=e.get("LLM_API_KEY", ""),
+            llm_timeout_seconds=float(e.get("LLM_TIMEOUT_SECONDS", 10)),
         )
         if s.is_prod and (s.jwt_secret == DEV_JWT_SECRET or len(s.jwt_secret) < 32):
             raise RuntimeError("운영(APP_ENV=prod)에는 32자 이상 JWT_SECRET이 필요하다")
