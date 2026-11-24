@@ -18,6 +18,7 @@ def test_downgrade_then_upgrade(engine, alembic_cfg):
     assert "courses" not in inspect(engine).get_table_names()
     command.upgrade(alembic_cfg, "head")
     assert "courses" in inspect(engine).get_table_names()
+    assert "liberal" in {col["name"] for col in inspect(engine).get_columns("courses")}        # 0012 (C43)
 
 
 def _seed(c):

@@ -14,8 +14,8 @@ export function ConsentBadge({ required }: { required: boolean }) {
   return (
     <span
       className={cx(
-        "shrink-0 rounded px-1.5 py-0.5 text-[11px] font-bold",
-        required ? "bg-accent-soft text-accent" : "border border-line bg-panel text-muted",
+        "fd-chip shrink-0",
+        required ? "bg-accent text-white" : "bg-lav text-navy",
       )}
     >
       {required ? "필수" : "선택"}
@@ -25,22 +25,22 @@ export function ConsentBadge({ required }: { required: boolean }) {
 
 function Rows({ rows, note }: { rows: [string, ReactNode][]; note: string }) {
   return (
-    <div className="overflow-hidden rounded-lg border border-line text-sm">
-      <dl>
+    <div className="flex flex-col gap-2.5 text-sm">
+      <dl className="flex flex-col gap-2.5">
         {rows.map(([k, v]) => (
-          <div key={k} className="grid grid-cols-[5.5rem_1fr] gap-3 border-b border-line px-3.5 py-2.5 last:border-b-0">
-            <dt className="text-muted">{k}</dt>
-            <dd className="text-ink">{v}</dd>
+          <div key={k} className="rounded-[14px] bg-bg px-4 py-3.5">
+            <dt className="mb-1 text-[13.5px] font-bold text-navy">{k}</dt>
+            <dd className="text-[14.5px] leading-relaxed text-ink">{v}</dd>
           </div>
         ))}
       </dl>
-      <p className="border-t border-line bg-bg px-3.5 py-2.5 text-muted">{note}</p>
+      <p className="px-1 pt-1 text-[13.5px] text-muted">{note}</p>
     </div>
   );
 }
 
 const DialogTitle = ({ required, title }: { required: boolean; title: string }) => (
-  <span className="flex items-center gap-2 text-lg">
+  <span className="flex items-center gap-2.5">
     <ConsentBadge required={required} />
     {title}
   </span>

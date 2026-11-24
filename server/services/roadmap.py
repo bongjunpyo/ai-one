@@ -16,6 +16,15 @@ PHASE_ORDER = {"written": 0, "practical": 1, "section": 2, "required_course": 3}
 CATEGORY_ORDER = {"전공": 0, "교양": 1, "일반선택": 2, "교직": 3}
 
 
+def _liberal_group(c: Course) -> int:
+    """교양 안 순서 (C43) — 교양필수 → 대면 → 원격 → 교양표에 없는 교양."""
+    if c.category != "교양":
+        return 0
+    if not c.liberal:
+        return 3
+    return 0 if c.liberal.get("mandatory") else 2 if c.liberal.get("remote") else 1
+
+
 def links_for_courses(db: Session, course_ids: list[str]) -> dict[str, list[dict]]:
     """course_id → 명세 CourseHelp 목록. 정렬: 자격 이름 → 필기·실기·과목별·이수형 → 시험과목 순서."""
     if not course_ids:
@@ -38,7 +47,8 @@ def links_for_courses(db: Session, course_ids: list[str]) -> dict[str, list[dict
 
 def _course_out(c: Course, key: str | None, helps: list[dict], my_status: str | None) -> dict:
     return {"course_id": c.course_id, "name": c.name, "credits": c.credits, "category": c.category,
-            "session": c.session, "theory_hours": c.theory_hours, "practice_hours": c.practice_hours,
+            "session": c.session, "offered_semesters": list(c.offered_semesters or []), "liberal": c.liberal,
+            "theory_hours": c.theory_hours, "practice_hours": c.practice_hours,
             "ncs": c.ncs, "field_based": c.field_based, "talent_type": c.talent_type,
             "job_match": key is not None and job_key(c.talent_type or "") == key,
             "description": c.description, "my_status": my_status, "helps": helps}
@@ -52,7 +62,7 @@ def build_roadmap(db: Session, dept: Department, curriculum: Curriculum, job: st
     key = job_obj["job_key"] if job_obj else None
 
     courses = list(db.scalars(select(Course).where(Course.curriculum_id == curriculum.curriculum_id)))
-    courses.sort(key=lambda c: (CATEGORY_ORDER.get(c.category or "", 9), c.name))
+    courses.sort(key=lambda c: (CATEGORY_ORDER.get(c.category or "", 9), _liberal_group(c), c.name))
     helps = links_for_courses(db, [c.course_id for c in courses])
     mine: dict[str, str] = {}
     if user is not None and user.dept_id == dept.dept_id:

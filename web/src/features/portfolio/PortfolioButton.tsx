@@ -33,7 +33,7 @@ export function PortfolioButton({ me }: { me: Me }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant="secondary" size="sm" className="ml-auto" onClick={() => setOpen(true)}>
+      <Button size="sm" className="h-[46px] px-[22px]" onClick={() => setOpen(true)}>
         <DownloadIcon />
         포트폴리오 PDF 저장
       </Button>
@@ -114,14 +114,14 @@ function PortfolioModal({ defaultName, onClose }: { defaultName: string; onClose
           </Field>
         </div>
         <fieldset disabled={busy} className="flex flex-col gap-1.5">
-          <legend className="mb-1.5 text-[13px] font-medium text-muted">넣을 내용</legend>
-          <div className="flex flex-col divide-y divide-line rounded-xl border border-line">
+          <legend className="mb-2 text-sm font-bold text-navy">넣을 내용</legend>
+          <div className="flex flex-col gap-2">
             {SECTIONS.map((s) => (
-              <label key={s.key} className="flex cursor-pointer items-start gap-3 px-4 py-3 has-disabled:cursor-default has-disabled:opacity-50">
+              <label key={s.key} className={cx("flex cursor-pointer items-start gap-3 rounded-[14px] border px-3.5 py-3 has-disabled:cursor-default has-disabled:opacity-50", picked.has(s.key) ? "border-[#d2c8f6] bg-sky-1" : "border-line bg-panel")}>
                 <input type="checkbox" checked={picked.has(s.key)} onChange={() => toggle(s.key)} className="mt-0.5 size-[18px] shrink-0 accent-accent" />
                 <span className="flex flex-col">
                   <span className="text-[15px] font-medium text-ink">{s.label}</span>
-                  <span className="text-[12px] text-muted">{s.desc}</span>
+                  <span className="text-[13px] text-muted">{s.desc}</span>
                 </span>
               </label>
             ))}
@@ -129,12 +129,12 @@ function PortfolioModal({ defaultName, onClose }: { defaultName: string; onClose
           {none && <p className="text-xs text-bad">넣을 내용을 하나 이상 골라 주세요.</p>}
         </fieldset>
         {busy && (
-          <p role="status" className="rounded-lg bg-bg px-3.5 py-3 text-sm text-muted">
+          <p role="status" className="rounded-2xl bg-lav px-4 py-3.5 text-sm text-navy">
             만드는 중이에요 (10초 정도). 끝나면 바로 내려받아져요.
           </p>
         )}
         {error && (
-          <p role="alert" className="rounded-lg bg-bad-soft px-3.5 py-3 text-sm text-bad">
+          <p role="alert" className="rounded-2xl bg-bad-soft px-4 py-3.5 text-sm text-[#9b2c30]">
             {error}
           </p>
         )}

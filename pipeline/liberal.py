@@ -234,8 +234,14 @@ FIELDS = ("name", "program", "dept_ids", "grade", "kind", "exchange", "credits",
 
 
 def build(school: str, parsed: list[tuple[int, list[dict]]], intro: dict, units: dict,
-          aliases: dict) -> tuple[dict, dict]:
-    """(학년도, 과목[])들 → {years: {학년도: 과목[]}} + 보고서. 같은 학년도 안은 합치고 뒤 원본(변경 안내)이 이긴다."""
+          aliases: dict, limits: dict | None = None, extra: dict | None = None) -> tuple[dict, dict]:
+    """(학년도, 과목[])들 → {years: {학년도: 과목[]}} + 보고서. 같은 학년도 안은 합치고 뒤 원본(변경 안내)이 이긴다.
+    limits(data/dict/mjc_liberal_limits.json, C43) — 과목마다 excluded(다른 과정 학생만 듣는 것) · note(안내 문구),
+    원본 표 오류 바로잡기 credits(학점) · name(해마다 표기가 달라 두 과목이 되는 것을 한 이름으로).
+    제한 파일의 과목명이 표 어디에도 없으면 ValueError.
+    extra(data/dict/mjc_liberal_timetable.json) — 교양표가 없는 학년도에 교양 시간표로만 확인되는 공통 교양. 그 학년도 표에 있으면 표가 이긴다."""
+    rules = {course_slug(n): v for n, v in ((limits or {}).get("courses") or {}).items()}
+    hit: dict[str, str] = {}                 # 제한 파일 과목 slug → 표에 적힌 이름
     years: dict[int, dict] = {}
     unmatched: dict[str, list[str]] = {}
     excluded_programs, excluded = set(units.get("excluded_programs", [])), 0     # 계약학과 — 서비스 밖(mjc_units.json)
@@ -251,13 +257,36 @@ def build(school: str, parsed: list[tuple[int, list[dict]]], intro: dict, units:
                 if dept_ids is None:
                     unmatched.setdefault(c["dept"], []).append(c["name"])
                     continue
+            rule = rules.get(course_slug(c["name"])) or {}
+            if rule:
+                hit[course_slug(c["name"])] = c["name"]
+                c = {**c, "name": rule.get("name", c["name"]), "credits": rule.get("credits", c["credits"])}
             slug = course_slug(c["name"])
             desc = intro.get(slug) or {}
             bucket[(c["program"], tuple(dept_ids or ()), slug)] = {
                 **{k: c.get(k) for k in FIELDS}, "dept_ids": dept_ids,
-                "description": desc.get("description"), "name_en": desc.get("name_en")}
+                "description": desc.get("description"), "name_en": desc.get("name_en"),
+                "excluded": bool(rule.get("exclude")), "note": rule.get("note")}
+    timetable_only: dict[str, list[str]] = {}
+    for y, courses in sorted(((extra or {}).get("years") or {}).items()):
+        bucket = years.setdefault(int(y), {})
+        for c in courses:
+            key = ("regular", (), course_slug(c["name"]))
+            if key in bucket:
+                continue
+            sems = c.get("offered_semesters") or []
+            bucket[key] = {**dict.fromkeys(FIELDS), "name": c["name"], "program": "regular", "dept_ids": None,
+                           "kind": "교양과정", "exchange": False, "credits": c.get("credits"),
+                           "semester": sems[0] if sems else None, "offered_semesters": sems, "ncs": False,
+                           "remote": bool(c.get("remote")), "competencies": {}, "description": None, "name_en": None,
+                           "excluded": False, "note": c.get("note")}
+            timetable_only.setdefault(str(y), []).append(c["name"])
     completed = complete_clipped([c for b in years.values() for c in b.values()])
     used = {course_slug(c["name"]) for b in years.values() for c in b.values()}
+    if missing := sorted(set(rules) - set(hit)):
+        raise ValueError(f"제한 파일의 과목이 교양표에 없다: {missing}")
+    marked = {c["name"]: c for b in years.values() for c in b.values()
+              if c["excluded"] or (c["note"] and (rules.get(course_slug(c["name"])) or {}).get("note"))}
     with_desc = {s for s in used if s in intro}
     report = {
         "years": {str(y): {"common": sum(1 for c in b.values() if c["program"] == "regular" and not c["dept_ids"]),
@@ -271,6 +300,11 @@ def build(school: str, parsed: list[tuple[int, list[dict]]], intro: dict, units:
         "competencies_completed": completed,
         "non_ncs_basic_skills": sorted({s for b in years.values() for c in b.values()
                                         for s in c["competencies"].get("basic_skills", []) if s not in NCS_BASIC}),
+        "limits": {"excluded": sorted(n for n, c in marked.items() if c["excluded"]),
+                   "noted": sorted(n for n, c in marked.items() if c["note"]),
+                   "credits": sorted(hit[s] for s, v in rules.items() if "credits" in v),
+                   "renamed": sorted(f"{hit[s]} → {v['name']}" for s, v in rules.items() if "name" in v)},
+        "timetable_only": {y: sorted(v) for y, v in timetable_only.items()},
     }
     data = {"school_id": school, "years": {
         str(y): sorted(b.values(), key=lambda c: (c["program"], c["dept_ids"] or [], c["grade"] or 0, c["name"]))
@@ -284,6 +318,7 @@ def assign(data: dict, cur: dict) -> tuple[list[dict], list[str]]:
     - 공통 교양: 재학 중(입학년도 ~ 입학년도 + 학년 수 - 1)에 열린 학년도의 것. 여러 해면 가장 늦은 해 값. 학기 미정
     - 학과 교양: 그 학년도에 그 학년 = 이 입학년도(학년도 - 학년 + 1)인 것. 그 학년 · 학기에 둔다
     - 학년 수 = 수업연한과 이 교육과정 최대 학년 중 큰 값(C31)
+    - 학점교류(다른 대학 개설) · excluded(다른 과정 학생만 듣는 것)는 넣지 않는다. 넣는 행에 liberal {mandatory, remote, note} (C43)
     """
     entry = cur["entry_year"]
     n = max(cur.get("years") or 0, max((co.get("year") or 0 for co in cur["courses"]), default=0)) or 1
@@ -292,7 +327,7 @@ def assign(data: dict, cur: dict) -> tuple[list[dict], list[str]]:
     for y, courses in data["years"].items():
         y = int(y)
         for c in courses:
-            if c["program"] != cur["program"]:
+            if c["program"] != cur["program"] or c.get("exchange") or c.get("excluded"):
                 continue
             if c["dept_ids"]:
                 g = c["grade"]
@@ -315,6 +350,29 @@ def assign(data: dict, cur: dict) -> tuple[list[dict], list[str]]:
             "category": "교양", "teaching": False, "theory_hours": c["theory_hours"],
             "practice_hours": c["practice_hours"], "ncs": c["ncs"], "field_based": False, "talent_type": None,
             "description": c.get("description"), "competencies": c.get("competencies") or {},
+            "liberal": {"mandatory": c.get("kind") == "교양필수", "remote": bool(c.get("remote")), "note": c.get("note")},
         })
     rows.sort(key=lambda r: (r["year"] or 99, r["semester"] or 0, r["name"]))
     return rows, sorted(skipped)
+
+
+def assign_open(data: dict, cur: dict) -> list[dict]:
+    """통합전공교과(과목코드 T — 학과 교과과정표 · 교양표에 없는 개설 과목, data/dict/mjc_open_courses.json).
+    일반 과정 교육과정에, 재학 중 열린 학년도의 것을 일반선택 · 학기 미정으로. 졸업학점 인정 구분은 자료에 없어 판정에 쓰지 않는다."""
+    if cur["program"] != "regular":
+        return []
+    entry = cur["entry_year"]
+    n = max(cur.get("years") or 0, max((co.get("year") or 0 for co in cur["courses"]), default=0)) or 1
+    have = {course_slug(co["name"]) for co in cur["courses"]}
+    chosen: dict[str, dict] = {}
+    for y in sorted(data["years"], key=int):
+        if entry <= int(y) <= entry + n - 1:
+            chosen.update({course_slug(c["name"]): c for c in data["years"][y]})
+    def wanted(slug: str, c: dict) -> bool:
+        if c.get("dept_ids") and cur["dept_id"] not in c["dept_ids"]:      # 학과 전용 — 그 학과 교육과정에만
+            return False
+        return slug not in have and not any(course_slug(n) in have for n in c.get("same_as", []))   # 이름만 바뀐 같은 과목
+
+    return sorted(({"course_id": f"{cur['dept_id']}-{slug}", "name": c["name"], "year": None, "semester": None,
+                    "offered_semesters": c.get("offered_semesters", []), "credits": c["credits"], "category": "일반선택"}
+                   for slug, c in chosen.items() if wanted(slug, c)), key=lambda r: r["name"])
