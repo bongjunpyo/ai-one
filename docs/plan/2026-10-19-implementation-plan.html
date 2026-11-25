@@ -121,7 +121,7 @@
 
 <!-- ───────────────────────── 진행 현황 -->
 <section class="progress" id="progress">
-<h2>진행 현황 <span class="small" style="font-weight:400;color:var(--muted)">2026-11-24 기준 · main 머지 = 완료</span></h2>
+<h2>진행 현황 <span class="small" style="font-weight:400;color:var(--muted)">2026-11-25 기준 · main 머지 = 완료</span></h2>
 <div id="progress-body"><noscript>스크립트를 켜면 진행 숫자가 보여요.</noscript></div>
 <p class="small">범례: <span class="st done">완료</span>main에 머지 · <span class="st review">리뷰 중</span>PR이 열려 있음 · <span class="st part">일부 완료</span>카드 일부만 끝남 · <span class="st todo">할 일</span> · <span class="st cond">조건부</span>집계에서 뺌.
 남은 일 = 끝나지 않은 카드의 예상 일수 합(일부 완료는 남은 몫 추정, 리뷰 중은 0). <b>상태를 바꿀 때</b>는 카드 머리의 체크박스(<code>checked</code>), 상태 줄, <code>data-status</code> · <code>data-left-*</code>를 같이 고치면 이 표가 다시 계산돼요.</p>
@@ -187,7 +187,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <tr><td>W1</td><td>10-19 월 ~ 10-25 일</td><td><a class="tl done" href="#T0">T0</a> 병합 · <a class="tl done" href="#BE-01">BE-01</a> 골격 · <a class="tl done" href="#BE-02">BE-02</a> 마이그레이션 0006 · <a class="tl todo" href="#DATA-01">DATA-01</a> 메일 경로 · <a class="tl done" href="#BE-03">BE-03</a> 보안·메일러 · <a class="tl done" href="#BE-04">BE-04</a> /auth · <a class="tl done" href="#BE-05">BE-05</a> /me</td><td><a class="tl done" href="#FE-01">FE-01</a> 스캐폴드 · <a class="tl done" href="#FE-02">FE-02</a> 클라이언트·목·셸 · <a class="tl done" href="#DES-01">DES-01</a> Figma 보완 · <a class="tl done" href="#FE-03">FE-03</a> 소개·로그인 · <a class="tl done" href="#FE-04">FE-04</a> 가입 · <a class="tl done" href="#FE-05">FE-05</a> 재설정·설정</td><td><a class="tl part" href="#OPS-01">OPS-01</a> CI(10-21) · <b><a class="tl done" href="#INT-1">INT-1</a></b> 인증(10-26 월)</td></tr>
 <tr><td>W2</td><td>10-26 월 ~ 11-01 일</td><td><a class="tl done" href="#BE-06">BE-06</a> 학과·직무·로드맵 · <a class="tl done" href="#BE-07">BE-07</a> 자격증 · <a class="tl part" href="#OPS-02">OPS-02a</a> 서버 준비(10-27~28) · <a class="tl done" href="#BE-08">BE-08</a> 캘린더 · <a class="tl part" href="#DATA-04">DATA-04</a> 자격 회차 넓히기(10-29~31)</td><td><a class="tl done" href="#FE-06">FE-06</a> 로드맵 · <a class="tl done" href="#FE-07">FE-07</a> 자격증 · <a class="tl done" href="#OPS-03">OPS-03</a> Cloudflare Pages 설정(10-28) · <a class="tl done" href="#FE-08">FE-08</a> 캘린더</td><td><b><a class="tl done" href="#INT-2">INT-2</a></b> 로드맵·자격증(10-30 금)</td></tr>
 <tr><td>W3</td><td>11-02 월 ~ 11-06 금</td><td><a class="tl todo" href="#OPS-02">OPS-02b</a> 배포·적재 · <a class="tl done" href="#BE-09">BE-09</a> 이수·진행률·자격증 상태(11-02 앞당김) · <a class="tl todo" href="#OPS-04">OPS-04</a> 시연 데이터 · <a class="tl done" href="#DOC-01">DOC-01</a> 보고서</td><td><a class="tl done" href="#FE-09">FE-09</a> 일정 모달 · <a class="tl done" href="#INT-3">INT-3</a> e2e · <a class="tl done" href="#DOC-01">DOC-01</a> 캡처</td><td><b><a class="tl done" href="#INT-3">INT-3</a></b> 전체(11-03) · 11-05 버그 수정 · <b>11-06 제출</b></td></tr>
-<tr><td>W4</td><td>11-09 월 ~ 11-15 일</td><td><a class="tl done" href="#BE-13">BE-13</a> 관리자 · 승인 전 막기(11-02 앞당김) · <a class="tl todo" href="#DATA-06">DATA-06</a> 교양 학기 미정 정리</td><td><a class="tl done" href="#FE-10">FE-10</a> 마이페이지 내 진행 · <a class="tl review" href="#FE-14">FE-14</a> 관리자 탭 · 승인 대기 · <a class="tl todo" href="#FE-15">FE-15</a> 교양 묶음</td><td><b><a class="tl part" href="#INT-4">INT-4</a></b>(11-14) · 11-13 본선 진출(40팀) → Phase 8 착수 여부 jp 결정 대기</td></tr>
+<tr><td>W4</td><td>11-09 월 ~ 11-15 일</td><td><a class="tl done" href="#BE-13">BE-13</a> 관리자 · 승인 전 막기(11-02 앞당김) · <a class="tl done" href="#DATA-06">DATA-06</a> 교양 학기 미정 정리</td><td><a class="tl done" href="#FE-10">FE-10</a> 마이페이지 내 진행 · <a class="tl done" href="#FE-14">FE-14</a> 관리자 탭 · 승인 대기 · <a class="tl todo" href="#FE-15">FE-15</a> 교양 묶음</td><td><b><a class="tl part" href="#INT-4">INT-4</a></b>(11-14) · 11-13 본선 진출(40팀) → Phase 8 착수 여부 jp 결정 대기</td></tr>
 <tr><td>W5</td><td>11-16 월 ~ 11-22 일</td><td><a class="tl done" href="#BE-10">BE-10</a> 포트폴리오 PDF(11-03 앞당김) · (조건부) <a class="tl cond" href="#DATA-03">DATA-03</a> 타 학교</td><td><a class="tl done" href="#FE-11">FE-11</a> PDF 저장 UI · <a class="tl done" href="#FE-16">FE-16</a> 화면 디자인(보라 시안)</td><td><b><a class="tl part" href="#INT-5">INT-5</a></b>(11-21)</td></tr>
 <tr><td>W6</td><td>11-23 월 ~ 11-29 일</td><td><a class="tl todo" href="#DATA-02">DATA-02</a> 공지·학사일정 수집 · <a class="tl part" href="#BE-11">BE-11</a> /chat</td><td><a class="tl todo" href="#FE-12">FE-12</a> 챗봇 패널</td><td>—</td></tr>
 <tr><td>W7</td><td>11-30 월 ~ 12-06 일</td><td><a class="tl part" href="#BE-11">BE-11</a> 마무리 · <a class="tl todo" href="#QA-01">QA-01</a></td><td><a class="tl todo" href="#FE-12">FE-12</a> 마무리 · <a class="tl todo" href="#QA-01">QA-01</a></td><td><b><a class="tl todo" href="#INT-6">INT-6</a></b>(12-03) · <a class="tl todo" href="#QA-01">QA-01</a> 버그 배시(12-04~05)</td></tr>
@@ -904,9 +904,9 @@ document.addEventListener("DOMContentLoaded", () => {
 <dt>완료 기준</dt><dd>전부 통과. 배포 전에 운영 DB의 대기 · 반려 사용자를 확인(배포하는 순간 막힘). 커밋 <code>feat(api): BE-13 관리자 회원 탈퇴 처리 · 승인 전 사용 막기</code>.</dd>
 </dl></section>
 
-<section class="task dj st-review" id="FE-14" data-status="review" data-phase="5" data-phase-name="Phase 5 — 이수 체크 · 졸업요건 진행률 · 취득 자격증" data-phase-range="11-09 월 ~ 11-14 토" data-est-jp="0" data-est-dj="1.5" data-left-jp="0" data-left-dj="0">
-<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="리뷰 중" title="리뷰 중"><span class="tid">FE-14</span><h3>관리자 마이페이지 탭 · 승인 대기 화면 (C40 · C41)</h3><span class="who dj">dj</span><span class="when">11-09 ~ 11-10 · 1.5일</span></header>
-<p class="stline"><span class="st review">리뷰 중</span>① 승인 전 가드 · 승인 대기 화면 PR #101(11-03 머지 · 운영 배포 11-03) · ② 관리자 탭(설정 · 로그인 승인 · 회원 탈퇴 처리) · 승인 전 화면 아래 탈퇴하기 PR #115(11-16)</p>
+<section class="task dj st-done" id="FE-14" data-status="done" data-phase="5" data-phase-name="Phase 5 — 이수 체크 · 졸업요건 진행률 · 취득 자격증" data-phase-range="11-09 월 ~ 11-14 토" data-est-jp="0" data-est-dj="1.5" data-left-jp="0" data-left-dj="0">
+<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" checked aria-label="완료" title="완료"><span class="tid">FE-14</span><h3>관리자 마이페이지 탭 · 승인 대기 화면 (C40 · C41)</h3><span class="who dj">dj</span><span class="when">11-09 ~ 11-10 · 1.5일</span></header>
+<p class="stline"><span class="st done">완료</span>① 승인 전 가드 · 승인 대기 화면 PR #101(11-03 머지 · 운영 배포 11-03) · ② 관리자 탭(설정 · 로그인 승인 · 회원 탈퇴 처리, 시안 D A1 ~ A3) · 승인 전 화면 아래 탈퇴하기 PR #115(11-24 머지 · 운영 배포 11-24 Cloudflare Pages)</p>
 <dl class="kv">
 <dt>파일</dt><dd><ul>
 <li>MyPage: <code>Me.is_admin</code>이면 머리에 "관리자" 배지 · PDF 버튼 없음 · 탭 설정 · 로그인 승인(대기 건수) · 회원 탈퇴 처리(<code>?tab=approvals</code> · <code>?tab=members</code>). 설정은 학업 정보 · 내 계정 · 비밀번호 변경(탈퇴 카드 없음).</li>
@@ -918,9 +918,9 @@ document.addEventListener("DOMContentLoaded", () => {
 <dt>완료 기준</dt><dd>목 기준으로 먼저 머지 가능(서버 BE-13 전). 서버가 나오면 관리자 승인 → 학생 화면이 풀리는지 확인해 PR이나 이슈에 숫자로. 커밋 <code>feat(web): FE-14 관리자 마이페이지 · 승인 대기 화면</code>.</dd>
 </dl></section>
 
-<section class="task st-todo" id="DATA-06" data-status="todo" data-phase="5" data-phase-name="Phase 5 — 이수 체크 · 졸업요건 진행률 · 취득 자격증" data-phase-range="11-09 월 ~ 11-14 토" data-est-jp="1" data-est-dj="0" data-left-jp="1" data-left-dj="0">
-<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="할 일" title="할 일"><span class="tid">DATA-06</span><h3>교양 학기 미정 정리 — 학점교류 · 다른 과정 전용 빼기 · 교양 정보 (C43)</h3><span class="who jp">jp</span><span class="when">11-09 ~ 11-10 · 1일 (계획 밖 추가)</span></header>
-<p class="stline"><span class="st todo">할 일</span>명세 PR(<code>docs/api-liberal-c43</code>) 머지 뒤</p>
+<section class="task st-done" id="DATA-06" data-status="done" data-phase="5" data-phase-name="Phase 5 — 이수 체크 · 졸업요건 진행률 · 취득 자격증" data-phase-range="11-09 월 ~ 11-14 토" data-est-jp="1" data-est-dj="0" data-left-jp="0" data-left-dj="0">
+<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" checked aria-label="완료" title="완료"><span class="tid">DATA-06</span><h3>교양 학기 미정 정리 — 학점교류 · 다른 과정 전용 빼기 · 교양 정보 (C43)</h3><span class="who jp">jp</span><span class="when">11-09 ~ 11-10 · 1일 (계획 밖 추가)</span></header>
+<p class="stline"><span class="st done">완료</span>명세 #111 · PR #114 · 운영 배포 11-23(DB 0011 → 0012, <code>liberal_courses 10084</code> · <code>open_courses 1000</code> · <code>stale_courses_removed 894</code> · <code>stale_courses_kept 2</code> — 이미지 다시 빌드 없음). 남긴 2는 사용자 1명이 이수 체크한 학점교류 「창업과기업가정신」(정보통신 2024 · 2025 입학)이라 지우지 않음. 정보통신 학기 미정 교양 2024 입학 117 · 2025 입학 102 · 2026 입학 74</p>
 <dl class="kv">
 <dt>파일</dt><dd><ul>
 <li>새 <code>data/dict/mjc_liberal_limits.json</code> — 과목명 → <code>exclude</code>(넣지 않음) 또는 <code>note</code>(문구) + <code>_evidence</code>(학사공지 번호 · 시간표 파일). 처음 값: 컴퓨터활용기초 exclude · TOPIK한국어활용 · 생활영어 note.</li>
@@ -1009,7 +1009,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li><code>pipeline.run mjc-notices [--since YYYY-MM-DD]</code> → <code>data/notices/mjc/notices.json</code>, <code>schedule.json</code>.</li>
 <li>테스트 <code>tests/test_mjc_notices.py</code> + fixtures <code>tests/fixtures/mjc/notice_list_p1.html</code> · <code>notice_view.html</code> · <code>schedule.html</code>(한 번 저장).</li>
 </ul></dd>
-<dt>완료 기준</dt><dd>최근 180일 공지 적재 파일 생성, 테스트 통과. 커밋 <code>feat(pipeline): DATA-02 명지 공지·학사공지·학사일정 수집</code>. 수집은 수동(시연 전날 1회).</dd>
+<dt>완료 기준</dt><dd>최근 180일 공지 적재 파일 생성, 테스트 통과. 커밋 <code>feat(pipeline): DATA-02 명지 공지·학사공지·학사일정 수집</code>. 수집은 수동(시연 전날 1회). <b>errata 11-24</b>: <code>notices.json</code>(공지 본문)은 Git에 올리지 않는다 — 본문에 사람 이름이 나올 수 있고 저장소를 공개하기 때문(.gitignore). <code>schedule.json</code> · <code>_report.json</code>만 커밋하고, Pi에서는 <code>pipeline.run mjc-notices</code>를 직접 돌린 뒤 <code>pipeline.load</code>. 학사일정은 화면이 POST가 아니라 <code>?year=&amp;hakgi=</code> GET. 11-24 수집: 공지 114(공지사항 76 · 학사공지 38, 2026-05-28 이후 + 고정 공지 13) · 학사일정 51 · 본문이 그림뿐이라 글자가 50자 미만인 공지 25.</dd>
 </dl></section>
 
 <section class="task st-part" id="BE-11" data-status="part" data-phase="7" data-phase-name="Phase 7 — 학교 공지 · 학사일정 챗봇 (C8)" data-phase-range="11-23 월 ~ 12-03 목" data-est-jp="2.5" data-est-dj="0" data-left-jp="2" data-left-dj="0">

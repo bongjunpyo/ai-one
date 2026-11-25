@@ -29,3 +29,5 @@ data/raw/moel/
 # 로컬 분석 · 작업 산출물 (저장소 공개 C39 — 실수로 커밋되지 않게)
 local-analysis/
 output/
+data/raw/mjc/notices/
+data/notices/*/notices.json
