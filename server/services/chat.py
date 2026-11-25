@@ -23,6 +23,9 @@ log = logging.getLogger("server.chat")
 NOT_FOUND = "공지에서 찾지 못했어요. 학사지원팀에 문의해 주세요."
 MIN_SIMILARITY = 0.15           # 단어가 하나도 안 맞을 때 제목 유사도만으로 뽑는 기준
 RECENT_DAYS = 60
+LLM_NOTICES = 3                 # AI에 보내는 게시판 글 수(화면 출처는 5건 그대로)
+LLM_SCHEDULE = 3                # AI에 보내는 학사일정 수
+MAX_TOKENS = 300
 EXCERPT_CHARS = 300             # 발췌가 길면 맥 Gemma가 10초를 넘긴다(11-24 재 봄: 500자 × 5건 = 5~11초)
 # 일정을 묻는 낱말 — 질문에 있으면 다가올 학사일정을 함께 보여 준다
 DATE_WORDS = ("일정", "언제", "기간", "수강신청", "등록", "개강", "종강", "방학", "시험", "고사", "휴학", "복학",
@@ -76,17 +79,22 @@ def search_notices(db: Session, school_id: str, question: str, today: date, limi
 
 
 def search_schedule(db: Session, school_id: str, question: str, today: date, limit: int = 5) -> list[SchoolNotice]:
-    """질문에 일정을 묻는 낱말이 있으면 아직 안 끝난 학사일정을 가까운 날짜 순으로.
-    질문 단어가 제목에 든 일정이 있으면 그것만, 없으면("학사일정 알려줘") 다가오는 일정 전체에서."""
+    """질문에 일정을 묻는 낱말이 있으면 아직 안 끝난 학사일정.
+    질문 단어가 제목에 든 일정이 있으면 그것만 — 많이 맞는 순(일정 낱말 「복학」 · 「성적」은 2점, 그 밖의 단어 1점),
+    같으면 가까운 날짜 순. 하나도 없으면("학사일정 알려줘") 다가오는 일정을 날짜 순으로."""
     asked = [w for w in DATE_WORDS if w in question]
     if not asked:
         return []
-    keys = set(tokens(question)) | {w for w in asked if w not in GENERIC_DATE_WORDS}
-    keys |= {SCHEDULE_ALIASES[w] for w in asked if w in SCHEDULE_ALIASES}
+    strong = {w for w in asked if w not in GENERIC_DATE_WORDS} | {SCHEDULE_ALIASES[w] for w in asked if w in SCHEDULE_ALIASES}
+    weak = set(tokens(question)) - strong
+
+    def match(n: SchoolNotice) -> int:
+        return 2 * sum(k in n.title for k in strong) + sum(k in n.title for k in weak)
+
     rows = db.scalars(select(SchoolNotice).where(
         SchoolNotice.school_id == school_id, SchoolNotice.source == "schedule", SchoolNotice.ends_on >= today)).all()
-    matched = [n for n in rows if any(k in n.title for k in keys)]
-    return sorted(matched or rows, key=lambda n: (n.starts_on or n.ends_on, n.notice_id))[:limit]
+    matched = [n for n in rows if match(n)]
+    return sorted(matched or rows, key=lambda n: (-match(n), n.starts_on or n.ends_on, n.notice_id))[:limit]
 
 
 def to_source(n: SchoolNotice) -> dict:
@@ -104,16 +112,26 @@ def _excerpt(i: int, n: SchoolNotice) -> str:
     return f"[{i}] {n.title} (게시일 {n.posted_on})\n{body}"
 
 
+def for_llm(hits: list[SchoolNotice]) -> list[tuple[int, SchoolNotice]]:
+    """AI에 보낼 발췌 — 학사일정 위 3건 먼저, 그다음 게시판 글 위 3건. 번호는 응답 sources 순서 그대로(1부터).
+    화면 출처는 전부 보여 주되 AI가 읽는 양만 줄인다 — 10건을 다 보내면 맥 Gemma가 7 ~ 15초 걸린다(11-25 Pi에서 재 봄)."""
+    numbered = list(enumerate(hits, 1))
+    schedule = [x for x in numbered if x[1].source == "schedule"][:LLM_SCHEDULE]
+    notices = [x for x in numbered if x[1].source != "schedule"][:LLM_NOTICES]
+    return schedule + notices
+
+
 def build_messages(question: str, hits: list[SchoolNotice], history: list[dict], today: date | None = None) -> list[dict]:
     """AI에 보낼 메시지. 번호는 응답 sources 순서와 같다."""
     system = (
         "너는 대학 공지 안내 도우미야. 아래 [발췌]에 있는 내용만 근거로 한국어로 답해.\n"
         f"- 발췌에 답이 없으면 꼭 이렇게만 답해: {NOT_FOUND}\n"
         "- 근거로 쓴 발췌의 번호를 문장 끝에 [1]처럼 붙여.\n"
-        "- 300자 이내로 짧게. 날짜는 YYYY-MM-DD로 써.\n"
+        "- 두세 문장으로 짧게. 목록 · 굵은 글씨 같은 꾸밈 기호는 쓰지 마. 날짜는 YYYY-MM-DD로 써.\n"
+        "- 날짜를 물으면 학사일정 발췌를 먼저 봐. 게시판 글은 제목의 학기 · 연도가 질문과 같을 때만 써.\n"
         "- 졸업 · 자격 요건을 채웠는지처럼 판정이 필요한 것은 답하지 말고 공지에 적힌 내용만 전해.\n"
-        + (f"- 오늘은 {today}야.\n" if today else "")
-        + "\n[발췌]\n" + "\n\n".join(_excerpt(i, n) for i, n in enumerate(hits, 1))
+        + (f"- 오늘은 {today}야. 이미 지난 날짜는 지났다고 말해.\n" if today else "")
+        + "\n[발췌]\n" + "\n\n".join(_excerpt(i, n) for i, n in for_llm(hits))
     )
     return [{"role": "system", "content": system},
             *({"role": h["role"], "content": h["content"]} for h in history),
@@ -130,7 +148,7 @@ def ask_llm(messages: list[dict], cfg: Settings, transport: httpx.BaseTransport 
     try:
         with httpx.Client(transport=transport, timeout=cfg.llm_timeout_seconds) as c:
             r = c.post(f"{cfg.llm_base_url.rstrip('/')}/chat/completions", headers=headers, json={
-                "model": cfg.llm_model, "messages": messages, "temperature": 0.2, "max_tokens": 400,
+                "model": cfg.llm_model, "messages": messages, "temperature": 0.2, "max_tokens": MAX_TOKENS,
                 "reasoning_effort": "none",         # Gemma가 생각만 쓰고 답을 비우지 않게 (C47)
             })
             r.raise_for_status()
