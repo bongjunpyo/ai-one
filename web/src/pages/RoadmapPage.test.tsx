@@ -39,7 +39,7 @@ describe("로드맵 (03a)", () => {
 
   test("학기 칩을 누르면 그 학기 과목만 · 주소에 남는다", async () => {
     const { user, router } = await open();
-    expect(term("1-2")).toHaveTextContent("5과목 · 15학점");
+    expect(term("1-2")).toHaveTextContent("6과목 · 17학점"); // 학과 교양(C42) 기술변화대응력 포함
     await user.click(term("1-2"));
     expect(screen.getByRole("heading", { name: "1-2학기 수강 과목" })).toBeInTheDocument();
     expect(names()).toContain("C언어I");
