@@ -14,7 +14,7 @@ type RawCert = Omit<CertBrief, "grade"> & {
   ladder_key: string | null; subjects: { written: string[]; practical: string[] }; rounds: RawRound[];
 };
 type GradRule = {
-  years: number; entry_year_from: number; entry_year_to: number | null; major_min: number | null; liberal_required_min: number | null;
+  years: number; entry_year_from: number; entry_year_to: number | null; major_min: number | null; liberal_min?: number | null; liberal_required_min: number | null;
   min_semesters: number | null; judged: string[]; required_courses: { name: string; credits: number }[]; advisory: { label: string; note: string }[];
   source: string; checked_at: string;
 };
@@ -27,6 +27,14 @@ type Catalog = {
   helps: Record<string, RoadmapCourse["helps"]>;
   certs: Record<string, RawCert>;
   eligibility: Record<string, { summary: string | null; paths: Eligibility["paths"]; definitions: NonNullable<Eligibility["definitions"]>; source_url: string | null; checked_at: string }>;
+  /** 교양 교육과정표(학년도별, 학점교류 · 다른 과정 전용은 빌드 때 뺌) — DATA-05 · 06 */
+  liberal: Record<string, RawLiberal[]>;
+  /** 통합전공교과(학년도별) — C45 */
+  openCourses: Record<string, { name: string; credits: number | null; offered_semesters: (1 | 2)[]; dept_ids: string[] | null; same_as: string[] }[]>;
+};
+type RawLiberal = {
+  name: string; program: string; dept_ids: string[] | null; grade: number | null; mandatory: boolean; credits: number | null; semester: 1 | 2 | null;
+  offered_semesters: (1 | 2)[]; remote: boolean; note: string | null; theory_hours: number | null; practice_hours: number | null; ncs: boolean;
 };
 export const catalog = raw as unknown as Catalog;
 
@@ -51,10 +59,80 @@ const requiredCourses = (deptId: string): BaseCourse[] =>
   [...new Map(catalog.school.grad_rules.flatMap((r) => r.required_courses).map((c) => [c.name, c])).values()].map((c) => ({
     course_id: `${deptId}-${c.name}`, name: c.name, year: null, semester: null, session: null, credits: c.credits, category: "교양", talent_type: null,
   }));
+/** pipeline/ids.py course_slug — NFKC · 끝 로마 숫자 → 아라비아 숫자 · 공백과 기호 빼기 · 소문자 */
+const ROMAN: Record<string, number> = { I: 1, V: 5, X: 10 };
+const romanToInt = (r: string) => {
+  let total = 0, prev = 0;
+  for (const ch of [...r.replace(/\s/g, "").toUpperCase()].reverse()) {
+    const v = ROMAN[ch];
+    total = v < prev ? total - v : total + v;
+    prev = Math.max(prev, v);
+  }
+  return total;
+};
+export const courseSlug = (name: string) =>
+  name.normalize("NFKC").trim().replace(/(?<=[^A-Za-z])([IVX](?:\s*[IVX])*)\s*$/, (_, r: string) => String(romanToInt(r))).replace(/[\s·,\-_/()[\]]/g, "").toLowerCase();
+
+/** pipeline/liberal.py assign — 공통 교양은 재학 중 열린 학년도의 것(늦은 해 값, 학기 미정), 학과 교양은 그 학년 = 이 입학년도인 것(그 학년 · 학기). 같은 이름이 교과과정표에 있으면 넣지 않는다 (C42 · C43) */
+function liberalOf(dept: Dept, entryYear: number, base: BaseCourse[]): BaseCourse[] {
+  const n = gradesOf(dept, entryYear) || 1;
+  const have = new Set(base.map((c) => courseSlug(c.name)));
+  const chosen = new Map<string, { inDept: boolean; year: number; c: RawLiberal }>();
+  for (const [ys, rows] of Object.entries(catalog.liberal ?? {})) {
+    const y = Number(ys);
+    for (const c of rows) {
+      if (c.program !== dept.program) continue;
+      if (c.dept_ids) {
+        if (!c.dept_ids.includes(dept.dept_id) || c.grade == null || c.grade > n || y - c.grade + 1 !== entryYear) continue;
+      } else if (!(entryYear <= y && y <= entryYear + n - 1)) continue;
+      const slug = courseSlug(c.name);
+      const prev = chosen.get(slug);
+      const inDept = !!c.dept_ids;
+      if (!prev || Number(inDept) > Number(prev.inDept) || (inDept === prev.inDept && y > prev.year)) chosen.set(slug, { inDept, year: y, c });
+    }
+  }
+  return [...chosen.entries()]
+    .filter(([slug]) => !have.has(slug))
+    .map(([slug, { inDept, c }]) => ({
+      course_id: `${dept.dept_id}-${slug}`, name: c.name, year: inDept ? c.grade : null, semester: inDept ? c.semester : null, session: null,
+      offered_semesters: c.offered_semesters, credits: c.credits, category: "교양", theory_hours: c.theory_hours, practice_hours: c.practice_hours,
+      ncs: c.ncs, field_based: false, talent_type: null, liberal: { mandatory: c.mandatory, remote: c.remote, note: c.note },
+    }));
+}
+
+/** pipeline/liberal.py assign_open — 통합전공교과를 일반 과정 교육과정에 일반선택 · 학기 미정으로 (C45) */
+function openCoursesOf(dept: Dept, entryYear: number, base: BaseCourse[]): BaseCourse[] {
+  if (dept.program !== "regular") return [];
+  const n = gradesOf(dept, entryYear) || 1;
+  const have = new Set(base.map((c) => courseSlug(c.name)));
+  const chosen = new Map<string, Catalog["openCourses"][string][number]>();
+  for (const y of Object.keys(catalog.openCourses ?? {}).sort()) {
+    if (entryYear <= Number(y) && Number(y) <= entryYear + n - 1) for (const c of catalog.openCourses[y]) chosen.set(courseSlug(c.name), c);
+  }
+  return [...chosen.entries()]
+    .filter(([slug, c]) => (!c.dept_ids || c.dept_ids.includes(dept.dept_id)) && !have.has(slug) && !c.same_as.some((x) => have.has(courseSlug(x))))
+    .map(([slug, c]) => ({
+      course_id: `${dept.dept_id}-${slug}`, name: c.name, year: null, semester: null, session: null, offered_semesters: c.offered_semesters,
+      credits: c.credits, category: "일반선택", talent_type: null, liberal: null,
+    }));
+}
+
 const coursesOf = (deptId: string, entryYear: number) => {
   const base = catalog.curricula[deptId]?.[String(entryYear)]?.courses ?? [];
-  return base.length ? [...base, ...requiredCourses(deptId)] : base;
+  const dept = getDept(deptId);
+  if (!base.length || !dept) return base;
+  const withLiberal = [...base, ...liberalOf(dept, entryYear, base)];
+  const all = [...withLiberal, ...openCoursesOf(dept, entryYear, withLiberal)];
+  // 지정 교양필수(인성채플 · 성경과삶)는 교양표에서 오지만, 없으면 예전처럼 더한다(결정 13)
+  const names = new Set(all.map((c) => courseSlug(c.name)));
+  return [...all, ...requiredCourses(deptId).filter((c) => !names.has(courseSlug(c.name)))];
 };
+
+/** server/services/roadmap.py 정렬 — 전공 → 교양[교양필수 → 대면 → 원격 → 교양표 밖] → 일반선택 → 교직, 같으면 이름순 (C43) */
+const CATEGORY_ORDER: Record<string, number> = { 전공: 0, 교양: 1, 일반선택: 2, 교직: 3 };
+const liberalGroup = (c: BaseCourse) => (c.category !== "교양" ? 0 : !c.liberal ? 3 : c.liberal.mandatory ? 0 : c.liberal.remote ? 2 : 1);
+const byServerOrder = (a: BaseCourse, b: BaseCourse) =>
+  (CATEGORY_ORDER[a.category ?? ""] ?? 9) - (CATEGORY_ORDER[b.category ?? ""] ?? 9) || liberalGroup(a) - liberalGroup(b) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
 
 /** 직무 = 인재양성유형 (A2 · B8). 학점 합 ↓ → 이름. */
 export function listJobs(deptId: string, entryYear: number): Job[] {
@@ -97,17 +175,14 @@ export function buildRoadmap(dept: Dept, entryYear: number, job: Job | null, myS
     }
   return {
     dept, entry_year: entryYear, available_entry_years: dept.entry_years, job, terms,
-    unscheduled: base.filter((c) => c.year == null || c.semester == null).map(toCourse),
+    unscheduled: base.filter((c) => c.year == null || c.semester == null).sort(byServerOrder).map(toCourse),
     data_as_of: { curriculum_title: catalog.curricula[dept.dept_id]?.[String(entryYear)]?.title ?? undefined },
   };
 }
 
 // ── 졸업요건 진행률 (FE-10 · 명세 GET /me/progress) ─────────────────
 
-const allCourseIds = new Set([
-  ...Object.values(catalog.curricula).flatMap((byYear) => Object.values(byYear).flatMap((c) => c.courses.map((x) => x.course_id))),
-  ...Object.keys(catalog.curricula).flatMap((deptId) => requiredCourses(deptId).map((c) => c.course_id)),
-]);
+const allCourseIds = new Set(Object.entries(catalog.curricula).flatMap(([deptId, byYear]) => Object.keys(byYear).flatMap((y) => coursesOf(deptId, Number(y)).map((c) => c.course_id))));
 export const courseExists = (id: string) => allCourseIds.has(id);
 
 /** 판정 항목(judged)만 items — 체크한(completed) 과목으로 센 값. 나머지는 advisory. 수업연한이 같고 입학년도 구간에 드는 규칙, 없으면 빈 목록. */
@@ -118,12 +193,17 @@ export function gradProgress(dept: Dept, entryYear: number, completed: string[])
   const credits = (list: BaseCourse[]) => list.reduce((n, c) => n + (c.credits ?? 0), 0);
   const names = new Set(rule.required_courses.map((c) => c.name));
   const items: { key: string; label: string; required: number; done: number }[] = [];
-  if (rule.judged.includes("major_min") && rule.major_min != null)
-    items.push({ key: "major_min", label: "전공 학점", required: rule.major_min, done: credits(done.filter((c) => c.category === "전공")) });
-  if (rule.judged.includes("liberal_required_min") && rule.liberal_required_min != null)
-    items.push({ key: "liberal_required_min", label: `지정 교양필수 (${rule.required_courses.map((c) => c.name).join(" · ")})`, required: rule.liberal_required_min, done: credits(done.filter((c) => names.has(c.name))) });
-  if (rule.judged.includes("min_semesters") && rule.min_semesters != null)
-    items.push({ key: "min_semesters", label: "이수 학기", required: rule.min_semesters, done: new Set(done.filter((c) => c.year != null && c.semester != null).map((c) => `${c.year}-${c.semester}`)).size });
+  for (const key of rule.judged) {
+    if (key === "major_min" && rule.major_min != null)
+      items.push({ key, label: "전공 학점", required: rule.major_min, done: credits(done.filter((c) => c.category === "전공")) });
+    // C42 — 지정 교양필수 · 공통 교양 · 학과 교양 모두 (server/services/progress.py)
+    if (key === "liberal_min" && rule.liberal_min != null)
+      items.push({ key, label: "교양 학점", required: rule.liberal_min, done: credits(done.filter((c) => c.category === "교양")) });
+    if (key === "liberal_required_min" && rule.liberal_required_min != null)
+      items.push({ key, label: `지정 교양필수 (${rule.required_courses.map((c) => c.name).join(" · ")})`, required: rule.liberal_required_min, done: credits(done.filter((c) => names.has(c.name))) });
+    if (key === "min_semesters" && rule.min_semesters != null)
+      items.push({ key, label: "이수 학기", required: rule.min_semesters, done: new Set(done.filter((c) => c.year != null && c.semester != null).map((c) => `${c.year}-${c.semester}`)).size });
+  }
   return {
     rule: { years: rule.years, entry_year_from: rule.entry_year_from, source: rule.source, checked_at: rule.checked_at },
     items: items.map((i) => ({ ...i, ok: i.done >= i.required })),

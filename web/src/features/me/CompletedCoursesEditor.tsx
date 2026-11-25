@@ -1,14 +1,17 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { useBlocker } from "react-router";
 import { ApiError } from "@/api/client";
 import { useMyCourses, useReplaceMyCourses, useRoadmap } from "@/api/queries";
 import type { Me, RoadmapCourse, UserCourse } from "@/api/types";
 import { Button } from "@/components/ui/Button";
+import { svgIcon } from "@/features/certs/CertCardGrid";
+import { groupUnscheduled, nameMatches, onlySemester, OPEN_UP_TO } from "@/features/roadmap/unscheduled";
 import { cx } from "@/lib/cx";
 
 // 시안 D5(C46) · Figma 08b 이수 체크 (계획서 FE-10 · C16). 내 학과 · 입학년도 교과과정을 학기 탭으로 하나씩, 바꾼 것은 모아 두었다가 "저장"으로 PUT /me/courses 전체.
 // 계획(planned) 과목은 화면에 없지만 서버에 있으면 그대로 돌려보낸다. 저장 안 한 채 다른 화면 · 탭으로 가면 한 번 묻는다.
 const LEAVE = "저장하지 않은 이수 체크가 있어요. 그래도 나갈까요?";
+const UNSCHEDULED = "학기 미정";
 
 export function CompletedCoursesEditor({ me }: { me: Me }) {
   // 내 직무가 있으면 직무 과목에 '직무' 꼬리표(시안 D5)
@@ -74,7 +77,7 @@ export function CompletedCoursesEditor({ me }: { me: Me }) {
   const current = me.cur_year && me.cur_semester ? `${me.cur_year}-${me.cur_semester}` : null;
   const groups = [
     ...(roadmap.data?.terms.map((t) => ({ key: t.term, courses: t.courses })) ?? []),
-    ...(roadmap.data?.unscheduled.length ? [{ key: "학기 미정", courses: roadmap.data.unscheduled }] : []),
+    ...(roadmap.data?.unscheduled.length ? [{ key: UNSCHEDULED, courses: roadmap.data.unscheduled }] : []),
   ].filter((g) => g.courses.length);
   const active = groups.find((g) => g.key === tab) ?? groups.find((g) => g.key === current) ?? groups[0];
 
@@ -130,17 +133,21 @@ export function CompletedCoursesEditor({ me }: { me: Me }) {
               );
             })}
           </div>
-          {active && (
-            <TermGroup
-              key={active.key}
-              term={active.key}
-              courses={active.courses}
-              current={active.key === current}
-              isOn={(id) => now.has(id)}
-              changed={changed}
-              onToggle={toggle}
-              disabled={replace.isPending}
-            />
+          {active?.key === UNSCHEDULED ? (
+            <UnscheduledGroup key={active.key} courses={active.courses} isOn={(id) => now.has(id)} changed={changed} onToggle={toggle} disabled={replace.isPending} />
+          ) : (
+            active && (
+              <TermGroup
+                key={active.key}
+                term={active.key}
+                courses={active.courses}
+                current={active.key === current}
+                isOn={(id) => now.has(id)}
+                changed={changed}
+                onToggle={toggle}
+                disabled={replace.isPending}
+              />
+            )
           )}
         </div>
       )}
@@ -200,23 +207,117 @@ function TermGroup({ term, courses, current, isOn, changed, onToggle, disabled }
         </label>
       </div>
       {courses.map((c) => (
-        <label key={c.course_id} className={cx("flex cursor-pointer items-center gap-3.5 rounded-lg border px-4 py-3.5 hover:border-accent/40 sm:px-5", changed(c.course_id) ? "border-[#f5d9b9] bg-warn-soft/60" : "border-line bg-panel")}>
-          <input type="checkbox" checked={isOn(c.course_id)} disabled={disabled} onChange={(e) => onToggle([c.course_id], e.target.checked)} className="size-5 shrink-0 accent-accent" />
-          <span className="min-w-0 flex-1 text-[15.5px] font-medium text-ink">
-            {c.name}
-            {c.job_match && <span className="fd-chip ml-1.5 h-5 bg-[#eeefff] px-2 text-[11px] text-[#5a62c9]">직무</span>}
-            {changed(c.course_id) && <span className="ml-1.5 text-[11px] font-bold text-warn">바뀜</span>}
-          </span>
-          <span className="flex shrink-0 items-center gap-3 text-[13px] text-sub">
-            {c.category && <span className="fd-chip bg-bg text-sub">{c.category}</span>}
-            {c.credits != null && (
-              <span>
-                <span className="fd-num font-semibold">{c.credits}</span>학점
-              </span>
-            )}
-          </span>
-        </label>
+        <CourseCheck key={c.course_id} c={c} on={isOn(c.course_id)} changed={changed(c.course_id)} onToggle={onToggle} disabled={disabled} />
       ))}
+    </div>
+  );
+}
+
+type CheckProps = { c: RoadmapCourse; on: boolean; changed: boolean; onToggle: (ids: string[], on: boolean) => void; disabled: boolean; unscheduled?: boolean };
+
+function CourseCheck({ c, on, changed, onToggle, disabled, unscheduled = false }: CheckProps) {
+  const only = unscheduled ? onlySemester(c) : null;
+  return (
+    <label className={cx("flex cursor-pointer items-center gap-3.5 rounded-lg border px-4 py-3.5 hover:border-accent/40 sm:px-5", changed ? "border-[#f5d9b9] bg-warn-soft/60" : "border-line bg-panel")}>
+      <input type="checkbox" checked={on} disabled={disabled} onChange={(e) => onToggle([c.course_id], e.target.checked)} className="size-5 shrink-0 accent-accent" />
+      <span className="min-w-0 flex-1">
+        <span className="text-[15.5px] font-medium text-ink">
+          {c.name}
+          {c.job_match && <span className="fd-chip ml-1.5 h-5 bg-[#eeefff] px-2 text-[11px] text-[#5a62c9]">직무</span>}
+          {only && <span className="fd-chip ml-1.5 h-5 bg-lav px-2 text-[11px] text-navy">{only}</span>}
+          {changed && <span className="ml-1.5 text-[11px] font-bold text-warn">바뀜</span>}
+        </span>
+        {c.liberal?.note && <span className="mt-0.5 block text-[13px] leading-snug text-sub">{c.liberal.note}</span>}
+      </span>
+      <span className="flex shrink-0 items-center gap-3 text-[13px] text-sub">
+        {c.category && <span className="fd-chip bg-bg text-sub">{c.category}</span>}
+        {c.credits != null && (
+          <span>
+            <span className="fd-num font-semibold">{c.credits}</span>학점
+          </span>
+        )}
+      </span>
+    </label>
+  );
+}
+
+const I_SEARCH = "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M20 20l-4-4";
+const I_DOWN = "M6 9l6 6 6-6";
+
+/** FE-15 (C43) 「학기 미정」 — 묶음마다 접기 · 과목명 찾기. 「이 학기 전체」는 두지 않는다(교양을 통째로 체크할 일은 없어서). 체크한 과목이 있는 묶음은 처음부터 편다. */
+function UnscheduledGroup({ courses, isOn, changed, onToggle, disabled }: Omit<GroupProps, "term" | "current">) {
+  const id = useId();
+  const [q, setQ] = useState("");
+  const groups = groupUnscheduled(courses);
+  const [open, setOpen] = useState(() => new Set(groups.filter((g) => g.courses.length <= OPEN_UP_TO || g.courses.some((c) => isOn(c.course_id))).map((g) => g.key)));
+  const searching = q.trim().length > 0;
+  const on = courses.filter((c) => isOn(c.course_id));
+  const shown = groups.map((g) => ({ ...g, courses: g.courses.filter((c) => nameMatches(c, q)) })).filter((g) => g.courses.length > 0);
+  const toggle = (key: string) =>
+    setOpen((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  return (
+    <div role="group" aria-label={`${UNSCHEDULED} 과목`} className="flex flex-col gap-2.5">
+      <div className="flex flex-wrap items-center gap-2 px-1 pb-1 text-[13px]">
+        <b className="text-sm text-navy">{UNSCHEDULED}</b>
+        <span className="text-sub">
+          {courses.length}과목 중 {on.length}개 · {on.reduce((n, c) => n + (c.credits ?? 0), 0)}학점
+        </span>
+        <div role="search" className="relative w-full sm:ml-auto sm:w-[240px]">
+          <span aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted">
+            {svgIcon(I_SEARCH, "size-4")}
+          </span>
+          <label htmlFor={`${id}-q`} className="sr-only">
+            학기 미정 과목 찾기
+          </label>
+          <input
+            id={`${id}-q`}
+            type="search"
+            value={q}
+            maxLength={40}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="과목명으로 찾기"
+            className="h-10 w-full rounded-xl border border-line bg-panel pl-9 pr-3 text-[14.5px] text-ink placeholder:text-faint focus-visible:outline-2 focus-visible:outline-accent"
+          />
+        </div>
+      </div>
+      {searching && shown.length === 0 && (
+        <p role="status" className="rounded-lg border border-dashed border-line px-4 py-6 text-center text-sm text-muted">
+          「{q.trim()}」이(가) 들어간 과목이 없어요.
+        </p>
+      )}
+      {shown.map((g) => {
+        const expanded = searching || open.has(g.key);
+        const total = groups.find((x) => x.key === g.key)!.courses;
+        const done = total.filter((c) => isOn(c.course_id)).length;
+        return (
+          <div key={g.key} className="flex flex-col gap-1.5">
+            <button
+              type="button"
+              aria-expanded={expanded}
+              aria-label={`${g.label} ${total.length}과목 중 ${done}개 체크`}
+              disabled={searching}
+              onClick={() => toggle(g.key)}
+              className="flex w-full flex-wrap items-center gap-x-2.5 gap-y-1 rounded-lg px-2 py-2 text-left enabled:hover:bg-sky-1 focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              <span className="text-[15px] font-bold text-navy">{g.label}</span>
+              <span className="fd-num text-[13px] text-sub">
+                {done} / {total.length}
+              </span>
+              {g.hint && <span className="text-[12.5px] text-muted">{g.hint}</span>}
+              {!searching && <span className={cx("ml-auto text-sub transition-transform", expanded && "rotate-180")}>{svgIcon(I_DOWN, "size-[18px]")}</span>}
+            </button>
+            {expanded &&
+              g.courses.map((c) => (
+                <CourseCheck key={c.course_id} c={c} on={isOn(c.course_id)} changed={changed(c.course_id)} onToggle={onToggle} disabled={disabled} unscheduled />
+              ))}
+          </div>
+        );
+      })}
     </div>
   );
 }

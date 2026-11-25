@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { DeptJobSelector } from "@/features/catalog/DeptJobSelector";
 import { useCatalogParams } from "@/features/catalog/useCatalogParams";
 import { CourseTable } from "@/features/roadmap/CourseTable";
+import { UnscheduledCourses } from "@/features/roadmap/UnscheduledCourses";
 import { TermChips } from "@/features/roadmap/TermChips";
 
 // 시안 D2(C46) · Figma 03a · 03b — 학기별 로드맵 (계획서 FE-06 · 명세 A3 · A5 · C13 · C31).
@@ -110,7 +111,7 @@ function Roadmap({ me }: { me: Me }) {
             courses={current.courses}
             empty="이 학기에 편성된 과목이 없어요."
           />
-          {r.unscheduled.length > 0 && <CourseTable title="학기 미정 과목" courses={r.unscheduled} empty="" />}
+          {r.unscheduled.length > 0 && <UnscheduledCourses key={`${r.dept.dept_id}-${r.entry_year}`} courses={r.unscheduled} />}
         </>
       ) : null}
       </div>

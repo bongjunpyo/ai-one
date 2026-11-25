@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { Link } from "react-router";
 import type { CourseHelp, RoadmapCourse } from "@/api/types";
 import { cx } from "@/lib/cx";
+import { onlySemester } from "./unscheduled";
 
 // 시안 D2 수강 과목 표. 마지막 칸은 "관련 자격증 시험과목" — 도움이 되는 시험과목만 보여 주고 확인 여부(✓ · 추정/확정)는 표시하지 않는다(C36, 제품 원칙 §2).
 // Figma의 "이 직무에 필요한 이유" 칸은 근거 자료가 없어 쓰지 않는다(판정은 코드 — dj 10-28).
@@ -27,34 +28,43 @@ export function CourseTable({ title, courses, empty, badge }: Props) {
         </h2>
         {badge && <span className="inline-flex h-[30px] items-center rounded-full bg-lav px-3.5 text-[13.5px] font-bold text-navy">{badge}</span>}
       </div>
-      <div className="overflow-x-auto rounded-[14px] border border-line">
-        <table aria-labelledby={id} className="w-full min-w-[720px] border-collapse text-[15px]">
-          <thead className="bg-bg text-left text-sm text-sub">
-            <tr>
-              <th className="px-[18px] py-3 font-medium">과목명</th>
-              <th className="w-28 px-3 py-3 font-medium">이수 구분</th>
-              <th className="w-24 px-3 py-3 font-medium">학점</th>
-              <th className="px-3 py-3 font-medium">관련 자격증 시험과목</th>
-            </tr>
-          </thead>
-          <tbody>
-            {courses.length === 0 ? (
-              <tr>
-                <td colSpan={4} className="px-4 py-8 text-center text-muted">
-                  {empty}
-                </td>
-              </tr>
-            ) : (
-              courses.map((c) => <Row key={c.course_id} c={c} />)
-            )}
-          </tbody>
-        </table>
-      </div>
+      <CourseGrid labelledBy={id} courses={courses} empty={empty} />
     </section>
   );
 }
 
-function Row({ c }: { c: RoadmapCourse }) {
+/** 과목 표 — 학기 표와 학기 미정 묶음(FE-15)이 같이 쓴다. unscheduled면 「1학기만」 · 「2학기만」을 단다(학기 표에서는 학기가 곧 그 학기라 뺀다). */
+export function CourseGrid({ courses, empty, labelledBy, label, unscheduled = false }: { courses: RoadmapCourse[]; empty: string; labelledBy?: string; label?: string; unscheduled?: boolean }) {
+  return (
+    <div className="overflow-x-auto rounded-[14px] border border-line">
+      {/* 학기 미정은 묶음마다 표가 따로라 열 너비를 고정해 줄을 맞춘다 */}
+      <table aria-labelledby={labelledBy} aria-label={label} className={cx("w-full min-w-[720px] border-collapse text-[15px]", unscheduled && "table-fixed")}>
+        <thead className="bg-bg text-left text-sm text-sub">
+          <tr>
+            <th className="px-[18px] py-3 font-medium">과목명</th>
+            <th className="w-28 px-3 py-3 font-medium">이수 구분</th>
+            <th className="w-24 px-3 py-3 font-medium">학점</th>
+            <th className={cx("px-3 py-3 font-medium", unscheduled && "w-[34%]")}>관련 자격증 시험과목</th>
+          </tr>
+        </thead>
+        <tbody>
+          {courses.length === 0 ? (
+            <tr>
+              <td colSpan={4} className="px-4 py-8 text-center text-muted">
+                {empty}
+              </td>
+            </tr>
+          ) : (
+            courses.map((c) => <Row key={c.course_id} c={c} unscheduled={unscheduled} />)
+          )}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function Row({ c, unscheduled }: { c: RoadmapCourse; unscheduled: boolean }) {
+  const only = unscheduled ? onlySemester(c) : null;
   const [all, setAll] = useState(false);
   const helps = [...c.helps].sort((a, b) => rank(a) - rank(b));
   const shown = all ? helps : helps.slice(0, SHOWN);
@@ -71,7 +81,9 @@ function Row({ c }: { c: RoadmapCourse }) {
           {c.session && <Tag className="bg-warn-soft text-warn">{SESSION[c.session] ?? "계절"}</Tag>}
           {c.ncs && <Tag className="bg-panel text-sub shadow-[inset_0_0_0_1px_#d9d5e6]">NCS</Tag>}
           {c.field_based && <Tag className="bg-panel text-sub shadow-[inset_0_0_0_1px_#d9d5e6]">현장실습</Tag>}
+          {only && <Tag className="bg-lav text-navy">{only}</Tag>}
         </div>
+        {c.liberal?.note && <p className="mt-1 text-[13px] leading-snug text-sub">{c.liberal.note}</p>}
       </td>
       <td className="px-3 py-3.5">{c.category ? <Tag className={c.category === "전공" ? "bg-good-soft text-good" : "bg-bg text-sub"}>{c.category}</Tag> : "—"}</td>
       <td className="px-3 py-3.5 text-ink">{c.credits != null ? <><span className="fd-num font-semibold">{c.credits}</span><span className="ml-0.5 text-[13px] text-sub">학점</span></> : "—"}</td>
