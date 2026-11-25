@@ -787,6 +787,33 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/chat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 챗봇 질문 — 학교 공지 · 학사일정을 찾아 AI가 문장으로 답한다 (계획 C8)
+         * @description 세션의 학교 공지사항 · 학사공지 · 학사일정에서 질문과 가까운 글을 찾고(`sources`, 최대 5 + 학사일정 5),
+         *     AI(로컬 Gemma, C47)가 그 발췌만 근거로 답한다. 판정은 하지 않는다 — 찾은 글을 문장으로 정리할 뿐이다(제품 원칙 §1).
+         *     - `mode: ai` — `answer`에 답(300자 안팎, 문장 끝 `[번호]`가 `sources` 순서).
+         *     - `mode: search_only` — `answer`는 null, `sources`만. `reason`이 이유:
+         *       `no_consent`(AI 동의 안 함 — `Me.consent_ai` false) · `ai_unavailable`(AI 서버 꺼짐 · 10초 넘음 · 호출 실패).
+         *       오류가 아니라 200이다. 찾은 글이 없으면 `sources`가 빈 배열.
+         *     - 질문 · 대화 · 답은 서버에 저장하지 않는다. `history`는 화면이 들고 있다가 최근 4개까지 보낸다.
+         *     - 사용자당 분당 10회. 넘으면 429 `CHAT_RATE_LIMITED`.
+         */
+        post: operations["askChat"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1535,6 +1562,50 @@ export interface components {
             link_url?: string | null;
             /** @default true */
             include_in_portfolio: boolean;
+        };
+        ChatIn: {
+            question: string;
+            /**
+             * @description 최근 대화(오래된 것부터). 서버는 저장하지 않는다
+             * @default []
+             */
+            history: {
+                /** @enum {string} */
+                role: "user" | "assistant";
+                content: string;
+            }[];
+        };
+        ChatSource: {
+            title: string;
+            /**
+             * Format: uri
+             * @description 학교 홈페이지의 원문 주소
+             */
+            url: string | null;
+            /**
+             * Format: date
+             * @description 게시일. 학사일정은 null
+             */
+            posted_on: string | null;
+            /**
+             * @description notice 공지사항 · academic 학사공지 · scholarship 장학 · jobs 취업 · schedule 학사일정
+             * @enum {string}
+             */
+            source: "notice" | "academic" | "scholarship" | "jobs" | "schedule";
+            /** @description 학사일정의 기간. 게시판 글은 null */
+            period: components["schemas"]["DateRange"] | null;
+        };
+        ChatOut: {
+            /** @enum {string} */
+            mode: "ai" | "search_only";
+            /** @description AI 답. search_only면 null */
+            answer: string | null;
+            /**
+             * @description search_only인 이유. ai면 null
+             * @enum {string|null}
+             */
+            reason: "no_consent" | "ai_unavailable" | null;
+            sources: components["schemas"]["ChatSource"][];
         };
     };
     responses: {
@@ -3274,6 +3345,50 @@ export interface operations {
             };
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["VerificationRequired"];
+        };
+    };
+    askChat: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatOut"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` (fields에 이유 — 빈 질문 · 300자 초과 · history 4개 초과) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["VerificationRequired"];
+            /** @description `CHAT_RATE_LIMITED` — 분당 10회 초과 (details.retry_after 초) */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
         };
     };
 }
