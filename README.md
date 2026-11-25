@@ -22,7 +22,7 @@ AI:ON 2026 경진대회 — 전문대 학생의 학과 → 직무 → 학기별 
 | 실행 · 배포 | — | Docker Compose · uv · Raspberry Pi 4 · Cloudflare Tunnel · Cloudflare Pages(사이트, 개통 전) · Mailpit(개발 메일) | `docker-compose*.yml` |
 | CI | — | GitHub Actions — 프론트(`web.yml`)만, 백엔드는 아직(OPS-01) | [`.github/workflows/`](.github/workflows/) |
 
-판정(졸업 요건 · 응시 가능 · 과목↔시험과목 연결)은 코드와 데이터로 하고, 판정에는 LLM을 쓰지 않는다. 챗봇(NVIDIA API의 Gemma, 계획 C44)과 활동 문장 정리는 AI가 돕는 기능이고, AI가 꺼져 있어도 나머지 기능은 모두 돈다 ([`CLAUDE.md`](CLAUDE.md) 제품 원칙 §1).
+판정(졸업 요건 · 응시 가능 · 과목↔시험과목 연결)은 코드와 데이터로 하고, 판정에는 LLM을 쓰지 않는다. 챗봇(로컬 Gemma, 계획 C47)과 활동 문장 정리는 AI가 돕는 기능이고, AI가 꺼져 있어도 나머지 기능은 모두 돈다 ([`CLAUDE.md`](CLAUDE.md) 제품 원칙 §1).
 
 ## API — CRUD
 
@@ -132,7 +132,7 @@ flowchart TB
         API["FastAPI · uvicorn<br/>Raspberry Pi 4 (Docker)"]
         OCR["서류 사진 OCR · 얼굴 가림<br/>원본은 메모리에서만"]
         MAIL["SMTP<br/>인증번호 · 인증 결과 메일"]
-        CHAT["챗봇 Gemma(NVIDIA API) · 임베딩<br/>(계획 · 명세 전)"]
+        CHAT["챗봇 로컬 Gemma · 임베딩<br/>(계획 · 명세 전)"]
         PDF["포트폴리오 PDF<br/>(계획 BE-10)"]
         WEB -.->|"/api/v1"| PAGES -.-> TUN --> API
         API --> OCR
