@@ -61,7 +61,7 @@ for (const d of DEPTS) {
     byYear[y] = {
       title: c.source?.title ?? null,
       courses: c.courses.map((x) => ({
-        course_id: x.course_id, name: x.name, year: x.year, semester: x.semester, session: x.session ?? null,
+        course_id: x.course_id, name: x.name, year: x.year, semester: x.semester, session: x.session ?? null, offered_semesters: x.offered_semesters ?? [],
         credits: x.credits ?? null, category: x.category ?? null, theory_hours: x.theory_hours ?? null,
         practice_hours: x.practice_hours ?? null, ncs: !!x.ncs, field_based: !!x.field_based,
         talent_type: x.talent_type ?? null, description: x.description ?? null,
@@ -143,6 +143,21 @@ for (const id of [...certIds].sort()) {
   };
 }
 
+// 교양 교육과정표(DATA-05 · 06) · 통합전공교과(C45) — 교육과정마다 넣는 계산은 catalog.ts가 pipeline/liberal.py assign · assign_open과 같게 한다.
+// 학점교류 · 다른 과정 전용(excluded)은 어차피 넣지 않으니 빼고, 학과 교양은 목의 세 학과 것만 남긴다.
+const mockDeptIds = new Set(DEPTS.map((d) => d.dept_id));
+const liberalRaw = read("liberal/mjc.json");
+const liberal = Object.fromEntries(Object.entries(liberalRaw.years).map(([y, rows]) => [y, rows
+  .filter((c) => !c.exchange && !c.excluded && (!c.dept_ids || c.dept_ids.some((id) => mockDeptIds.has(id))))
+  .map((c) => ({
+    name: c.name, program: c.program, dept_ids: c.dept_ids, grade: c.grade, mandatory: c.kind === "교양필수", credits: c.credits ?? null,
+    semester: c.semester ?? null, offered_semesters: c.offered_semesters ?? [], remote: !!c.remote, note: c.note ?? null,
+    theory_hours: c.theory_hours ?? null, practice_hours: c.practice_hours ?? null, ncs: !!c.ncs,
+  }))]));
+const openCourses = Object.fromEntries(Object.entries(read("dict/mjc_open_courses.json").years).map(([y, rows]) => [y, rows.map((c) => ({
+  name: c.name, credits: c.credits ?? null, offered_semesters: c.offered_semesters ?? [], dept_ids: c.dept_ids ?? null, same_as: c.same_as ?? [],
+}))]));
+
 const grades = Object.fromEntries(Object.entries(eligibility.grades).map(([g, e]) => [g, {
   summary: e.summary ?? e.text ?? null, paths: e.paths ?? [], definitions: e.definitions ?? [],
   source_url: e.source?.url ?? null, checked_at: eligibility.checked_at,
@@ -152,8 +167,8 @@ const out = {
   _note: "생성 파일 — web/scripts/build-mock-data.mjs. 손으로 고치지 않는다.",
   // 졸업요건(FE-10 진행률) — 판정 항목 · 지정 교양필수 · 안내 항목을 그대로
   school: { school_id: "mjc", name: "명지전문대학", email_domains: ["mjc.ac.kr"], grad_rules: read("schools/mjc.json").grad_rules },
-  depts, curricula, profiles, deptCerts, helps, certs, eligibility: grades,
+  depts, curricula, profiles, deptCerts, helps, certs, eligibility: grades, liberal, openCourses,
 };
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + "\n");
-console.log(`depts ${depts.length} · courses ${courseIds.size} · helps ${Object.values(helps).flat().length} · certs ${Object.keys(certs).length} · rounds ${Object.values(certs).reduce((n, c) => n + c.rounds.length, 0)} → ${path.relative(WEB, OUT)}`);
+console.log(`depts ${depts.length} · courses ${courseIds.size} · liberal ${Object.values(liberal).flat().length} · open ${Object.values(openCourses).flat().length} · helps ${Object.values(helps).flat().length} · certs ${Object.keys(certs).length} · rounds ${Object.values(certs).reduce((n, c) => n + c.rounds.length, 0)} → ${path.relative(WEB, OUT)}`);

@@ -149,7 +149,7 @@
 <tr><td>422</td><td class="m">AI_UNSAFE_OUTPUT</td><td>AI 결과에 원문에 없는 사실이 생김(2부)</td></tr>
 <tr><td>429</td><td class="m">RESEND_TOO_SOON · CODE_LOCKED · LOGIN_LOCKED · VERIFY_LIMIT</td><td>재발송 60초 전 · 인증번호 5회 실패 15분 잠금 · 로그인 5회 실패 15분 잠금 · 서류 제출 하루 5회 초과 (<code>details.retry_after</code>)</td></tr>
 <tr><td>503</td><td class="m">MAIL_UNAVAILABLE</td><td>인증번호 메일을 보낼 수 없음(운영 SMTP 미설정·발송 실패) — 인증번호를 남기지 않아 바로 다시 시도 가능 (C30)</td></tr>
-<tr><td>503</td><td class="m">AI_DISABLED · AI_FAILED</td><td>AI 서버(NVIDIA API의 Gemma, 계획 C44) 응답 없음 · 한도 초과/AI 동의 안 함 · 호출 실패 → AI 없이 진행, 챗봇은 공지 검색 결과만(결정 42 재개정 10-23)</td></tr>
+<tr><td>503</td><td class="m">AI_DISABLED · AI_FAILED</td><td>AI 서버(로컬 LLM Gemma, jp 맥 — 계획 C47) 꺼짐/AI 동의 안 함 · 호출 실패 → AI 없이 진행, 챗봇은 공지 검색 결과만(결정 42 재개정 10-23)</td></tr>
 </table></div>
 
 <!-- ───────────────────────── 3 -->
@@ -238,6 +238,7 @@
 <tr><td class="m POST">POST</td><td class="m">/me/activities/draft</td><td>AI ② 메모 → 폼 초안 (저장 안 함)</td><td>12-11 범위 밖(C2) · AI 제공자 미정(결정 42)</td></tr>
 <tr><td class="m POST">POST</td><td class="m">/me/activities/{id}/polish</td><td>AI ③ 설명 → 1~2문장 (저장 안 함)</td><td>12-11 범위 밖(C2) · AI 제공자 미정(결정 42)</td></tr>
 <tr><td class="m POST">POST</td><td class="m">/me/portfolio.pdf</td><td>포트폴리오 PDF (스냅샷만 저장)</td><td>결정 40</td></tr>
+<tr><td class="m POST">POST</td><td class="m">/chat</td><td>챗봇 질문 — 학교 공지 · 학사일정 검색 + AI 답(<code>mode: ai</code>). AI 동의가 없거나 AI 서버가 꺼져 있으면 200 <code>mode: search_only</code>(찾은 글만, <code>reason</code>에 이유). 대화 저장 안 함 · 분당 10회(429 <code>CHAT_RATE_LIMITED</code>)</td><td>계획 C8 · C23 · C47</td></tr>
 </table></div>
 <p class="small">FastAPI 라우트 순서 주의: <code>/me/activities/draft</code>를 <code>/me/activities/{activity_id}</code>보다 먼저 등록(메서드가 달라 충돌은 없지만 읽기 쉽게).</p>
 
