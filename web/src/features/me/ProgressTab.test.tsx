@@ -214,3 +214,27 @@ describe("코드 리뷰 반영 (#71)", () => {
     expect(db.users[0].certs.find((c) => c.cert_id === "qnet-6921")?.acquired_on).toBe("2026-06-12");
   });
 });
+
+describe("이수 체크 「학기 미정」 묶음 (FE-15 · C43)", () => {
+  const extra = () => within(screen.getByRole("group", { name: "학기 미정 과목" }));
+
+  test("묶음마다 접기 · 과목명 찾기 · 수강 안내 문구, 「이 학기 전체」는 없다", async () => {
+    const { user } = await open();
+    await user.click(screen.getByRole("tab", { name: /^학기 미정/ }));
+    expect(extra().queryByRole("checkbox", { name: "학기 미정 전체" })).toBeNull();
+    expect(extra().getByRole("button", { name: /^교양필수 2과목/ })).toHaveAttribute("aria-expanded", "true");
+    expect(extra().getByRole("button", { name: /^교양 · 대면 / })).toHaveAttribute("aria-expanded", "false");
+    expect(extra().queryByRole("checkbox", { name: /^TOPIK한국어활용/ })).toBeNull();
+
+    await user.type(extra().getByRole("searchbox", { name: "학기 미정 과목 찾기" }), "topik");
+    const topik = extra().getByRole("checkbox", { name: /^TOPIK한국어활용/ });
+    expect(topik.closest("label")).toHaveTextContent("외국인 전용");
+    await user.click(topik);
+    expect(extra().getByRole("button", { name: /^교양 · 대면 \d+과목 중 1개 체크/ })).toBeInTheDocument();
+    expect(screen.getByText("바뀐 과목 1개")).toBeInTheDocument(); // 찾는 중에 체크해도 저장 줄에 모인다
+
+    await user.clear(extra().getByRole("searchbox", { name: "학기 미정 과목 찾기" }));
+    await user.type(extra().getByRole("searchbox", { name: "학기 미정 과목 찾기" }), "없는과목");
+    expect(extra().getByText("「없는과목」이(가) 들어간 과목이 없어요.")).toBeInTheDocument();
+  });
+});

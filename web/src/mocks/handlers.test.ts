@@ -2,7 +2,7 @@
 // 목 서버를 실제 HTTP처럼 불러 본다 — 화면이 쓰는 흐름(로그인 → 로드맵 → 일정)이 명세 오류 코드대로 도는지.
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from "vitest";
 import { server } from "./server";
-import { db, DEMO, MOCK_CODE, resetMockDb } from "./state";
+import { ADMIN, db, DEMO, MOCK_CODE, resetMockDb } from "./state";
 
 const BASE = "http://localhost/api/v1";
 const call = async (path: string, init: { method?: string; body?: unknown } = {}) => {
@@ -136,6 +136,42 @@ describe("학생 인증 (C32~C34)", () => {
   });
 });
 
+describe("관리자 (C35 · C41, FE-14)", () => {
+  test("관리자가 아니면 403 FORBIDDEN, 로그인 전 401", async () => {
+    expect((await call("/admin/users")).status).toBe(401);
+    await login();
+    for (const p of ["/admin/verifications", "/admin/users"]) expect((await call(p)).body.error.code).toBe("FORBIDDEN");
+    expect((await call("/admin/verifications/2/approve", { method: "POST" })).status).toBe(403);
+  });
+
+  test("요청 목록(오래된 것부터) · 승인 → 사진 지움 · 다시 승인 409 · 반려 사유 필수", async () => {
+    await call("/auth/login", { method: "POST", body: ADMIN });
+    const list = (await call("/admin/verifications")).body.items;
+    expect(list.map((v: { claimed_name: string }) => v.claimed_name)).toEqual(["이서준", "김하늘", "박지우"]);
+    expect(list[0]).toMatchObject({ email: "s1@example.com", school_match: false, name_match: true, status: "pending", has_image: true });
+    const ok = await call(`/admin/verifications/${list[0].verification_id}/approve`, { method: "POST" });
+    expect(ok.body).toMatchObject({ status: "approved", has_image: false, decided_at: expect.any(String) });
+    expect((await call(`/admin/verifications/${list[0].verification_id}/approve`, { method: "POST" })).body.error.code).toBe("ALREADY_DECIDED");
+    expect((await call(`/admin/verifications/${list[1].verification_id}/reject`, { method: "POST", body: { reason: "  " } })).body.error.code).toBe("VALIDATION_FAILED");
+    expect((await call(`/admin/verifications/${list[1].verification_id}/reject`, { method: "POST", body: { reason: "사진이 흐려요." } })).body).toMatchObject({ status: "rejected", reject_reason: "사진이 흐려요." });
+    expect((await call("/admin/verifications?status=rejected")).body.items).toHaveLength(2);
+  });
+
+  test("회원 목록(최근 가입부터 · q) · 관리자 줄은 이름 null · 상태 none · 관리자 탈퇴 처리 409 · 없는 번호 404", async () => {
+    await call("/auth/login", { method: "POST", body: ADMIN });
+    const users = (await call("/admin/users")).body.items;
+    expect(users[0].created_at >= users[1].created_at).toBe(true);
+    const me = users.find((u: { email: string }) => u.email === ADMIN.email);
+    expect(me).toMatchObject({ is_admin: true, name: null, verification_status: "none" });
+    expect((await call("/admin/users?q=S4@EXAMPLE")).body.items.map((u: { email: string }) => u.email)).toEqual(["s4@example.com"]);
+    expect((await call(`/admin/users/${me.user_id}`, { method: "DELETE" })).body.error.code).toBe("CANNOT_DELETE_ADMIN");
+    expect((await call("/admin/users/999", { method: "DELETE" })).status).toBe(404);
+    const s4 = users.find((u: { email: string }) => u.email === "s4@example.com");
+    expect((await call(`/admin/users/${s4.user_id}`, { method: "DELETE" })).status).toBe(204);
+    expect(db.users.some((u) => u.email === "s4@example.com")).toBe(false);
+  });
+});
+
 describe("학생 인증 승인 전 막기 (C40 · 서버 approved_user와 같음)", () => {
   beforeEach(async () => void (await login()));
   const demo = () => db.users.find((u) => u.email === DEMO.email)!;
@@ -174,12 +210,14 @@ describe("학생 인증 승인 전 막기 (C40 · 서버 approved_user와 같음
 describe("카탈로그 · 캘린더", () => {
   beforeEach(async () => void (await login()));
 
-  test("로드맵: 없는 직무 → 400 INVALID_JOB, 내 학과는 이수 표시", async () => {
+  test("로드맵: 없는 직무 → 400 INVALID_JOB, 내 학과는 이수 표시(시연 계정은 교과과정표 1학년 과목만 이수)", async () => {
     expect((await call("/depts/mjc-itc/roadmap?job=없는직무")).body.error.code).toBe("INVALID_JOB");
     const r = await call("/depts/mjc-itc/roadmap?job=시스템응용SW개발엔지니어");
     const t11 = r.body.terms[0];
     expect(t11.term).toBe("1-1");
-    expect(t11.courses.every((c: { my_status: string }) => c.my_status === "completed")).toBe(true);
+    const fromCurriculum = t11.courses.filter((c: { liberal?: unknown }) => !c.liberal);
+    expect(fromCurriculum.length).toBeGreaterThan(0);
+    expect(fromCurriculum.every((c: { my_status: string }) => c.my_status === "completed")).toBe(true);
     const other = await call("/depts/mjc-electrical/roadmap");
     expect(other.body.terms.flatMap((t: { courses: { my_status: string | null }[] }) => t.courses).every((c: { my_status: string | null }) => c.my_status === null)).toBe(true);
   });
@@ -222,11 +260,12 @@ describe("카탈로그 · 캘린더", () => {
 });
 
 describe("2부 진행 (FE-10) — 이수 과목 · 진행률 · 내 자격증", () => {
-  test("시연 계정은 1학년 9과목 이수 → 전공 27/66 · 교양필수 0/3 · 학기 2/6, 총 졸업학점은 안내만", async () => {
+  test("시연 계정은 1학년 9과목 이수 → 전공 27/66 · 교양 0/10(C42) · 교양필수 0/3 · 학기 2/6, 총 졸업학점은 안내만", async () => {
     await login();
     const p = await call("/me/progress");
     expect(p.body.items.map((i: { key: string; done: number; required: number; ok: boolean }) => [i.key, i.done, i.required, i.ok])).toEqual([
       ["major_min", 27, 66, false],
+      ["liberal_min", 0, 10, false],
       ["liberal_required_min", 0, 3, false],
       ["min_semesters", 2, 6, false],
     ]);

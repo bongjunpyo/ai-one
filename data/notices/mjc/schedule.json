@@ -1,0 +1,465 @@
+{
+ "fetched_at": "2026-11-24",
+ "since": "2026-05-28",
+ "schedule": [
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-03-01-5388087338",
+   "title": "2026학년도 1학기 개시일",
+   "starts_on": "2026-03-01",
+   "ends_on": "2026-03-01",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-03-03-3f0e7ce307",
+   "title": "2026학년도 1학기 개강일",
+   "starts_on": "2026-03-03",
+   "ends_on": "2026-03-03",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-03-04-8b128f0da6",
+   "title": "2026학년도 1학기 수강신청변경기간",
+   "starts_on": "2026-03-04",
+   "ends_on": "2026-03-09",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-03-09-0032a909ee",
+   "title": "2026학년도 1학기 개강예배",
+   "starts_on": "2026-03-09",
+   "ends_on": "2026-03-09",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-03-09-a5ab2c6473",
+   "title": "개교기념일",
+   "starts_on": "2026-03-09",
+   "ends_on": "2026-03-09",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-04-06-bac2bc3c53",
+   "title": "교직원 부활절예배",
+   "starts_on": "2026-04-06",
+   "ends_on": "2026-04-06",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-04-06-71226811f4",
+   "title": "학생 부활절예배",
+   "starts_on": "2026-04-06",
+   "ends_on": "2026-04-10",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-04-14-5391f275a9",
+   "title": "중간 강의평가",
+   "starts_on": "2026-04-14",
+   "ends_on": "2026-04-20",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-04-21-0dcb8b78fb",
+   "title": "1학기 중간고사",
+   "starts_on": "2026-04-21",
+   "ends_on": "2026-04-27",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-05-01-52c552cf15",
+   "title": "근로자의날(휴업일)",
+   "starts_on": "2026-05-01",
+   "ends_on": "2026-05-01",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-05-18-fd765f787d",
+   "title": "제50회 종합체육대회",
+   "starts_on": "2026-05-18",
+   "ends_on": "2026-05-22",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-05-27-5bdf83beca",
+   "title": "하계계절학기 수강신청",
+   "starts_on": "2026-05-27",
+   "ends_on": "2026-05-29",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-06-02-2a8570f370",
+   "title": "1학기 강의평가",
+   "starts_on": "2026-06-02",
+   "ends_on": "2026-06-24",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-06-09-9e448b801b",
+   "title": "1학기 기말고사",
+   "starts_on": "2026-06-09",
+   "ends_on": "2026-06-15",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-06-11-f985727325",
+   "title": "1학기 성적평가·입력",
+   "starts_on": "2026-06-11",
+   "ends_on": "2026-06-19",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-06-16-af7ad31e66",
+   "title": "하계계절학기",
+   "starts_on": "2026-06-16",
+   "ends_on": "2026-07-13",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-06-16-6338000956",
+   "title": "하계방학",
+   "starts_on": "2026-06-16",
+   "ends_on": "2026-06-16",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-06-22-8c02693209",
+   "title": "1학기 성적조회·이의신청",
+   "starts_on": "2026-06-22",
+   "ends_on": "2026-06-24",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-07-01-c1a998e706",
+   "title": "2026-2학기 전과원서 접수",
+   "starts_on": "2026-07-01",
+   "ends_on": "2026-07-03",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-07-09-acbb79c52b",
+   "title": "하계계절학기 성적평가·입력",
+   "starts_on": "2026-07-09",
+   "ends_on": "2026-07-15",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-07-16-aa9a3a6875",
+   "title": "하계계절학기 성적조회·이의신청",
+   "starts_on": "2026-07-16",
+   "ends_on": "2026-07-17",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-08-03-cd5f678c19",
+   "title": "2026-2학기 복학ㆍ재입학·재등록 접수",
+   "starts_on": "2026-08-03",
+   "ends_on": "2026-08-05",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-08-03-b1d215249c",
+   "title": "2026-2학기 일반휴학 접수",
+   "starts_on": "2026-08-03",
+   "ends_on": "2026-08-05",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-08-11-bdc7a073e2",
+   "title": "2학기 수강신청",
+   "starts_on": "2026-08-11",
+   "ends_on": "2026-08-14",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-08-21-f4bfcf03e3",
+   "title": "제51회 후기 학위수여식",
+   "starts_on": "2026-08-21",
+   "ends_on": "2026-08-21",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-09-01-8723142f6d",
+   "title": "2026학년도 2학기 개강일",
+   "starts_on": "2026-09-01",
+   "ends_on": "2026-09-01",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-09-01-e4681a4fe4",
+   "title": "2026학년도 2학기 개시일",
+   "starts_on": "2026-09-01",
+   "ends_on": "2026-09-01",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-09-02-1af8a9b960",
+   "title": "2학기 수강신청변경기간",
+   "starts_on": "2026-09-02",
+   "ends_on": "2026-09-07",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-09-07-fe31086af2",
+   "title": "2026학년도 2학기 개강예배",
+   "starts_on": "2026-09-07",
+   "ends_on": "2026-09-07",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-09-30-a6564d60c5",
+   "title": "제50회 종합학술제",
+   "starts_on": "2026-09-30",
+   "ends_on": "2026-10-02",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-10-13-3e073e5bf9",
+   "title": "중간 강의평가",
+   "starts_on": "2026-10-13",
+   "ends_on": "2026-10-19",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-10-20-de0855e05a",
+   "title": "2학기 중간고사",
+   "starts_on": "2026-10-20",
+   "ends_on": "2026-10-26",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-11-16-b078c28bd5",
+   "title": "교직원 추수감사 예배",
+   "starts_on": "2026-11-16",
+   "ends_on": "2026-11-16",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-11-16-08e10bdf29",
+   "title": "학생 추수감사 예배",
+   "starts_on": "2026-11-16",
+   "ends_on": "2026-11-20",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-11-25-91e16fd9b5",
+   "title": "동계계절학기 수강신청",
+   "starts_on": "2026-11-25",
+   "ends_on": "2026-11-27",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-12-01-14ab662622",
+   "title": "2학기 강의평가",
+   "starts_on": "2026-12-01",
+   "ends_on": "2026-12-23",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-12-07-2b2310252a",
+   "title": "교직원 성탄예배",
+   "starts_on": "2026-12-07",
+   "ends_on": "2026-12-07",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-12-08-417dd6163c",
+   "title": "2학기 기말고사",
+   "starts_on": "2026-12-08",
+   "ends_on": "2026-12-14",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-12-10-dbdb115508",
+   "title": "2학기 성적평가·입력",
+   "starts_on": "2026-12-10",
+   "ends_on": "2026-12-18",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-12-15-b9d86bb902",
+   "title": "동계계절학기",
+   "starts_on": "2026-12-15",
+   "ends_on": "2027-01-11",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-12-15-9bda711781",
+   "title": "동계방학",
+   "starts_on": "2026-12-15",
+   "ends_on": "2026-12-15",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2026-12-21-25184c3e30",
+   "title": "2학기 성적조회·이의신청",
+   "starts_on": "2026-12-21",
+   "ends_on": "2026-12-23",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2027-01-04-0ddc458177",
+   "title": "교직원 신년교례예배",
+   "starts_on": "2027-01-04",
+   "ends_on": "2027-01-04",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2027-01-05-bd1b4ab4f4",
+   "title": "2027-1학기 전과원서 접수",
+   "starts_on": "2027-01-05",
+   "ends_on": "2027-01-07",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2027-01-07-447165876d",
+   "title": "동계계절학기 성적평가·입력",
+   "starts_on": "2027-01-07",
+   "ends_on": "2027-01-13",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2027-01-14-b0a9385df3",
+   "title": "동계계절학기 성적조회·이의신청",
+   "starts_on": "2027-01-14",
+   "ends_on": "2027-01-15",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2027-01-18-4fb3ca596b",
+   "title": "2027-1학기 일반휴학 접수",
+   "starts_on": "2027-01-18",
+   "ends_on": "2027-01-20",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2027-01-25-029e0bff59",
+   "title": "2027-1학기 복학ㆍ재입학·재등록 접수",
+   "starts_on": "2027-01-25",
+   "ends_on": "2027-01-27",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2027-02-12-98e5f172a9",
+   "title": "2027-1학기 수강신청",
+   "starts_on": "2027-02-12",
+   "ends_on": "2027-02-18",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2027-02-19-a6b8adafc7",
+   "title": "제52회 전기 학위수여식",
+   "starts_on": "2027-02-19",
+   "ends_on": "2027-02-19",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  },
+  {
+   "school_id": "mjc",
+   "source": "schedule",
+   "data_idx": "2027-02-26-a39ac153e2",
+   "title": "2027학년도 입학식",
+   "starts_on": "2027-02-26",
+   "ends_on": "2027-02-26",
+   "url": "https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104"
+  }
+ ]
+}

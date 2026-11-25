@@ -16,6 +16,7 @@ def test_counts_match_files(engine):
         assert stats["courses"] == 3320                                # 교과과정표 과목. 자유전공 3개(8과목)·계약학과 7개(387과목) 제외
         # 지정 교양필수(인성채플 · 성경과삶)는 이제 교양 교육과정표(DATA-05)에서 들어와 따로 넣을 것이 없다
         assert stats["required_courses"] == 0
+        assert stats["schedule_items"] == 51                         # 학사일정 2026-1 · 2026-2 (DATA-02). 공지 본문 파일은 Git 밖
         assert _count(c, "courses") == (stats["courses"] + stats["liberal_courses"] + stats["required_courses"]
                                         + stats["open_courses"])
         assert stats["open_courses"] == 1000                           # 23과목 — 통합전공교과 16(전체 13 · 학과 전용 3) + 연극영상학과 일반선택 7, 2026 재학 일반 교육과정 75

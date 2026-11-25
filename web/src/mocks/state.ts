@@ -1,7 +1,7 @@
 // 목 서버의 메모리 DB. 브라우저에서는 로그인 상태만 sessionStorage에 남겨 새로고침해도 유지한다.
 // 시연 계정: hong@mjc.ac.kr / aion1234 (목 전용 — 실제 서버와 무관). 인증번호는 항상 123456.
 import { catalog, certBrief, getDept, listJobs } from "./catalog";
-import type { CalendarEvent, Me, MyVerification } from "@/api/types";
+import type { CalendarEvent, DocType, Me, MyVerification } from "@/api/types";
 
 export type MockUser = {
   user_id: number;
@@ -29,9 +29,17 @@ export type MockUser = {
 };
 export type MockCert = { cert_id: string; status: "interested" | "preparing" | "registered" | "written_passed" | "acquired"; target_round_id: number | null; acquired_on: string | null; score: number | null; score_expires_on: string | null; updated_at: string };
 
+/** 학생 인증 요청 1건 (student_verifications, C32~C35) — 관리자 로그인 승인 탭(FE-14)이 본다. 사진은 목 그림 */
+export type MockVerification = {
+  verification_id: number; user_id: number; doc_type: DocType; claimed_name: string; school_match: boolean; name_match: boolean;
+  status: "pending" | "approved" | "rejected"; reject_reason: string | null; created_at: string; decided_at: string | null; has_image: boolean;
+};
+
 export const MOCK_CODE = "123456";
 export const NO_VERIFICATION: MyVerification = { status: "none", doc_type: null, submitted_at: null, decided_at: null, reject_reason: null };
 export const DEMO = { email: "hong@mjc.ac.kr", password: "aion1234" };
+/** 목 관리자 계정 (C41) — 실제로는 학생 가입 계정에 grant. 이메일은 가짜 */
+export const ADMIN = { email: "admin@example.com", password: "admin1234" };
 
 const itc2026 = catalog.curricula["mjc-itc"]["2026"].courses;
 const r2290 = catalog.certs["qnet-2290"].rounds.find((r) => r.impl_year === 2026 && r.impl_seq === 3)!;
@@ -46,6 +54,26 @@ function seed() {
     completed: itc2026.filter((c) => c.year === 1).map((c) => c.course_id), planned: [],
     certs: [{ cert_id: "qnet-6921", status: "acquired", target_round_id: null, acquired_on: "2026-06-12", score: null, score_expires_on: null, updated_at: "2026-10-26T09:00:00+09:00" }],
   }];
+  const base = { dept_id: "mjc-itc", entry_year: 2026, cur_year: 1, cur_semester: 2 as const, verifyTries: 1, target_job: null, consent_ai: false, completed: [], planned: [], certs: [] };
+  // 관리자는 학생 가입 계정에 grant한 것(C41) — 자기 인증은 승인된 상태로 둔다. 회원 목록에서는 명세대로 이름 null · 상태 none
+  users.push({ ...base, user_id: 2, email: ADMIN.email, password: ADMIN.password, name: "관리자", is_admin: true, verifyTries: 0, created_at: "2026-10-20T09:00:00+09:00",
+    verification: { status: "approved", doc_type: "student_card", submitted_at: "2026-10-20T09:05:00+09:00", decided_at: "2026-10-20T10:00:00+09:00", reject_reason: null } });
+  // 승인 탭 예시 — 가짜 학생(example.com, 가입 테스트의 t1@mjc.ac.kr와 겹치지 않게). 서류 확인 결과는 목이 정한다
+  const req: [number, string, string, DocType, boolean, boolean, MockVerification["status"], string, string | null][] = [
+    [3, "s1@example.com", "이서준", "student_card", false, true, "pending", "2026-11-01T18:05:00+09:00", null],
+    [4, "s2@example.com", "김하늘", "enrollment_cert", true, false, "pending", "2026-11-01T22:40:00+09:00", null],
+    [5, "s3@example.com", "박지우", "admission_letter", true, true, "pending", "2026-11-02T09:12:00+09:00", null],
+    [6, "s4@example.com", "최유나", "student_card", false, false, "rejected", "2026-10-30T11:20:00+09:00", "학교 이름이 보이지 않아요. 서류 전체가 나오게 다시 찍어 주세요."],
+  ];
+  const verifications: MockVerification[] = [
+    { verification_id: 1, user_id: 1, doc_type: "student_card", claimed_name: "홍길동", school_match: true, name_match: true, status: "approved", reject_reason: null, created_at: "2026-10-26T09:10:00+09:00", decided_at: "2026-10-26T13:00:00+09:00", has_image: false },
+  ];
+  for (const [id, email, name, doc, sm, nm, st, at, reason] of req) {
+    const decided = st === "rejected" ? "2026-10-30T15:00:00+09:00" : null;
+    verifications.push({ verification_id: verifications.length + 1, user_id: id, doc_type: doc, claimed_name: name, school_match: sm, name_match: nm, status: st, reject_reason: reason, created_at: at, decided_at: decided, has_image: st === "pending" });
+    users.push({ ...base, user_id: id, email, password: "test1234", name: null, created_at: at,
+      verification: { status: st, doc_type: doc, submitted_at: at, decided_at: decided, reject_reason: reason } });
+  }
   const ev = (id: number, e: Omit<CalendarEvent, "event_id" | "created_at" | "updated_at" | "memo"> & { memo?: string | null }): CalendarEvent & { user_id: number } => ({
     event_id: id, memo: e.memo ?? null, created_at: "2026-10-18T10:00:00+09:00", updated_at: "2026-10-18T10:00:00+09:00", user_id: 1, ...e,
   });
@@ -58,7 +86,7 @@ function seed() {
     ev(5, { kind: "cert", title: "리눅스마스터 2급", cert: certBrief("kait-linux"), round: null, period: { start: "2026-11-16", end: "2026-11-21" }, key_date: "2026-11-22" }),
   ];
   return {
-    users, events, nextUserId: 2, nextEventId: 6,
+    users, events, verifications, nextUserId: 7, nextEventId: 6, nextVerificationId: verifications.length + 1,
     failedLogins: new Map<string, number>(),
     codes: new Map<string, { attempts: number; sentAt: number }>(),
   };

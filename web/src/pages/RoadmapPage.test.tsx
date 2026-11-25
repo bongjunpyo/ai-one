@@ -39,7 +39,7 @@ describe("로드맵 (03a)", () => {
 
   test("학기 칩을 누르면 그 학기 과목만 · 주소에 남는다", async () => {
     const { user, router } = await open();
-    expect(term("1-2")).toHaveTextContent("5과목 · 15학점");
+    expect(term("1-2")).toHaveTextContent("6과목 · 17학점"); // 학과 교양(C42) 기술변화대응력 포함
     await user.click(term("1-2"));
     expect(screen.getByRole("heading", { name: "1-2학기 수강 과목" })).toBeInTheDocument();
     expect(names()).toContain("C언어I");
@@ -93,5 +93,38 @@ describe("로드맵 (03a)", () => {
     expect(screen.getByLabelText("학과")).toHaveValue("mjc-electrical");
     expect(screen.getByRole("heading", { name: "2-2학기 수강 과목" })).toBeInTheDocument();
     expect(screen.queryByText(/학교 공식 문서가 아니에요/)).toBeNull(); // 화면 아래 안내 줄은 뺐다(dj 10-30)
+  });
+});
+
+describe("학기 미정 과목 묶음 (FE-15 · C43)", () => {
+  const section = () => within(screen.getByRole("region", { name: "학기 미정 과목" }));
+  const groupButton = (label: string) => section().getByRole("button", { name: new RegExp(`^${label} `) });
+
+  test("교양필수 · 대면 · 원격 · 일반선택 묶음 — 작은 묶음만 펴 두고, 누르면 편다", async () => {
+    const { user } = await open();
+    expect(section().getByText("87")).toBeInTheDocument(); // 교양 74 + 일반선택 13
+    expect(groupButton("교양필수")).toHaveAttribute("aria-expanded", "true");
+    expect(section().getByRole("table", { name: "교양필수 과목" })).toHaveTextContent("성경과삶");
+    expect(groupButton("교양 · 대면")).toHaveAttribute("aria-expanded", "false");
+    expect(section().queryByRole("table", { name: "교양 · 대면 과목" })).toBeNull();
+    expect(groupButton("일반선택")).toHaveTextContent(/진행률에는 세지 않아요/);
+    await user.click(groupButton("교양 · 대면"));
+    expect(groupButton("교양 · 대면")).toHaveAttribute("aria-expanded", "true");
+    // 수강 안내(liberal.note)
+    expect(section().getByRole("table", { name: "교양 · 대면 과목" })).toHaveTextContent("TOPIK한국어활용외국인 전용");
+  });
+
+  test("과목명으로 찾으면 찾은 과목이 있는 묶음만 펴서 보여 주고, 한 학기 과목은 「2학기만」", async () => {
+    const { user } = await open();
+    await user.type(section().getByRole("searchbox", { name: "학기 미정 과목 찾기" }), "취업 전략");
+    expect(section().getByRole("status")).toHaveTextContent("찾은 과목 1개");
+    const t = section().getByRole("table", { name: "교양 · 원격 과목" });
+    expect(within(t).getAllByRole("row")).toHaveLength(2);
+    expect(t).toHaveTextContent("취업전략과사회진출");
+    expect(within(t).getByText("2학기만")).toBeInTheDocument();
+    expect(section().queryByRole("table", { name: "교양필수 과목" })).toBeNull();
+    await user.clear(section().getByRole("searchbox", { name: "학기 미정 과목 찾기" }));
+    await user.type(section().getByRole("searchbox", { name: "학기 미정 과목 찾기" }), "없는과목");
+    expect(section().getByRole("status")).toHaveTextContent("「없는과목」이(가) 들어간 과목이 없어요.");
   });
 });

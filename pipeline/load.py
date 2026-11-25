@@ -21,6 +21,7 @@ from pipeline.env import load_env
 from pipeline.ids import course_slug
 from pipeline.ladders import build_ladders, certs_from_entries
 from pipeline.normalize import norm
+from server.db.models import SchoolNotice
 from server.db.models import (CertAlias, Certification, Course, CourseExamSubjectLink, Curriculum, Department,
                               DeptProfile, DeptProfileCert, ExamRound, ExamSubject, GradeEligibility, GradRule, School, User,
                               UserCourse)
@@ -57,6 +58,24 @@ def _d(s: str | None) -> date | None:
 
 def _cert_dict() -> list[dict]:
     return [e for f in sorted((DATA / "dict").glob("certifications*.json")) for e in _json(f)]
+
+
+def load_notices(conn, school: str, notices: list[dict], schedule: list[dict]) -> dict:
+    """공지 · 학사일정(DATA-02) → school_notices. 공지는 (출처, 글 번호)로 덮어쓰고 수집 범위 밖의 옛 글은 남긴다.
+    학사일정은 파일이 전부라 파일에 없는 것은 지운다. 첨부 파일 이름은 본문 끝에 붙여 같이 검색되게 한다."""
+    def body(n: dict) -> str:
+        att = f"첨부: {', '.join(n['attachments'])}" if n.get("attachments") else ""
+        return "\n".join(x for x in (n.get("body") or "", att) if x)
+
+    rows = [{"school_id": school, "source": n["source"], "data_idx": n["data_idx"], "title": n["title"], "body": body(n),
+             "url": n.get("url"), "posted_on": _d(n.get("posted_on")), "starts_on": _d(n.get("starts_on")),
+             "ends_on": _d(n.get("ends_on")), "author": n.get("author")} for n in [*notices, *schedule]]
+    for i in range(0, len(rows), 500):
+        _upsert(conn, SchoolNotice, rows[i:i + 500], ["school_id", "source", "data_idx"])
+    gone = conn.execute(delete(SchoolNotice).where(
+        SchoolNotice.school_id == school, SchoolNotice.source == "schedule",
+        SchoolNotice.data_idx.not_in([s["data_idx"] for s in schedule]))) if schedule else None
+    return {"notices": len(notices), "schedule_items": len(schedule), "stale_schedule_removed": gone.rowcount if gone else 0}
 
 
 def load_all(engine: Engine, school: str = "mjc") -> dict:
@@ -339,6 +358,11 @@ def load_all(engine: Engine, school: str = "mjc") -> dict:
             DeptProfile.school_id == school, DeptProfile.code.not_in([p["code"] for p in profiles]),
             DeptProfile.code.not_in(in_use)))
         stats["stale_profiles_removed"] = gone_pages.rowcount
+        # 공지 · 학사일정 (DATA-02). notices.json은 Git에 없다(사람 이름이 나올 수 있음) — 파일이 있을 때만 넣는다
+        nf, sf = DATA / "notices" / school / "notices.json", DATA / "notices" / school / "schedule.json"
+        if nf.exists() or sf.exists():
+            stats.update(load_notices(c, school, _json(nf)["notices"] if nf.exists() else [],
+                                      _json(sf)["schedule"] if sf.exists() else []))
     return stats
 
 

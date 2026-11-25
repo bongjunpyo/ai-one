@@ -28,10 +28,11 @@ describe("직무 · 로드맵", () => {
     expect(terms("mjc-adv-itc")).toEqual(["1-1", "1-2"]);
   });
 
-  test("1-2학기 15학점 · SW개발 직무 6학점, C언어I job_match + 정보처리산업기사 연결", () => {
+  // 학과 교양(C42)이 그 학년 · 학기에 들어가 1-2는 교과과정표 15학점 + 기술변화대응력 2학점 (실제 서버와 같다)
+  test("1-2학기 17학점 · SW개발 직무 6학점, C언어I job_match + 정보처리산업기사 연결", () => {
     const job = listJobs("mjc-itc", 2026)[0];
     const t = buildRoadmap(itc, 2026, job, () => null).terms.find((x) => x.term === "1-2")!;
-    expect([t.credits, t.job_credits]).toEqual([15, 6]);
+    expect([t.credits, t.job_credits]).toEqual([17, 6]);
     const c = t.courses.find((x) => x.name === "C언어I")!;
     expect(c.job_match).toBe(true);
     expect(c.helps).toContainEqual({ cert_id: "qnet-2290", cert_name: "정보처리산업기사", phase: "written", subject_name: "프로그래밍언어 활용", strength: "core", confidence: "estimated" });
