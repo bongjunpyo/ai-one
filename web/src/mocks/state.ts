@@ -88,6 +88,9 @@ function seed() {
   return {
     users, events, verifications, nextUserId: 7, nextEventId: 6, nextVerificationId: verifications.length + 1,
     failedLogins: new Map<string, number>(),
+    /** 챗봇 — 사용자별 최근 질문 시각(분당 10회, 명세 CHAT_RATE_LIMITED) · 맥 Gemma가 켜져 있는지(끄면 search_only / ai_unavailable) */
+    chatHits: new Map<number, number[]>(),
+    aiUp: true,
     codes: new Map<string, { attempts: number; sentAt: number }>(),
   };
 }

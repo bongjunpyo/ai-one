@@ -1032,9 +1032,9 @@ document.addEventListener("DOMContentLoaded", () => {
 <header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="할 일" title="할 일"><span class="tid">FE-12</span><h3>챗봇 패널</h3><span class="who dj">dj</span><span class="when">11-27 ~ 12-02 · 2.5일</span></header>
 <p class="stline"><span class="st todo">할 일</span></p>
 <dl class="kv">
-<dt>파일</dt><dd><code>src/features/chat/{ChatLauncher,ChatPanel,MessageList,SourceList}.tsx</code> — 로그인 화면 오른쪽 아래 플로팅 버튼(모달 열려 있을 땐 숨김) → 패널 380px(좁은 화면은 전체 폭). 헤더 "학교 공지 도우미" + 모드 배지(AI / 검색만). 메시지(사용자 오른쪽 · 답변 왼쪽 · 답변 아래 출처 목록: 제목 → 새 탭, 게시일, 공지/학사/일정 라벨). 입력 ≤300자, Enter 전송, Shift+Enter 줄바꿈. 요청에 최근 4턴. 추천 질문 칩 3개("수강신청 기간이 언제야?", "졸업사정 안내 알려줘", "이번 학기 학사일정"). 대화는 React 상태에만(C8), 로그아웃 시 비움. 429 "잠시 후 다시 물어봐 주세요" · search_only 배너 "AI 답변은 시연 환경에서만 켜져요. 지금은 관련 공지를 찾아 드려요"(AI 동의가 없으면 "마이페이지에서 AI 전송 동의를 켜면 AI 답변을 받을 수 있어요").</dd>
+<dt>파일</dt><dd><code>src/features/chat/{ChatLauncher,ChatPanel,MessageList,SourceList}.tsx</code> — 로그인 화면 오른쪽 아래 플로팅 버튼(모달 열려 있을 땐 숨김) → 패널 400px(시안 12a, 좁은 화면은 전체 폭). 헤더 "학교 공지 도우미" + 모드 배지(AI / 검색만). 메시지(사용자 오른쪽 · 답변 왼쪽 · 답변 아래 출처 목록: 제목 → 새 탭, 게시일, 공지/학사/일정 라벨). 입력 ≤300자, Enter 전송, Shift+Enter 줄바꿈. 요청에 최근 4턴. 추천 질문 칩 3개("수강신청 기간이 언제야?", "졸업사정 안내 알려줘", "이번 학기 학사일정"). 대화는 React 상태에만(C8), 로그아웃 시 비움. 429 "질문이 많아요. n초 뒤에 다시 물어봐 주세요 (1분에 10번까지)"(<code>details.retry_after</code>) · search_only 배너는 <code>reason</code>으로 나눈다(#121) — <code>no_consent</code> "마이페이지에서 AI 챗봇 답변 동의를 켜면 AI 답변을 받을 수 있어요. 동의하러 가기"(동의가 없으면 처음부터) · <code>ai_unavailable</code> "지금은 AI 답변을 쓸 수 없어요. 관련 공지를 찾아 드려요."(<s>시연 환경에서만 켜져요</s> — C47로 맥 Gemma가 꺼졌을 때라 바꿈, 11-25). 답 속 <code>[번호]</code>는 출처 링크(1부터). 찾은 글이 없으면 서버 고정 문구만(출처 없음). 기다리는 동안 "공지를 찾고 답을 쓰는 중이에요" · 입력 잠금. 한글 조합 중 Enter는 보내지 않음.</dd>
 <dt>문구 (C47)</dt><dd>AI 동의 팝업(06e) · 설정의 AI 카드 문구는 지금 그대로 둔다(「외부 AI 서비스로 보내지 않아요」가 다시 사실). <s>C44의 「자세히 보기」 네 문장 · 06e 표 변경</s>은 11-24 철회 — 할 일 없음.</dd>
-<dt>테스트</dt><dd><code>ChatPanel.test.tsx</code>: 전송 → 메시지 2개 · 출처 렌더 / search_only → 배너 .</dd>
+<dt>테스트</dt><dd><code>ChatPanel.test.tsx</code>: 전송 → 메시지 2개 · 출처 렌더 / search_only → 배너(no_consent · ai_unavailable) · 찾은 글 없음 · 429 · Enter / Shift+Enter / 한글 조합 · 최근 대화 4개 · 승인 전 버튼 없음. 목 <code>POST /chat</code>(<code>src/mocks/chat.ts</code>, 서버 순서와 같게).</dd>
 <dt>완료 기준</dt><dd>커밋 <code>feat(web): FE-12 학교 공지 챗봇 패널</code>.</dd>
 </dl></section>
 

@@ -4,9 +4,10 @@ import {
   buildRoadmap, catalog, certDetail, certRounds, certBrief, courseExists, dayLoads, daysBetween, deptCertCards, getDept, gradProgress, jobKey,
   listDepts, listJobs, MOCK_TODAY, resolveEntryYear, searchCerts,
 } from "./catalog";
+import { mockChat } from "./chat";
 import { currentUser, db, meOf, MOCK_CODE, NO_VERIFICATION, session, type MockCert, type MockUser, type MockVerification } from "./state";
 import type { SignupBody } from "@/api/queries";
-import type { CalendarEvent, DateRange, Dept, DocType, EventInput, EventPatch, PortfolioBody, UserCert, UserCourse } from "@/api/types";
+import type { CalendarEvent, ChatIn, DateRange, Dept, DocType, EventInput, EventPatch, PortfolioBody, UserCert, UserCourse } from "@/api/types";
 import { gradesOf } from "@/lib/grades";
 import { isStrongPassword, PW_RULE } from "@/lib/password";
 
@@ -30,7 +31,7 @@ const curYearOver = (dept: Dept, entryYear: number, curYear: number | null | und
 const SCHOOL = { school_id: catalog.school.school_id, name: catalog.school.name };
 // 학생 인증 승인 전(관리자 제외)이면 학교 자료 · 내 자료는 403 — 서버 deps.approved_user와 같은 기준 (C40, 명세 VerificationRequired)
 const canUse = (u: MockUser) => !!u.is_admin || u.verification.status === "approved";
-const GATED = ["/depts", "/depts/*", "/me/events", "/me/events/*", "/me/courses", "/me/progress", "/me/recommendations", "/me/todo", "/me/certs", "/me/certs/*", "/me/activities", "/me/activities/*", "/me/portfolio.pdf"];
+const GATED = ["/depts", "/depts/*", "/me/events", "/me/events/*", "/me/courses", "/me/progress", "/me/recommendations", "/me/todo", "/me/certs", "/me/certs/*", "/me/activities", "/me/activities/*", "/me/portfolio.pdf", "/chat"];
 const verificationGate = GATED.map((p) =>
   http.all(P(p), () => {
     const u = currentUser();
@@ -525,6 +526,30 @@ export const handlers = [
     if ((b.display_name?.length ?? 0) > 40) return err(400, "VALIDATION_FAILED", "입력값을 확인해 주세요.", { fields: { display_name: "40자까지 쓸 수 있어요." } });
     await delay(import.meta.env.MODE === "test" ? 0 : 1500); // 화면에서 '만드는 중'이 보이게
     return new HttpResponse(MOCK_PDF, { headers: { "Content-Type": "application/pdf" } });
+  }),
+
+  // 챗봇 (FE-12 · 명세 POST /chat) — 대화는 저장하지 않는다(C8). 분당 10회, 막힌 요청은 세지 않는다(서버 check_rate와 같게)
+  http.post(P("/chat"), async ({ request }) => {
+    const u = currentUser();
+    if (!u) return unauth();
+    const b = await body<ChatIn>(request);
+    const q = (b.question ?? "").trim();
+    const history = b.history ?? [];
+    const fields: Record<string, string> = {};
+    if (!q) fields.question = "질문을 입력해 주세요.";
+    else if (q.length > 300) fields.question = "300자까지 물어볼 수 있어요.";
+    if (history.length > 4) fields.history = "최근 대화는 4개까지 보낼 수 있어요.";
+    if (history.some((h) => !h.content?.trim() || h.content.length > 500 || !["user", "assistant"].includes(h.role))) fields.history = "대화 형식을 확인해 주세요.";
+    if (Object.keys(fields).length) return err(400, "VALIDATION_FAILED", "입력값을 확인해 주세요.", { fields });
+    const now = Date.now();
+    const recent = (db.chatHits.get(u.user_id) ?? []).filter((t) => now - t < 60_000);
+    if (recent.length >= 10) {
+      const retry = Math.max(1, Math.ceil((recent[0] + 60_000 - now) / 1000));
+      return HttpResponse.json({ error: { code: "CHAT_RATE_LIMITED", message: "질문이 너무 잦아요. 잠시 후 다시 물어봐 주세요.", details: { retry_after: retry } } }, { status: 429, headers: { "Retry-After": String(retry) } });
+    }
+    db.chatHits.set(u.user_id, [...recent, now]);
+    await delay(import.meta.env.MODE === "test" ? 0 : 1200); // 화면에서 '답을 쓰는 중'이 보이게 (실제 맥 Gemma는 2.5 ~ 9초)
+    return ok(mockChat({ question: q, history }, { consentAi: u.consent_ai, aiUp: db.aiUp }));
   }),
 ];
 
