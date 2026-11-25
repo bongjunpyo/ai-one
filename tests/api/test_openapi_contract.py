@@ -22,7 +22,6 @@ PENDING = {
     ("DELETE", "/me/activities/{activity_id}"),
     ("POST", "/me/activities/draft"),
     ("POST", "/me/activities/{activity_id}/polish"),
-    ("POST", "/chat"),
 }
 
 

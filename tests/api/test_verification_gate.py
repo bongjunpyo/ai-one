@@ -39,12 +39,12 @@ def err(r):
     return r.json()["error"]
 
 
-def test_spec_gates_23_ops():
+def test_spec_gates_24_ops():
     """설계 §5 목록(/depts* · /me/events* · /me/courses · /me/progress · /me/recommendations · /me/todo ·
-    /me/certs* · /me/activities* · /me/portfolio.pdf) = 명세 23개."""
+    /me/certs* · /me/activities* · /me/portfolio.pdf) 23개 + /chat(BE-11 — 학교 공지도 학교 자료) = 명세 24개."""
     ops = gated_ops()
-    assert len(ops) == 23
-    assert {p.split("/")[1] for _, p in ops} == {"depts", "me"}
+    assert len(ops) == 24
+    assert {p.split("/")[1] for _, p in ops} == {"depts", "me", "chat"}
     assert not any(p in ("/me", "/me/password", "/me/verification") for _, p in ops)
 
 
