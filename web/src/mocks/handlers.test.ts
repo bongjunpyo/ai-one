@@ -210,12 +210,14 @@ describe("학생 인증 승인 전 막기 (C40 · 서버 approved_user와 같음
 describe("카탈로그 · 캘린더", () => {
   beforeEach(async () => void (await login()));
 
-  test("로드맵: 없는 직무 → 400 INVALID_JOB, 내 학과는 이수 표시", async () => {
+  test("로드맵: 없는 직무 → 400 INVALID_JOB, 내 학과는 이수 표시(시연 계정은 교과과정표 1학년 과목만 이수)", async () => {
     expect((await call("/depts/mjc-itc/roadmap?job=없는직무")).body.error.code).toBe("INVALID_JOB");
     const r = await call("/depts/mjc-itc/roadmap?job=시스템응용SW개발엔지니어");
     const t11 = r.body.terms[0];
     expect(t11.term).toBe("1-1");
-    expect(t11.courses.every((c: { my_status: string }) => c.my_status === "completed")).toBe(true);
+    const fromCurriculum = t11.courses.filter((c: { liberal?: unknown }) => !c.liberal);
+    expect(fromCurriculum.length).toBeGreaterThan(0);
+    expect(fromCurriculum.every((c: { my_status: string }) => c.my_status === "completed")).toBe(true);
     const other = await call("/depts/mjc-electrical/roadmap");
     expect(other.body.terms.flatMap((t: { courses: { my_status: string | null }[] }) => t.courses).every((c: { my_status: string | null }) => c.my_status === null)).toBe(true);
   });
@@ -258,11 +260,12 @@ describe("카탈로그 · 캘린더", () => {
 });
 
 describe("2부 진행 (FE-10) — 이수 과목 · 진행률 · 내 자격증", () => {
-  test("시연 계정은 1학년 9과목 이수 → 전공 27/66 · 교양필수 0/3 · 학기 2/6, 총 졸업학점은 안내만", async () => {
+  test("시연 계정은 1학년 9과목 이수 → 전공 27/66 · 교양 0/10(C42) · 교양필수 0/3 · 학기 2/6, 총 졸업학점은 안내만", async () => {
     await login();
     const p = await call("/me/progress");
     expect(p.body.items.map((i: { key: string; done: number; required: number; ok: boolean }) => [i.key, i.done, i.required, i.ok])).toEqual([
       ["major_min", 27, 66, false],
+      ["liberal_min", 0, 10, false],
       ["liberal_required_min", 0, 3, false],
       ["min_semesters", 2, 6, false],
     ]);
