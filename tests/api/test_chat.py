@@ -95,6 +95,8 @@ def test_search_adds_schedule_for_date_words(db):
     assert 1 <= len(hits) <= 5
     assert all(h.source == "schedule" and h.ends_on >= TODAY for h in hits)
     assert all("방학" in h.title for h in hits)                   # 질문 단어가 든 일정이 있으면 그것만
+    assert svc.search_schedule(db, "mjc", "2학기 성적 조회는 언제부터야?", TODAY)[0].title == "2학기 성적조회·이의신청"   # 많이 맞는 순
+    assert "복학" in svc.search_schedule(db, "mjc", "복학 신청 언제야?", TODAY)[0].title        # 일정 낱말이 「신청」보다 무겁다
     generic = svc.search_schedule(db, "mjc", "학사일정 알려줘", TODAY)
     assert len(generic) == 5 and generic == sorted(generic, key=lambda n: n.starts_on)     # 없으면 다가오는 순
     assert svc.search_schedule(db, "mjc", "한빛장학금 알려줘", TODAY) == []     # 날짜 낱말이 없으면 일정은 안 붙는다
@@ -107,6 +109,17 @@ def test_build_messages_numbers_excerpts_and_keeps_history(db, notices):
     assert [m["role"] for m in msgs] == ["system", "user", "assistant", "user"]
     assert "[1] 한빛장학금 신청 안내" in msgs[0]["content"] and "2026-10-10" in msgs[0]["content"]
     assert msgs[-1]["content"] == "한빛장학금 신청"
+
+
+def test_build_messages_sends_top3_each_schedule_first_with_source_numbers():
+    def n(i, source):
+        return SchoolNotice(school_id="mjc", source=source, data_idx=str(i), title=f"글{i}", body="본문",
+                            posted_on=date(2026, 10, 1), starts_on=date(2026, 11, 1), ends_on=date(2026, 11, 2))
+    hits = [n(i, "notice") for i in range(1, 6)] + [n(i, "schedule") for i in range(6, 11)]
+    assert [i for i, _ in svc.for_llm(hits)] == [6, 7, 8, 1, 2, 3]          # 학사일정 먼저 · 번호는 sources 순서
+    system = svc.build_messages("언제야", hits, [], TODAY)[0]["content"]
+    assert system.index("[6] 글6") < system.index("[1] 글1")
+    assert all(f"[{i}] " not in system for i in (4, 5, 9, 10))             # 나머지는 화면 출처에만
 
 
 # ── POST /chat ───────────────────────────────────────────
@@ -159,7 +172,7 @@ def test_chat_ai_mode_with_mock_transport_returns_answer_and_sources(app, client
     assert any(s["source"] == "schedule" and s["period"] for s in out["sources"])      # "기간" → 학사일정도
     body = seen["body"]
     assert seen["url"] == "http://llm.test/v1/chat/completions" and seen["auth"] is None   # 키 없으면 헤더도 없다
-    assert (body["model"], body["temperature"], body["max_tokens"], body["reasoning_effort"]) == ("gemma-test", 0.2, 400, "none")
+    assert (body["model"], body["temperature"], body["max_tokens"], body["reasoning_effort"]) == ("gemma-test", 0.2, 300, "none")
     assert [m["role"] for m in body["messages"]] == ["system", "user", "assistant", "user"]
     assert "t1@mjc.ac.kr" not in json.dumps(body, ensure_ascii=False)               # 계정 정보는 보내지 않는다
 

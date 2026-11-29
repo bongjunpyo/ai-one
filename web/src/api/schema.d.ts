@@ -802,7 +802,7 @@ export interface paths {
          *     AI(로컬 Gemma, C47)가 그 발췌만 근거로 답한다. 판정은 하지 않는다 — 찾은 글을 문장으로 정리할 뿐이다(제품 원칙 §1).
          *     - `mode: ai` — `answer`에 답(300자 안팎, 문장 끝 `[번호]`가 `sources` 순서 — 1부터, `[1]` = `sources[0]`).
          *     - `mode: search_only` — `answer`는 null, `sources`만. `reason`이 이유:
-         *       `no_consent`(AI 동의 안 함 — `Me.consent_ai` false) · `ai_unavailable`(AI 서버 꺼짐 · 10초 넘음 · 호출 실패).
+         *       `no_consent`(AI 동의 안 함 — `Me.consent_ai` false) · `ai_unavailable`(AI 서버 꺼짐 · 제한 시간 넘음 — 운영 30초 · 호출 실패).
          *       동의가 없으면 AI를 부르지 않으므로, 동의도 없고 AI 서버도 꺼져 있으면 `no_consent`가 먼저다.
          *       오류가 아니라 200이다. 찾은 글이 없으면 `sources`가 빈 배열 — 이때 `mode: ai`면 AI를 부르지 않고
          *       `answer`는 「공지에서 찾지 못했어요. 학사지원팀에 문의해 주세요.」다.
