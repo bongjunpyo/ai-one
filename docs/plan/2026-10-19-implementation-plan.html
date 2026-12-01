@@ -121,10 +121,10 @@
 
 <!-- ───────────────────────── 진행 현황 -->
 <section class="progress" id="progress">
-<h2>진행 현황 <span class="small" style="font-weight:400;color:var(--muted)">2026-11-25 기준 · main 머지 = 완료</span></h2>
+<h2>진행 현황 <span class="small" style="font-weight:400;color:var(--muted)">2026-11-30 기준 · main 머지 = 완료</span></h2>
 <div id="progress-body"><noscript>스크립트를 켜면 진행 숫자가 보여요.</noscript></div>
 <p class="small">범례: <span class="st done">완료</span>main에 머지 · <span class="st review">리뷰 중</span>PR이 열려 있음 · <span class="st part">일부 완료</span>카드 일부만 끝남 · <span class="st todo">할 일</span> · <span class="st cond">조건부</span>집계에서 뺌.
-남은 일 = 끝나지 않은 카드의 예상 일수 합(일부 완료는 남은 몫 추정, 리뷰 중은 0). <b>상태를 바꿀 때</b>는 카드 머리의 체크박스(<code>checked</code>), 상태 줄, <code>data-status</code> · <code>data-left-*</code>를 같이 고치면 이 표가 다시 계산돼요.</p>
+남은 일 = 끝나지 않은 카드의 예상 일수 합(일부 완료는 남은 몫 어림, 리뷰 중은 0). <b>상태를 바꿀 때</b>는 카드 머리의 체크박스(<code>checked</code>), 상태 줄, <code>data-status</code> · <code>data-left-*</code>를 같이 고치면 이 표가 다시 계산돼요.</p>
 </section>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -189,8 +189,8 @@ document.addEventListener("DOMContentLoaded", () => {
 <tr><td>W3</td><td>11-02 월 ~ 11-06 금</td><td><a class="tl todo" href="#OPS-02">OPS-02b</a> 배포·적재 · <a class="tl done" href="#BE-09">BE-09</a> 이수·진행률·자격증 상태(11-02 앞당김) · <a class="tl todo" href="#OPS-04">OPS-04</a> 시연 데이터 · <a class="tl done" href="#DOC-01">DOC-01</a> 보고서</td><td><a class="tl done" href="#FE-09">FE-09</a> 일정 모달 · <a class="tl done" href="#INT-3">INT-3</a> e2e · <a class="tl done" href="#DOC-01">DOC-01</a> 캡처</td><td><b><a class="tl done" href="#INT-3">INT-3</a></b> 전체(11-03) · 11-05 버그 수정 · <b>11-06 제출</b></td></tr>
 <tr><td>W4</td><td>11-09 월 ~ 11-15 일</td><td><a class="tl done" href="#BE-13">BE-13</a> 관리자 · 승인 전 막기(11-02 앞당김) · <a class="tl done" href="#DATA-06">DATA-06</a> 교양 학기 미정 정리</td><td><a class="tl done" href="#FE-10">FE-10</a> 마이페이지 내 진행 · <a class="tl done" href="#FE-14">FE-14</a> 관리자 탭 · 승인 대기 · <a class="tl done" href="#FE-15">FE-15</a> 교양 묶음</td><td><b><a class="tl part" href="#INT-4">INT-4</a></b>(11-14) · 11-13 본선 진출(40팀) → Phase 8 착수 여부 jp 결정 대기</td></tr>
 <tr><td>W5</td><td>11-16 월 ~ 11-22 일</td><td><a class="tl done" href="#BE-10">BE-10</a> 포트폴리오 PDF(11-03 앞당김) · (조건부) <a class="tl cond" href="#DATA-03">DATA-03</a> 타 학교</td><td><a class="tl done" href="#FE-11">FE-11</a> PDF 저장 UI · <a class="tl done" href="#FE-16">FE-16</a> 화면 디자인(보라 시안)</td><td><b><a class="tl part" href="#INT-5">INT-5</a></b>(11-21)</td></tr>
-<tr><td>W6</td><td>11-23 월 ~ 11-29 일</td><td><a class="tl todo" href="#DATA-02">DATA-02</a> 공지·학사일정 수집 · <a class="tl part" href="#BE-11">BE-11</a> /chat</td><td><a class="tl todo" href="#FE-12">FE-12</a> 챗봇 패널</td><td>—</td></tr>
-<tr><td>W7</td><td>11-30 월 ~ 12-06 일</td><td><a class="tl part" href="#BE-11">BE-11</a> 마무리 · <a class="tl todo" href="#QA-01">QA-01</a></td><td><a class="tl todo" href="#FE-12">FE-12</a> 마무리 · <a class="tl todo" href="#QA-01">QA-01</a></td><td><b><a class="tl todo" href="#INT-6">INT-6</a></b>(12-03) · <a class="tl todo" href="#QA-01">QA-01</a> 버그 배시(12-04~05)</td></tr>
+<tr><td>W6</td><td>11-23 월 ~ 11-29 일</td><td><a class="tl done" href="#DATA-02">DATA-02</a> 공지·학사일정 수집 · <a class="tl done" href="#BE-11">BE-11</a> /chat</td><td><a class="tl todo" href="#FE-12">FE-12</a> 챗봇 패널</td><td>—</td></tr>
+<tr><td>W7</td><td>11-30 월 ~ 12-06 일</td><td><a class="tl todo" href="#QA-01">QA-01</a></td><td><a class="tl todo" href="#FE-12">FE-12</a> 마무리 · <a class="tl todo" href="#QA-01">QA-01</a></td><td><b><a class="tl todo" href="#INT-6">INT-6</a></b>(12-03) · <a class="tl todo" href="#QA-01">QA-01</a> 버그 배시(12-04~05)</td></tr>
 <tr><td>W8</td><td>12-07 월 ~ 12-11 금</td><td colspan="2"><a class="tl todo" href="#DOC-02">DOC-02</a> 최종보고서 · 판넬 · 대표 사진 · 시연 영상 · 안정화 · 데이터 갱신(12-10)</td><td><b>12-11(금) 23:59 제출</b> — 대회 사이트 팀 페이지 · 마지막에 「최종 확정」</td></tr>
 <tr><td>W9</td><td>12-14 월 ~ 12-18 금</td><td colspan="2">심사위원 사전평가(12-14~16) — 운영 사이트는 켜 두고 배포 · 데이터 갱신은 멈춤 · 리허설 2회(12-15·12-17)</td><td><b>12-18 본선</b>(시연평가 · 시상식, 장소 추후 공지)</td></tr>
 </table></div>
@@ -844,7 +844,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <section class="task both st-done" id="DOC-01" data-status="done" data-phase="4" data-phase-name="Phase 4 — 배포 · 중간보고" data-phase-range="10-27 화(서버 준비) · 11-02 월 ~ 11-06 금" data-est-jp="1.5" data-est-dj="0.5" data-left-jp="0" data-left-dj="0">
 <header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" checked aria-label="완료" title="완료"><span class="tid">DOC-01</span><h3>중간보고서 자료</h3><span class="who both">jp 작성 · dj 캡처</span><span class="when">11-04 ~ 11-05 · 1.5일 → 11-06 제출</span></header>
-<p class="stline"><span class="st done">완료</span>11-06 제출 (dj 확인 11-16) — dj 캡처 0.5일은 추정</p>
+<p class="stline"><span class="st done">완료</span>11-06 제출 (dj 확인 11-16) — dj 캡처 0.5일은 어림</p>
 <dl class="kv">
 <dt>내용</dt><dd><ul>
 <li>구조도(§3) · 데이터 수치(교과과정표 170 · 과목 3,320 · Q-Net 종목 613 · 2026 회차 634(정기·빈자리 중복 합친 뒤 — 10-29 DATA-04로 기사 전 종목 · 사회조사분석사 추가 595, 10-30 데이터자격검정 18 · 토익 6 추가, 10-31 고용노동부 검정시행계획 15 추가, 이전 409) · 과목↔시험과목 연결 789(10-31 C37 전공심화 기사 전환 뒤, 이전 808) · 자격 사다리 97 — 10-19 최신 기준(계약학과 제외·토목 계열 키워드 추가 반영), 보고서 쓸 때 <code>_report.json</code>으로 다시 확인) · API 수치(엔드포인트 22 + health, 테스트 수 pytest/vitest/e2e) · 결정 목록(39~43 · A1~A7 · C1~C20).</li>
@@ -962,7 +962,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <section class="task both st-part" id="INT-4" data-status="part" data-phase="5" data-phase-name="Phase 5 — 이수 체크 · 졸업요건 진행률 · 취득 자격증" data-phase-range="11-09 월 ~ 11-14 토" data-est-jp="0.3" data-est-dj="0.3" data-left-jp="0.3" data-left-dj="0.1">
 <header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="일부 완료" title="일부 완료"><span class="tid">INT-4</span><h3>통합 4</h3><span class="who both">jp · dj</span><span class="when">11-14 토 · 0.3일</span></header>
-<p class="stline"><span class="st part">일부 완료</span>로컬 통과 — dj Windows 실제 스택 11-23, 이슈 #118(4 / 4 · 전공 12/66 · 버그 0) · production 반영(OPS-02 갱신 절차) 남음 — dj 남은 0.1일은 추정</p>
+<p class="stline"><span class="st part">일부 완료</span>로컬 통과 — dj Windows 실제 스택 11-23, 이슈 #118(4 / 4 · 전공 12/66 · 버그 0) · production 반영(OPS-02 갱신 절차) 남음 — dj 남은 0.1일은 어림</p>
 <dl class="kv"><dt>시나리오</dt><dd>이수 체크 4과목 저장 → 로드맵에 '이수' 칩 → 진행률 전공 12/66 → 취득 자격증 1개 추가 → production 반영(OPS-02 갱신 절차).</dd></dl></section>
 
 <h3 class="phase" id="p6">Phase 6 — 포트폴리오 PDF (C9) <span class="range">11-16 월 ~ 11-21 토</span></h3>
@@ -995,14 +995,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <section class="task both st-part" id="INT-5" data-status="part" data-phase="6" data-phase-name="Phase 6 — 포트폴리오 PDF (C9)" data-phase-range="11-16 월 ~ 11-21 토" data-est-jp="0.3" data-est-dj="0.3" data-left-jp="0.3" data-left-dj="0.1">
 <header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="일부 완료" title="일부 완료"><span class="tid">INT-5</span><h3>통합 5</h3><span class="who both">jp · dj</span><span class="when">11-21 토 · 0.3일</span></header>
-<p class="stline"><span class="st part">일부 완료</span>로컬 통과 — 11-23, 이슈 #118(4 / 4 · PDF 1.0초 · C9 6개 섹션 · 한글 · portfolio_exports 1행 · 버그 1 프론트 「활동」 체크) · demo1(OPS-04 전)은 가짜 계정으로 대신 · Cloudflare Pages 경유 다운로드 남음 — dj 남은 0.1일은 추정</p>
+<p class="stline"><span class="st part">일부 완료</span>로컬 통과 — 11-23, 이슈 #118(4 / 4 · PDF 1.0초 · C9 6개 섹션 · 한글 · portfolio_exports 1행 · 버그 1 프론트 「활동」 체크) · demo1(OPS-04 전)은 가짜 계정으로 대신 · Cloudflare Pages 경유 다운로드 남음 — dj 남은 0.1일은 어림</p>
 <dl class="kv"><dt>시나리오</dt><dd>demo1로 이수·취득 자격증 입력 → PDF 저장 → 열어서 6개 섹션 확인 → portfolio_exports 행 확인.</dd></dl></section>
 
 <h3 class="phase" id="p7">Phase 7 — 학교 공지 · 학사일정 챗봇 (C8) <span class="range">11-23 월 ~ 12-03 목</span></h3>
 
-<section class="task st-todo" id="DATA-02" data-status="todo" data-phase="7" data-phase-name="Phase 7 — 학교 공지 · 학사일정 챗봇 (C8)" data-phase-range="11-23 월 ~ 12-03 목" data-est-jp="2" data-est-dj="0" data-left-jp="2" data-left-dj="0">
-<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="할 일" title="할 일"><span class="tid">DATA-02</span><h3>명지 공지사항 · 학사공지 · 학사일정 수집</h3><span class="who jp">jp</span><span class="when">11-23 ~ 11-25 · 2일</span></header>
-<p class="stline"><span class="st todo">할 일</span></p>
+<section class="task st-done" id="DATA-02" data-status="done" data-phase="7" data-phase-name="Phase 7 — 학교 공지 · 학사일정 챗봇 (C8)" data-phase-range="11-23 월 ~ 12-03 목" data-est-jp="2" data-est-dj="0" data-left-jp="0" data-left-dj="0">
+<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" checked aria-label="완료" title="완료"><span class="tid">DATA-02</span><h3>명지 공지사항 · 학사공지 · 학사일정 수집</h3><span class="who jp">jp</span><span class="when">11-23 ~ 11-25 · 2일</span></header>
+<p class="stline"><span class="st done">완료</span>PR #122 · 운영 적재 11-25(Pi에서 <code>pipeline.run mjc-notices</code> → <code>pipeline.load</code>, <code>school_notices</code> 공지사항 77 · 학사공지 38 · 학사일정 51)</p>
 <dl class="kv">
 <dt>출처</dt><dd>공지사항 <code>https://www.mjc.ac.kr/bbs/data/list.do?menu_idx=66</code> · 학사공지 <code>…list.do?menu_idx=169</code>(bbs_mst_idx BM0000000025) · 글 보기 <code>…/bbs/data/view.do?menu_idx=&amp;bbs_mst_idx=&amp;data_idx=</code>(교육과정 게시판과 같은 구조 → <code>mjc_board.py</code>의 목록·본문 파서 재사용) · 학사일정 <code>https://www.mjc.ac.kr/collegeService/schedule.do?menu_idx=104</code>(구조 먼저 확인: 월별 파라미터 유무). robots.txt는 <code>Allow: /</code>(10-15 확인). 요청 간격 1초, UA는 기존 것.</dd>
 <dt>파일</dt><dd><ul>
@@ -1013,9 +1013,9 @@ document.addEventListener("DOMContentLoaded", () => {
 <dt>완료 기준</dt><dd>최근 180일 공지 적재 파일 생성, 테스트 통과. 커밋 <code>feat(pipeline): DATA-02 명지 공지·학사공지·학사일정 수집</code>. 수집은 수동(시연 전날 1회). <b>errata 11-24</b>: <code>notices.json</code>(공지 본문)은 Git에 올리지 않는다 — 본문에 사람 이름이 나올 수 있고 저장소를 공개하기 때문(.gitignore). <code>schedule.json</code> · <code>_report.json</code>만 커밋하고, Pi에서는 <code>pipeline.run mjc-notices</code>를 직접 돌린 뒤 <code>pipeline.load</code>. 학사일정은 화면이 POST가 아니라 <code>?year=&amp;hakgi=</code> GET. 11-24 수집: 공지 114(공지사항 76 · 학사공지 38, 2026-05-28 이후 + 고정 공지 13) · 학사일정 51 · 본문이 그림뿐이라 글자가 50자 미만인 공지 25.</dd>
 </dl></section>
 
-<section class="task st-part" id="BE-11" data-status="part" data-phase="7" data-phase-name="Phase 7 — 학교 공지 · 학사일정 챗봇 (C8)" data-phase-range="11-23 월 ~ 12-03 목" data-est-jp="2.5" data-est-dj="0" data-left-jp="2" data-left-dj="0">
-<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" aria-label="일부 완료" title="일부 완료"><span class="tid">BE-11</span><h3>/chat — 검색 + Gemma 답변 (명세 추가 C11 · C23 · C27 · C28)</h3><span class="who jp">jp</span><span class="when">11-25 ~ 12-01 · 2.5일</span></header>
-<p class="stline"><span class="st part">일부 완료</span>0007 마이그레이션 완료(PR #29) · /chat 남음</p>
+<section class="task st-done" id="BE-11" data-status="done" data-phase="7" data-phase-name="Phase 7 — 학교 공지 · 학사일정 챗봇 (C8)" data-phase-range="11-23 월 ~ 12-03 목" data-est-jp="2.5" data-est-dj="0" data-left-jp="0" data-left-dj="0">
+<header><input type="checkbox" class="chk" onclick="return false" tabindex="-1" checked aria-label="완료" title="완료"><span class="tid">BE-11</span><h3>/chat — 검색 + Gemma 답변 (명세 추가 C11 · C23 · C27 · C28)</h3><span class="who jp">jp</span><span class="when">11-25 ~ 12-01 · 2.5일</span></header>
+<p class="stline"><span class="st done">완료</span>0007 #29 · 명세 #121 · 서버 #124 · 다듬기 #125 · 운영 배포 11-29(<code>3fef00c</code>) — 전체 테스트 863 통과 · Pi에서 맥 Gemma까지 질문 7번 모두 AI 답, 2~4.5초(한동안 안 쓴 뒤 첫 호출은 15초). 의미 검색(pgvector)은 넣지 않음 — 아래 errata</p>
 <dl class="kv">
 <dt>파일</dt><dd><ul>
 <li>수정 <code>docs/api/openapi.yaml</code> 먼저 — <code>POST /chat</code>(tags chat): 요청 <code>{question: string ≤300, history: [{role: "user"|"assistant", content ≤500}] ≤4}</code> → 응답 <code>{mode: "ai"|"search_only", answer: string|null, sources: [{title, url, posted_on, source}]}</code>. 오류 429 <code>CHAT_RATE_LIMITED</code>(details.retry_after). PR 승인 후 dj <code>gen:api</code>.</li>
@@ -1025,7 +1025,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <li>테스트 <code>tests/api/test_chat.py</code>. PENDING 갱신.</li>
 </ul></dd>
 <dt>테스트</dt><dd><code>test_search_title_match_ranks_first</code>(fixture 공지 5건) · <code>test_search_adds_schedule_for_date_words</code> · <code>test_chat_search_only_without_key</code> · <code>test_chat_search_only_without_consent</code> · <code>test_chat_ai_mode_with_mock_transport_returns_answer_and_sources</code>(httpx MockTransport) · <code>test_chat_rate_limit_429</code>.</dd>
-<dt>완료 기준</dt><dd>커밋 <code>feat(api): BE-11 /chat 공지·학사일정 검색 + Gemma</code>. 위 <code>ask_factchat</code>은 <code>ask_llm</code>(<code>LLM_BASE_URL</code> · <code>LLM_MODEL</code> = 맥 Ollama의 Gemma — C47, 키 없음. 요청에 <code>reasoning_effort: "none"</code>. 연결 안 되거나 제한 시간 10초를 넘으면 search_only — C27)으로 읽는다. 계정 정보는 메시지에 넣지 않는다. <s>NVIDIA API · <code>mask_personal</code>(C44)</s>는 11-24 철회. 질문 임베딩은 api에서 me5-small(C28).</dd>
+<dt>완료 기준</dt><dd>커밋 <code>feat(api): BE-11 /chat 공지·학사일정 검색 + Gemma</code>. 위 <code>ask_factchat</code>은 <code>ask_llm</code>(<code>LLM_BASE_URL</code> · <code>LLM_MODEL</code> = 맥 Ollama의 Gemma — C47, 키 없음. 요청에 <code>reasoning_effort: "none"</code>. 연결 안 되거나 제한 시간 10초를 넘으면 search_only — C27)으로 읽는다. 계정 정보는 메시지에 넣지 않는다. <s>NVIDIA API · <code>mask_personal</code>(C44)</s>는 11-24 철회. 질문 임베딩은 api에서 me5-small(C28). <b>errata 11-29 — 만든 것이 위와 다른 곳</b>: ① 검색은 글자만(pg_trgm + ILIKE). 의미 검색(pgvector · 질문 임베딩, C23 · C28)은 넣지 않았다 — 필요하면 뒤에 따로. ② 토큰은 조사 · 어미를 뗀다(「성적은」 → 「성적」). 점수 = 제목 유사도 + 제목 단어 일치×0.3 + 본문 단어 일치×0.2 + 60일 이내 0.1. ③ 학사일정은 질문 낱말이 많이 맞는 순으로 5건(「시험」 → 「고사」, 「졸업」 → 「학위수여」로도 찾음), 맞는 것이 없으면 다가오는 순. 일정 낱말에 고사 · 휴학 · 복학 · 성적 · 계절학기 · 졸업 · 입학을 더했다. ④ AI에 보내는 발췌는 학사일정 3 + 글 3건, 건당 300자, <code>max_tokens</code> 300(위의 400이 아님). 응답 <code>sources</code>는 찾은 것 전부. ⑤ 찾은 글이 없으면 AI를 부르지 않고 정해진 문장을 <code>mode: ai</code>로 돌려준다 — 지어낸 답을 막으려고. ⑥ 제한 시간은 <code>LLM_TIMEOUT_SECONDS</code>(기본 10초, 운영 Pi는 30초 — 위의 20초 · 10초가 아님). ⑦ 응답에 <code>reason</code>(<code>no_consent</code> · <code>ai_unavailable</code>)이 있다(명세 #121). ⑧ 질문 · 답은 저장하지 않고 로그에는 지연과 결과 종류만 남긴다. 알려 둔 한계: 「복학 신청 언제야?」에 지난 8월 공지 날짜로 답한다.</dd>
 </dl></section>
 
 <section class="task dj st-todo" id="FE-12" data-status="todo" data-phase="7" data-phase-name="Phase 7 — 학교 공지 · 학사일정 챗봇 (C8)" data-phase-range="11-23 월 ~ 12-03 목" data-est-jp="0" data-est-dj="2.5" data-left-jp="0" data-left-dj="2.5">
