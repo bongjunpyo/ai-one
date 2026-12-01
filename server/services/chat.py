@@ -31,7 +31,11 @@ EXCERPT_CHARS = 300             # 발췌가 길면 맥 Gemma가 10초를 넘긴�
 DATE_WORDS = ("일정", "언제", "기간", "수강신청", "등록", "개강", "종강", "방학", "시험", "고사", "휴학", "복학",
               "성적", "계절학기", "졸업", "입학")
 GENERIC_DATE_WORDS = {"일정", "언제", "기간"}                  # 일정 제목을 고르는 데는 쓰지 않는다
-SCHEDULE_ALIASES = {"시험": "고사", "졸업": "학위수여"}         # 학사일정 표가 쓰는 말
+SCHEDULE_ALIASES = {"시험": "고사", "졸업": "학위수여", "정정": "변경"}   # 학사일정 표가 쓰는 말
+# 어느 공지에나 있는 낱말 — 이것만 맞는 글은 찾은 것으로 치지 않는다(순위를 가르는 데만 조금 쓴다)
+COMMON_WORDS = {"신청", "기간", "안내", "일정", "학사일정", "학사", "방법", "접수", "대상", "문의", "학교",
+                "이번", "다음", "올해", "학기", "전체"}
+COMMON_WEIGHT = 0.05
 STOPWORDS = {"언제", "어떻게", "어디", "어디서", "뭐야", "뭐", "무엇", "무슨", "어떤", "알려줘", "알려", "알려주세요",
              "있어", "있나요", "있나", "해야", "하나요", "대해", "관련", "그리고", "그럼", "혹시", "궁금", "궁금해"}
 # 어절 끝의 조사 · 어미 — 긴 것부터 한 번만 뗀다. 남는 글자가 2자 미만이면 떼지 않는다
@@ -60,19 +64,23 @@ def _has(col, tok: str):
 
 def search_notices(db: Session, school_id: str, question: str, today: date, limit: int = 5) -> list[SchoolNotice]:
     """게시판 글(학사일정 제외)에서 질문과 가까운 순.
-    점수 = 제목 글자 유사도 + 제목에 든 단어 수×0.3 + 본문에 든 단어 수×0.2 + 60일 이내 글 0.1."""
+    점수 = 제목 글자 유사도 + 제목에 든 단어 수×0.3 + 본문에 든 단어 수×0.2 + 60일 이내 글 0.1.
+    흔한 낱말(COMMON_WORDS)은 글을 뽑는 데 쓰지 않고 점수도 0.05만 — 다른 단어가 없을 때만 예전처럼 쓴다."""
     toks = tokens(question)
+    keys = [t for t in toks if t not in COMMON_WORDS] or toks
+    common = [t for t in toks if t not in keys]
     sim = func.similarity(SchoolNotice.title, question)
-    match = [sim >= MIN_SIMILARITY] + [_has(c, t) for t in toks for c in (SchoolNotice.title, SchoolNotice.body)]
+    match = [sim >= MIN_SIMILARITY] + [_has(c, t) for t in keys for c in (SchoolNotice.title, SchoolNotice.body)]
     rows = db.execute(select(SchoolNotice, sim.label("sim")).where(
         SchoolNotice.school_id == school_id, SchoolNotice.source != "schedule", or_(*match))).all()
     since = today - timedelta(days=RECENT_DAYS)
 
     def score(n: SchoolNotice, s: float) -> float:
-        in_title = sum(t.lower() in n.title.lower() for t in toks)
-        in_body = sum(t.lower() in n.body.lower() for t in toks)
+        in_title = sum(t.lower() in n.title.lower() for t in keys)
+        in_body = sum(t.lower() in n.body.lower() for t in keys)
+        extra = sum(t in n.title + n.body for t in common) * COMMON_WEIGHT
         recent = 0.1 if n.posted_on is not None and n.posted_on >= since else 0.0
-        return s + in_title * 0.3 + in_body * 0.2 + recent
+        return s + in_title * 0.3 + in_body * 0.2 + extra + recent
 
     ranked = sorted(rows, key=lambda r: (-score(r[0], r[1]), -(r[0].posted_on or date.min).toordinal(), r[0].notice_id))
     return [r[0] for r in ranked[:limit]]
@@ -81,12 +89,14 @@ def search_notices(db: Session, school_id: str, question: str, today: date, limi
 def search_schedule(db: Session, school_id: str, question: str, today: date, limit: int = 5) -> list[SchoolNotice]:
     """질문에 일정을 묻는 낱말이 있으면 아직 안 끝난 학사일정.
     질문 단어가 제목에 든 일정이 있으면 그것만 — 많이 맞는 순(일정 낱말 「복학」 · 「성적」은 2점, 그 밖의 단어 1점),
-    같으면 가까운 날짜 순. 하나도 없으면("학사일정 알려줘") 다가오는 일정을 날짜 순으로."""
+    같으면 가까운 날짜 순. 흔한 낱말(「신청」 · 「기간」)은 세지 않는다.
+    두루 묻는 말("학사일정 알려줘")이면 다가오는 일정을 날짜 순으로. 찾는 단어가 있는데 맞는 일정이 없으면 빈 목록."""
     asked = [w for w in DATE_WORDS if w in question]
     if not asked:
         return []
     strong = {w for w in asked if w not in GENERIC_DATE_WORDS} | {SCHEDULE_ALIASES[w] for w in asked if w in SCHEDULE_ALIASES}
-    weak = set(tokens(question)) - strong
+    weak = set(tokens(question)) - strong - COMMON_WORDS
+    weak |= {SCHEDULE_ALIASES[w] for w in weak if w in SCHEDULE_ALIASES}
 
     def match(n: SchoolNotice) -> int:
         return 2 * sum(k in n.title for k in strong) + sum(k in n.title for k in weak)
@@ -94,6 +104,8 @@ def search_schedule(db: Session, school_id: str, question: str, today: date, lim
     rows = db.scalars(select(SchoolNotice).where(
         SchoolNotice.school_id == school_id, SchoolNotice.source == "schedule", SchoolNotice.ends_on >= today)).all()
     matched = [n for n in rows if match(n)]
+    if not matched and (strong or weak):
+        return []
     return sorted(matched or rows, key=lambda n: (-match(n), n.starts_on or n.ends_on, n.notice_id))[:limit]
 
 

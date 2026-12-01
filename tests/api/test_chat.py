@@ -102,6 +102,26 @@ def test_search_adds_schedule_for_date_words(db):
     assert svc.search_schedule(db, "mjc", "한빛장학금 알려줘", TODAY) == []     # 날짜 낱말이 없으면 일정은 안 붙는다
 
 
+def test_search_common_words_alone_do_not_pull_notices(db, notices):
+    # 「신청」 · 「기간」은 어느 공지에나 있다 — 그 낱말만 맞는 글은 올리지 않는다(11-29 「국가장학금 신청 기간」)
+    assert svc.search_notices(db, "mjc", "쿼카체육대회 신청 기간 알려줘", TODAY) == []
+    hits = svc.search_notices(db, "mjc", "한빛장학금 신청 기간 알려줘", TODAY)
+    assert hits[0].title == "한빛장학금 신청 안내"
+    assert all("한빛장학금" in h.title + h.body for h in hits)
+
+
+def test_schedule_common_words_alone_do_not_pull_items(db):
+    # 「신청」이 「성적조회·이의신청」에 걸리면 안 된다. 질문 낱말이 맞는 일정이 없으면 일정을 붙이지 않는다
+    assert svc.search_schedule(db, "mjc", "쿼카체육대회 신청 기간 알려줘", TODAY) == []
+    assert len(svc.search_schedule(db, "mjc", "이번 학기 일정 알려줘", TODAY)) == 5       # 두루 묻는 말은 다가오는 순 그대로
+    assert svc.to_source(svc.search_schedule(db, "mjc", "겨울방학 언제 시작해?", TODAY)[0])["period"]      # 일정 출처에는 기간
+
+
+def test_schedule_alias_jeongjeong_finds_change_period(db):
+    hits = svc.search_schedule(db, "mjc", "수강신청 정정 기간 알려줘", date(2026, 7, 1))
+    assert hits[0].title == "2학기 수강신청변경기간"                # 학사일정 표는 「변경」이라고 쓴다 — 더 이른 「2학기 수강신청」보다 먼저
+
+
 def test_build_messages_numbers_excerpts_and_keeps_history(db, notices):
     hits = svc.search_notices(db, "mjc", "한빛장학금 신청", TODAY)
     msgs = svc.build_messages("한빛장학금 신청", hits, [{"role": "user", "content": "안녕"},
@@ -169,7 +189,7 @@ def test_chat_ai_mode_with_mock_transport_returns_answer_and_sources(app, client
     assert (out["mode"], out["reason"]) == ("ai", None)
     assert out["answer"] == "신청 기간은 2026-10-20 ~ 2026-10-30이에요 [1]."
     assert out["sources"][0]["title"] == "한빛장학금 신청 안내"
-    assert any(s["source"] == "schedule" and s["period"] for s in out["sources"])      # "기간" → 학사일정도
+    assert all(s["source"] != "schedule" for s in out["sources"])      # 한빛장학금이 든 학사일정은 없다 — 붙이지 않는다
     body = seen["body"]
     assert seen["url"] == "http://llm.test/v1/chat/completions" and seen["auth"] is None   # 키 없으면 헤더도 없다
     assert (body["model"], body["temperature"], body["max_tokens"], body["reasoning_effort"]) == ("gemma-test", 0.2, 300, "none")
