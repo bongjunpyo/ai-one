@@ -14,7 +14,7 @@ from sqlalchemy.dialects.postgresql import DATERANGE, JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from pgvector.sqlalchemy import Vector
 
-EMBED_DIM = 384          # intfloat/multilingual-e5-small (C23)
+EMBED_DIM = 1024         # 맥 Ollama bge-m3 (C48, 0013 — 처음에는 me5-small 384, C23)
 
 
 class Base(DeclarativeBase):
@@ -254,12 +254,12 @@ class SchoolNotice(Base):
 
 
 class SchoolNoticeChunk(Base):
-    """공지 본문 조각 + 임베딩. me5-small은 앞 512토큰만 읽어서 본문을 조각낸다(C23). 임베딩은 계산 전 NULL."""
+    """공지 본문 조각 + 임베딩. 긴 본문은 조각내 넣는다(C23). 임베딩은 pipeline.notice_embed가 채우기 전 NULL(C48)."""
     __tablename__ = "school_notice_chunks"
     notice_id: Mapped[int] = mapped_column(ForeignKey("school_notices.notice_id", ondelete="CASCADE"), primary_key=True)
     ord: Mapped[int] = mapped_column(SmallInteger, primary_key=True)               # 0부터
     content: Mapped[str] = mapped_column(Text)                                     # 제목 + 본문 조각
-    embedding = mapped_column(Vector(EMBED_DIM), nullable=True)                    # multilingual-e5-small, 정규화 후 저장
+    embedding = mapped_column(Vector(EMBED_DIM), nullable=True)                    # bge-m3(C48), 정규화 후 저장
     __table_args__ = (
         Index("ix_school_notice_chunks_embedding", "embedding", postgresql_using="hnsw",
               postgresql_ops={"embedding": "vector_cosine_ops"}),

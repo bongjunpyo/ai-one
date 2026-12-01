@@ -133,8 +133,8 @@ def test_round_reload_keeps_event_key_date(engine):
 # 0007 — 학교 공지 · 검색 (C8 · C23) ---------------------------------------------
 
 def _vec(i: int) -> str:
-    """384차원 단위 벡터 (i번째만 1)."""
-    v = [0.0] * 384
+    """1024차원 단위 벡터 (i번째만 1) — 0013 · C48."""
+    v = [0.0] * 1024
     v[i] = 1.0
     return "[" + ",".join(map(str, v)) + "]"
 
@@ -208,11 +208,11 @@ def test_vector_cosine_nearest_chunk(engine):
     assert best == 2
 
 
-def test_vector_dimension_must_be_384(engine):
+def test_vector_dimension_must_be_1024(engine):
     with engine.begin() as c:
         _seed(c)
         nid = _notice(c, "10", "x")
-    with pytest.raises(Exception, match="384"), engine.begin() as c:
+    with pytest.raises(Exception, match="1024"), engine.begin() as c:
         c.execute(text("INSERT INTO school_notice_chunks (notice_id, ord, content, embedding) "
                        "VALUES (:n, 0, 'x', '[1,0,0]')"), {"n": nid})
 
