@@ -39,6 +39,8 @@ class Settings:
     llm_model: str = ""
     llm_api_key: str = field(default="", repr=False)      # 로컬 Ollama는 키가 없다
     llm_timeout_seconds: float = 10.0
+    embed_model: str = ""                                 # 의미 검색 임베딩 모델(C48 — 같은 주소의 /embeddings). 비면 글자 검색만
+    embed_timeout_seconds: float = 3.0                    # 질문 벡터를 기다리는 시간 — 넘으면 글자 검색만
 
     @property
     def is_prod(self) -> bool:
@@ -67,6 +69,8 @@ class Settings:
             llm_model=e.get("LLM_MODEL", ""),
             llm_api_key=e.get("LLM_API_KEY", ""),
             llm_timeout_seconds=float(e.get("LLM_TIMEOUT_SECONDS", 10)),
+            embed_model=e.get("EMBED_MODEL", ""),
+            embed_timeout_seconds=float(e.get("EMBED_TIMEOUT_SECONDS", 3)),
         )
         if s.is_prod and (s.jwt_secret == DEV_JWT_SECRET or len(s.jwt_secret) < 32):
             raise RuntimeError("운영(APP_ENV=prod)에는 32자 이상 JWT_SECRET이 필요하다")
