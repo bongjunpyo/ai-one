@@ -1,14 +1,14 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import type { ChatIn } from "@/api/types";
 import { NOT_FOUND } from "@/mocks/chat";
 import { server } from "@/mocks/server";
 import { db, meOf, resetMockDb, session } from "@/mocks/state";
 import { renderRoute } from "@/test/utils";
 import { recentHistory } from "./ChatPanel";
-import type { ChatMessage } from "./MessageList";
+import { type ChatMessage, SLOW_MS } from "./MessageList";
 
 // FE-12 (시안 12a ~ 12e · 명세 POST /chat) — 시연 계정으로 목 백엔드에 실제로 묻는다. 목은 서버와 같은 순서(찾기 → 동의 없음 → 찾은 글 없음 → AI 답).
 beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
@@ -157,4 +157,28 @@ test("recentHistory — 답 없는 search_only · 오류는 빼고 오래된 것
   const h = recentHistory(msgs);
   expect(h.map((x) => x.content.slice(0, 2))).toEqual(["q2", "q3", "q4", "a4"]);
   expect(h[3].content).toHaveLength(500);
+});
+
+test("8초가 넘게 기다리면 「조금 오래 걸리고 있어요」를 한 줄 더 (운영 제한 시간 30초 · 첫 질문 15초, #126)", async () => {
+  resetMockDb();
+  session.set(1);
+  db.users[0].consent_ai = true;
+  let release: () => void = () => {};
+  server.use(http.post("*/api/v1/chat", () => new Promise<Response>((r) => (release = () => r(HttpResponse.json({ mode: "ai", answer: "답이에요 [1]", reason: null, sources: [] }))))));
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  try {
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    renderRoute("/roadmap", { me: meOf(db.users[0]) });
+    await user.click(await screen.findByRole("button", { name: "AI 챗봇" }));
+    await user.type(screen.getByRole("textbox", { name: "질문" }), "기말고사{Enter}");
+    expect(await screen.findByText("공지를 찾고 답을 쓰는 중이에요")).toBeInTheDocument();
+    expect(screen.queryByText(/조금 오래 걸리고 있어요/)).toBeNull();
+    await act(() => vi.advanceTimersByTime(SLOW_MS));
+    expect(screen.getByText(/조금 오래 걸리고 있어요/)).toBeInTheDocument();
+    await act(async () => release());
+    expect(await screen.findByText(/답이에요/)).toBeInTheDocument();
+    expect(screen.queryByText(/조금 오래 걸리고 있어요/)).toBeNull();
+  } finally {
+    vi.useRealTimers();
+  }
 });

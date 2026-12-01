@@ -43,7 +43,10 @@ function BotBubble({ out }: { out: ChatOut }) {
   );
 }
 
-export function MessageList({ messages, pending }: { messages: ChatMessage[]; pending: boolean }) {
+/** 이만큼 넘게 기다리면 한 줄 더 — 운영 제한 시간이 30초이고, 한동안 안 쓴 뒤 첫 질문은 15초쯤 걸린다(#126) */
+export const SLOW_MS = 8000;
+
+export function MessageList({ messages, pending, slow = false }: { messages: ChatMessage[]; pending: boolean; slow?: boolean }) {
   return (
     <>
       {messages.map((m) =>
@@ -60,14 +63,17 @@ export function MessageList({ messages, pending }: { messages: ChatMessage[]; pe
         ),
       )}
       {pending && (
-        <p role="status" className="flex items-center gap-2 self-start rounded-[18px_18px_18px_4px] border border-[#ece8f6] bg-panel px-3.5 py-3 text-sm text-sub">
-          <span aria-hidden className="flex gap-1">
-            {[0, 1, 2].map((i) => (
-              <span key={i} className="size-1.5 animate-bounce rounded-full bg-accent/70" style={{ animationDelay: `${i * 150}ms` }} />
-            ))}
-          </span>
-          공지를 찾고 답을 쓰는 중이에요
-        </p>
+        <div role="status" className="flex flex-col gap-1 self-start rounded-[18px_18px_18px_4px] border border-[#ece8f6] bg-panel px-3.5 py-3 text-sm text-sub">
+          <p className="flex items-center gap-2">
+            <span aria-hidden className="flex gap-1">
+              {[0, 1, 2].map((i) => (
+                <span key={i} className="size-1.5 animate-bounce rounded-full bg-accent/70" style={{ animationDelay: `${i * 150}ms` }} />
+              ))}
+            </span>
+            공지를 찾고 답을 쓰는 중이에요
+          </p>
+          {slow && <p className="text-[12.5px] text-muted">조금 오래 걸리고 있어요. AI가 늦으면 찾은 글만 먼저 보여 드려요.</p>}
+        </div>
       )}
     </>
   );

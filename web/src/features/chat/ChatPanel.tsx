@@ -5,7 +5,7 @@ import { useAskChat } from "@/api/queries";
 import type { ChatIn, ChatOut, Me } from "@/api/types";
 import { svgIcon } from "@/features/certs/CertCardGrid";
 import { cx } from "@/lib/cx";
-import { type ChatMessage, MessageList } from "./MessageList";
+import { type ChatMessage, MessageList, SLOW_MS } from "./MessageList";
 
 // 시안 12a ~ 12e (C8 · C47) — 학교 공지 도우미. 대화는 이 컴포넌트 상태에만 두고(서버도 저장 안 함) 로그아웃하면 사라진다.
 // AI 동의가 없거나 맥 Gemma가 꺼져 있으면 서버가 200 search_only로 찾은 글만 준다 — 오류가 아니라 배너로 알린다.
@@ -39,6 +39,7 @@ export function ChatPanel({ me, messages, setMessages, onClose }: Props) {
   const titleId = useId();
   const ask = useAskChat();
   const [text, setText] = useState("");
+  const [slow, setSlow] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const nextId = useRef(messages.length + 1);
@@ -47,6 +48,15 @@ export function ChatPanel({ me, messages, setMessages, onClose }: Props) {
   const mode: ChatOut["mode"] = lastBot?.mode ?? (me.consent_ai ? "ai" : "search_only");
   const reason = lastBot ? lastBot.reason : me.consent_ai ? null : "no_consent";
 
+  // 오래 기다리면 안내를 한 줄 더
+  useEffect(() => {
+    if (!ask.isPending) {
+      setSlow(false);
+      return;
+    }
+    const t = setTimeout(() => setSlow(true), SLOW_MS);
+    return () => clearTimeout(t);
+  }, [ask.isPending]);
   // 열 때 · 답을 받은 뒤 입력 칸으로 (기다리는 동안은 잠가 둔다)
   useEffect(() => {
     if (!ask.isPending) inputRef.current?.focus();
@@ -122,7 +132,7 @@ export function ChatPanel({ me, messages, setMessages, onClose }: Props) {
             </div>
           </>
         )}
-        <MessageList messages={messages} pending={ask.isPending} />
+        <MessageList messages={messages} pending={ask.isPending} slow={slow} />
         <div ref={endRef} />
       </div>
 
