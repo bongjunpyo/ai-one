@@ -313,3 +313,34 @@ describe("목 2부 — 실제 서버와 같은 출처 (#71 리뷰)", () => {
     expect([bad.status, bad.body.error.code]).toEqual([400, "INVALID_ROUND"]);
   });
 });
+
+describe("챗봇 (FE-12 · 명세 POST /chat)", () => {
+  const ask = (body: unknown) => call("/chat", { method: "POST", body });
+
+  test("로그인 전 401 · 승인 전 403 VERIFICATION_REQUIRED", async () => {
+    expect((await ask({ question: "기말고사" })).status).toBe(401);
+    db.users[0].verification = { ...db.users[0].verification, status: "pending" };
+    await login();
+    expect((await ask({ question: "기말고사" })).body.error.code).toBe("VERIFICATION_REQUIRED");
+  });
+
+  test("빈 질문 · 300자 초과 · 대화 5개는 400 VALIDATION_FAILED(fields)", async () => {
+    await login();
+    expect((await ask({ question: "  " })).body.error.fields.question).toBeDefined();
+    expect((await ask({ question: "가".repeat(301) })).body.error.fields.question).toBeDefined();
+    const five = Array.from({ length: 5 }, () => ({ role: "user", content: "q" }));
+    expect((await ask({ question: "기말고사", history: five })).body.error.fields.history).toBeDefined();
+  });
+
+  test("동의 없음 → search_only · no_consent, 동의하면 ai + [1]부터 출처, 찾은 글 없으면 고정 문구", async () => {
+    await login();
+    const off = await ask({ question: "기말고사 언제야" });
+    expect(off.body).toMatchObject({ mode: "search_only", answer: null, reason: "no_consent" });
+    expect(off.body.sources.length).toBeGreaterThan(0);
+    db.users[0].consent_ai = true;
+    const on = await ask({ question: "기말고사 언제야" });
+    expect(on.body).toMatchObject({ mode: "ai", reason: null });
+    expect(on.body.answer).toMatch(/\[1\]/);
+    expect((await ask({ question: "쿼카체육대회" })).body).toEqual({ mode: "ai", answer: "공지에서 찾지 못했어요. 학사지원팀에 문의해 주세요.", reason: null, sources: [] });
+  });
+});

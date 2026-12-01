@@ -45,6 +45,10 @@ export type AdminUser = S["AdminUser"];
 export type UserCertInput = S["UserCertInput"];
 export type Activity = S["Activity"];
 export type ActivityInput = S["ActivityInput"];
+/** 챗봇 (BE-11 · FE-12, 명세 POST /chat) */
+export type ChatIn = S["ChatIn"];
+export type ChatOut = S["ChatOut"];
+export type ChatSource = S["ChatSource"];
 
 export type PortfolioBody = NonNullable<operations["exportPortfolioPdf"]["requestBody"]>["content"]["application/json"];
 export type PortfolioSection = NonNullable<PortfolioBody["sections"]>[number];

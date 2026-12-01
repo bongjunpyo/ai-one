@@ -2,6 +2,8 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, ApiError, qs } from "./client";
 import type {
+  ChatIn,
+  ChatOut,
   AdminUser, AdminVerification, CalendarEvent, CertBrief, CertCard, CertDetail, DayLoad, Dept, EventInput, EventPatch, Job, Me, MyVerification, Progress, Roadmap, Round, UserCert,
   UserCourse, operations,
 } from "./types";
@@ -345,4 +347,9 @@ export function useDeleteEvent() {
     mutationFn: (id: number) => api<void>(`/me/events/${id}`, { method: "DELETE" }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["events"] }),
   });
+}
+
+/** 챗봇 질문 (FE-12 · 명세 POST /chat) — 대화는 화면 상태에만 두고 서버는 저장하지 않는다(C8). 캐시할 것이 없어 mutation */
+export function useAskChat() {
+  return useMutation({ mutationFn: (body: ChatIn) => api<ChatOut>("/chat", { method: "POST", body }) });
 }
