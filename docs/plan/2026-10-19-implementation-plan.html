@@ -1036,9 +1036,9 @@ document.addEventListener("DOMContentLoaded", () => {
 <dt>왜</dt><dd>BE-11은 글자가 겹치는 글만 찾는다 — 「겨울방학」으로 물으면 「동계방학」 글을 못 찾고, 별칭을 손으로 더해야 한다(#127). BE-11에서 미룬 의미 검색을 넣는다.</dd>
 <dt>파일</dt><dd><ul>
 <li>만듦 <code>server/migrations/versions/0013_*.py</code> — <code>school_notice_chunks.embedding</code> 384 → 1024차원(C48). 색인 다시 만듦.</li>
-<li>만듦 <code>pipeline/embed.py</code> — 공지 · 학사일정을 조각내(<code>content</code> = 제목 + 본문 조각) <code>school_notice_chunks</code>에 넣고, 맥 Ollama에서 벡터를 받아 채운다. 다시 돌려도 같은 결과.</li>
+<li>만듦 <code>pipeline/notice_embed.py</code>(<code>pipeline/embed.py</code>는 과목 ↔ 시험과목 실험이 이미 씀) — 공지 · 학사일정을 조각내(<code>content</code> = 제목 + 본문 조각) <code>school_notice_chunks</code>에 넣고, 맥 Ollama에서 벡터를 받아 채운다. 다시 돌려도 같은 결과.</li>
 <li>수정 <code>server/services/chat.py</code> — 질문 벡터를 받아 가까운 조각의 글을 후보에 더하고 점수에 합친다. 벡터를 못 받으면 글자만. <code>server/core/settings.py</code> <code>EMBED_MODEL</code>.</li>
-<li>테스트 <code>tests/api/test_chat.py</code> · <code>tests/test_embed.py</code>(Ollama는 부르지 않고 MockTransport).</li>
+<li>테스트 <code>tests/api/test_chat_semantic.py</code>(Ollama는 부르지 않고 MockTransport).</li>
 </ul></dd>
 <dt>완료 기준</dt><dd>질문 20개로 전후를 숫자로 비교해 PR에 남긴다(맞는 글이 위 3건 안에 드는 수 · 관계없는 출처 수). 응답 모양 · 명세 그대로. 전체 테스트 통과.</dd>
 </dl></section>
