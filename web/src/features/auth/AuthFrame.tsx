@@ -50,7 +50,7 @@ export function InfoAside({ title, items }: { title: string; items: [icon: strin
                 <path d={d} />
               </svg>
             </span>
-            <span>{t}</span>
+            <span className="pt-[5px]">{t}</span>
           </li>
         ))}
       </ul>

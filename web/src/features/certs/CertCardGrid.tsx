@@ -1,4 +1,5 @@
 import type { CertCard } from "@/api/types";
+import { Summary } from "@/components/ui/Chevron";
 import { cx } from "@/lib/cx";
 import { nextRoundText, relevanceStars, sourceChip } from "./format";
 
@@ -59,7 +60,8 @@ export function CertCardGrid({ cards, selected, onSelect, acquired }: Props) {
               {c.cert_id && acquired?.has(c.cert_id) && <span className="fd-chip bg-good-soft text-good">취득</span>}
               {c.grade && <span className="text-xs text-sub">{c.grade}</span>}
             </span>
-            <span className="mt-2.5 text-ink" aria-label={`학과 과목 ${c.relevance.linked_courses} · 직무 과목 ${c.relevance.job_linked_courses}`}>
+            {/* 「학과 안내 표기」 줄이 있는 카드만 아래 줄이 내려갔다(점검표 #14) — 아래 두 줄은 카드 바닥에 붙인다 */}
+            <span className="mt-auto pt-2.5 text-ink" aria-label={`학과 과목 ${c.relevance.linked_courses} · 직무 과목 ${c.relevance.job_linked_courses}`}>
               <span className="fd-num text-[23px] font-bold leading-none tracking-tight">{c.relevance.linked_courses}</span>
               <span className="ml-1 text-[13px] font-medium">과목 · 직무 {c.relevance.job_linked_courses}</span>
             </span>
@@ -79,9 +81,9 @@ export function NoDetailList({ cards }: { cards: CertCard[] }) {
   if (!rest.length) return null;
   return (
     <details className="fd-box group">
-      <summary className="cursor-pointer text-[17px] font-bold text-ink">
+      <Summary className="text-[17px] font-bold text-ink">
         학과 안내 자격증 중 상세 정보 준비 중 <span className="fd-num text-accent">{rest.length}</span>개
-      </summary>
+      </Summary>
       <p className="mt-2 text-[13px] text-muted">학과 소개 페이지에 있지만 시험과목 · 회차 자료가 아직 없어요.</p>
       <ul aria-label="상세 정보 준비 중인 자격증" className="mt-3 flex flex-wrap gap-2">
         {rest.map((c) => (

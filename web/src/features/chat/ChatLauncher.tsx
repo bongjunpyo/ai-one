@@ -28,12 +28,12 @@ export function ChatLauncher({ me }: { me: Me }) {
       type="button"
       aria-haspopup="dialog"
       onClick={() => setOpen(true)}
-      className="fixed bottom-5 right-5 z-40 inline-flex h-[58px] items-center gap-2.5 rounded-full bg-accent pl-[18px] pr-6 text-base font-bold text-white shadow-[0_16px_40px_rgba(91,63,209,0.38)] hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:bottom-6 sm:right-6 [body:has([aria-modal=true])_&]:hidden"
+      className="fixed bottom-4 right-4 z-40 inline-flex size-[60px] items-center justify-center rounded-full bg-accent text-base font-bold text-white shadow-[0_16px_40px_rgba(91,63,209,0.38)] hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:bottom-6 sm:right-6 sm:h-[58px] sm:w-auto sm:justify-start sm:gap-2.5 sm:pl-[18px] sm:pr-6 [body:has([aria-modal=true])_&]:hidden"
     >
       <span aria-hidden className="grid size-[34px] place-items-center rounded-full bg-white/20">
         {svgIcon(I_CHAT, "size-5")}
       </span>
-      AI 챗봇
+      <span className="sr-only sm:not-sr-only">AI 챗봇</span>
     </button>
   );
 }

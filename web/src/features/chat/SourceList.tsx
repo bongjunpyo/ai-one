@@ -20,7 +20,7 @@ export function SourceList({ sources }: { sources: ChatSource[] }) {
               {s.url ? (
                 <a href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-start gap-1 font-bold text-ink hover:text-accent hover:underline">
                   <span>{s.title}</span>
-                  <span className="mt-0.5 shrink-0 text-muted">{svgIcon(I_EXT, "size-3.5")}</span>
+                  <span className="flex h-[1lh] shrink-0 items-center text-muted">{svgIcon(I_EXT, "size-3.5")}</span>
                   <span className="sr-only">(새 탭)</span>
                 </a>
               ) : (

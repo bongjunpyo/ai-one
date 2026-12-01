@@ -91,9 +91,10 @@ function EventItem({ e, date, today, onEdit, onDelete }: { e: CalendarEvent; dat
               {cert ? "공부" : "기간"} {md(e.period.start)} ~ {md(e.period.end)}
             </span>
           )}
-          {e.period && e.key_date && " · "}
+          {e.period && e.key_date && " "}
           {e.key_date && (
             <span className="whitespace-nowrap">
+              {e.period && "· "}
               {keyName} {md(e.key_date)}
               {left >= 0 && <span className={cx("ml-1 font-bold", cert ? "text-accent" : "text-project")}>{left === 0 ? "D-day" : `D-${left}`}</span>}
             </span>
@@ -102,7 +103,8 @@ function EventItem({ e, date, today, onEdit, onDelete }: { e: CalendarEvent; dat
         {cert && <p className="text-[13px] text-sub">{e.round ? roundText(e.round, singleStage(e.cert)) : "회차 없이 직접 입력"}</p>}
         {e.memo && <p className="truncate text-[13px] text-ink/80">메모 · {e.memo}</p>}
       </div>
-      <span className="flex shrink-0 gap-0.5 text-muted">
+      {/* 32px 버튼을 제목 첫 줄(약 25px) 가운데에 맞춘다(점검표 #10) */}
+      <span className="-mt-1 flex shrink-0 gap-0.5 text-muted">
         <button type="button" onClick={onEdit} aria-label={`${e.title} 수정`} className="grid size-8 place-items-center rounded-full hover:bg-bg hover:text-accent focus-visible:outline-2 focus-visible:outline-accent">
           <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />

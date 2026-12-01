@@ -4,6 +4,7 @@ import { ApiError } from "@/api/client";
 import { useMyCourses, useReplaceMyCourses, useRoadmap } from "@/api/queries";
 import type { Me, RoadmapCourse, UserCourse } from "@/api/types";
 import { Button } from "@/components/ui/Button";
+import { Chevron } from "@/components/ui/Chevron";
 import { svgIcon } from "@/features/certs/CertCardGrid";
 import { groupUnscheduled, nameMatches, onlySemester, OPEN_UP_TO } from "@/features/roadmap/unscheduled";
 import { cx } from "@/lib/cx";
@@ -152,7 +153,8 @@ export function CompletedCoursesEditor({ me }: { me: Me }) {
         </div>
       )}
 
-      <div className="sticky bottom-3 flex flex-wrap items-center justify-end gap-3 rounded-2xl border border-line bg-panel/95 px-3 py-2.5 shadow-soft backdrop-blur">
+      {/* 저장 줄 — 바뀐 것이 있을 때만 화면 아래에 붙는다(처음 열면 첫 과목을 덮었다, 점검표 #06). 모바일에서는 챗봇 버튼 위로(#02) */}
+      <div className={cx("flex flex-wrap items-center justify-end gap-3 rounded-2xl border border-line bg-panel/95 px-3 py-2.5 shadow-soft backdrop-blur", dirty && "sticky bottom-[84px] sm:bottom-3")}>
         <p role="status" className="mr-auto pl-1 text-sm text-muted">
           {replace.isError ? (
             <span className="text-bad">저장하지 못했어요. 다시 시도해 주세요.</span>
@@ -242,7 +244,6 @@ function CourseCheck({ c, on, changed, onToggle, disabled, unscheduled = false }
 }
 
 const I_SEARCH = "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M20 20l-4-4";
-const I_DOWN = "M6 9l6 6 6-6";
 
 /** FE-15 (C43) 「학기 미정」 — 묶음마다 접기 · 과목명 찾기. 「이 학기 전체」는 두지 않는다(교양을 통째로 체크할 일은 없어서). 체크한 과목이 있는 묶음은 처음부터 편다. */
 function UnscheduledGroup({ courses, isOn, changed, onToggle, disabled }: Omit<GroupProps, "term" | "current">) {
@@ -302,14 +303,16 @@ function UnscheduledGroup({ courses, isOn, changed, onToggle, disabled }: Omit<G
               aria-label={`${g.label} ${total.length}과목 중 ${done}개 체크`}
               disabled={searching}
               onClick={() => toggle(g.key)}
-              className="flex w-full flex-wrap items-center gap-x-2.5 gap-y-1 rounded-lg px-2 py-2 text-left enabled:hover:bg-sky-1 focus-visible:outline-2 focus-visible:outline-accent"
+              className="flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left enabled:hover:bg-sky-1 focus-visible:outline-2 focus-visible:outline-accent"
             >
-              <span className="text-[15px] font-bold text-navy">{g.label}</span>
-              <span className="fd-num text-[13px] text-sub">
-                {done} / {total.length}
+              <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2.5 gap-y-1">
+                <span className="text-[15px] font-bold text-navy">{g.label}</span>
+                <span className="fd-num text-[13px] text-sub">
+                  {done} / {total.length}
+                </span>
+                {g.hint && <span className="text-[12.5px] text-muted">{g.hint}</span>}
               </span>
-              {g.hint && <span className="text-[12.5px] text-muted">{g.hint}</span>}
-              {!searching && <span className={cx("ml-auto text-sub transition-transform", expanded && "rotate-180")}>{svgIcon(I_DOWN, "size-[18px]")}</span>}
+              {!searching && <Chevron open={expanded} />}
             </button>
             {expanded &&
               g.courses.map((c) => (

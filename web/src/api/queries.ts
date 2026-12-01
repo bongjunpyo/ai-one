@@ -273,15 +273,23 @@ export function useSignup() {
   });
 }
 
+/**
+ * 세션을 비운다(로그아웃 · 탈퇴). me 쿼리는 지우지 않고 null로 바꾼 뒤 나머지만 지운다 —
+ * qc.clear()로 me까지 지우면 머리글처럼 다시 그려지는 곳만 새 값을 보고, 바닥글 · AppShell(챗봇 버튼)은
+ * 지워진 옛 쿼리를 계속 붙잡아 로그인 상태로 남는다(점검표 #03, 12-01).
+ */
+function clearSession(qc: ReturnType<typeof useQueryClient>) {
+  qc.setQueryData(qk.me, null);
+  qc.removeQueries({ predicate: (q) => JSON.stringify(q.queryKey) !== JSON.stringify(qk.me) });
+  qc.getMutationCache().clear();
+}
+
 export function useLogout() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: () => api<void>("/auth/logout", { method: "POST" }),
     // 서버가 실패해도 화면의 세션은 비운다 — 남의 캐시가 다음 사용자에게 보이지 않게
-    onSettled: () => {
-      qc.clear();
-      qc.setQueryData(qk.me, null);
-    },
+    onSettled: () => clearSession(qc),
   });
 }
 
@@ -304,10 +312,7 @@ export function useDeleteMe() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (body: Body<"deleteMe">) => api<void>("/me", { method: "DELETE", body }),
-    onSuccess: () => {
-      qc.clear();
-      qc.setQueryData(qk.me, null);
-    },
+    onSuccess: () => clearSession(qc),
   });
 }
 
