@@ -161,7 +161,7 @@ export function EventModal(props: Props) {
               hint={chosen?.exam ? `시험 기간 ${md(chosen.exam.start)} ~ ${md(chosen.exam.end)} 안에서 고를 수 있어요` : undefined}
               error={errors.key}
             >
-              {(p) => <input {...p} type="date" value={form.key} min={chosen?.exam?.start} max={chosen?.exam?.end} onChange={(e) => setKey(e.target.value)} className={cx(p.className, "min-[420px]:w-[calc(50%-6px)]")} />}
+              {(p) => <input {...p} type="date" value={form.key} min={chosen?.exam?.start} max={chosen?.exam?.end} onChange={(e) => setKey(e.target.value)} className={cx(p.className, "min-[420px]:w-[calc(50%-6px)]", !form.key && "text-faint!")} />}
             </Field>
             <PeriodField label="공부 기간" form={form} onChange={setPeriod} hint="기본: 응시일 30일 전 ~ 응시일" error={errors.period} />
           </>
@@ -178,7 +178,7 @@ export function EventModal(props: Props) {
                   type="date"
                   value={form.key}
                   onChange={(e) => ((auto.current.due = false), patch({ key: e.target.value }))}
-                  className={cx(p.className, "min-[420px]:w-[calc(50%-6px)]")}
+                  className={cx(p.className, "min-[420px]:w-[calc(50%-6px)]", !form.key && "text-faint!")}
                 />
               )}
             </Field>
@@ -242,7 +242,7 @@ const errKey = (k: string) => (k === "start" || k === "end" ? "period" : k);
 function PeriodField({ label, form, onChange, hint, error }: { label: string; form: Form; onChange: (w: "start" | "end", v: string) => void; hint?: string; error?: string }) {
   const msgId = useId();
   const cls = cx(
-    "h-[52px] w-full min-w-0 rounded-xl border bg-panel px-4 text-[15px] min-[420px]:flex-1 text-ink shadow-soft focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent",
+    "h-[52px] w-full min-w-0 rounded-xl border bg-panel px-4 text-[15px] min-[420px]:flex-1 shadow-soft focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent",
     error ? "border-bad" : "border-line",
   );
   const a11y = { "aria-invalid": error ? true : undefined, "aria-describedby": hint || error ? msgId : undefined };
@@ -251,11 +251,12 @@ function PeriodField({ label, form, onChange, hint, error }: { label: string; fo
       <legend className="mb-2 text-sm font-bold text-navy">{label}</legend>
       {/* 날짜 칸은 브라우저가 정한 최소 폭이 있어 좁은 화면(420px 미만)에서는 위아래로 */}
       <div className="flex flex-col gap-2 min-[420px]:flex-row min-[420px]:items-center">
-        <input type="date" aria-label={`${label} 시작`} value={form.start} onChange={(e) => onChange("start", e.target.value)} className={cls} {...a11y} />
-        <span aria-hidden className="hidden text-muted min-[420px]:inline">
+        <input type="date" aria-label={`${label} 시작`} value={form.start} onChange={(e) => onChange("start", e.target.value)} className={cx(cls, form.start ? "text-ink" : "text-faint")} {...a11y} />
+        {/* 위아래로 쌓여도 「~」를 남긴다(점검표 #34) */}
+        <span aria-hidden className="text-center leading-none text-muted min-[420px]:inline">
           ~
         </span>
-        <input type="date" aria-label={`${label} 끝`} value={form.end} min={form.start || undefined} onChange={(e) => onChange("end", e.target.value)} className={cls} {...a11y} />
+        <input type="date" aria-label={`${label} 끝`} value={form.end} min={form.start || undefined} onChange={(e) => onChange("end", e.target.value)} className={cx(cls, form.end ? "text-ink" : "text-faint")} {...a11y} />
       </div>
       {(error || hint) && (
         <p id={msgId} className={cx("text-[13px]", error ? "font-medium text-bad" : "text-muted")}>

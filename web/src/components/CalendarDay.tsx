@@ -46,7 +46,7 @@ export function CalendarDay({ date, inMonth, level, dues, label, selected, isTod
         {isToday && <span className="shrink-0 whitespace-nowrap rounded-lg bg-c-orange px-1.5 text-[10px] font-bold leading-4 text-white">오늘</span>}
       </span>
       {dues.slice(0, 2).map((e) => (
-        <EventChip key={e.event_id} kind={e.kind} className="hidden sm:block">
+        <EventChip key={e.event_id} kind={e.kind} className="hidden sm:[display:-webkit-box]">
           {e.title}
         </EventChip>
       ))}

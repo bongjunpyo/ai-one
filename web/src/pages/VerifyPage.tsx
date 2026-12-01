@@ -28,8 +28,8 @@ const POLICY = (
   <InfoAside
     title="사진은 이렇게 다뤄요"
     items={[
-      [AI_ICONS.eye, "얼굴·학번·생년월일·주민등록번호는 자동으로 가려요."],
-      [AI_ICONS.trash, "가린 사진은 관리자만 보고, 승인·반려하면 바로 지워요."],
+      [AI_ICONS.eye, "얼굴 · 학번 · 생년월일 · 주민등록번호는 자동으로 가려요."],
+      [AI_ICONS.trash, "가린 사진은 관리자만 보고, 승인 · 반려하면 바로 지워요."],
       [AI_ICONS.shield, "원본 사진과 사진에서 읽은 글자는 저장하지 않아요."],
     ]}
   />
@@ -51,7 +51,7 @@ function Submit({ me }: { me: Me }) {
       desc={
         rejected
           ? "사유를 확인하고 새로 찍어서 내면 다시 확인해요. 승인되면 로드맵 · 자격증 · 캘린더를 쓸 수 있어요."
-          : "학생증·재학증명서·합격증 중 하나를 사진으로 내면 사람이 직접 확인해요. 보통 하루 안에 끝나고, 승인되면 로드맵 · 자격증 · 캘린더를 쓸 수 있어요."
+          : "학생증 · 재학증명서 · 합격증 중 하나를 사진으로 내면 사람이 직접 확인해요. 보통 하루 안에 끝나고, 승인되면 로드맵 · 자격증 · 캘린더를 쓸 수 있어요."
       }
       aside={POLICY}
       below={<Withdraw />}
@@ -100,7 +100,7 @@ function Pending({ me }: { me: Me }) {
       </dl>
       <p className="mt-5 flex items-start gap-2.5 rounded-[14px] bg-bg px-4 py-3.5 text-[13.5px] leading-[1.6] text-sub">
         <Icon name="eyeOff" className="mt-0.5 size-[18px] shrink-0" />
-        얼굴·학번·생년월일을 가린 사진만 관리자가 보고, 확인이 끝나면 바로 지워요.
+        얼굴 · 학번 · 생년월일을 가린 사진만 관리자가 보고, 확인이 끝나면 바로 지워요.
       </p>
       <div className="mt-5 flex flex-col gap-2">
         <Button variant="secondary" className="w-full" loading={query.isFetching} onClick={() => query.refetch().then(() => setChecked(true))}>

@@ -21,7 +21,7 @@ const PHOTO_HINT: Record<DocType, string> = {
 const SERVER_PHOTO_ERROR: Record<string, string> = {
   DOC_UNREADABLE: "서류 글자를 읽지 못했어요. 흔들리지 않게, 서류 전체가 보이게 다시 찍어 주세요.",
   DOC_FACE_NOT_FOUND: "얼굴 사진을 찾지 못했어요. 학생증 앞면 전체가 보이게 밝은 곳에서 다시 찍어 주세요.",
-  FILE_TYPE: "JPEG·PNG 사진만 낼 수 있어요.",
+  FILE_TYPE: "JPEG · PNG 사진만 낼 수 있어요.",
   FILE_TOO_LARGE: "10MB 이하 사진만 낼 수 있어요.",
 };
 
@@ -52,7 +52,7 @@ export function VerifyForm({ schoolName, retry, policy = true }: { schoolName: s
     setAlert(null);
     if (!f) return;
     setFile(f);
-    setPhotoError(!TYPES.includes(f.type) ? "JPEG·PNG 사진만 낼 수 있어요." : f.size > MAX_BYTES ? "10MB 이하 사진만 낼 수 있어요." : undefined);
+    setPhotoError(!TYPES.includes(f.type) ? "JPEG · PNG 사진만 낼 수 있어요." : f.size > MAX_BYTES ? "10MB 이하 사진만 낼 수 있어요." : undefined);
   }
 
   const ready = !!name.trim() && !!file && !photoError;

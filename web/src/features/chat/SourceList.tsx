@@ -5,8 +5,10 @@ import { svgIcon } from "@/features/certs/CertCardGrid";
 export const SOURCE_LABEL: Record<ChatSource["source"], string> = { notice: "공지", academic: "학사", scholarship: "장학", jobs: "취업", schedule: "일정" };
 const I_EXT = "M14 4h6v6 M20 4l-9 9 M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5";
 
+// 날짜 표기 규칙(점검표 #22) — 연도까지 쓰면 2026.11.10 · 같은 해 안에서는 11.16 (월) · 시각이 붙는 기록은 11월 1일 18:05
+const dot = (iso: string) => iso.replaceAll("-", ".");
 export const sourceDate = (s: ChatSource) =>
-  s.period ? (s.period.start === s.period.end ? s.period.start : `${s.period.start} ~ ${s.period.end}`) : (s.posted_on ?? "");
+  s.period ? (s.period.start === s.period.end ? dot(s.period.start) : `${dot(s.period.start)} ~ ${dot(s.period.end)}`) : s.posted_on ? dot(s.posted_on) : "";
 
 export function SourceList({ sources }: { sources: ChatSource[] }) {
   return (

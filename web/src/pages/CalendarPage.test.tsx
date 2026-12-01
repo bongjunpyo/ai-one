@@ -40,7 +40,7 @@ describe("캘린더 (05)", () => {
 
     await user.click(cell(/^11월 20일/));
     expect(cell(/^11월 20일/)).toHaveAttribute("aria-pressed", "true");
-    expect(panel().getByText("겹친 기간 4개 · 응시일·마감일 1개")).toBeInTheDocument();
+    expect(panel().getByText("겹친 기간 4개 · 응시일 · 마감일 1개")).toBeInTheDocument();
     expect(panel().getAllByRole("listitem")).toHaveLength(4);
   });
 

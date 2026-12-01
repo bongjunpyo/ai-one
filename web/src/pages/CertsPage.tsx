@@ -127,15 +127,21 @@ function SearchBar({ q, setQ, scope, setScope, onPick }: { q: string; setQ: (v: 
         <label className="sr-only" htmlFor="cert-scope">
           찾을 범위
         </label>
-        <select
-          id="cert-scope"
-          value={scope}
-          onChange={(e) => setScope(e.target.value as Scope)}
-          className="shrink-0 border-r border-line bg-panel pl-4 pr-2 text-[15px] text-ink focus-visible:outline-none"
-        >
-          <option value="mine">직무 추천</option>
-          <option value="all">전체 자격증</option>
-        </select>
+        <span className="relative flex shrink-0 border-r border-line">
+          <select
+            id="cert-scope"
+            value={scope}
+            onChange={(e) => setScope(e.target.value as Scope)}
+            className="appearance-none bg-panel pl-4 pr-9 text-[15px] text-ink focus-visible:outline-none"
+          >
+            <option value="mine">직무 추천</option>
+            <option value="all">전체 자격증</option>
+          </select>
+          {/* 기본 화살표는 테두리에 붙어 보였다(점검표 #41) — 공통 Select와 같은 꺾쇠 */}
+          <svg aria-hidden viewBox="0 0 24 24" className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-sub" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
         <label className="sr-only" htmlFor="cert-q">
           자격증 이름으로 찾기
         </label>

@@ -204,7 +204,7 @@ function TermGroup({ term, courses, current, isOn, changed, onToggle, disabled }
           {courses.length}과목 중 {on.length}개 · {on.reduce((n, c) => n + (c.credits ?? 0), 0)}학점
         </span>
         <label className="ml-auto flex cursor-pointer items-center gap-1.5 text-sub">
-          <input type="checkbox" checked={all} disabled={disabled} onChange={() => onToggle(courses.map((c) => c.course_id), !all)} aria-label={`${term} 전체`} className="size-[15px] accent-accent" />
+          <input type="checkbox" checked={all} disabled={disabled} onChange={() => onToggle(courses.map((c) => c.course_id), !all)} aria-label={`${term} 전체`} className="size-[18px] accent-accent" />
           이 학기 전체
         </label>
       </div>
@@ -221,7 +221,7 @@ function CourseCheck({ c, on, changed, onToggle, disabled, unscheduled = false }
   const only = unscheduled ? onlySemester(c) : null;
   return (
     <label className={cx("flex cursor-pointer items-center gap-3.5 rounded-lg border px-4 py-3.5 hover:border-accent/40 sm:px-5", changed ? "border-[#f5d9b9] bg-warn-soft/60" : "border-line bg-panel")}>
-      <input type="checkbox" checked={on} disabled={disabled} onChange={(e) => onToggle([c.course_id], e.target.checked)} className="size-5 shrink-0 accent-accent" />
+      <input type="checkbox" checked={on} disabled={disabled} onChange={(e) => onToggle([c.course_id], e.target.checked)} className="size-[18px] shrink-0 accent-accent" />
       <span className="min-w-0 flex-1">
         <span className="text-[15.5px] font-medium text-ink">
           {c.name}

@@ -43,8 +43,8 @@ export function PhotoPolicy() {
         사진은 이렇게 다뤄요
       </p>
       <ul className="flex list-disc flex-col gap-1 pl-5 text-[13px] leading-[1.5] text-muted">
-        <li>얼굴·학번·생년월일·주민등록번호는 자동으로 가려요.</li>
-        <li>가린 사진은 관리자만 보고, 승인·반려하면 바로 지워요.</li>
+        <li>얼굴 · 학번 · 생년월일 · 주민등록번호는 자동으로 가려요.</li>
+        <li>가린 사진은 관리자만 보고, 승인 · 반려하면 바로 지워요.</li>
         <li>원본 사진과 사진에서 읽은 글자는 저장하지 않아요.</li>
       </ul>
     </div>

@@ -12,7 +12,7 @@ import { Icon } from "@/features/verify/shared";
 
 // 시안 D5(C46) · Figma 08a · 08b — 마이페이지. 위 띠: 제목 · 학교 인증 완료 · 포트폴리오 PDF(FE-11) · 이름 줄 · 탭(설정 · 내 진행).
 // 고른 탭은 주소(?tab=progress)가 정본. 왼쪽 메뉴가 아니라 위 띠의 탭으로 고른다(11-03 dj).
-// 관리자(C41, FE-14 시안 a1~a5)는 "설정" · "로그인 승인"(?tab=approvals) · "회원 탈퇴 처리"(?tab=members). 내 진행 · PDF는 없다.
+// 관리자(C41, FE-14 시안 a1~a5)는 "설정" · "학교 인증 승인"(?tab=approvals, 11-02~12-01 이름 「로그인 승인」 — 점검표 #25) · "회원 탈퇴 처리"(?tab=members). 내 진행 · PDF는 없다.
 type Tab = { key: string | null; label: string };
 const STUDENT_TABS: Tab[] = [
   { key: null, label: "설정" },
@@ -20,7 +20,7 @@ const STUDENT_TABS: Tab[] = [
 ];
 const ADMIN_TABS: Tab[] = [
   { key: null, label: "설정" },
-  { key: "approvals", label: "로그인 승인" },
+  { key: "approvals", label: "학교 인증 승인" },
   { key: "members", label: "회원 탈퇴 처리" },
 ];
 

@@ -108,9 +108,11 @@ export function PasswordCard() {
             비밀번호를 바꿨어요. 다른 기기에서는 로그아웃돼요.
           </p>
         )}
-        <Button type="submit" variant="secondary" loading={change.isPending} className="w-full">
-          비밀번호 바꾸기
-        </Button>
+        <div className="flex justify-end">
+          <Button type="submit" variant="secondary" size="sm" loading={change.isPending}>
+            비밀번호 바꾸기
+          </Button>
+        </div>
       </form>
     </Card>
   );
@@ -119,7 +121,7 @@ export function PasswordCard() {
 export function DeleteCard() {
   return (
     <Card title="탈퇴" tone="danger">
-      <p className="text-sm leading-[1.5] text-ink">탈퇴하면 이수 과목·일정·자격증 입력값과 학생 인증 기록이 모두 지워져요.</p>
+      <p className="text-sm leading-[1.5] text-ink">탈퇴하면 이수 과목 · 일정 · 자격증 입력값과 학생 인증 기록이 모두 지워져요.</p>
       <DeleteForm id="me-delete-pw" />
     </Card>
   );
@@ -183,9 +185,11 @@ export function DeleteForm({ id }: { id: string }) {
           </div>
         </div>
       ) : (
-        <Button type="submit" variant="danger" className="w-full">
-          탈퇴하기
-        </Button>
+        <div className="flex justify-end">
+          <Button type="submit" variant="danger" size="sm">
+            탈퇴하기
+          </Button>
+        </div>
       )}
     </form>
   );

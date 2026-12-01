@@ -28,7 +28,7 @@ export function DayPanel({ date, day, events, today, onAdd, onEdit }: Props) {
   const id = useId();
   const [confirm, setConfirm] = useState<number | null>(null);
   const del = useDeleteEvent();
-  const counts = day && (day.load || day.key_dates) ? [`겹친 기간 ${day.load}개`, day.key_dates ? `응시일·마감일 ${day.key_dates}개` : null].filter(Boolean).join(" · ") : null;
+  const counts = day && (day.load || day.key_dates) ? [`겹친 기간 ${day.load}개`, day.key_dates ? `응시일 · 마감일 ${day.key_dates}개` : null].filter(Boolean).join(" · ") : null;
 
   return (
     <section aria-labelledby={id} className="fd-box flex flex-col gap-2">

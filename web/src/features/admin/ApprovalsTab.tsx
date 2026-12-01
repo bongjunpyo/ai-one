@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { cx } from "@/lib/cx";
 import { docLabel, formatDateTime, Icon } from "@/features/verify/shared";
 
-// FE-14 마이페이지 관리자 '로그인 승인' 탭 (C35 · C40, 시안 a2 · a3 → 시안 D A2(C46)). 승인 = 가입 승인 — 승인 전 학생은 서류 인증 화면만 쓴다.
+// FE-14 마이페이지 관리자 '학교 인증 승인' 탭 (C35 · C40, 시안 a2 · a3 → 시안 D A2(C46)). 승인 = 가입 승인 — 승인 전 학생은 서류 인증 화면만 쓴다.
 // 서류 글자 확인(학교 · 이름 일치)은 참고만, 결정은 관리자가 한다(제품 원칙 1).
 
 type Status = AdminVerification["status"];
