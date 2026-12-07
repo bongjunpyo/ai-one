@@ -225,16 +225,16 @@ function MineExample() {
       </div>
       <div className="grid grid-cols-[auto_1fr] items-center gap-x-2.5 gap-y-0.5 py-2">
         <span className="row-span-2 grid size-[46px] place-items-center rounded-[14px] bg-warn-soft text-warn">{svgIcon(I.award, "size-5")}</span>
-        <small className="text-xs text-muted">추천 자격증 1순위</small>
-        <b className="text-[14.5px] text-ink">
-          정보처리산업기사
-          <span aria-hidden className="ml-1.5 inline-flex gap-[3px] align-[2px]">
+        {/* 「관련도 ●●●」는 윗줄에 — 이름 뒤에 두면 좁은 예시 카드(1280px 이상 268px)에서 다음 줄로 떨어졌다(jp #132 리뷰) */}
+        <small className="flex items-center gap-1.5 whitespace-nowrap text-xs text-muted">
+          추천 자격증 1순위 · 관련도
+          <span aria-hidden className="inline-flex gap-[3px]">
             {[0, 1, 2].map((k) => (
               <i key={k} className="size-[7px] rounded-full bg-accent" />
             ))}
           </span>
-          <small className="ml-1 text-[11px] font-normal text-muted">관련도</small>
-        </b>
+        </small>
+        <b className="text-[14.5px] text-ink">정보처리산업기사</b>
       </div>
     </figure>
   );
@@ -297,9 +297,9 @@ function CertFinder() {
 function ExampleRow({ id, name, grade, onPick }: { id: string; name: string; grade: string; onPick: (id: string) => void }) {
   return (
     <li className="border-b border-[#f2f0f5] last:border-b-0">
-      <button type="button" onClick={() => onPick(id)} className="grid w-full grid-cols-[1fr_auto_18px] items-center gap-3 py-[13px] text-left focus-visible:outline-2 focus-visible:outline-accent sm:grid-cols-[1fr_168px_18px]">
+      <button type="button" onClick={() => onPick(id)} className="grid w-full grid-cols-[1fr_auto_18px] items-center gap-3 py-[13px] text-left focus-visible:outline-2 focus-visible:outline-accent sm:grid-cols-[1fr_180px_18px]">
         <span className="text-base font-medium text-ink">{name}</span>
-        <span className="flex items-center gap-1.5 text-sm text-sub">
+        <span className="flex items-center gap-1.5 text-sm text-sub sm:whitespace-nowrap">
           {svgIcon(I.cal, "size-[15px] text-[#888]")}
           {grade} · 접수 일정 보기
         </span>
