@@ -93,10 +93,10 @@ export function ProfileForm({ me }: { me: Me }) {
           onChange={(y) => choose(deptId, y)}
           placeholder="입학년도"
           error={fields.entryYear}
-          options={years.map((y) => ({ value: String(y), label: String(y) }))}
+          options={years.map((y) => ({ value: String(y), label: `${y}학번` }))}
         />
         <Select
-          label="지금 학년·학기"
+          label="지금 학년 · 학기"
           value={term}
           onChange={(t) => {
             setTerm(t);

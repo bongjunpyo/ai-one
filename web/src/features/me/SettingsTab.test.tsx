@@ -49,7 +49,7 @@ describe("마이페이지 · 설정 (08a)", () => {
     const bodies = recordPatch();
     const { user } = await open();
     expect(screen.getByRole("button", { name: "저장" })).toBeDisabled();
-    await user.selectOptions(screen.getByLabelText("지금 학년·학기"), "3-1");
+    await user.selectOptions(screen.getByLabelText("지금 학년 · 학기"), "3-1");
     await user.click(screen.getByRole("button", { name: "저장" }));
     expect(await screen.findByText("저장했어요.")).toBeInTheDocument();
     expect(bodies).toEqual([{ cur_year: 3, cur_semester: 1 }]);
@@ -73,7 +73,7 @@ describe("마이페이지 · 설정 (08a)", () => {
     const bodies = recordPatch();
     const { user } = await open();
     await user.selectOptions(screen.getByLabelText("학과"), "mjc-adv-itc");
-    expect(screen.getByLabelText("지금 학년·학기")).toHaveValue("");
+    expect(screen.getByLabelText("지금 학년 · 학기")).toHaveValue("");
     await user.click(screen.getByRole("button", { name: "저장" }));
     await screen.findByText("저장했어요.");
     expect(bodies[0]).toMatchObject({ dept_id: "mjc-adv-itc", cur_year: null, cur_semester: null, target_job: null });

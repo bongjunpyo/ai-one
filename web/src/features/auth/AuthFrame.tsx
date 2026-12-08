@@ -22,7 +22,7 @@ export function AuthFrame({ title, desc, badge, top, boxTitle, boxDesc, children
         {top && <div className="mt-6">{top}</div>}
       </PageTop>
       <div className="fd-wrap flex flex-col gap-6 pb-16 pt-8">
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,760px)_400px]">
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
           <section className="fd-box">
             {boxTitle && <h2 className="fd-h2">{boxTitle}</h2>}
             {boxDesc && <p className="mt-1.5 text-[14.5px] leading-relaxed text-sub">{boxDesc}</p>}
@@ -50,7 +50,7 @@ export function InfoAside({ title, items }: { title: string; items: [icon: strin
                 <path d={d} />
               </svg>
             </span>
-            <span>{t}</span>
+            <span className="pt-[5px]">{t}</span>
           </li>
         ))}
       </ul>

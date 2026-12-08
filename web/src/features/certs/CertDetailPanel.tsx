@@ -55,12 +55,18 @@ export function CertDetailPanel({ detail: d, loggedIn, onLadder, today = new Dat
       {d.ladder && d.ladder.length > 0 && (
         <div className="mt-[18px] flex flex-wrap items-center gap-2.5 text-sm">
           <span className="mr-1 text-sm text-muted">자격 단계</span>
-          <ol aria-label="자격 단계" className="flex flex-wrap items-center gap-2">
+          {/* 좁은 화면에서 칩이 쌓이면 둘째부터 → 만큼 밀렸다(점검표 #17) — sm 미만은 세로 목록 + ↓ */}
+          <ol aria-label="자격 단계" className="flex flex-col items-start gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
             {d.ladder.map((l, i) => {
               const cur = l.cert_id === d.cert_id;
               return (
-                <li key={l.cert_id} className="flex items-center gap-2">
-                  {i > 0 && <span aria-hidden className="text-faint">→</span>}
+                <li key={l.cert_id} className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-2">
+                  {i > 0 && (
+                    <span aria-hidden className="text-faint">
+                      <span className="pl-5 sm:hidden">↓</span>
+                      <span className="max-sm:hidden">→</span>
+                    </span>
+                  )}
                   <button
                     type="button"
                     aria-current={cur ? "true" : undefined}

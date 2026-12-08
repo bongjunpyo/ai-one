@@ -103,7 +103,9 @@ export function MembersTab() {
                     <td className="px-4 py-3.5 text-sub">{day(u.created_at)}</td>
                     <td className="px-4 py-3.5">
                       {u.is_admin ? (
-                        <span className="fd-chip bg-[#f1f0f5] text-muted">탈퇴 불가</span>
+                        <span className="inline-flex h-[34px] items-center">
+                          <span className="fd-chip bg-[#f1f0f5] text-muted">탈퇴 불가</span>
+                        </span>
                       ) : (
                         <Button
                           variant="danger"

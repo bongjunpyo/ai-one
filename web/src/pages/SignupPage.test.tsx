@@ -38,7 +38,7 @@ async function fillProfile(user: User, { password = "abcd1234!", confirm = passw
   await user.selectOptions(screen.getByLabelText("입학년도"), "2025");
 }
 
-const privacyBox = () => screen.getByRole("checkbox", { name: /개인정보 수집·이용 동의/ });
+const privacyBox = () => screen.getByRole("checkbox", { name: /개인정보 수집 · 이용 동의/ });
 const aiBox = () => screen.getByRole("checkbox", { name: /AI 챗봇 답변 동의/ });
 const submitBtn = () => screen.getByRole("button", { name: "가입하고 시작하기" });
 
@@ -127,7 +127,7 @@ describe("3단계 · 정보 입력", () => {
     const { router } = renderRoute("/signup");
     await toProfileStep(user);
     await fillProfile(user);
-    await user.selectOptions(screen.getByLabelText("지금 학년·학기 (선택)"), "2-1");
+    await user.selectOptions(screen.getByLabelText("지금 학년 · 학기 (선택)"), "2-1");
     await user.click(privacyBox());
     await user.click(submitBtn());
     await waitFor(() => expect(router.state.location.pathname).toBe("/verify"));
@@ -190,11 +190,11 @@ describe("3단계 · 정보 입력", () => {
     const user = userEvent.setup();
     renderRoute("/signup");
     await toProfileStep(user);
-    await user.click(screen.getByRole("button", { name: "개인정보 수집·이용 동의 보기" }));
+    await user.click(screen.getByRole("button", { name: "개인정보 수집 · 이용 동의 보기" }));
     const dlg = within(await screen.findByRole("dialog"));
-    expect(dlg.getByText(/학년·학기/)).toBeInTheDocument();
+    expect(dlg.getByText(/학년 · 학기/)).toBeInTheDocument();
     expect(dlg.getByText(/이름 · 학생 인증 서류 사진/)).toBeInTheDocument(); // C34
-    expect(dlg.getByText(/가린 서류 사진은 승인·반려하면 바로 지워요/)).toBeInTheDocument();
+    expect(dlg.getByText(/가린 서류 사진은 승인 · 반려하면 바로 지워요/)).toBeInTheDocument();
     expect(dlg.getByText(/탈퇴하면 전부 삭제해요/)).toBeInTheDocument();
     await user.click(dlg.getByRole("button", { name: "동의하고 닫기" }));
     expect(screen.queryByRole("dialog")).toBeNull();
@@ -246,7 +246,7 @@ describe("3단계 · 정보 입력", () => {
     expect(db.users.some((u) => u.email === NEW_EMAIL)).toBe(false);
   });
 
-  test("학과마다 입학년도 · 학년·학기 선택지가 달라진다 (전공심화 1년제 → 1학년만)", async () => {
+  test("학과마다 입학년도 · 학년 · 학기 선택지가 달라진다 (전공심화 1년제 → 1학년만)", async () => {
     const user = userEvent.setup();
     renderRoute("/signup");
     await toProfileStep(user);
@@ -255,8 +255,8 @@ describe("3단계 · 정보 입력", () => {
     expect(within(dept).getByRole("option", { name: "정보통신공학과 · 전공심화 (1년제)" })).toBeInTheDocument();
     expect(screen.getByLabelText("입학년도")).toBeDisabled();
     await user.selectOptions(dept, "mjc-adv-itc");
-    expect(within(screen.getByLabelText("입학년도")).getAllByRole("option").map((o) => o.textContent)).toContain("2026");
-    const term = screen.getByLabelText("지금 학년·학기 (선택)");
+    expect(within(screen.getByLabelText("입학년도")).getAllByRole("option").map((o) => o.textContent)).toContain("2026학번");
+    const term = screen.getByLabelText("지금 학년 · 학기 (선택)");
     expect(term).toBeDisabled(); // 학년 수는 입학년도 교육과정마다 달라서(C31) 입학년도를 먼저
     await user.selectOptions(screen.getByLabelText("입학년도"), "2026");
     expect(within(term).getAllByRole("option").map((o) => o.textContent)).toEqual(["선택 안 함", "1학년 1학기", "1학년 2학기"]);
@@ -277,7 +277,7 @@ describe("3단계 · 정보 입력", () => {
     await toProfileStep(user);
     await user.selectOptions(screen.getByLabelText("학과"), "mjc-drone");
     await user.selectOptions(screen.getByLabelText("입학년도"), "2024");
-    const term = screen.getByLabelText("지금 학년·학기 (선택)");
+    const term = screen.getByLabelText("지금 학년 · 학기 (선택)");
     const labels = () => within(term).getAllByRole("option").map((o) => o.textContent);
     expect(labels()).toContain("3학년 2학기");
     await user.selectOptions(term, "3-1");

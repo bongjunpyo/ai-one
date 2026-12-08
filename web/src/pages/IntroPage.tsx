@@ -110,8 +110,8 @@ export function IntroPage() {
               {STATS.map((s) => (
                 <li key={s.label} className={cx("fd-scard flex flex-col gap-1 xl:absolute xl:w-[185px]", s.pos)}>
                   <span className={cx("fd-ic mb-3", s.c)}>{svgIcon(s.i)}</span>
-                  <span className="whitespace-nowrap text-base font-medium leading-snug text-ink">{s.label}</span>
-                  <span className="whitespace-nowrap text-[13px] text-[#555]">{s.sub}</span>
+                  <span className="break-keep text-base font-medium leading-snug text-ink xl:whitespace-nowrap">{s.label}</span>
+                  <span className="break-keep text-[13px] text-[#555] xl:whitespace-nowrap">{s.sub}</span>
                   <span className="mt-2.5 text-ink">
                     <span className="fd-num text-[23px] font-bold tracking-tight">{s.v}</span>
                     <span className="ml-1 text-[13px] font-medium">{s.u}</span>
@@ -120,7 +120,8 @@ export function IntroPage() {
               ))}
             </ul>
             <MineExample />
-            <p className="mt-6 text-xs text-muted xl:absolute xl:left-0 xl:top-[540px] xl:mt-0">{SOURCE}</p>
+            {/* 떠 있으면(absolute) 띠 높이에 안 들어가 두 줄째가 띠 끝에 걸쳤다(점검표 #19) */}
+            <p className="mt-6 text-xs leading-relaxed text-muted xl:mt-4">{SOURCE}</p>
           </div>
         </div>
       </section>
@@ -166,18 +167,20 @@ export function IntroPage() {
               </li>
             ))}
           </ul>
-          <ul className="grid grid-cols-2 gap-2.5">
+          <ul className="grid gap-2.5 min-[480px]:grid-cols-2">
             {[["학기별 로드맵", I.route, "text-c-teal"], ["자격증 추천 · 상세", I.award, "text-c-orange"], ["일정 캘린더 · D-day", I.cal, "text-c-green"], ["포트폴리오 PDF", I.file, "text-c-pink"]].map(([t, d, c]) => (
               <li key={t} className="flex h-[62px] items-center gap-3 whitespace-nowrap rounded-[14px] bg-panel px-[18px] text-[14.5px] font-medium text-ink">
-                <span className={c}>{svgIcon(d, "size-[22px]")}</span>
+                <span className={cx("flex", c)}>{svgIcon(d, "size-[22px]")}</span>
                 {t}
               </li>
             ))}
           </ul>
-          <p className="flex h-[74px] items-center gap-2.5 rounded-[40px] bg-panel px-[30px] text-[15px] font-medium text-ink">
-            <span className="text-accent">{svgIcon(I.shield, "size-[22px]")}</span>
-            학생증 OCR 학교 인증
-            <small className="ml-auto text-xs font-normal text-muted">얼굴 · 학번 자동 가림</small>
+          <p className="flex min-h-[74px] flex-wrap items-center gap-x-2.5 gap-y-1 rounded-[40px] bg-panel px-[30px] py-3 text-[15px] font-medium text-ink">
+            <span className="flex items-center gap-2.5 whitespace-nowrap">
+              <span className="flex text-accent">{svgIcon(I.shield, "size-[22px]")}</span>
+              학생증 OCR 학교 인증
+            </span>
+            <small className="ml-auto whitespace-nowrap text-xs font-normal text-muted">얼굴 · 학번 자동 가림</small>
           </p>
         </section>
       </div>
@@ -222,15 +225,16 @@ function MineExample() {
       </div>
       <div className="grid grid-cols-[auto_1fr] items-center gap-x-2.5 gap-y-0.5 py-2">
         <span className="row-span-2 grid size-[46px] place-items-center rounded-[14px] bg-warn-soft text-warn">{svgIcon(I.award, "size-5")}</span>
-        <small className="text-xs text-muted">추천 자격증 1순위</small>
-        <b className="text-[14.5px] text-ink">
-          정보처리산업기사
-          <span aria-hidden className="ml-1.5 inline-flex gap-[3px] align-[2px]">
+        {/* 「관련도 ●●●」는 윗줄에 — 이름 뒤에 두면 좁은 예시 카드(1280px 이상 268px)에서 다음 줄로 떨어졌다(jp #132 리뷰) */}
+        <small className="flex items-center gap-1.5 whitespace-nowrap text-xs text-muted">
+          추천 자격증 1순위 · 관련도
+          <span aria-hidden className="inline-flex gap-[3px]">
             {[0, 1, 2].map((k) => (
               <i key={k} className="size-[7px] rounded-full bg-accent" />
             ))}
           </span>
-        </b>
+        </small>
+        <b className="text-[14.5px] text-ink">정보처리산업기사</b>
       </div>
     </figure>
   );
@@ -293,9 +297,9 @@ function CertFinder() {
 function ExampleRow({ id, name, grade, onPick }: { id: string; name: string; grade: string; onPick: (id: string) => void }) {
   return (
     <li className="border-b border-[#f2f0f5] last:border-b-0">
-      <button type="button" onClick={() => onPick(id)} className="grid w-full grid-cols-[1fr_auto_18px] items-center gap-3 py-[13px] text-left focus-visible:outline-2 focus-visible:outline-accent">
+      <button type="button" onClick={() => onPick(id)} className="grid w-full grid-cols-[1fr_auto_18px] items-center gap-3 py-[13px] text-left focus-visible:outline-2 focus-visible:outline-accent sm:grid-cols-[1fr_180px_18px]">
         <span className="text-base font-medium text-ink">{name}</span>
-        <span className="flex items-center gap-1.5 text-sm text-sub">
+        <span className="flex items-center gap-1.5 text-sm text-sub sm:whitespace-nowrap">
           {svgIcon(I.cal, "size-[15px] text-[#888]")}
           {grade} · 접수 일정 보기
         </span>

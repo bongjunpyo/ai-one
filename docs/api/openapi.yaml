@@ -1369,7 +1369,7 @@ components:
         name: { type: [string, 'null'], description: '승인된 학생 인증의 이름(C34). 승인 전 null — 화면 인사말("OO 님")에 쓴다', example: 홍길동 }
         school: { $ref: '#/components/schemas/SchoolBrief' }
         verification: { $ref: '#/components/schemas/MyVerification' }
-        is_admin: { type: boolean, description: '관리자 계정(C41). true면 학생 인증 없이 모든 화면을 쓰고, 마이페이지 탭이 설정 · 로그인 승인 · 회원 탈퇴 처리로 바뀐다' }
+        is_admin: { type: boolean, description: '관리자 계정(C41). true면 학생 인증 없이 모든 화면을 쓰고, 마이페이지 탭이 설정 · 학교 인증 승인 · 회원 탈퇴 처리로 바뀐다' }
         dept: { $ref: '#/components/schemas/Dept' }
         entry_year: { type: integer }
         cur_year: { type: [integer, 'null'] }

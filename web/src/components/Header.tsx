@@ -14,10 +14,10 @@ export const NAV_TABS = [
 
 const tabClass = ({ isActive }: { isActive: boolean }) =>
   cx(
-    "relative flex h-12 items-center justify-center whitespace-nowrap px-4 text-[16px] sm:h-[70px] sm:w-[130px] sm:px-0 sm:text-[20px] lg:w-[150px]",
+    "relative flex h-12 items-center justify-center whitespace-nowrap px-4 text-[16px] sm:h-[70px] sm:text-[18px] lg:w-[150px] lg:px-0 lg:text-[20px]",
     "focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-accent",
     isActive
-      ? "font-bold text-accent after:absolute after:inset-x-6 after:bottom-0 after:h-[3px] after:rounded-full after:bg-accent sm:after:inset-x-10"
+      ? "font-bold text-accent after:absolute after:inset-x-6 after:bottom-0 after:h-[3px] after:rounded-full after:bg-accent lg:after:inset-x-10"
       : "font-medium text-ink hover:text-accent",
   );
 
@@ -39,11 +39,12 @@ export function Header() {
   // 학생 인증 승인 전이면 탭을 눌러도 /verify로 돌아오니 로그아웃만 둔다 (C40)
   const full = !!user && canUseService(user);
 
-  // 좁은 화면(sm 미만)에서는 두 줄 — 위: 로고 · 버튼, 아래: 탭. sm부터는 한 줄(로고 | 탭 | 버튼)
+  // 좁은 화면(sm 미만)에서는 두 줄 — 위: 로고 · 버튼, 아래: 탭. sm부터는 한 줄(로고 | 탭 | 버튼).
+  // sm ~ lg(640 ~ 1023px)는 탭 · 로고 칸을 글자 폭만큼 줄이고 이름 버튼은 아이콘만 — 고정 폭이면 841px 아래에서 로그아웃이 화면 밖으로 나갔다(점검표 #01)
   return (
     <header className="sticky top-0 z-40 border-b border-[#efeef4] bg-panel">
       <div className="fd-wrap grid grid-cols-[1fr_auto] items-center sm:grid-cols-[auto_1fr_auto]">
-        <div className="flex h-14 items-center sm:h-[70px] sm:w-[170px] lg:w-[200px]">
+        <div className="flex h-14 items-center sm:h-[70px] sm:pr-4 lg:w-[200px] lg:pr-0">
           <Logo to={user ? "/roadmap" : "/"} />
         </div>
         {full ? (
@@ -68,7 +69,7 @@ export function Header() {
                   }
                 >
                   {icon(I_USER)}
-                  <span className="hidden sm:inline">{user.name ? `${user.name} 님` : "내 정보"}</span>
+                  <span className="hidden lg:inline">{user.name ? `${user.name} 님` : "내 정보"}</span>
                   <span className="sr-only"> 마이페이지</span>
                 </NavLink>
               )}

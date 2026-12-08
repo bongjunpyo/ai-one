@@ -29,7 +29,7 @@ export type MockUser = {
 };
 export type MockCert = { cert_id: string; status: "interested" | "preparing" | "registered" | "written_passed" | "acquired"; target_round_id: number | null; acquired_on: string | null; score: number | null; score_expires_on: string | null; updated_at: string };
 
-/** 학생 인증 요청 1건 (student_verifications, C32~C35) — 관리자 로그인 승인 탭(FE-14)이 본다. 사진은 목 그림 */
+/** 학생 인증 요청 1건 (student_verifications, C32~C35) — 관리자 학교 인증 승인 탭(FE-14)이 본다. 사진은 목 그림 */
 export type MockVerification = {
   verification_id: number; user_id: number; doc_type: DocType; claimed_name: string; school_match: boolean; name_match: boolean;
   status: "pending" | "approved" | "rejected"; reject_reason: string | null; created_at: string; decided_at: string | null; has_image: boolean;

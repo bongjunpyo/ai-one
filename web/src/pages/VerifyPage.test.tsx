@@ -61,7 +61,7 @@ describe("서류를 아직 안 냄 (10a)", () => {
     expect(await screen.findByRole("heading", { name: "서류를 확인하고 있어요" })).toBeInTheDocument();
   });
 
-  test("10MB 넘는 사진 · JPEG·PNG 아닌 파일은 보내지 않고 안내", async () => {
+  test("10MB 넘는 사진 · JPEG · PNG 아닌 파일은 보내지 않고 안내", async () => {
     const user = userEvent.setup({ applyAccept: false });
     renderRoute("/verify", { me: NONE });
     await user.type(await screen.findByLabelText("이름"), "홍길동");
@@ -69,7 +69,7 @@ describe("서류를 아직 안 냄 (10a)", () => {
     expect(screen.getByText("10MB 이하 사진만 낼 수 있어요.")).toBeInTheDocument();
     expect(submit()).toBeDisabled();
     await user.upload(screen.getByLabelText("서류 사진"), img("card.gif", "image/gif"));
-    expect(screen.getByText("JPEG·PNG 사진만 낼 수 있어요.")).toBeInTheDocument();
+    expect(screen.getByText("JPEG · PNG 사진만 낼 수 있어요.")).toBeInTheDocument();
     expect(submit()).toBeDisabled();
     expect(fetchMock).not.toHaveBeenCalled();
   });

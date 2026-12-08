@@ -7,6 +7,7 @@ import { CertSearch } from "@/features/calendar/CertSearch";
 import type { CertPick } from "@/features/calendar/eventForm";
 import { sourceChip } from "@/features/certs/format";
 import { todayISO } from "@/lib/calendar";
+import { cx } from "@/lib/cx";
 
 // 시안 D5(C46) · Figma 08b 취득 자격증 (계획서 FE-10). 목록(이름 · '자기 기재' · 취득일) · 그 자리 2단계 삭제 · 카드 안에서 추가(PUT /me/certs/{id} status=acquired).
 // 증빙은 확인하지 않는다(제품 원칙 §3 — 사용자가 적은 값은 "자기 기재").
@@ -120,7 +121,7 @@ function AddCertForm({ existing, onDone }: { existing: UserCert[]; onDone: () =>
     <div role="group" aria-label="취득 자격증 추가" className="fd-inbox flex flex-col gap-3 p-4">
       <CertSearch value={cert} onChange={(c) => (setCert(c), setErrors((x) => ({ ...x, cert: undefined })))} error={errors.cert} allowFree={false} hint="이름 · 옛 이름으로 찾아요." />
       <Field id={dateId} label="취득일" hint="오늘보다 뒤는 고를 수 없어요." error={errors.date}>
-        {(p) => <input {...p} type="date" value={date} max={today} onChange={(e) => (setDate(e.target.value), setErrors((x) => ({ ...x, date: undefined })))} />}
+        {(p) => <input {...p} type="date" value={date} max={today} onChange={(e) => (setDate(e.target.value), setErrors((x) => ({ ...x, date: undefined })))} className={cx(p.className, !date && "text-faint!")} />}
       </Field>
       {errors.form && (
         <p role="alert" className="text-[13px] text-bad">

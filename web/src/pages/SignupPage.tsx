@@ -53,9 +53,10 @@ export function SignupPage() {
       </>
     );
   } else if (step === 3 && verified) {
-    head = { title: "정보 입력", desc: "학과와 입학년도로 내 교육과정을 찾아요. 나중에 마이페이지에서 바꿀 수 있어요." };
+    // 안내는 칸 순서(비밀번호 → 학교 · 학과 · 입학년도 → 동의)대로. 「공식 서비스 아님」은 오른쪽 안내에 이미 있어 아래에는 두지 않는다(점검표 #37)
+    head = { title: "정보 입력", desc: "비밀번호를 정하고, 학과와 입학년도로 내 교육과정을 찾아요. 학과 정보는 나중에 마이페이지에서 바꿀 수 있어요." };
     body = <ProfileStep verifyToken={verified.verify_token} schools={verified.schools ?? []} onRestart={restart} />;
-    foot = <span className="text-xs">Fde는 학교 공식 서비스가 아니에요.</span>;
+    foot = null;
   } else {
     head = { title: "이메일", desc: null };
     body = (

@@ -17,11 +17,11 @@ const asAdmin = (path: string) => {
 };
 
 describe("마이페이지 — 관리자", () => {
-  test("탭은 설정 · 로그인 승인(대기 건수) · 회원 탈퇴 처리, 내 진행 · PDF · 탈퇴 카드는 없다", async () => {
+  test("탭은 설정 · 학교 인증 승인(대기 건수) · 회원 탈퇴 처리, 내 진행 · PDF · 탈퇴 카드는 없다", async () => {
     asAdmin("/me");
     const tabs = within(await screen.findByRole("tablist", { name: "마이페이지" }));
-    await waitFor(() => expect(tabs.getByRole("tab", { name: /로그인 승인/ })).toHaveTextContent("3"));
-    expect(tabs.getAllByRole("tab").map((t) => t.textContent?.replace(/\d+$/, ""))).toEqual(["설정", "로그인 승인", "회원 탈퇴 처리"]);
+    await waitFor(() => expect(tabs.getByRole("tab", { name: /학교 인증 승인/ })).toHaveTextContent("3"));
+    expect(tabs.getAllByRole("tab").map((t) => t.textContent?.replace(/\d+$/, ""))).toEqual(["설정", "학교 인증 승인", "회원 탈퇴 처리"]);
     expect(screen.getByText("관리자", { selector: "span" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /포트폴리오/ })).toBeNull();
     expect(screen.getByLabelText("권한")).toHaveValue("관리자");
@@ -37,7 +37,7 @@ describe("마이페이지 — 관리자", () => {
   });
 });
 
-describe("로그인 승인 탭", () => {
+describe("학교 인증 승인 탭", () => {
   test("대기 요청은 먼저 낸 것부터, 고른 요청의 가린 사진 · 일치 여부 · 정보", async () => {
     asAdmin("/me?tab=approvals");
     const list = within(await screen.findByRole("list", { name: "인증 요청" }));

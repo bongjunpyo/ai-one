@@ -5,4 +5,4 @@ export const PW_SYMBOLS = "!@#$%^&*";
 export const isStrongPassword = (pw: string) =>
   /^[A-Za-z0-9!@#$%^&*]{8,64}$/.test(pw) && /[A-Za-z]/.test(pw) && /\d/.test(pw) && /[!@#$%^&*]/.test(pw);
 
-export const PW_RULE = `8~64자, 영문·숫자·특수문자(${PW_SYMBOLS})를 하나씩 넣어 주세요. 공백·한글·다른 기호는 쓸 수 없어요.`;
+export const PW_RULE = `8~64자, 영문 · 숫자 · 특수문자(${PW_SYMBOLS})를 하나씩 넣어 주세요. 공백 · 한글 · 다른 기호는 쓸 수 없어요.`;

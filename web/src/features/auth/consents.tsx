@@ -7,7 +7,7 @@ import { cx } from "@/lib/cx";
 // [필수] = 결정 41 · 제품 원칙 §4 · C34(이름 · 가린 서류 사진). [선택] = 결정 42 재개정(10-23, 챗봇 답변은 로컬 Gemma) · 명세 POST /auth/signup consent_ai.
 // 문구를 바꾸면 Figma 06d·06e도 같이 고친다.
 
-export const PRIVACY_TITLE = "개인정보 수집·이용 동의";
+export const PRIVACY_TITLE = "개인정보 수집 · 이용 동의";
 export const AI_TITLE = "AI 챗봇 답변 동의";
 
 export function ConsentBadge({ required }: { required: boolean }) {
@@ -61,9 +61,9 @@ export function PrivacyConsentDialog({ open, onClose, onAgree }: { open: boolean
     >
       <Rows
         rows={[
-          ["수집 항목", "이메일 · 이름 · 학생 인증 서류 사진 · 학교 · 학과 · 입학년도 · 학년·학기 · 이수 과목 · 일정 · 자격 입력값. 성적·적성은 받지 않아요."],
+          ["수집 항목", "이메일 · 이름 · 학생 인증 서류 사진 · 학교 · 학과 · 입학년도 · 학년 · 학기 · 이수 과목 · 일정 · 자격 입력값. 성적 · 적성은 받지 않아요."],
           ["목적", "학생 인증 · 로드맵 · 이수 체크 · 캘린더 · 포트폴리오 PDF"],
-          ["보관", "서류 사진은 얼굴·학번·생년월일을 가린 것만 두고 원본은 저장하지 않아요. 가린 서류 사진은 승인·반려하면 바로 지워요. 탈퇴하면 전부 삭제해요."],
+          ["보관", "서류 사진은 얼굴 · 학번 · 생년월일을 가린 것만 두고 원본은 저장하지 않아요. 가린 서류 사진은 승인 · 반려하면 바로 지워요. 탈퇴하면 전부 삭제해요."],
         ]}
         note="동의하지 않으면 가입할 수 없어요."
       />

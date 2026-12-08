@@ -133,7 +133,7 @@ function validateEvent(kind: "cert" | "project", b: Partial<EventInput>) {
       else if (exam && (keyDate < exam.start || keyDate > exam.end)) return { error: err(400, "DATE_OUTSIDE_ROUND", "응시일이 회차 시험 기간 밖이에요.") };
       round = { round_id: r.round_id, label: r.label, phase: b.round_phase };
     }
-  } else if (b.cert_id || b.round_id) return { error: err(400, "VALIDATION_FAILED", "프로젝트에는 자격증·회차를 넣을 수 없어요.") };
+  } else if (b.cert_id || b.round_id) return { error: err(400, "VALIDATION_FAILED", "프로젝트에는 자격증 · 회차를 넣을 수 없어요.") };
   if (!b.period && !keyDate) fields.period = "기간이나 날짜 중 하나는 필요해요.";
   if (Object.keys(fields).length) return { error: err(400, "VALIDATION_FAILED", "입력값을 확인해 주세요.", { fields }) };
   const title = b.title?.trim() || (cert ? `${cert.name} 준비` : "");
@@ -179,7 +179,7 @@ export const handlers = [
     const b = await body<SignupBody>(request);
     const email = parseVerify(b.verify_token, "signup");
     if (!email) return err(401, "VERIFY_TOKEN_INVALID", "인증이 만료됐어요. 처음부터 다시 해 주세요.");
-    if (b.consent_privacy !== true) return err(400, "CONSENT_REQUIRED", "개인정보 수집·이용에 동의해 주세요.");
+    if (b.consent_privacy !== true) return err(400, "CONSENT_REQUIRED", "개인정보 수집 · 이용에 동의해 주세요.");
     if (!isStrongPassword(b.password ?? "")) return err(400, "WEAK_PASSWORD", `비밀번호는 ${PW_RULE}`);
     if (b.school_id !== SCHOOL.school_id) return err(400, "INVALID_SCHOOL", "가입할 수 있는 학교를 다시 골라 주세요.");
     const dept = getDept(b.dept_id ?? "");
@@ -251,7 +251,7 @@ export const handlers = [
     if (!name || name.length > 30) fields.name = "서류에 적힌 이름을 적어 주세요.";
     if (!isFile(file)) fields.file = "서류 사진을 골라 주세요.";
     if (Object.keys(fields).length || !isFile(file)) return err(400, "VALIDATION_FAILED", "입력값을 확인해 주세요.", { fields });
-    if (!["image/jpeg", "image/png"].includes(file.type)) return err(400, "FILE_TYPE", "JPEG·PNG 사진만 낼 수 있어요.");
+    if (!["image/jpeg", "image/png"].includes(file.type)) return err(400, "FILE_TYPE", "JPEG · PNG 사진만 낼 수 있어요.");
     if (file.size > 10 * 1024 * 1024) return err(413, "FILE_TOO_LARGE", "10MB 이하 사진만 낼 수 있어요.");
     u.verifyTries += 1;
     // 목은 파일 이름으로 OCR 결과를 흉내 낸다(blur · noface) — 화면 오류 문구 확인용

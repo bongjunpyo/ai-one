@@ -113,7 +113,7 @@ describe("학생 인증 (C32~C34)", () => {
     expect((await upload(ok)).body.error.code).toBe("VERIFICATION_EXISTS");
   });
 
-  test("JPEG·PNG만 · 10MB 초과 413 · 얼굴 못 찾음 · 글자 못 읽음 → 저장 안 됨", async () => {
+  test("JPEG · PNG만 · 10MB 초과 413 · 얼굴 못 찾음 · 글자 못 읽음 → 저장 안 됨", async () => {
     expect((await upload({ ...ok, file: img("card.gif", "image/gif") })).body.error.code).toBe("FILE_TYPE");
     expect((await upload({ ...ok, file: img("big.jpg", "image/jpeg", 10 * 1024 * 1024 + 1) })).status).toBe(413);
     // 목은 파일 이름으로 OCR 결과를 흉내 낸다 (noface · blur)

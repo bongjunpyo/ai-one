@@ -33,7 +33,8 @@ export function CalendarDay({ date, inMonth, level, dues, label, selected, isTod
         !inMonth && "opacity-50",
       )}
     >
-      <span className="flex items-center gap-1">
+      {/* 좁은 칸에서는 「오늘」을 숫자 아래로 — 칸에 맞춰 줄어들며 「오/늘」로 쪼개졌다(점검표 #04) */}
+      <span className="flex flex-wrap items-center gap-x-1 gap-y-0.5">
         <span
           className={cx(
             "fd-num text-[13px] font-semibold sm:text-[15px]",
@@ -42,10 +43,10 @@ export function CalendarDay({ date, inMonth, level, dues, label, selected, isTod
         >
           {Number(date.slice(8))}
         </span>
-        {isToday && <span className="rounded-lg bg-c-orange px-1.5 text-[10px] font-bold leading-4 text-white">오늘</span>}
+        {isToday && <span className="shrink-0 whitespace-nowrap rounded-lg bg-c-orange px-1.5 text-[10px] font-bold leading-4 text-white">오늘</span>}
       </span>
       {dues.slice(0, 2).map((e) => (
-        <EventChip key={e.event_id} kind={e.kind} className="hidden sm:block">
+        <EventChip key={e.event_id} kind={e.kind} className="hidden sm:[display:-webkit-box]">
           {e.title}
         </EventChip>
       ))}

@@ -28,7 +28,7 @@ export function Stepper({ steps, step, label }: { steps: readonly string[]; step
               {/* 좁은 화면에선 지금 단계 이름만 */}
               <span className={cx(!cur && "hidden sm:inline")}>
                 {name}
-                {done && <span className="sr-only sm:not-sr-only"> (완료)</span>}
+                {done && <span className="sr-only"> (완료)</span>}
               </span>
             </span>
           </li>

@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import type { RoadmapCourse } from "@/api/types";
+import { Chevron } from "@/components/ui/Chevron";
 import { svgIcon } from "@/features/certs/CertCardGrid";
 import { cx } from "@/lib/cx";
 import { CourseGrid } from "./CourseTable";
@@ -8,7 +9,6 @@ import { type CourseGroup, groupUnscheduled, nameMatches, OPEN_UP_TO } from "./u
 // FE-15 (C43) 로드맵 「학기 미정 과목」 — 교양필수 / 대면 / 원격 / 일반선택 묶음, 묶음 접기, 과목명 찾기.
 // 공통 교양이 교육과정마다 74 ~ 117개라 한 표로는 읽기 어렵다(DATA-05 ⑤). 큰 묶음은 접어 두고, 찾는 동안에는 찾은 과목이 있는 묶음을 다 편다.
 const I_SEARCH = "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M20 20l-4-4";
-const I_DOWN = "M6 9l6 6 6-6";
 
 export function UnscheduledCourses({ courses }: { courses: RoadmapCourse[] }) {
   const id = useId();
@@ -99,17 +99,20 @@ function Group({ group, total, open, onToggle }: { group: CourseGroup; total: nu
         aria-describedby={group.hint ? `${panelId}-hint` : undefined}
         disabled={!onToggle}
         onClick={onToggle}
-        className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl px-4 py-3 text-left enabled:hover:bg-sky-1 focus-visible:outline-2 focus-visible:outline-accent sm:px-5"
+        className="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left enabled:hover:bg-sky-1 focus-visible:outline-2 focus-visible:outline-accent sm:px-5"
       >
-        <span className="text-base font-bold text-navy">{group.label}</span>
-        <span className="fd-chip fd-num bg-lav text-navy">{group.courses.length === total ? total : `${group.courses.length} / ${total}`}</span>
-        {done > 0 && <span className="fd-chip bg-accent-soft text-accent">이수 {done}</span>}
-        {group.hint && (
-          <span id={`${panelId}-hint`} className="text-[13px] text-muted">
-            {group.hint}
-          </span>
-        )}
-        {onToggle && <span className={cx("ml-auto text-sub transition-transform", open && "rotate-180")}>{svgIcon(I_DOWN, "size-5")}</span>}
+        {/* 글자는 왼쪽 한 덩어리로 줄바꿈하고, 꺾쇠는 오른쪽 가운데에 — 설명 길이에 따라 꺾쇠가 오르내렸다(점검표 #16) */}
+        <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="text-base font-bold text-navy">{group.label}</span>
+          <span className="fd-chip fd-num bg-lav text-navy">{group.courses.length === total ? total : `${group.courses.length} / ${total}`}</span>
+          {done > 0 && <span className="fd-chip bg-accent-soft text-accent">이수 {done}</span>}
+          {group.hint && (
+            <span id={`${panelId}-hint`} className="text-[13px] text-muted">
+              {group.hint}
+            </span>
+          )}
+        </span>
+        {onToggle && <Chevron open={open} />}
       </button>
       {open && (
         <div id={panelId} className="px-3 pb-3 sm:px-4 sm:pb-4">

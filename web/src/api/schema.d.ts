@@ -1032,7 +1032,7 @@ export interface components {
             name: string | null;
             school: components["schemas"]["SchoolBrief"];
             verification: components["schemas"]["MyVerification"];
-            /** @description 관리자 계정(C41). true면 학생 인증 없이 모든 화면을 쓰고, 마이페이지 탭이 설정 · 로그인 승인 · 회원 탈퇴 처리로 바뀐다 */
+            /** @description 관리자 계정(C41). true면 학생 인증 없이 모든 화면을 쓰고, 마이페이지 탭이 설정 · 학교 인증 승인 · 회원 탈퇴 처리로 바뀐다 */
             is_admin: boolean;
             dept: components["schemas"]["Dept"];
             entry_year: number;

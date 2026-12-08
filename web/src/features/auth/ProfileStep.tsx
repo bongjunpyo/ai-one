@@ -154,10 +154,10 @@ export function ProfileStep({ verifyToken, schools, onRestart }: Props) {
           placeholder={dept ? "입학년도" : "학과 먼저"}
           disabled={!dept}
           error={fields.entryYear}
-          options={years.map((y) => ({ value: String(y), label: String(y) }))}
+          options={years.map((y) => ({ value: String(y), label: `${y}학번` }))}
         />
         <Select
-          label="지금 학년·학기 (선택)"
+          label="지금 학년 · 학기 (선택)"
           value={term}
           onChange={setTerm}
           disabled={!dept || !entryYear}

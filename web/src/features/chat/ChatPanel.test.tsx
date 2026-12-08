@@ -182,3 +182,15 @@ test("8초가 넘게 기다리면 「조금 오래 걸리고 있어요」를 한
     vi.useRealTimers();
   }
 });
+
+test("로그아웃하면 챗봇 버튼이 사라지고 바닥글의 「학교 공식 서비스가 아니에요」가 돌아온다 (점검표 #03)", async () => {
+  resetMockDb();
+  session.set(1);
+  const user = userEvent.setup();
+  renderRoute("/roadmap", { me: meOf(db.users[0]) });
+  expect(await screen.findByRole("button", { name: "AI 챗봇" })).toBeInTheDocument();
+  expect(screen.queryByText("학교 공식 서비스가 아니에요")).toBeNull();
+  await user.click(screen.getByRole("button", { name: "로그아웃" }));
+  await waitFor(() => expect(screen.queryByRole("button", { name: "AI 챗봇" })).toBeNull());
+  expect(screen.getByText("학교 공식 서비스가 아니에요")).toBeInTheDocument();
+});

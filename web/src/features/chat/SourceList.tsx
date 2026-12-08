@@ -5,8 +5,10 @@ import { svgIcon } from "@/features/certs/CertCardGrid";
 export const SOURCE_LABEL: Record<ChatSource["source"], string> = { notice: "공지", academic: "학사", scholarship: "장학", jobs: "취업", schedule: "일정" };
 const I_EXT = "M14 4h6v6 M20 4l-9 9 M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5";
 
+// 날짜 표기 규칙(점검표 #22) — 연도까지 쓰면 2026.11.10 · 같은 해 안에서는 11.16 (월) · 시각이 붙는 기록은 11월 1일 18:05
+const dot = (iso: string) => iso.replaceAll("-", ".");
 export const sourceDate = (s: ChatSource) =>
-  s.period ? (s.period.start === s.period.end ? s.period.start : `${s.period.start} ~ ${s.period.end}`) : (s.posted_on ?? "");
+  s.period ? (s.period.start === s.period.end ? dot(s.period.start) : `${dot(s.period.start)} ~ ${dot(s.period.end)}`) : s.posted_on ? dot(s.posted_on) : "";
 
 export function SourceList({ sources }: { sources: ChatSource[] }) {
   return (
@@ -20,7 +22,7 @@ export function SourceList({ sources }: { sources: ChatSource[] }) {
               {s.url ? (
                 <a href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-start gap-1 font-bold text-ink hover:text-accent hover:underline">
                   <span>{s.title}</span>
-                  <span className="mt-0.5 shrink-0 text-muted">{svgIcon(I_EXT, "size-3.5")}</span>
+                  <span className="flex h-[1lh] shrink-0 items-center text-muted">{svgIcon(I_EXT, "size-3.5")}</span>
                   <span className="sr-only">(새 탭)</span>
                 </a>
               ) : (
