@@ -2,7 +2,7 @@
 
     python -m pipeline.notice_embed     # pipeline.load 뒤에 돌린다. 다시 돌려도 결과가 같다
 
-벡터는 맥 Ollama(LLM_BASE_URL의 /embeddings, EMBED_MODEL)가 계산한다 — 이 명령은 글을 보내고 받은 값을 넣기만 한다.
+벡터는 맥 Ollama(EMBED_BASE_URL — 비면 LLM_BASE_URL — 의 /embeddings, EMBED_MODEL)가 계산한다 — 이 명령은 글을 보내고 받은 값을 넣기만 한다.
 글이 바뀐 공지만 조각을 다시 만들고, 벡터가 빈 조각만 채운다. 맥이 꺼져 있으면 멈춘다(검색은 글자만으로 계속 된다).
 """
 
@@ -61,7 +61,7 @@ def fill(db: Session, cfg: Settings, transport: httpx.BaseTransport | None = Non
         part = todo[i:i + batch]
         vecs = embed([c.content for c in part], cfg, transport, timeout=TIMEOUT)
         if vecs is None:
-            raise RuntimeError("벡터를 받지 못했다 — LLM_BASE_URL · EMBED_MODEL과 맥 Ollama가 켜져 있는지 확인")
+            raise RuntimeError("벡터를 받지 못했다 — EMBED_BASE_URL(비면 LLM_BASE_URL) · EMBED_MODEL과 맥 Ollama가 켜져 있는지 확인")
         for c, v in zip(part, vecs):
             c.embedding = v
         db.commit()

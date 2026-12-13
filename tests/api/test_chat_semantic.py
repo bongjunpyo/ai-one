@@ -69,6 +69,37 @@ def test_embed_posts_openai_shape_and_normalizes():
     assert len(out) == 2 and out[0][:2] == pytest.approx([0.6, 0.8])      # 길이 1로 맞춘다
 
 
+def _embed_request(cfg: Settings) -> tuple[str, str | None]:
+    """embed가 부른 주소와 Authorization 머리."""
+    seen = {}
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        seen.update(url=str(req.url), auth=req.headers.get("authorization"))
+        return httpx.Response(200, json={"data": [{"index": 0, "embedding": unit(0)}]})
+    assert embed(["가"], cfg, httpx.MockTransport(handler)) is not None
+    return seen["url"], seen["auth"]
+
+
+def test_embed_uses_its_own_address_and_never_sends_the_chat_key_there():
+    """C49 — 챗봇 답변은 FactChat, 임베딩은 맥 Ollama. 챗봇 키는 임베딩 서버로 가지 않는다."""
+    cfg = Settings(llm_base_url="http://chat.test/v1", llm_api_key="k-chat", embed_base_url="http://mac.test/v1/", embed_model="bge-test")
+    assert _embed_request(cfg) == ("http://mac.test/v1/embeddings", None)
+    cfg = Settings(**{**cfg.__dict__, "embed_api_key": "k-embed"})
+    assert _embed_request(cfg) == ("http://mac.test/v1/embeddings", "Bearer k-embed")
+
+
+def test_embed_falls_back_to_the_chat_address_and_key():
+    cfg = Settings(llm_base_url="http://chat.test/v1", llm_api_key="k-chat", embed_model="bge-test")
+    assert _embed_request(cfg) == ("http://chat.test/v1/embeddings", "Bearer k-chat")
+
+
+def test_settings_reads_embed_address_from_env():
+    s = Settings.from_env({"LLM_BASE_URL": "http://chat.test/v1", "LLM_API_KEY": "k-chat",
+                           "EMBED_BASE_URL": "http://mac.test/v1", "EMBED_MODEL": "bge-m3"})
+    assert s.embed_endpoint == ("http://mac.test/v1", "") and "k-chat" not in repr(s)
+    assert Settings.from_env({"LLM_BASE_URL": "http://chat.test/v1", "LLM_API_KEY": "k-chat"}).embed_endpoint == ("http://chat.test/v1", "k-chat")
+
+
 @pytest.mark.parametrize("cfg, handler", [
     (Settings(llm_base_url="http://llm.test/v1"), lambda r: httpx.Response(200, json={"data": []})),      # 모델 이름 없음
     (Settings(embed_model="bge-test"), lambda r: httpx.Response(200, json={"data": []})),                 # 주소 없음
