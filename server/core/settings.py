@@ -1,7 +1,8 @@
 """환경변수 → Settings. 목록은 계획서 §4 「환경변수 (백엔드)」.
 
 .env는 pipeline.env.load_env로 읽는다(셸 값이 우선). 키 값은 로그에 남기지 않는다.
-챗봇 AI는 LLM_BASE_URL · LLM_MODEL(C47 로컬 Gemma) — 비어 있으면 /chat이 검색 결과만 돌려준다.
+챗봇 AI는 LLM_BASE_URL · LLM_MODEL(C49 FactChat) — 비어 있으면 /chat이 검색 결과만 돌려준다.
+임베딩은 EMBED_BASE_URL(C48 맥 Ollama) — 비어 있으면 LLM_BASE_URL과 같은 주소를 쓴다.
 """
 
 import os
@@ -35,12 +36,21 @@ class Settings:
     smtp_from_name: str = "fde.stdrd.store"
     smtp_use_tls: bool = True
     admin_notify_email: str = ""                          # 새 학생 인증 요청 알림 받을 주소 (BE-12). 비면 안 보냄
-    llm_base_url: str = ""                                # 챗봇 AI(OpenAI 호환, C47 — jp 맥 Ollama). 비면 검색 결과만
+    llm_base_url: str = ""                                # 챗봇 AI(OpenAI 호환, C49 — FactChat). 비면 검색 결과만
     llm_model: str = ""
-    llm_api_key: str = field(default="", repr=False)      # 로컬 Ollama는 키가 없다
+    llm_api_key: str = field(default="", repr=False)
     llm_timeout_seconds: float = 10.0
-    embed_model: str = ""                                 # 의미 검색 임베딩 모델(C48 — 같은 주소의 /embeddings). 비면 글자 검색만
+    embed_base_url: str = ""                              # 임베딩 주소(C48 — 맥 Ollama). 비면 llm_base_url · llm_api_key를 그대로 쓴다
+    embed_api_key: str = field(default="", repr=False)    # embed_base_url을 따로 둘 때만 쓴다 — 챗봇 키를 다른 서버로 보내지 않는다
+    embed_model: str = ""                                 # 의미 검색 임베딩 모델(C48). 비면 글자 검색만
     embed_timeout_seconds: float = 3.0                    # 질문 벡터를 기다리는 시간 — 넘으면 글자 검색만
+
+    @property
+    def embed_endpoint(self) -> tuple[str, str]:
+        """(임베딩 주소, 키). 주소를 따로 두면 그 키만, 아니면 챗봇 주소와 키."""
+        if self.embed_base_url:
+            return self.embed_base_url, self.embed_api_key
+        return self.llm_base_url, self.llm_api_key
 
     @property
     def is_prod(self) -> bool:
@@ -69,6 +79,8 @@ class Settings:
             llm_model=e.get("LLM_MODEL", ""),
             llm_api_key=e.get("LLM_API_KEY", ""),
             llm_timeout_seconds=float(e.get("LLM_TIMEOUT_SECONDS", 10)),
+            embed_base_url=e.get("EMBED_BASE_URL", ""),
+            embed_api_key=e.get("EMBED_API_KEY", ""),
             embed_model=e.get("EMBED_MODEL", ""),
             embed_timeout_seconds=float(e.get("EMBED_TIMEOUT_SECONDS", 3)),
         )
