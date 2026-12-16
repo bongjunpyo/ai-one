@@ -83,7 +83,7 @@ describe("마이페이지 · 설정 (08a)", () => {
     const bodies = recordPatch();
     const { user } = await open();
     await user.click(screen.getByRole("button", { name: "AI 챗봇 답변 동의 보기" }));
-    expect(within(await screen.findByRole("dialog")).getByText(/AI\(Gemma\)/)).toBeInTheDocument();
+    expect(within(await screen.findByRole("dialog")).getByText("학교가 제공하는 외부 AI 서비스(FactChat)")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "닫기" }));
     const sw = screen.getByRole("switch", { name: "AI 챗봇 답변 동의" });
     expect(sw).toHaveAttribute("aria-checked", "false");

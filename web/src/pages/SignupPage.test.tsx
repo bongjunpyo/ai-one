@@ -208,10 +208,14 @@ describe("3단계 · 정보 입력", () => {
     await fillProfile(user);
     await user.click(screen.getByRole("button", { name: "AI 챗봇 답변 동의 보기" }));
     const dlg = within(await screen.findByRole("dialog"));
-    expect(dlg.getByText(/AI\(Gemma\)/)).toBeInTheDocument();
-    expect(dlg.getByText(/외부 AI 서비스로 보내지 않아요/)).toBeInTheDocument();
-    expect(dlg.getByText("질문과 답변은 저장하지 않아요.")).toBeInTheDocument();
-    expect(dlg.queryByText(/OpenAI|미국|해외/)).toBeNull();
+    // C49 — 답변은 학교가 제공하는 FactChat. 본문은 처리하는 곳 · 보관만, 보내는 내용 · 약관은 「자세히 보기」 안에(jp 11-13)
+    expect(dlg.getByText("학교가 제공하는 외부 AI 서비스(FactChat)")).toBeInTheDocument();
+    expect(dlg.getByText("우리 서비스는 질문과 답변을 저장하지 않아요.")).toBeInTheDocument();
+    expect(dlg.queryByText(/외부 AI 서비스로 보내지 않아요|Gemma/)).toBeNull();
+    const more = dlg.getByText("자세히 보기").closest("details")!;
+    expect(more).not.toHaveAttribute("open");
+    expect(within(more).getByText(/Google의 Gemini 모델로 보내요/)).toBeInTheDocument();
+    expect(within(more).getByText(/계정 정보는 보내지 않아요/)).toBeInTheDocument();
     await user.click(dlg.getByRole("button", { name: "동의" }));
     expect(aiBox()).toBeChecked();
     await user.click(privacyBox());
