@@ -80,7 +80,7 @@ export interface paths {
         put?: never;
         /**
          * 가입 (성공 시 바로 로그인)
-         * @description 개인정보 수집 동의는 필수(결정 41 → users.consent_privacy_at). AI 동의는 선택(consent_ai_at) — 챗봇 질문에 AI(로컬 LLM Gemma, 팀 컴퓨터 안에서 처리 · 외부 전송 없음 · 대화 저장 안 함, 계획 C47)가 답하는 데 대한 동의. 동의하지 않거나 AI 서버가 꺼져 있으면 챗봇은 공지 검색 결과만(결정 42 재개정 2026-10-23 · 이슈 #26).
+         * @description 개인정보 수집 동의는 필수(결정 41 → users.consent_privacy_at). AI 동의는 선택(consent_ai_at) — 챗봇 질문에 AI(학교가 제공하는 외부 AI 서비스 FactChat — 질문 · 최근 대화 · 찾은 공지 발췌만 보냄, 계정 정보는 보내지 않음 · 대화 저장 안 함, 계획 C49)가 답하는 데 대한 동의. 동의하지 않거나 AI 서버가 꺼져 있으면 챗봇은 공지 검색 결과만(결정 42 재개정 2026-10-23 · 이슈 #26).
          *     비밀번호 규칙: 8~64자. 쓸 수 있는 문자는 영문·숫자·`!@#$%^&*`뿐이다(공백·한글·다른 기호는 안 됨). 영문·숫자·특수문자(`!@#$%^&*`)를 각 1개 이상 넣는다. 어기면 400 `WEAK_PASSWORD` (계획 C30). 재설정·변경의 `new_password`도 같은 규칙.
          *     `cur_year`는 1 ~ 고른 학과·입학년도의 `Dept.years_by_entry_year[entry_year]`(verify 응답 schools[].departments에 있음). 넘으면 400 `VALIDATION_FAILED`(fields.cur_year) (C31).
          *     `school_id`는 verify 응답 `schools` 중 하나(아니면 400 `INVALID_SCHOOL`), `dept_id`는 그 학교의 학과(아니면 400 `INVALID_DEPT`). 가입 뒤 학교는 바꿀 수 없다 — 바꾸려면 탈퇴 후 재가입(C32).
@@ -799,7 +799,7 @@ export interface paths {
         /**
          * 챗봇 질문 — 학교 공지 · 학사일정을 찾아 AI가 문장으로 답한다 (계획 C8)
          * @description 세션의 학교 공지사항 · 학사공지 · 학사일정에서 질문과 가까운 글을 찾고(`sources`, 최대 5 + 학사일정 5),
-         *     AI(로컬 Gemma, C47)가 그 발췌만 근거로 답한다. 판정은 하지 않는다 — 찾은 글을 문장으로 정리할 뿐이다(제품 원칙 §1).
+         *     AI(FactChat의 모델, C49)가 그 발췌만 근거로 답한다. 판정은 하지 않는다 — 찾은 글을 문장으로 정리할 뿐이다(제품 원칙 §1).
          *     - `mode: ai` — `answer`에 답(300자 안팎, 문장 끝 `[번호]`가 `sources` 순서 — 1부터, `[1]` = `sources[0]`).
          *     - `mode: search_only` — `answer`는 null, `sources`만. `reason`이 이유:
          *       `no_consent`(AI 동의 안 함 — `Me.consent_ai` false) · `ai_unavailable`(AI 서버 꺼짐 · 제한 시간 넘음 — 운영 30초 · 호출 실패).
