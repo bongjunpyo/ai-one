@@ -1,148 +1,142 @@
-# ai-one
+# Fde — 학과에서 졸업까지, 나의 진로 로드맵
 
-AI:ON 2026 경진대회 — 전문대 학생의 학과 → 직무 → 학기별 로드맵 → 자격증 → 캘린더 서비스 (명지전문대학).
+[![사이트](https://img.shields.io/website?url=https%3A%2F%2Ffde.stdrd.store&up_message=%EC%9A%B4%EC%98%81%20%EC%A4%91&down_message=%EC%A0%90%EA%B2%80%20%EC%A4%91&label=fde.stdrd.store)](https://fde.stdrd.store)
+[![web CI](https://github.com/bongjunpyo/ai-one/actions/workflows/web.yml/badge.svg)](https://github.com/bongjunpyo/ai-one/actions/workflows/web.yml)
 
-- 협업 규칙: [`CLAUDE.md`](CLAUDE.md) — 둘 다 먼저 읽는다. 클론 후 `sh .githooks/setup.sh`.
-- 개발 환경: [`docs/dev-setup.md`](docs/dev-setup.md)
-- 문서 목차: [`docs/index.html`](docs/index.html) — 결정 번호의 원천, API 명세, 구현 계획
+전문대 학생이 **학과 → 직무 → 학기별 과목 → 자격증 → 일정**을 한곳에서 계획하는 웹 서비스입니다.
+이수 체크로 졸업요건 진행률을 보고, 포트폴리오 PDF를 저장하고, 학교 공지는 챗봇에게 물어봅니다.
 
-> 아래는 한눈에 보는 지도다. 사실의 정본은 링크한 곳에 있다 — 경로·필드는 [`openapi.yaml`](docs/api/openapi.yaml), 표·칼럼은 [`server/db/models.py`](server/db/models.py), 데이터 수치는 `data/**/_report.json` → [데이터 현황](docs/research/2026-10-17-data-pipeline-status.html). 이 README와 다르면 정본이 맞다.
+**[→ fde.stdrd.store 바로가기](https://fde.stdrd.store)** · 지금은 명지전문대학 59개 학과 과정 · AI:ON 2026 경진대회 본선 출품작 · 팀 정통즈
 
-## 언어 · 프레임워크
+> 학교 공식 서비스가 아닙니다. 공개된 학교 · Q-Net 자료로 만들었고, 사용자가 입력한 이수 · 자격은 「자기 기재」입니다.
 
-| 영역 | 언어 | 프레임워크 · 라이브러리 | 위치 |
-|---|---|---|---|
-| 백엔드 API | Python 3.14 | FastAPI · SQLAlchemy 2 · Alembic · psycopg 3 · PyJWT · argon2-cffi | [`server/`](server/) |
-| 데이터 파이프라인 | Python 3.14 | pdfplumber(교과과정표 PDF) · openpyxl(교육부 XLSX) · defusedxml · numpy | [`pipeline/`](pipeline/) |
-| 학생 인증 OCR | Python 3.14 | RapidOCR(PP-OCRv5 한국어) + onnxruntime · OpenCV(YuNet 얼굴 검출) | `server/services/doc_ocr.py` |
-| DB | SQL | PostgreSQL 16 + pgvector · pg_trgm | `docker-compose.yml` |
-| 프론트엔드 | TypeScript | React 19 · Vite · Tailwind CSS 4 · React Router 7 · TanStack Query 5 · date-fns | [`web/`](web/) |
-| 명세 → 타입 | YAML | OpenAPI 3.1 → `openapi-typescript`(`npm run gen:api`) · MSW 목 | [`docs/api/`](docs/api/) |
-| 테스트 | — | pytest · Vitest · Testing Library · Playwright | `tests/` · `web/` |
-| 실행 · 배포 | — | Docker Compose · uv · Raspberry Pi 4 · Cloudflare Tunnel · Cloudflare Pages(사이트, 개통 전) · Mailpit(개발 메일) | `docker-compose*.yml` |
-| CI | — | GitHub Actions — 프론트(`web.yml`)만, 백엔드는 아직(OPS-01) | [`.github/workflows/`](.github/workflows/) |
+## 목차
 
-판정(졸업 요건 · 응시 가능 · 과목↔시험과목 연결)은 코드와 데이터로 하고, 판정에는 LLM을 쓰지 않는다. 챗봇(로컬 Gemma, 계획 C47)과 활동 문장 정리는 AI가 돕는 기능이고, AI가 꺼져 있어도 나머지 기능은 모두 돈다 ([`CLAUDE.md`](CLAUDE.md) 제품 원칙 §1).
+1. [왜 만들었나](#왜-만들었나)
+2. [주요 기능](#주요-기능)
+3. [시연](#시연)
+4. [판정은 코드, AI는 보조](#판정은-코드-ai는-보조)
+5. [기술적 도전](#기술적-도전)
+6. [구성](#구성)
+7. [팀 정통즈](#팀-정통즈)
+8. [개발자용](#개발자용)
 
-## API — CRUD
+## 왜 만들었나
 
-모든 경로는 `/api/v1` 아래. 인증은 httpOnly 쿠키(access 15분 · refresh 회전). 학교 자료(학과 · 로드맵 · 학과 안내 자격)는 세션의 `school_id`로만 조회하고, 다른 학교 · 다른 사용자의 것은 404. 자격증 검색 · 상세 · 회차는 학교와 무관한 공통 자료라 로그인 없이도 된다(C24).
+- **전문대는 취업이 목적인 학교입니다.** 전문대 취업률 72.1%(일반대 62.8%), 국가기술자격 응시자의 39.5%가 20대입니다.
+- **그런데 시간이 짧습니다.** 수업연한은 2 ~ 3년이고, 산업기사를 학력(졸업예정자)으로 응시할 수 있는 기간은 마지막 1년입니다.
+- **필요한 정보는 네 곳에 흩어져 있습니다.** 교과과정표 PDF(학교 게시판) · 자격증 응시 요건(Q-Net) · 시험 일정(시행처마다) · 학교 공지(게시판마다). 2026년 2학기에는 중간고사와 산업기사 실기, 기말고사와 합격 발표가 같은 주에 몰렸습니다.
 
-| 리소스 | 표 | Create | Read | Update | Delete | 접근 |
-|---|---|---|---|---|---|---|
-| 내 계정 | `users` | `POST /auth/signup` | `GET /me` | `PATCH /me` · `PUT /me/password` · `POST /auth/password/reset` | `DELETE /me` — 탈퇴, 내 데이터 전부 삭제 | 로그인 |
-| 로그인 세션 | `email_verifications` · `auth_refresh_tokens` | `POST /auth/email/code` · `POST /auth/email/verify` · `POST /auth/login` | — | `POST /auth/refresh` (회전) | `POST /auth/logout` | 공개 |
-| 학생 인증 | `student_verifications` | `POST /me/verification` (서류 사진 → OCR · 가림) | `GET /me/verification` · `GET /admin/verifications` · `GET /admin/verifications/{id}/image` | `POST /admin/verifications/{id}/approve` · `…/reject` | 결정하면 사진 자동 삭제 | 로그인 · 관리자 |
-| 학과 · 직무 · 로드맵 | `departments` · `curricula` · `courses` · `dept_profiles` | — | `GET /depts` · `GET /depts/{id}/jobs` · `GET /depts/{id}/roadmap` | — | — | 로그인 |
-| 자격증 · 회차 | `certifications` · `exam_subjects` · `exam_rounds` · `grade_eligibility` · `cert_aliases` · `dept_profile_certs` · `course_exam_subject_links` | — | `GET /depts/{id}/certs` · `GET /certs?q=` · `GET /certs/{id}` · `GET /certs/{id}/rounds` | — | — | 학과 카드는 로그인, 나머지 공개 |
-| 캘린더 일정 | `user_events` | `POST /me/events` | `GET /me/events` | `PATCH /me/events/{id}` | `DELETE /me/events/{id}` | 로그인 |
-| 이수 과목 | `user_courses` | `PUT /me/courses` (통째 교체) | `GET /me/courses` | `PUT /me/courses` | `PUT /me/courses` (빈 배열) | 로그인 |
-| 내 자격증 | `user_certs` | `PUT /me/certs/{id}` (없으면 만듦) | `GET /me/certs` | `PUT /me/certs/{id}` | `DELETE /me/certs/{id}` | 로그인 |
-| 대외활동 | `user_activities` | `POST /me/activities` · AI 초안 `POST /me/activities/draft`(저장 안 함) | `GET /me/activities` | `PATCH /me/activities/{id}` · AI 다듬기 `POST /me/activities/{id}/polish`(저장 안 함) | `DELETE /me/activities/{id}` | 로그인 |
-| 계산 결과 | (여러 표를 읽기만) | — | `GET /me/progress` · `GET /me/recommendations` · `GET /me/todo` | — | — | 로그인 |
-| 포트폴리오 | `portfolio_exports` | `POST /me/portfolio.pdf` (파일은 보관 안 함, 스냅샷만) | — | — | — | 로그인 |
-| 서버 상태 | — | — | `GET /health` | — | — | 공개 |
+<sub>출처: 교육부 「2024 고등교육기관 졸업자 취업통계」, 「2026 국가기술자격 통계연보」, 고등교육법 제48조, Q-Net 응시자격 안내, 명지전문대학 학사일정 · Q-Net 2026 시행일정 대조.</sub>
 
-기준 데이터(학과 · 자격증 · 회차)는 API로 쓰지 않는다 — 파이프라인만 쓴다. 명세 44개 작업 중 아직 안 만든 것은 [`tests/api/test_openapi_contract.py`](tests/api/test_openapi_contract.py)의 `PENDING`이 정본이다. 요청 · 응답 · 오류 코드는 [`docs/api/index.html`](docs/api/index.html).
+## 주요 기능
 
-## 데이터 아키텍처
+| 로드맵 | 자격증 |
+|---|---|
+| ![로드맵 — 학기별 과목과 도움이 되는 시험과목](docs/images/readme/roadmap.png) | ![자격증 — 응시 요건 · 시험 과목 · 접수 일정](docs/images/readme/certs.png) |
+| 학과 · 입학년도 · 직무를 고르면 학기별 과목이 교과과정표 그대로 나오고, 과목마다 **도움이 되는 자격증 시험과목**이 붙습니다. | 직무 관련도 순으로 추천합니다. 응시 요건은 Q-Net 원문 그대로이고, 자료로 판정할 수 없는 경로는 <b>「(안내만)」</b>으로 표시합니다. 시험 과목마다 이어진 내 학기 과목을 보여 줍니다. |
 
-세 층이다. **원본**은 Git 밖(`data/raw/`), **정본**은 Git의 JSON(`data/`), **DB는 사본**이다. DB를 지워도 `pipeline.load`로 다시 만든다. 사용자 데이터만 DB가 정본이다.
+| 캘린더 | 이수 체크 · 포트폴리오 PDF |
+|---|---|
+| ![캘린더 — 응시일과 공부 기간](docs/images/readme/calendar.png) | ![이수 체크 — 졸업요건 진행률](docs/images/readme/progress.png) |
+| 자격증 화면에서 「캘린더에 추가」하면 응시일과 공부 기간이 들어갑니다. 공모전 · 과제도 함께 넣고, **기간이 겹치는 날일수록 색이 진해집니다.** | 들은 과목을 체크하면 전공 · 교양 · 이수 학기 **진행률을 코드가 계산**합니다. 이수 과목 · 자격증을 포트폴리오 PDF 한 장으로 저장합니다. |
 
-| 층 | 무엇 | 누가 씀 | 다시 만들 수 있나 |
-|---|---|---|---|
-| 원본 | 교과과정표 PDF · 학과 소개 HTML · Q-Net 응답 · NCS CSV · 교육부 XLSX | `pipeline.run` 수집 단계 | 다시 받는다 |
-| 정본 | `data/curricula` · `depts` · `exam` · `dict` · `links` · `schools` · `descriptions` (JSON) | `pipeline.run` 변환 단계 · 사람(사전 · 검토표) | Git 이력 |
-| 기준 데이터 표 | 학교 · 학과 · 교육과정 · 과목 · 자격증 · 시험과목 · 회차 · 응시 요건 · 연결 (공지 · 공지 벡터는 표만 있고 수집 전) | `pipeline.load` (자연키 upsert, 멱등) | `pipeline.load` 한 번 |
-| 사용자 데이터 표 | 계정 · 세션 · 학생 인증 · 일정 · 이수 과목 · 내 자격증 · 활동 · 포트폴리오 기록 | API만 | **못 한다** — 운영에서 `docker compose down -v` 금지 |
+| 학교 공지 챗봇 | 재학생 인증 · 개인정보 |
+|---|---|
+| ![학교 공지 챗봇 — 답과 출처 번호](docs/images/readme/chat.png) | 가입할 때 학생증 · 재학증명서 · 합격증 중 하나로 재학생인지 확인합니다. 얼굴 · 학번 · 생년월일은 **자동으로 가리고**, 원본 사진과 읽은 글자는 저장하지 않습니다. 관리자가 승인 · 반려하면 가린 사진도 바로 지우고, 탈퇴하면 입력한 정보를 전부 지웁니다. 성적 · 적성은 받지 않습니다. |
+| 학교 공지 · 학사일정에서 찾아 **출처 번호를 붙여** 답합니다. 「겨울방학」으로 물어도 「동계방학」 일정을 찾습니다. AI가 꺼지면 검색 결과만 보여 줍니다. | |
 
-파이프라인은 사용자 표에 쓰지 않는다. 사용자가 고른 학과는 파일에서 사라져도 지우지 않고, 회차를 지우면 일정 · 내 자격증의 회차 연결만 비운다(`SET NULL`). 탈퇴하면 `users`에서 `ON DELETE CASCADE`로 사용자 표가 전부 지워진다.
+<sub>화면은 운영 사이트(2026-12-16)에서 연습용 가짜 학생 계정으로 찍었습니다. 이메일은 가렸습니다.</sub>
 
-```mermaid
-erDiagram
-    schools ||--o{ departments : ""
-    schools ||--o{ dept_profiles : ""
-    schools ||--o{ grad_rules : ""
-    schools ||--o{ school_notices : ""
-    school_notices ||--o{ school_notice_chunks : "vector(384)"
-    departments ||--o{ curricula : "입학년도별"
-    curricula ||--o{ courses : ""
-    dept_profiles ||..o{ dept_profile_certs : "학과 안내 자격"
-    certifications |o..o{ dept_profile_certs : "해석 못 하면 null"
-    certifications ||--o{ cert_aliases : "옛 이름"
-    certifications ||--o{ exam_subjects : "필기 · 실기"
-    certifications ||--o{ exam_rounds : "종목 회차"
-    grade_eligibility ||..o{ certifications : "등급별 응시 요건"
-    exam_subjects ||--o{ course_exam_subject_links : ""
-    courses ||..o{ course_exam_subject_links : "핵심 · 보조, 추정 · 확정"
+## 시연
 
-    schools ||--o{ users : ""
-    departments ||--o{ users : ""
-    users ||--o{ auth_refresh_tokens : ""
-    users ||--o{ student_verifications : ""
-    users ||--o{ user_events : ""
-    users ||--o{ user_courses : ""
-    users ||--o{ user_certs : ""
-    users ||--o{ user_activities : ""
-    users ||--o{ portfolio_exports : ""
-    courses ||..o{ user_courses : ""
-    certifications ||--o{ user_certs : ""
-    exam_rounds |o--o{ user_certs : "목표 회차"
-    exam_rounds |o--o{ user_events : ""
-    certifications |o--o{ user_events : "자격증 일정"
-```
+한 학생의 흐름 — 정보통신공학과 2학년이 직무를 고르고 → 로드맵에서 학기별 과목과 시험과목을 확인하고 → 자격증 응시 요건 · 회차를 보고 캘린더에 추가하고 → 이수 체크로 졸업요건 진행률을 보고 → 포트폴리오 PDF를 저장하고 → 챗봇에 학교 공지를 묻습니다.
 
-실선은 외래키, 점선은 코드가 잇는 관계(자연키 · 학과 코드 · 등급). 마이그레이션은 [`server/migrations/versions/`](server/migrations/versions/), 표마다의 역할은 `models.py`의 주석이 정본이다.
+- 직접 써 보기: [fde.stdrd.store](https://fde.stdrd.store) — 학교 이메일 또는 개인 메일로 가입한 뒤 재학생 인증 승인을 받아야 쓸 수 있습니다.
+- 시연 영상(약 5분)은 대회 제출물로 냈습니다.
 
-## 데이터 흐름도
+## 판정은 코드, AI는 보조
 
-위는 사람이 실행하는 오프라인 적재(자동 갱신 없음), 아래는 사용자 요청이다. 둘은 PostgreSQL에서만 만난다. 점선은 아직 없는 것(계획).
+졸업요건 · 응시 요건 · 과목↔시험과목 연결을 AI가 틀리면 학생이 졸업이나 응시에서 손해를 봅니다. 그래서 **판정은 규칙과 데이터로만** 하고, 자료로 확인할 수 없는 요건은 충족으로 표시하지 않고 안내만 합니다. AI는 아래 일만 돕습니다.
 
 ```mermaid
-flowchart TB
-    subgraph OFF["오프라인 — 수집 · 적재 (사람이 실행, 멱등)"]
-        direction LR
-        S1["명지 교육과정 게시판<br/>교과과정표 PDF"]
-        S2["명지 학과 소개 페이지"]
-        S3["Q-Net OpenAPI<br/>응시자격 안내 · 출제기준 PDF"]
-        S4["공공데이터포털<br/>NCS CSV · 교육부 교육과정 XLSX"]
-        S5["Q-Net 밖 자격 사전<br/>(사람이 정리)"]
-        S6["명지 공지 · 학사일정<br/>(DATA-02 예정)"]
-        RUN["python -m pipeline.run 단계<br/>수집 → 변환"]
-        RAW[("data/raw<br/>원본 · Git 밖")]
-        JSON[("data/*.json<br/>정본 · Git")]
-        LINK["links<br/>과목 ↔ 시험과목<br/>규칙 + 근거 라벨"]
-        LOAD["python -m pipeline.load<br/>자연키 upsert + 정리"]
-        S1 & S2 & S3 & S4 & S5 --> RUN
-        S6 -.-> RUN
-        RUN --> RAW
-        RUN --> JSON
-        JSON --> LINK --> JSON
-        JSON --> LOAD
-    end
-
-    DB[("PostgreSQL 16 + pgvector<br/>기준 데이터 표 · 사용자 표")]
-    LOAD -->|"기준 데이터만"| DB
-
-    subgraph ON["온라인 — 사용자 요청"]
-        direction LR
-        WEB["브라우저<br/>React · httpOnly 쿠키"]
-        PAGES["Cloudflare Pages<br/>/api 프록시 (OPS-03, 개통 전)"]
-        TUN["Cloudflare Tunnel<br/>cloudflared"]
-        API["FastAPI · uvicorn<br/>Raspberry Pi 4 (Docker)"]
-        OCR["서류 사진 OCR · 얼굴 가림<br/>원본은 메모리에서만"]
-        MAIL["SMTP<br/>인증번호 · 인증 결과 메일"]
-        CHAT["챗봇 로컬 Gemma · 임베딩<br/>(계획 · 명세 전)"]
-        PDF["포트폴리오 PDF<br/>(계획 BE-10)"]
-        WEB -.->|"/api/v1"| PAGES -.-> TUN --> API
-        API --> OCR
-        API --> MAIL
-        API -.-> CHAT
-        API -.-> PDF
-    end
-
-    API -->|"기준 데이터 읽기 · 사용자 데이터 읽기/쓰기<br/>학교 자료는 세션 school_id로만"| DB
-    ADMIN["관리자 명령어<br/>python -m server.admin grant"] --> DB
+flowchart LR
+    Q["질문<br/>「겨울방학 언제 시작해?」"] --> S["의미 검색 + 글자 검색<br/>맥 Ollama bge-m3 임베딩"]
+    S --> X["발췌 6건<br/>학사일정 3 · 공지 3<br/>로그인한 학생의 학교 것만"]
+    X --> A["답변 + 출처 번호<br/>FactChat gemini-3.5-flash-lite<br/>찾은 글 안에서만"]
+    A -. "멈추거나 늦으면" .-> F["검색 결과만<br/>(오류 없이)"]
 ```
 
-단계별 명령과 산출 파일은 [`pipeline/README.md`](pipeline/README.md). 엔드포인트마다 어느 표를 읽고 쓰는지의 표는 [`docs/api/data-flow.html`](docs/api/data-flow.html)(10-19 기준 — 그 뒤 생긴 학생 인증 · 공지 표는 아직 반영 전). 개발 환경은 Pages 대신 Vite 개발 서버가 `/api`를 `localhost:8000`으로 넘긴다.
+| AI가 돕는 곳 | 모델 |
+|---|---|
+| 학교 공지 챗봇 — 답변 | FactChat `gemini-3.5-flash-lite` |
+| 학교 공지 챗봇 — 의미 검색 | Ollama `bge-m3` (1024차원) + 글자 유사도(pg_trgm) 합산 |
+| 재학생 인증 서류 — 글자 읽기 · 얼굴 찾기 | RapidOCR(PP-OCRv5 한국어) · OpenCV YuNet |
+
+**답변 모델은 재 보고 골랐습니다** (2026-12-13). 실제 공지 114건 · 학사일정 51건으로 16문항(날짜 7 · 본문 5 · 답 없음 3 · 판정 요구 1)을 만들고, 운영과 같은 프롬프트로 다섯 모델에 한 번씩 물었습니다.
+
+| 모델 | 정답 | 출처 번호 | 응답 중앙값 | 최대 |
+|---|---|---|---|---|
+| **gemini-3.5-flash-lite (선택)** | **16 / 16** | **16 / 16** | **1.2초** | **2.5초** |
+| gemma-4-31B-it | 16 / 16 | 16 / 16 | 1.6초 | 19.3초 |
+| claude-sonnet-5-5 | 14 / 16 | 12 / 16 | 2.7초 | 3.2초 |
+| gpt-5.4-nano | 13 / 16 | 13 / 16 | 1.6초 | 2.5초 |
+| claude-haiku-5-5 | 9 / 16 | 9 / 16 | 2.0초 | 2.9초 |
+
+<sub>채점은 글자 규칙(맞는 날짜 · 값이 있는지, 다른 학기 날짜가 섞였는지, 출처 번호). Claude 두 모델의 오답은 대부분 출력 길이 상한(300토큰)에 걸린 빈 답 · 잘린 답이고, 상한을 올린 재측정은 하지 않았습니다. 원자료 [`data/eval/chat_model_compare_2026-12-13.json`](data/eval/chat_model_compare_2026-12-13.json).</sub>
+
+## 기술적 도전
+
+**공개 자료를 판정할 수 있는 데이터로** — 학교 게시판의 교과과정표 PDF 192개를 모아 170개를 과목 데이터로 바꿨습니다(3,320과목 · 59개 학과 과정, 계약학과 · 자유전공 제외). Q-Net 응시자격 · 출제기준과 NCS를 함께 읽어 **과목 ↔ 시험과목 연결 789건**(핵심 220)을 규칙으로 만들었습니다.
+
+**연결을 사람이 검증** — 정보통신공학과 연결 113건을 사람이 하나씩 검토해 **113건 모두 맞았습니다**(정밀도 · 재현율 1.0, [`data/eval/link_review_itc_2026-10-18_score.json`](data/eval/link_review_itc_2026-10-18_score.json)). 연결은 화면에서 「도움이 되는 과목」으로만 보여 주고, 사람 확인 여부는 데이터에만 남깁니다.
+
+**판정할 수 있는 것만 판정** — 졸업요건은 학교 규칙 파일에서 판정할 항목(전공 · 교양 · 이수 학기)을 정하고, 자료가 없는 항목(총 졸업학점 등)은 「참고 요건」으로만 안내합니다. 응시 요건도 학력 · 자격 경로만 계산하고 경력 · 훈련 경로는 「(안내만)」입니다.
+
+**학교 섞임 방지** — 모든 조회는 세션의 `school_id`로만 하고 요청 본문의 학교 값은 믿지 않습니다. 다른 학교 · 다른 사용자의 것은 404입니다. 챗봇도 로그인한 학생의 학교 공지 안에서만 찾습니다.
+
+**서류는 메모리에서만** — 재학생 인증 사진은 라즈베리파이에서 읽고(OCR 장당 4.2초 · 최대 315MB, Pi 4 측정) 얼굴 · 학번 · 생년월일을 칠한 JPEG만 남깁니다. 원본과 읽은 글자는 저장하지도, 로그에 남기지도 않습니다.
+
+## 구성
+
+```mermaid
+flowchart LR
+    U["브라우저"] --> P["Cloudflare Pages<br/>React 19 · Vite · Tailwind 4<br/>fde.stdrd.store"]
+    P -->|"/api/v1 · Cloudflare 터널"| A["FastAPI<br/>Raspberry Pi 4 · Docker"]
+    A --> D[("PostgreSQL 16<br/>pgvector · pg_trgm")]
+    A --> L["FactChat<br/>챗봇 답변"]
+    A -->|"Tailscale"| M["맥 Ollama bge-m3<br/>질문 임베딩"]
+    A --> O["RapidOCR · YuNet<br/>서류 읽기 · 가리기"]
+    PL["데이터 파이프라인<br/>Python · 사람이 실행"] --> D
+```
+
+| 영역 | 기술 |
+|---|---|
+| 화면 | React 19 · TypeScript · Vite · Tailwind CSS 4 · React Router 7 · TanStack Query 5 · Cloudflare Pages |
+| API | Python 3.14 · FastAPI · SQLAlchemy 2 · Alembic · PyJWT · argon2 · httpOnly 쿠키 |
+| DB | PostgreSQL 16 · pgvector · pg_trgm |
+| 데이터 | pdfplumber · openpyxl · Q-Net OpenAPI · 공공데이터포털 |
+| AI | FactChat(gemini-3.5-flash-lite) · Ollama bge-m3 · RapidOCR · OpenCV YuNet |
+| 운영 | Docker Compose · Raspberry Pi 4 · Cloudflare Tunnel · Tailscale |
+| 검증 | pytest(백엔드 888개 통과, 12-13) · Vitest(화면 257개 통과, 12-15) · Playwright · OpenAPI 계약 테스트 · GitHub Actions |
+
+## 팀 정통즈
+
+| 이름 | GitHub | 맡은 일 |
+|---|---|---|
+| 봉준표 (팀장) | [@bongjunpyo](https://github.com/bongjunpyo) | 백엔드 · DB · 데이터 수집 파이프라인 · 운영 서버 · AI 연동 · 보고서 |
+| 이동제 | [@leedj-cmd](https://github.com/leedj-cmd) | 화면 · 디자인(Figma) · API 클라이언트 · 화면 테스트 · 사이트 배포 |
+
+**둘이서 막히지 않게 일한 방법**
+- **계약 먼저** — 경로 · 요청 · 응답을 [`openapi.yaml`](docs/api/openapi.yaml)로 먼저 정하고 둘 다 승인한 뒤 서버와 화면을 동시에 만들었습니다. 명세 · 서버 · 화면 PR은 따로 올립니다.
+- **PR 하나 = 작업 하나** — 상대가 24시간 안에 리뷰하고, 결정은 번호를 붙여 문서로 남깁니다(구두로 정한 것은 없는 것으로 칩니다). 머지된 PR 118건(2026-10-05 ~ 12-16).
+- **CI가 어긋남을 막음** — 명세 밖 API 경로가 생기면 계약 테스트가, 명세와 화면 타입이 어긋나면 타입 생성 비교가 막습니다.
+- 협업 규칙 전체는 [`CLAUDE.md`](CLAUDE.md).
+
+## 개발자용
+
+- 구조 지도 — 기술 스택 · API CRUD · 데이터 아키텍처 · ER · 데이터 흐름도: [`docs/architecture.md`](docs/architecture.md)
+- 개발 환경 · 실행: [`docs/dev-setup.md`](docs/dev-setup.md) — 클론 후 먼저 `sh .githooks/setup.sh`
+- API 명세: [`docs/api/openapi.yaml`](docs/api/openapi.yaml) · 설명 [`docs/api/index.html`](docs/api/index.html)
+- 파이프라인 명령: [`pipeline/README.md`](pipeline/README.md)
+- 문서 목차 · 결정 기록: [`docs/index.html`](docs/index.html) · [구현 계획](docs/plan/2026-10-19-implementation-plan.html)
