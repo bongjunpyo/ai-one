@@ -8,7 +8,7 @@ import { cx } from "@/lib/cx";
 import { type ChatMessage, MessageList, SLOW_MS } from "./MessageList";
 
 // 시안 12a ~ 12e (C8 · C47) — 학교 공지 도우미. 대화는 이 컴포넌트 상태에만 두고(서버도 저장 안 함) 로그아웃하면 사라진다.
-// AI 동의가 없거나 맥 Gemma가 꺼져 있으면 서버가 200 search_only로 찾은 글만 준다 — 오류가 아니라 배너로 알린다.
+// AI 동의가 없거나 AI 서비스(C49 FactChat)가 멈추면 서버가 200 search_only로 찾은 글만 준다 — 오류가 아니라 배너로 알린다.
 export const SUGGESTIONS = ["수강신청 기간이 언제야?", "졸업사정 안내 알려줘", "이번 학기 학사일정"];
 const MAX = 300;
 const I_X = "M18 6 6 18M6 6l12 12";
